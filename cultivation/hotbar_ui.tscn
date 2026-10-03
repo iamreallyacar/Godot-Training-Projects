@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://bsxv81lg81n82"]
+
+[ext_resource type="Script" uid="uid://o0j0edhqde8c" path="res://hotbar_ui.gd" id="1_jomfw"]
+
+[node name="HotbarUI" type="CanvasLayer" unique_id=744947845]
+layer = 10
+script = ExtResource("1_jomfw")
+
+[node name="Control" type="Control" parent="." unique_id=2074518486]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Control" unique_id=405703027]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -20.0
+offset_top = -50.0
+offset_right = 20.0
+offset_bottom = -10.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2

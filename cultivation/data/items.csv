@@ -1,0 +1,4 @@
+id,name,description,max_stack,is_placeable,has_collision,tile_source_id,atlas_x,atlas_y
+wood_wall,Wood Wall,A sturdy wooden wall.,99,true,true,0,4,29
+stone_wall,Stone Wall,A durable stone wall.,99,true,true,0,5,29
+wood_floor,Wood Floor,Smooth wooden plank flooring.,99,true,false,0,6,29
