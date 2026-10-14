@@ -2,8 +2,7 @@ Working on:
 
 To-do:
 
-1. Make it so ESC doesn't shut down the game
-2. Implement simplified functionality for new game
+1. Implement save functionality
 
 Completed:
 
@@ -23,3 +22,7 @@ Completed:
 12. Create a green placeholder tile
 13. Created a 10 x 10 green tile field
 14. Created placeholder for player sprite
+15. Created working pathfinding for player
+16. Made it so esc doesn't shut down the game
+17. Created a pause menu
+18. Made it so esc key opens pause menu
