@@ -1,8 +1,30 @@
 [gd_scene format=3 uid="uid://b5m2ditcbtrut"]
 
+[sub_resource type="GDScript" id="GDScript_uahpa"]
+script/source = "extends CanvasLayer
+
+signal save_requested
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed(\"ui_cancel\"):
+		visible = !visible
+
+
+func _on_resume_pressed() -> void:
+	visible = false
+
+
+func _on_save_button_pressed() -> void:
+	save_requested.emit()
+
+
+func _on_quit_button_pressed() -> void:
+	get_tree().quit()
+"
+
 [node name="PauseMenu" type="CanvasLayer" unique_id=1510525606]
 layer = 10
-visible = false
+script = SubResource("GDScript_uahpa")
 
 [node name="Overlay" type="ColorRect" parent="." unique_id=165607302]
 anchors_preset = 15
@@ -23,6 +45,12 @@ grow_vertical = 2
 layout_mode = 2
 theme_override_constants/separation = 12
 
+[node name="Resume" type="Button" parent="CenterContainer/VBoxContainer" unique_id=1007348859]
+custom_minimum_size = Vector2(300, 50)
+layout_mode = 2
+text = "Resume
+"
+
 [node name="LoadButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=118876380]
 custom_minimum_size = Vector2(300, 50)
 layout_mode = 2
@@ -42,3 +70,7 @@ text = "Settings"
 custom_minimum_size = Vector2(300, 50)
 layout_mode = 2
 text = "Quit"
+
+[connection signal="pressed" from="CenterContainer/VBoxContainer/Resume" to="." method="_on_resume_pressed"]
+[connection signal="pressed" from="CenterContainer/VBoxContainer/SaveButton" to="." method="_on_save_button_pressed"]
+[connection signal="pressed" from="CenterContainer/VBoxContainer/QuitButton" to="." method="_on_quit_button_pressed"]

@@ -2,7 +2,7 @@ Working on:
 
 To-do:
 
-1. Implement save functionality
+1. Implement load functionality
 
 Completed:
 
@@ -26,3 +26,7 @@ Completed:
 16. Made it so esc doesn't shut down the game
 17. Created a pause menu
 18. Made it so esc key opens pause menu
+19. Made resume button functionality
+20. Implemented save function
+21. Implemented quit from pause menu function
+

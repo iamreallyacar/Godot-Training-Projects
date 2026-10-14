@@ -36,3 +36,20 @@ func _unhandled_input(event: InputEvent) -> void:
 			var path = astar.get_id_path(player.grid_pos, tile_coord)
 			# Gives path to player
 			player.set_path(path)
+
+
+func _on_pause_menu_save_requested() -> void:
+	# Dictionary holding all save data
+	var save_data = {
+		"player_x": player.grid_pos.x,
+		"player_y": player.grid_pos.y,
+	}
+	# Opens or create save file in write mode
+	var file = FileAccess.open("user://save.json", FileAccess.WRITE)
+	# JSON.stringify converts JSON to string
+	# file.store_string writes string to file
+	file.store_string(JSON.stringify(save_data))
+	# Flush to disk
+	file.close()
+	# Debug
+	print("Game saved at: ", player.grid_pos)

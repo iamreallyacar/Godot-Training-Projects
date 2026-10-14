@@ -4,7 +4,6 @@
 [ext_resource type="Script" uid="uid://bn675y0iglx6n" path="res://scripts/game_scene.gd" id="1_ycayy"]
 [ext_resource type="PackedScene" uid="uid://drinvo4rhfopi" path="res://scenes/player.tscn" id="2_onqr8"]
 [ext_resource type="PackedScene" uid="uid://b5m2ditcbtrut" path="res://scenes/pause_menu.tscn" id="4_bw6k5"]
-[ext_resource type="Script" uid="uid://tdf5q0c75y6i" path="res://scripts/pause_menu.gd" id="5_y3j0m"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_mlf6e"]
 texture = ExtResource("1_mlf6e")
@@ -26,4 +25,5 @@ tile_set = SubResource("TileSet_xv5nm")
 tile_map = NodePath("../TileMapLayer")
 
 [node name="PauseMenu" parent="." unique_id=1510525606 instance=ExtResource("4_bw6k5")]
-script = ExtResource("5_y3j0m")
+
+[connection signal="save_requested" from="PauseMenu" to="." method="_on_pause_menu_save_requested"]
