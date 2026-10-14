@@ -4,6 +4,7 @@
 script/source = "extends CanvasLayer
 
 signal save_requested
+signal load_requested
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed(\"ui_cancel\"):
@@ -20,6 +21,10 @@ func _on_save_button_pressed() -> void:
 
 func _on_quit_button_pressed() -> void:
 	get_tree().quit()
+
+
+func _on_load_button_pressed() -> void:
+	load_requested.emit()
 "
 
 [node name="PauseMenu" type="CanvasLayer" unique_id=1510525606]
@@ -72,5 +77,6 @@ layout_mode = 2
 text = "Quit"
 
 [connection signal="pressed" from="CenterContainer/VBoxContainer/Resume" to="." method="_on_resume_pressed"]
+[connection signal="pressed" from="CenterContainer/VBoxContainer/LoadButton" to="." method="_on_load_button_pressed"]
 [connection signal="pressed" from="CenterContainer/VBoxContainer/SaveButton" to="." method="_on_save_button_pressed"]
 [connection signal="pressed" from="CenterContainer/VBoxContainer/QuitButton" to="." method="_on_quit_button_pressed"]

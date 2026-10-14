@@ -1,8 +1,4 @@
-Working on:
-
 To-do:
-
-1. Implement load functionality
 
 Completed:
 
@@ -29,4 +25,5 @@ Completed:
 19. Made resume button functionality
 20. Implemented save function
 21. Implemented quit from pause menu function
+22. Implemented load functionality
 

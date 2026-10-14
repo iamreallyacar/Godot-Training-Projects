@@ -53,3 +53,22 @@ func _on_pause_menu_save_requested() -> void:
 	file.close()
 	# Debug
 	print("Game saved at: ", player.grid_pos)
+
+
+func _on_pause_menu_load_requested() -> void:
+	# Check for existing save file
+	if not FileAccess.file_exists("user://save.json"):
+		print("No save file found!")
+		return
+	# Read save file into file
+	var file = FileAccess.open("user://save.json", FileAccess.READ)
+	# Convert string to JSON
+	var save_data = JSON.parse_string(file.get_as_text())
+	# Close file
+	file.close()
+	# Update player position to coordinates
+	player.snap_to_tile(Vector2i(int(save_data["player_x"]), int(save_data["player_y"])))
+	# Close pause menu
+	$PauseMenu.visible = false
+	# Debug message
+	print("Game loaded! Player at: ", player.grid_pos)

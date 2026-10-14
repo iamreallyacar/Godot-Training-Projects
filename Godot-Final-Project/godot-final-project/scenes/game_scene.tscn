@@ -26,4 +26,5 @@ tile_map = NodePath("../TileMapLayer")
 
 [node name="PauseMenu" parent="." unique_id=1510525606 instance=ExtResource("4_bw6k5")]
 
+[connection signal="load_requested" from="PauseMenu" to="." method="_on_pause_menu_load_requested"]
 [connection signal="save_requested" from="PauseMenu" to="." method="_on_pause_menu_save_requested"]
