@@ -2,9 +2,8 @@ Working on:
 
 To-do:
 
-1. Create placeholder character sprite
-2. Make it so ESC doesn't shut down the game
-3. Implement simplified functionality for new game
+1. Make it so ESC doesn't shut down the game
+2. Implement simplified functionality for new game
 
 Completed:
 
@@ -23,3 +22,4 @@ Completed:
 11. Installed Pixelorama
 12. Create a green placeholder tile
 13. Created a 10 x 10 green tile field
+14. Created placeholder for player sprite
