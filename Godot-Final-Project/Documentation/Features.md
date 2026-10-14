@@ -52,29 +52,43 @@ Game ticks to 100, player 1, player 2, and computer are all tied. Player 1 takes
 - Settings - Opens the settings screen
 - Quit - Closes the game
 
-## Settings
+## Pause Menu
+
+- Accessible from inside the game by pressing esc
 
 - Load Game
 - Save
-- Save and Quit
-- Quit without Saving
+- Settings
+- Quit
+
+## Settings Menu
+
+- Game - Only affects current save file, this setting is not accessible from the main menu. Only accessible by the host.
+- Graphics
+- Sound
 
 ## Start Game
 
 - Character Creation
-- Name
-- Age
-- Species
-- Class
-- Look editor
+	- Name
+	- Gender
+	- Age
+	- Species
+	- Class
+- Appearance Editor
+	- Show portrait alongside sprite
+	- Components:
+		- Accessory
+		- Hair
+		- Clothes
 
 ## Game Screen
 
-- Game Field
-- Info Field
+- Playing field
+- Tooltip
 - Logs
 - Hotbar + Inventory + Equipment Slots
-- Settings Button
+- Pause menu button
 
 ## World Map Screen
 

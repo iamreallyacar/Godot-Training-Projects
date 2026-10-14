@@ -2,7 +2,8 @@ Working on:
 
 To-do:
 
-1. Implement functionality for new game
+1. Make it so ESC doesn't shut down the project since ESC will be used to pull up the pause menu in the game
+2. Implement functionality for new game
 
 Completed:
 
