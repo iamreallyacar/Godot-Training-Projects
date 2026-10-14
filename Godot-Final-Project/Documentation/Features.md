@@ -1,25 +1,4 @@
-# Differences from Elin
-
-This project aims to solve a few problems and complexity of Elin to make development and maintenance easier
-
-## Problems
-
-| Problem                                                                                                              | Solution                                                                                                                                                                                                                                                                                                                                  |
-| -------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Elin no native solution for multiplayer                                                                              | Only tick when a player makes an action. If one player is actively making actions whilst the other is idle, the idle player defaults to waiting                                                                                                                                                                                           |
-| Elin's world is isometric so using arrow keys or wasd are not intuitive because the player ends up moving diagonally | Use regular square tiles without turning them by an angle                                                                                                                                                                                                                                                                                 |
-| Player character and npc sprites don't match portrait which ruins immersion                                          | Map parts of sprites to parts of portraits. So a blue long hair on sprite will automatically give a blue long hair on portrait. Standardize portrait dimensions, like the face shape etc. To separate unique npcs, give them unique accessories on their portrait and sprite                                                              |
-| Buildings can only have 1 floor                                                                                      | Make it so extremely expensive ladders can be purchased. Putting it against the wall indoors will create an identical space above. Putting ladders should also make mining any of the walls of the building impossible to simplify problems. Ladders can also not be mined unless the upper floor that it leads to is completely cleared. |
-| Riding and Hosting (symbiosis) takes out the need to manage team battle strategies and adds complexity               | Don't implement these features                                                                                                                                                                                                                                                                                                            |
-
-## Complexity
-
-| Complexity                                                                                                                                                                                                            | Simplification                                                                                                                                                                                                                                                 |
-| --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Player sprite has different look for looking left right up and down, and animation for actions. However, npc characters don't and always face forward, except for non humanoids (they face the two diagonals forward) | The player character having directional sprites don't add much value to the game. All humanoid character sprites should only face forward. The non humanoids character sprites either face left or right since facing forward will look very awkward for them. |
-| Each attribute like str or end affects a variety of different stats which adds a layer of complexity                                                                                                                  | Only use simple stats like str affecting attack damage                                                                                                                                                                                                         |
-| Player character feat and npc character feat works differently                                                                                                                                                        | Player character and npc character should both have a similar progression system. Npc characters should be given an advantage in some other ways to encourage players recruiting allies                                                                        |
-|                                                                                                                                                                                                                       |                                                                                                                                                                                                                                                                |
+# Features
 
 # Turn Handling and Speed
 
@@ -41,35 +20,49 @@ Game ticks to 50, player 2 and computer are on the list. Player 2 and computer a
 
 Game ticks to 100, player 1, player 2, and computer are all tied. Player 1 takes precedence, acts, and reset energy to 0. Player 2 acts and reset energy to 0. Computer acts and reset energy to 0.
 
+# World and Time
+
+In Elin, the world time is always scaled to the player so having more speed won't let you do more things in a day but I want to change that. In Elin roughly 100 player turns makes up 1 hour. 24 hours takes 2,400 player turns.
+
+turns per hour is proportional to speed
+Since 100 speed is 100 turns per hour, 200 speed should be 200 turns per hour.
+
+Set a separate global clock that accumulates energy at 100 speed. An hour passes every time it consumes 100 turns.
 
 # User Interface
 
-## Title Screen
+## Title Screen (partial)
 
-- New Game - Creates a new game
-- Load Game - Pulls up a list of save files
-- Resume - Continues the latest save file
-- Settings - Opens the settings screen
-- Quit - Closes the game
+- New Game - New Game button is currently implemented such that it sends the player straight into a static 10 x 10 field (partial)
+- Load Game - Load Game not functional yet
+- Resume - Resume not functional yet
+- Settings - Settings not functional yet
+- Quit - Quit button is implemented to directly shutdown the game (complete)
 
-## Pause Menu
+## Pause Menu (partial)
 
-- Accessible from inside the game by pressing esc
+- Resume (complete)
+- Load - Currently only loads player position (partial)
+- Save - Currently only says player position (partial)
+- Settings - Settings not functional yet
+- Quit (complete)
 
-- Load Game
-- Save
-- Settings
-- Quit
+## Settings (not implemented)
 
-## Settings Menu
-
-- Game - Only affects current save file, this setting is not accessible from the main menu. Only accessible by the host.
+Tabs
+- Game
+	- Should only affects current save file, this setting should not be accessible from the main menu
+	- Should only be accessible by the host
 - Graphics
+	- Global
 - Sound
+	- Global
 
-## New Game
+## New Game (partial)
 
-- Future implementation, current build should send the player straight into the world
+- Current implementation only sends the player into a static map
+
+## Character Creation Screen (not implemented)
 
 - Character Creation
 	- Name
@@ -84,21 +77,26 @@ Game ticks to 100, player 1, player 2, and computer are all tied. Player 1 takes
 		- Hair
 		- Clothes
 
-## Game Screen
+## Game Screen (partial)
 
-- Playing field
+- Playing field (partial)
 - Tooltip
 - Logs
-- Hotbar + Inventory + Equipment Slots
-- Pause menu button
+- Hotbar
+- Inventory
+- Equipment Slots
+- Pause menu button (partial)
 
-## World Map Screen
+## World Map Screen (not implemented)
 
 - Shown when a player walks off the border of a map
 - World Map
-- Settings Button
+- Pause menu button
 
-## Settings Screen
+# Player vs NPC
+
+- A player is an instance of a character controlled by the player
+- An NPC is an instance of a character controlled by the computer
 
 # Character
 
@@ -256,9 +254,15 @@ Game ticks to 100, player 1, player 2, and computer are all tied. Player 1 takes
 # Combat
 
 - Auto combat
+- Should always lock onto the target the user clicked first and then follow targeting preference
 - Targeting Preference:
 	- Target lowest HP first
+	- Target lowest HP percentage
 	- Target closest first
+- Chase Preference:
+	- Chase after target
+	- Switch target if out of range
+	- Stop actions if target is out of range
 - Damage Preference:
 	- Melee: Always prefer melee
 	- Ranged: Always prefer ranged
@@ -267,7 +271,9 @@ Game ticks to 100, player 1, player 2, and computer are all tied. Player 1 takes
 
 # Building
 
-- 
+Wall
+Door classified under wall
+Ladder
 
 # Dungeons
 

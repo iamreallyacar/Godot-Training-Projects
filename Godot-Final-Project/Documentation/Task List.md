@@ -1,5 +1,14 @@
 To-do:
 
+1. Update features.md to reflect current progress
+2. Reorganize save and load code for modular approach
+3. Discuss problems regarding scalability
+4. Document project architecture
+5. Split features.md into parts
+6. Create requirements based on features.md
+7. Figure out art development pipeline
+8. Figure out how to test multiplayer features
+
 Completed:
 
 1. Updated Godot version to 4.7.2
@@ -26,4 +35,5 @@ Completed:
 20. Implemented save function
 21. Implemented quit from pause menu function
 22. Implemented load functionality
+23. Simplified Features.md formatting
 
