@@ -1,0 +1,60 @@
+[gd_scene format=3 uid="uid://dlnaj2wllc13q"]
+
+[ext_resource type="Script" uid="uid://qeiu4tfacssx" path="res://title_screen.gd" id="1_v6p8y"]
+
+[node name="TitleScreen" type="Control" unique_id=407755350]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_v6p8y")
+
+[node name="Background" type="ColorRect" parent="." unique_id=550404747]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=728815281]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ButtonGroup" type="VBoxContainer" parent="CenterContainer" unique_id=1483761839]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="NewGameButton" type="Button" parent="CenterContainer/ButtonGroup" unique_id=382110314]
+custom_minimum_size = Vector2(300, 50)
+layout_mode = 2
+text = "New game"
+
+[node name="LoadGameButton" type="Button" parent="CenterContainer/ButtonGroup" unique_id=1367356020]
+custom_minimum_size = Vector2(300, 50)
+layout_mode = 2
+text = "Load Game"
+
+[node name="ResumeButton" type="Button" parent="CenterContainer/ButtonGroup" unique_id=697929328]
+custom_minimum_size = Vector2(300, 50)
+layout_mode = 2
+text = "Resume"
+
+[node name="SettingsButton" type="Button" parent="CenterContainer/ButtonGroup" unique_id=2099470088]
+custom_minimum_size = Vector2(300, 50)
+layout_mode = 2
+text = "Settings"
+
+[node name="QuitButton" type="Button" parent="CenterContainer/ButtonGroup" unique_id=1045946055]
+custom_minimum_size = Vector2(300, 50)
+layout_mode = 2
+text = "Quit"
+
+[connection signal="pressed" from="CenterContainer/ButtonGroup/QuitButton" to="." method="_on_quit_button_pressed"]
