@@ -5,3 +5,9 @@
 3. Prioritize requirements
 4. Create implementation plan for each requirement
 5. Implementation and testing loop
+
+## Testing Pipeline
+
+- Code review and tracing
+- Listing of testing criteria
+- Testing in game
