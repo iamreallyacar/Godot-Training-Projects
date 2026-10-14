@@ -67,7 +67,9 @@ Game ticks to 100, player 1, player 2, and computer are all tied. Player 1 takes
 - Graphics
 - Sound
 
-## Start Game
+## New Game
+
+- Future implementation, current build should send the player straight into the world
 
 - Character Creation
 	- Name
