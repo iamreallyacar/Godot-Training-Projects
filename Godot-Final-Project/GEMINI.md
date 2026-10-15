@@ -1,4 +1,4 @@
 - The files in this directory are strictly read only and should only be edited by the user
 - For learning purposes, only make suggestions in the chat and avoid directly editing the files
-- Always give the user step by step instructions, explaining how the actions made will affect the project at each step
+- Always give the user step by step instructions, explaining what the purpose of each step each, and how it affects the project
 - For context, you should execute commands to read the files within the user's project

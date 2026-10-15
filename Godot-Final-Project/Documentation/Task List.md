@@ -14,6 +14,8 @@ Completed (15-Oct-2026):
 2. Reorganize save and load code for modular approach
 3. Split features.md into parts
 4. Investigate how exp gain/feat point works in Elin
+5. New game button should always create a new save file
+6. Load game button should bring up a list of save files
 
 Completed (14-Oct-2026):
 

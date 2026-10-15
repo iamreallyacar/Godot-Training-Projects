@@ -8,6 +8,9 @@ var astar: AStarGrid2D
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	_setup_astar()
+	if not SaveManager.pending_save_data.is_empty():
+		character.load_data(SaveManager.pending_save_data)
+		SaveManager.pending_save_data = {}
 
 
 func _setup_astar() -> void:
@@ -21,39 +24,39 @@ func _setup_astar() -> void:
 	astar.update()
 
 
+# When Player Controller calls move requested
 func _on_player_controller_move_requested(destination: Vector2i) -> void:
+	# Passes destination vector to astar to get path
 	var path = astar.get_id_path(character.grid_pos, destination)
+	# Set the path for the character
 	character.set_path(path)
 
 
+# Called by pause menu to request saving
 func _on_pause_menu_save_requested() -> void:
 	# Dictionary holding all save data
 	var save_data = character.save()
-	# Opens or create save file in write mode
-	var file = FileAccess.open("user://save.json", FileAccess.WRITE)
-	# JSON.stringify converts JSON to string
-	# file.store_string writes string to file
-	file.store_string(JSON.stringify(save_data))
-	# Flush to disk
-	file.close()
-	# Debug
-	print("Saved: ", save_data)
+	
+	# Determines save file name
+	# Determines save file name
+	var file_name = SaveManager.current_save_file
+	if file_name.is_empty():
+		file_name = SaveManager.get_next_save_file_name()
+
+	SaveManager.save_game(file_name, save_data)
+	print("Saved to ", file_name, ": ", save_data)
 
 
-func _on_pause_menu_load_requested() -> void:
-	# Check for existing save file
-	if not FileAccess.file_exists("user://save.json"):
-		print("No save file found!")
+# Called by pause menu to request loading
+func _on_pause_menu_load_requested(file_name: String) -> void:
+	var save_data = SaveManager.load_game(file_name)
+	if save_data.is_empty():
+		print("Failed to load save file: ", file_name)
 		return
-	# Read save file into file
-	var file = FileAccess.open("user://save.json", FileAccess.READ)
-	# Convert string to JSON
-	var save_data = JSON.parse_string(file.get_as_text())
-	# Close file
-	file.close()
+
 	# Update player position to coordinates
 	character.load_data(save_data)
 	# Close pause menu
 	$PauseMenu.visible = false
 	# Debug message
-	print("Loaded: ", save_data)
+	print("Loaded from: ", file_name, ": ", save_data)

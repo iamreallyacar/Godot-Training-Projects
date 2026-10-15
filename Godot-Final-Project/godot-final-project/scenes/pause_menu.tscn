@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://b5m2ditcbtrut"]
 
 [ext_resource type="Script" uid="uid://6qx4c1wegfmj" path="res://scripts/pause_menu.gd" id="1_n87rw"]
+[ext_resource type="PackedScene" uid="uid://ct5s672kh5qsv" path="res://scenes/save_load_menu.tscn" id="2_myx47"]
 
 [node name="PauseMenu" type="CanvasLayer" unique_id=1510525606]
 layer = 10
@@ -52,7 +53,12 @@ custom_minimum_size = Vector2(300, 50)
 layout_mode = 2
 text = "Quit"
 
+[node name="SaveLoadMenu" parent="." unique_id=1816309855 instance=ExtResource("2_myx47")]
+visible = false
+
 [connection signal="pressed" from="CenterContainer/VBoxContainer/Resume" to="." method="_on_resume_pressed"]
 [connection signal="pressed" from="CenterContainer/VBoxContainer/LoadButton" to="." method="_on_load_button_pressed"]
 [connection signal="pressed" from="CenterContainer/VBoxContainer/SaveButton" to="." method="_on_save_button_pressed"]
 [connection signal="pressed" from="CenterContainer/VBoxContainer/QuitButton" to="." method="_on_quit_button_pressed"]
+[connection signal="back_requested" from="SaveLoadMenu" to="." method="_on_save_load_menu_back_requested"]
+[connection signal="save_file_selected" from="SaveLoadMenu" to="." method="_on_save_load_menu_save_file_selected"]
