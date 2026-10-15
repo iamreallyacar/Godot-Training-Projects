@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Documentation/Development Plan.md",
+                "file": "Documentation/Task List.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Development Plan"
+              "title": "Task List"
             }
           }
         ]
@@ -117,7 +117,7 @@
         "state": {
           "type": "backlink",
           "state": {
-            "file": "Documentation/Features.md",
+            "file": "Documentation/Features/Characters, Player, NPC.md",
             "collapseAll": false,
             "extraContext": false,
             "sortOrder": "alphabetical",
@@ -175,10 +175,15 @@
   },
   "active": "ace5cf6711ab225f",
   "lastOpenFiles": [
-    "Documentation/Features.md",
+    "Documentation/Features/Characters, Player, NPC.md",
     "Documentation/Development Plan.md",
+    "Documentation/Discussion Notes.md",
     "Documentation/Project Overview.md",
     "Documentation/Task List.md",
+    "Documentation/Features/Features.md",
+    "Documentation/Features/World.md",
+    "Documentation/Features/User Interface.md",
+    "Documentation/Features",
     "GEMINI.md"
   ]
 }

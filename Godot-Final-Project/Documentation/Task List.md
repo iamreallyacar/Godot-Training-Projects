@@ -1,10 +1,19 @@
 To-do:
 
 1. Document project architecture
-2. Split features.md into parts
-3. Create requirements based on features.md
-4. Figure out art development pipeline
-5. Figure out how to test multiplayer features
+2. Code review and documentation
+3. Expand on features
+4. Create requirements based on features.md
+5. Figure out art development pipeline
+6. Figure out how to test multiplayer features
+7. Figure out how to add cultivation elements into the idea
+
+Completed (15-Oct-2026):
+
+1. Create character, species, and class logic
+2. Reorganize save and load code for modular approach
+3. Split features.md into parts
+4. Investigate how exp gain/feat point works in Elin
 
 Completed (14-Oct-2026):
 
@@ -33,8 +42,3 @@ Completed (14-Oct-2026):
 21. Implemented quit from pause menu function
 22. Implemented load functionality
 23. Simplified Features.md formatting
-
-Completed (15-Oct-2026):
-
-1. Create character, species, and class logic
-2. Reorganize save and load code for modular approach
