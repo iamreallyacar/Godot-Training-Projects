@@ -1,8 +1,13 @@
 extends Node2D
+class_name Character
 
 @export var tile_map: TileMapLayer
+@export var species: SpeciesResource
+@export var character_class: ClassResource
 
 var grid_pos: Vector2i = Vector2i(0, 0)
+var current_stats: Dictionary = {}
+
 # Array of 2D vectors
 var path: PackedVector2Array = []
 # Flag to prevent starting new movement whilst one is under way
@@ -10,7 +15,16 @@ var is_moving: bool = false
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	_calculate_stats()
 	snap_to_tile(grid_pos)
+
+func _calculate_stats() -> void:
+	if species:
+		current_stats = species.base_stats.duplicate()
+	if character_class:
+		# For each stat in character class, add to current stats
+		for stat in character_class.stat_modifiers:
+			current_stats[stat] = current_stats.get(stat, 0) + character_class.stat_modifiers[stat]
 
 
 func snap_to_tile(new_pos: Vector2i) -> void:
@@ -44,4 +58,18 @@ func _continue_path() -> void:
 		grid_pos = next_tile
 		is_moving = false
 		_continue_path()
+	)
+
+func save() -> Dictionary:
+	return {
+		"grid_x": grid_pos.x,
+		"grid_y": grid_pos.y,
+	}
+
+func load_data(data: Dictionary) -> void:
+	snap_to_tile(
+		Vector2i(
+			int(data.get("grid_x", 0)),
+			int(data.get("grid_y", 0))
+		)
 	)

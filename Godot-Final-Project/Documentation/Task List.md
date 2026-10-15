@@ -1,15 +1,12 @@
 To-do:
 
-1. Update features.md to reflect current progress
-2. Reorganize save and load code for modular approach
-3. Discuss problems regarding scalability
-4. Document project architecture
-5. Split features.md into parts
-6. Create requirements based on features.md
-7. Figure out art development pipeline
-8. Figure out how to test multiplayer features
+1. Document project architecture
+2. Split features.md into parts
+3. Create requirements based on features.md
+4. Figure out art development pipeline
+5. Figure out how to test multiplayer features
 
-Completed:
+Completed (14-Oct-2026):
 
 1. Updated Godot version to 4.7.2
 2. Filled in details for Godot version
@@ -37,3 +34,7 @@ Completed:
 22. Implemented load functionality
 23. Simplified Features.md formatting
 
+Completed (15-Oct-2026):
+
+1. Create character, species, and class logic
+2. Reorganize save and load code for modular approach
