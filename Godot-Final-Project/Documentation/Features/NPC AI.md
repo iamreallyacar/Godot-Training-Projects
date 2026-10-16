@@ -15,3 +15,14 @@ Workers - active npc work ai
 Resident - provide passives, patrol base
 Livestock - eggs and milk
 What about NPC of other towns?
+
+Example base delegation
+Resident - 2 per level? 
+Livestock - no limit
+
+Exploration team separate from base mechanics: maximum 3
+
+Teaming to reduce spread
+Fake map exploration when player is not on same map
+- Fake map exploration where the map doesn't even load
+Real map exploration
