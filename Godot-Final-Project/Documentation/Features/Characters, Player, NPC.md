@@ -42,13 +42,22 @@ Others
 	- Blacksmithing
 	- Cooking
 - Collection Skills
-	- Gathering
+	- Foraging
+	- Chopping
 	- Mining
 	- Digging
 - Combat Skills
 	- Two handed
 	- Dual wield
 	- Shield
+
+- Non combat skill implication for NPCs?
+	- Foraging - NPC can probably forage wild plants and bring them to storage chest?
+	- Chopping - NPC can probably chop tree and bring them to storage chest?
+	- Mining - NPC can probably mine stone and ore, and bring them to storage chest?
+	- Digging - NPC can probably dig up dirt and bring them to storage chest?
+	- How will NPC decide between different work options?
+	- NPC automatically requesting item upgrades?
 
 ## Traits
 

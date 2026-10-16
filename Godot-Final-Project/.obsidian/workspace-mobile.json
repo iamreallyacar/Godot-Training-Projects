@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Documentation/Task List.md",
+                "file": "Documentation/Features/NPC AI.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Task List"
+              "title": "NPC AI"
             }
           }
         ]
@@ -175,12 +175,13 @@
   },
   "active": "ace5cf6711ab225f",
   "lastOpenFiles": [
+    "Documentation/Features/Base Building.md",
     "Documentation/Features/Characters, Player, NPC.md",
-    "Documentation/Development Plan.md",
-    "Documentation/Discussion Notes.md",
+    "Documentation/Features/NPC AI.md",
     "Documentation/Project Overview.md",
     "Documentation/Task List.md",
-    "Documentation/Features/Features.md",
+    "Documentation/Development Plan.md",
+    "Documentation/Discussion Notes.md",
     "Documentation/Features/World.md",
     "Documentation/Features/User Interface.md",
     "Documentation/Features",

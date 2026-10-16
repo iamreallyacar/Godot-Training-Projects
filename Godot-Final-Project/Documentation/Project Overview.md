@@ -14,6 +14,8 @@ Description:
 - Base Building
 - Roguelike
 
+This a hobby project heavily inspired by Elin and Amazing Cultivation Simulator.
+
 Although this project takes heavy inspiration from Elin, it aims to solve a few problems and complexity posed by Elin to make development easier.
 
 ## Problems
@@ -21,7 +23,7 @@ Although this project takes heavy inspiration from Elin, it aims to solve a few 
 1. Elin has no native solution for multiplayer
 	-  Only tick when a player makes an action.
 	- If one player is actively making an action whilst the other is idle, the idle player defaults to waiting.
-2. Elin's world is isometric so using arrow keys or wasd are not intuitive, building on corners is also weird
+2. Elin's world is isometric so using arrow keys or wasd are not intuitive.
 	- Use regular, straight square tiles instead of isometric
 3. Player and npc sprites don't match portrait which ruins immersion
 	- Map parts of sprites to parts of portraits

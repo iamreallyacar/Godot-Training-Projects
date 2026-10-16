@@ -1,16 +1,22 @@
-# Base Building/Management
+# Base Attributes
 
-## Base Attributes
+General map attributes
+- Size - Dimensions of the map
+- Danger - Difficulty of enemies that spawn on the map 
+- Type - Field, forest, mountain, cave, beach, ocean, etc...
 
-- Size
+Base Attributes
+- Fertility/Max Fertility - How many crops can grow
+- Population/Max Population - How many people can live here
 
+# Advanced Base Functions
 ## Production Queuing
 
 - User can queue production at any production station
 - User can assign production stations to residents through the home management board
 - Residents assigned to the production station will expend their stamina to work on queued jobs
 
-## Storage
+## Storage Options
 
 - Share - whether residents can interact with the storage container
 - Filter - what kind of items can enter
