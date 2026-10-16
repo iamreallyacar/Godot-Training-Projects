@@ -9,29 +9,38 @@
 ## Attributes
 
 Combat Stats
-- HP, Max HP - Health: 100
-- MP, Max MP - Mana: 100
-- Atk - Affects physical damage: 10
-- Def - Affects physical defence: 10
-- Acc - Accuracy: 10
-- Eva - Evasion rate: 10
-- Mag - Magic Damage: 10
-- Mdf - Magic Defence: 10
-- Spd - Speed: 100
+- HP, Max HP - Health
+- MP/Qi, Max MP/Qi - Mana/Qi
+- Atk - Affects physical damage
+- Def - Affects physical defence
+- Acc - Accuracy
+- Eva - Evasion rate
+- Mag - Magic Damage
+- Mdf - Magic Defence
+- Spd - Speed
 
 Survival Stats
-- Stamina, Max Stamina: 100
-- Hunger, Max Hunger: 100
-- Sleep, Max Sleep: 100
+- Stamina, Max Stamina
+- Hunger, Max Hunger
+- Sleep, Max Sleep
 
 Progression Stats
+- Cultivation (gained from reading manual)
 - Exp
 - Level
 - Trait Points
 
+Element Affinity
+- Fire
+- Water
+- Earth
+- Metal
+- Wood
+
 Others
 - Affinity: -infinite to infinite, unique to NPCs
 - Humiliation: 0 to 100
+- Karma: -100 to 100
 
 ## Skills
 
