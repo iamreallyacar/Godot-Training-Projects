@@ -1,12 +1,11 @@
 To-do:
 
-1. Create requirements list
-2. Expand on features
+1. Expand on features
+2. Create requirements list
 3. Document project architecture
-4. Code review and documentation
-5. Figure out art development pipeline
-6. Figure out how to test multiplayer features
-7. Figure out how to add cultivation elements into the idea
+4. Figure out art development pipeline
+5. Figure out how to test multiplayer features
+6. Figure out how to add cultivation elements into the idea
 
 Completed (16-Oct-2026):
 
@@ -14,6 +13,8 @@ Completed (16-Oct-2026):
 2. Implemented energy counter into character
 3. Implemented time stamp is saves
 4. Implemented resume button
+5. Fixed a problem where the field can still be interacted with from the pause menu
+6. Reviewed code and fixed some bad practices
 
 Completed (15-Oct-2026):
 

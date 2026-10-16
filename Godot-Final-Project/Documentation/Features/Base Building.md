@@ -1,15 +1,23 @@
 # Base Attributes
 
-General map attributes
-- Size - Dimensions of the map
+## General Map Attributes
+
+Should apply to any map even those that are not claimed by any faction.
+
+- Size - Dimensions of the map (always a square)
 - Danger - Difficulty of enemies that spawn on the map 
 - Type - Field, forest, mountain, cave, beach, ocean, etc...
 
-Base Attributes
+## Base Attributes
+
+Attributes that apply to maps claimed by a faction.
+
+- Faction - The faction they belong to
 - Fertility/Max Fertility - How many crops can grow
 - Population/Max Population - How many people can live here
 
 # Advanced Base Functions
+
 ## Production Queuing
 
 - User can queue production at any production station
@@ -44,6 +52,3 @@ Base Attributes
 
 # Residents, Livestock
 
-# Humiliation
-
-# Slave/Master

@@ -18,4 +18,4 @@ func take_turn() -> void:
 	character.consume_energy()
 	# 3. Animate 1 tile step
 	character.set_path(PackedVector2Array([Vector2(character.grid_pos), Vector2(target_tile)]))
-	character._continue_path()
+	character.continue_path()

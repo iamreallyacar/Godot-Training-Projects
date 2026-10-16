@@ -11,9 +11,10 @@ var astar: AStarGrid2D
 func _ready() -> void:
 	# Set up pathfinding algorithm
 	_setup_astar()
-	# Adds character to the turn manager list of actors
+	# Adds characters to the turn manager list of actors
 	turn_manager.register_character(character)
 	turn_manager.register_character(npc)
+	# Don't remember what this does
 	character.step_completed.connect(_on_character_step_completed)
 	# If pending save data is not empty
 	if not SaveManager.pending_save_data.is_empty():
@@ -26,8 +27,10 @@ func _ready() -> void:
 func _setup_astar() -> void:
 	# Creates a new pathfinding grid in memory
 	astar = AStarGrid2D.new()
+	# Get boundaries of the map
+	var bounds: Rect2i = tile_map.get_used_rect()
 	# Tells the pathfinder the problem size
-	astar.region = Rect2i(0, 0, 10, 10)
+	astar.region = bounds
 	# Restricts the movement to 4 directions (to be changed in the future)
 	astar.diagonal_mode = AStarGrid2D.DIAGONAL_MODE_NEVER
 	# Finalizes the grid
@@ -48,11 +51,12 @@ func _on_player_controller_move_requested(destination: Vector2i) -> void:
 	_take_step()
 
 func _take_step() -> void:
+	# If character doesn't have path
 	if not character.has_path():
 		return
 	
 	# Advance ticks until character has 100 energy
-	if not character.can_act():
+	while not character.can_act():
 		var starting_ticks = turn_manager.total_ticks
 		var ready_characters = turn_manager.advance_ticks_until_ready()
 		var ticks_passed = turn_manager.total_ticks - starting_ticks
@@ -69,7 +73,7 @@ func _take_step() -> void:
 	character.consume_energy()
 	
 	# Animate 1 tile step
-	character._continue_path()
+	character.continue_path()
 
 
 # Called whenever the character finishes moving 1 tile
@@ -84,7 +88,6 @@ func _on_pause_menu_save_requested() -> void:
 	# Dictionary holding all save data
 	var save_data = character.save()
 	
-	# Determines save file name
 	# Determines save file name
 	var file_name = SaveManager.current_save_file
 	if file_name.is_empty():

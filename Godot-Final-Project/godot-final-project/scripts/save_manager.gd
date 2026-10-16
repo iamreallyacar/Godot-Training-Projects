@@ -19,19 +19,11 @@ func _ensure_save_directory_exists() -> void:
 func get_save_files() -> Array[String]:
 	_ensure_save_directory_exists()
 	var files: Array[String] = []
-	var dir = DirAccess.open(SAVE_DIR)
-	if dir:
-		dir.list_dir_begin()
-		var file_name = dir.get_next()
-		# Appends all the file names to files
-		while file_name != "":
-			if not dir.current_is_dir() and file_name.ends_with(".json"):
-				files.append(file_name)
-			file_name = dir.get_next()
-		dir.list_dir_end()
+	for file_name in DirAccess.get_files_at(SAVE_DIR):
+		if file_name.ends_with(".json"):
+			files.append(file_name)
 	files.sort()
 	return files
-
 
 # Saves Game
 func save_game(file_name: String, data: Dictionary) -> bool:

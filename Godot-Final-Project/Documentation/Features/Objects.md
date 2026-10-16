@@ -1,5 +1,4 @@
-
-## Object Types
+# Object Types
 
 - Utilities
 	- Production stations

@@ -35,7 +35,7 @@ Others
 
 ## Skills
 
-- Production Skills
+- Production Skills: For player character affects item quality at the production stations and learnable recipes
 	- Crafting
 	- Carpentry
 	- Stonework

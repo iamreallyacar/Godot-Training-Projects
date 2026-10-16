@@ -7,11 +7,6 @@
 	- Skill goals
 	- Stat goals
 
-What's the role of an NPC? Why should players hire them?
-Common problem: NPC only giving passive bonuses is boring
-What do players do with NPC they want to replace?
-How many NPC can a player hire at once? 
-
 Recruited NPCs can be put into:
 - Party
 	- Max 8 per team
