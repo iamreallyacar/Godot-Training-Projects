@@ -51,3 +51,11 @@
 
 - All types of cultivation manual feeds the same cultivation stat but grant different element affinity
 - All types of breakthrough manual boosts all stats differently at each stage
+
+## Arcade Game Modes
+
+Problems from other games
+Elin: basketball game is repetitive and boring, slot machine is mainly just save scumming, blackjack well...it's blackjack (acceptable)
+
+Ideas:
+- Plumber match, spawn a plumber. See how long you can keep the plumber on your head. Getting hit causes the plumber to drop a few tiles away in a random direction. Evasion counts as not being hit so...I guess a evasion accuracy match?
