@@ -2,20 +2,27 @@ extends Node2D
 
 @onready var tile_map: TileMapLayer = $TileMapLayer
 @onready var character: Character = $Character
+@onready var npc: Character = $NPC
 @onready var turn_manager: TurnManager = $TurnManager
 
 var astar: AStarGrid2D
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	# Set up pathfinding algorithm
 	_setup_astar()
+	# Adds character to the turn manager list of actors
 	turn_manager.register_character(character)
+	turn_manager.register_character(npc)
 	character.step_completed.connect(_on_character_step_completed)
+	# If pending save data is not empty
 	if not SaveManager.pending_save_data.is_empty():
+		# load save data
 		character.load_data(SaveManager.pending_save_data)
+		# Clear pending save data
 		SaveManager.pending_save_data = {}
 
-
+# Sets up the pathfinding algorithm
 func _setup_astar() -> void:
 	# Creates a new pathfinding grid in memory
 	astar = AStarGrid2D.new()
@@ -29,6 +36,7 @@ func _setup_astar() -> void:
 
 # When Player Controller calls move requested
 func _on_player_controller_move_requested(destination: Vector2i) -> void:
+	# If character is already moving
 	if character.is_moving:
 		return
 	
@@ -43,18 +51,26 @@ func _take_step() -> void:
 	if not character.has_path():
 		return
 	
-	# 1. Advance ticks until character has 100 energy
+	# Advance ticks until character has 100 energy
 	if not character.can_act():
 		var starting_ticks = turn_manager.total_ticks
-		turn_manager.advance_ticks_until_ready()
+		var ready_characters = turn_manager.advance_ticks_until_ready()
 		var ticks_passed = turn_manager.total_ticks - starting_ticks
 		print("[TurnManager] Step turn: Ticked %d times. Total ticks: %d" % [ticks_passed, turn_manager.total_ticks])
+		
+		# Let any other ready characters (like NPCs) take their turn!
+		for actor in ready_characters:
+			if actor != character:
+				var npc_ctrl = actor.get_node_or_null("NPCController")
+				if npc_ctrl:
+					npc_ctrl.take_turn()
 	
-	# 2. Consume 100 energy for this single step
+	# Consume 100 energy for this single step
 	character.consume_energy()
 	
-	# 3. Animate 1 tile step
+	# Animate 1 tile step
 	character._continue_path()
+
 
 # Called whenever the character finishes moving 1 tile
 func _on_character_step_completed() -> void:

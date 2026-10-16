@@ -1,13 +1,14 @@
 extends Node2D
 class_name Character
 
+# Signal that announces that the character has moved a step
 signal step_completed
 
 @export var tile_map: TileMapLayer
 @export var species: SpeciesResource
 @export var character_class: ClassResource
+@export var grid_pos: Vector2i = Vector2i(0, 0)
 
-var grid_pos: Vector2i = Vector2i(0, 0)
 var current_stats: Dictionary = {}
 
 const ACTION_ENERGY_THRESHOLD: float = 100.0
@@ -32,7 +33,7 @@ func _calculate_stats() -> void:
 		for stat in character_class.stat_modifiers:
 			current_stats[stat] = current_stats.get(stat, 0) + character_class.stat_modifiers[stat]
 
-# Returns character's speed
+# Returns character's speed, or 100.0 if undefined
 func get_speed() -> float:
 	return float(current_stats.get("speed", 100.0))
 
@@ -46,8 +47,10 @@ func gain_tick_energy() -> void:
 
 # Consume energy for performing action
 func consume_energy(amount: float = ACTION_ENERGY_THRESHOLD) -> void:
+	# Max prevents negative energy
 	current_energy = max(0.0, current_energy - amount)
 
+# Aligns character with tiles
 func snap_to_tile(new_pos: Vector2i) -> void:
 	grid_pos = new_pos
 	position = tile_map.map_to_local(grid_pos)
@@ -79,9 +82,11 @@ func _continue_path() -> void:
 	tween.tween_callback(func():
 		grid_pos = next_tile
 		is_moving = false
+		# Announce that the character has moved a step
 		step_completed.emit()
 	)
 
+# Save function for character
 func save() -> Dictionary:
 	return {
 		"grid_x": grid_pos.x,
@@ -89,6 +94,7 @@ func save() -> Dictionary:
 		"current_energy": current_energy,
 	}
 
+# Load function for character
 func load_data(data: Dictionary) -> void:
 	snap_to_tile(
 		Vector2i(

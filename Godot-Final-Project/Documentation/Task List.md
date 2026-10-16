@@ -12,6 +12,8 @@ Completed (16-Oct-2026):
 
 1. Added camera to player
 2. Implemented energy counter into character
+3. Implemented time stamp is saves
+4. Implemented resume button
 
 Completed (15-Oct-2026):
 

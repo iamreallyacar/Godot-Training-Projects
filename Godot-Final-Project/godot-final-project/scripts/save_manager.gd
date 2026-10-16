@@ -37,6 +37,11 @@ func get_save_files() -> Array[String]:
 func save_game(file_name: String, data: Dictionary) -> bool:
 	_ensure_save_directory_exists()
 	var full_path = SAVE_DIR + file_name
+
+	# Save timestamp
+	data["last_saved_time"] = int(Time.get_unix_time_from_system())
+	data["last_saved_display"] = Time.get_datetime_string_from_system(false, true)
+	
 	var file = FileAccess.open(full_path, FileAccess.WRITE)
 	if not file:
 		push_error("Failed to write save file: " + full_path)
@@ -78,3 +83,41 @@ func get_next_save_file_name() -> String:
 			if number_part.is_valid_int():
 				max_index = max(max_index, int(number_part))
 	return "save_%d.json" % (max_index + 1)
+
+# Reads the saved timestamp for a file without altering current_save_file
+func get_save_time(file_name: String) -> float:
+	var full_path = SAVE_DIR + file_name
+	if not FileAccess.file_exists(full_path):
+		return -1.0
+	
+	var file = FileAccess.open(full_path, FileAccess.READ)
+	if not file:
+		return -1.0
+	
+	var json_string = file.get_as_text()
+	file.close()
+	
+	var parsed = JSON.parse_string(json_string)
+	if parsed is Dictionary and parsed.has("last_saved_time"):
+		return float(parsed["last_saved_time"])
+	
+	# Fallback for older saves created before last_saved_time existed:
+	return float(FileAccess.get_modified_time(full_path))
+
+
+# Returns the file name of the most recently saved game, or "" if no saves exist
+func get_latest_save_file() -> String:
+	var files: Array[String] = get_save_files()
+	if files.is_empty():
+		return ""
+	
+	var latest_file: String = ""
+	var latest_time: float = -1.0
+	
+	for file_name in files:
+		var save_time = get_save_time(file_name)
+		if save_time > latest_time:
+			latest_time = save_time
+			latest_file = file_name
+			
+	return latest_file

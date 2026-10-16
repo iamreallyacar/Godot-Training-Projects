@@ -50,8 +50,11 @@ Tabs
 - Tooltip
 - Logs
 - Hotbar
+	- 10 hotbar slots
 - Inventory
+	- 50 inventory slots
 - Equipment Slots
+	- Depends on species
 - Pause menu button (partial)
 
 # World Map Screen (not implemented)

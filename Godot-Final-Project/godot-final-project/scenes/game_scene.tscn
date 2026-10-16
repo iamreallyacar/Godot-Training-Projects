@@ -8,6 +8,7 @@
 [ext_resource type="Script" uid="uid://dd0o7hc3dgyyh" path="res://resources/class_resource.gd" id="6_b5spy"]
 [ext_resource type="PackedScene" uid="uid://c1bvxhnq1wbrg" path="res://scenes/controllers/player_controller.tscn" id="7_kk2rg"]
 [ext_resource type="Script" uid="uid://f30fc3tej61e" path="res://scripts/turn_manager.gd" id="8_b5spy"]
+[ext_resource type="Script" uid="uid://ba0ihkswy86ct" path="res://scripts/npc_controller.gd" id="9_utbpp"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_mlf6e"]
 texture = ExtResource("1_mlf6e")
@@ -23,6 +24,14 @@ script = ExtResource("5_kk2rg")
 metadata/_custom_type_script = "uid://bcmxt5tuvjpms"
 
 [sub_resource type="Resource" id="Resource_bw6k5"]
+script = ExtResource("6_b5spy")
+metadata/_custom_type_script = "uid://dd0o7hc3dgyyh"
+
+[sub_resource type="Resource" id="Resource_2nc0e"]
+script = ExtResource("5_kk2rg")
+metadata/_custom_type_script = "uid://bcmxt5tuvjpms"
+
+[sub_resource type="Resource" id="Resource_xv5nm"]
 script = ExtResource("6_b5spy")
 metadata/_custom_type_script = "uid://dd0o7hc3dgyyh"
 
@@ -48,6 +57,20 @@ tile_map = NodePath("../../TileMapLayer")
 [node name="TurnManager" type="Node" parent="." unique_id=2062060203]
 script = ExtResource("8_b5spy")
 
+[node name="NPC" parent="." unique_id=138370598 node_paths=PackedStringArray("tile_map") instance=ExtResource("4_rurhu")]
+tile_map = NodePath("../TileMapLayer")
+species = SubResource("Resource_2nc0e")
+character_class = SubResource("Resource_xv5nm")
+grid_pos = Vector2i(5, 5)
+
+[node name="ColorRect" parent="NPC" index="0" unique_id=1911160464]
+color = Color(1, 0, 0, 1)
+
+[node name="NPCController" type="Node" parent="NPC" unique_id=404562284]
+script = ExtResource("9_utbpp")
+
 [connection signal="load_requested" from="PauseMenu" to="." method="_on_pause_menu_load_requested"]
 [connection signal="save_requested" from="PauseMenu" to="." method="_on_pause_menu_save_requested"]
 [connection signal="move_requested" from="Character/PlayerController" to="." method="_on_player_controller_move_requested"]
+
+[editable path="NPC"]

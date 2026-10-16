@@ -64,6 +64,7 @@ layout_mode = 1
 
 [connection signal="pressed" from="CenterContainer/ButtonGroup/NewGameButton" to="." method="_on_new_game_button_pressed"]
 [connection signal="pressed" from="CenterContainer/ButtonGroup/LoadGameButton" to="." method="_on_load_game_button_pressed"]
+[connection signal="pressed" from="CenterContainer/ButtonGroup/ResumeButton" to="." method="_on_resume_button_pressed"]
 [connection signal="pressed" from="CenterContainer/ButtonGroup/QuitButton" to="." method="_on_quit_button_pressed"]
 [connection signal="back_requested" from="SaveLoadMenu" to="." method="_on_save_load_menu_back_requested"]
 [connection signal="save_file_selected" from="SaveLoadMenu" to="." method="_on_save_load_menu_save_file_selected"]
