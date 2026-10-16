@@ -1,4 +1,0 @@
-[gd_scene format=3 uid="uid://d2vmulkucbdv0"]
-
-[node name="CarTimer" type="Timer" unique_id=704644812]
-autostart = true
