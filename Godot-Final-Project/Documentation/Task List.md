@@ -1,12 +1,17 @@
 To-do:
 
-1. Document project architecture
-2. Code review and documentation
-3. Expand on features
-4. Create requirements based on features.md
+1. Create requirements list
+2. Expand on features
+3. Document project architecture
+4. Code review and documentation
 5. Figure out art development pipeline
 6. Figure out how to test multiplayer features
 7. Figure out how to add cultivation elements into the idea
+
+Completed (16-Oct-2026):
+
+1. Added camera to player
+2. Implemented energy counter into character
 
 Completed (15-Oct-2026):
 

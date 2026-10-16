@@ -7,6 +7,7 @@
 [ext_resource type="Script" uid="uid://bcmxt5tuvjpms" path="res://resources/species_resource.gd" id="5_kk2rg"]
 [ext_resource type="Script" uid="uid://dd0o7hc3dgyyh" path="res://resources/class_resource.gd" id="6_b5spy"]
 [ext_resource type="PackedScene" uid="uid://c1bvxhnq1wbrg" path="res://scenes/controllers/player_controller.tscn" id="7_kk2rg"]
+[ext_resource type="Script" uid="uid://f30fc3tej61e" path="res://scripts/turn_manager.gd" id="8_b5spy"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_mlf6e"]
 texture = ExtResource("1_mlf6e")
@@ -41,6 +42,11 @@ character_class = SubResource("Resource_bw6k5")
 
 [node name="PlayerController" parent="Character" unique_id=1409059536 node_paths=PackedStringArray("tile_map") instance=ExtResource("7_kk2rg")]
 tile_map = NodePath("../../TileMapLayer")
+
+[node name="Camera2D" type="Camera2D" parent="Character" unique_id=616286903]
+
+[node name="TurnManager" type="Node" parent="." unique_id=2062060203]
+script = ExtResource("8_b5spy")
 
 [connection signal="load_requested" from="PauseMenu" to="." method="_on_pause_menu_load_requested"]
 [connection signal="save_requested" from="PauseMenu" to="." method="_on_pause_menu_save_requested"]

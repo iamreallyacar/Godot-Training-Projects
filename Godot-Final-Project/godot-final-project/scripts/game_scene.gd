@@ -2,12 +2,15 @@ extends Node2D
 
 @onready var tile_map: TileMapLayer = $TileMapLayer
 @onready var character: Character = $Character
+@onready var turn_manager: TurnManager = $TurnManager
 
 var astar: AStarGrid2D
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	_setup_astar()
+	turn_manager.register_character(character)
+	character.step_completed.connect(_on_character_step_completed)
 	if not SaveManager.pending_save_data.is_empty():
 		character.load_data(SaveManager.pending_save_data)
 		SaveManager.pending_save_data = {}
@@ -26,10 +29,38 @@ func _setup_astar() -> void:
 
 # When Player Controller calls move requested
 func _on_player_controller_move_requested(destination: Vector2i) -> void:
-	# Passes destination vector to astar to get path
+	if character.is_moving:
+		return
+	
+	# Calculate path and store it on character
 	var path = astar.get_id_path(character.grid_pos, destination)
-	# Set the path for the character
 	character.set_path(path)
+	
+	# Start the first step
+	_take_step()
+
+func _take_step() -> void:
+	if not character.has_path():
+		return
+	
+	# 1. Advance ticks until character has 100 energy
+	if not character.can_act():
+		var starting_ticks = turn_manager.total_ticks
+		turn_manager.advance_ticks_until_ready()
+		var ticks_passed = turn_manager.total_ticks - starting_ticks
+		print("[TurnManager] Step turn: Ticked %d times. Total ticks: %d" % [ticks_passed, turn_manager.total_ticks])
+	
+	# 2. Consume 100 energy for this single step
+	character.consume_energy()
+	
+	# 3. Animate 1 tile step
+	character._continue_path()
+
+# Called whenever the character finishes moving 1 tile
+func _on_character_step_completed() -> void:
+	# If there are still tiles left in the path, take the next step!
+	if character.has_path():
+		_take_step()
 
 
 # Called by pause menu to request saving

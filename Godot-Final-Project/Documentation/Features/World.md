@@ -26,3 +26,9 @@ turns per hour is proportional to speed
 Since 100 speed is 100 turns per hour, 200 speed should be 200 turns per hour.
 
 Set a separate global clock that accumulates energy at 100 speed. An hour passes every time it consumes 100 turns.
+
+# Dungeons
+
+- Static Dungeons
+- Randomly Generated Dungeons
+- Dungeon reset mechanics: ?

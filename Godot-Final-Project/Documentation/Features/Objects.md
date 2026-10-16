@@ -1,0 +1,34 @@
+
+## Object Types
+
+- Utilities
+	- Production stations
+		- Crafting station
+		- Carpentry station
+		- Stonework station
+		- Blacksmith station
+		- Cooking station
+	- Storage Containers
+		- Chest
+	- Home Management Utilities
+		- Home Management Board
+- Building components - Walls, doors, ladders
+	- Wall
+	- Door
+	- Ladder
+- Tools
+	- Axe
+	- Pickaxe
+	- Shovel
+- Equipments
+	- Sword
+	- Shield
+	- Helmet
+	- Chest plate
+	- Leggings
+	- Boots
+	- Necklace
+	- Ring
+	- Cape
+- Currency
+	- Moni
