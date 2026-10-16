@@ -1,55 +1,3 @@
-# Design and Naming Review Proposals
-
-This document lists proposal-only notes based on the current project documentation and scripts.  
-No existing files were modified.
-
-## 1) Terminology Inconsistencies and Standardization Proposals
-
-### A. Character resource terminology
-- **Observed inconsistency:** `Documentation/Features/Characters, Player, NPC.md` uses `MP/Qi` and `Mana/Qi`.
-- **Proposal:** Pick one canonical term for the stat and one display alias rule.
-  - Suggested canonical internal stat: `qi`
-  - Suggested UI fallback: `Qi` (or `Mana` only for non-cultivation contexts)
-
-### B. NPC control terminology
-- **Observed inconsistency:** Documentation uses both `NPC` and `computer` (e.g., `Documentation/Features/World.md` turn example).
-- **Proposal:** Standardize to `NPC` for all non-player entities and reserve `AI` for behavior systems.
-
-### C. Item category naming
-- **Observed inconsistency:** `Documentation/Features/Objects.md` uses `Equipments` while other places use singular/plural forms differently.
-- **Proposal:** Use category names as singular concepts: `Equipment`, `Tool`, `Currency`, `Utility`.
-
-### D. Base/Settlement language
-- **Observed inconsistency:** Docs switch between `Base`, `Home`, and `claimed map` terms.
-- **Proposal:** Choose one top-level domain term (recommended: `Settlement`) and define:
-  - `Settlement` = player-owned/claimed map
-  - `Map` = any world map instance
-  - `Base Building` = construction subsystem within Settlement
-
-### E. Character Class wording
-- **Observed inconsistency:** Uses `Class` in docs and `character_class` in code.
-- **Proposal:** Keep external term `Class`, but standardize internal code names to `character_class`/`class_resource` to avoid ambiguity.
-
-## 2) Under-defined / Contradictory Features and Proposals
-
-### A. Title screen feature status mismatch
-- **Observed contradiction:** `Documentation/Features/User Interface.md` says Load/Resume are not functional, but `godot-final-project/scripts/title_screen.gd` implements both.
-- **Proposal:** Update documentation status labels to match current behavior and add a “Known Limitations” subsection (e.g., what data is currently loaded).
-
-### B. Save/load scope mismatch
-- **Observed contradiction:** UI docs mention player-position-only behavior; code currently stores position + energy + timestamps (`character.gd`, `save_manager.gd`).
-- **Proposal:** Define a versioned save schema roadmap:
-  1. Core actor state
-  2. World state
-  3. NPC and system state
-  4. Compatibility/migration rules
-
-### C. Turn-order tie-break logic unclear
-- **Observed issue:** `Documentation/Features/World.md` specifies player-priority tie-breaks; `turn_manager.gd` sorts only by energy.
-- **Proposal:** Define deterministic tie-break rules in one source of truth:
-  - priority group (player-controlled > allied NPC > hostile NPC)
-  - then speed
-  - then stable registration order or seeded random
 
 ### D. NPC AI implementation path undecided
 - **Observed issue:** `Documentation/Features/NPC AI.md` lists options 1/2/3 with no acceptance criteria.
@@ -98,8 +46,26 @@ No existing files were modified.
 
 ---
 
-## Suggested Next Documentation Follow-ups
+Scope/tone boundary gaps
 
-1. Add a short `Terminology Glossary` file under `Documentation/`.
-2. Add a `Feature Status Matrix` (`Planned`, `Partial`, `Implemented`, `Deferred`).
-3. Add a `Naming Conventions` section for GDScript variables/functions/resources.
+/home/runner/work/Godot-Training-Projects/Godot-Training-Projects/Documentation/Features/Base Building.md:41-46
+Multiplayer intent vs implementation gap
+
+/home/runner/work/Godot-Training-Projects/Godot-Training-Projects/Documentation/Project Overview.md:23-25
+/home/runner/work/Godot-Training-Projects/Godot-Training-Projects/godot-final-project/scripts/game_scene.gd:4-6,87-112
+game_scene.gd naming clarity
+
+/home/runner/work/Godot-Training-Projects/Godot-Training-Projects/godot-final-project/scripts/game_scene.gd:4,5,8,53,61
+npc_controller.gd naming clarity
+
+/home/runner/work/Godot-Training-Projects/Godot-Training-Projects/godot-final-project/scripts/npc_controller.gd:6,13,14
+save_manager.gd naming clarity
+
+/home/runner/work/Godot-Training-Projects/Godot-Training-Projects/godot-final-project/scripts/save_manager.gd:21,29,60,74
+save_load_menu.gd / pause_menu.gd naming clarity
+
+/home/runner/work/Godot-Training-Projects/Godot-Training-Projects/godot-final-project/scripts/pause_menu.gd:7
+/home/runner/work/Godot-Training-Projects/Godot-Training-Projects/godot-final-project/scripts/save_load_menu.gd:50,58
+Comment clarity cleanup
+
+/home/runner/work/Godot-Training-Projects/Godot-Training-Projects/godot-final-project/scripts/game_scene.gd:17

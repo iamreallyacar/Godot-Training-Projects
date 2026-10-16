@@ -1,6 +1,6 @@
 # Object Types
 
-- Utilities
+- Utility
 	- Production stations
 		- Crafting station
 		- Carpentry station
@@ -9,17 +9,17 @@
 		- Cooking station
 	- Storage Containers
 		- Chest
-	- Home Management Utilities
-		- Home Management Board
+	- Settlement Management Utilities
+		- Settlement Management Board
 - Building components - Walls, doors, ladders
 	- Wall
 	- Door
 	- Ladder
-- Tools
+- Tool
 	- Axe
 	- Pickaxe
 	- Shovel
-- Equipments
+- Equipment
 	- Sword
 	- Shield
 	- Helmet

@@ -1,7 +1,7 @@
 # Player, NPC, Character
 
-- A player is an instance of a character controlled by the player
-- An NPC is an instance of a character controlled by the computer
+- Player is an instance of a character
+- NPC is an instance of a character
 - Characters have a species and class resource
 
 # Character
@@ -10,7 +10,7 @@
 
 Combat Stats
 - HP, Max HP - Health
-- MP/Qi, Max MP/Qi - Mana/Qi
+- Qi, Max Qi - Qi
 - Atk - Affects physical damage
 - Def - Affects physical defence
 - Acc - Accuracy
@@ -97,7 +97,7 @@ Others
 - Humble - Defeating others inflicts less humiliation on them, being defeated results in receiving less humiliation
 - Brat - Defeating others inflicts more humiliation on them, being defeated results in receiving more humiliation
 
-## Species
+## Character Species
 
 - Humanoid
 	- Human
@@ -114,11 +114,11 @@ Others
 	- Starting stats
 	- Appearance options
 
-## Class
+## Character Class
 
 - Farmer
 
-- Class affects
+- Character Class affects
 	- Starting stats
 	- Starting skills
 	- Starting traits

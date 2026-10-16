@@ -1,4 +1,10 @@
-# Base Attributes
+# Terminology
+
+  - Settlement = player-owned/claimed map
+  - Map = any world map instance
+  - Base Building = construction subsystem within Settlement
+
+# Settlement Attributes
 
 ## General Map Attributes
 
@@ -8,7 +14,7 @@ Should apply to any map even those that are not claimed by any faction.
 - Danger - Difficulty of enemies that spawn on the map 
 - Type - Field, forest, mountain, cave, beach, ocean, etc...
 
-## Base Attributes
+## Settlement Attributes
 
 Attributes that apply to maps claimed by a faction.
 
@@ -16,7 +22,7 @@ Attributes that apply to maps claimed by a faction.
 - Fertility/Max Fertility - How many crops can grow
 - Population/Max Population - How many people can live here
 
-# Advanced Base Functions
+# Advanced Settlement Functions
 
 ## Production Queuing
 
