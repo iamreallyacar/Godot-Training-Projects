@@ -19,28 +19,30 @@ func register_character(character: Character) -> void:
 func unregister_character(character: Character) -> void:
 	characters.erase(character)
 
-# Returns a list of characters ready to act
+# Returns a list of characters ready to act, sorted deterministically
 func get_ready_characters() -> Array[Character]:
 	var ready_list: Array[Character] = []
-	# Adds character from the acting list if they are ready
 	for character in characters:
 		if character.can_act():
 			ready_list.append(character)
 	
-	# Sorts the list by highest to lowest energy
+	# Deterministic sort:
+	# 1. Players take priority over NPCs
+	# 2. Ties within the same group preserve stable registration order
 	ready_list.sort_custom(func(a: Character, b: Character) -> bool:
-		if a.current_energy != b.current_energy:
-			return a.current_energy > b.current_energy
-		return false
+		if a.is_player != b.is_player:
+			return a.is_player # true (player) comes before false (NPC)
+		return characters.find(a) < characters.find(b)
 	)
 	return ready_list
 
 # Advances time by 1 tick
 func advance_single_tick() -> void:
-	total_ticks += 1
 	# Gives every character 1 tick worth of energy
 	for character in characters:
 		character.gain_tick_energy()
+	
+	total_ticks += 1
 	# Announce that a tick has passed
 	tick_advanced.emit(total_ticks)
 

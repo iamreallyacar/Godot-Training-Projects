@@ -59,3 +59,11 @@ Elin: basketball game is repetitive and boring, slot machine is mainly just save
 
 Ideas:
 - Plumber match, spawn a plumber. See how long you can keep the plumber on your head. Getting hit causes the plumber to drop a few tiles away in a random direction. Evasion counts as not being hit so...I guess a evasion accuracy match?
+
+# Others
+
+- Action permissions are unified for most land
+- Building and breaking is allowed everywhere
+- Copulation with the player character requires the player to play a taiko drum game, percentage of perfect/good/bad/miss determines the conceiving success rate and affinity changes. Copulation always results in an egg of:
+	- Either race
+	- Some sort of combined stats, trait, class?

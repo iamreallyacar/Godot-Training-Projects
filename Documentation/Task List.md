@@ -7,6 +7,10 @@ To-do:
 5. Figure out how to test multiplayer features
 6. Figure out how to add cultivation elements into the idea
 
+Completed (17-Oct-2026):
+
+1. Improved turn handling to prepare for multiplayer implementation
+
 Completed (16-Oct-2026):
 
 1. Added camera to player

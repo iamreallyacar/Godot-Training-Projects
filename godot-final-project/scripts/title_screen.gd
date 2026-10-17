@@ -1,7 +1,7 @@
 extends Control
 
 @onready var center_container: CenterContainer = $CenterContainer
-@onready var save_load_menu: Control = $SaveLoadMenu
+@onready var save_load_menu: SaveLoadMenu = $SaveLoadMenu
 @onready var resume_button: Button = $CenterContainer/ButtonGroup/ResumeButton
 
 func _ready() -> void:

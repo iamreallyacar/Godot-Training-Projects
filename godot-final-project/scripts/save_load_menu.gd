@@ -1,4 +1,5 @@
 extends Control
+class_name SaveLoadMenu
 
 signal save_file_selected(file_name: String)
 signal back_requested
