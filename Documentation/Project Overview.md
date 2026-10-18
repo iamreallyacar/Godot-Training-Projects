@@ -31,11 +31,9 @@ A hobby project heavily inspired by Elin and Amazing Cultivation Simulator. It b
 
 ## Documentation
 
-- `Features/`: what the player experiences, written as checkbox requirements. Plain bullets are rules or notes, `- [ ]` is a requirement, `- [x]` is implemented
-- `Implementation/`: how it is built, for the developer. Same files as `Features/`; each file links to its counterpart on the first line
-- [[Inbox]]: dump new ideas here
+- `Features/`: what the player experiences, written as plain bullets. A bullet ending in `?` is an open question to answer; once answered, rewrite it as a statement
+- `Implementation/`: how it is built, for the developer, with checkboxes for what is built (`- [x]`) and what is left (`- [ ]`). Same files as `Features/`; each file links to its counterpart on the first line
 - [[Task List]]: to-do and completed work
 - [[Checking Instructions]]: code and documentation quality checks
-- `Guides/`: step-by-step build guides
 
-Both folders have one file per category: Characters, Controls, Cultivation, Minigames, Multiplayer, NPC AI, Objects, Relationships, Save and Load, Settlement, User Interface and World. A new idea goes in the `Features/` file for its category. Once it is being built, how it works goes in the matching `Implementation/` file.
+Both folders have one file per category: Characters, Controls, Cultivation, Minigames, Multiplayer, NPC AI, Objects, Quests, Relationships, Save and Load, Settlement, User Interface and World. A new idea goes straight into the `Features/` file for its category. Once it is being built, how it works goes in the matching `Implementation/` file.

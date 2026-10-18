@@ -2,8 +2,6 @@
 
 Files: `scripts/characters/controllers/player_controller.gd`, `scripts/game/actions.gd`, `scripts/game/game_scene.gd` ("Action Pipeline" and "Pathfinding & Collision Checks" sections)
 
-The step-by-step build of this is in [[Guides/Step 1 - Action Pipeline]].
-
 # Movement
 
 ## From click to action

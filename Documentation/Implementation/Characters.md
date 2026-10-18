@@ -20,7 +20,7 @@ Files: `scenes/characters/character.tscn`, `scripts/characters/character.gd`, `r
 - [x] The Game Scene keeps `entities` (entity ID to Character) and `players` (player ID to Character), and `next_entity_id`
 - [x] `spawn_character(data, entity_id)` builds a character from saved-character-style data, registers it, and gives it controls
 - [x] `despawn_character(entity_id)` removes it from every lookup table before freeing it
-- The reasoning behind two ID types is in [[Guides/Step 1 - Action Pipeline]]. Peer IDs are covered in [[Implementation/Multiplayer]].
+- Why two ID types: a node reference can't be sent over the network or saved, so entities are identified by number. `entity_id` names a thing in the world; `player_id` names a person, so it can outlive a connection. Peer IDs are covered in [[Implementation/Multiplayer]].
 
 ## Teams
 
