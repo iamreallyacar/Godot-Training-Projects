@@ -12,11 +12,17 @@
 - NPCs get some other advantage, so recruiting allies is worthwhile
 
 - Can a player ever take direct control of an NPC (for example a party member), or are NPCs always controlled by AI?
+	- Being able to control another character like say with a possession spell seems like a fun mechanic but realistically it's definitely not a priority. However, if a player recruits an npc as a party member, the npc will change their behaviour to follow the player around and not wander off. That doesn't count as take direct control though but more of changing behaviour
 - Does a player control only one character, or can they control a whole party?
+	- Players only control their own character but they can definitely bring a party along, party members will still act automatically though, but follow the player around
 - What does "progression" cover: levels, exp, trait points, cultivation, skills, or all of them?
+	- Progression can happen in many ways, cultivation level should improve base stat potential permanently which makes levelling up attributes faster, characters can gain exp by performing actions and levelling up should give some trait points but I haven't decided what trait points should be used for yet, skills improve just by using them, attributes levels up by using skills that has related attribute or by eating food with related attribute
 - What advantage do NPCs get over players? Faster growth, higher potential, unique abilities, free labour, something else?
+	- Since NPC doesn't have the free will and intelligence like the player to actively move throughout the map, collect resources, and strategize, they aren't very useful on their own. I want NPCs to have some form of advantage to incentize players to recruit them. I want to give the player the freedom to use any skill they want so keeping skills locked behind npcs is a no go. Perhaps every npc can spawn with an attribute that gives the whole team a buff when recruited as a party member, like a +10% defence. NPCs should also not have any penalty for dying because it'll be really annoying for the player since they can't control their NPCs fully
 - What happens when a player character is defeated? Permanent death, respawn, losing items, being captured?
+	- I want to make death something that's easy to recover from but also not so lenient that the players just don't try to avoid it. Losing an items would be very luck base and unfair, e.g. some player losing a stack of block vs losing their main weapon. I want to make it so death gives a +1 humiliation as a start. Every time the player dies, the penalty increases so slightly. The maximum should be -5 of a random stat point (one of those that are the easier ones to increase). So that dying isn't worth it but not so punishing that the players will drop the game.
 - NPC death and respawning is described in [[Features/NPC AI#NPC Types]]. What about the player's slaves, pets and party members when they die?
+	- Party members, slaves, and pet are automatically considered as part of one of the player's settlements npc, whichever the user currently sets as their home. So all of them will respawn after a week if they die, or they should be able to immediately respawn in some way like visiting some sort of healer in a town
 
 # Teams
 
@@ -26,7 +32,9 @@
 - Name colours: allies green, enemies red, neutrals white
 
 - Can a character change teams? For example a recruited NPC, a tamed monster, or a slave.
+	- Currently, there is no plan to allow players to attack their own team member. However, attacking a neutral enemy should make it hostile. In the future, maybe if the user attacks a friendly npc, maybe they'll get angry and surrounding npcs will temporarily become hostile until the player dies or exits the map and long enough pass (maybe this is something that will reset at the start of the week together with some other mechanics)
 - Is a party member on the Player team or the Friendly team? Does it matter?
+	- Party members will be on the friendly team. It doesn't matter all that much because they have the same relationship with each other. I categorized them like that for organisation purposes.
 - Do Friendly characters fight Hostiles on their own, even when the player isn't involved?
 - Do Neutrals fight back when attacked? Do they become Hostile, and what does that do to karma?
 - Can the player attack Friendlies and Neutrals? What are the consequences?
