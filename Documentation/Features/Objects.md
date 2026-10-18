@@ -1,33 +1,45 @@
-# Object Types
+# Production Stations
 
-- Utility
-	- Production stations
-		- Crafting station
-		- Carpentry station
-		- Stonework station
-		- Blacksmith station
-		- Cooking station
-	- Storage Containers
-		- Chest
-	- Settlement Management Utilities
-		- Settlement Management Board
-- Building components - Walls, doors, ladders
-	- Wall
-	- Door
-	- Ladder
-- Tool
-	- Axe
-	- Pickaxe
-	- Shovel
-- Equipment
-	- Sword
-	- Shield
-	- Helmet
-	- Chest plate
-	- Leggings
-	- Boots
-	- Necklace
-	- Ring
-	- Cape
-- Currency
-	- Moni
+Used by production skills and the [[Settlement#Production Queue|production queue]].
+
+- [ ] Crafting station
+- [ ] Carpentry station
+- [ ] Stonework station
+- [ ] Blacksmith station
+- [ ] Cooking station
+
+# Storage
+
+- [ ] Chest
+
+# Settlement Management
+
+- [ ] Settlement Management Board
+
+# Building Parts
+
+- [ ] Wall
+- [ ] Door
+- [ ] Ladder (see [[Settlement#Ladders]])
+
+# Tools
+
+- [ ] Axe
+- [ ] Pickaxe
+- [ ] Shovel
+
+# Equipment
+
+- [ ] Sword
+- [ ] Shield
+- [ ] Helmet
+- [ ] Chest plate
+- [ ] Leggings
+- [ ] Boots
+- [ ] Necklace
+- [ ] Ring
+- [ ] Cape
+
+# Currency
+
+- [ ] Moni

@@ -1,4 +1,4 @@
-- The files in this project should only be edited by the user, unless instructed by the user otherwise
-- For learning purposes, default to making suggestions in the chat or in a newly created file, and avoid directly editing files.
-- Always give the user step by step instructions, explaining what the purpose of each step each, and how it affects the project
-- For context, you should execute commands to read the files within the user's project
+- The files in this project should only be edited by the user, unless instructed otherwise
+- Default to making suggestions in the chat or in a newly created file, unless instructed otherwise
+- Give the user step by step instructions, explaining what the purpose of each step is, and why it is being done
+- For context, you may execute commands to read the files within the user's project

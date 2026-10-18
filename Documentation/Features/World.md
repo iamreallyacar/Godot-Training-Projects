@@ -1,37 +1,47 @@
-# Turn Handling and Speed
+# Turn System
 
-Example:
-Speed: 100 - player 1
-Energy Generation: 1.00 energy per tick
-Speed: 200 - player 2
-Energy Generation: 2.00 energy per tick
-Speed: 200 - NPC 1
-Energy Generation: 2.00 energy per tick
-Threshold: 100 energy for action
-Loop:
-	- Game ticks
-	- List of all entities in scene with 100 or above energy
-	- Organize entities from high energy to low energy
-	- Organize by priority rules:
-		1. Players: player 1 -> player 2
-		2. NPCs: NPC 1 -> NPC...
-	- Pass turn in order to all entities in the list
+Every character builds up energy each tick and acts when it reaches 100. Time only moves forward when a player acts, which is what makes multiplayer possible.
 
-Game ticks to 50, player 2 and NPC 1 are on the list. Player 2 and NPC 1 are tied in terms of energy. Player 2 takes precedence and acts first. Player 2's energy is reduced to 0. NPC 1 acts. NPC 1 energy is reduced to 0.
+- [x] Each tick, a character gains Speed / 100 energy (Speed 100 gives 1, Speed 200 gives 2)
+- [x] A character can act once it has 100 energy
+- [x] Acting uses up the 100 energy
+- [x] Ticks only advance while a player has an action to perform
+- [x] A player with no action waits a turn while others act
+- [x] When several characters are ready at once, players go before NPCs
+- [x] Within players or NPCs, the order is fixed (player 1 before player 2, NPC 1 before NPC 2)
+- [x] Every character has a unique entity ID, and all player actions go through one entry point
+- [x] New characters start with full energy and can act right away
+- [x] NPCs that become ready as the player finishes moving still take their turn before time stops
+- [x] Ticking stops with an error if nobody becomes ready after 5,000 ticks (e.g. every character has 0 Speed)
+- [ ] Multiplayer
+- Energy is capped at 100, so every ready character has the same energy. Sorting by energy isn't needed.
 
-Game ticks to 100, player 1, player 2, and NPC 1 are all tied. Player 1 takes precedence, acts, and reset energy to 0. Player 2 acts and reset energy to 0. NPC 1 acts and reset energy to 0.
+## Example
 
-# World and Time
+Player 1 has Speed 100. Player 2 and NPC 1 have Speed 200.
 
-In Elin, the world time is always scaled to the player so having more speed won't let you do more things in a day but I want to change that. In Elin roughly 100 player turns makes up 1 hour. 24 hours takes 2,400 player turns.
+- Tick 50: Player 2 and NPC 1 reach 100 energy. Player 2 acts first because players go before NPCs, then NPC 1. Both drop to 0.
+- Tick 100: all three are ready. Player 1 acts, then Player 2, then NPC 1.
 
-turns per hour is proportional to speed
-Since 100 speed is 100 turns per hour, 200 speed should be 200 turns per hour.
+# World Clock
 
-Set a separate global clock that accumulates energy at 100 speed. An hour passes every time it consumes 100 turns.
+In Elin, time follows the player, so being faster doesn't let you do more in a day. Here, time runs on its own clock, so faster characters get more turns per hour.
+
+- [ ] A global clock gains energy as if it had Speed 100
+- [ ] One hour passes every 100 clock turns (a day is 2,400 clock turns)
+- [ ] A Speed 100 character gets 100 turns per hour; a Speed 200 character gets 200
+
+# Maps
+
+A map is any area of the world. A map claimed by a faction is a [[Settlement]].
+
+- [x] Straight square tile grid instead of isometric, so WASD and arrow keys feel natural
+- [ ] Size: maps are always square
+- [ ] Danger: how strong the enemies that spawn there are
+- [ ] Type: field, forest, mountain, cave, beach, ocean, etc.
 
 # Dungeons
 
-- Static Dungeons
-- Randomly Generated Dungeons
-- Dungeon reset mechanics: ?
+- [ ] Fixed dungeons
+- [ ] Randomly generated dungeons
+- How and when do dungeons reset?
