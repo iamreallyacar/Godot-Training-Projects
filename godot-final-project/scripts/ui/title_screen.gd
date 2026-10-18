@@ -3,6 +3,7 @@ extends Control
 @onready var center_container: CenterContainer = $CenterContainer
 @onready var save_load_menu: SaveLoadMenu = $SaveLoadMenu
 @onready var resume_button: Button = $CenterContainer/ButtonGroup/ResumeButton
+@onready var host_check_box: CheckBox = $CenterContainer/ButtonGroup/HostCheckBox
 @onready var address_input: LineEdit = $CenterContainer/ButtonGroup/AddressInput
 
 # ==============================================================================
@@ -29,7 +30,15 @@ func _start_new_game() -> void:
 	SaveManager.pending_save_data = {}
 	# Assign a brand new save file name for this playthrough
 	SaveManager.current_save_file = SaveManager.get_next_save_file_name()
-	# Changes scene to Game Scene
+	_enter_game()
+
+
+# Enters the Game Scene, hosting first if "Let others join" is ticked
+func _enter_game() -> void:
+	if host_check_box.button_pressed and Network.host_game() != OK:
+		push_warning("[Network] Couldn't host. Is another game already using the port?")
+		return
+
 	get_tree().change_scene_to_file("res://scenes/game/game_scene.tscn")
 
 
@@ -46,15 +55,6 @@ func _on_new_game_button_pressed() -> void:
 func _on_load_game_button_pressed() -> void:
 	center_container.visible = false
 	save_load_menu.open()
-
-
-# Starts a fresh playthrough that other players can join
-func _on_host_game_button_pressed() -> void:
-	if Network.host_game() != OK:
-		push_warning("[Network] Couldn't host. Is another game already using the port?")
-		return
-
-	_start_new_game()
 
 
 # Starts connecting to a host. The Game Scene finishes joining once connected
@@ -80,7 +80,7 @@ func _on_resume_button_pressed() -> void:
 	var save_data = SaveManager.load_game(latest_file)
 	if not save_data.is_empty():
 		SaveManager.pending_save_data = save_data
-		get_tree().change_scene_to_file("res://scenes/game/game_scene.tscn")
+		_enter_game()
 
 
 # Quits the game
@@ -93,7 +93,7 @@ func _on_save_load_menu_save_file_selected(file_name: String) -> void:
 	var save_data = SaveManager.load_game(file_name)
 	if not save_data.is_empty():
 		SaveManager.pending_save_data = save_data
-		get_tree().change_scene_to_file("res://scenes/game/game_scene.tscn")
+		_enter_game()
 
 
 # Returns to the title buttons

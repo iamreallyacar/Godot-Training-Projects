@@ -46,3 +46,12 @@ func get_player_id(peer_id: int) -> String:
 	if peer_id == 1:
 		return HOST_PLAYER_ID
 	return "peer_%d" % peer_id
+
+
+# Turns a player ID back into a network peer ID, or 0 if it isn't a connected player
+func get_peer_id(player_id: String) -> int:
+	if player_id == HOST_PLAYER_ID:
+		return 1
+	if player_id.begins_with("peer_"):
+		return int(player_id.trim_prefix("peer_"))
+	return 0

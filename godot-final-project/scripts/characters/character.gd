@@ -33,6 +33,9 @@ var is_player: bool:
 var current_stats: Dictionary = {}
 var current_energy: float = ACTION_ENERGY_THRESHOLD
 
+# Items this character carries
+var inventory: Inventory = Inventory.new()
+
 # Tiles left to walk, in order
 var path: Array[Vector2i] = []
 
@@ -184,6 +187,7 @@ func save() -> Dictionary:
 		"grid_x": grid_pos.x,
 		"grid_y": grid_pos.y,
 		"current_energy": current_energy,
+		"inventory": inventory.save(),
 	}
 
 
@@ -204,3 +208,6 @@ func load_data(data: Dictionary) -> void:
 	# Where it is and how ready it is to act (new characters start with full energy)
 	snap_to_tile(Vector2i(int(data.get("grid_x", 0)), int(data.get("grid_y", 0))))
 	current_energy = float(data.get("current_energy", ACTION_ENERGY_THRESHOLD))
+
+	# What it carries
+	inventory.load_data(data.get("inventory", []))

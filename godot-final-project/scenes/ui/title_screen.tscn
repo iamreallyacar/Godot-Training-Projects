@@ -43,10 +43,9 @@ custom_minimum_size = Vector2(300, 50)
 layout_mode = 2
 text = "Load Game"
 
-[node name="HostGameButton" type="Button" parent="CenterContainer/ButtonGroup" unique_id=190318542]
-custom_minimum_size = Vector2(300, 50)
+[node name="HostCheckBox" type="CheckBox" parent="CenterContainer/ButtonGroup" unique_id=1511138873]
 layout_mode = 2
-text = "Host Game"
+text = "Let others join"
 
 [node name="AddressInput" type="LineEdit" parent="CenterContainer/ButtonGroup" unique_id=1724012421]
 layout_mode = 2
@@ -78,7 +77,6 @@ layout_mode = 1
 
 [connection signal="pressed" from="CenterContainer/ButtonGroup/NewGameButton" to="." method="_on_new_game_button_pressed"]
 [connection signal="pressed" from="CenterContainer/ButtonGroup/LoadGameButton" to="." method="_on_load_game_button_pressed"]
-[connection signal="pressed" from="CenterContainer/ButtonGroup/HostGameButton" to="." method="_on_host_game_button_pressed"]
 [connection signal="pressed" from="CenterContainer/ButtonGroup/JoinGameButton" to="." method="_on_join_game_button_pressed"]
 [connection signal="pressed" from="CenterContainer/ButtonGroup/ResumeButton" to="." method="_on_resume_button_pressed"]
 [connection signal="pressed" from="CenterContainer/ButtonGroup/QuitButton" to="." method="_on_quit_button_pressed"]

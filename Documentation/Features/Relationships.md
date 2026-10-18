@@ -9,20 +9,16 @@
 - Each NPC has an affinity towards the player, with no upper or lower limit
 - Only NPCs have affinity.
 
-- What raises and lowers affinity: gifts, talking, fighting together, quests, time?
-- Are there named stages (stranger, friend, close friend, lover) and what does each unlock?
-- Why no limit, and does it have diminishing returns? What stops a player from farming it?
-- What does high affinity give: recruitment, discounts, mating, the ability to manage a pet's items?
-- Does affinity fade over time?
+- What raises and lowers affinity: gifts, talking, fighting together, quests, time? Does it fade?
+- Are there named stages (stranger, friend, close friend, lover), and what does each unlock: recruitment, discounts, mating, managing a pet's items?
+- With no limit, what stops a player from farming affinity (diminishing returns)?
 
 # Karma
 
 - Karma from -100 to 100
 
-- What changes karma: killing, stealing, helping, slavery, quests?
-- What does karma affect: prices, quests, how NPCs treat you, cultivation, hostile spawns?
-- Does karma belong to the player only, or also NPCs?
-- Does it return to zero over time?
+- What changes karma: killing, stealing, helping, slavery, attacking a Neutral (see [[Features/Characters#Teams]]), quests?
+- What does karma affect: prices, quests, how NPCs treat you, cultivation, hostile spawns? Does it return to zero over time?
 
 # Humiliation
 
@@ -30,12 +26,11 @@
 - Drops by 1 every week
 - +20 when defeated in combat after challenging an NPC
 
+- Dying also adds "humiliation" in [[Features/Characters#Death]]. Is it this same meter?
 - Whose humiliation is this: the player's, NPCs', or both?
-- How does the player challenge an NPC, and what are the stakes? Is the fight to the death, to defeat, or to first blood?
-- What does the winner get?
-- What happens at high humiliation: lower affinity, submission, becoming a slave?
-- Is losing 1 a week intended, since 20 humiliation then takes 20 weeks to fade?
-- What other things add humiliation besides losing a challenge?
+- How does the player challenge an NPC, what are the stakes (to death, to defeat, to first blood), and what does the winner get?
+- What happens at high humiliation: lower affinity, submission, becoming a slave? What else adds humiliation?
+- A drop of 1 a week means 20 humiliation takes 20 weeks to fade. Is that intended?
 
 # Personality
 
@@ -44,11 +39,9 @@ Personality affects dialogue and how much humiliation is given and received.
 - Humble: defeating others gives them less humiliation; being defeated gives you less
 - Brat: defeating others gives them more humiliation; being defeated gives you more
 
-- What other personalities are planned?
+- What other personalities are planned, and do they also affect job preferences, recruitment or combat behaviour?
 - Are they assigned randomly, fixed for unique NPCs, or chosen by the player at creation?
-- Do personalities affect job preferences, recruitment or combat behaviour?
-- How is dialogue presented: menus of choices, text lines? How many lines per personality?
-- Is dialogue unique for unique NPCs, or shared by personality?
+- How is dialogue presented: menus of choices, text lines? Is it unique for unique NPCs or shared by personality?
 
 # Memory of Defeat
 
@@ -58,36 +51,29 @@ Players only.
 - Each memory means 20% less damage dealt to that NPC and 20% more damage taken from them (100% at 5 memories)
 - Losing again with 5 memories makes the player that NPC's slave (see [[#Player Slave, NPC Master]])
 
-- What does "losing" mean in general: HP reaches 0, a knockout, a capture? Does the player die?
-- Is it only unique NPCs, or any NPC? Why players only?
+- Does "losing" mean dying, with the death penalty from [[Features/Characters#Death]], or a knockout that skips it?
 - At 5 memories the player deals 100% less damage (zero). Is that intended?
 - How are memories removed: revenge, time, items, never?
-- Is the memory per NPC, so another NPC adds its own memories?
-- What does the player experience when they notice a memory: a message, a visible icon?
 
 # Slaves, Pets and Party Members
 
 - Slaves and pets can both join the party
+- Party members, slaves and pets count as NPCs of the player's home settlement (see [[Features/Settlement#Home Settlement]])
 - Pets: the player needs high affinity to manage their equipped items
 - Slaves: the player can always manage their inventory and equipped items
 
-- How are these three defined: what makes an NPC a pet, a slave or a party member?
-- How does the player get a pet: taming, buying, born as offspring?
-- Can slaves rebel, escape or be freed? Can they be killed or sold?
-- What is the difference between a slave and a resident, and can a slave have a role?
-- Can pets be non-animal species? Do pets use the Animal equipment slots?
-- Is there any content that should be optional or toggled off in settings?
+- How are these three defined: what makes an NPC a pet, a slave or a party member? How does the player get a pet: taming, buying, born as offspring?
+- Can slaves rebel, escape, be freed, killed or sold? Can a slave have a role such as resident?
+- Is there content that should be optional or toggled off in settings?
 
 ## Player Slave, NPC Master
 
 - The master can freely take anything they need from the player's inventory
 - The player can buy their freedom for an amount the master sets
 
-- What can the player do while enslaved? Do they still control their character?
-- Does the master give orders, and is there a penalty for refusing?
+- What can the player do while enslaved? Do they still control their character, and does the master give orders with a penalty for refusing?
 - How long does it last, and what if the player can't afford their freedom?
-- Does the master keep following the player? What happens to the player's settlement?
-- In multiplayer, can other players help free them or are they stuck waiting?
+- Does the master keep following the player? What happens to the player's settlement meanwhile?
 
 ## NPC Slave, Player Master
 
@@ -95,9 +81,7 @@ Players only.
 - The player can freely manage an NPC slave's inventory
 
 - Are slaves only bought, or also gained by defeating NPCs?
-- Does slave affinity matter, and can slaves refuse orders?
-- Can a slave be given a role such as resident or party member?
-- Can the player free a slave? What do they get in return?
+- Can slaves refuse orders, and does their affinity matter?
 
 # Offspring
 
@@ -107,11 +91,7 @@ Players only.
 - The child is one of the parents' races
 - How are the child's stats, traits and class combined?
 
-- What does the NPC need before mating: affinity, a bed, a compatible species?
-- Does mating happen only with the player character, or can NPCs mate with each other?
-- If mating always produces an egg, what does the chance of conceiving mean?
-- How long does an egg take to hatch and the child to grow up?
-- What does the child become: a pet, an NPC resident, a playable heir after the player dies?
-- Can two players in multiplayer mate?
-- Does the taiko result also affect the child, or only conception and affinity?
+- What does the NPC need before mating: affinity, a bed, a compatible species? Can NPCs mate with each other?
+- If mating always produces an egg, what does the chance of conceiving mean? Does the taiko result also affect the child?
+- How long does an egg take to hatch and the child to grow up? What does the child become: a pet, an NPC resident, a playable heir after the player dies?
 - Is the mating shown, or does the game cut away?

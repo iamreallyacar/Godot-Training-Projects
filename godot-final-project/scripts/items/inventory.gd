@@ -1,0 +1,130 @@
+extends RefCounted
+class_name Inventory
+
+# Emitted whenever slots are added to, removed from or replaced
+signal changed
+
+const DEFAULT_SLOT_COUNT: int = 50
+
+# Each slot is {"item": path, "count": n}, or an empty Dictionary if it's empty
+var slots: Array[Dictionary] = []
+
+
+# Creates an inventory with the given number of empty slots
+func _init(slot_count: int = DEFAULT_SLOT_COUNT) -> void:
+	for i in slot_count:
+		slots.append({})
+
+
+# ==============================================================================
+# Adding & Removing
+# ==============================================================================
+
+# Adds items, topping up existing stacks first. Returns how many didn't fit
+func add_item(item_path: String, count: int) -> int:
+	if count <= 0:
+		return 0
+
+	var max_stack: int = _get_max_stack(item_path)
+	var remaining: int = count
+
+	# 1. Top up slots that already hold this item
+	for slot in slots:
+		if remaining <= 0:
+			break
+		if slot.get("item") == item_path:
+			var added: int = mini(remaining, max_stack - slot["count"])
+			slot["count"] += added
+			remaining -= added
+
+	# 2. Put the rest into empty slots
+	for slot in slots:
+		if remaining <= 0:
+			break
+		if slot.is_empty():
+			var added: int = mini(remaining, max_stack)
+			slot["item"] = item_path
+			slot["count"] = added
+			remaining -= added
+
+	if remaining < count:
+		changed.emit()
+	return remaining
+
+
+# Removes items if there are enough. Otherwise removes nothing and returns false
+func remove_item(item_path: String, count: int) -> bool:
+	if count <= 0 or count_item(item_path) < count:
+		return false
+
+	var remaining: int = count
+	for slot in slots:
+		if remaining <= 0:
+			break
+		if slot.get("item") == item_path:
+			var removed: int = mini(remaining, slot["count"])
+			slot["count"] -= removed
+			remaining -= removed
+
+			# A slot with nothing left becomes empty again
+			if slot["count"] <= 0:
+				slot.clear()
+
+	changed.emit()
+	return true
+
+
+# ==============================================================================
+# Queries
+# ==============================================================================
+
+# Returns how many of an item the inventory holds in total
+func count_item(item_path: String) -> int:
+	var total: int = 0
+	for slot in slots:
+		if slot.get("item") == item_path:
+			total += slot["count"]
+	return total
+
+
+# Returns how many of an item fit in one slot
+func _get_max_stack(item_path: String) -> int:
+	if not ResourceLoader.exists(item_path):
+		return 1
+
+	var item := load(item_path) as ItemResource
+	return item.max_stack if item else 1
+
+
+# ==============================================================================
+# Save & Load
+# ==============================================================================
+
+# Returns only the filled slots, for save files and network messages
+func save() -> Array:
+	var data: Array = []
+	for index in slots.size():
+		var slot: Dictionary = slots[index]
+		if not slot.is_empty():
+			data.append({"slot": index, "item": slot["item"], "count": slot["count"]})
+	return data
+
+
+# Replaces every slot with the saved data
+func load_data(data: Array) -> void:
+	# Empty every slot first
+	for slot in slots:
+		slot.clear()
+
+	# Fill the saved slots, skipping any that are out of range or empty
+	for entry in data:
+		var index: int = int(entry.get("slot", -1))
+		var item_path: String = str(entry.get("item", ""))
+		var count: int = int(entry.get("count", 0))
+		if index < 0 or index >= slots.size() or item_path.is_empty() or count <= 0:
+			continue
+
+		slots[index]["item"] = item_path
+		slots[index]["count"] = count
+
+	changed.emit()

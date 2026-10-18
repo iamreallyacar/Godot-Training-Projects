@@ -16,16 +16,12 @@
 - Everything can be done with the mouse alone
 - Optional keyboard shortcuts
 
-- Does the character stop walking when a hostile comes into view, or keep going?
-- Can the player cancel a walk halfway? How, since clicking your own tile does nothing?
-- Is walking always one click, or is there also a one-step-at-a-time mode with the keyboard?
-- Which keys do you want: WASD, arrow keys, both? Is one key press one tile, and does holding repeat?
-- Why only the left mouse button? What would the right button have been used for, and how are context actions (talk, inspect, use) reached instead?
-- What does clicking an NPC, an enemy, an item or an object do? Walk next to it, interact, attack?
-- Do you want controller or touch support, or is it keyboard and mouse only?
-- How is the camera controlled beyond following the player: zoom, free look, edge scroll?
-- How fast should walking look? Can the player speed it up or slow it down?
+- Does the character stop walking when a hostile comes into view? Can the player cancel a walk halfway, given that clicking your own tile does nothing?
+- Which keyboard shortcuts do you want: WASD, arrow keys, both? Is one key press one tile?
+- With only the left mouse button, how are context actions (talk, inspect, use, trade) reached: a default action per target, or a menu after clicking?
+- What does clicking an NPC, an enemy, an item or an object do: walk next to it, interact, attack?
 - Is there a way to travel to a far away spot you've already visited, like auto-travel?
+- Is the game keyboard and mouse only, or do you want controller or touch support one day?
 
 # Combat
 
@@ -33,6 +29,7 @@ Combat is automatic: once a target is chosen, the character fights on its own us
 
 - Auto combat
 - The target the player clicked is always attacked first, then the targeting preference takes over
+- Party members act automatically in fights while they follow the player (see [[Features/Characters#Player & NPC]])
 - Targeting preference
 	- Lowest HP
 	- Lowest HP percentage
@@ -47,16 +44,8 @@ Combat is automatic: once a target is chosen, the character fights on its own us
 	- Adaptive: melee when close, ranged when far
 	- Spell: always use spells
 
-- How does the player start a fight: clicking an enemy, pressing a key, walking into it?
 - Does the fight stop when the target dies, or does the character keep going until no enemy is left?
-- Can the player take over at any moment and do a single manual attack or move?
-- What interrupts auto combat: low HP, a new enemy appearing, the player clicking elsewhere?
-- Does auto combat have a "flee when HP is below X%" option?
-- Can it use consumables automatically, such as drinking a potion below a certain HP?
-- Where are the preferences set: one global setting, per character, per party member, per fight?
-- Do party members use their own preferences? Can the player give them orders like focus fire or hold position?
-- What are "close" and "far" for the Adaptive preference? Is there a distance number?
-- For the Spell preference, which spell is cast? Is there a spell list or a priority order the player sets?
-- Do ranged attacks need line of sight, ammunition or a ranged weapon?
-- In multiplayer, a long automatic fight takes many turns. Do the other players watch it happen, and can they act in between?
-- Is there a real-time element anywhere in combat, or is it entirely turn based?
+- Can the player take over at any moment for a single manual attack or move? What interrupts auto combat: low HP, a new enemy appearing, the player clicking elsewhere?
+- Does auto combat have safety options, such as flee below X% HP or drink a potion automatically?
+- Where are the preferences set: one global setting, per character, per fight? Do party members use their own, and can the player give them orders such as focus fire or hold position?
+- For the Spell preference, which spell is cast: is there a spell list or a priority order the player sets?

@@ -27,6 +27,10 @@ const NEW_PLAYER_CHARACTER: Dictionary = {
 	"team": Character.Team.PLAYER,
 	"grid_x": 0,
 	"grid_y": 0,
+	"inventory": [
+		{"slot": 0, "item": "res://data/items/wood.tres", "count": 10},
+		{"slot": 1, "item": "res://data/items/sword.tres", "count": 1},
+	],
 }
 
 # Pathfinding grid matching the tile map
@@ -77,6 +81,9 @@ func _start_as_host() -> void:
 	if not SaveManager.pending_save_data.is_empty():
 		is_loaded = _apply_save_data(SaveManager.pending_save_data)
 		SaveManager.pending_save_data = {}
+		# A refused save must not be overwritten by the new world, so save to a new file instead
+		if not is_loaded:
+			SaveManager.current_save_file = ""
 
 	if not is_loaded:
 		_spawn_starting_characters()
@@ -136,6 +143,8 @@ func spawn_character(data: Dictionary, entity_id: int = -1) -> Character:
 
 	# Tell every client to create the same character
 	if multiplayer.is_server():
+		# Send inventory changes to the player who owns it
+		character.inventory.changed.connect(_on_character_inventory_changed.bind(character))
 		_client_spawn_character.rpc(character.save(), character.entity_id)
 
 	return character
@@ -539,6 +548,14 @@ func _client_move_character(entity_id: int, tile: Vector2i) -> void:
 		character.move_to_tile(tile)
 
 
+# Client: replaces a character's inventory with the host's copy
+@rpc("authority", "call_remote", "reliable")
+func _client_receive_inventory(entity_id: int, inventory_data: Array) -> void:
+	var character: Character = entities.get(entity_id)
+	if character:
+		character.inventory.load_data(inventory_data)
+
+
 # ==============================================================================
 # Signal Callbacks
 # ==============================================================================
@@ -550,6 +567,17 @@ func _on_player_controller_action_requested(action: Dictionary) -> void:
 		submit_action(Network.local_player_id, action)
 	else:
 		_host_receive_action.rpc_id(1, action)
+
+
+# Host: sends a player's changed inventory to that player
+func _on_character_inventory_changed(character: Character) -> void:
+	if not character.is_player:
+		return
+	# The host's own inventory is already up to date, and offline players can't receive it
+	var peer_id: int = Network.get_peer_id(character.player_id)
+	if peer_id == 0 or peer_id == multiplayer.get_unique_id():
+		return
+	_client_receive_inventory.rpc_id(peer_id, character.entity_id, character.inventory.save())
 
 
 # Triggered when PauseMenu requests saving the current game state
@@ -571,12 +599,15 @@ func _on_pause_menu_load_requested(file_name: String) -> void:
 	if not multiplayer.is_server():
 		return
 	
+	var previous_save_file: String = SaveManager.current_save_file
 	var save_data = SaveManager.load_game(file_name)
 	if save_data.is_empty():
 		print("Failed to load save file: ", file_name)
 		return
 
 	if not _apply_save_data(save_data):
+		# Keep saving to the file this world came from, not the refused one
+		SaveManager.current_save_file = previous_save_file
 		return
 	_match_characters_to_joined_players()
 
@@ -599,3 +630,16 @@ func _on_peer_disconnected(peer_id: int) -> void:
 func _return_to_title() -> void:
 	Network.leave_game()
 	get_tree().change_scene_to_file("res://scenes/ui/title_screen.tscn")
+
+
+# TEMPORARY: F1 gives every player 95 wood, F2 takes 3 away (host only)
+func _unhandled_input(event: InputEvent) -> void:
+	if not multiplayer.is_server():
+		return
+	if event is InputEventKey and event.pressed and not event.echo:
+		for character in players.values():
+			if event.keycode == KEY_F1:
+				print(character.player_id, " leftover: ", character.inventory.add_item("res://data/items/wood.tres", 95))
+			elif event.keycode == KEY_F2:
+				print(character.player_id, " removed: ", character.inventory.remove_item("res://data/items/wood.tres", 3))
+			print(character.player_id, " inventory: ", character.inventory.save())

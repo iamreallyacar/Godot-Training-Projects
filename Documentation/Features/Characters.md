@@ -8,21 +8,30 @@
 - NPCs are Characters controlled by an npc
 - Each Character has a species and class
 - Stats are the species' base stats plus the class's modifiers
-- Players and NPCs share the same progression system
-- NPCs get some other advantage, so recruiting allies is worthwhile
+- Players and NPCs share the same progression system (see [[#Progression]])
+- A player only controls their own character, never an NPC
+	- Taking over another character, for example with a possession spell, would be fun but is not a priority
+- A player can bring a party along. A recruited NPC changes its behaviour to follow the player instead of wandering off, but still acts automatically
+- NPCs on their own aren't very useful: they lack the free will and intelligence to roam the map, collect resources and strategise, so they need an advantage that makes recruiting them worthwhile
+- Skills are never locked behind NPCs; the player can use any skill they want
+- Idea: every NPC spawns with a trait that buffs the whole team while it is a party member, such as +10% defence
+- NPCs suffer no penalty for dying, because the player can't fully control them
 
-- Can a player ever take direct control of an NPC (for example a party member), or are NPCs always controlled by AI?
-	- Being able to control another character like say with a possession spell seems like a fun mechanic but realistically it's definitely not a priority. However, if a player recruits an npc as a party member, the npc will change their behaviour to follow the player around and not wander off. That doesn't count as take direct control though but more of changing behaviour
-- Does a player control only one character, or can they control a whole party?
-	- Players only control their own character but they can definitely bring a party along, party members will still act automatically though, but follow the player around
-- What does "progression" cover: levels, exp, trait points, cultivation, skills, or all of them?
-	- Progression can happen in many ways, cultivation level should improve base stat potential permanently which makes levelling up attributes faster, characters can gain exp by performing actions and levelling up should give some trait points but I haven't decided what trait points should be used for yet, skills improve just by using them, attributes levels up by using skills that has related attribute or by eating food with related attribute
-- What advantage do NPCs get over players? Faster growth, higher potential, unique abilities, free labour, something else?
-	- Since NPC doesn't have the free will and intelligence like the player to actively move throughout the map, collect resources, and strategize, they aren't very useful on their own. I want NPCs to have some form of advantage to incentize players to recruit them. I want to give the player the freedom to use any skill they want so keeping skills locked behind npcs is a no go. Perhaps every npc can spawn with an attribute that gives the whole team a buff when recruited as a party member, like a +10% defence. NPCs should also not have any penalty for dying because it'll be really annoying for the player since they can't control their NPCs fully
-- What happens when a player character is defeated? Permanent death, respawn, losing items, being captured?
-	- I want to make death something that's easy to recover from but also not so lenient that the players just don't try to avoid it. Losing an items would be very luck base and unfair, e.g. some player losing a stack of block vs losing their main weapon. I want to make it so death gives a +1 humiliation as a start. Every time the player dies, the penalty increases so slightly. The maximum should be -5 of a random stat point (one of those that are the easier ones to increase). So that dying isn't worth it but not so punishing that the players will drop the game.
-- NPC death and respawning is described in [[Features/NPC AI#NPC Types]]. What about the player's slaves, pets and party members when they die?
-	- Party members, slaves, and pet are automatically considered as part of one of the player's settlements npc, whichever the user currently sets as their home. So all of them will respawn after a week if they die, or they should be able to immediately respawn in some way like visiting some sort of healer in a town
+- Do NPCs gain exp and levels while the player isn't with them (residents working, exploration teams), or only while in the party?
+- If the team-buff trait is the NPC's advantage, what happens to an NPC who is also strong in combat? Is the buff reason enough to bring a weak NPC along?
+
+## Death
+
+Death should be easy to recover from, but not so lenient that players stop trying to avoid it.
+
+- A defeated player never loses items, because that is luck-based and unfair (a stack of blocks versus a main weapon)
+- Dying gives +1 humiliation to start with, and the penalty grows slightly with every further death
+- The penalty is at most -5 on one random stat point, picked from the easier-to-increase stats
+- Party members, slaves and pets count as NPCs of the settlement the player has set as home (see [[Features/Settlement#Home Settlement]]). When they die they respawn after a week, or immediately when the player visits a healer in a town (see [[Features/NPC AI#NPC Types]])
+
+- Is this the same humiliation as in [[Features/Relationships#Humiliation]] (0 to 100, drops 1 per week), or a separate death counter? Does the stat penalty fade over time or last for good?
+- Where does a defeated player wake up: the home settlement, the nearest healer, where they fell? Does the fight carry on without them?
+- Does the penalty hit the stat's current level, its potential, or a temporary modifier?
 
 # Teams
 
@@ -30,16 +39,15 @@
 - Hostiles are enemies of Players and Friendlies; Neutrals are nobody's enemy
 - A character can't share a tile with an enemy, and Hostiles can't share tiles with each other
 - Name colours: allies green, enemies red, neutrals white
+- Party members are on the Friendly team. This is only for organisation, as they relate to the player the same way as the Player team
+- There is no plan to let players attack their own team members
+- Attacking a Neutral makes it Hostile
+- Future idea: attacking a Friendly NPC angers the NPCs around it, who turn Hostile temporarily. It lasts until the player dies, or leaves the map and enough time passes (it may reset at the start of the week together with other mechanics, see [[Features/World#Weekly Cycle]])
 
-- Can a character change teams? For example a recruited NPC, a tamed monster, or a slave.
-	- Currently, there is no plan to allow players to attack their own team member. However, attacking a neutral enemy should make it hostile. In the future, maybe if the user attacks a friendly npc, maybe they'll get angry and surrounding npcs will temporarily become hostile until the player dies or exits the map and long enough pass (maybe this is something that will reset at the start of the week together with some other mechanics)
-- Is a party member on the Player team or the Friendly team? Does it matter?
-	- Party members will be on the friendly team. It doesn't matter all that much because they have the same relationship with each other. I categorized them like that for organisation purposes.
-- Do Friendly characters fight Hostiles on their own, even when the player isn't involved?
-- Do Neutrals fight back when attacked? Do they become Hostile, and what does that do to karma?
-- Can the player attack Friendlies and Neutrals? What are the consequences?
-- Can Player and Friendly characters always share a tile, even when one is standing still? Why did you want that?
-- Can two Players hurt each other (friendly fire, PvP)?
+- Does attacking a Neutral cost karma? Does it matter whether the Neutral is an animal or a person?
+- Do Friendlies fight Hostiles on their own when the player isn't involved? Would you want to watch NPC-versus-monster fights in the world?
+- Which team are pets and slaves on, and which team is the player on while enslaved?
+- Player and Friendly characters can share a tile. Is that so a party of 8 can't block the player in a corridor?
 
 # Stats
 
@@ -57,16 +65,13 @@ Each stat does one thing (e.g. Atk only affects physical damage), unlike Elin wh
 - Mdf: magic defence
 - Spd: how often the character acts (see [[Features/World#Turn System|Turn System]])
 
-- What does "Potential" mean? Is it the maximum a stat can reach, and how does the current value grow towards it?
-- Why do only some stats have Potential (Max HP, Max Qi, Atk, Def) and others don't?
+- Potential: cultivation permanently raises it, and a higher potential makes that attribute level up faster
+
+- Is Potential a ceiling the stat grows towards, or a speed multiplier on levelling? Should Mag, Acc, Eva, Mdf and Spd have one too?
 - What is the damage formula in plain words: attack minus defence, a percentage reduction, something else?
-- How does hit chance work: Acc against Eva as a percentage? Is there a guaranteed minimum or maximum chance?
-- Are there critical hits? If so, which stat controls them?
+- How does hit chance work: Acc against Eva as a percentage, with a guaranteed minimum or maximum? Are there critical hits, and which stat controls them?
 - What is Qi spent on: spells, martial techniques, cultivation, all three?
-- How do Qi and Mag relate? Is Mag the strength of a spell and Qi the fuel for it?
-- Magic and cultivation may share Qi or use a separate mana resource (see [[Features/Cultivation#Magic and Cultivation]]). Which do you lean towards?
-- Is there a stat for range or reach, or is range decided by the weapon?
-- How does Spd scale: what are typical values for a weak NPC, an average player and a late-game cultivator? Is there a cap?
+- How do Qi and Mag relate: is Mag the strength of a spell and Qi the fuel for it?
 
 ## Survival
 
@@ -76,10 +81,7 @@ Each stat does one thing (e.g. Atk only affects physical damage), unlike Elin wh
 
 - What is stamina spent on: walking, fighting, working in the settlement, all of them? How does it recover?
 - What happens when hunger or sleep reaches the bad end: damage, penalties, death?
-- Do NPCs and livestock also need food and sleep? Do residents sleep in beds?
-- How do hunger and sleep relate to the world clock? How fast do they drain per hour?
-- Can the player skip time by sleeping or waiting? How?
-- Do cultivators need less food and sleep as they rise in tier?
+- Do you want survival to be a constant chore or a light pressure that mostly matters in the field?
 
 ## Progression
 
@@ -88,11 +90,18 @@ Each stat does one thing (e.g. Atk only affects physical damage), unlike Elin wh
 - Level
 - Trait points
 
-- Do levels exist alongside cultivation tiers, or does cultivation replace levels? How do the two relate?
-- How do stats grow: level-up points, use-based training like Elin, cultivation only, or a mix?
-- What do you earn exp from: fighting, skills, quests, all of them?
-- How are trait points earned and what are they spent on? Is this the Elin feat system?
-- Is there a level cap?
+Progression happens in several ways at once:
+
+- A higher cultivation level permanently raises base stat potential, which makes attributes level up faster
+- Characters gain exp by performing actions
+- Levelling up gives trait points; what they are used for is not decided yet
+- Skills improve by using them
+- Attributes level up by using skills that have a related attribute, or by eating food that has a related attribute
+
+- What could trait points buy: traits, stat points, skill slots, something else? Is this the Elin feat system?
+- Which actions give exp, and do all of them give the same? What stops a player from walking in circles or hitting a dummy forever?
+- If stats grow by use and cultivation, what does character Level do beyond handing out trait points? Is there a level cap?
+- Does stat levelling slow down as a stat gets higher? Where is the cap, if there is one?
 
 ## Element Affinity
 
@@ -102,10 +111,8 @@ Each stat does one thing (e.g. Atk only affects physical damage), unlike Elin wh
 - Metal
 - Wood
 
-- What does element affinity do outside of cultivation? Element damage, resistances, crafting bonuses?
+- What does element affinity do outside cultivation: element damage, resistances, crafting bonuses?
 - Does the classic cycle (water feeds wood, wood feeds fire, and so on) matter, or are the five elements independent?
-- Is affinity a number that grows, or a fixed talent a character is born with?
-- Can a character have more than one affinity? Can it be raised for any element?
 - Do enemies and items also have elements?
 
 ## Social
@@ -114,11 +121,12 @@ Affinity, Humiliation and Karma are described in [[Features/Relationships]].
 
 # Skills
 
+- Skills improve by using them
 - Skills should have an associated attribute. Raising level of skill should grant attribute some exp
+- Players can use any skill
 
-- By "attribute", do you mean the stats above? Which stat belongs to which skill?
-- How are skills levelled: use only, books, teachers? Is there a level cap?
-- Can a character know every skill, or are they limited by species, class or traits?
+- Which stat does each skill train (for example Mining to Atk)? Does a skill grant attribute exp on every use, or only when the skill levels up?
+- Is there a skill level cap, and how fast does levelling slow down?
 - Are there skills missing from the lists below, such as farming, fishing, swimming, magic or cultivation techniques?
 
 ## Production
@@ -135,11 +143,9 @@ For players, production skills raise item quality at production stations and unl
 - NPC in settlements can automatically use any recipe the user already has
 
 - What does the generic Crafting skill make that the others don't?
-- What do item quality levels look like: tiers with names, a number, stars?
+- What do item quality levels look like: tiers with names, a number, stars? What decides quality: skill, station, materials?
 - How are recipes learned: by skill level, from books, from NPCs, by experimenting?
-- "Any recipe the user already has": does this mean the player must personally learn a recipe before NPCs can use it?
 - Can an NPC's skill be higher than the player's? What stops the player from just hiring better crafters?
-- Is crafting instant, or does it take game time? Is there a minigame for any of them?
 
 ## Collection
 
@@ -155,12 +161,7 @@ For players, production skills raise item quality at production stations and unl
 - NPC can be assigned which type of collection skill to use
 
 - What is the difference between Mining and Digging? Is digging for dirt, sand and clay?
-- Does the player collect by walking to a resource and clicking it? What does that cost in turns?
 - Do the resources (trees, ore, bushes) grow back? How quickly?
-- Do tools like axes and pickaxes gate these skills, or only speed them up? (see [[Features/Objects#Tools]])
-- How long is an exploration trip, and does the player see anything of it, or only the results when the team returns?
-- Can exploration teams fail, get hurt or die?
-- Which maps can a team explore? Does danger or type of the map change what they bring back?
 
 ## Combat
 
@@ -175,11 +176,11 @@ For players, production skills raise item quality at production stations and unl
 
 - Traits that give fixed stat bonuses
 - Traits with unique effects
+- NPCs can spawn with a trait that buffs the whole team while they are party members
 
-- Where do traits come from: species, class, creation, trait points, events?
-- Are there negative traits? Can a trait be lost or swapped?
-- How many traits can one character have?
-- Can you give three or four example traits for each of the two kinds?
+- Where do traits come from: trait points, species, class, creation, events?
+- Can you give three or four example traits for each of the kinds above?
+- Are there negative traits? Is there a limit on how many a character can have, and can a trait be lost or swapped?
 
 # Status Effects
 
@@ -195,13 +196,9 @@ For players, production skills raise item quality at production stations and unl
 - All portraits share the same base proportions, such as face shape
 - Unique NPCs wear a unique accessory on both their sprite and portrait
 
-- Which parts are customisable: hair style, hair colour, skin tone, clothes, accessories, anything else?
-- Does equipped gear show on the sprite? On the portrait?
-- Where are portraits shown: character creation, dialogue, the character sheet, tooltips?
-- Does the portrait change with injuries, humiliation or emotion?
+- Does equipped gear show on the sprite? On the portrait? (This decides how much art every armour piece needs.)
 - How do non-humanoid species (animals, birds, insects) get portraits? The same rule?
-- If gender is chosen at creation, does it change anything besides appearance and dialogue?
-- Do characters age visibly?
+- Where are portraits shown: character creation, dialogue, the character sheet, tooltips?
 
 # Species
 
@@ -221,13 +218,11 @@ A species decides equipment slots, starting skills, starting stats and appearanc
 - Species give starting skills
 - Species decide appearance options
 
-- Which equipment slots does each species group get?
 - Which species can the player pick at creation? Only humanoids, or anything?
-- If a player plays a bird or an insect, how do they build, craft and carry things?
-- Do species have special abilities (flight, climbing, poison) or only stat differences?
-- Do species affect lifespan, diet or cultivation?
+- If a player plays a bird or an insect, how do they build, craft and carry things? Since skills are never locked, do they use tools at all?
+- Do species have special abilities (flight, climbing, poison, lifespan, diet) or only stat differences?
+- Which equipment slots does each species group get, and what is the gameplay difference between Animal, Bird, Insect and Arachnid besides the sprite?
 - Can hybrids exist? The offspring rules say the child is one of the parents' races. Is that final?
-- What is the difference between the species groups Animal, Bird, Insect and Arachnid in gameplay terms, besides the sprite?
 
 # Class
 
@@ -238,8 +233,6 @@ A class decides starting stats, skills and traits.
 - Classes give starting skills
 - Classes give starting traits
 
-- Does a class matter after the start, or is it only a starting package?
-- Can a character change class later?
-- Do NPCs have classes, and do they affect what jobs they are good at?
-- What other classes do you imagine besides Farmer?
+- Does a class matter after the start, or is it only a starting package? Can a character change class later?
+- What other classes do you imagine besides Farmer? Do NPCs have classes, and do they decide which jobs they are good at?
 - Is there overlap between class, traits and skills that should be cleaned up?

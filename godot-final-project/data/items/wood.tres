@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="ItemResource" format=3 uid="uid://ltvbqjro44va"]
+
+[ext_resource type="Script" uid="uid://cmhvo3jovqrut" path="res://resources/item_resource.gd" id="1_pkq13"]
+
+[resource]
+script = ExtResource("1_pkq13")
+display_name = "Wood"
+max_stack = 99
+metadata/_custom_type_script = "uid://cmhvo3jovqrut"

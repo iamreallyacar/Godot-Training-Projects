@@ -12,10 +12,8 @@
 - Settings opens the Graphics and Sound tabs of [[#Settings]]
 - Quit closes the game
 
-- Should hosting and joining be part of one Multiplayer screen with a name box and an address?
-- Does a joining player need a name or profile before connecting?
-- Is there a title or logo, background art and music planned?
 - Should New Game ask for settings first, such as difficulty or permadeath?
+- Should hosting and joining be part of one Multiplayer screen with a name box and an address?
 
 # Pause Menu
 
@@ -31,8 +29,6 @@
 - Quit closes the game
 
 - Should Quit go to the title screen first, with a separate quit to desktop?
-- Because the game is turn based, what does "pause" do to other players in multiplayer?
-- Should the pause menu show anything else: controls, help, a character sheet, the current save name?
 
 # Save List
 
@@ -42,10 +38,7 @@
 - Double-clicking or pressing Enter on a save loads it right away
 - Back returns to the previous buttons
 
-- What does each row show: file name, date, playtime, character name, location, a screenshot?
-- How are saves sorted: newest first, oldest first, by name?
-- Can saves be deleted or renamed here?
-- Should there be a confirmation before loading when there are unsaved changes?
+- What does each row show: file name, date, playtime, character name, location, a screenshot? Can saves be deleted or renamed here?
 
 # Settings
 
@@ -53,12 +46,9 @@
 - Graphics tab: applies to all saves
 - Sound tab: applies to all saves
 
-- What goes in the Game tab: difficulty, permadeath, multiplayer rules, anything else?
-- What goes in Graphics: resolution, fullscreen, UI scale?
-- What goes in Sound: master, music and effects volumes?
+- What goes in the Game tab: difficulty, permadeath, multiplayer rules, anything else? Can the host change it mid-game?
 - Is there a Controls tab for rebinding keys?
-- Is there a language option, and are other languages planned?
-- Are there accessibility options such as text size or colourblind mode?
+- Are there language and accessibility options (text size, colourblind mode) planned?
 
 # Character Creation
 
@@ -70,13 +60,8 @@
 - Appearance editor shows the portrait next to the sprite
 - Appearance parts: hair, clothes, accessory (see [[Features/Characters#Appearance]])
 
-- What choices exist for gender, and does it do more than change looks?
-- What does age do mechanically: stats, skills, lifespan?
+- Do gender and age change anything beyond looks and dialogue, such as stats, skills or lifespan?
 - Can the player pick traits, spend points or choose a background at creation?
-- Is there a randomise button?
-- In multiplayer, does every joining player go through character creation?
-- Can the creation choices be changed later, for example at a mirror or a barber?
-- Should the creation screen explain what each species and class gives?
 
 # Game Screen
 
@@ -89,15 +74,9 @@
 - Equipment slots, which depend on [[Features/Characters#Species|species]]
 - On-screen pause menu button as an alternative to Esc
 
-- What does the tooltip show for characters, items and tiles?
-- What goes in the message log, and can it be filtered (combat, trade, system)?
 - What goes on the hotbar: items, skills, spells, techniques? Is it triggered by keys 1 to 0 or clicks?
-- Is the inventory limited by 50 slots only, or also by weight?
-- Where are HP, Qi, stamina, hunger and sleep shown?
 - Is there a clock or date display, a minimap or a quest tracker?
-- Is there a party panel for other characters and a hotkey for the settlement board?
-- Are other characters' HP bars shown over their heads?
-- In multiplayer, how are other players' names and status shown?
+- How are a party of up to 8 and other players shown: a party panel, HP bars over heads? Is there a hotkey for the settlement board?
 
 # World Map Screen
 
@@ -105,8 +84,5 @@
 - Shows the world map
 - Pause menu button
 
-- What does the world map look like: a grid of maps, a graph of locations, a drawn overworld?
+- What does the world map look like: a grid of maps, a graph of locations, a drawn overworld? Does it show danger, type and ownership of each map?
 - Does picking a destination move instantly, or does the trip take time and have random events?
-- In multiplayer, does the whole party travel together, or can members split up?
-- Does the world map show danger, type and ownership of each map?
-- Can the player return to the previous map by walking back off the edge?
