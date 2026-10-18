@@ -21,10 +21,10 @@ Each stat does one thing (e.g. Atk only affects physical damage), unlike Elin wh
 
 ## Combat
 
-- [ ] HP / Max HP
-- [ ] Qi / Max Qi
-- [ ] Atk: physical damage
-- [ ] Def: physical defence
+- [ ] HP / Max HP / Max HP Potential
+- [ ] Qi / Max Qi / Max Qi Potential
+- [ ] Atk / Atk Potential: physical damage
+- [ ] Def / Def Potential: physical defence
 - [ ] Acc: accuracy
 - [ ] Eva: evasion
 - [ ] Mag: magic damage
@@ -59,6 +59,8 @@ Affinity, Humiliation and Karma are described in [[Relationships]].
 
 # Skills
 
+- Skills should have an associated attribute. Raising level of skill should grant attribute some exp
+
 ## Production
 
 For players, production skills raise item quality at production stations and unlock recipes.
@@ -69,13 +71,21 @@ For players, production skills raise item quality at production stations and unl
 - [ ] Blacksmithing
 - [ ] Cooking
 
+- Production skills affect the quality of items NPC crafts when player assigns them to production queue in settlement
+- NPC in settlements can automatically use any recipe the user already has
+
 ## Collection
 
 - [ ] Foraging
 - [ ] Chopping
 - [ ] Mining
 - [ ] Digging
+
 - How NPCs might use these is in [[NPC AI#Work]].
+- NPCs part of exploration team can exit the players settlement in a group, enter maps, and collect resource.
+- They don't actually walk to the resource and get them but every day they spend doing exploration should feed them skill exp.
+- Skill exp should also improve the quality and quantity of items they bring back
+- NPC can be assigned which type of collection skill to use
 
 ## Combat
 

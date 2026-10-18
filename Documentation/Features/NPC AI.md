@@ -26,6 +26,5 @@ A recruited NPC can be given one role.
 
 # Work
 
-- Could NPCs use their collection skills to forage plants, chop trees, mine stone and ore, or dig dirt, then bring it to a storage chest?
 - How does an NPC choose between different jobs?
 - Should NPCs ask for better equipment on their own?
