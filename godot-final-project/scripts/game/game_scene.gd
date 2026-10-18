@@ -1,27 +1,50 @@
 extends Node2D
 
 # Save version. Increase when save format changes
-const SAVE_VERSION: int = 4
+const SAVE_VERSION: int = 5
 # Seconds to pause after each step, so movement can be followed by eye
 const STEP_DELAY: float = 0.1
 
-# Scenes used to build characters at runtime
+# Scenes used to build entities at runtime
 const CHARACTER_SCENE: PackedScene = preload("res://scenes/characters/character.tscn")
 const PLAYER_CONTROLLER_SCENE: PackedScene = preload("res://scenes/characters/controllers/player_controller.tscn")
+const GROUND_ITEM_SCENE: PackedScene = preload("res://scenes/items/ground_item.tscn")
 
-# The characters a new game starts with, written like saved character data
-const STARTING_CHARACTERS: Array[Dictionary] = [
+# The scene to build for each kind of entity
+const ENTITY_SCENES: Dictionary = {
+	"character": CHARACTER_SCENE,
+	"ground_item": GROUND_ITEM_SCENE,
+}
+
+# The entities a new world starts with, written like saved entity data
+const STARTING_ENTITIES: Array[Dictionary] = [
 	{
+		"kind": "character",
 		"species": "res://data/species/placeholder_species.tres",
 		"class": "res://data/classes/placeholder_class.tres",
 		"team": Character.Team.HOSTILE,
 		"grid_x": 5,
 		"grid_y": 5,
 	},
+	{
+		"kind": "ground_item",
+		"item": "res://data/items/wood.tres",
+		"count": 5,
+		"grid_x": 3,
+		"grid_y": 2,
+	},
+	{
+		"kind": "ground_item",
+		"item": "res://data/items/sword.tres",
+		"count": 1,
+		"grid_x": 2,
+		"grid_y": 4,
+	},
 ]
 
 # The character every newly joined player gets
 const NEW_PLAYER_CHARACTER: Dictionary = {
+	"kind": "character",
 	"species": "res://data/species/placeholder_species.tres",
 	"class": "res://data/classes/placeholder_class.tres",
 	"team": Character.Team.PLAYER,
@@ -36,8 +59,8 @@ const NEW_PLAYER_CHARACTER: Dictionary = {
 # Pathfinding grid matching the tile map
 var astar: AStarGrid2D
 
-# Store list of characters
-var entities: Dictionary[int, Character] = {}
+# Every entity in the world
+var entities: Dictionary[int, Entity] = {}
 # Store list of player controlled characters
 var players: Dictionary[String, Character] = {}
 
@@ -53,6 +76,7 @@ var is_processing_turn: bool = false
 
 @onready var tile_map: TileMapLayer = $TileMapLayer
 @onready var turn_manager: TurnManager = $TurnManager
+@onready var ground_items_root: Node2D = $GroundItems
 @onready var characters_root: Node2D = $Characters
 
 # ==============================================================================
@@ -86,7 +110,7 @@ func _start_as_host() -> void:
 			SaveManager.current_save_file = ""
 
 	if not is_loaded:
-		_spawn_starting_characters()
+		_spawn_starting_entities()
 
 	# The host's own player is always in the game
 	joined_player_ids.append(Network.local_player_id)
@@ -121,18 +145,41 @@ func _setup_astar() -> void:
 # Entity Registry & Spawning
 # ==============================================================================
 
-# Creates a character from character data and adds it to the world
-func spawn_character(data: Dictionary, entity_id: int = -1) -> Character:
-	# Build the character from its data before it enters the scene tree
-	var character: Character = CHARACTER_SCENE.instantiate()
-	character.tile_map = tile_map
-	character.entity_id = entity_id
-	character.load_data(data)
+# Creates an entity from its data and adds it to the world
+func spawn_entity(data: Dictionary, entity_id: int = -1) -> Entity:
+	# Pick the scene for this kind of entity
+	var kind: String = str(data.get("kind", ""))
+	if not ENTITY_SCENES.has(kind):
+		push_warning("[Entities] Unknown kind: %s" % kind)
+		return null
 
-	# Add it to the world, the lookup tables and the turn order
-	characters_root.add_child(character)
-	_register_character(character)
+	# Build the entity from its data before it enters the scene tree
+	var entity: Entity = ENTITY_SCENES[kind].instantiate()
+	entity.tile_map = tile_map
+	entity.entity_id = entity_id
+	entity.load_data(data)
 
+	# Items go in their own container so they draw under characters
+	var character := entity as Character
+	if character:
+		characters_root.add_child(character)
+	else:
+		ground_items_root.add_child(entity)
+	_register_entity(entity)
+
+	# Characters also need someone (or something) to control them
+	if character:
+		_set_up_character(character)
+
+	# Tell every client to create the same entity
+	if multiplayer.is_server():
+		_client_spawn_entity.rpc(entity.save(), entity.entity_id)
+
+	return entity
+
+
+# Gives a character its controls or NPC AI, and syncs its inventory (host only)
+func _set_up_character(character: Character) -> void:
 	# Decide who controls it from this computer: this person, the NPC AI (host only), or nobody
 	if character.player_id == Network.local_player_id:
 		_add_local_player_controls(character)
@@ -141,13 +188,9 @@ func spawn_character(data: Dictionary, entity_id: int = -1) -> Character:
 		npc_controller.name = "NPCController"
 		character.add_child(npc_controller)
 
-	# Tell every client to create the same character
+	# Send inventory changes to the player who owns it
 	if multiplayer.is_server():
-		# Send inventory changes to the player who owns it
 		character.inventory.changed.connect(_on_character_inventory_changed.bind(character))
-		_client_spawn_character.rpc(character.save(), character.entity_id)
-
-	return character
 
 
 # Lets the person at this computer control the character, and follows it with the camera
@@ -164,31 +207,33 @@ func _add_local_player_controls(character: Character) -> void:
 	camera.make_current()
 
 
-# Removes a character from the world and from every lookup table
-func despawn_character(entity_id: int) -> void:
-	var character: Character = entities.get(entity_id)
-	if character == null:
+# Removes an entity from the world and from every lookup table
+func despawn_entity(entity_id: int) -> void:
+	var entity: Entity = entities.get(entity_id)
+	if entity == null:
 		return
 
 	# Forget it everywhere before freeing it, so nothing holds a broken reference
 	entities.erase(entity_id)
-	if character.is_player:
-		players.erase(character.player_id)
-		pending_actions.erase(character.player_id)
-	turn_manager.unregister_character(character)
+	var character := entity as Character
+	if character:
+		if character.is_player:
+			players.erase(character.player_id)
+			pending_actions.erase(character.player_id)
+		turn_manager.unregister_character(character)
 
-	character.queue_free()
-	
+	entity.queue_free()
+
 	# Tell every client to remove it too
 	if multiplayer.is_server():
-		_client_despawn_character.rpc(entity_id)
+		_client_despawn_entity.rpc(entity_id)
 
 
 # Spawns a new character for a player who doesn't have one yet
 func _spawn_player_character(player_id: String) -> void:
 	var data: Dictionary = NEW_PLAYER_CHARACTER.duplicate()
 	data["player_id"] = player_id
-	spawn_character(data)
+	spawn_entity(data)
 
 
 # Host: gives every joined player a character, and removes characters of players who left
@@ -196,35 +241,35 @@ func _match_characters_to_joined_players() -> void:
 	# keys() returns a copy, so despawning inside the loop is safe
 	for player_id in players.keys():
 		if player_id not in joined_player_ids:
-			despawn_character(players[player_id].entity_id)
+			despawn_entity(players[player_id].entity_id)
 
 	for player_id in joined_player_ids:
 		if not players.has(player_id):
 			_spawn_player_character(player_id)
 
 
-# Fills a new world with the starting characters
-func _spawn_starting_characters() -> void:
-	for character_data in STARTING_CHARACTERS:
-		spawn_character(character_data)
+# Fills a new world with the starting entities
+func _spawn_starting_entities() -> void:
+	for entity_data in STARTING_ENTITIES:
+		spawn_entity(entity_data)
 
 
-# Registers a character to entities, and to players if it's a player
-func _register_character(character: Character) -> void:
-	# Assign a new ID if the character doesn't have one
-	if character.entity_id < 0:
-		character.entity_id = next_entity_id
+# Adds an entity to the lookup tables. Characters also join the players table and the turn order
+func _register_entity(entity: Entity) -> void:
+	# Assign a new ID if the entity doesn't have one
+	if entity.entity_id < 0:
+		entity.entity_id = next_entity_id
 
 	# Never hand out an ID that's already taken, including ones restored from a save
-	next_entity_id = max(next_entity_id, character.entity_id + 1)
+	next_entity_id = max(next_entity_id, entity.entity_id + 1)
+	entities[entity.entity_id] = entity
 
-	# Add to entities and if player, add to players
-	entities[character.entity_id] = character
-	if character.is_player:
-		players[character.player_id] = character
-
-	# Allow character to take turn
-	turn_manager.register_character(character)
+	# Only characters can be players and take turns
+	var character := entity as Character
+	if character:
+		if character.is_player:
+			players[character.player_id] = character
+		turn_manager.register_character(character)
 
 
 # ==============================================================================
@@ -456,16 +501,16 @@ func _clamp_to_map(tile: Vector2i) -> Vector2i:
 
 # Collects the whole game state into a Dictionary that can be written to a save file
 func _build_save_data() -> Dictionary:
-	# Save every character under its entity ID
-	var character_data: Dictionary = {}
+	# Save every entity under its entity ID
+	var entity_data: Dictionary = {}
 	for entity_id in entities:
-		character_data[str(entity_id)] = entities[entity_id].save()
+		entity_data[str(entity_id)] = entities[entity_id].save()
 
 	return {
 		"version": SAVE_VERSION,
 		"total_ticks": turn_manager.total_ticks,
 		"next_entity_id": next_entity_id,
-		"characters": character_data,
+		"entities": entity_data,
 	}
 
 # Rebuilds the world from a save Dictionary. Returns true on success
@@ -477,15 +522,15 @@ func _apply_save_data(save_data: Dictionary) -> bool:
 
 	# Remove the current world so it can be rebuilt from the save
 	for entity_id in entities.keys():
-		despawn_character(entity_id)
+		despawn_entity(entity_id)
 	next_entity_id = 1
 
-	# Recreate characters in ID order, since registration order decides turn order
-	var character_data: Dictionary = save_data.get("characters", {})
-	var entity_ids: Array = character_data.keys().map(func(id_text): return int(id_text))
+	# Recreate entities in ID order, since registration order decides turn order
+	var entity_data: Dictionary = save_data.get("entities", {})
+	var entity_ids: Array = entity_data.keys().map(func(id_text): return int(id_text))
 	entity_ids.sort()
 	for entity_id in entity_ids:
-		spawn_character(character_data[str(entity_id)], entity_id)
+		spawn_entity(entity_data[str(entity_id)], entity_id)
 
 	# Restore world counters
 	turn_manager.total_ticks = int(save_data.get("total_ticks", 0))
@@ -528,22 +573,22 @@ func _client_receive_world(world_data: Dictionary) -> void:
 	_apply_save_data(world_data)
 
 
-# Client: creates a character the host spawned
+# Client: creates an entity the host spawned
 @rpc("authority", "call_remote", "reliable")
-func _client_spawn_character(data: Dictionary, entity_id: int) -> void:
-	spawn_character(data, entity_id)
+func _client_spawn_entity(data: Dictionary, entity_id: int) -> void:
+	spawn_entity(data, entity_id)
 
 
-# Client: removes a character the host despawned
+# Client: removes an entity the host despawned
 @rpc("authority", "call_remote", "reliable")
-func _client_despawn_character(entity_id: int) -> void:
-	despawn_character(entity_id)
+func _client_despawn_entity(entity_id: int) -> void:
+	despawn_entity(entity_id)
 
 
 # Client: animates a character the host moved
 @rpc("authority", "call_remote", "reliable")
 func _client_move_character(entity_id: int, tile: Vector2i) -> void:
-	var character: Character = entities.get(entity_id)
+	var character := entities.get(entity_id) as Character
 	if character:
 		character.move_to_tile(tile)
 
@@ -551,7 +596,7 @@ func _client_move_character(entity_id: int, tile: Vector2i) -> void:
 # Client: replaces a character's inventory with the host's copy
 @rpc("authority", "call_remote", "reliable")
 func _client_receive_inventory(entity_id: int, inventory_data: Array) -> void:
-	var character: Character = entities.get(entity_id)
+	var character := entities.get(entity_id) as Character
 	if character:
 		character.inventory.load_data(inventory_data)
 
@@ -626,20 +671,16 @@ func _on_peer_disconnected(peer_id: int) -> void:
 	_match_characters_to_joined_players()
 
 
-# Triggered on a client when the connection fails or the host leaves
+# Leaves the game: from Return to Title, a failed connection, or the host leaving
 func _return_to_title() -> void:
+	# We're the one leaving, so stop reacting to other players disconnecting
+	if multiplayer.peer_disconnected.is_connected(_on_peer_disconnected):
+		multiplayer.peer_disconnected.disconnect(_on_peer_disconnected)
+
 	Network.leave_game()
 	get_tree().change_scene_to_file("res://scenes/ui/title_screen.tscn")
 
 
-# TEMPORARY: F1 gives every player 95 wood, F2 takes 3 away (host only)
-func _unhandled_input(event: InputEvent) -> void:
-	if not multiplayer.is_server():
-		return
-	if event is InputEventKey and event.pressed and not event.echo:
-		for character in players.values():
-			if event.keycode == KEY_F1:
-				print(character.player_id, " leftover: ", character.inventory.add_item("res://data/items/wood.tres", 95))
-			elif event.keycode == KEY_F2:
-				print(character.player_id, " removed: ", character.inventory.remove_item("res://data/items/wood.tres", 3))
-			print(character.player_id, " inventory: ", character.inventory.save())
+# Triggered when PauseMenu's Return to Title button is pressed
+func _on_pause_menu_return_to_title_requested() -> void:
+	_return_to_title()

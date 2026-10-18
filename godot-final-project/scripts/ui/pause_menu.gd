@@ -2,6 +2,7 @@ extends CanvasLayer
 
 signal save_requested
 signal load_requested(file_name: String)
+signal return_to_title_requested
 
 @onready var center_container: CenterContainer = $CenterContainer
 @onready var save_load_menu: SaveLoadMenu = $SaveLoadMenu
@@ -51,15 +52,20 @@ func _on_resume_pressed() -> void:
 	_close_save_load_menu()
 
 
+# Opens the Save Load Menu so a save file can be picked
+func _on_load_button_pressed() -> void:
+	center_container.visible = false
+	save_load_menu.open()
+
+
 # Requests save from Game Scene
 func _on_save_button_pressed() -> void:
 	save_requested.emit()
 
 
-# Opens the Save Load Menu so a save file can be picked
-func _on_load_button_pressed() -> void:
-	center_container.visible = false
-	save_load_menu.open()
+# Asks the Game Scene to leave the game
+func _on_title_button_pressed() -> void:
+	return_to_title_requested.emit()
 
 
 # Quits the game

@@ -1,0 +1,38 @@
+extends Node2D
+class_name Entity
+
+@export var tile_map: TileMapLayer
+@export var grid_pos: Vector2i = Vector2i(0, 0)
+
+# Unique number for this entity in the current world, assigned by the Game Scene
+var entity_id: int = -1
+
+
+# Called when the node enters the scene tree for the first time
+func _ready() -> void:
+	snap_to_tile(grid_pos)
+
+
+# Returns what kind of entity this is, so a save can recreate the right scene
+func get_kind() -> String:
+	return ""
+
+
+# Places the entity exactly on a tile
+func snap_to_tile(new_pos: Vector2i) -> void:
+	grid_pos = new_pos
+	position = tile_map.map_to_local(grid_pos)
+
+
+# Returns the entity's state as a Dictionary for save files and network messages
+func save() -> Dictionary:
+	return {
+		"kind": get_kind(),
+		"grid_x": grid_pos.x,
+		"grid_y": grid_pos.y,
+	}
+
+
+# Restores the entity's state from saved data
+func load_data(data: Dictionary) -> void:
+	snap_to_tile(Vector2i(int(data.get("grid_x", 0)), int(data.get("grid_y", 0))))

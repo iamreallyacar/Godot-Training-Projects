@@ -1,4 +1,4 @@
-extends Node2D
+extends Entity
 class_name Character
 
 enum Team {
@@ -14,14 +14,10 @@ const ACTION_ENERGY_THRESHOLD: float = 100.0
 # How long the step animation takes, in seconds
 const STEP_ANIMATION_TIME: float = 0.1
 
-@export var tile_map: TileMapLayer
 @export var species: SpeciesResource
 @export var character_class: ClassResource
-@export var grid_pos: Vector2i = Vector2i(0, 0)
 @export var team: Team = Team.NEUTRAL
 
-# Unique number for this character in the current world, assigned by the Game Scene
-var entity_id: int = -1
 # The player controlling this character. Empty means it's an NPC
 var player_id: String = ""
 # Returns true if this character is controlled by a player
@@ -50,7 +46,7 @@ var move_tween: Tween
 # Called when the node enters the scene tree for the first time
 func _ready() -> void:
 	_calculate_stats()
-	snap_to_tile(grid_pos)
+	super()
 
 
 # Calculates the character's stats
@@ -92,13 +88,11 @@ func consume_energy(amount: float = ACTION_ENERGY_THRESHOLD) -> void:
 # Movement
 # ==============================================================================
 
-# Aligns character with tiles
+# Cancels any step animation, then places the character exactly on a tile
 func snap_to_tile(new_pos: Vector2i) -> void:
-	# Cancel any step animation so it doesn't drag the sprite away after snapping
 	if move_tween:
 		move_tween.kill()
-	grid_pos = new_pos
-	position = tile_map.map_to_local(grid_pos)
+	super(new_pos)
 
 
 # Returns true if the character has tiles left to walk
@@ -177,22 +171,29 @@ func can_share_tile_with(other: Character) -> bool:
 # Save & Load
 # ==============================================================================
 
-# Returns the character's state as a Dictionary for the save file
+# Characters are saved as this kind
+func get_kind() -> String:
+	return "character"
+
+
+# Returns the character's state as a Dictionary for save files and network messages
 func save() -> Dictionary:
-	return {
+	var data: Dictionary = super()
+	data.merge({
 		"species": species.resource_path if species else "",
 		"class": character_class.resource_path if character_class else "",
 		"team": team,
 		"player_id": player_id,
-		"grid_x": grid_pos.x,
-		"grid_y": grid_pos.y,
 		"current_energy": current_energy,
 		"inventory": inventory.save(),
-	}
+	})
+	return data
 
 
 # Restores the character's state from character data
 func load_data(data: Dictionary) -> void:
+	super(data)
+
 	# Who the character is
 	var species_path: String = data.get("species", "")
 	if not species_path.is_empty():
@@ -205,8 +206,7 @@ func load_data(data: Dictionary) -> void:
 	team = int(data.get("team", Team.NEUTRAL)) as Team
 	player_id = data.get("player_id", "")
 
-	# Where it is and how ready it is to act (new characters start with full energy)
-	snap_to_tile(Vector2i(int(data.get("grid_x", 0)), int(data.get("grid_y", 0))))
+	# How ready it is to act (new characters start with full energy)
 	current_energy = float(data.get("current_energy", ACTION_ENERGY_THRESHOLD))
 
 	# What it carries

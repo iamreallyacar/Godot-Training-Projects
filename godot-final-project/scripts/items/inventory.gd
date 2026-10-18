@@ -89,10 +89,7 @@ func count_item(item_path: String) -> int:
 
 # Returns how many of an item fit in one slot
 func _get_max_stack(item_path: String) -> int:
-	if not ResourceLoader.exists(item_path):
-		return 1
-
-	var item := load(item_path) as ItemResource
+	var item := ItemResource.from_path(item_path)
 	return item.max_stack if item else 1
 
 

@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://qb3utkojpd51"]
+
+[ext_resource type="Script" uid="uid://ddp3dlfvqq2y" path="res://scripts/items/ground_item.gd" id="1_gwxne"]
+
+[node name="GroundItem" type="Node2D" unique_id=835722216]
+script = ExtResource("1_gwxne")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1986490258]
