@@ -1,3 +1,5 @@
+> How this is built: [[Implementation/Relationships]]
+
 # Affinity
 
 - [ ] Each NPC has an affinity towards the player, with no upper or lower limit
@@ -46,7 +48,7 @@ Players only.
 
 # Offspring
 
-- [ ] Mating with the player character starts a [[Minigames#Taiko Drum|taiko drum minigame]]
+- [ ] Mating with the player character starts a [[Features/Minigames#Taiko Drum|taiko drum minigame]]
 - [ ] The perfect/good/bad/miss percentages decide the chance of conceiving and the affinity change
 - [ ] Mating always produces an egg
 - [ ] The child is one of the parents' races

@@ -1,3 +1,5 @@
+> How this is built: [[Implementation/Controls]]
+
 # Movement
 
 - [x] Click a tile to walk there with automatic pathfinding

@@ -1,14 +1,14 @@
 # To-do
 
-- [ ] Create inventory system
-- [ ] Add sprites for player and NPC
-- [ ] Add texture for floor tiles
-- [ ] Expand on features
-- [ ] Create requirements list
-- [ ] Document project architecture
-- [ ] Figure out art development pipeline
-- [ ] Figure out how to test multiplayer features
-- [ ] Figure out how to add cultivation elements into the idea
+1. Implement multiplayer
+2. Create inventory system
+3. Add sprites for player and NPC
+4. Add texture for floor tiles
+5. Expand on features
+6. Create requirements list
+7. Document project architecture
+8. Figure out art development pipeline
+9. Figure out how to add cultivation elements into the idea
 
 # Completed
 
@@ -17,6 +17,8 @@
 1. Created version 1 character base
 2. Replaced color rect with temporary character base
 3. Converted feature documentation to checkbox requirements
+4. Prepared code for multiplayer implementation
+5. Split documentation into Features (player-facing) and Implementation (developer-facing)
 
 ## 17-Oct-2026
 

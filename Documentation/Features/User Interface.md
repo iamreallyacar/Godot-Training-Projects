@@ -1,8 +1,12 @@
+> How this is built: [[Implementation/User Interface]]
+
 # Title Screen
 
-- [x] New Game always creates a new save file
+- [x] New Game always creates a new save file (see [[Features/Save and Load]])
 - [ ] New Game opens [[#Character Creation]] (currently it goes straight to a static 10 x 10 field)
-- [x] Load Game opens the list of save files
+- [x] Load Game opens the [[#Save List]]
+- [ ] Host Game starts a new game that others can join (see [[Features/Multiplayer]])
+- [ ] Join Game connects to a host; the address box can be left empty to use the same computer
 - [x] Resume continues the most recent save
 - [x] Resume is disabled when there is no save
 - [ ] Settings opens the Graphics and Sound tabs of [[#Settings]]
@@ -15,24 +19,19 @@
 - [x] The playing field can't be clicked while the pause menu is open
 - [x] Resume closes the pause menu
 - [x] Save saves the current game
-- [x] Load opens the list of save files
+- [x] Load opens the [[#Save List]]
+- [x] Loading from the pause menu closes the pause menu
+- [ ] Save and Load are only shown to the host (see [[Features/Multiplayer]])
 - [ ] Settings opens [[#Settings]]
 - [x] Quit closes the game
 
-# Save and Load
+# Save List
 
-- [x] Each save records the time it was made
-- [x] Saves store the world tick count and each character's position and energy
-- [x] Characters are saved and loaded by entity ID
-- [x] Saves in an older format are refused instead of loading broken data
-- [x] Save files are named save_1, save_2, ... and a new game always takes the next free number
-- [x] Saving from the pause menu overwrites the save file the current game belongs to
-- [x] Saves also store the next free entity ID
-- [x] Loading cancels any queued action or walking path
-- [x] The save list shows a message when there are no saves
-- [x] The Load button is enabled only once a save is selected; double-clicking or pressing Enter on a save loads it right away
-- [x] Back returns from the save list to the previous buttons
-- [x] Loading from the pause menu closes the pause menu
+- [x] Shows every save file
+- [x] Shows a message when there are no saves
+- [x] The Load button is enabled only once a save is selected
+- [x] Double-clicking or pressing Enter on a save loads it right away
+- [x] Back returns to the previous buttons
 
 # Settings
 
@@ -45,10 +44,10 @@
 - [ ] Choose name
 - [ ] Choose gender
 - [ ] Choose age
-- [ ] Choose [[Characters#Species|species]]
-- [ ] Choose [[Characters#Class|class]]
+- [ ] Choose [[Features/Characters#Species|species]]
+- [ ] Choose [[Features/Characters#Class|class]]
 - [ ] Appearance editor shows the portrait next to the sprite
-- [ ] Appearance parts: hair, clothes, accessory (see [[Characters#Appearance]])
+- [ ] Appearance parts: hair, clothes, accessory (see [[Features/Characters#Appearance]])
 
 # Game Screen
 
@@ -58,7 +57,7 @@
 - [ ] Message log
 - [ ] Hotbar with 10 slots
 - [ ] Inventory with 50 slots
-- [ ] Equipment slots, which depend on [[Characters#Species|species]]
+- [ ] Equipment slots, which depend on [[Features/Characters#Species|species]]
 - [ ] On-screen pause menu button (Esc already works)
 
 # World Map Screen

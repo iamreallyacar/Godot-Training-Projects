@@ -1,6 +1,8 @@
+> How this is built: [[Implementation/Objects]]
+
 # Production Stations
 
-Used by production skills and the [[Settlement#Production Queue|production queue]].
+Used by production skills and the [[Features/Settlement#Production Queue|production queue]].
 
 - [ ] Crafting station
 - [ ] Carpentry station
@@ -20,7 +22,7 @@ Used by production skills and the [[Settlement#Production Queue|production queue
 
 - [ ] Wall
 - [ ] Door
-- [ ] Ladder (see [[Settlement#Ladders]])
+- [ ] Ladder (see [[Features/Settlement#Ladders]])
 
 # Tools
 

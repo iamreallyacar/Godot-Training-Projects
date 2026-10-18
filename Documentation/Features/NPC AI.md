@@ -1,8 +1,4 @@
-# Current Behaviour
-
-Placeholder AI: the NPC walks one tile left, then right, and turns around when blocked.
-
-- [x] NPCs take their turns through the [[World#Turn System|turn system]]
+> How this is built: [[Implementation/NPC AI]]
 
 # Goals
 
@@ -16,7 +12,7 @@ A recruited NPC can be given one role.
 
 - [ ] Party member: up to 8; going over gives a speed penalty
 - [ ] Exploration team member: up to 3 teams of 8
-- [ ] Resident: does a settlement job automatically and gives the [[Settlement]] a passive bonus
+- [ ] Resident: does a settlement job automatically and gives the [[Features/Settlement]] a passive bonus
 	- [ ] Farming
 	- [ ] Lumber
 	- [ ] Mining

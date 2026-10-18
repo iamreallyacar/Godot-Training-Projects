@@ -6,6 +6,15 @@ signal load_requested(file_name: String)
 @onready var center_container: CenterContainer = $CenterContainer
 @onready var save_load_menu: SaveLoadMenu = $SaveLoadMenu
 
+# ==============================================================================
+# Setup
+# ==============================================================================
+
+# Shows the buttons only the host may use
+func set_host_mode(is_host: bool) -> void:
+	$CenterContainer/VBoxContainer/SaveButton.visible = is_host
+	$CenterContainer/VBoxContainer/LoadButton.visible = is_host
+
 
 # ==============================================================================
 # Input

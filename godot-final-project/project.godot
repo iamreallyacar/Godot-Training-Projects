@@ -19,6 +19,7 @@ config/icon="res://icon.svg"
 [autoload]
 
 SaveManager="*uid://c167rqt1pqsbx"
+Network="*uid://b05rr8ekdpkq0"
 
 [display]
 

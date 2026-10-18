@@ -1,9 +1,13 @@
+> How this is built: [[Implementation/Characters]]
+
 # Character Basics
 
-Players and NPCs are both characters. The only difference is whether someone controls them.
+## Player & NPC
 
-- [x] Players and NPCs use the same character scene
-- [x] Each character has a species and a class
+- Players are Characters controlled by a player
+- NPCs are Characters controlled by an npc
+- Each Character has a species and class
+
 - [x] Stats are the species' base stats plus the class's modifiers
 - [ ] Players and NPCs share the same progression system
 - [ ] NPCs get some other advantage, so recruiting allies is worthwhile
@@ -29,8 +33,7 @@ Each stat does one thing (e.g. Atk only affects physical damage), unlike Elin wh
 - [ ] Eva: evasion
 - [ ] Mag: magic damage
 - [ ] Mdf: magic defence
-- [x] Spd: how fast the character gains energy (see [[World#Turn System]])
-- Max HP already exists in the species and class data but isn't used yet.
+- [x] Spd: how often the character acts (see [[Features/World#Turn System|Turn System]])
 
 ## Survival
 
@@ -40,7 +43,7 @@ Each stat does one thing (e.g. Atk only affects physical damage), unlike Elin wh
 
 ## Progression
 
-- [ ] Cultivation, gained by reading manuals (see [[Cultivation]])
+- [ ] Cultivation, gained by reading manuals (see [[Features/Cultivation]])
 - [ ] Exp
 - [ ] Level
 - [ ] Trait points
@@ -55,7 +58,7 @@ Each stat does one thing (e.g. Atk only affects physical damage), unlike Elin wh
 
 ## Social
 
-Affinity, Humiliation and Karma are described in [[Relationships]].
+Affinity, Humiliation and Karma are described in [[Features/Relationships]].
 
 # Skills
 
@@ -81,7 +84,7 @@ For players, production skills raise item quality at production stations and unl
 - [ ] Mining
 - [ ] Digging
 
-- How NPCs might use these is in [[NPC AI#Work]].
+- How NPCs might use these is in [[Features/NPC AI#Work]].
 - NPCs part of exploration team can exit the players settlement in a group, enter maps, and collect resource.
 - They don't actually walk to the resource and get them but every day they spend doing exploration should feed them skill exp.
 - Skill exp should also improve the quality and quantity of items they bring back

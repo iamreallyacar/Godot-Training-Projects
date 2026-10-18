@@ -1,9 +1,7 @@
 extends Node2D
 
 # Save version. Increase when save format changes
-const SAVE_VERSION: int = 3
-# The player ID for local player
-const LOCAL_PLAYER_ID: String = "local"
+const SAVE_VERSION: int = 4
 # Seconds to pause after each step, so movement can be followed by eye
 const STEP_DELAY: float = 0.1
 
@@ -16,19 +14,20 @@ const STARTING_CHARACTERS: Array[Dictionary] = [
 	{
 		"species": "res://data/species/placeholder_species.tres",
 		"class": "res://data/classes/placeholder_class.tres",
-		"team": Character.Team.PLAYER,
-		"player_id": LOCAL_PLAYER_ID,
-		"grid_x": 0,
-		"grid_y": 0,
-	},
-	{
-		"species": "res://data/species/placeholder_species.tres",
-		"class": "res://data/classes/placeholder_class.tres",
 		"team": Character.Team.HOSTILE,
 		"grid_x": 5,
 		"grid_y": 5,
 	},
 ]
+
+# The character every newly joined player gets
+const NEW_PLAYER_CHARACTER: Dictionary = {
+	"species": "res://data/species/placeholder_species.tres",
+	"class": "res://data/classes/placeholder_class.tres",
+	"team": Character.Team.PLAYER,
+	"grid_x": 0,
+	"grid_y": 0,
+}
 
 # Pathfinding grid matching the tile map
 var astar: AStarGrid2D
@@ -37,6 +36,9 @@ var astar: AStarGrid2D
 var entities: Dictionary[int, Character] = {}
 # Store list of player controlled characters
 var players: Dictionary[String, Character] = {}
+
+# Players who are in the game right now (host only)
+var joined_player_ids: Array[String] = []
 # ID for new entities
 var next_entity_id: int = 1
 # Store action + player character
@@ -54,10 +56,21 @@ var is_processing_turn: bool = false
 # ==============================================================================
 
 # Called when the node enters the scene tree for the first time
-# Called when the node enters the scene tree for the first time
 func _ready() -> void:
 	# Set up pathfinding grid
 	_setup_astar()
+
+	# Clients get the world from the host instead of building their own
+	if multiplayer.is_server():
+		_start_as_host()
+	else:
+		_start_as_client()
+
+
+# Builds the world from a save or from scratch, then adds the host's player
+func _start_as_host() -> void:
+	$PauseMenu.set_host_mode(true)
+	multiplayer.peer_disconnected.connect(_on_peer_disconnected)
 
 	# Load the pending save if there is one, otherwise start a new world
 	var is_loaded: bool = false
@@ -67,6 +80,18 @@ func _ready() -> void:
 
 	if not is_loaded:
 		_spawn_starting_characters()
+
+	# The host's own player is always in the game
+	joined_player_ids.append(Network.local_player_id)
+	_match_characters_to_joined_players()
+
+
+# Waits for the connection to the host, then asks to join
+func _start_as_client() -> void:
+	$PauseMenu.set_host_mode(false)
+	multiplayer.connected_to_server.connect(_on_connected_to_server)
+	multiplayer.connection_failed.connect(_return_to_title)
+	multiplayer.server_disconnected.connect(_return_to_title)
 
 
 # Initializes the A* 2D pathfinding grid matching the tile map bounds
@@ -101,13 +126,17 @@ func spawn_character(data: Dictionary, entity_id: int = -1) -> Character:
 	characters_root.add_child(character)
 	_register_character(character)
 
-	# Decide who controls it: the person at this computer, or the NPC AI
-	if character.player_id == LOCAL_PLAYER_ID:
+	# Decide who controls it from this computer: this person, the NPC AI (host only), or nobody
+	if character.player_id == Network.local_player_id:
 		_add_local_player_controls(character)
-	elif not character.is_player:
+	elif not character.is_player and multiplayer.is_server():
 		var npc_controller := NPCController.new()
 		npc_controller.name = "NPCController"
 		character.add_child(npc_controller)
+
+	# Tell every client to create the same character
+	if multiplayer.is_server():
+		_client_spawn_character.rpc(character.save(), character.entity_id)
 
 	return character
 
@@ -140,6 +169,29 @@ func despawn_character(entity_id: int) -> void:
 	turn_manager.unregister_character(character)
 
 	character.queue_free()
+	
+	# Tell every client to remove it too
+	if multiplayer.is_server():
+		_client_despawn_character.rpc(entity_id)
+
+
+# Spawns a new character for a player who doesn't have one yet
+func _spawn_player_character(player_id: String) -> void:
+	var data: Dictionary = NEW_PLAYER_CHARACTER.duplicate()
+	data["player_id"] = player_id
+	spawn_character(data)
+
+
+# Host: gives every joined player a character, and removes characters of players who left
+func _match_characters_to_joined_players() -> void:
+	# keys() returns a copy, so despawning inside the loop is safe
+	for player_id in players.keys():
+		if player_id not in joined_player_ids:
+			despawn_character(players[player_id].entity_id)
+
+	for player_id in joined_player_ids:
+		if not players.has(player_id):
+			_spawn_player_character(player_id)
 
 
 # Fills a new world with the starting characters
@@ -223,14 +275,11 @@ func _start_turn_cycle() -> void:
 	# Acquire the turn processing lock
 	is_processing_turn = true
 
-	# Keep stepping while any player has an action that can make progress
+	# Keep going until no player has anything to do and no NPC is ready
 	_end_stuck_player_actions()
-	while has_active_player_actions():
+	while has_active_player_actions() or has_ready_npcs():
 		await _take_paced_step()
 		_end_stuck_player_actions()
-
-	while has_ready_npcs():
-		await _take_paced_step()
 
 	# Release the lock once all characters have finished their turns for this round
 	is_processing_turn = false
@@ -326,6 +375,9 @@ func _perform_move(actor: Character, action: Dictionary) -> bool:
 	# Consume energy and step one tile
 	actor.consume_energy()
 	actor.continue_path()
+	
+	# Show the step on every client
+	_client_move_character.rpc(actor.entity_id, actor.grid_pos)
 
 	# The move is finished once the whole path has been walked
 	return not actor.has_path()
@@ -433,16 +485,78 @@ func _apply_save_data(save_data: Dictionary) -> bool:
 
 
 # ==============================================================================
+# Network Sync
+# ==============================================================================
+
+# Host: a client's Game Scene is ready, so send it the world and give it a character
+@rpc("any_peer", "call_remote", "reliable")
+func _host_receive_join_request() -> void:
+	if not multiplayer.is_server():
+		return
+
+	var player_id: String = Network.get_player_id(multiplayer.get_remote_sender_id())
+	if player_id not in joined_player_ids:
+		joined_player_ids.append(player_id)
+
+	# Send the world first, so the character spawned next lands on top of it
+	_client_receive_world.rpc_id(multiplayer.get_remote_sender_id(), _build_save_data())
+	_match_characters_to_joined_players()
+
+
+# Host: a client wants its character to do something
+@rpc("any_peer", "call_remote", "reliable")
+func _host_receive_action(action: Dictionary) -> void:
+	if not multiplayer.is_server():
+		return
+
+	# The sender decides whose action it is, never the action itself
+	submit_action(Network.get_player_id(multiplayer.get_remote_sender_id()), action)
+
+
+# Client: replaces the whole world with the host's copy
+@rpc("authority", "call_remote", "reliable")
+func _client_receive_world(world_data: Dictionary) -> void:
+	_apply_save_data(world_data)
+
+
+# Client: creates a character the host spawned
+@rpc("authority", "call_remote", "reliable")
+func _client_spawn_character(data: Dictionary, entity_id: int) -> void:
+	spawn_character(data, entity_id)
+
+
+# Client: removes a character the host despawned
+@rpc("authority", "call_remote", "reliable")
+func _client_despawn_character(entity_id: int) -> void:
+	despawn_character(entity_id)
+
+
+# Client: animates a character the host moved
+@rpc("authority", "call_remote", "reliable")
+func _client_move_character(entity_id: int, tile: Vector2i) -> void:
+	var character: Character = entities.get(entity_id)
+	if character:
+		character.move_to_tile(tile)
+
+
+# ==============================================================================
 # Signal Callbacks
 # ==============================================================================
 
-# Triggered when PlayerController requests an action for the local player
+# Triggered when PlayerController requests an action for this computer's player
 func _on_player_controller_action_requested(action: Dictionary) -> void:
-	submit_action(LOCAL_PLAYER_ID, action)
+	# The host handles it directly; a client sends it to the host
+	if multiplayer.is_server():
+		submit_action(Network.local_player_id, action)
+	else:
+		_host_receive_action.rpc_id(1, action)
 
 
 # Triggered when PauseMenu requests saving the current game state
 func _on_pause_menu_save_requested() -> void:
+	if not multiplayer.is_server():
+		return
+	
 	var save_data: Dictionary = _build_save_data()
 
 	var file_name = SaveManager.current_save_file
@@ -454,12 +568,34 @@ func _on_pause_menu_save_requested() -> void:
 
 # Triggered when PauseMenu requests loading a specific save file
 func _on_pause_menu_load_requested(file_name: String) -> void:
+	if not multiplayer.is_server():
+		return
+	
 	var save_data = SaveManager.load_game(file_name)
 	if save_data.is_empty():
 		print("Failed to load save file: ", file_name)
 		return
 
-	_apply_save_data(save_data)
+	if not _apply_save_data(save_data):
+		return
+	_match_characters_to_joined_players()
 
 	$PauseMenu.visible = false
 	print("Loaded from: ", file_name)
+
+
+# Triggered on a client once it has connected to the host
+func _on_connected_to_server() -> void:
+	_host_receive_join_request.rpc_id(1)
+
+
+# Triggered on the host when a client disconnects
+func _on_peer_disconnected(peer_id: int) -> void:
+	joined_player_ids.erase(Network.get_player_id(peer_id))
+	_match_characters_to_joined_players()
+
+
+# Triggered on a client when the connection fails or the host leaves
+func _return_to_title() -> void:
+	Network.leave_game()
+	get_tree().change_scene_to_file("res://scenes/ui/title_screen.tscn")

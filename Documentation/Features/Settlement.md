@@ -1,6 +1,8 @@
+> How this is built: [[Implementation/Settlement]]
+
 # Terminology
 
-- **Map**: any area of the world (see [[World#Maps]])
+- **Map**: any area of the world (see [[Features/World#Maps]])
 - **Settlement**: a map claimed by a faction, including the player's own
 - **Base Building**: the construction part of a settlement
 
@@ -12,7 +14,7 @@
 
 # Building
 
-Building parts are listed in [[Objects#Building Parts]].
+Building parts are listed in [[Features/Objects#Building Parts]].
 
 - [ ] Building and breaking is allowed everywhere
 - [ ] Action permissions are the same on most land
@@ -40,4 +42,4 @@ Elin buildings only have one floor. Ladders add more.
 
 # Residents and Livestock
 
-Covered in [[NPC AI#Roles]].
+Covered in [[Features/NPC AI#Roles]].

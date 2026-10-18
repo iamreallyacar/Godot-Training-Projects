@@ -17,21 +17,25 @@ A hobby project heavily inspired by Elin and Amazing Cultivation Simulator. It b
 
 ## Problems with Elin
 
-1. **No multiplayer.** Here, time only moves when a player acts, and an idle player waits while others act. See [[World#Turn System]].
-2. **The isometric view makes WASD and arrow keys awkward.** Here, the map is a straight square grid. See [[World#Maps]].
-3. **Sprites don't match portraits, which breaks immersion.** Here, sprite parts map to portrait parts. See [[Characters#Appearance]].
-4. **Buildings only have one floor.** Here, ladders add more floors. See [[Settlement#Ladders]].
+1. **No multiplayer.** Here, time only moves when a player acts, and an idle player waits while others act. See [[Features/World#Turn System|Turn System]].
+2. **The isometric view makes WASD and arrow keys awkward.** Here, the map is a straight square grid. See [[Features/World#Maps|Maps]].
+3. **Sprites don't match portraits, which breaks immersion.** Here, sprite parts map to portrait parts. See [[Features/Characters#Appearance|Appearance]].
+4. **Buildings only have one floor.** Here, ladders add more floors. See [[Features/Settlement#Ladders|Ladders]].
 5. **Riding and hosting (symbiosis) replace team strategy and add complexity.** Not included.
 
 ## Complexity to Cut
 
-1. **Directional player sprites add little.** Humanoids always face forward; non-humanoids face left or right. See [[Characters#Appearance]].
-2. **Each attribute affects many stats.** Here, each stat does one thing, e.g. Atk only affects physical damage. See [[Characters#Stats]].
-3. **Players and NPCs gain feats differently.** Here, both share one progression system, and NPCs get another advantage so recruiting is worthwhile. See [[Characters#Character Basics]].
+1. **Directional player sprites add little.** Humanoids always face forward; non-humanoids face left or right. See [[Features/Characters#Appearance|Appearance]].
+2. **Each attribute affects many stats.** Here, each stat does one thing, e.g. Atk only affects physical damage. See [[Features/Characters#Stats|Stats]].
+3. **Players and NPCs gain feats differently.** Here, both share one progression system, and NPCs get another advantage so recruiting is worthwhile. See [[Features/Characters#Character Basics|Character Basics]].
 
 ## Documentation
 
-- [[Progress]]: what's implemented and what's left
+- `Features/`: what the player experiences, written as checkbox requirements. Plain bullets are rules or notes, `- [ ]` is a requirement, `- [x]` is implemented
+- `Implementation/`: how it is built, for the developer. Same files as `Features/`; each file links to its counterpart on the first line
 - [[Inbox]]: dump new ideas here
 - [[Task List]]: to-do and completed work
-- Feature files in `Features/` use `- idea` → `- [ ] requirement` → `- [x] implemented`
+- [[Checking Instructions]]: code and documentation quality checks
+- `Guides/`: step-by-step build guides
+
+Both folders have one file per category: Characters, Controls, Cultivation, Minigames, Multiplayer, NPC AI, Objects, Relationships, Save and Load, Settlement, User Interface and World. A new idea goes in the `Features/` file for its category. Once it is being built, how it works goes in the matching `Implementation/` file.
