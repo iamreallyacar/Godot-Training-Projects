@@ -8,6 +8,8 @@
 - [x] Only the left mouse button is used
 - [x] Clicking your own tile does nothing
 - [x] If the destination can't be reached (e.g. an enemy is in the way), the character walks to the closest reachable tile
+- [x] A move that can't take a single step does nothing and doesn't pass time
+- [x] If the path becomes blocked mid-walk with no way forward, the character stops without passing time
 - [x] Each tile walked costs one turn
 - [ ] Everything can be done with the mouse alone
 - [ ] Optional keyboard shortcuts

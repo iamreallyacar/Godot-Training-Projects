@@ -30,6 +30,8 @@ In Elin, time follows the player, so being faster doesn't let you do more in a d
 - [ ] A global clock gains energy as if it had Speed 100
 - [ ] One hour passes every 100 clock turns (a day is 2,400 clock turns)
 - [ ] A Speed 100 character gets 100 turns per hour; a Speed 200 character gets 200
+- [ ] A player's blocked step never lets time pass, even when a faster NPC moves into their path while ticks advance
+- Known bug: stuck actions are only checked before ticks advance. A faster NPC can still block the player during those ticks, so the failed step lets time pass and the NPC gets an extra turn. Fix it as part of the world clock work.
 
 # Maps
 

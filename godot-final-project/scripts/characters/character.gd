@@ -1,9 +1,6 @@
 extends Node2D
 class_name Character
 
-# Emitted when the character finishes moving one tile
-signal step_completed
-
 enum Team {
 	PLAYER = 1,
 	FRIENDLY = 2,
@@ -13,6 +10,9 @@ enum Team {
 
 # Energy needed before the character can act
 const ACTION_ENERGY_THRESHOLD: float = 100.0
+
+# How long the step animation takes, in seconds
+const STEP_ANIMATION_TIME: float = 0.1
 
 @export var tile_map: TileMapLayer
 @export var species: SpeciesResource
@@ -35,8 +35,9 @@ var current_energy: float = ACTION_ENERGY_THRESHOLD
 
 # Tiles left to walk, in order
 var path: Array[Vector2i] = []
-# Flag to prevent starting new movement whilst one is under way
-var is_moving: bool = false
+
+# The step animation currently playing, if any
+var move_tween: Tween
 
 
 # ==============================================================================
@@ -90,6 +91,9 @@ func consume_energy(amount: float = ACTION_ENERGY_THRESHOLD) -> void:
 
 # Aligns character with tiles
 func snap_to_tile(new_pos: Vector2i) -> void:
+	# Cancel any step animation so it doesn't drag the sprite away after snapping
+	if move_tween:
+		move_tween.kill()
 	grid_pos = new_pos
 	position = tile_map.map_to_local(grid_pos)
 
@@ -111,31 +115,25 @@ func set_path(new_path: Array[Vector2i]) -> void:
 		path.remove_at(0)
 
 
+# Moves the character to a tile. The position changes now; the animation only follows
+func move_to_tile(tile: Vector2i) -> void:
+	grid_pos = tile
+
+	# Stop the previous animation so two never fight over the position
+	if move_tween:
+		move_tween.kill()
+
+	# Slide the sprite to the new tile
+	move_tween = create_tween()
+	move_tween.tween_property(self, "position", tile_map.map_to_local(tile), STEP_ANIMATION_TIME)
+
+
 # Moves the character one tile along its path
 func continue_path() -> void:
-	# If an animation is in progress, simply return
-	if path.is_empty() or is_moving:
+	if path.is_empty():
 		return
 
-	# Mark the character as moving
-	is_moving = true
-
-	# Marks the next tile on the character's path
-	var next_tile: Vector2i = path[0]
-	# Remove the next tile from the path
-	path.remove_at(0)
-
-	# Update current tile
-	grid_pos = next_tile
-
-	# Moves the character to the next tile
-	var tween = create_tween()
-	tween.tween_property(self, "position", tile_map.map_to_local(next_tile), 0.1)
-	tween.tween_callback(func():
-		is_moving = false
-		# Announce that the character has moved a step
-		step_completed.emit()
-	)
+	move_to_tile(path.pop_front())
 
 
 # ==============================================================================
@@ -179,18 +177,30 @@ func can_share_tile_with(other: Character) -> bool:
 # Returns the character's state as a Dictionary for the save file
 func save() -> Dictionary:
 	return {
+		"species": species.resource_path if species else "",
+		"class": character_class.resource_path if character_class else "",
+		"team": team,
+		"player_id": player_id,
 		"grid_x": grid_pos.x,
 		"grid_y": grid_pos.y,
 		"current_energy": current_energy,
 	}
 
 
-# Restores the character's state from save data
+# Restores the character's state from character data
 func load_data(data: Dictionary) -> void:
-	snap_to_tile(
-		Vector2i(
-			int(data.get("grid_x", 0)),
-			int(data.get("grid_y", 0))
-		)
-	)
-	current_energy = float(data.get("current_energy", 0.0))
+	# Who the character is
+	var species_path: String = data.get("species", "")
+	if not species_path.is_empty():
+		species = load(species_path)
+
+	var class_path: String = data.get("class", "")
+	if not class_path.is_empty():
+		character_class = load(class_path)
+
+	team = int(data.get("team", Team.NEUTRAL)) as Team
+	player_id = data.get("player_id", "")
+
+	# Where it is and how ready it is to act (new characters start with full energy)
+	snap_to_tile(Vector2i(int(data.get("grid_x", 0)), int(data.get("grid_y", 0))))
+	current_energy = float(data.get("current_energy", ACTION_ENERGY_THRESHOLD))

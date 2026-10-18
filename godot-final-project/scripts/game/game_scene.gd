@@ -1,9 +1,34 @@
 extends Node2D
 
 # Save version. Increase when save format changes
-const SAVE_VERSION: int = 2
+const SAVE_VERSION: int = 3
 # The player ID for local player
 const LOCAL_PLAYER_ID: String = "local"
+# Seconds to pause after each step, so movement can be followed by eye
+const STEP_DELAY: float = 0.1
+
+# Scenes used to build characters at runtime
+const CHARACTER_SCENE: PackedScene = preload("res://scenes/characters/character.tscn")
+const PLAYER_CONTROLLER_SCENE: PackedScene = preload("res://scenes/characters/controllers/player_controller.tscn")
+
+# The characters a new game starts with, written like saved character data
+const STARTING_CHARACTERS: Array[Dictionary] = [
+	{
+		"species": "res://data/species/placeholder_species.tres",
+		"class": "res://data/classes/placeholder_class.tres",
+		"team": Character.Team.PLAYER,
+		"player_id": LOCAL_PLAYER_ID,
+		"grid_x": 0,
+		"grid_y": 0,
+	},
+	{
+		"species": "res://data/species/placeholder_species.tres",
+		"class": "res://data/classes/placeholder_class.tres",
+		"team": Character.Team.HOSTILE,
+		"grid_x": 5,
+		"grid_y": 5,
+	},
+]
 
 # Pathfinding grid matching the tile map
 var astar: AStarGrid2D
@@ -21,35 +46,27 @@ var pending_actions: Dictionary[String, Dictionary] = {}
 var is_processing_turn: bool = false
 
 @onready var tile_map: TileMapLayer = $TileMapLayer
-@onready var player: Character = $Player
-@onready var npc: Character = $NPC
 @onready var turn_manager: TurnManager = $TurnManager
-
+@onready var characters_root: Node2D = $Characters
 
 # ==============================================================================
 # Lifecycle & Initialization
 # ==============================================================================
 
 # Called when the node enters the scene tree for the first time
+# Called when the node enters the scene tree for the first time
 func _ready() -> void:
 	# Set up pathfinding grid
 	_setup_astar()
 
-	# Mark Player team and role
-	player.player_id = LOCAL_PLAYER_ID
-	player.team = Character.Team.PLAYER
-
-	# Mark NPC team as hostile
-	npc.team = Character.Team.HOSTILE
-
-	# Register characters to the turn manager
-	_register_character(player)
-	_register_character(npc)
-
-	# If pending save data exists, restore game state
+	# Load the pending save if there is one, otherwise start a new world
+	var is_loaded: bool = false
 	if not SaveManager.pending_save_data.is_empty():
-		_apply_save_data(SaveManager.pending_save_data)
+		is_loaded = _apply_save_data(SaveManager.pending_save_data)
 		SaveManager.pending_save_data = {}
+
+	if not is_loaded:
+		_spawn_starting_characters()
 
 
 # Initializes the A* 2D pathfinding grid matching the tile map bounds
@@ -69,15 +86,76 @@ func _setup_astar() -> void:
 
 
 # ==============================================================================
-# Entity Registration
+# Entity Registry & Spawning
 # ==============================================================================
+
+# Creates a character from character data and adds it to the world
+func spawn_character(data: Dictionary, entity_id: int = -1) -> Character:
+	# Build the character from its data before it enters the scene tree
+	var character: Character = CHARACTER_SCENE.instantiate()
+	character.tile_map = tile_map
+	character.entity_id = entity_id
+	character.load_data(data)
+
+	# Add it to the world, the lookup tables and the turn order
+	characters_root.add_child(character)
+	_register_character(character)
+
+	# Decide who controls it: the person at this computer, or the NPC AI
+	if character.player_id == LOCAL_PLAYER_ID:
+		_add_local_player_controls(character)
+	elif not character.is_player:
+		var npc_controller := NPCController.new()
+		npc_controller.name = "NPCController"
+		character.add_child(npc_controller)
+
+	return character
+
+
+# Lets the person at this computer control the character, and follows it with the camera
+func _add_local_player_controls(character: Character) -> void:
+	# Input turns into actions for this character
+	var controller: PlayerController = PLAYER_CONTROLLER_SCENE.instantiate()
+	controller.tile_map = tile_map
+	controller.action_requested.connect(_on_player_controller_action_requested)
+	character.add_child(controller)
+
+	# The camera follows the character
+	var camera := Camera2D.new()
+	character.add_child(camera)
+	camera.make_current()
+
+
+# Removes a character from the world and from every lookup table
+func despawn_character(entity_id: int) -> void:
+	var character: Character = entities.get(entity_id)
+	if character == null:
+		return
+
+	# Forget it everywhere before freeing it, so nothing holds a broken reference
+	entities.erase(entity_id)
+	if character.is_player:
+		players.erase(character.player_id)
+		pending_actions.erase(character.player_id)
+	turn_manager.unregister_character(character)
+
+	character.queue_free()
+
+
+# Fills a new world with the starting characters
+func _spawn_starting_characters() -> void:
+	for character_data in STARTING_CHARACTERS:
+		spawn_character(character_data)
+
 
 # Registers a character to entities, and to players if it's a player
 func _register_character(character: Character) -> void:
 	# Assign a new ID if the character doesn't have one
 	if character.entity_id < 0:
 		character.entity_id = next_entity_id
-		next_entity_id += 1
+
+	# Never hand out an ID that's already taken, including ones restored from a save
+	next_entity_id = max(next_entity_id, character.entity_id + 1)
 
 	# Add to entities and if player, add to players
 	entities[character.entity_id] = character
@@ -122,8 +200,8 @@ func _is_action_valid(actor: Character, action: Dictionary) -> bool:
 			if not (destination is Vector2i):
 				return false
 
-			# Ignore clicks on the actor's own tile
-			if destination == actor.grid_pos:
+			# Reject moves that can't take a single step right now (own tile, blocked, map edge)
+			if _find_path(actor, destination).size() < 2:
 				return false
 
 			return true
@@ -145,24 +223,56 @@ func _start_turn_cycle() -> void:
 	# Acquire the turn processing lock
 	is_processing_turn = true
 
-	# Keep advancing ticks and stepping as long as any player has active actions or path remaining
+	# Keep stepping while any player has an action that can make progress
+	_end_stuck_player_actions()
 	while has_active_player_actions():
-		await _take_step()
+		await _take_paced_step()
+		_end_stuck_player_actions()
 
-	# Allow any NPCs that earned a turn during this round to complete their step
 	while has_ready_npcs():
-		await _take_step()
+		await _take_paced_step()
 
 	# Release the lock once all characters have finished their turns for this round
 	is_processing_turn = false
 
 
-# Advances time and lets the next ready character act
-func _take_step() -> void:
+# Takes one step, then pauses briefly if someone acted
+func _take_paced_step() -> void:
+	if _take_step():
+		# false = the timer stops while the game is paused
+		await get_tree().create_timer(STEP_DELAY, false).timeout
+
+
+# Ends player actions that can't make progress right now, before any time passes
+func _end_stuck_player_actions() -> void:
+	# keys() returns a copy, so erasing inside the loop is safe
+	for player_id in pending_actions.keys():
+		var actor: Character = players[player_id]
+		if not _can_progress(actor, pending_actions[player_id]):
+			pending_actions.erase(player_id)
+			actor.clear_path()
+
+
+# Returns true if the action can do something on the actor's next turn
+func _can_progress(actor: Character, action: Dictionary) -> bool:
+	match action["type"]:
+		Actions.MOVE:
+			# The current path is still usable
+			if actor.has_path() and not is_tile_blocked_for(actor, actor.path[0]):
+				return true
+
+			# Otherwise, check whether a new path could take at least one step
+			return _find_path(actor, action["destination"]).size() >= 2
+
+	return true
+
+
+# Advances time and lets the next ready character act. Returns true if someone acted
+func _take_step() -> bool:
 	# 1. Advance simulation ticks until at least one character has enough energy
 	var ready_characters: Array[Character] = turn_manager.advance_ticks_until_ready()
 	if ready_characters.is_empty():
-		return
+		return false
 
 	var actor: Character = ready_characters[0]
 
@@ -173,26 +283,30 @@ func _take_step() -> void:
 		# Player has no queued action while another actor acts; wait a full turn
 		if action.is_empty():
 			actor.consume_energy()
-			return
+			return false
 
 		# Perform one step of the action, then remove it once it's finished
-		var is_finished: bool = await _perform_action(actor, action)
-		if is_finished and is_same(pending_actions.get(actor.player_id), action):
+		if _perform_action(actor, action):
 			pending_actions.erase(actor.player_id)
+		return true
 
-	# 3. NPC Turn
-	else:
-		var npc_ctrl = actor.get_node_or_null("NPCController")
-		if npc_ctrl:
-			npc_ctrl.take_turn()
-			await actor.step_completed
+	# 3. NPC Turn: the controller picks an action, which runs like a player's
+	var npc_controller := actor.get_node_or_null("NPCController") as NPCController
+	if npc_controller:
+		actor.clear_path()
+		_perform_action(actor, npc_controller.choose_action())
+
+	# An NPC's turn always ends, even if it couldn't move or has no controller
+	if actor.can_act():
+		actor.consume_energy()
+	return true
 
 
 # Performs one step of an action. Returns true when the action is finished
 func _perform_action(actor: Character, action: Dictionary) -> bool:
 	match action["type"]:
 		Actions.MOVE:
-			return await _perform_move(actor, action)
+			return _perform_move(actor, action)
 
 	# Unknown actions finish immediately so they can't block the turn cycle
 	push_warning("[Actions] No handler for action type: %s" % action["type"])
@@ -201,23 +315,17 @@ func _perform_action(actor: Character, action: Dictionary) -> bool:
 
 # Moves the actor one tile towards the destination. Returns true when the move is finished
 func _perform_move(actor: Character, action: Dictionary) -> bool:
-	# Clicks outside the map aim for the nearest tile on the map's edge
-	var destination: Vector2i = _clamp_to_map(action["destination"])
-
 	# Calculate a path if there is none yet, or if the next tile has become blocked
 	if not actor.has_path() or is_tile_blocked_for(actor, actor.path[0]):
-		_refresh_astar_obstacles(actor)
-		# true = if the destination can't be reached, path to the closest reachable tile instead
-		actor.set_path(astar.get_id_path(actor.grid_pos, destination, true))
+		actor.set_path(_find_path(actor, action["destination"]))
 
 	# No tiles left to walk: the actor has arrived, or is as close as it can get
 	if not actor.has_path():
 		return true
 
-	# Consume energy and animate single-tile step
+	# Consume energy and step one tile
 	actor.consume_energy()
 	actor.continue_path()
-	await actor.step_completed
 
 	# The move is finished once the whole path has been walked
 	return not actor.has_path()
@@ -249,6 +357,12 @@ func has_active_player_actions() -> bool:
 # ==============================================================================
 # Pathfinding & Collision Checks
 # ==============================================================================
+
+# Returns the path from the actor towards the destination, ending as close as it can get
+func _find_path(actor: Character, destination: Vector2i) -> Array[Vector2i]:
+	_refresh_astar_obstacles(actor)
+	# true = if the destination can't be reached, path to the closest reachable tile instead
+	return astar.get_id_path(actor.grid_pos, _clamp_to_map(destination), true)
 
 # Marks hostile characters as solid obstacles in AStar relative to the moving actor
 func _refresh_astar_obstacles(for_actor: Character) -> void:
@@ -293,29 +407,29 @@ func _build_save_data() -> Dictionary:
 		"characters": character_data,
 	}
 
-
-# Restores the game state from a save Dictionary
-func _apply_save_data(save_data: Dictionary) -> void:
+# Rebuilds the world from a save Dictionary. Returns true on success
+func _apply_save_data(save_data: Dictionary) -> bool:
 	# Refuse saves written in an older format
 	if int(save_data.get("version", 1)) < SAVE_VERSION:
 		push_warning("[Save] Save file uses an old format and can't be loaded")
-		return
+		return false
 
-	# Cancel anything players were doing before the load
-	pending_actions.clear()
-	for character in entities.values():
-		character.clear_path()
+	# Remove the current world so it can be rebuilt from the save
+	for entity_id in entities.keys():
+		despawn_character(entity_id)
+	next_entity_id = 1
 
-	# Restore each character by its entity ID
+	# Recreate characters in ID order, since registration order decides turn order
 	var character_data: Dictionary = save_data.get("characters", {})
-	for id_text in character_data:
-		var entity_id: int = int(id_text)
-		if entities.has(entity_id):
-			entities[entity_id].load_data(character_data[id_text])
+	var entity_ids: Array = character_data.keys().map(func(id_text): return int(id_text))
+	entity_ids.sort()
+	for entity_id in entity_ids:
+		spawn_character(character_data[str(entity_id)], entity_id)
 
 	# Restore world counters
 	turn_manager.total_ticks = int(save_data.get("total_ticks", 0))
-	next_entity_id = max(next_entity_id, int(save_data.get("next_entity_id", next_entity_id)))
+	next_entity_id = max(next_entity_id, int(save_data.get("next_entity_id", 1)))
+	return true
 
 
 # ==============================================================================

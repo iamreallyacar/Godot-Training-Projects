@@ -3,12 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://x2sflfwwdyox" path="res://assets/tiles/Placeholder Tile.png" id="1_mlf6e"]
 [ext_resource type="Script" uid="uid://bn675y0iglx6n" path="res://scripts/game/game_scene.gd" id="1_ycayy"]
 [ext_resource type="PackedScene" uid="uid://b5m2ditcbtrut" path="res://scenes/ui/pause_menu.tscn" id="4_bw6k5"]
-[ext_resource type="PackedScene" uid="uid://hem40cfp6f0f" path="res://scenes/characters/character.tscn" id="4_rurhu"]
-[ext_resource type="Script" uid="uid://bcmxt5tuvjpms" path="res://resources/species_resource.gd" id="5_kk2rg"]
-[ext_resource type="Script" uid="uid://dd0o7hc3dgyyh" path="res://resources/class_resource.gd" id="6_b5spy"]
-[ext_resource type="PackedScene" uid="uid://c1bvxhnq1wbrg" path="res://scenes/characters/controllers/player_controller.tscn" id="7_kk2rg"]
 [ext_resource type="Script" uid="uid://f30fc3tej61e" path="res://scripts/game/turn_manager.gd" id="8_b5spy"]
-[ext_resource type="Script" uid="uid://ba0ihkswy86ct" path="res://scripts/characters/controllers/npc_controller.gd" id="9_utbpp"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_mlf6e"]
 texture = ExtResource("1_mlf6e")
@@ -19,22 +14,6 @@ texture_region_size = Vector2i(48, 48)
 tile_size = Vector2i(48, 48)
 sources/2 = SubResource("TileSetAtlasSource_mlf6e")
 
-[sub_resource type="Resource" id="Resource_ycayy"]
-script = ExtResource("5_kk2rg")
-metadata/_custom_type_script = "uid://bcmxt5tuvjpms"
-
-[sub_resource type="Resource" id="Resource_bw6k5"]
-script = ExtResource("6_b5spy")
-metadata/_custom_type_script = "uid://dd0o7hc3dgyyh"
-
-[sub_resource type="Resource" id="Resource_2nc0e"]
-script = ExtResource("5_kk2rg")
-metadata/_custom_type_script = "uid://bcmxt5tuvjpms"
-
-[sub_resource type="Resource" id="Resource_xv5nm"]
-script = ExtResource("6_b5spy")
-metadata/_custom_type_script = "uid://dd0o7hc3dgyyh"
-
 [node name="GameScene" type="Node2D" unique_id=777211476]
 script = ExtResource("1_ycayy")
 
@@ -42,32 +21,12 @@ script = ExtResource("1_ycayy")
 tile_map_data = PackedByteArray("AAAAAAAAAgAAAAAAAAABAAAAAgAAAAAAAAACAAAAAgAAAAAAAAADAAAAAgAAAAAAAAAEAAAAAgAAAAAAAAAEAAEAAgAAAAAAAAAEAAIAAgAAAAAAAAAAAAEAAgAAAAAAAAAAAAIAAgAAAAAAAAABAAEAAgAAAAAAAAACAAEAAgAAAAAAAAACAAIAAgAAAAAAAAABAAIAAgAAAAAAAAADAAIAAgAAAAAAAAADAAEAAgAAAAAAAAAAAAMAAgAAAAAAAAAAAAQAAgAAAAAAAAABAAMAAgAAAAAAAAABAAQAAgAAAAAAAAACAAMAAgAAAAAAAAACAAQAAgAAAAAAAAADAAMAAgAAAAAAAAADAAQAAgAAAAAAAAAEAAMAAgAAAAAAAAAEAAQAAgAAAAAAAAAAAAUAAgAAAAAAAAAAAAYAAgAAAAAAAAAAAAcAAgAAAAAAAAAAAAgAAgAAAAAAAAAAAAkAAgAAAAAAAAABAAUAAgAAAAAAAAABAAYAAgAAAAAAAAABAAcAAgAAAAAAAAABAAgAAgAAAAAAAAABAAkAAgAAAAAAAAACAAUAAgAAAAAAAAACAAYAAgAAAAAAAAACAAcAAgAAAAAAAAACAAgAAgAAAAAAAAACAAkAAgAAAAAAAAADAAUAAgAAAAAAAAADAAYAAgAAAAAAAAADAAcAAgAAAAAAAAADAAgAAgAAAAAAAAADAAkAAgAAAAAAAAAEAAUAAgAAAAAAAAAEAAYAAgAAAAAAAAAEAAcAAgAAAAAAAAAEAAgAAgAAAAAAAAAEAAkAAgAAAAAAAAAFAAAAAgAAAAAAAAAFAAEAAgAAAAAAAAAFAAIAAgAAAAAAAAAFAAMAAgAAAAAAAAAFAAQAAgAAAAAAAAAFAAUAAgAAAAAAAAAFAAYAAgAAAAAAAAAFAAcAAgAAAAAAAAAFAAgAAgAAAAAAAAAFAAkAAgAAAAAAAAAGAAAAAgAAAAAAAAAGAAEAAgAAAAAAAAAGAAIAAgAAAAAAAAAGAAMAAgAAAAAAAAAGAAQAAgAAAAAAAAAGAAUAAgAAAAAAAAAGAAYAAgAAAAAAAAAGAAcAAgAAAAAAAAAGAAgAAgAAAAAAAAAGAAkAAgAAAAAAAAAHAAAAAgAAAAAAAAAHAAEAAgAAAAAAAAAHAAIAAgAAAAAAAAAHAAMAAgAAAAAAAAAHAAQAAgAAAAAAAAAHAAUAAgAAAAAAAAAHAAYAAgAAAAAAAAAHAAcAAgAAAAAAAAAHAAgAAgAAAAAAAAAHAAkAAgAAAAAAAAAIAAAAAgAAAAAAAAAIAAEAAgAAAAAAAAAIAAIAAgAAAAAAAAAIAAMAAgAAAAAAAAAIAAQAAgAAAAAAAAAIAAUAAgAAAAAAAAAIAAYAAgAAAAAAAAAIAAcAAgAAAAAAAAAIAAgAAgAAAAAAAAAIAAkAAgAAAAAAAAAJAAAAAgAAAAAAAAAJAAEAAgAAAAAAAAAJAAIAAgAAAAAAAAAJAAMAAgAAAAAAAAAJAAQAAgAAAAAAAAAJAAUAAgAAAAAAAAAJAAYAAgAAAAAAAAAJAAcAAgAAAAAAAAAJAAgAAgAAAAAAAAAJAAkAAgAAAAAAAAA=")
 tile_set = SubResource("TileSet_xv5nm")
 
+[node name="Characters" type="Node2D" parent="." unique_id=1488650729]
+
 [node name="PauseMenu" parent="." unique_id=1510525606 instance=ExtResource("4_bw6k5")]
-
-[node name="Player" parent="." unique_id=1854431885 node_paths=PackedStringArray("tile_map") instance=ExtResource("4_rurhu")]
-tile_map = NodePath("../TileMapLayer")
-species = SubResource("Resource_ycayy")
-character_class = SubResource("Resource_bw6k5")
-
-[node name="PlayerController" parent="Player" unique_id=1409059536 node_paths=PackedStringArray("tile_map") instance=ExtResource("7_kk2rg")]
-tile_map = NodePath("../../TileMapLayer")
-
-[node name="Camera2D" type="Camera2D" parent="Player" unique_id=616286903]
 
 [node name="TurnManager" type="Node" parent="." unique_id=2062060203]
 script = ExtResource("8_b5spy")
 
-[node name="NPC" parent="." unique_id=138370598 node_paths=PackedStringArray("tile_map") instance=ExtResource("4_rurhu")]
-tile_map = NodePath("../TileMapLayer")
-species = SubResource("Resource_2nc0e")
-character_class = SubResource("Resource_xv5nm")
-grid_pos = Vector2i(5, 5)
-
-[node name="NPCController" type="Node" parent="NPC" unique_id=404562284]
-script = ExtResource("9_utbpp")
-
 [connection signal="load_requested" from="PauseMenu" to="." method="_on_pause_menu_load_requested"]
 [connection signal="save_requested" from="PauseMenu" to="." method="_on_pause_menu_save_requested"]
-[connection signal="action_requested" from="Player/PlayerController" to="." method="_on_player_controller_action_requested"]
-
-[editable path="NPC"]
