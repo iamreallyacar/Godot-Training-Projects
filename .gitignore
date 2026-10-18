@@ -1,1 +1,12 @@
-.obsidian/
+# Obsidian: settings, snippets and templates are shared,
+# but per-device state is not, because it changes constantly and causes merge conflicts
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+.obsidian/workspaces.json
+.obsidian/cache
+
+# Community plugin settings can contain API keys or tokens; uncomment if you add such plugins
+# .obsidian/plugins/*/data.json
+
+# Notes deleted inside Obsidian (when set to move to the vault's .trash folder)
+.trash/
