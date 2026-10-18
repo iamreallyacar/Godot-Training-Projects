@@ -10,9 +10,18 @@ signal back_requested
 @onready var back_button: Button = $CenterContainer/PanelContainer/MarginContainer/VBoxContainer/ButtonRow/BackButton
 
 
+# ==============================================================================
+# Lifecycle & Initialization
+# ==============================================================================
+
+# Called when the node enters the scene tree for the first time
 func _ready() -> void:
 	refresh_save_list()
 
+
+# ==============================================================================
+# Menu Control
+# ==============================================================================
 
 # Opens the menu and refreshes the file list
 func open() -> void:
@@ -29,7 +38,7 @@ func close() -> void:
 func refresh_save_list() -> void:
 	save_item_list.clear()
 	confirm_load_button.disabled = true
-	
+
 	var files: Array[String] = SaveManager.get_save_files()
 	if files.is_empty():
 		save_item_list.visible = false
@@ -40,6 +49,10 @@ func refresh_save_list() -> void:
 		for file in files:
 			save_item_list.add_item(file)
 
+
+# ==============================================================================
+# Signal Callbacks
+# ==============================================================================
 
 # Enables the Load button once a file is highlighted
 func _on_save_item_list_item_selected(_index: int) -> void:

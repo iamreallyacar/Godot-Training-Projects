@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://ct5s672kh5qsv"]
 
-[ext_resource type="Script" uid="uid://byinevo7f5d4u" path="res://scripts/save_load_menu.gd" id="1_rhvdu"]
+[ext_resource type="Script" uid="uid://byinevo7f5d4u" path="res://scripts/ui/save_load_menu.gd" id="1_rhvdu"]
 
 [node name="SaveLoadMenu" type="Control" unique_id=1816309855]
 layout_mode = 3

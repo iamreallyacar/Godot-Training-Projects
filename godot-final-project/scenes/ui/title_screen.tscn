@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://pk6bb36rhebq"]
 
-[ext_resource type="Script" uid="uid://qeiu4tfacssx" path="res://scripts/title_screen.gd" id="1_v6p8y"]
-[ext_resource type="PackedScene" uid="uid://ct5s672kh5qsv" path="res://scenes/save_load_menu.tscn" id="2_sa3yf"]
+[ext_resource type="Script" uid="uid://qeiu4tfacssx" path="res://scripts/ui/title_screen.gd" id="1_v6p8y"]
+[ext_resource type="PackedScene" uid="uid://ct5s672kh5qsv" path="res://scenes/ui/save_load_menu.tscn" id="2_sa3yf"]
 
 [node name="TitleScreen" type="Control" unique_id=407755350]
 layout_mode = 3

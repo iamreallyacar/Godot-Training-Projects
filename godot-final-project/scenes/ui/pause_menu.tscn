@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://b5m2ditcbtrut"]
 
-[ext_resource type="Script" uid="uid://6qx4c1wegfmj" path="res://scripts/pause_menu.gd" id="1_n87rw"]
-[ext_resource type="PackedScene" uid="uid://ct5s672kh5qsv" path="res://scenes/save_load_menu.tscn" id="2_myx47"]
+[ext_resource type="Script" uid="uid://6qx4c1wegfmj" path="res://scripts/ui/pause_menu.gd" id="1_n87rw"]
+[ext_resource type="PackedScene" uid="uid://ct5s672kh5qsv" path="res://scenes/ui/save_load_menu.tscn" id="2_myx47"]
 
 [node name="PauseMenu" type="CanvasLayer" unique_id=1510525606]
 layer = 10

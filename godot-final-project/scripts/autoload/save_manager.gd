@@ -2,9 +2,17 @@ extends Node
 
 const SAVE_DIR: String = "user://saves/"
 
+# Save data waiting to be applied once the Game Scene loads
 var pending_save_data: Dictionary = {}
+# The save file the current playthrough writes to
 var current_save_file: String = ""
 
+
+# ==============================================================================
+# Lifecycle & Initialization
+# ==============================================================================
+
+# Called when the node enters the scene tree for the first time
 func _ready() -> void:
 	_ensure_save_directory_exists()
 
@@ -15,17 +23,11 @@ func _ensure_save_directory_exists() -> void:
 		DirAccess.make_dir_recursive_absolute(SAVE_DIR)
 
 
-# Gets list of save files
-func get_save_files() -> Array[String]:
-	_ensure_save_directory_exists()
-	var files: Array[String] = []
-	for file_name in DirAccess.get_files_at(SAVE_DIR):
-		if file_name.ends_with(".json"):
-			files.append(file_name)
-	files.sort()
-	return files
+# ==============================================================================
+# Save & Load
+# ==============================================================================
 
-# Saves Game
+# Writes the save data to a file. Returns true on success
 func save_game(file_name: String, data: Dictionary) -> bool:
 	_ensure_save_directory_exists()
 	var full_path = SAVE_DIR + file_name
@@ -33,7 +35,7 @@ func save_game(file_name: String, data: Dictionary) -> bool:
 	# Save timestamp
 	data["last_saved_time"] = int(Time.get_unix_time_from_system())
 	data["last_saved_display"] = Time.get_datetime_string_from_system(false, true)
-	
+
 	var file = FileAccess.open(full_path, FileAccess.WRITE)
 	if not file:
 		push_error("Failed to write save file: " + full_path)
@@ -45,7 +47,7 @@ func save_game(file_name: String, data: Dictionary) -> bool:
 	return true
 
 
-# Loads Game
+# Reads the save data from a file. Returns an empty Dictionary on failure
 func load_game(file_name: String) -> Dictionary:
 	var full_path = SAVE_DIR + file_name
 	if not FileAccess.file_exists(full_path):
@@ -66,6 +68,22 @@ func load_game(file_name: String) -> Dictionary:
 	return parsed
 
 
+# ==============================================================================
+# Save File Queries
+# ==============================================================================
+
+# Returns a sorted list of save files
+func get_save_files() -> Array[String]:
+	_ensure_save_directory_exists()
+	var files: Array[String] = []
+	for file_name in DirAccess.get_files_at(SAVE_DIR):
+		if file_name.ends_with(".json"):
+			files.append(file_name)
+	files.sort()
+	return files
+
+
+# Returns the next unused save file name, e.g. "save_3.json"
 func get_next_save_file_name() -> String:
 	var files = get_save_files()
 	var max_index = 0
@@ -76,24 +94,25 @@ func get_next_save_file_name() -> String:
 				max_index = max(max_index, int(number_part))
 	return "save_%d.json" % (max_index + 1)
 
+
 # Reads the saved timestamp for a file without altering current_save_file
 func get_save_time(file_name: String) -> float:
 	var full_path = SAVE_DIR + file_name
 	if not FileAccess.file_exists(full_path):
 		return -1.0
-	
+
 	var file = FileAccess.open(full_path, FileAccess.READ)
 	if not file:
 		return -1.0
-	
+
 	var json_string = file.get_as_text()
 	file.close()
-	
+
 	var parsed = JSON.parse_string(json_string)
 	if parsed is Dictionary and parsed.has("last_saved_time"):
 		return float(parsed["last_saved_time"])
-	
-	# Fallback for older saves created before last_saved_time existed:
+
+	# Fallback for older saves created before last_saved_time existed
 	return float(FileAccess.get_modified_time(full_path))
 
 
@@ -102,14 +121,14 @@ func get_latest_save_file() -> String:
 	var files: Array[String] = get_save_files()
 	if files.is_empty():
 		return ""
-	
+
 	var latest_file: String = ""
 	var latest_time: float = -1.0
-	
+
 	for file_name in files:
 		var save_time = get_save_time(file_name)
 		if save_time > latest_time:
 			latest_time = save_time
 			latest_file = file_name
-			
+
 	return latest_file
