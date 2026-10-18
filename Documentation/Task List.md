@@ -1,11 +1,14 @@
 To-do:
 
-1. Expand on features
-2. Create requirements list
-3. Document project architecture
-4. Figure out art development pipeline
-5. Figure out how to test multiplayer features
-6. Figure out how to add cultivation elements into the idea
+1. Create inventory system
+2. Add sprite for player and npc
+3. Add texture for floor tiles
+4. Expand on features
+5. Create requirements list
+6. Document project architecture
+7. Figure out art development pipeline
+8. Figure out how to test multiplayer features
+9. Figure out how to add cultivation elements into the idea
 
 Completed (17-Oct-2026):
 
