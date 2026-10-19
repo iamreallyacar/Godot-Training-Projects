@@ -16,6 +16,7 @@ Files: `scripts/autoload/save_manager.gd` (autoload `SaveManager`), `scripts/gam
 - [x] `SDT-2` `total_ticks`
 - [x] `SDT-3` Every entity, with its inventory saved with its character
 - [ ] Save more of the world as it appears (maps, relationships)
+- [ ] `SDT-3` Save each character's stats once they can change permanently (levelling, `DTH-7`). Today `_calculate_stats` rebuilds them from species and class on load, so changed stats would be lost
 
 ```
 {

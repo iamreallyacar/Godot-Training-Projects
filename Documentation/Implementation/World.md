@@ -42,8 +42,8 @@ Player 1 has Speed 100. Player 2 and NPC 1 have Speed 200.
 
 ### Game Scene
 
-- Scene tree: `GameScene` (Node2D) with `TileMapLayer`, `GroundItems` (parent of every ground item), `Characters` (parent of every character), `PauseMenu` and `TurnManager`. Tree order is draw order, so items draw under characters
-- `game_scene.gd` sections, in order: Lifecycle & Initialization, Entity Registry & Spawning, Action Pipeline, Turn System & Action Processing, Pathfinding & Collision Checks, Save & Load, Network Sync, Signal Callbacks
+- Scene tree: `GameScene` (Node2D) with `TileMapLayer`, `GroundItems` (parent of every ground item), `Characters` (parent of every character), `InventoryWindow`, `PauseMenu` and `TurnManager`. Tree order is draw order, so items draw under characters
+- `game_scene.gd` sections, in order: Lifecycle & Initialization, Entity Registry & Spawning, Action Pipeline, Turn System & Action Processing, Pathfinding & Collision Checks, Ground Items, Save & Load, Network Sync, Signal Callbacks
 - `player` and `npc` nodes no longer exist in the scene. Every entity is spawned from data (see [[Implementation/Characters#Identity]])
 - A new world is built from `STARTING_ENTITIES` (the NPC and two item piles); each new player gets `NEW_PLAYER_CHARACTER`
 - [ ] Move the starting entities out of code and into data

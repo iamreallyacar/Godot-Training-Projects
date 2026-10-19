@@ -1,6 +1,6 @@
 > Player-facing requirements: [[Features/User Interface]]
 
-Files: `scenes/ui/` and `scripts/ui/` (`title_screen`, `pause_menu`, `save_load_menu`)
+Files: `scenes/ui/` and `scripts/ui/` (`title_screen`, `pause_menu`, `save_load_menu`, `inventory_window`, `inventory_slot`)
 
 # Title Screen
 
@@ -28,7 +28,7 @@ Files: `scenes/ui/` and `scripts/ui/` (`title_screen`, `pause_menu`, `save_load_
 - [x] `PAU-8` `set_host_mode(is_host)` hides Save and Load for clients
 - [ ] `PAU-9` Settings button exists but isn't connected
 - [x] `PAU-10` Quit closes the game
-- [x] Return to Title emits `return_to_title_requested`; the Game Scene leaves the game (see [[Implementation/Multiplayer#Leaving]])
+- [x] `PAU-11` Return to Title emits `return_to_title_requested`; the Game Scene leaves the game (see [[Implementation/Multiplayer#Leaving]])
 - [ ] Confirm before returning to the title or quitting with unsaved progress
 
 # Save List
@@ -68,7 +68,17 @@ Not started.
 ## HUD Elements
 
 - [ ] `GSC-3` Hotbar with 10 slots
-- [ ] `GSC-4` On-screen inventory window: 50-slot grid toggled with a key, right-click a slot to drop
+- [x] `GSC-4` `InventoryWindow` (`inventory_window.tscn`) is a `CanvasLayer` on layer 5, under the pause menu, instanced in the Game Scene
+- [x] It builds one `InventorySlot` button per inventory slot at runtime, so it follows the slot count in `Inventory` (`DEFAULT_SLOT_COUNT`)
+- [x] `set_inventory(inventory)` is called from `_add_local_player_controls`, and the window redraws on the inventory's `changed` signal. On a client that is the host's copy arriving (see [[Implementation/Multiplayer#Sync]])
+- [x] `GSC-9` Opened and closed by the `toggle_inventory` input action (I) or the on-screen Inventory button, so it can be reached by mouse alone (`MOV-2`)
+- [x] `GSC-10` Dropping uses only the left mouse button (`MOV-1`): click a slot to select it, then Drop 1 or Drop All. The slots share a `ButtonGroup`, so only one is selected; clicking it again deselects it
+- [x] The window never changes the inventory. It emits `drop_requested(slot_index, count)`, and the Game Scene turns that into `Actions.drop` through `_request_local_action`, the same route as clicks on the field
+- [x] Empty slots are disabled, and the selection is cleared when its slot empties
+- [x] The window and its buttons stop mouse input, so clicks on them never reach the field. Buttons have `focus_mode` none, so keys don't press them
+- [x] A slot shows the item's icon (`ItemResource.get_display_icon()`, `icon.svg` until icons are drawn), the count above 1, and the item name as a tooltip
+- [ ] Drop a chosen amount (only 1 or the whole stack for now)
+- [ ] Moving items between slots
 - [ ] `GSC-5` Equipment slots from the species
 - [ ] `GSC-6` Tooltip
 - [ ] `GSC-7` Message log

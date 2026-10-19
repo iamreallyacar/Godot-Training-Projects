@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://bn675y0iglx6n" path="res://scripts/game/game_scene.gd" id="1_ycayy"]
 [ext_resource type="PackedScene" uid="uid://b5m2ditcbtrut" path="res://scenes/ui/pause_menu.tscn" id="4_bw6k5"]
 [ext_resource type="Script" uid="uid://f30fc3tej61e" path="res://scripts/game/turn_manager.gd" id="8_b5spy"]
+[ext_resource type="PackedScene" path="res://scenes/ui/inventory_window.tscn" id="9_inv"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_mlf6e"]
 texture = ExtResource("1_mlf6e")
@@ -25,11 +26,14 @@ tile_set = SubResource("TileSet_xv5nm")
 
 [node name="Characters" type="Node2D" parent="." unique_id=1488650729]
 
+[node name="InventoryWindow" parent="." instance=ExtResource("9_inv")]
+
 [node name="PauseMenu" parent="." unique_id=1510525606 instance=ExtResource("4_bw6k5")]
 
 [node name="TurnManager" type="Node" parent="." unique_id=2062060203]
 script = ExtResource("8_b5spy")
 
+[connection signal="drop_requested" from="InventoryWindow" to="." method="_on_inventory_window_drop_requested"]
 [connection signal="load_requested" from="PauseMenu" to="." method="_on_pause_menu_load_requested"]
 [connection signal="return_to_title_requested" from="PauseMenu" to="." method="_on_pause_menu_return_to_title_requested"]
 [connection signal="save_requested" from="PauseMenu" to="." method="_on_pause_menu_save_requested"]

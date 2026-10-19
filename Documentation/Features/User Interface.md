@@ -5,7 +5,7 @@
 - `TTL-1` New Game always creates a new save file (see [[Features/Save and Load]])
 - `TTL-2` New Game opens [[#Character Creation]]
 - `TTL-3` Load Game opens the [[#Save List]]
-- `TTL-4` Host Game starts a new game that others can join (see [[Features/Multiplayer]])
+- `TTL-4` A "Let others join" checkbox lets others join the game started with New Game, Load Game or Resume (see [[Features/Multiplayer]])
 - `TTL-5` Join Game connects to a host; the address box can be left empty to use the same computer
 - `TTL-6` Resume continues the most recent save
 - `TTL-7` Resume is disabled when there is no save
@@ -27,8 +27,8 @@
 - `PAU-8` Save and Load are only shown to the host (see [[Features/Multiplayer]])
 - `PAU-9` Settings opens [[#Settings]]
 - `PAU-10` Quit closes the game
+- `PAU-11` Return to Title leaves the game and goes back to the title screen
 
-- Should Quit go to the title screen first, with a separate quit to desktop?
 
 # Save List
 
@@ -73,7 +73,9 @@
 ## HUD Elements
 
 - `GSC-3` Hotbar with 10 slots
-- `GSC-4` Inventory with 50 slots
+- `GSC-4` Inventory with 100 slots
+- `GSC-9` The inventory window opens and closes with the I key or an on-screen Inventory button
+- `GSC-10` Clicking a slot selects it; Drop 1 or Drop All then drops from it onto your tile (see [[Features/Objects#Ground Items|GRD-5]])
 - `GSC-5` Equipment slots, which depend on [[Features/Characters#Species|species]]
 - `GSC-6` Tooltip
 - `GSC-7` Message log

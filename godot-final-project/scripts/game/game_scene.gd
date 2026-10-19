@@ -78,6 +78,7 @@ var is_processing_turn: bool = false
 @onready var turn_manager: TurnManager = $TurnManager
 @onready var ground_items_root: Node2D = $GroundItems
 @onready var characters_root: Node2D = $Characters
+@onready var inventory_window: InventoryWindow = $InventoryWindow
 
 # ==============================================================================
 # Lifecycle & Initialization
@@ -200,6 +201,9 @@ func _add_local_player_controls(character: Character) -> void:
 	controller.tile_map = tile_map
 	controller.action_requested.connect(_on_player_controller_action_requested)
 	character.add_child(controller)
+
+	# The inventory window shows this character's inventory
+	inventory_window.set_inventory(character.inventory)
 
 	# The camera follows the character
 	var camera := Camera2D.new()
@@ -708,7 +712,16 @@ func _client_receive_inventory(entity_id: int, inventory_data: Array) -> void:
 
 # Triggered when PlayerController requests an action for this computer's player
 func _on_player_controller_action_requested(action: Dictionary) -> void:
-	# The host handles it directly; a client sends it to the host
+	_request_local_action(action)
+
+
+# Triggered when the inventory window asks to drop items from a slot
+func _on_inventory_window_drop_requested(slot_index: int, count: int) -> void:
+	_request_local_action(Actions.drop(slot_index, count))
+
+
+# Sends an action for this computer's player: the host handles it directly, a client sends it to the host
+func _request_local_action(action: Dictionary) -> void:
 	if multiplayer.is_server():
 		submit_action(Network.local_player_id, action)
 	else:

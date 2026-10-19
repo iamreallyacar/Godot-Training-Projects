@@ -1,0 +1,76 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/inventory_window.gd" id="1_inv"]
+
+[node name="InventoryWindow" type="CanvasLayer"]
+layer = 5
+script = ExtResource("1_inv")
+
+[node name="ToggleButton" type="Button" parent="."]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 16.0
+offset_top = -56.0
+offset_right = 176.0
+offset_bottom = -16.0
+grow_vertical = 0
+focus_mode = 0
+text = "Inventory (I)"
+
+[node name="Window" type="PanelContainer" parent="."]
+visible = false
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -16.0
+offset_right = -16.0
+grow_horizontal = 0
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="Window"]
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 12
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Window/MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="TitleLabel" type="Label" parent="Window/MarginContainer/VBoxContainer"]
+layout_mode = 2
+text = "Inventory"
+horizontal_alignment = 1
+
+[node name="SlotGrid" type="GridContainer" parent="Window/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/h_separation = 4
+theme_override_constants/v_separation = 4
+columns = 10
+
+[node name="ButtonRow" type="HBoxContainer" parent="Window/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="DropOneButton" type="Button" parent="Window/MarginContainer/VBoxContainer/ButtonRow"]
+custom_minimum_size = Vector2(120, 32)
+layout_mode = 2
+focus_mode = 0
+disabled = true
+text = "Drop 1"
+
+[node name="DropAllButton" type="Button" parent="Window/MarginContainer/VBoxContainer/ButtonRow"]
+custom_minimum_size = Vector2(120, 32)
+layout_mode = 2
+focus_mode = 0
+disabled = true
+text = "Drop All"
+
+[connection signal="pressed" from="ToggleButton" to="." method="_on_toggle_button_pressed"]
+[connection signal="pressed" from="Window/MarginContainer/VBoxContainer/ButtonRow/DropOneButton" to="." method="_on_drop_one_button_pressed"]
+[connection signal="pressed" from="Window/MarginContainer/VBoxContainer/ButtonRow/DropAllButton" to="." method="_on_drop_all_button_pressed"]

@@ -31,8 +31,7 @@ theme_override_constants/separation = 12
 [node name="Resume" type="Button" parent="CenterContainer/VBoxContainer" unique_id=1007348859]
 custom_minimum_size = Vector2(300, 50)
 layout_mode = 2
-text = "Resume
-"
+text = "Resume"
 
 [node name="LoadButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=118876380]
 custom_minimum_size = Vector2(300, 50)
@@ -42,7 +41,7 @@ text = "Load"
 [node name="SaveButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=788668916]
 custom_minimum_size = Vector2(300, 50)
 layout_mode = 2
-text = "save"
+text = "Save"
 
 [node name="SettingsButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=1864413340]
 custom_minimum_size = Vector2(300, 50)
@@ -50,6 +49,7 @@ layout_mode = 2
 text = "Settings"
 
 [node name="TitleButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=1218295324]
+custom_minimum_size = Vector2(300, 50)
 layout_mode = 2
 text = "Return to Title"
 

@@ -13,7 +13,7 @@
 
 # Inventory
 
-- `INV-1` Inventory is limited by slot count only (50 slots, see [[Features/User Interface#HUD Elements]]), with no weight restrictions
+- `INV-1` Inventory is limited by slot count only (100 slots, see [[Features/User Interface#HUD Elements]]), with no weight restrictions
 - `INV-2` Adding items fills existing matching stacks before taking new slots
 
 # Ground Items

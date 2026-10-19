@@ -2,7 +2,7 @@
 
 ## Inventory (current goal)
 
-1. On-screen inventory window: 50-slot grid toggled with a key, right-click a slot to drop (Step 8)
+1. Style the inventory window (panel, slot look, selection highlight, position)
 2. Draw icons for wood, sword and other items in Pixelorama (also used as dropped item sprites)
 
 ## Combat and Gameplay
@@ -24,7 +24,7 @@
 ## Fixes and Polish
 
 1. Confirm before Return to Title or Quit when there's unsaved progress
-2. Fix the world clock bug where a faster NPC blocks a player's step while time advances (do with the world clock, see Features/World)
+2. Fix the world clock bug where a faster NPC blocks a player's step while time advances (do with the world clock, see [[Implementation/World#World Clock]])
 
 ## Art
 
@@ -45,6 +45,7 @@
 1. Implemented the drop action: drops from an inventory slot onto your own tile for one turn, joining a matching pile (`GRD-5`)
 2. Added removing from a specific inventory slot
 3. Removed finished tasks: picking up, updating a pile's count and the wait action (done on 19-Oct-2026)
+4. Added the on-screen inventory window: toggled with I or a button, select a slot and drop 1 or all
 
 ## 19-Oct-2026
 

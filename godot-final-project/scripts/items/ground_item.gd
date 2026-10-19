@@ -3,8 +3,6 @@ class_name GroundItem
 
 # Icons are shown at this size in pixels, whatever size the image is
 const ICON_SIZE: float = 32.0
-# Shown when an item has no icon yet
-const MISSING_ICON: Texture2D = preload("res://icon.svg")
 
 # The item lying here, and how many of it
 var item_path: String = ""
@@ -36,7 +34,7 @@ func set_count(new_count: int) -> void:
 # Shows the item's icon, scaled to ICON_SIZE
 func _update_sprite() -> void:
 	var item := ItemResource.from_path(item_path)
-	var icon: Texture2D = item.icon if item and item.icon else MISSING_ICON
+	var icon: Texture2D = item.get_display_icon() if item else ItemResource.MISSING_ICON
 
 	sprite.texture = icon
 	sprite.scale = Vector2.ONE * (ICON_SIZE / icon.get_width())
