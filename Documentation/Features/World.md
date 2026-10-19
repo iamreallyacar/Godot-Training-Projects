@@ -51,7 +51,7 @@ A map is any area of the world. A map claimed by a faction is a [[Features/Settl
 - How big is a map in tiles, and is the size the same everywhere?
 - Is the world a fixed set of maps or generated? How are maps connected?
 - Does danger scale with the player or is it fixed per place?
-- What does each type change: resources, enemies, buildable area, cultivation (Qi and element)? Which types can be settled, can oceans?
+- What does each type change: resources, enemies, buildable area, cultivation (SP (spirit) and element)? Which types can be settled, can oceans?
 - Do enemies respawn, and how often? Are they visible before the player gets close, or is there line of sight or fog of war?
 - Are there underground or multi-level areas as separate maps (caves) or as floors?
 

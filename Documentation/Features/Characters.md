@@ -18,7 +18,9 @@
 - NPCs suffer no penalty for dying, because the player can't fully control them
 
 - Do NPCs gain exp and levels while the player isn't with them (residents working, exploration teams), or only while in the party?
+	- Since the process of levelling up has to be the same for NPC and player, levelling up only happens when characters gain attribute exp (which can also happen when getting skill exp). Generally the chances of player levelling up is much higher because they actively do more things. Exploration teams and residents work autonomously and allow them to get skill exp which gives trait exp and let's them level up autonomously. NPC not with the player may also eat food and gain attribute exp, which will help them level up. I am tempted to make it so Npc's growth rate (base skill potential and base attribute potential) is just higher but that feels very artificial. Another reason why I want to make npc grow faster is also because I feel like in a lot of games players are encouraged to abandoned NPC they recruited for a long time for better new ones and I think there should be some merits to keeping NPCs you already had (although I don't want to make it so getting new npcs are pointless)
 - If the team-buff trait is the NPC's advantage, what happens to an NPC who is also strong in combat? Is the buff reason enough to bring a weak NPC along?
+	- I don't want to force the player into playing one way or another, I guess it's up to them to either stack a bunch of team buffs or bring outright hard hitting npcs. Team buffs are a way to encourage bringing NPCs in general. I intend to make some form of advantage for going solo too but I want to encourage bringing NPCs in general. I already discussed about adjusting NPC growth rate otherwise bringing NPCs along when you are strong will feel like carrying bagagges you have to protect just for the team buff
 
 ## Death
 
@@ -30,8 +32,13 @@ Death should be easy to recover from, but not so lenient that players stop tryin
 - Party members, slaves and pets count as NPCs of the settlement the player has set as home (see [[Features/Settlement#Home Settlement]]). When they die they respawn after a week, or immediately when the player visits a healer in a town (see [[Features/NPC AI#NPC Types]])
 
 - Is this the same humiliation as in [[Features/Relationships#Humiliation]] (0 to 100, drops 1 per week), or a separate death counter? Does the stat penalty fade over time or last for good?
+	- Stats in general should be easy to increase with food so the stat decrease can be permanent.
+	- Also make it so that death in the first 90 days has no penalties as an experiment period for players who are just starting out so they don't feel too scared to go outside.
+	- Yes it's the same humiliation
 - Where does a defeated player wake up: the home settlement, the nearest healer, where they fell? Does the fight carry on without them?
+	- Defeated players wake up immediately at the settlement they set as their home. When a player is defeated the fight ends and all the party members they bring with them gets sent to them as well.
 - Does the penalty hit the stat's current level, its potential, or a temporary modifier?
+	- The attribute's current level
 
 # Teams
 
@@ -46,8 +53,11 @@ Death should be easy to recover from, but not so lenient that players stop tryin
 
 - Does attacking a Neutral cost karma? Does it matter whether the Neutral is an animal or a person?
 - Do Friendlies fight Hostiles on their own when the player isn't involved? Would you want to watch NPC-versus-monster fights in the world?
+	- Friendlies should automatically fight hostile even if the player doesn't initiate the fight
 - Which team are pets and slaves on, and which team is the player on while enslaved?
+	- Pets, slave, and the player's master will all be on the friendly team
 - Player and Friendly characters can share a tile. Is that so a party of 8 can't block the player in a corridor?
+	- It's qol so players don't have to keep bumping into everyone within their base and can walk through everyone, also to handle multiplayer.
 
 # Stats
 
@@ -56,22 +66,24 @@ Each stat does one thing (e.g. Atk only affects physical damage), unlike Elin wh
 ## Combat
 
 - HP / Max HP / Max HP Potential
-- Qi / Max Qi / Max Qi Potential
+- SP (Spirit) / Max SP / Max SP Potential
 - Atk / Atk Potential: physical damage
 - Def / Def Potential: physical defence
 - Acc: accuracy
 - Eva: evasion
-- Mag: magic damage
-- Mdf: magic defence
+- Mys: mystic damage (spells and mystical arts)
+- Res: resistance (defence against spells and mystical arts)
 - Spd: how often the character acts (see [[Features/World#Turn System|Turn System]])
 
 - Potential: cultivation permanently raises it, and a higher potential makes that attribute level up faster
 
-- Is Potential a ceiling the stat grows towards, or a speed multiplier on levelling? Should Mag, Acc, Eva, Mdf and Spd have one too?
+- Is Potential a ceiling the stat grows towards, or a speed multiplier on levelling? Should Mys, Acc, Eva, Res and Spd have one too?
+	- Potential should be a multiplier to levelling speed. Something like the usual level up exp × potential/100. So 100 potential is the normal.
 - What is the damage formula in plain words: attack minus defence, a percentage reduction, something else?
 - How does hit chance work: Acc against Eva as a percentage, with a guaranteed minimum or maximum? Are there critical hits, and which stat controls them?
-- What is Qi spent on: spells, martial techniques, cultivation, all three?
-- How do Qi and Mag relate: is Mag the strength of a spell and Qi the fuel for it?
+- What is SP (Spirit) spent on: spells, martial techniques, cultivation, all three?
+	- SP should be spent on spells and mystical arts. Cultivation shouldn't consume SP for now, I don't have an idea for that. However, breakthrough should consume SP.
+- How do SP (Spirit) and Mys relate: is Mys the strength of a spell or mystical art and SP the fuel for it?
 
 ## Survival
 
@@ -186,7 +198,7 @@ For players, production skills raise item quality at production stations and unl
 
 - Low priority. No effects decided yet.
 
-- Which effects do you imagine: poison, burning, buffs from food, injuries, qi deviation from failed breakthroughs?
+- Which effects do you imagine: poison, burning, buffs from food, injuries, SP (spirit) deviation from failed breakthroughs?
 
 # Appearance
 

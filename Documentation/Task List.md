@@ -1,16 +1,18 @@
 # To-do
 
-1. Implement multiplayer
-2. Create inventory system
-3. Add sprites for player and NPC
-4. Add texture for floor tiles
-5. Expand on features
-6. Create requirements list
-7. Document project architecture
-8. Figure out art development pipeline
-9. Figure out how to add cultivation elements into the idea
+1. Add sprites for dropped item
+2. Add texture for floor tiles
+3. Expand on features
+4. Create requirements list
+5. Document project architecture
+6. Figure out art development pipeline
+7. Figure out how to add cultivation elements into the idea
 
 # Completed
+
+## 19-Oct-2026
+
+1. Begin implementing inventory system (no ui)
 
 ## 18-Oct-2026
 
