@@ -32,13 +32,13 @@
 
 # Save List
 
-- Shows every save file
+- Shows every save file name with its saved date and time
 - Shows a message when there are no saves
 - The Load button is enabled only once a save is selected
 - Double-clicking or pressing Enter on a save loads it right away
 - Back returns to the previous buttons
 
-- What does each row show: file name, date, playtime, character name, location, a screenshot? Can saves be deleted or renamed here?
+- Can saves be deleted or renamed in the save list?
 
 # Settings
 
@@ -65,13 +65,18 @@
 
 # Game Screen
 
+## World View
+
 - Playing field
 - Camera follows the player
-- Tooltip
-- Message log
+
+## HUD Elements
+
 - Hotbar with 10 slots
 - Inventory with 50 slots
 - Equipment slots, which depend on [[Features/Characters#Species|species]]
+- Tooltip
+- Message log
 - On-screen pause menu button as an alternative to Esc
 
 - What goes on the hotbar: items, skills, spells, techniques? Is it triggered by keys 1 to 0 or clicks?

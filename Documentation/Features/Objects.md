@@ -1,9 +1,12 @@
 > How this is built: [[Implementation/Objects]]
 
 - Food has a related attribute and gives it exp when eaten (see [[Features/Characters#Progression]])
+- Items define a maximum stack count (1 for unstackable items, up to 999); adding items fills existing matching stacks before taking new slots
+- Inventory is limited by slot count only (50 slots, see [[Features/User Interface#HUD Elements]]), with no weight restrictions
+- Ground items exist as physical world entities placed on map tiles, holding an item and a count
 
 - Which item categories exist besides those below: food, potions, materials, seeds, manuals, quest items?
-- Can items stack? Do they have weight, durability or quality? Are there containers like bags, and is the inventory limited by slots only or also by weight?
+- Do items have durability or quality? Are there extra containers like bags?
 - How is food tied to attributes: one attribute per food? What stops a player from eating non-stop to level a stat (hunger limit, diminishing returns)?
 - What do world objects like trees, rocks, ore veins and bushes look like, and where do farm plots, crops, seeds and animal pens fit in?
 - Are beds and furniture planned? Sleep is a survival stat, so what do beds do?
@@ -57,6 +60,8 @@ Used by production skills and the [[Features/Settlement#Production Queue|product
 
 - Sword
 - Shield
+- Staff (used for magic spells)
+- A weapon type for mystical arts is planned (undecided yet)
 - Helmet
 - Chest plate
 - Leggings
@@ -65,7 +70,7 @@ Used by production skills and the [[Features/Settlement#Production Queue|product
 - Ring
 - Cape
 
-- Where are bows, staffs and other weapons, and ammunition? How do weapon slots work: main hand, off hand, two-handed taking both?
+- Where are bows and other ranged weapons, and ammunition? How do weapon slots work: main hand, off hand, two-handed taking both?
 - How do the species slots (head, body, legs, feet) match necklace, ring and cape?
 - What do equipment pieces give: stats, traits, skills, set bonuses? Do items have rarity, enchantments or random affixes, and do monsters drop loot?
 - Do items wear out or break?

@@ -1,6 +1,6 @@
 > Player-facing requirements: [[Features/NPC AI]]
 
-Files: `scripts/characters/controllers/npc_controller.gd`, `scripts/game/game_scene.gd` (`spawn_character`, `_take_step`)
+Files: `scripts/characters/controllers/npc_controller.gd`, `scripts/game/game_scene.gd` (`_set_up_character`, `_take_step`)
 
 # Current Behaviour
 

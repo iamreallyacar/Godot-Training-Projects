@@ -4,11 +4,11 @@ Files: `scripts/game/turn_manager.gd`, `scripts/game/game_scene.gd`, `scenes/gam
 
 # Game Scene
 
-- Scene tree: `GameScene` (Node2D) with `TileMapLayer`, `Characters` (parent of every character), `PauseMenu` and `TurnManager`
+- Scene tree: `GameScene` (Node2D) with `TileMapLayer`, `GroundItems` (parent of every ground item), `Characters` (parent of every character), `PauseMenu` and `TurnManager`. Tree order is draw order, so items draw under characters
 - `game_scene.gd` sections, in order: Lifecycle & Initialization, Entity Registry & Spawning, Action Pipeline, Turn System & Action Processing, Pathfinding & Collision Checks, Save & Load, Network Sync, Signal Callbacks
-- `player` and `npc` nodes no longer exist in the scene. Characters are spawned from data (see [[Implementation/Characters#Identity]])
-- A new world is built from `STARTING_CHARACTERS`; each new player gets `NEW_PLAYER_CHARACTER`
-- [ ] Move the starting characters out of code and into data
+- `player` and `npc` nodes no longer exist in the scene. Every entity is spawned from data (see [[Implementation/Characters#Identity]])
+- A new world is built from `STARTING_ENTITIES` (the NPC and two item piles); each new player gets `NEW_PLAYER_CHARACTER`
+- [ ] Move the starting entities out of code and into data
 
 # Turn System
 
@@ -24,8 +24,9 @@ Files: `scripts/game/turn_manager.gd`, `scripts/game/game_scene.gd`, `scenes/gam
 ## Turn Cycle
 
 - [x] `_start_turn_cycle` runs one cycle at a time, guarded by `is_processing_turn`
-- [x] While any player has an action or a path left, it takes steps. Ticks only advance because of that
-- [x] After the players are done, it keeps stepping while any NPC is ready, so NPCs that become ready as the player finishes still act before time stops
+- [x] One loop keeps taking steps while any player has an action or a path left, or any NPC is ready. Ticks only advance because a player has something to do
+- [x] NPCs that become ready as the player finishes still act before time stops
+- [x] An action that arrives while NPCs are finishing their turns is picked up before the lock is released, instead of waiting for the next click
 - [x] `_take_step` advances ticks until someone is ready, then lets the first ready character act
 - [x] A player with no action uses up their energy without doing anything (they wait a turn)
 - [x] `STEP_DELAY` (0.1 s) pauses after each step so movement can be followed by eye. The timer stops while the game is paused
@@ -33,7 +34,8 @@ Files: `scripts/game/turn_manager.gd`, `scripts/game/game_scene.gd`, `scenes/gam
 ## Turn Order
 
 - [x] `TurnManager.get_ready_characters` sorts players before NPCs, then by registration order
-- [x] Registration order is spawn order. Loading a save respawns characters in entity ID order so the order stays the same
+- [x] Registration order is spawn order. Loading a save respawns entities in entity ID order so the order stays the same
+- [x] Only characters are registered with the `TurnManager`; ground items never take turns
 - [x] All player actions go through `submit_action` (see [[Implementation/Controls#Action pipeline]])
 - [x] NPC turns run `NPCController.choose_action()` through the same `_perform_action` (see [[Implementation/NPC AI]])
 - [x] `TurnManager.tick_advanced(current_tick)` is emitted every tick; nothing listens to it yet

@@ -1,28 +1,59 @@
 # To-do
 
-1. On screen inventory window
-2. Implement health tracking and combat system (HP, damage calculation, attack action, bump-to-attack)
-3. HUD (health bar and message log)
-4. Implement hostile enemy AI (aggro detection, pathfinding chase, attacking player)
-5. Add sprites for dropped item
-6. Implement ground items and interaction (spawning items on ground, pickup and drop actions, enemy loot drops)
-7. Implement item usage and consumption (consuming items from inventory to restore HP)
-8. Add map obstacles and game loop (solid obstacles/walls, map clear condition, defeat/respawn screen)
-9. Update save and load system to persist character HP and ground items
-10. Add texture for floor tiles
-11. Figure out art development pipeline
-12. Document project architecture
-13. Create requirements list
-14. Figure out how to add cultivation elements into the idea
-15. Expand on features
-16. World Map
-17. Implementation document restructure to something closer to requirement engineering
+## Inventory (current goal)
+
+1. Decide how picking up is triggered: stepping onto the item, a key for your own tile, or clicking the item to walk there
+2. Pick up and drop actions (Step 7)
+	1. Remove items from a specific inventory slot (needed for dropping)
+	2. Update a ground item's count and sprite after it's spawned (needed for picking up part of a pile)
+3. On-screen inventory window: 50-slot grid toggled with a key, right-click a slot to drop (Step 8)
+4. Draw icons for wood, sword and other items in Pixelorama (also used as dropped item sprites)
+
+## Combat and Gameplay
+
+1. Health tracking and combat system (HP, damage calculation, attack action, bump-to-attack), with HP saved and loaded
+2. HUD (health bar and message log)
+3. Hostile enemy AI (aggro detection, pathfinding chase, attacking player)
+4. Enemy loot drops (spawn ground items on death)
+5. Item usage and consumption (consuming items from inventory to restore HP)
+6. Map obstacles and game loop (solid obstacles and walls, map clear condition, defeat and respawn screen)
+
+## Multiplayer
+
+1. Stable player names (profiles), so clients keep their character after rejoining
+2. Test loading a save from the pause menu while clients are connected
+3. "Connecting…" message and a shorter join timeout
+4. Hide other players' inventories in spawn and join messages
+
+## Fixes and Polish
+
+1. Confirm before Return to Title or Quit when there's unsaved progress
+2. Fix the world clock bug where a faster NPC blocks a player's step while time advances (do with the world clock, see Features/World)
+
+## Art
+
+1. Texture for floor tiles
+2. Figure out art development pipeline
+
+## Design and Documentation
+
+1. Expand on features (answer the open questions in the Features docs)
+2. Figure out how cultivation fits into the game
+3. World map
+4. Restructure the Implementation docs to be closer to requirements engineering
 
 # Completed
 
 ## 19-Oct-2026
 
-1. Begin implementing inventory system (no ui)
+1. Implemented inventory data: item resources, 50-slot stacking inventory, saved with characters, synced to its owner
+2. Added "Let others join" so loaded and resumed games can be hosted
+3. Fixed refused old saves being overwritten by the next save
+4. Fixed actions getting stuck while NPCs finish their turns
+5. Added Return to Title to the pause menu
+6. Added the Entity base class and items on the ground (spawned, saved and synced)
+7. Updated the Implementation docs for all of the above
+8. Removed tasks covered by existing docs: "Document project architecture" (Implementation docs) and "Create requirements list" (Features docs)
 
 ## 18-Oct-2026
 
@@ -31,6 +62,7 @@
 3. Converted feature documentation to checkbox requirements
 4. Prepared code for multiplayer implementation
 5. Split documentation into Features (player-facing) and Implementation (developer-facing)
+6. Implemented first version of multiplayer: host and join, host-run turns, synced spawns and moves
 
 ## 17-Oct-2026
 

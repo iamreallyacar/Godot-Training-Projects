@@ -2,21 +2,26 @@
 
 # Movement
 
+## Controls
+
+- Only the left mouse button is used
+- Everything can be done with the mouse alone
+- Optional keyboard shortcuts
+- Movement uses 4 directions (no diagonals)
+- Clicking your own tile does nothing
+
+## Pathfinding and Movement
+
 - Click a tile to walk there with automatic pathfinding
 - Clicking outside the map walks to the nearest tile on its edge
 - Clicking a new tile replaces the current destination
 - The path is recalculated when the next tile becomes blocked
-- Movement uses 4 directions (no diagonals)
-- Only the left mouse button is used
-- Clicking your own tile does nothing
 - If the destination can't be reached (e.g. an enemy is in the way), the character walks to the closest reachable tile
-- A move that can't take a single step does nothing and doesn't pass time
 - If the path becomes blocked mid-walk with no way forward, the character stops without passing time
+- A move that can't take a single step does nothing and doesn't pass time
 - Each tile walked costs one turn
-- Everything can be done with the mouse alone
-- Optional keyboard shortcuts
 
-- Does the character stop walking when a hostile comes into view? Can the player cancel a walk halfway, given that clicking your own tile does nothing?
+- Does the character stop walking automatically when a hostile comes into view?
 - Which keyboard shortcuts do you want: WASD, arrow keys, both? Is one key press one tile?
 - With only the left mouse button, how are context actions (talk, inspect, use, trade) reached: a default action per target, or a menu after clicking?
 - What does clicking an NPC, an enemy, an item or an object do: walk next to it, interact, attack?
@@ -43,6 +48,7 @@ Combat is automatic: once a target is chosen, the character fights on its own us
 	- Ranged: always ranged
 	- Adaptive: melee when close, ranged when far
 	- Spell: always use spells
+	- Mystical Arts: always use mystical arts
 
 - Does the fight stop when the target dies, or does the character keep going until no enemy is left?
 - Can the player take over at any moment for a single manual attack or move? What interrupts auto combat: low HP, a new enemy appearing, the player clicking elsewhere?

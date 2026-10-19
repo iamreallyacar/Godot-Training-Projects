@@ -6,6 +6,8 @@
 
 - Magic and mystical arts (Chinese cultivation style techniques) coexist
 - They spend the same SP (spirit) resource
+- SP is the fuel resource to cast spells and mystical arts, while Mys decides their strength and damage (see [[Features/Characters#Combat]])
+- Cultivation itself does not consume SP, but breakthroughs do consume SP
 
 - How do spells and cultivation techniques differ for the player: where are they learned and how are they used? Can a character use both, or do species, classes or tiers limit that?
 
@@ -31,15 +33,29 @@ Each tier raises:
 
 # Breakthrough
 
-A breakthrough moves a character up a tier. It needs:
+A breakthrough moves a character up to the next tier. The primary challenge is preparation.
+
+## Requirements
 
 - Enough cultivation, gained by reading cultivation manuals
 - Good Feng Shui at the breakthrough location
 - Enough SP (spirit): the location's SP (spirit) plus the character's own SP (spirit)
 - Enough element density: the location's element plus the character's element affinity
+- Consuming a breakthrough manual of the corresponding element
 
-- What does a breakthrough look like for the player: a menu click, a long meditation, a minigame, a fight? Can enemies interrupt it, and can other players or NPCs guard the cultivator?
-- Can a breakthrough fail? What happens if it does: lose progress, get injured, die?
+## Breakthrough Process
+
+- Once initiated, the character is locked in an uninterruptible channel for 100 in-game turns (one in-game clock hour)
+- Other players or friendly NPCs can guard the cultivator while the breakthrough is underway
+- If an enemy reaches the cultivator during this 100-turn window, the breakthrough is interrupted and fails
+- If uninterrupted, the breakthrough succeeds and the character advances to the next tier
+
+## Failure Penalties
+
+- Failing a breakthrough is significantly more punishing than death to emphasize thorough preparation and base defense
+- Grants severe negative status effects lasting a few in-game days
+- Causes permanent reductions to several stats
+
 - Is Feng Shui a property of a tile, a room, a whole map, or a building? Can the player improve it with objects or layout, so it becomes a base-building goal?
 - Where does a location's SP (spirit) and element density come from: fixed per map type, random per map, built by the player? Does a breakthrough use it up, and does it recover?
 - Is "cultivation" a single number per tier that resets, or does it keep accumulating?

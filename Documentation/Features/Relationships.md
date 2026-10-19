@@ -24,11 +24,11 @@
 
 - Humiliation from 0 to 100
 - Drops by 1 every week
-- +20 when defeated in combat after challenging an NPC
+- +20 when defeated in a challenge battle against an NPC (such as friendly town adventurers)
+- Defeat in a challenge carries no death penalties; both combatants simply exit the temporary duel arena and return to where they met
+- Dying in standard combat also adds to this humiliation meter (+1 to start, increasing slightly with further deaths, see [[Features/Characters#Player Defeat]])
 
-- Dying also adds "humiliation" in [[Features/Characters#Death]]. Is it this same meter?
 - Whose humiliation is this: the player's, NPCs', or both?
-- How does the player challenge an NPC, what are the stakes (to death, to defeat, to first blood), and what does the winner get?
 - What happens at high humiliation: lower affinity, submission, becoming a slave? What else adds humiliation?
 - A drop of 1 a week means 20 humiliation takes 20 weeks to fade. Is that intended?
 
@@ -47,29 +47,32 @@ Personality affects dialogue and how much humiliation is given and received.
 
 Players only.
 
-- Losing to a unique NPC adds a memory of defeat against them, up to 5 times
+- Losing a challenge duel to a unique NPC (such as an adventurer in town) adds a memory of defeat against them, up to 5 times
 - Each memory means 20% less damage dealt to that NPC and 20% more damage taken from them (100% at 5 memories)
-- Losing again with 5 memories makes the player that NPC's slave (see [[#Player Slave, NPC Master]])
+- Losing a 5th challenge duel makes the player that NPC's slave (random hostile encounters do not cause enslavement, see [[#Player Slave, NPC Master]])
+- Defeat in a duel skips regular death penalties, but still increments memories of defeat and adds humiliation
 
-- Does "losing" mean dying, with the death penalty from [[Features/Characters#Death]], or a knockout that skips it?
 - At 5 memories the player deals 100% less damage (zero). Is that intended?
 - How are memories removed: revenge, time, items, never?
 
 # Slaves, Pets and Party Members
 
 - Slaves and pets can both join the party
+- Pets, slaves and the player's master are on the Friendly team (see [[Features/Characters#Teams]])
 - Party members, slaves and pets count as NPCs of the player's home settlement (see [[Features/Settlement#Home Settlement]])
 - Pets: the player needs high affinity to manage their equipped items
 - Slaves: the player can always manage their inventory and equipped items
 
 - How are these three defined: what makes an NPC a pet, a slave or a party member? How does the player get a pet: taming, buying, born as offspring?
-- Can slaves rebel, escape, be freed, killed or sold? Can a slave have a role such as resident?
+- Can slaves rebel, escape, be freed, killed or sold?
 - Is there content that should be optional or toggled off in settings?
 
 ## Player Slave, NPC Master
 
+- The player's master is on the Friendly team (see [[Features/Characters#Teams]])
 - The master can freely take anything they need from the player's inventory
 - The player can buy their freedom for an amount the master sets
+- The master cannot be recruited into the settlement or party through normal recruitment; recruiting a master requires raising a separate relationship meter (submission or devotion) to a specific threshold (see [[Features/NPC AI#Recruitment]])
 
 - What can the player do while enslaved? Do they still control their character, and does the master give orders with a penalty for refusing?
 - How long does it last, and what if the player can't afford their freedom?
@@ -86,12 +89,12 @@ Players only.
 # Offspring
 
 - Mating with the player character starts a [[Features/Minigames#Taiko Drum|taiko drum minigame]]
-- The perfect/good/bad/miss percentages decide the chance of conceiving and the affinity change
-- Mating always produces an egg
+- Reaching a target score in the minigame successfully produces a fertilized egg
+- Minigame performance does not alter the child's stats or traits (keeping the minigame lighthearted rather than punitive)
+- Mating is limited to once per week per NPC to prevent infinite egg generation
 - The child is one of the parents' races
 - How are the child's stats, traits and class combined?
 
 - What does the NPC need before mating: affinity, a bed, a compatible species? Can NPCs mate with each other?
-- If mating always produces an egg, what does the chance of conceiving mean? Does the taiko result also affect the child?
 - How long does an egg take to hatch and the child to grow up? What does the child become: a pet, an NPC resident, a playable heir after the player dies?
 - Is the mating shown, or does the game cut away?

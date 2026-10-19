@@ -12,10 +12,11 @@
 
 # What a Save Stores
 
-- How much time has passed in the world
-- Every character's position and how ready it is to act
+The save structure is completely self-contained, storing the entire world state.
 
-- Is a save the whole world with all players' characters, or one character that can move between worlds? (This decides how multiplayer saves work, see [[Features/Multiplayer#Joining]].)
+- Total time and simulation ticks passed in the world
+- Next entity ID counter
+- All entities in the world, including all players' characters, NPCs, items, and their positions, stats, inventories, and energy
 
 # Loading
 
