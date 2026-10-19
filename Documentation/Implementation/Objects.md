@@ -35,11 +35,13 @@ Files: `resources/item_resource.gd`, `data/items/`, `scripts/items/inventory.gd`
 - [x] Ground items go in the `GroundItems` container, which is above `Characters` in the tree, so items draw under characters
 - [x] They aren't in the turn order, so they never act and never block movement
 - [x] A new world starts with 5 wood at (3, 2) and a sword at (2, 4) (`STARTING_ENTITIES`)
-- [ ] `GRD-2` After each step in `_perform_move`, an item on the new tile is added to the actor's inventory without consuming extra energy
-- [ ] `GRD-3` A pick up action for the actor's own tile, consuming one action's worth of energy (see [[Implementation/Controls#Action pipeline]])
-- [ ] `GRD-4` `add_item` returns what didn't fit; the ground item keeps that count, or despawns if it's 0
+- [x] `GRD-2` After each step in `_perform_move`, items on the new tile are added to the actor's inventory without consuming extra energy. Only players pick up while walking, so NPCs don't sweep up items
+- [x] `GRD-3` `Actions.PICK_UP` (`_perform_pick_up`) picks up from the actor's own tile, consuming one action's worth of energy. It takes no tile, so a client can't pick up from somewhere else (see [[Implementation/Controls#Action pipeline]])
+- [x] `GRD-4` `add_item` returns what didn't fit; the ground item keeps that count, or despawns if it's 0. If nothing fits, the pile is left unchanged
+- [x] `_pick_up_items_at(actor, tile)` is shared by both ways of picking up. It picks up every pile on the tile (`_get_ground_items_at`), since dropping can put several on one tile
+- [x] `set_count()` changes the count of a spawned item; the host calls it through `_set_ground_item_count`, which also tells clients. The icon never changes
+- [x] `CountLabel` shows the count when it's above 1. `set_count` only updates it once the node is ready; `_ready` shows the count loaded before that
 - [ ] Dropping, as a new action type (see [[Implementation/Controls#Action pipeline]])
-- [ ] Updating the sprite or count of an item that's already spawned (needed when only part of a pile is picked up)
 
 # Production Stations
 

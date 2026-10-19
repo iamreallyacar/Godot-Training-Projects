@@ -62,6 +62,7 @@ Status: tested with a host and a client in two running instances (Godot: Debug, 
 | `_client_spawn_entity` | host | Creates an entity (character or ground item) |
 | `_client_despawn_entity` | host | Removes an entity |
 | `_client_move_character` | host | Moves a character one tile; the client animates it |
+| `_client_set_ground_item_count` | host | Changes a ground item's count after part of the pile was picked up |
 | `_client_receive_inventory` | host | Replaces one character's inventory. Sent only to the player who owns it |
 
 - [x] `"authority"` RPCs can only be called by the host; only the `_host_` ones accept calls from any peer

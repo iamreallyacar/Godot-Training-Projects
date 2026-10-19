@@ -4,7 +4,7 @@ class_name Inventory
 # Emitted whenever slots are added to, removed from or replaced
 signal changed
 
-const DEFAULT_SLOT_COUNT: int = 50
+const DEFAULT_SLOT_COUNT: int = 100
 
 # Each slot is {"item": path, "count": n}, or an empty Dictionary if it's empty
 var slots: Array[Dictionary] = []

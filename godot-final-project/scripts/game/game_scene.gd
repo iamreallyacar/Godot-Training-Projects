@@ -311,7 +311,11 @@ func _is_action_valid(actor: Character, action: Dictionary) -> bool:
 				return false
 
 			return true
-
+		
+		Actions.PICK_UP:
+			# Always allowed: with nothing on the tile, it's a wait
+			return true
+	
 	# Unknown action types are always rejected
 	return false
 
@@ -410,6 +414,8 @@ func _perform_action(actor: Character, action: Dictionary) -> bool:
 	match action["type"]:
 		Actions.MOVE:
 			return _perform_move(actor, action)
+		Actions.PICK_UP:
+			return _perform_pick_up(actor)
 
 	# Unknown actions finish immediately so they can't block the turn cycle
 	push_warning("[Actions] No handler for action type: %s" % action["type"])
@@ -432,9 +438,20 @@ func _perform_move(actor: Character, action: Dictionary) -> bool:
 	
 	# Show the step on every client
 	_client_move_character.rpc(actor.entity_id, actor.grid_pos)
+	
+	# Players pick up whatever is on the tile they stepped onto, as part of the step
+	if actor.is_player:
+		_pick_up_items_at(actor, actor.grid_pos)
 
 	# The move is finished once the whole path has been walked
 	return not actor.has_path()
+
+
+# Picks up everything on the actor's tile, using one action's worth of energy. Always finishes in one turn
+func _perform_pick_up(actor: Character) -> bool:
+	actor.consume_energy()
+	_pick_up_items_at(actor, actor.grid_pos)
+	return true
 
 
 # Returns true if any NPC currently has enough energy to act
@@ -496,6 +513,37 @@ func _clamp_to_map(tile: Vector2i) -> Vector2i:
 
 
 # ==============================================================================
+# Ground Items
+# ==============================================================================
+
+# Returns every ground item on a tile
+func _get_ground_items_at(tile: Vector2i) -> Array[GroundItem]:
+	var found: Array[GroundItem] = []
+	for entity in entities.values():
+		var ground_item := entity as GroundItem
+		if ground_item and ground_item.grid_pos == tile:
+			found.append(ground_item)
+	return found
+
+
+# Host: moves the items on a tile into the actor's inventory, leaving behind what doesn't fit
+func _pick_up_items_at(actor: Character, tile: Vector2i) -> void:
+	# found is a separate Array, so despawning inside the loop is safe
+	for ground_item in _get_ground_items_at(tile):
+		var left_over: int = actor.inventory.add_item(ground_item.item_path, ground_item.count)
+		if left_over == 0:
+			despawn_entity(ground_item.entity_id)
+		elif left_over < ground_item.count:
+			_set_ground_item_count(ground_item, left_over)
+
+
+# Host: changes a pile's count here and on every client
+func _set_ground_item_count(ground_item: GroundItem, new_count: int) -> void:
+	ground_item.set_count(new_count)
+	_client_set_ground_item_count.rpc(ground_item.entity_id, new_count)
+
+
+# ==============================================================================
 # Save & Load
 # ==============================================================================
 
@@ -541,6 +589,14 @@ func _apply_save_data(save_data: Dictionary) -> bool:
 # ==============================================================================
 # Network Sync
 # ==============================================================================
+
+# Client: shows a pile's new count after part of it was picked up
+@rpc("authority", "call_remote", "reliable")
+func _client_set_ground_item_count(entity_id: int, new_count: int) -> void:
+	var ground_item := entities.get(entity_id) as GroundItem
+	if ground_item:
+		ground_item.set_count(new_count)
+
 
 # Host: a client's Game Scene is ready, so send it the world and give it a character
 @rpc("any_peer", "call_remote", "reliable")

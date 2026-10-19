@@ -10,7 +10,7 @@ Files: `scripts/characters/controllers/player_controller.gd`, `scripts/game/acti
 - [ ] `MOV-2` Every action reachable by mouse alone
 - [ ] `MOV-3` Keyboard shortcuts
 - [x] `MOV-4` `AStarGrid2D` uses `DIAGONAL_MODE_NEVER`
-- [ ] `MOV-14` A click on the actor's own tile becomes a wait action (or a pick up, see [[Implementation/Objects#Ground Items]]) instead of a move, since `MOV-12` rejects a move that can't take a step
+- [x] `MOV-14` `PlayerController` turns a click on the character's own tile into `Actions.pick_up()` instead of a move, since `MOV-12` rejects a move that can't take a step. With nothing to pick up, the action just spends the turn, which is the wait (see [[Implementation/Objects#Ground Items]]). The host decides, since only it knows what's on the tile when the turn happens
 
 ## Pathfinding and Movement
 
@@ -32,7 +32,7 @@ PlayerController --action_requested(action)--> GameScene._on_player_controller_a
 ```
 
 - [x] `PlayerController` is added to the local player's character at runtime (`_add_local_player_controls`), along with the `Camera2D`
-- [x] It turns a left click into `Actions.move(tile)`. The tile comes from `local_to_map`, so clicks outside the map still produce a tile
+- [x] It turns a left click into `Actions.move(tile)`, or `Actions.pick_up()` on the character's own tile (`MOV-14`). The tile comes from `local_to_map`, so clicks outside the map still produce a tile
 - [x] `Actions` builds actions as plain Dictionaries (`{"type": "move", "destination": Vector2i}`) because Godot can send Dictionaries over the network but not instances of custom classes
 - [x] Action type names are constants (`Actions.MOVE`), so a typo is an error instead of a silent no-op
 - [x] Actions never say who is acting; the host looks the actor up from the sender's player ID
@@ -43,7 +43,8 @@ PlayerController --action_requested(action)--> GameScene._on_player_controller_a
 - [x] `_is_action_valid` rejects unknown types and a destination that isn't a `Vector2i`
 - [x] `_perform_action` is a dispatcher on the action type; `_perform_move` handles `Actions.MOVE`. A new action type means one new match branch and one new function
 - [x] Unknown action types finish immediately, so they can't block the turn cycle
-- [ ] More action types (pick up, drop, attack)
+- [x] `Actions.PICK_UP` is always valid and finishes in one turn (see [[Implementation/Objects#Ground Items]])
+- [ ] More action types (drop, attack)
 
 ### Pathfinding
 
