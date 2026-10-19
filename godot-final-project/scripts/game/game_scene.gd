@@ -315,6 +315,12 @@ func _is_action_valid(actor: Character, action: Dictionary) -> bool:
 		Actions.PICK_UP:
 			# Always allowed: with nothing on the tile, it's a wait
 			return true
+
+		Actions.DROP:
+			# Slot and count come from the network, so check their types before using them
+			if not (action.get("slot") is int and action.get("count") is int):
+				return false
+			return _can_drop(actor, action)
 	
 	# Unknown action types are always rejected
 	return false
@@ -371,6 +377,10 @@ func _can_progress(actor: Character, action: Dictionary) -> bool:
 			# Otherwise, check whether a new path could take at least one step
 			return _find_path(actor, action["destination"]).size() >= 2
 
+		Actions.DROP:
+			# The slot may have changed since the action was sent
+			return _can_drop(actor, action)
+
 	return true
 
 
@@ -416,6 +426,8 @@ func _perform_action(actor: Character, action: Dictionary) -> bool:
 			return _perform_move(actor, action)
 		Actions.PICK_UP:
 			return _perform_pick_up(actor)
+		Actions.DROP:
+			return _perform_drop(actor, action)
 
 	# Unknown actions finish immediately so they can't block the turn cycle
 	push_warning("[Actions] No handler for action type: %s" % action["type"])
@@ -452,6 +464,23 @@ func _perform_pick_up(actor: Character) -> bool:
 	actor.consume_energy()
 	_pick_up_items_at(actor, actor.grid_pos)
 	return true
+
+
+# Drops items from an inventory slot onto the actor's tile, using one action's worth of energy. Always finishes in one turn
+func _perform_drop(actor: Character, action: Dictionary) -> bool:
+	# Read the item before removing it, since an emptied slot forgets what it held
+	var item_path: String = actor.inventory.get_slot_item(action["slot"])
+	if not actor.inventory.remove_from_slot(action["slot"], action["count"]):
+		return true
+
+	actor.consume_energy()
+	_drop_items_at(item_path, action["count"], actor.grid_pos)
+	return true
+
+
+# Returns true if the slot holds at least the number of items being dropped
+func _can_drop(actor: Character, action: Dictionary) -> bool:
+	return action["count"] > 0 and actor.inventory.get_slot_count(action["slot"]) >= action["count"]
 
 
 # Returns true if any NPC currently has enough energy to act
@@ -535,6 +564,22 @@ func _pick_up_items_at(actor: Character, tile: Vector2i) -> void:
 			despawn_entity(ground_item.entity_id)
 		elif left_over < ground_item.count:
 			_set_ground_item_count(ground_item, left_over)
+
+
+# Host: puts items on a tile, adding to a pile of the same item if there is one
+func _drop_items_at(item_path: String, count: int, tile: Vector2i) -> void:
+	for ground_item in _get_ground_items_at(tile):
+		if ground_item.item_path == item_path:
+			_set_ground_item_count(ground_item, ground_item.count + count)
+			return
+
+	spawn_entity({
+		"kind": "ground_item",
+		"item": item_path,
+		"count": count,
+		"grid_x": tile.x,
+		"grid_y": tile.y,
+	})
 
 
 # Host: changes a pile's count here and on every client

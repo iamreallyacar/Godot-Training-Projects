@@ -44,7 +44,8 @@ PlayerController --action_requested(action)--> GameScene._on_player_controller_a
 - [x] `_perform_action` is a dispatcher on the action type; `_perform_move` handles `Actions.MOVE`. A new action type means one new match branch and one new function
 - [x] Unknown action types finish immediately, so they can't block the turn cycle
 - [x] `Actions.PICK_UP` is always valid and finishes in one turn (see [[Implementation/Objects#Ground Items]])
-- [ ] More action types (drop, attack)
+- [x] `Actions.DROP` (`{"type": "drop", "slot": int, "count": int}`) checks that slot and count are ints, since they come from the network, then that the slot holds enough (see [[Implementation/Objects#Ground Items]])
+- [ ] More action types (attack)
 
 ### Pathfinding
 

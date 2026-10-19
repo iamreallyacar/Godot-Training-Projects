@@ -74,6 +74,22 @@ func remove_item(item_path: String, count: int) -> bool:
 	return true
 
 
+# Removes items from one slot if it holds enough. Otherwise removes nothing and returns false
+func remove_from_slot(index: int, count: int) -> bool:
+	if count <= 0 or count > get_slot_count(index):
+		return false
+
+	var slot: Dictionary = slots[index]
+	slot["count"] -= count
+
+	# A slot with nothing left becomes empty again
+	if slot["count"] <= 0:
+		slot.clear()
+
+	changed.emit()
+	return true
+
+
 # ==============================================================================
 # Queries
 # ==============================================================================
@@ -85,6 +101,20 @@ func count_item(item_path: String) -> int:
 		if slot.get("item") == item_path:
 			total += slot["count"]
 	return total
+
+
+# Returns the item path in a slot, or "" if the slot is empty or doesn't exist
+func get_slot_item(index: int) -> String:
+	if index < 0 or index >= slots.size():
+		return ""
+	return slots[index].get("item", "")
+
+
+# Returns how many items are in a slot, or 0 if the slot is empty or doesn't exist
+func get_slot_count(index: int) -> int:
+	if index < 0 or index >= slots.size():
+		return 0
+	return slots[index].get("count", 0)
 
 
 # Returns how many of an item fit in one slot

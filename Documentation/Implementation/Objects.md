@@ -24,7 +24,8 @@ Files: `resources/item_resource.gd`, `data/items/`, `scripts/items/inventory.gd`
 - [x] `changed` is emitted after every change; the host uses it to send the inventory to its owner (see [[Implementation/Multiplayer#Sync]])
 - [x] `save()` lists only filled slots as `{"slot", "item", "count"}`; `load_data()` skips entries that are out of range or empty
 - [x] New players start with 10 wood and a sword (`NEW_PLAYER_CHARACTER` in `game_scene.gd`)
-- [ ] Removing from a specific slot (needed by the drop action)
+- [x] `remove_from_slot(index, count)` is all-or-nothing like `remove_item`, and empties the slot when it reaches 0
+- [x] `get_slot_item(index)` and `get_slot_count(index)` read one slot, returning `""` and 0 for an empty or out-of-range slot
 - [ ] Shared inventory or storage between players (open question in [[Features/Multiplayer]])
 
 # Ground Items
@@ -41,7 +42,10 @@ Files: `resources/item_resource.gd`, `data/items/`, `scripts/items/inventory.gd`
 - [x] `_pick_up_items_at(actor, tile)` is shared by both ways of picking up. It picks up every pile on the tile (`_get_ground_items_at`), since dropping can put several on one tile
 - [x] `set_count()` changes the count of a spawned item; the host calls it through `_set_ground_item_count`, which also tells clients. The icon never changes
 - [x] `CountLabel` shows the count when it's above 1. `set_count` only updates it once the node is ready; `_ready` shows the count loaded before that
-- [ ] Dropping, as a new action type (see [[Implementation/Controls#Action pipeline]])
+- [x] `GRD-5` `Actions.DROP` (`_perform_drop`) removes `count` items from inventory slot `slot` and puts them on the actor's own tile, consuming one action's worth of energy. Like picking up, it takes no tile
+- [x] `_drop_items_at(item_path, count, tile)` adds to a pile of the same item on the tile through `_set_ground_item_count`, or spawns a new pile. Piles on the ground have no stack limit
+- [x] `_can_drop` checks the slot holds at least `count`. It runs on submit and again in `_can_progress`, so a slot that changed before the turn ends the action without passing time
+- [ ] Nothing sends a drop action yet; the inventory window will (see [[Implementation/User Interface]])
 
 # Production Stations
 

@@ -2,12 +2,8 @@
 
 ## Inventory (current goal)
 
-1. Pick up and drop actions (Step 7)
-	1. Remove items from a specific inventory slot (needed for dropping)
-	2. Update a ground item's count and sprite after it's spawned (needed for picking up part of a pile)
-2. Wait action: clicking your own tile with nothing on it waits one turn (`MOV-14`)
-3. On-screen inventory window: 50-slot grid toggled with a key, right-click a slot to drop (Step 8)
-4. Draw icons for wood, sword and other items in Pixelorama (also used as dropped item sprites)
+1. On-screen inventory window: 50-slot grid toggled with a key, right-click a slot to drop (Step 8)
+2. Draw icons for wood, sword and other items in Pixelorama (also used as dropped item sprites)
 
 ## Combat and Gameplay
 
@@ -43,6 +39,12 @@
 4. Restructure the Implementation docs to be closer to requirements engineering
 
 # Completed
+
+## 20-Oct-2026
+
+1. Implemented the drop action: drops from an inventory slot onto your own tile for one turn, joining a matching pile (`GRD-5`)
+2. Added removing from a specific inventory slot
+3. Removed finished tasks: picking up, updating a pile's count and the wait action (done on 19-Oct-2026)
 
 ## 19-Oct-2026
 
