@@ -2,8 +2,8 @@
 
 # Main Quests
 
-- All players share the same quest progression
-- Story idea?
+- `MQS-1` All players share the same quest progression
+- `MQS-2` Story idea?
 
 - What is the story: the premise, the goal, an ending? Is there an ending at all, or is it a sandbox the player can ignore the main quest in forever?
 - When progress is shared, what happens to a player who joins later or is far weaker than the others?
@@ -12,8 +12,8 @@
 
 # Side Quests
 
-- Separate from the main quest; side quests are ones players can do quickly
-- Monster extermination: sends the player into a temporary area infested with hostiles. The player must defeat all monsters in there
+- `SQS-1` Side quests are separate from the main quest; players can do them quickly
+- `SQS-2` Monster extermination: sends the player into a temporary area infested with hostiles. The player must defeat all monsters in there
 
 - Where do side quests come from: a quest board, NPCs, randomly generated? Can they be repeated?
 - What are the rewards: money, items, affinity, manuals?

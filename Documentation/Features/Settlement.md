@@ -2,9 +2,9 @@
 
 # Terminology
 
-- Map: any area of the world (see [[Features/World#Maps]])
-- Settlement: a map claimed by a faction, including the player's own
-- Base Building: the construction part of a settlement
+- `TRM-1` Map: any area of the world (see [[Features/World#Maps]])
+- `TRM-2` Settlement: a map claimed by a faction, including the player's own
+- `TRM-3` Base Building: the construction part of a settlement
 
 - Which factions exist, and how do they relate to each other: allies, enemies, trade? Do other settlements trade, hire, or send visitors?
 - Can the player take over an NPC settlement, or can NPCs take over the player's? Can a settlement be attacked (raids, monster waves), and how does the player defend it?
@@ -12,16 +12,17 @@
 
 # Claiming a Settlement
 
-- The player starts every playthrough with one fixed settlement
-- Additional maps are claimed by obtaining a land deed, traveling to the desired tile on the world map, entering it, and claiming it
-- Claiming land allows the player to assign residents, queue production, and protect the map from weekly resets
-- The player can have more than one settlement, and sets one of them as their home
+- `CLM-1` The player starts every playthrough with one fixed settlement
+- `CLM-2` Additional maps are claimed by obtaining a land deed, traveling to the desired tile on the world map, entering it, and claiming it
+- `CLM-3` Claiming land allows the player to assign residents, queue production, and protect the map from weekly resets
+- `CLM-4` The player can have more than one settlement, and sets one of them as their home
 
 # Home Settlement
 
-- The starting settlement is the default home settlement
-- Party members, slaves and pets count as NPCs of the home settlement (see [[Features/Characters#Death]])
-- Defeated players wake up immediately at their home settlement, ending combat and returning party members with them (see [[Features/Characters#Death]])
+- `HOM-1` The starting settlement is the default home settlement
+- `HOM-2` Party members, slaves and pets count as NPCs of the home settlement (see [[Features/Characters#Companion Defeat]])
+
+Defeated players wake up at their home settlement (see [[Features/Characters#Player Defeat]]).
 
 - How many settlements can the player have? Can the home be changed freely, or does it cost something or need a bed or building?
 - What else does the home settlement do: where mail or merchants find the player, special facilities?
@@ -29,10 +30,10 @@
 
 # Settlement Attributes
 
-- Faction: who owns the settlement
-- Fertility / Max Fertility: how many crops can grow
-- Population / Max Population: how many people can live there
-- Slaves can be assigned as residents, and party members drawn from residents still count towards the population
+- `SAT-1` Faction: who owns the settlement
+- `SAT-2` Fertility / Max Fertility: how many crops can grow
+- `SAT-3` Population / Max Population: how many people can live there
+- `SAT-4` Slaves can be assigned as residents, and party members drawn from residents still count towards the population
 
 - How does fertility change: farming, fertiliser, seasons?
 - What decides Max Population: beds, buildings, food?
@@ -42,22 +43,22 @@
 
 Building parts are listed in [[Features/Objects#Building Parts]].
 
-- Building and breaking is allowed on any map, but unclaimed wild maps reset at the weekly cycle (see [[Features/World#Weekly Cycle]])
-- Building permanent facilities, production stations, and housing requires claimed settlement land so structures are not erased
-- Action permissions are the same on most land
+- `BLD-1` Building and breaking is allowed on any map, but unclaimed wild maps reset at the weekly cycle (see [[Features/World#Weekly Cycle]])
+- `BLD-2` Building permanent facilities, production stations, and housing requires claimed settlement land so structures are not erased
+- `BLD-3` Action permissions are the same on most land
 
 - Does "everywhere" include other factions' settlements? What are the exceptions to "most land"?
 - How does the player build: place a blueprint and builders do the work, or place it instantly using materials? Are materials spent when placing and refunded when breaking, and does it take game time?
 - Can the player change the ground (dig, pave, flatten)?
 
-## Ladders
+# Ladders
 
 Elin buildings only have one floor. Ladders add more.
 
-- Ladders can be bought
-- A ladder placed against an indoor wall creates an identical floor above
-- The walls of a building with a ladder can't be mined
-- A ladder can't be mined until the floor above is completely empty
+- `LAD-1` Ladders can be bought
+- `LAD-2` A ladder placed against an indoor wall creates an identical floor above
+- `LAD-3` The walls of a building with a ladder can't be mined
+- `LAD-4` A ladder can't be mined until the floor above is completely empty
 
 - Who sells ladders and why can't the player craft them?
 - What does "identical floor" mean: the upper floor copies the layout of the one below, or just has the same footprint? Can the player change it freely afterwards?
@@ -66,15 +67,15 @@ Elin buildings only have one floor. Ladders add more.
 
 # Production Queue
 
-- Queue production at any production station
-- Assign residents to production stations from the Settlement Management Board
-- Production and work are calculated abstractly on a daily basis without physical pathfinding AI; outputs are automatically deposited into storage containers
+- `PQU-1` Queue production at any production station
+- `PQU-2` Assign residents to production stations from the Settlement Management Board
+- `PQU-3` Production and work are calculated abstractly each day without physical pathfinding AI; outputs are automatically deposited into storage containers
 
 # Storage
 
-- Share: whether residents can use the container
-- Filter: which items can go in
-- Priority: which container items go into first
+- `SST-1` Share: whether residents can use the container
+- `SST-2` Filter: which items can go in
+- `SST-3` Priority: which container items go into first
 
 - Are these settings per container or can they be set for all?
 - Can food rot? Is there any reason to separate food from other items?

@@ -13,5 +13,8 @@
 3. Terminology is consistent across the documentation
 4. Features only describe what the player experiences
 5. Implementation only describes how a feature is implemented
-6. Features and Implementation should be identical sections
+6. Features and Implementation have identical `#` and `##` headings
 7. Links use the folder, e.g. `[[Features/World]]`, because both folders share file names
+8. Every feature has a unique tag, numbered in order and never reused, with one prefix per `#` category
+9. Every feature tag appears on at least one requirement in Implementation, and every requirement tag exists in the matching Features file
+10. Each fact is written once; other files point to it

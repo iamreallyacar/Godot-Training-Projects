@@ -8,7 +8,7 @@
 
 Elin's arcade games are weak: basketball is repetitive, the slot machine mostly encourages save scumming, and blackjack is just blackjack (acceptable).
 
-- Plumber game: a plumber spawns on your head and you keep him there as long as you can. Getting hit knocks him a few tiles away in a random direction. Dodging counts as not being hit, so it's really an evasion vs accuracy contest.
+- `ARC-1` Plumber game: a plumber spawns on your head and you keep him there as long as you can. Getting hit knocks him a few tiles away in a random direction. Dodging counts as not being hit, so it's really an evasion vs accuracy contest
 
 - What hits the plumber (projectiles, enemies, other players), and does the player's Eva directly decide the outcome or is it a pure skill game?
 - What is the goal: survive as long as possible, reach a score, beat another player or NPC?
@@ -18,8 +18,8 @@ Elin's arcade games are weak: basketball is repetitive, the slot machine mostly 
 
 # Taiko Drum
 
-- Rhythm game scored by perfect/good/bad/miss
-- Used for [[Features/Relationships#Offspring]].
+- `TKO-1` Rhythm game scored by perfect, good, bad and miss
+- `TKO-2` Used for [[Features/Relationships#Offspring]]
 
 - What are the controls: mouse clicks, keys, both?
 - Where do the songs come from, and how many are needed? Original music?

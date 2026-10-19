@@ -2,11 +2,11 @@
 
 # Joining
 
-- A player can host a game that others join over the network
-- A player joins by typing the host's address; leaving it empty joins a host on the same computer
-- Up to 4 players: the host and 3 others
-- Playing alone is just hosting a game that nobody joins
-- A joining player gets a new character spawned by the host and receives the full world state
+- `JON-1` A player can host a game that others join over the network
+- `JON-2` A player joins by typing the host's address; leaving it empty joins a host on the same computer
+- `JON-3` Up to 4 players: the host and 3 others
+- `JON-4` Playing alone is just hosting a game that nobody joins
+- `JON-5` A joining player gets a new character and sees the current state of the whole world
 
 - Who is the intended audience: friends over the internet, a local network, or both? Is typing an address enough, or do you want invite codes or a friends list so nobody needs port forwarding?
 - How does the game recognise a returning player across sessions: name, account, a list?
@@ -15,13 +15,13 @@
 
 # Shared World
 
-- Everyone sees every character move
-- Time advances across all maps as long as any player acts; idle players wait a turn while others act (see [[Features/World#Turn System|Turn System]])
-- Players can be on different maps at the same time without halting time for each other
-- Players see their characters act less often in real time when more characters and players take turns, but all characters get their full share of daily turns based on Speed
-- A player can only control their own character
-- Each player can bring their own party (see [[Features/Characters#Player & NPC]])
-- Players are on the same team, so there is no plan for them to attack each other (see [[Features/Characters#Teams]])
+Time rules are in [[Features/World#Turn System|Turn System]] and [[Features/World#World Clock|World Clock]].
+
+- `SHW-1` Everyone sees every character move
+- `SHW-2` Players can be on different maps at the same time without halting time for each other
+- `SHW-3` A player can only control their own character, never another player's
+- `SHW-4` Each player can bring their own party (see [[Features/Characters#Character Control]])
+- `SHW-5` Players are on the same team, so there is no plan for them to attack each other (see [[Features/Characters#Teams]])
 
 - Can the party split up on the world map?
 - Do players share a settlement, inventory, money and storage, or does each have their own?
@@ -33,9 +33,9 @@
 
 # Host Controls
 
-- Only the host can save and load (see [[Features/Save and Load]])
-- Only the host can change the Game tab of settings (see [[Features/User Interface#Settings|Settings]])
-- If the host leaves, everyone else returns to the title screen
+- `HST-1` Only the host can save and load (see [[Features/Save and Load]])
+- `HST-2` Only the host can change the Game tab of settings (see [[Features/User Interface#Settings|Settings]])
+- `HST-3` If the host leaves, everyone else returns to the title screen
 
 - Does opening the pause menu pause the game for everyone, or only for that player?
 - If the host leaves, should the world be lost, or should another player be able to take over?

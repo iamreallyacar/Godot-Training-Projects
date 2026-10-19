@@ -8,14 +8,16 @@ Files: `resources/item_resource.gd`, `data/items/`, `scripts/items/inventory.gd`
 - [x] Items are `.tres` files in `data/items/`: `wood.tres` (stacks to 99) and `sword.tres` (doesn't stack), both placeholders without icons
 - [x] An item's file path is its identity, the same as species and classes, so it can go into saves and network messages as text
 - [x] `ItemResource.from_path(path)` loads an item, or returns null if there is no such file
+- [ ] `ITM-1` Food names the attribute it gives exp to, and grants it when eaten
+- [x] `ITM-2` `max_stack` per item
 - [ ] Item categories, weight, durability and quality (open questions in [[Features/Objects]])
 
 # Inventory
 
+- [x] `INV-1` 50 slots by default (`DEFAULT_SLOT_COUNT`) with no weight limit. Each slot is `{"item": path, "count": n}`, or an empty Dictionary
+- [x] `INV-2` `add_item(path, count)` tops up existing stacks first, then fills empty slots, and returns how many didn't fit
 - [x] `Inventory` is a `RefCounted` class, not a node, so characters and later chests can share it
-- [x] 50 slots by default (`DEFAULT_SLOT_COUNT`). Each slot is `{"item": path, "count": n}`, or an empty Dictionary
 - [x] Each slot is its own Dictionary, changed in place by reference, which is why `_init` appends a new `{}` per slot
-- [x] `add_item(path, count)` tops up existing stacks first, then fills empty slots, and returns how many didn't fit
 - [x] `remove_item(path, count)` is all-or-nothing: if there aren't enough, nothing is removed and it returns false
 - [x] `count_item(path)` totals an item across slots
 - [x] Counts of 0 or less are rejected, since counts will come from player actions
@@ -27,7 +29,7 @@ Files: `resources/item_resource.gd`, `data/items/`, `scripts/items/inventory.gd`
 
 # Ground Items
 
-- [x] `GroundItem` extends `Entity` (see [[Implementation/Characters#Identity]]), so it gets an entity ID and is spawned, despawned, saved and synced like a character
+- [x] `GRD-1` `GroundItem` extends `Entity` (see [[Implementation/Characters#Identity]]), so it gets an entity ID and is spawned, despawned, saved and synced like a character
 - [x] It stores `item_path` and `count`; `get_kind()` returns `"ground_item"`
 - [x] Its sprite is the item's icon, or `icon.svg` if the item has none, scaled to `ICON_SIZE` (32 px). It is set in `_ready`, because `load_data` runs before the node is in the tree
 - [x] Ground items go in the `GroundItems` container, which is above `Characters` in the tree, so items draw under characters
@@ -36,6 +38,42 @@ Files: `resources/item_resource.gd`, `data/items/`, `scripts/items/inventory.gd`
 - [ ] Picking up and dropping, as new action types (see [[Implementation/Controls#Action pipeline]])
 - [ ] Updating the sprite or count of an item that's already spawned (needed when only part of a pile is picked up)
 
-# Storage, Stations, Building Parts, Tools, Equipment, Currency
+# Production Stations
 
-Not started.
+- [ ] `PST-1` Crafting, Carpentry, Stonework, Blacksmith and Cooking stations
+
+# Storage
+
+- [ ] `STG-1` Chest container that reuses `Inventory`
+
+# Settlement Management
+
+- [ ] `SMB-1` Settlement Management Board object
+
+# Building Parts
+
+- [ ] `BLP-1` Wall
+- [ ] `BLP-2` Door
+- [ ] `BLP-3` Ladder (see [[Implementation/Settlement#Ladders]])
+
+# Tools
+
+- [ ] `TLS-1` Axe
+- [ ] `TLS-2` Pickaxe
+- [ ] `TLS-3` Shovel
+
+# Equipment
+
+- [ ] `EQP-1` Sword, Mace, Spear, Shield and Bow
+- [ ] `EQP-3` Helmet, Chest plate, Leggings and Boots
+- [ ] `EQP-4` Necklace, Ring and Cape
+- [ ] `EQP-5` Ranged slot in every species slot list, separate from the hands. Ranged attacks read the weapon in it (see [[Implementation/Controls#Combat]])
+- [ ] `EQP-6` Main hand slot that rejects anything but melee weapons
+- [ ] `EQP-7` Off hand slot that accepts melee weapons or a shield
+- [ ] `EQP-8` No equipment stat bonuses to Mys or SP
+- [ ] `EQP-9` Two-handed state when one hand holds a melee weapon and the other is empty
+- [ ] `EQP-10` Dual wield state when both hands hold melee weapons, with no restriction on weapon type
+
+# Currency
+
+- [ ] `CUR-1` Moni currency
