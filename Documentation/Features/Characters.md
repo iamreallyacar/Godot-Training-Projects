@@ -84,7 +84,7 @@ Each stat does one thing (e.g. Atk only affects physical damage), unlike Elin wh
 - What is SP (Spirit) spent on: spells, martial techniques, cultivation, all three?
 	- SP should be spent on spells and mystical arts. Cultivation shouldn't consume SP for now, I don't have an idea for that. However, breakthrough should consume SP.
 - How do SP (Spirit) and Mys relate: is Mys the strength of a spell or mystical art and SP the fuel for it?
-
+	- SP is the resource to cast spells and mystical arts, Mys is the strength for spells and mystical arts
 ## Survival
 
 - Stamina / Max Stamina
@@ -111,7 +111,9 @@ Progression happens in several ways at once:
 - Attributes level up by using skills that have a related attribute, or by eating food that has a related attribute
 
 - What could trait points buy: traits, stat points, skill slots, something else? Is this the Elin feat system?
+	- It is inspired by Elin's feat system but I think Elin feat system making it work different for player and npc is a bit of a flaw I want to solve. I am thinking of a few different approaches. Firstly, maybe throwing the stat away outright, and then making so levels give a permanent stat increase across the board and for npc also gives a multiplier to their team bonus. However, this approach makes it very generic, every npc would be built the same way, and I want to use trait points to empower players to customize their character and their npc character so that characters have less role overlaps. Second option, ... I have decided, levelling up should give +1 trait points, npcs who spawn at high levels would already have trait points according to their level. Characters at level 1 start with 1 trait point. 
 - Which actions give exp, and do all of them give the same? What stops a player from walking in circles or hitting a dummy forever?
+	- Actions that uses skills give skill exp. When skill levels up, related attributes also gain exp. When player eat food, attributes exp increases too. When attribute levels up, players get exp.
 - If stats grow by use and cultivation, what does character Level do beyond handing out trait points? Is there a level cap?
 - Does stat levelling slow down as a stat gets higher? Where is the cap, if there is one?
 

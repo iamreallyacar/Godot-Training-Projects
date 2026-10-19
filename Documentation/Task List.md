@@ -1,12 +1,22 @@
 # To-do
 
-1. Add sprites for dropped item
-2. Add texture for floor tiles
-3. Expand on features
-4. Create requirements list
-5. Document project architecture
-6. Figure out art development pipeline
-7. Figure out how to add cultivation elements into the idea
+1. On screen inventory window
+2. Implement health tracking and combat system (HP, damage calculation, attack action, bump-to-attack)
+3. HUD (health bar and message log)
+4. Implement hostile enemy AI (aggro detection, pathfinding chase, attacking player)
+5. Add sprites for dropped item
+6. Implement ground items and interaction (spawning items on ground, pickup and drop actions, enemy loot drops)
+7. Implement item usage and consumption (consuming items from inventory to restore HP)
+8. Add map obstacles and game loop (solid obstacles/walls, map clear condition, defeat/respawn screen)
+9. Update save and load system to persist character HP and ground items
+10. Add texture for floor tiles
+11. Figure out art development pipeline
+12. Document project architecture
+13. Create requirements list
+14. Figure out how to add cultivation elements into the idea
+15. Expand on features
+16. World Map
+17. Implementation document restructure to something closer to requirement engineering
 
 # Completed
 

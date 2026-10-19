@@ -11,6 +11,7 @@
 1. Ideas are neatly separated into appropriate files
 2. Ideas within a file are organized in a logical order
 3. Terminology is consistent across the documentation
-4. Features only describe what the player cares about; how it is built is in Implementation
-5. Features and Implementation have the same files
-6. Links use the folder, e.g. `[[Features/World]]`, because both folders share file names
+4. Features only describe what the player experiences
+5. Implementation only describes how a feature is implemented
+6. Features and Implementation should be identical sections
+7. Links use the folder, e.g. `[[Features/World]]`, because both folders share file names

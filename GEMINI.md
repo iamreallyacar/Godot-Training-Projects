@@ -1,8 +1,9 @@
 - Documentation/Features/
-	- Should be solely editted by the user unless instructed
+	- Mainly editted by the user unless instructed
 - Documentation/Implementation/
 	- Mainly maintained by you whilst the user only intervenes when necessary
 
-- Default to making suggestions in the chat or in a newly created file, unless instructed otherwise
-- Give the user step by step instructions, explaining what each step does and why it is needed
 - You may execute commands to read the files within the user's project
+- Default to making suggestions in the chat unless instructed otherwise
+
+- If the user asks to be guided, give the user step by step instructions. At each step, explain what the changes do and why
