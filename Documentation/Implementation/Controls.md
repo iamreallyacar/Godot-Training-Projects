@@ -10,7 +10,7 @@ Files: `scripts/characters/controllers/player_controller.gd`, `scripts/game/acti
 - [ ] `MOV-2` Every action reachable by mouse alone
 - [ ] `MOV-3` Keyboard shortcuts
 - [x] `MOV-4` `AStarGrid2D` uses `DIAGONAL_MODE_NEVER`
-- [x] `MOV-5` Clicking the actor's own tile gives a path of one tile, so no step is possible and nothing happens
+- [ ] `MOV-14` A click on the actor's own tile becomes a wait action (or a pick up, see [[Implementation/Objects#Ground Items]]) instead of a move, since `MOV-12` rejects a move that can't take a step
 
 ## Pathfinding and Movement
 

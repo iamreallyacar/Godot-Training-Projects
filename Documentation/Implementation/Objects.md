@@ -35,7 +35,10 @@ Files: `resources/item_resource.gd`, `data/items/`, `scripts/items/inventory.gd`
 - [x] Ground items go in the `GroundItems` container, which is above `Characters` in the tree, so items draw under characters
 - [x] They aren't in the turn order, so they never act and never block movement
 - [x] A new world starts with 5 wood at (3, 2) and a sword at (2, 4) (`STARTING_ENTITIES`)
-- [ ] Picking up and dropping, as new action types (see [[Implementation/Controls#Action pipeline]])
+- [ ] `GRD-2` After each step in `_perform_move`, an item on the new tile is added to the actor's inventory without consuming extra energy
+- [ ] `GRD-3` A pick up action for the actor's own tile, consuming one action's worth of energy (see [[Implementation/Controls#Action pipeline]])
+- [ ] `GRD-4` `add_item` returns what didn't fit; the ground item keeps that count, or despawns if it's 0
+- [ ] Dropping, as a new action type (see [[Implementation/Controls#Action pipeline]])
 - [ ] Updating the sprite or count of an item that's already spawned (needed when only part of a pile is picked up)
 
 # Production Stations

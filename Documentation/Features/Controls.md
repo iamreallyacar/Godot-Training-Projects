@@ -8,7 +8,7 @@
 - `MOV-2` Everything can be done with the mouse alone
 - `MOV-3` Optional keyboard shortcuts
 - `MOV-4` Movement uses 4 directions (no diagonals)
-- `MOV-5` Clicking your own tile does nothing
+- `MOV-14` Clicking your own tile waits one turn, unless there's an item to pick up (see [[Features/Objects#Ground Items|GRD-3]])
 
 ## Pathfinding and Movement
 

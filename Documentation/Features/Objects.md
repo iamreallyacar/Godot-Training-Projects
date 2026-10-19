@@ -19,6 +19,9 @@
 # Ground Items
 
 - `GRD-1` Ground items exist as physical world entities placed on map tiles, holding an item and a count
+- `GRD-2` Walking onto a tile with an item picks it up automatically, at no extra time beyond the step itself
+- `GRD-3` Clicking your own tile picks up the item you're standing on, which costs one turn
+- `GRD-4` If the whole pile doesn't fit in the inventory, what fits is picked up and the rest stays on the ground
 
 # Production Stations
 

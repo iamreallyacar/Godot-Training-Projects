@@ -2,10 +2,10 @@
 
 ## Inventory (current goal)
 
-1. Decide how picking up is triggered: stepping onto the item, a key for your own tile, or clicking the item to walk there
-2. Pick up and drop actions (Step 7)
+1. Pick up and drop actions (Step 7)
 	1. Remove items from a specific inventory slot (needed for dropping)
 	2. Update a ground item's count and sprite after it's spawned (needed for picking up part of a pile)
+2. Wait action: clicking your own tile with nothing on it waits one turn (`MOV-14`)
 3. On-screen inventory window: 50-slot grid toggled with a key, right-click a slot to drop (Step 8)
 4. Draw icons for wood, sword and other items in Pixelorama (also used as dropped item sprites)
 
@@ -54,6 +54,7 @@
 6. Added the Entity base class and items on the ground (spawned, saved and synced)
 7. Updated the Implementation docs for all of the above
 8. Removed tasks covered by existing docs: "Document project architecture" (Implementation docs) and "Create requirements list" (Features docs)
+9. Decided how picking up works: walking onto an item picks it up for free, clicking your own tile picks up (1 turn) or waits (1 turn)
 
 ## 18-Oct-2026
 
