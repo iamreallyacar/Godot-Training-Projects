@@ -18,12 +18,14 @@ const STEP_ANIMATION_TIME: float = 0.1
 @export var character_class: ClassResource
 @export var team: Team = Team.NEUTRAL
 
-# The player controlling this character. Empty means it's an NPC
-var player_id: String = ""
+# The name shown for this character
+var character_name: String = ""
+# The player character slot this character fills. 0 means it's an NPC
+var slot: int = 0
 # Returns true if this character is controlled by a player
 var is_player: bool:
 	get:
-		return not player_id.is_empty()
+		return slot > 0
 
 # Stats after species and class modifiers are applied
 var current_stats: Dictionary = {}
@@ -182,8 +184,9 @@ func save() -> Dictionary:
 	data.merge({
 		"species": species.resource_path if species else "",
 		"class": character_class.resource_path if character_class else "",
+		"name": character_name,
 		"team": team,
-		"player_id": player_id,
+		"slot": slot,
 		"current_energy": current_energy,
 		"inventory": inventory.save(),
 	})
@@ -203,8 +206,9 @@ func load_data(data: Dictionary) -> void:
 	if not class_path.is_empty():
 		character_class = load(class_path)
 
+	character_name = str(data.get("name", ""))
 	team = int(data.get("team", Team.NEUTRAL)) as Team
-	player_id = data.get("player_id", "")
+	slot = int(data.get("slot", 0))
 
 	# How ready it is to act (new characters start with full energy)
 	current_energy = float(data.get("current_energy", ACTION_ENERGY_THRESHOLD))

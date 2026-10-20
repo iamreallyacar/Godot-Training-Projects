@@ -5,15 +5,15 @@ Files: `scenes/ui/` and `scripts/ui/` (`title_screen`, `pause_menu`, `save_load_
 # Title Screen
 
 - [x] `TTL-1` New Game clears the pending save data, picks the next free save name and starts the Game Scene
-- [ ] `TTL-2` New Game opens character creation
+- [x] `TTL-2` New Game opens Character Creation, then starts the Game Scene (see [[Implementation/Multiplayer#Character Slots]])
 - [x] `TTL-3` Load Game opens the save list, then starts the Game Scene with the chosen save (see [[Implementation/Save and Load#Loading]])
 - [x] `TTL-4` The "Let others join" checkbox makes New Game, Resume and Load Game host first
 - [x] `TTL-5` Join Game connects to the typed address (see [[Implementation/Multiplayer#Joining]])
 - [x] `TTL-6, TTL-7` Resume loads the latest save, and is disabled when there is none
 - [ ] `TTL-8` Settings button exists but isn't connected
 - [x] `TTL-9` Quit closes the game
-- The name box is in [[Implementation/Multiplayer#Joining]]
-- [ ] A "Connecting…" message, and a shorter timeout than ENet's default of about 30 seconds
+- [x] A "Connecting..." message: the Slot Picker shows it until the slot list arrives
+- [ ] A shorter join timeout than ENet's default of about 30 seconds
 
 # Pause Menu
 
@@ -46,11 +46,12 @@ Not started.
 
 # Character Creation
 
-Not started.
+Files: `scenes/ui/character_creation.tscn`, `scripts/ui/character_creation.gd`. One scene used by the title screen (host) and the Game Scene (joining players); it only emits `character_created` and `back_requested`
 
-- [ ] `CRC-1, CRC-2, CRC-3` Name, gender and age inputs
-- [ ] `CRC-4` Species picker
-- [ ] `CRC-5` Class picker
+- [x] `CRC-1` Name input, up to 16 characters; Create is disabled while it's empty
+- [ ] `CRC-2, CRC-3` Gender and age inputs. Left out until they affect gameplay
+- [x] `CRC-4` Species picker, filled from every resource in `data/species/`
+- [x] `CRC-5` Class picker, filled from every resource in `data/classes/`
 - [ ] `CRC-6` Appearance editor with portrait beside sprite
 - [ ] `CRC-7` Hair, clothes and accessory parts (see [[Implementation/Characters#Appearance]])
 

@@ -5,7 +5,7 @@ extends Control
 @onready var resume_button: Button = $CenterContainer/ButtonGroup/ResumeButton
 @onready var host_check_box: CheckBox = $CenterContainer/ButtonGroup/HostCheckBox
 @onready var address_input: LineEdit = $CenterContainer/ButtonGroup/AddressInput
-@onready var name_input: LineEdit = $CenterContainer/ButtonGroup/NameInput
+@onready var character_creation: CharacterCreation = $CharacterCreation
 
 # ==============================================================================
 # Lifecycle & Initialization
@@ -13,8 +13,6 @@ extends Control
 
 # Called when the node enters the scene tree for the first time
 func _ready() -> void:
-	name_input.max_length = Network.MAX_NAME_LENGTH
-	name_input.text = Network.player_name
 	_update_resume_button()
 
 
@@ -28,23 +26,17 @@ func _update_resume_button() -> void:
 # Game Start
 # ==============================================================================
 
-# Starts a fresh playthrough
-func _start_new_game() -> void:
+# Starts a fresh playthrough with the host character made in Character Creation
+func _start_new_game(host_character: Dictionary) -> void:
 	SaveManager.pending_save_data = {}
+	SaveManager.pending_host_character = host_character
 	# Assign a brand new save file name for this playthrough
 	SaveManager.current_save_file = SaveManager.get_next_save_file_name()
 	_enter_game()
 
 
-# Remembers the typed name. Players are told apart by name, so it must be set before hosting or joining
-func _apply_player_name() -> void:
-	Network.player_name = name_input.text
-	name_input.text = Network.player_name
-
-
 # Enters the Game Scene, hosting first if "Let others join" is ticked
 func _enter_game() -> void:
-	_apply_player_name()
 	if host_check_box.button_pressed and Network.host_game() != OK:
 		push_warning("[Network] Couldn't host. Is another game already using the port?")
 		return
@@ -56,9 +48,20 @@ func _enter_game() -> void:
 # Signal Callbacks
 # ==============================================================================
 
-# Starts a fresh playthrough
+# Opens Character Creation for the host's character
 func _on_new_game_button_pressed() -> void:
-	_start_new_game()
+	center_container.visible = false
+	character_creation.open()
+
+
+# Starts the new game once the host's character is made
+func _on_character_creation_character_created(choices: Dictionary) -> void:
+	_start_new_game(choices)
+
+
+# Returns to the title buttons
+func _on_character_creation_back_requested() -> void:
+	center_container.visible = true
 
 
 # Opens the Save Load Menu so a save file can be picked
@@ -73,7 +76,6 @@ func _on_join_game_button_pressed() -> void:
 	if address.is_empty():
 		address = Network.DEFAULT_ADDRESS
 
-	_apply_player_name()
 	if Network.join_game(address) != OK:
 		push_warning("[Network] Couldn't start connecting to %s" % address)
 		return

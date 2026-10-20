@@ -11,7 +11,6 @@
 - `TTL-7` Resume is disabled when there is no save
 - `TTL-8` Settings opens the Graphics and Sound tabs of [[#Settings]]
 - `TTL-9` Quit closes the game
-- The name box at the top is described in [[Features/Multiplayer#Joining]]
 
 # Pause Menu
 

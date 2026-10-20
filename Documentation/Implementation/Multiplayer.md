@@ -1,8 +1,8 @@
 > Player-facing requirements: [[Features/Multiplayer]]
 
-Files: `scripts/autoload/network.gd` (autoload `Network`), `scripts/game/game_scene.gd` ("Network Sync" section, `_start_as_host`, `_start_as_client`, `_return_to_title`), `scripts/ui/title_screen.gd`, `scripts/ui/pause_menu.gd` (`set_host_mode`, `return_to_title_requested`)
+Files: `scripts/autoload/network.gd` (autoload `Network`), `scripts/game/game_scene.gd` ("Network Sync" section, `_start_as_host`, `_start_as_client`, `_return_to_title`), `scripts/ui/title_screen.gd`, `scripts/ui/slot_picker.gd`, `scripts/ui/character_creation.gd`, `scripts/ui/pause_menu.gd` (`set_host_mode`, `return_to_title_requested`)
 
-Status: tested with a host and a client in two running instances (Godot: Debug, Customize Run Instances).
+Status: tested with a host and clients in separate running instances (Godot: Debug, Customize Run Instances), including character slots.
 
 # Joining
 
@@ -19,21 +19,19 @@ Status: tested with a host and a client in two running instances (Godot: Debug, 
 - The client changes to the Game Scene before it is connected, so `/root/GameScene` exists when the host's first RPCs arrive. Messages about entities it doesn't have yet are ignored until the world arrives
 - `_return_to_title` handles every way of leaving (pause menu, failed connection, host leaving). It disconnects `_on_peer_disconnected` first, so a closing host doesn't react to its own clients dropping
 
-### Player IDs
-
-- Today a player's ID is the name from the title screen name box (`Network.player_name`, kept in `user://profile.cfg`). The host maps peer to player ID in `Network` when a join request arrives, and forgets it on disconnect. This is replaced by slots (see [[Implementation/Multiplayer#Character Slots]])
-- A peer that hasn't joined yet has no player ID, so its actions are refused as an unknown player
-
 ## Character Slots
 
-- [ ] `JON-6` The save stores 4 slots; slot 1 is the host's. Characters are tracked by slot instead of by player name
-- [ ] `JON-6` Remove the title screen name box and the profile file; the name comes from Character Creation
-- [ ] `JON-7` New Game goes through Character Creation for slot 1; Load Game and Resume put the host in slot 1. Until Character Creation exists, a new slot gets the default character
-- [ ] `JON-8` After connecting, the host sends the slot list and the client shows a slot picker before entering the world. Occupied slots are disabled; an empty slot opens Character Creation
-- [ ] `JON-9` The host accepts any free slot from any peer; no ownership is stored
-- [ ] `JON-10` The host checks the slot is still free when the pick arrives; if not, it refuses and sends the client a fresh list
-- [x] `JON-11` A leaving player's character is saved out of the world (today `away_players`) and despawned; picking it respawns it from there. Saves keep it
-- [ ] `JON-12` Keep character progress on the character's data, never on the peer or player profile
+- [x] `JON-6` Player characters are tracked by `Character.slot` (1 to `Network.SLOT_COUNT`; 0 is an NPC). Slot 1 is `Network.HOST_SLOT`
+- [x] `JON-7` New Game opens Character Creation on the title screen and hands the choices over in `SaveManager.pending_host_character`; Load Game and Resume put the host in slot 1. If slot 1 has no character (a refused save), it gets the default one
+- [x] `JON-8` A client shows the Slot Picker while connecting; the host sends the slot list on the join request, and the world only after a slot is picked. An empty slot opens Character Creation in the Game Scene
+- [x] `JON-9` The host accepts any free slot from any peer; no ownership is stored
+- [x] `JON-10` The host checks every pick when it arrives (`_check_slot_pick`); a refusal sends that client a fresh list with the reason. Everyone still picking gets a fresh list whenever a slot changes
+- [x] `JON-11` Characters of slots nobody is playing are kept as saved data in `away_characters` and despawned; picking the slot respawns them from there. A new character is put there too, so it spawns the same way
+- [x] `JON-12` Character progress (today the inventory) lives in the character's data. Constraint: new progress (relationships, quests) must go there too, never on the peer or slot
+- Notes:
+  - The host maps peer to slot in `Network`, and forgets it on disconnect. A peer that hasn't picked has slot 0, so its actions are refused
+  - Character Creation's choices come from the network on a join, so the host checks the species and class are in `data/species/` and `data/classes/` before loading them
+  - A connected peer that hasn't picked yet still receives spawn and move broadcasts. They're harmless because the world it gets on joining replaces everything
 
 # Shared World
 
@@ -47,9 +45,11 @@ Status: tested with a host and a client in two running instances (Godot: Debug, 
 
 | RPC | Sent by | Does |
 |---|---|---|
-| `_host_receive_join_request` | client | Asks to join |
+| `_host_receive_join_request` | client | Asks for the slot list |
+| `_host_receive_slot_pick` | client | Picks a slot: an existing character, or an empty slot with Character Creation's choices |
+| `_client_receive_slots` | host | Sends the slot list, with the reason if the last pick was refused |
 | `_host_receive_action` | client | Sends a player action. The host uses the sender's peer ID to decide whose action it is |
-| `_client_receive_world` | host | Replaces the client's world with the host's |
+| `_client_receive_world` | host | Replaces the client's world with the host's, and tells it which slot it plays |
 | `_client_spawn_entity` | host | Creates an entity (character or ground item) |
 | `_client_despawn_entity` | host | Removes an entity |
 | `_client_move_character` | host | Moves a character one tile; the client animates it |
@@ -59,7 +59,7 @@ Status: tested with a host and a client in two running instances (Godot: Debug, 
 - Only the `_host_` RPCs accept calls from any peer; the rest are host-only
 - Inventory changes go only to their owner, as the whole inventory each time, so the client can never fall out of step
 - [ ] Sync anything else the host changes (energy, ticks, future actions)
-- Known shortcut: spawn messages and the join snapshot use `save()`, so they include everyone's inventory. Strip it if hidden information starts to matter. The join snapshot already leaves out `away_players`
+- Known shortcut: spawn messages and the join snapshot use `save()`, so they include everyone's inventory. Strip it if hidden information starts to matter. The join snapshot already leaves out `away_characters`
 
 # Host Controls
 

@@ -1,7 +1,7 @@
 extends Node2D
 
 # Save version. Increase when save format changes
-const SAVE_VERSION: int = 6
+const SAVE_VERSION: int = 7
 # Seconds to pause after each step, so movement can be followed by eye
 const STEP_DELAY: float = 0.1
 
@@ -42,9 +42,10 @@ const STARTING_ENTITIES: Array[Dictionary] = [
 	},
 ]
 
-# The character every newly joined player gets
+# A new player character, before Character Creation's choices are added
 const NEW_PLAYER_CHARACTER: Dictionary = {
 	"kind": "character",
+	"name": "Player",
 	"species": "res://data/species/placeholder_species.tres",
 	"class": "res://data/classes/placeholder_class.tres",
 	"team": Character.Team.PLAYER,
@@ -61,17 +62,18 @@ var astar: AStarGrid2D
 
 # Every entity in the world
 var entities: Dictionary[int, Entity] = {}
-# Store list of player controlled characters
-var players: Dictionary[String, Character] = {}
+# Player characters in the world, by slot
+var players: Dictionary[int, Character] = {}
 
-# Players who are in the game right now (host only)
-var joined_player_ids: Array[String] = []
-# Saved characters of players who aren't in the game, by player ID, until they come back (host only)
-var away_players: Dictionary[String, Dictionary] = {}
+# Saved characters of slots nobody is playing right now, by slot, until someone picks them (host only)
+var away_characters: Dictionary[int, Dictionary] = {}
 # ID for new entities
 var next_entity_id: int = 1
-# Store action + player character
-var pending_actions: Dictionary[String, Dictionary] = {}
+# Store action + player character, by slot
+var pending_actions: Dictionary[int, Dictionary] = {}
+
+# Client: the empty slot whose new character is being made in Character Creation
+var _creating_slot: int = 0
 
 # Lock to keep only one turn cycle running at a time
 var is_processing_turn: bool = false
@@ -81,6 +83,8 @@ var is_processing_turn: bool = false
 @onready var ground_items_root: Node2D = $GroundItems
 @onready var characters_root: Node2D = $Characters
 @onready var inventory_window: InventoryWindow = $InventoryWindow
+@onready var slot_picker: SlotPicker = $JoinMenu/SlotPicker
+@onready var character_creation: CharacterCreation = $JoinMenu/CharacterCreation
 
 # ==============================================================================
 # Lifecycle & Initialization
@@ -115,10 +119,15 @@ func _start_as_host() -> void:
 	if not is_loaded:
 		_spawn_starting_entities()
 
-	# The host's own player is always in the game
-	Network.register_player(multiplayer.get_unique_id(), Network.local_player_id)
-	joined_player_ids.append(Network.local_player_id)
-	_match_characters_to_joined_players()
+		# A new game's host character was made in Character Creation on the title screen
+		if not SaveManager.pending_host_character.is_empty():
+			away_characters[Network.HOST_SLOT] = _build_new_character(Network.HOST_SLOT, SaveManager.pending_host_character)
+	SaveManager.pending_host_character = {}
+
+	# The host always plays the host's slot, and is always in the game
+	Network.local_slot = Network.HOST_SLOT
+	Network.register_player(multiplayer.get_unique_id(), Network.HOST_SLOT)
+	_match_characters_to_joined_slots()
 
 
 # Waits for the connection to the host, then asks to join
@@ -127,6 +136,7 @@ func _start_as_client() -> void:
 	multiplayer.connected_to_server.connect(_on_connected_to_server)
 	multiplayer.connection_failed.connect(_return_to_title)
 	multiplayer.server_disconnected.connect(_return_to_title)
+	slot_picker.show_waiting()
 
 
 # Initializes the A* 2D pathfinding grid matching the tile map bounds
@@ -185,7 +195,7 @@ func spawn_entity(data: Dictionary, entity_id: int = -1) -> Entity:
 # Gives a character its controls or NPC AI, and syncs its inventory (host only)
 func _set_up_character(character: Character) -> void:
 	# Decide who controls it from this computer: this person, the NPC AI (host only), or nobody
-	if character.player_id == Network.local_player_id:
+	if character.is_player and character.slot == Network.local_slot:
 		_add_local_player_controls(character)
 	elif not character.is_player and multiplayer.is_server():
 		var npc_controller := NPCController.new()
@@ -225,8 +235,8 @@ func despawn_entity(entity_id: int) -> void:
 	var character := entity as Character
 	if character:
 		if character.is_player:
-			players.erase(character.player_id)
-			pending_actions.erase(character.player_id)
+			players.erase(character.slot)
+			pending_actions.erase(character.slot)
 		turn_manager.unregister_character(character)
 
 	entity.queue_free()
@@ -236,27 +246,39 @@ func despawn_entity(entity_id: int) -> void:
 		_client_despawn_entity.rpc(entity_id)
 
 
-# Spawns a player's character: the one they had before if they were away, otherwise a new one
-func _spawn_player_character(player_id: String) -> void:
-	var data: Dictionary = away_players.get(player_id, {})
-	away_players.erase(player_id)
+# Spawns a slot's character from where it waited, or a default one if the slot is empty
+func _spawn_player_character(slot: int) -> void:
+	var data: Dictionary = away_characters.get(slot, {})
+	away_characters.erase(slot)
 	if data.is_empty():
-		data = NEW_PLAYER_CHARACTER.duplicate()
-		data["player_id"] = player_id
+		data = _build_new_character(slot, {})
 	spawn_entity(data)
 
 
-# Host: gives every joined player a character, and puts away the characters of players who left
-func _match_characters_to_joined_players() -> void:
-	# keys() returns a copy, so despawning inside the loop is safe
-	for player_id in players.keys():
-		if player_id not in joined_player_ids:
-			away_players[player_id] = players[player_id].save()
-			despawn_entity(players[player_id].entity_id)
+# Builds a new player character from Character Creation's choices. Anything not chosen uses the defaults
+func _build_new_character(slot: int, choices: Dictionary) -> Dictionary:
+	var data: Dictionary = NEW_PLAYER_CHARACTER.duplicate(true)
+	data.merge(choices, true)
+	data["slot"] = slot
+	return data
 
-	for player_id in joined_player_ids:
-		if not players.has(player_id):
-			_spawn_player_character(player_id)
+
+# Host: puts the characters of joined slots in the world, and the rest away in their slots
+func _match_characters_to_joined_slots() -> void:
+	var joined_slots: Array[int] = Network.get_joined_slots()
+
+	# keys() returns a copy, so despawning inside the loop is safe
+	for slot in players.keys():
+		if slot not in joined_slots:
+			away_characters[slot] = players[slot].save()
+			despawn_entity(players[slot].entity_id)
+
+	for slot in joined_slots:
+		if not players.has(slot):
+			_spawn_player_character(slot)
+
+	# Players still picking see which slots just changed
+	_send_slot_lists()
 
 
 # Fills a new world with the starting entities
@@ -279,7 +301,7 @@ func _register_entity(entity: Entity) -> void:
 	var character := entity as Character
 	if character:
 		if character.is_player:
-			players[character.player_id] = character
+			players[character.slot] = character
 		turn_manager.register_character(character)
 
 
@@ -288,11 +310,11 @@ func _register_entity(entity: Entity) -> void:
 # ==============================================================================
 
 # The single entry point for all player actions
-func submit_action(player_id: String, action: Dictionary) -> void:
+func submit_action(slot: int, action: Dictionary) -> void:
 	# Get the character this player controls
-	var actor: Character = players.get(player_id)
+	var actor: Character = players.get(slot)
 	if actor == null:
-		push_warning("[Actions] Unknown player: %s" % player_id)
+		push_warning("[Actions] No player in slot %d" % slot)
 		return
 
 	# Check action validity
@@ -301,7 +323,7 @@ func submit_action(player_id: String, action: Dictionary) -> void:
 
 	# Replace current actions with new actions
 	actor.clear_path()
-	pending_actions[player_id] = action
+	pending_actions[slot] = action
 
 	# Start the synchronized turn cycle (if not already running)
 	_start_turn_cycle()
@@ -370,10 +392,10 @@ func _take_paced_step() -> void:
 # Ends player actions that can't make progress right now, before any time passes
 func _end_stuck_player_actions() -> void:
 	# keys() returns a copy, so erasing inside the loop is safe
-	for player_id in pending_actions.keys():
-		var actor: Character = players[player_id]
-		if not _can_progress(actor, pending_actions[player_id]):
-			pending_actions.erase(player_id)
+	for slot in pending_actions.keys():
+		var actor: Character = players[slot]
+		if not _can_progress(actor, pending_actions[slot]):
+			pending_actions.erase(slot)
 			actor.clear_path()
 
 
@@ -406,7 +428,7 @@ func _take_step() -> bool:
 
 	# 2. Player Turn
 	if actor.is_player:
-		var action: Dictionary = pending_actions.get(actor.player_id, {})
+		var action: Dictionary = pending_actions.get(actor.slot, {})
 
 		# Player has no queued action while another actor acts; wait a full turn
 		if action.is_empty():
@@ -415,7 +437,7 @@ func _take_step() -> bool:
 
 		# Perform one step of the action, then remove it once it's finished
 		if _perform_action(actor, action):
-			pending_actions.erase(actor.player_id)
+			pending_actions.erase(actor.slot)
 		return true
 
 	# 3. NPC Turn: the controller picks an action, which runs like a player's
@@ -615,7 +637,7 @@ func _build_save_data() -> Dictionary:
 		"total_ticks": turn_manager.total_ticks,
 		"next_entity_id": next_entity_id,
 		"entities": entity_data,
-		"away_players": away_players,
+		"away_characters": away_characters,
 	}
 
 # Rebuilds the world from a save Dictionary. Returns true on success
@@ -637,8 +659,12 @@ func _apply_save_data(save_data: Dictionary) -> bool:
 	for entity_id in entity_ids:
 		spawn_entity(entity_data[str(entity_id)], entity_id)
 
-	# Players who were away when the game was saved get their characters back when they join
-	away_players.assign(save_data.get("away_players", {}) if multiplayer.is_server() else {})
+	# Characters nobody was playing wait in their slots. JSON turns the slot keys into text
+	away_characters.clear()
+	if multiplayer.is_server():
+		var away_data: Dictionary = save_data.get("away_characters", {})
+		for slot_text in away_data:
+			away_characters[int(slot_text)] = away_data[slot_text]
 
 	# Restore world counters
 	turn_manager.total_ticks = int(save_data.get("total_ticks", 0))
@@ -658,29 +684,98 @@ func _client_set_ground_item_count(entity_id: int, new_count: int) -> void:
 		ground_item.set_count(new_count)
 
 
-# Host: a client's Game Scene is ready, so send it the world and give it a character
+# Host: a client's Game Scene is ready, so send it the slots to pick from
 @rpc("any_peer", "call_remote", "reliable")
-func _host_receive_join_request(player_name) -> void:
+func _host_receive_join_request() -> void:
 	if not multiplayer.is_server():
 		return
 
-	# The name is the player ID, so two connected players can't share one
-	var peer_id: int = multiplayer.get_remote_sender_id()
-	var player_id: String = Network.clean_player_name(player_name) if player_name is String else ""
-	if player_id.is_empty() or player_id in joined_player_ids:
-		push_warning("[Network] Refused a player: the name \"%s\" is already in the game" % player_id)
-		multiplayer.multiplayer_peer.disconnect_peer(peer_id)
+	_send_slot_list(multiplayer.get_remote_sender_id())
+
+
+# Host: a client picked a slot. choices is empty for an existing character, or Character Creation's choices for an empty slot
+@rpc("any_peer", "call_remote", "reliable")
+func _host_receive_slot_pick(slot, choices) -> void:
+	if not multiplayer.is_server():
 		return
 
-	Network.register_player(peer_id, player_id)
-	joined_player_ids.append(player_id)
+	var peer_id: int = multiplayer.get_remote_sender_id()
+	if Network.has_joined(peer_id):
+		return
+
+	# Someone else may have got there first, so send a fresh list with the reason
+	var refusal: String = _check_slot_pick(slot, choices)
+	if not refusal.is_empty():
+		_send_slot_list(peer_id, refusal)
+		return
+
+	# A new character waits in its slot like any other, so it spawns the same way
+	if not choices.is_empty():
+		away_characters[slot] = _build_new_character(slot, {
+			"name": CharacterCreation.clean_name(choices["name"]),
+			"species": choices["species"],
+			"class": choices["class"],
+		})
+	Network.register_player(peer_id, slot)
 
 	# Send the world first, so the character spawned next lands on top of it.
-	# Other players' away characters stay on the host
+	# Characters waiting in their slots stay on the host
 	var world_data: Dictionary = _build_save_data()
-	world_data.erase("away_players")
-	_client_receive_world.rpc_id(peer_id, world_data)
-	_match_characters_to_joined_players()
+	world_data.erase("away_characters")
+	_client_receive_world.rpc_id(peer_id, world_data, slot)
+	_match_characters_to_joined_slots()
+
+
+# Host: returns why a slot pick is refused, or "" if it's allowed. Both values come from the network
+func _check_slot_pick(slot, choices) -> String:
+	if not (slot is int and choices is Dictionary) or slot <= Network.HOST_SLOT or slot > Network.SLOT_COUNT:
+		return "That slot doesn't exist."
+	if players.has(slot):
+		return "Someone else just picked that character."
+
+	var has_character: bool = away_characters.has(slot)
+	if choices.is_empty() and not has_character:
+		return "That slot is empty."
+	if not choices.is_empty() and has_character:
+		return "Someone else just made a character in that slot."
+	if not choices.is_empty() and not CharacterCreation.is_valid_choice(choices):
+		return "That character can't be made."
+	return ""
+
+
+# Host: sends one peer the joining players' slots, with an optional message shown under them
+func _send_slot_list(peer_id: int, message: String = "") -> void:
+	var slots: Array[Dictionary] = []
+	for slot in range(Network.HOST_SLOT + 1, Network.SLOT_COUNT + 1):
+		slots.append(_describe_slot(slot))
+	_client_receive_slots.rpc_id(peer_id, slots, message)
+
+
+# Host: sends a fresh slot list to everyone who is connected but hasn't picked yet
+func _send_slot_lists() -> void:
+	for peer_id in multiplayer.get_peers():
+		if not Network.has_joined(peer_id):
+			_send_slot_list(peer_id)
+
+
+# Host: describes a slot for the slot picker
+func _describe_slot(slot: int) -> Dictionary:
+	if players.has(slot):
+		return {"slot": slot, "state": "taken", "label": _describe_character(players[slot].save())}
+	if away_characters.has(slot):
+		return {"slot": slot, "state": "free", "label": _describe_character(away_characters[slot])}
+	return {"slot": slot, "state": "empty", "label": ""}
+
+
+# Returns a character's name, species and class as one line, e.g. "Mei, Human Warrior"
+func _describe_character(data: Dictionary) -> String:
+	var species: SpeciesResource = load(data.get("species", ""))
+	var character_class: ClassResource = load(data.get("class", ""))
+	return "%s, %s %s" % [
+		data.get("name", ""),
+		species.display_name if species else "",
+		character_class.display_name if character_class else "",
+	]
 
 
 # Host: a client wants its character to do something
@@ -690,12 +785,32 @@ func _host_receive_action(action: Dictionary) -> void:
 		return
 
 	# The sender decides whose action it is, never the action itself
-	submit_action(Network.get_player_id(multiplayer.get_remote_sender_id()), action)
+	submit_action(Network.get_slot(multiplayer.get_remote_sender_id()), action)
 
 
-# Client: replaces the whole world with the host's copy
+# Client: shows the slots to pick from, or why the last pick was refused
 @rpc("authority", "call_remote", "reliable")
-func _client_receive_world(world_data: Dictionary) -> void:
+func _client_receive_slots(slots: Array, message: String) -> void:
+	# Already in the world, so there's nothing to pick
+	if Network.local_slot != 0:
+		return
+
+	slot_picker.show_slots(slots, message)
+	# A plain update while making a character keeps Character Creation open; a refusal goes back to the slots
+	if character_creation.visible:
+		if message.is_empty():
+			slot_picker.close()
+		else:
+			character_creation.close()
+
+
+# Client: the host accepted the pick, so replace the whole world with the host's copy
+@rpc("authority", "call_remote", "reliable")
+func _client_receive_world(world_data: Dictionary, slot: int) -> void:
+	# Set before the character arrives, so it gets this computer's controls
+	Network.local_slot = slot
+	slot_picker.close()
+	character_creation.close()
 	_apply_save_data(world_data)
 
 
@@ -744,7 +859,7 @@ func _on_inventory_window_drop_requested(slot_index: int, count: int) -> void:
 # Sends an action for this computer's player: the host handles it directly, a client sends it to the host
 func _request_local_action(action: Dictionary) -> void:
 	if multiplayer.is_server():
-		submit_action(Network.local_player_id, action)
+		submit_action(Network.local_slot, action)
 	else:
 		_host_receive_action.rpc_id(1, action)
 
@@ -754,7 +869,7 @@ func _on_character_inventory_changed(character: Character) -> void:
 	if not character.is_player:
 		return
 	# The host's own inventory is already up to date, and offline players can't receive it
-	var peer_id: int = Network.get_peer_id(character.player_id)
+	var peer_id: int = Network.get_peer_id(character.slot)
 	if peer_id == 0 or peer_id == multiplayer.get_unique_id():
 		return
 	_client_receive_inventory.rpc_id(peer_id, character.entity_id, character.inventory.save())
@@ -789,7 +904,7 @@ func _on_pause_menu_load_requested(file_name: String) -> void:
 		# Keep saving to the file this world came from, not the refused one
 		SaveManager.current_save_file = previous_save_file
 		return
-	_match_characters_to_joined_players()
+	_match_characters_to_joined_slots()
 
 	$PauseMenu.visible = false
 	print("Loaded from: ", file_name)
@@ -797,14 +912,13 @@ func _on_pause_menu_load_requested(file_name: String) -> void:
 
 # Triggered on a client once it has connected to the host
 func _on_connected_to_server() -> void:
-	_host_receive_join_request.rpc_id(1, Network.local_player_id)
+	_host_receive_join_request.rpc_id(1)
 
 
 # Triggered on the host when a client disconnects
 func _on_peer_disconnected(peer_id: int) -> void:
-	joined_player_ids.erase(Network.get_player_id(peer_id))
 	Network.unregister_player(peer_id)
-	_match_characters_to_joined_players()
+	_match_characters_to_joined_slots()
 
 
 # Leaves the game: from Return to Title, a failed connection, or the host leaving
@@ -819,4 +933,33 @@ func _return_to_title() -> void:
 
 # Triggered when PauseMenu's Return to Title button is pressed
 func _on_pause_menu_return_to_title_requested() -> void:
+	_return_to_title()
+
+
+# Client: asks the host for an existing character
+func _on_slot_picker_existing_character_picked(slot: int) -> void:
+	_host_receive_slot_pick.rpc_id(1, slot, {})
+
+
+# Client: an empty slot was picked, so make its character first
+func _on_slot_picker_new_character_picked(slot: int) -> void:
+	_creating_slot = slot
+	slot_picker.close()
+	character_creation.open()
+
+
+# Client: asks the host for the empty slot with the new character's choices
+func _on_character_creation_character_created(choices: Dictionary) -> void:
+	character_creation.close()
+	slot_picker.show_waiting("Joining...")
+	_host_receive_slot_pick.rpc_id(1, _creating_slot, choices)
+
+
+# Client: back from Character Creation to the slots
+func _on_character_creation_back_requested() -> void:
+	slot_picker.visible = true
+
+
+# Client: leaves instead of picking a slot
+func _on_slot_picker_back_requested() -> void:
 	_return_to_title()

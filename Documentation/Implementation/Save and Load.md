@@ -15,7 +15,7 @@ Files: `scripts/autoload/save_manager.gd` (autoload `SaveManager`), `scripts/gam
 - [x] `SDT-1` `_build_save_data()` returns the self-contained structure below
 - [x] `SDT-2` `total_ticks`
 - [x] `SDT-3` Every entity, with its inventory saved with its character
-- [x] `SDT-3` `away_players`: the characters of players who weren't in the game, by player ID (see [[Implementation/Multiplayer#Player IDs]])
+- [x] `SDT-3` `away_characters`: the characters of slots nobody was playing, by slot (see [[Implementation/Multiplayer#Character Slots]])
 - [ ] Save more of the world as it appears (maps, relationships)
 - [ ] `SDT-3` Save each character's stats once they can change permanently (levelling, `DTH-7`). Today `_calculate_stats` rebuilds them from species and class on load, so changed stats would be lost
 
@@ -25,11 +25,11 @@ Files: `scripts/autoload/save_manager.gd` (autoload `SaveManager`), `scripts/gam
   "total_ticks": ...,
   "next_entity_id": ...,
   "entities": { "<entity id as text>": <Entity.save()>, ... },
-  "away_players": { "<player id>": <Character.save()>, ... }
+  "away_characters": { "<slot as text>": <Character.save()>, ... }
 }
 ```
 
-Every entity's data starts with `"kind"` (`"character"` or `"ground_item"`), `"grid_x"` and `"grid_y"`. Characters add species, class, team, player ID, energy and inventory; ground items add item and count.
+Every entity's data starts with `"kind"` (`"character"` or `"ground_item"`), `"grid_x"` and `"grid_y"`. Characters add name, species, class, team, slot, energy and inventory; ground items add item and count.
 
 - Notes:
   - Entities are keyed by entity ID, so nothing depends on node order or hardcoded names. `"kind"` picks the scene to rebuild
@@ -44,4 +44,4 @@ Every entity's data starts with `"kind"` (`"character"` or `"ground_item"`), `"g
 - [x] `LOD-4` Only the host loads
 - [x] A refused save never overwrites the file: at startup a new world starts with no current file; from the pause menu the current file is kept
 - [ ] Convert old saves to the current format instead of refusing them
-- Notes: loading spawns every saved character, then moves the ones whose players haven't joined into `away_players`. Version 6 refuses older saves, whose player IDs were `"host"` and `"peer_<id>"` and would never match a name
+- Notes: loading spawns every saved character, then moves the ones whose slots nobody has picked into `away_characters`. Version 7 refuses older saves, which stored player IDs instead of slots

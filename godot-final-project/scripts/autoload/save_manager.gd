@@ -4,6 +4,8 @@ const SAVE_DIR: String = "user://saves/"
 
 # Save data waiting to be applied once the Game Scene loads
 var pending_save_data: Dictionary = {}
+# Character Creation's choices for a new game's host character, waiting for the Game Scene
+var pending_host_character: Dictionary = {}
 # The save file the current playthrough writes to
 var current_save_file: String = ""
 
