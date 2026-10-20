@@ -3,6 +3,7 @@ extends CanvasLayer
 signal save_requested
 signal load_requested(file_name: String)
 signal return_to_title_requested
+signal quit_requested
 
 @onready var center_container: CenterContainer = $CenterContainer
 @onready var save_load_menu: SaveLoadMenu = $SaveLoadMenu
@@ -68,9 +69,9 @@ func _on_title_button_pressed() -> void:
 	return_to_title_requested.emit()
 
 
-# Quits the game
+# Asks the Game Scene to quit, so it can check for unsaved changes first
 func _on_quit_button_pressed() -> void:
-	get_tree().quit()
+	quit_requested.emit()
 
 
 # Requests load of the selected file from Game Scene

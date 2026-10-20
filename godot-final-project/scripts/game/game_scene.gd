@@ -78,6 +78,11 @@ var _creating_slot: int = 0
 # Lock to keep only one turn cycle running at a time
 var is_processing_turn: bool = false
 
+# True when anything has changed since the last save or load (host only)
+var has_unsaved_changes: bool = false
+# What to do once the host confirms leaving in the Leave Dialog
+var _pending_leave: Callable
+
 @onready var tile_map: TileMapLayer = $TileMapLayer
 @onready var turn_manager: TurnManager = $TurnManager
 @onready var ground_items_root: Node2D = $GroundItems
@@ -85,6 +90,7 @@ var is_processing_turn: bool = false
 @onready var inventory_window: InventoryWindow = $InventoryWindow
 @onready var slot_picker: SlotPicker = $JoinMenu/SlotPicker
 @onready var character_creation: CharacterCreation = $JoinMenu/CharacterCreation
+@onready var leave_dialog: LeaveDialog = $LeaveDialog
 
 # ==============================================================================
 # Lifecycle & Initialization
@@ -92,6 +98,9 @@ var is_processing_turn: bool = false
 
 # Called when the node enters the scene tree for the first time
 func _ready() -> void:
+	# Closing the window asks first, like Quit does
+	get_tree().set_auto_accept_quit(false)
+
 	# Set up pathfinding grid
 	_setup_astar()
 
@@ -124,6 +133,9 @@ func _start_as_host() -> void:
 			away_characters[Network.HOST_SLOT] = _build_new_character(Network.HOST_SLOT, SaveManager.pending_host_character)
 	SaveManager.pending_host_character = {}
 
+	# A new world hasn't been saved yet
+	has_unsaved_changes = not is_loaded
+
 	# The host always plays the host's slot, and is always in the game
 	Network.local_slot = Network.HOST_SLOT
 	Network.register_player(multiplayer.get_unique_id(), Network.HOST_SLOT)
@@ -134,9 +146,21 @@ func _start_as_host() -> void:
 func _start_as_client() -> void:
 	$PauseMenu.set_host_mode(false)
 	multiplayer.connected_to_server.connect(_on_connected_to_server)
-	multiplayer.connection_failed.connect(_return_to_title)
-	multiplayer.server_disconnected.connect(_return_to_title)
+	multiplayer.connection_failed.connect(_on_connection_failed)
+	multiplayer.server_disconnected.connect(_on_server_disconnected)
 	slot_picker.show_waiting()
+
+
+# Called when the node leaves the scene tree
+func _exit_tree() -> void:
+	# The title screen closes straight away again
+	get_tree().set_auto_accept_quit(true)
+
+
+# Called for engine notifications, such as the window's close button
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_CLOSE_REQUEST:
+		_request_leave("Quit", _quit_game)
 
 
 # Initializes the A* 2D pathfinding grid matching the tile map bounds
@@ -324,6 +348,7 @@ func submit_action(slot: int, action: Dictionary) -> void:
 	# Replace current actions with new actions
 	actor.clear_path()
 	pending_actions[slot] = action
+	has_unsaved_changes = true
 
 	# Start the synchronized turn cycle (if not already running)
 	_start_turn_cycle()
@@ -672,6 +697,70 @@ func _apply_save_data(save_data: Dictionary) -> bool:
 	return true
 
 
+# Host: writes the world to the current save file. Returns true on success
+func _save_game() -> bool:
+	var file_name = SaveManager.current_save_file
+	if file_name.is_empty():
+		file_name = SaveManager.get_next_save_file_name()
+	if not SaveManager.save_game(file_name, _build_save_data()):
+		return false
+
+	has_unsaved_changes = false
+	print("Saved to ", file_name)
+	return true
+
+
+# Host: replaces the world with a save file, then sends every client back to the title screen
+func _load_save_file(file_name: String) -> void:
+	var previous_save_file: String = SaveManager.current_save_file
+	var save_data = SaveManager.load_game(file_name)
+	if save_data.is_empty():
+		print("Failed to load save file: ", file_name)
+		return
+
+	if not _apply_save_data(save_data):
+		# Keep saving to the file this world came from, not the refused one
+		SaveManager.current_save_file = previous_save_file
+		return
+
+	# Clients' slots belong to the old world, so send them back to the title screen to rejoin this one
+	Network.disconnect_all_clients()
+	_match_characters_to_joined_slots()
+	has_unsaved_changes = false
+
+	$PauseMenu.visible = false
+	print("Loaded from: ", file_name)
+
+
+# ==============================================================================
+# Leaving the Game
+# ==============================================================================
+
+# Leaves by calling leave, after asking the host if there are unsaved changes or other players would be disconnected
+func _request_leave(action_name: String, leave: Callable) -> void:
+	# Clients can't save, and nobody else depends on them staying
+	if not multiplayer.is_server():
+		leave.call()
+		return
+
+	# Nothing to warn about, so leave straight away
+	var asks_about_unsaved: bool = has_unsaved_changes and Settings.confirm_unsaved_leave
+	var other_player_count: int = multiplayer.get_peers().size()
+	if not asks_about_unsaved and other_player_count == 0:
+		leave.call()
+		return
+
+	# The Leave Dialog calls back with the host's choice
+	_pending_leave = leave
+	leave_dialog.ask(action_name, asks_about_unsaved, other_player_count)
+
+
+# Closes the game, telling every other player first
+func _quit_game() -> void:
+	Network.leave_game()
+	get_tree().quit()
+
+
 # ==============================================================================
 # Network Sync
 # ==============================================================================
@@ -716,6 +805,7 @@ func _host_receive_slot_pick(slot, choices) -> void:
 			"species": choices["species"],
 			"class": choices["class"],
 		})
+		has_unsaved_changes = true
 	Network.register_player(peer_id, slot)
 
 	# Send the world first, so the character spawned next lands on top of it.
@@ -879,38 +969,33 @@ func _on_character_inventory_changed(character: Character) -> void:
 func _on_pause_menu_save_requested() -> void:
 	if not multiplayer.is_server():
 		return
-	
-	var save_data: Dictionary = _build_save_data()
 
-	var file_name = SaveManager.current_save_file
-	if file_name.is_empty():
-		file_name = SaveManager.get_next_save_file_name()
-	SaveManager.save_game(file_name, save_data)
-	print("Saved to ", file_name)
+	_save_game()
 
 
 # Triggered when PauseMenu requests loading a specific save file
 func _on_pause_menu_load_requested(file_name: String) -> void:
 	if not multiplayer.is_server():
 		return
-	
-	var previous_save_file: String = SaveManager.current_save_file
-	var save_data = SaveManager.load_game(file_name)
-	if save_data.is_empty():
-		print("Failed to load save file: ", file_name)
-		return
 
-	if not _apply_save_data(save_data):
-		# Keep saving to the file this world came from, not the refused one
-		SaveManager.current_save_file = previous_save_file
-		return
+	_request_leave("Load", _load_save_file.bind(file_name))
 
-	# Clients' slots belong to the old world, so send them back to the title screen to rejoin this one
-	Network.disconnect_all_clients()
-	_match_characters_to_joined_slots()
 
-	$PauseMenu.visible = false
-	print("Loaded from: ", file_name)
+# Triggered when PauseMenu's Quit button is pressed
+func _on_pause_menu_quit_requested() -> void:
+	_request_leave("Quit", _quit_game)
+
+
+# Triggered when the host chooses Save and Leave in the Leave Dialog
+func _on_leave_dialog_save_and_leave_chosen() -> void:
+	# Stay if the save failed, so nothing is lost
+	if _save_game():
+		_pending_leave.call()
+
+
+# Triggered when the host chooses to leave without saving in the Leave Dialog
+func _on_leave_dialog_leave_chosen() -> void:
+	_pending_leave.call()
 
 
 # Triggered on a client once it has connected to the host
@@ -936,6 +1021,18 @@ func _return_to_title() -> void:
 
 # Triggered when PauseMenu's Return to Title button is pressed
 func _on_pause_menu_return_to_title_requested() -> void:
+	_request_leave("Return to Title", _return_to_title)
+
+
+# Client: the connection attempt gave up
+func _on_connection_failed() -> void:
+	Network.disconnect_message = "Couldn't connect to the host."
+	_return_to_title()
+
+
+# Client: the host returned to title, quit, loaded another save, or lost connection
+func _on_server_disconnected() -> void:
+	Network.disconnect_message = "The host has closed the current save."
 	_return_to_title()
 
 

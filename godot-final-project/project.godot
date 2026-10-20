@@ -20,6 +20,7 @@ config/icon="res://icon.svg"
 
 SaveManager="*uid://c167rqt1pqsbx"
 Network="*uid://b05rr8ekdpkq0"
+Settings="*uid://dlf2k1mv3yoid"
 
 [display]
 

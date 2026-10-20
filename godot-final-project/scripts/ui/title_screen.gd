@@ -6,6 +6,7 @@ extends Control
 @onready var host_check_box: CheckBox = $CenterContainer/ButtonGroup/HostCheckBox
 @onready var address_input: LineEdit = $CenterContainer/ButtonGroup/AddressInput
 @onready var character_creation: CharacterCreation = $CharacterCreation
+@onready var message_dialog: AcceptDialog = $MessageDialog
 
 # ==============================================================================
 # Lifecycle & Initialization
@@ -14,12 +15,23 @@ extends Control
 # Called when the node enters the scene tree for the first time
 func _ready() -> void:
 	_update_resume_button()
+	_show_disconnect_message()
 
 
 # Disables the Resume button when there are no saves to resume
 func _update_resume_button() -> void:
 	var latest_file = SaveManager.get_latest_save_file()
 	resume_button.disabled = latest_file.is_empty()
+
+
+# Tells a player sent back here why they left the game, once
+func _show_disconnect_message() -> void:
+	if Network.disconnect_message.is_empty():
+		return
+
+	message_dialog.dialog_text = Network.disconnect_message
+	Network.disconnect_message = ""
+	message_dialog.popup_centered()
 
 
 # ==============================================================================

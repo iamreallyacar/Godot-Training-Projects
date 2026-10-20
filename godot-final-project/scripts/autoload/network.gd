@@ -14,6 +14,9 @@ var local_slot: int = 0
 # Which slot each joined peer is playing (host only, plus the host itself)
 var _peer_slots: Dictionary[int, int] = {}
 
+# Why this client was sent back to the title screen, shown there once. "" when it left by choice
+var disconnect_message: String = ""
+
 
 # Starts hosting on this computer. Returns OK on success
 func host_game(port: int = DEFAULT_PORT) -> Error:
