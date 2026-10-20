@@ -9,6 +9,12 @@ Already done well: host-side checks on every network input, explicitly numbered 
 - [ ] **Split `game_scene.gd` (1,065 lines).** It holds the entity registry, action pipeline, turn loop, pathfinding, ground items, save/load, leave flow, join/slot-pick flow and every network call. Combat, HP, AI, loot and the HUD would all land here by default
 	- Split into child nodes, e.g. `World` (registry, spawn/despawn and their network calls), `ActionSystem`, `Grid` (A*), `JoinFlow`, `SessionFlow` (leaving and saving)
 	- Network calls still work, since each child sits at the same node path on every computer
+	- Decided plan:
+		- `World` (Node2D containing `TileMapLayer`, `GroundItems`, `Characters`; owns a RefCounted `Pathfinder`), `ActionSystem`, `Slots`, `Session`. `GameScene` keeps startup and the local player's camera and controls
+		- Layers only use the ones below them (World → ActionSystem/Slots → Session → GameScene); lower layers report upward through signals
+		- References are `@export` vars assigned in the Inspector. UI signals connect directly to the owning part
+		- Each part saves and loads its own section of the save; actions take `World` instead of `GameScene`
+		- One part per commit, in order World, ActionSystem, Slots, Session
 - [x] **Adding an action means editing four places.** Each action type is a `match` branch in `_is_action_valid`, `_can_progress` and `_perform_action`, plus a builder in `actions.gd`
 	- Make an `Action` base class with `validate`, `can_progress`, `perform`, `to_dict`, `from_dict`, and a table from type to class
 	- Actions still travel over the network as dictionaries, but each action's logic lives in one file
