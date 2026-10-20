@@ -1,7 +1,7 @@
 # Code
 
 1. Health tracking and combat system (HP, damage calculation, attack action, bump-to-attack), with HP saved and loaded
-2. HUD (health bar and message log)
+2. HUD pass, laid out together: health bar, message log, time and date (`GSC-11`), pause button (`GSC-8`, `WMS-3`), world-map tile info showing type and owner (`WLM-12`)
 3. Hostile enemy AI (aggro detection, pathfinding chase, attacking player)
 4. Enemy loot drops (spawn ground items on death)
 5. Item usage and consumption (consuming items from inventory to restore HP)
@@ -17,3 +17,4 @@
 4. Figure out art development pipeline
 5. Expand on features (answer the questions in [[Open Questions]])
 6. Figure out how cultivation fits into the game
+7. A distinct world-map tile for the home settlement (it currently uses the plains tile)
