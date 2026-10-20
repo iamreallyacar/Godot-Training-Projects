@@ -11,8 +11,8 @@ Files: `scripts/autoload/save_manager.gd` (autoload `SaveManager`), `scripts/gam
 - [ ] `SAV-5` Autosave when the host's character leaves or enters a map (needs maps first)
 - [ ] `SAV-5` Autosave when the host sleeps (needs sleeping, and how it works in multiplayer, first)
 - [x] `SAV-6` Autosave goes through the same save path as the pause menu's Save, so it writes to `SaveManager.current_save_file`. No "save as" is offered
-- [ ] `SAV-7` `has_unsaved_changes` is set by every accepted action (drops included, since they go through `submit_action`) and by a new joining character, and cleared by saving, loading and starting from a save. Every way out goes through `_request_leave`, including the window's close button (`set_auto_accept_quit(false)` while in the Game Scene). Clients are never prompted, since they can't save. The Leave Dialog offers Save and Leave, Leave Without Saving and Cancel, and shows the `HST-5` warning in the same dialog
-- [ ] `SAV-8` "Don't ask again" sets `Settings.confirm_unsaved_leave`, saved in `user://settings.cfg`. Until the Settings screen exists (see [[Implementation/User Interface#Settings]]), deleting that file turns the prompt back on
+- [x] `SAV-7` `has_unsaved_changes` is set by every accepted action (drops included, since they go through `submit_action`) and by a new joining character, and cleared by saving, loading and starting from a save. Every way out goes through `_request_leave`, including the window's close button (`set_auto_accept_quit(false)` while in the Game Scene). Clients are never prompted, since they can't save. The Leave Dialog offers Save and Leave, Leave Without Saving and Cancel, and shows the `HST-5` warning in the same dialog
+- [x] `SAV-8` "Don't ask again" sets `Settings.confirm_unsaved_leave`, saved in `user://settings.cfg`. Until the Settings screen exists (see [[Implementation/User Interface#Settings]]), deleting that file turns the prompt back on
 - [x] `SAV-9` Save has no conditions besides being the host
 - Notes: JSON files in `user://saves/`
 

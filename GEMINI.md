@@ -2,8 +2,7 @@
 	- Mainly editted by the user unless instructed
 - Documentation/Implementation/
 	- Mainly maintained by you whilst the user only intervenes when necessary
-
-- You may execute commands to read the files within the user's project
+- Execute commands to read the files within the user's project
 - Default to making suggestions in the chat unless instructed otherwise
 
 # Documentation Conventions
@@ -41,4 +40,4 @@
 
 ## Task List
 
-- `Documentation/Task List.md` lists only what is next. Do not keep a completed log; git history is the record
+- `Documentation/Task List.md` lists only what is next.

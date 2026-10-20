@@ -2,15 +2,13 @@ extends Node
 class_name TurnManager
 
 # Emitted every time a tick passes
-signal tick_advanced(current_tick: int)
+signal tick_advanced
 
 # In case no character is in scene for too long
 const MAX_TICK_SEARCH: int = 5000
 
 # List of acting characters
 var characters: Array[Character] = []
-# Ticks passed since the world started
-var total_ticks: int = 0
 
 
 # ==============================================================================
@@ -56,9 +54,8 @@ func advance_single_tick() -> void:
 	for character in characters:
 		character.gain_tick_energy()
 
-	total_ticks += 1
 	# Announce that a tick has passed
-	tick_advanced.emit(total_ticks)
+	tick_advanced.emit()
 
 
 # Advances time until at least one character is ready

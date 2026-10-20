@@ -1,0 +1,67 @@
+extends Node
+class_name WorldClock
+
+# Emitted every time a clock turn passes
+signal clock_turn_passed
+# Emitted every time an hour passes, with the new hour of the day (0-23)
+signal hour_passed(hour: int)
+# Emitted every time a day passes, with the new day number (starting at 0)
+signal day_passed(day: int)
+
+# The clock gains energy like a Speed 100 character, so it takes one clock turn per action's worth of energy
+const TICKS_PER_CLOCK_TURN: int = int(Character.ACTION_ENERGY_THRESHOLD)
+const CLOCK_TURNS_PER_HOUR: int = 100
+const HOURS_PER_DAY: int = 24
+
+const TICKS_PER_HOUR: int = TICKS_PER_CLOCK_TURN * CLOCK_TURNS_PER_HOUR
+const TICKS_PER_DAY: int = TICKS_PER_HOUR * HOURS_PER_DAY
+
+# Ticks passed since the world started. Everything else is worked out from this
+var total_ticks: int = 0
+
+
+# ==============================================================================
+# Time Keeping
+# ==============================================================================
+
+# Counts one tick, announcing any clock turn, hour or day it completes
+func advance_tick() -> void:
+	total_ticks += 1
+
+	if total_ticks % TICKS_PER_CLOCK_TURN != 0:
+		return
+	clock_turn_passed.emit()
+
+	if total_ticks % TICKS_PER_HOUR != 0:
+		return
+	hour_passed.emit(get_hour())
+
+	if total_ticks % TICKS_PER_DAY == 0:
+		day_passed.emit(get_day())
+
+
+# Sets the time directly, e.g. when loading a save. Announces nothing, since no time passed
+func set_total_ticks(ticks: int) -> void:
+	total_ticks = max(0, ticks)
+
+
+# ==============================================================================
+# Queries
+# ==============================================================================
+
+# Returns the number of whole clock turns since the world started
+func get_clock_turns() -> int:
+	@warning_ignore("integer_division")
+	return total_ticks / TICKS_PER_CLOCK_TURN
+
+
+# Returns the hour of the current day (0-23)
+func get_hour() -> int:
+	@warning_ignore("integer_division")
+	return (total_ticks / TICKS_PER_HOUR) % HOURS_PER_DAY
+
+
+# Returns the current day, starting at 0
+func get_day() -> int:
+	@warning_ignore("integer_division")
+	return total_ticks / TICKS_PER_DAY

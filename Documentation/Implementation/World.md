@@ -1,6 +1,6 @@
 > Player-facing requirements: [[Features/World]]
 
-Files: `scripts/game/turn_manager.gd`, `scripts/game/game_scene.gd`, `scenes/game/game_scene.tscn`
+Files: `scripts/game/turn_manager.gd`, `scripts/game/world_clock.gd`, `scripts/game/game_scene.gd`, `scenes/game/game_scene.tscn`
 
 # Turn System
 
@@ -8,10 +8,12 @@ Files: `scripts/game/turn_manager.gd`, `scripts/game/game_scene.gd`, `scenes/gam
 - [x] `TRN-2` Each tick, a character gains Speed / 100 energy (Speed 100 gives 1, Speed 200 gives 2) and can act once it has 100 energy (`ACTION_ENERGY_THRESHOLD`). Acting uses up the 100 energy
 - [x] `TRN-3` Ready characters act players first, then NPCs, then by registration order
 - [x] `TRN-4` A player with no action uses up their energy without doing anything
+	- Notes: idle players only use up their energy when they are the only ones ready, which only happens when time has to pass for another player's action. A ready NPC goes first instead, so it can never make an idle player lose their turn, and a single player who is away never lets time pass
 - [x] `TRN-5` `STEP_DELAY` (0.1 s) pauses after each step so movement can be followed by eye. The timer stops while the game is paused
-- [ ] `TRN-6` Speed sets energy gain, so each character's turns per clock hour follow from it (see [[Implementation/World#World Clock]])
+- [x] `TRN-6` Speed sets energy gain, so each character's turns per clock hour follow from it (see [[Implementation/World#World Clock]])
 - [x] `TRN-7` New characters start with full energy and can act right away
 - [x] `TRN-8` NPCs that become ready as the player finishes still act before time stops
+- [ ] NPC actions go through `_is_action_valid` like players'. An NPC whose chosen action can't happen waits instead, as a deliberate choice the controller can later replace with a better one (`BUG-2`)
 
 ### Notes
 
@@ -36,11 +38,13 @@ Player 1 has Speed 100. Player 2 and NPC 1 have Speed 200.
 
 # World Clock
 
-- [ ] `CLK-1` A global clock gains energy as if it had Speed 100; one hour passes every 100 clock turns (a day is 2,400 clock turns)
-- [ ] `CLK-2` A Speed 100 character gets 100 turns per hour; a Speed 200 character gets 200
-- [ ] `CLK-3` The clock runs across all maps as long as any player is acting
-- [ ] `CLK-4` Stuck player actions are dropped before ticks advance, and a blocked step never lets time pass
-- Known bug: stuck actions are only checked before ticks advance. A faster NPC can still block the player during those ticks, so the failed step lets time pass and the NPC gets an extra turn. Fix it as part of the world clock work (`CLK-4`).
+- [x] `CLK-1` `WorldClock` (a node in `GameScene`) counts every tick the `TurnManager` advances. It gains energy as if it had Speed 100, so a clock turn is every 100 ticks. One hour passes every 100 clock turns (a day is 2,400 clock turns)
+- [x] `CLK-2` A Speed 100 character gets 100 turns per hour; a Speed 200 character gets 200
+- [ ] `CLK-3` The clock runs across all maps as long as any player is acting (there is one map for now, so one clock)
+- [x] `CLK-4` Stuck player actions are dropped before ticks advance, and a blocked step never lets time pass
+- Notes:
+  - `WorldClock` owns `total_ticks`, which is what a save stores. Everything else (clock turns, hour, day) is worked out from it. It emits `clock_turn_passed`, `hour_passed` and `day_passed`. Loading a save sets the time without emitting anything
+  - A faster character can still step into a player's next tile while the player recharges. `_end_stuck_player_actions` runs after every step, so the move is dropped (or repathed around) on the tick the tile is taken, before the player's turn and before more time passes. The player keeps the energy they had. Holding the player's next tile was tried and dropped, since it would stop enemies closing in once combat exists
 
 # Weekly Cycle
 

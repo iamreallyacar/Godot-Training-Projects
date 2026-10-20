@@ -1,0 +1,30 @@
+# Godot generated/cache data
+.godot/
+godot-final-project/.godot/
+godot-final-project/android/
+export_templates/
+godot-final-project/export_templates/
+*.translation
+
+# Binary assets (images, audio, sprite sources) -- not useful as text
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.svg
+*.ogg
+*.wav
+*.mp3
+*.pxo
+*.import
+*.uid
+
+# Obsidian per-device state
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+.obsidian/workspaces.json
+.obsidian/cache
+.trash/
+
+# Version control
+.git/

@@ -5,7 +5,7 @@
 - `TRN-1` Time only moves forward while at least one player has an action to perform, which is what makes multiplayer possible (see [[Features/Multiplayer]])
 - `TRN-2` Faster characters act more often (a Speed 200 character acts twice as often as a Speed 100 one)
 - `TRN-3` When several characters are ready at once, players act before NPCs
-- `TRN-4` A player with no action waits a turn while others act
+- `TRN-4` A player with no action waits a turn while another player is acting
 - `TRN-5` Each step is paced with a brief pause (0.1s) so movements and actions can be followed visually
 - `TRN-6` In real time, characters appear to act less often when more players and NPCs share turns, but every character still receives their full quota of turns per in-game day based on Speed
 - `TRN-7` New characters can act right away

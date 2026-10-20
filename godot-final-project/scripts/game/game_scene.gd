@@ -85,6 +85,7 @@ var _pending_leave: Callable
 
 @onready var tile_map: TileMapLayer = $TileMapLayer
 @onready var turn_manager: TurnManager = $TurnManager
+@onready var world_clock: WorldClock = $WorldClock
 @onready var ground_items_root: Node2D = $GroundItems
 @onready var characters_root: Node2D = $Characters
 @onready var inventory_window: InventoryWindow = $InventoryWindow
@@ -103,6 +104,9 @@ func _ready() -> void:
 
 	# Set up pathfinding grid
 	_setup_astar()
+
+	# The world clock follows every tick the turn system advances
+	turn_manager.tick_advanced.connect(world_clock.advance_tick)
 
 	# Clients get the world from the host instead of building their own
 	if multiplayer.is_server():
@@ -449,23 +453,30 @@ func _take_step() -> bool:
 	if ready_characters.is_empty():
 		return false
 
-	var actor: Character = ready_characters[0]
+	# 2. Pick the first ready character with something to do. Idle players are skipped, so a ready NPC
+	# can never make them lose their turn
+	var actor: Character = null
+	for character in ready_characters:
+		if not character.is_player or pending_actions.has(character.slot):
+			actor = character
+			break
 
-	# 2. Player Turn
+	# Only idle players are ready, so time has to pass for another player's action; they wait a full turn
+	if actor == null:
+		for character in ready_characters:
+			character.consume_energy()
+		return false
+
+	# 3. Player Turn
 	if actor.is_player:
-		var action: Dictionary = pending_actions.get(actor.slot, {})
-
-		# Player has no queued action while another actor acts; wait a full turn
-		if action.is_empty():
-			actor.consume_energy()
-			return false
+		var action: Dictionary = pending_actions[actor.slot]
 
 		# Perform one step of the action, then remove it once it's finished
 		if _perform_action(actor, action):
 			pending_actions.erase(actor.slot)
 		return true
 
-	# 3. NPC Turn: the controller picks an action, which runs like a player's
+	# 4. NPC Turn: the controller picks an action, which runs like a player's
 	var npc_controller := actor.get_node_or_null("NPCController") as NPCController
 	if npc_controller:
 		actor.clear_path()
@@ -659,7 +670,7 @@ func _build_save_data() -> Dictionary:
 
 	return {
 		"version": SAVE_VERSION,
-		"total_ticks": turn_manager.total_ticks,
+		"total_ticks": world_clock.total_ticks,
 		"next_entity_id": next_entity_id,
 		"entities": entity_data,
 		"away_characters": away_characters,
@@ -692,7 +703,7 @@ func _apply_save_data(save_data: Dictionary) -> bool:
 			away_characters[int(slot_text)] = away_data[slot_text]
 
 	# Restore world counters
-	turn_manager.total_ticks = int(save_data.get("total_ticks", 0))
+	world_clock.set_total_ticks(int(save_data.get("total_ticks", 0)))
 	next_entity_id = max(next_entity_id, int(save_data.get("next_entity_id", 1)))
 	return true
 
