@@ -165,6 +165,7 @@ Undecided design questions, grouped by category and heading like the `Features/`
 ## Shared World
 
 - Can the party split up on the world map?
+- How does sleeping work in multiplayer: does time skip only when everyone sleeps, and what do players who are awake see? (The host sleeping autosaves, see `SAV-5`)
 - Do players share a settlement, inventory, money and storage, or does each have their own?
 - Main quest progress is shared by all players (see [[Features/Quests#Main Quests]]). Is side quest progress shared too?
 - Can players trade items with each other? Is there chat, pings or emotes?
@@ -341,14 +342,9 @@ Undecided design questions, grouped by category and heading like the `Features/`
 
 # Save and Load
 
-## Saving
-
-- Should there be autosave, quick save, or only manual saves? Can the player save anywhere, or are there places where saving is blocked (dungeons, fights)?
-- Does the game want to discourage save scumming (Elin's arcade note mentions it), given that death is meant to be a mild penalty (see [[Features/Characters#Death]])?
-
 ## Loading
 
-- While the game is in development, is it okay that old saves break after an update? After release, should old saves always keep working?
+- After release, should old saves always keep working? (Not needed until release; old saves may break freely before then)
 
 # Settlement
 

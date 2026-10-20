@@ -45,6 +45,13 @@ func leave_game() -> void:
 	local_slot = 0
 
 
+# Host: disconnects every client, which sends them back to their title screens. The host keeps hosting
+func disconnect_all_clients() -> void:
+	for peer_id in multiplayer.get_peers():
+		unregister_player(peer_id)
+		multiplayer.multiplayer_peer.disconnect_peer(peer_id)
+
+
 # ==============================================================================
 # Slots
 # ==============================================================================

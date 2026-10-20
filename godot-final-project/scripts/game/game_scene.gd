@@ -904,6 +904,9 @@ func _on_pause_menu_load_requested(file_name: String) -> void:
 		# Keep saving to the file this world came from, not the refused one
 		SaveManager.current_save_file = previous_save_file
 		return
+
+	# Clients' slots belong to the old world, so send them back to the title screen to rejoin this one
+	Network.disconnect_all_clients()
 	_match_characters_to_joined_slots()
 
 	$PauseMenu.visible = false

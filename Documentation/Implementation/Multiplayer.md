@@ -66,4 +66,6 @@ Status: tested with a host and clients in separate running instances (Godot: Deb
 - [x] `HST-1` Save and Load are hidden for clients, and refused by the handlers too
 - [ ] `HST-2` Only the host can change the Game tab of settings (see [[Implementation/User Interface#Settings]])
 - [x] `HST-3` When the host leaves, every client returns to the title screen
+- [ ] `HST-4` Show the message on the title screen after `server_disconnected`. A client can't tell why the host went away, which is why one message covers every case. `connection_failed` needs its own message, since the client never got in
+- [ ] `HST-5` Warn when `multiplayer.get_peers()` isn't empty, including players still picking a slot, since they are disconnected too
 - [ ] Test loading a save from the pause menu while clients are connected

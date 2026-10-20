@@ -8,6 +8,12 @@ Files: `scripts/autoload/save_manager.gd` (autoload `SaveManager`), `scripts/gam
 - [x] `SAV-2` New saves are `save_N.json`, using the highest existing number plus one
 - [x] `SAV-3` The current game remembers its save file; saving writes to it, or to a new name if there is none
 - [x] `SAV-4` Only the host saves (see [[Implementation/Multiplayer#Host Controls]])
+- [ ] `SAV-5` Autosave when the host's character leaves or enters a map (needs maps first)
+- [ ] `SAV-5` Autosave when the host sleeps (needs sleeping, and how it works in multiplayer, first)
+- [x] `SAV-6` Autosave goes through the same save path as the pause menu's Save, so it writes to `SaveManager.current_save_file`. No "save as" is offered
+- [ ] `SAV-7` An unsaved-changes flag, set by any change to the world (actions, spawns and despawns, inventory changes, players joining or making a character) and cleared by saving and loading. Clients are never prompted, since they can't save. Defaults: the prompt offers Save and Leave, Leave Without Saving and Cancel, and shows the `HST-5` warning in the same dialog
+- [ ] `SAV-8` "Don't ask again" is stored in the player's settings so it can be turned back on (see [[Implementation/User Interface#Settings]])
+- [x] `SAV-9` Save has no conditions besides being the host
 - Notes: JSON files in `user://saves/`
 
 # What a Save Stores
@@ -42,6 +48,7 @@ Every entity's data starts with `"kind"` (`"character"` or `"ground_item"`), `"g
 - [x] `LOD-2` Loading despawns every entity and respawns them in entity ID order, which also cancels queued actions and paths
 - [x] `LOD-3` Saves older than `SAVE_VERSION` are refused with a warning
 - [x] `LOD-4` Only the host loads
+- [x] `LOD-5` After a successful load from the pause menu, `Network.disconnect_all_clients()` unregisters and disconnects every client before slots are matched, so no client keeps a slot from the old world. A refused save keeps everyone connected
 - [x] A refused save never overwrites the file: at startup a new world starts with no current file; from the pause menu the current file is kept
-- [ ] Convert old saves to the current format instead of refusing them
+- [ ] Convert old saves to the current format instead of refusing them (not needed before release: until then old saves may break freely)
 - Notes: loading spawns every saved character, then moves the ones whose slots nobody has picked into `away_characters`. Version 7 refuses older saves, which stored player IDs instead of slots
