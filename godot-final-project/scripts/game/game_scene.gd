@@ -3,8 +3,6 @@ class_name GameScene
 
 # Save version. Increase when save format changes
 const SAVE_VERSION: int = 7
-# Seconds to pause after each step, so movement can be followed by eye
-const STEP_DELAY: float = 0.1
 
 # Scene used to give this computer's player their controls
 const PLAYER_CONTROLLER_SCENE: PackedScene = preload("res://scenes/characters/controllers/player_controller.tscn")
@@ -26,14 +24,9 @@ const NEW_PLAYER_CHARACTER: Dictionary = {
 
 # Saved characters of slots nobody is playing right now, by slot, until someone picks them (host only)
 var away_characters: Dictionary[int, Dictionary] = {}
-# Each player's current action, by slot
-var pending_actions: Dictionary[int, Action] = {}
 
 # Client: the empty slot whose new character is being made in Character Creation
 var _creating_slot: int = 0
-
-# Lock to keep only one turn cycle running at a time
-var is_processing_turn: bool = false
 
 # True when anything has changed since the last save or load (host only)
 var has_unsaved_changes: bool = false
@@ -41,6 +34,7 @@ var has_unsaved_changes: bool = false
 var _pending_leave: Callable
 
 @onready var world: World = $World
+@onready var action_system: ActionSystem = $ActionSystem
 @onready var turn_manager: TurnManager = $TurnManager
 @onready var world_clock: WorldClock = $WorldClock
 @onready var inventory_window: InventoryWindow = $InventoryWindow
@@ -57,9 +51,11 @@ func _ready() -> void:
 	# Closing the window asks first, like Quit does
 	get_tree().set_auto_accept_quit(false)
 
-	# Characters joining or leaving the world join or leave the turn order
+	# Characters joining the world get their controls or NPC AI
 	world.character_spawned.connect(_on_world_character_spawned)
-	world.character_removed.connect(_on_world_character_removed)
+
+	# Every accepted action changes the world
+	action_system.action_accepted.connect(func() -> void: has_unsaved_changes = true)
 
 	# The world clock follows every tick the turn system advances
 	turn_manager.tick_advanced.connect(world_clock.advance_tick)
@@ -127,10 +123,8 @@ func _notification(what: int) -> void:
 # Characters
 # ==============================================================================
 
-# A character joined the world: it joins the turn order and gets its controls or NPC AI
+# A character joined the world: it gets its controls or NPC AI
 func _on_world_character_spawned(character: Character) -> void:
-	turn_manager.register_character(character)
-
 	# Decide who controls it from this computer: this person, the NPC AI (host only), or nobody
 	if character.is_player and character.slot == Network.local_slot:
 		_add_local_player_controls(character)
@@ -138,19 +132,12 @@ func _on_world_character_spawned(character: Character) -> void:
 		character.set_controller(NPCController.new())
 
 
-# A character is leaving the world: forget its turn and its queued action
-func _on_world_character_removed(character: Character) -> void:
-	if character.is_player:
-		pending_actions.erase(character.slot)
-	turn_manager.unregister_character(character)
-
-
 # Lets the person at this computer control the character, and follows it with the camera
 func _add_local_player_controls(character: Character) -> void:
 	# Input turns into actions for this character
 	var controller: PlayerController = PLAYER_CONTROLLER_SCENE.instantiate()
 	controller.tile_map = world.tile_map
-	controller.action_requested.connect(_on_player_controller_action_requested)
+	controller.action_requested.connect(action_system.request_local_action)
 	character.set_controller(controller)
 
 	# The inventory window shows this character's inventory
@@ -195,136 +182,6 @@ func _match_characters_to_joined_slots() -> void:
 
 	# Players still picking see which slots just changed
 	_send_slot_lists()
-
-
-# ==============================================================================
-# Action Pipeline
-# ==============================================================================
-
-# The single entry point for all player actions
-func submit_action(slot: int, action: Action) -> void:
-	# Get the character this player controls
-	var actor: Character = world.players.get(slot)
-	if actor == null:
-		push_warning("[Actions] No player in slot %d" % slot)
-		return
-
-	# Check action validity
-	if not action.is_valid(world, actor):
-		return
-
-	# Replace current actions with new actions
-	actor.clear_path()
-	pending_actions[slot] = action
-	has_unsaved_changes = true
-
-	# Start the synchronized turn cycle (if not already running)
-	_start_turn_cycle()
-
-
-# ==============================================================================
-# Turn System & Action Processing
-# ==============================================================================
-
-# Starts and maintains the single synchronized turn cycle
-func _start_turn_cycle() -> void:
-	# If a turn cycle is already running, exit immediately
-	if is_processing_turn:
-		return
-
-	# Acquire the turn processing lock
-	is_processing_turn = true
-
-	# Keep going until no player has anything to do and no NPC is ready
-	_end_stuck_player_actions()
-	while has_active_player_actions() or has_ready_npcs():
-		await _take_paced_step()
-		_end_stuck_player_actions()
-
-	# Release the lock once all characters have finished their turns for this round
-	is_processing_turn = false
-
-
-# Takes one step, then pauses briefly if someone acted
-func _take_paced_step() -> void:
-	if _take_step():
-		# false = the timer stops while the game is paused
-		await get_tree().create_timer(STEP_DELAY, false).timeout
-
-
-# Ends player actions that can't make progress right now, before any time passes
-func _end_stuck_player_actions() -> void:
-	# keys() returns a copy, so erasing inside the loop is safe
-	for slot in pending_actions.keys():
-		var actor: Character = world.players[slot]
-		if not pending_actions[slot].can_progress(world, actor):
-			pending_actions.erase(slot)
-			actor.clear_path()
-
-
-# Advances time and lets the next ready character act. Returns true if someone acted
-func _take_step() -> bool:
-	# 1. Advance simulation ticks until at least one character has enough energy
-	var ready_characters: Array[Character] = turn_manager.advance_ticks_until_ready()
-	if ready_characters.is_empty():
-		return false
-
-	# 2. Pick the first ready character with something to do. Idle players are skipped, so a ready NPC
-	# can never make them lose their turn
-	var actor: Character = null
-	for character in ready_characters:
-		if not character.is_player or pending_actions.has(character.slot):
-			actor = character
-			break
-
-	# Only idle players are ready, so time has to pass for another player's action; they wait a full turn
-	if actor == null:
-		for character in ready_characters:
-			character.consume_energy()
-		return false
-
-	# 3. Player Turn
-	if actor.is_player:
-		# Perform one step of the action, then remove it once it's finished
-		if pending_actions[actor.slot].perform(world, actor):
-			pending_actions.erase(actor.slot)
-		return true
-
-	# 4. NPC Turn: the controller picks an action, which is checked like a player's
-	actor.clear_path()
-	var action: Action = actor.controller.choose_action() if actor.controller else null
-	# An action that can't happen right now becomes a wait, so the NPC still decides how its turn is spent
-	if action == null or not action.is_valid(world, actor):
-		action = WaitAction.new()
-	action.perform(world, actor)
-
-	# An NPC's turn always ends, even if its action finished without using energy
-	if actor.can_act():
-		actor.consume_energy()
-	return true
-
-
-# Returns true if any NPC currently has enough energy to act
-func has_ready_npcs() -> bool:
-	for character in turn_manager.characters:
-		if not character.is_player and character.can_act():
-			return true
-
-	return false
-
-
-# Returns true if any player has a queued action or is still walking their path
-func has_active_player_actions() -> bool:
-	# Check if any player has an action waiting
-	if not pending_actions.is_empty():
-		return true
-
-	# Check if any player still has remaining path tiles to complete
-	for character in world.players.values():
-		if character.has_path():
-			return true
-
-	return false
 
 
 # ==============================================================================
@@ -526,21 +383,6 @@ func _describe_character(data: Dictionary) -> String:
 	]
 
 
-# Host: a client wants its character to do something
-@rpc("any_peer", "call_remote", "reliable")
-func _host_receive_action(action_data: Dictionary) -> void:
-	if not multiplayer.is_server():
-		return
-
-	# Unknown types and fields of the wrong type are refused
-	var action: Action = Actions.from_dict(action_data)
-	if action == null:
-		return
-
-	# The sender decides whose action it is, never the action itself
-	submit_action(Network.get_slot(multiplayer.get_remote_sender_id()), action)
-
-
 # Client: shows the slots to pick from, or why the last pick was refused
 @rpc("authority", "call_remote", "reliable")
 func _client_receive_slots(slots: Array, message: String) -> void:
@@ -570,24 +412,6 @@ func _client_receive_world(world_data: Dictionary, slot: int) -> void:
 # ==============================================================================
 # Signal Callbacks
 # ==============================================================================
-
-# Triggered when PlayerController requests an action for this computer's player
-func _on_player_controller_action_requested(action: Action) -> void:
-	_request_local_action(action)
-
-
-# Triggered when the inventory window asks to drop items from a slot
-func _on_inventory_window_drop_requested(slot_index: int, count: int) -> void:
-	_request_local_action(DropAction.new(slot_index, count))
-
-
-# Sends an action for this computer's player: the host handles it directly, a client sends it to the host
-func _request_local_action(action: Action) -> void:
-	if multiplayer.is_server():
-		submit_action(Network.local_slot, action)
-	else:
-		_host_receive_action.rpc_id(1, action.to_dict())
-
 
 # Triggered when PauseMenu requests saving the current game state
 func _on_pause_menu_save_requested() -> void:

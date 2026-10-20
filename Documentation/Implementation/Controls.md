@@ -1,6 +1,6 @@
 > Player-facing requirements: [[Features/Controls]]
 
-Files: `scripts/characters/controllers/`, `scripts/game/actions/`, `scripts/game/game_scene.gd` ("Action Pipeline" and "Turn System" sections), `scripts/game/world/world.gd` ("Movement & Collision Checks"), `scripts/game/world/pathfinder.gd`
+Files: `scripts/characters/controllers/`, `scripts/game/actions/`, `scripts/game/action_system.gd`, `scripts/game/world/world.gd` ("Movement & Collision Checks"), `scripts/game/world/pathfinder.gd`
 
 # Movement
 

@@ -8,6 +8,8 @@ class_name World
 signal character_spawned(character: Character)
 # Emitted just before a character is removed from the world
 signal character_removed(character: Character)
+# Emitted after every entity is removed, before the world is rebuilt (e.g. when loading a save)
+signal cleared
 
 # Scenes used to build entities at runtime
 const CHARACTER_SCENE: PackedScene = preload("res://scenes/characters/character.tscn")
@@ -130,6 +132,7 @@ func clear() -> void:
 	for entity_id in entities.keys():
 		despawn_entity(entity_id)
 	next_entity_id = 1
+	cleared.emit()
 
 
 # Fills a new world with the starting entities

@@ -1,6 +1,6 @@
 > Player-facing requirements: [[Features/Multiplayer]]
 
-Files: `scripts/autoload/network.gd` (autoload `Network`), `scripts/game/game_scene.gd` ("Network Sync" section, `_start_as_host`, `_start_as_client`, `_return_to_title`), `scripts/game/world/world.gd` ("Network Sync" section: entity RPCs), `scripts/ui/title_screen.gd`, `scripts/ui/slot_picker.gd`, `scripts/ui/character_creation.gd`, `scripts/ui/pause_menu.gd` (`set_host_mode`, `return_to_title_requested`)
+Files: `scripts/autoload/network.gd` (autoload `Network`), `scripts/game/game_scene.gd` ("Network Sync" section, `_start_as_host`, `_start_as_client`, `_return_to_title`), `scripts/game/world/world.gd` ("Network Sync" section: entity RPCs), `scripts/game/action_system.gd` (`_host_receive_action`), `scripts/ui/title_screen.gd`, `scripts/ui/slot_picker.gd`, `scripts/ui/character_creation.gd`, `scripts/ui/pause_menu.gd` (`set_host_mode`, `return_to_title_requested`)
 
 Status: tested with a host and clients in separate running instances (Godot: Debug, Customize Run Instances), including character slots.
 

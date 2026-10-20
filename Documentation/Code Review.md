@@ -38,7 +38,7 @@ Already done well: host-side checks on every network input, explicitly numbered 
 	- `SAVE_VERSION` should live in `SaveManager`, not the Game Scene
 - [ ] **Stats are text-keyed dictionaries calculated only in `_ready`.** A typo like `"spped"` silently falls back to 100. Cultivation, equipment and buffs will need recalculation. Use constants or a `StatId` enum, and add a public `recalculate_stats()` (combat's `max_hp` needs it too)
 - [ ] **Updates go to players who haven't joined yet.** Spawn, despawn and move are sent to every peer, including clients still on the slot picker, who then rebuild the world on joining anyway. Send only to joined peers (overlaps with the Task List item about hiding other players' inventories)
-- [ ] **The turn loop can resume after the world changes.** `_start_turn_cycle` awaits a SceneTree timer. If the host returns to title mid-step, the loop resumes on a freed scene; if the host loads a save, the loop keeps running on the new world. A counter that goes up on each world rebuild, checked after each pause, fixes both
+- [x] **The turn loop can resume after the world changes.** `_start_turn_cycle` awaits a SceneTree timer. If the host returns to title mid-step, the loop resumes on a freed scene; if the host loads a save, the loop keeps running on the new world. A counter that goes up on each world rebuild, checked after each pause, fixes both
 
 # Lower Impact (consistency and good practice)
 

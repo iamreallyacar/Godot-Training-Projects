@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://b5m2ditcbtrut" path="res://scenes/ui/pause_menu.tscn" id="4_bw6k5"]
 [ext_resource type="PackedScene" uid="uid://cbp42xed443yy" path="res://scenes/ui/slot_picker.tscn" id="6_06uhe"]
 [ext_resource type="Script" uid="uid://cflpt4tdy0s3p" path="res://scripts/game/world_clock.gd" id="6_axn74"]
+[ext_resource type="Script" uid="uid://b526g1cjcu8qw" path="res://scripts/game/action_system.gd" id="7_ecdjj"]
 [ext_resource type="PackedScene" uid="uid://cwp7xojgxf4g3" path="res://scenes/ui/character_creation.tscn" id="7_gu01l"]
 [ext_resource type="Script" uid="uid://f30fc3tej61e" path="res://scripts/game/turn_manager.gd" id="8_b5spy"]
 [ext_resource type="PackedScene" uid="uid://31b4yehpunyr" path="res://scenes/ui/leave_dialog.tscn" id="8_gu01l"]
@@ -41,6 +42,15 @@ tile_set = SubResource("TileSet_xv5nm")
 [node name="TurnManager" type="Node" parent="." unique_id=2062060203]
 script = ExtResource("8_b5spy")
 
+[node name="ActionSystem" type="Node" parent="." unique_id=1806462103 node_paths=PackedStringArray("world", "turn_manager")]
+script = ExtResource("7_ecdjj")
+world = NodePath("../World")
+turn_manager = NodePath("../TurnManager")
+
+[node name="StepTimer" type="Timer" parent="ActionSystem" unique_id=1803710672]
+wait_time = 0.1
+one_shot = true
+
 [node name="WorldClock" type="Node" parent="." unique_id=2092667501]
 script = ExtResource("6_axn74")
 
@@ -55,7 +65,7 @@ visible = false
 
 [node name="LeaveDialog" parent="." unique_id=287127117 instance=ExtResource("8_gu01l")]
 
-[connection signal="drop_requested" from="InventoryWindow" to="." method="_on_inventory_window_drop_requested"]
+[connection signal="drop_requested" from="InventoryWindow" to="ActionSystem" method="_on_inventory_window_drop_requested"]
 [connection signal="load_requested" from="PauseMenu" to="." method="_on_pause_menu_load_requested"]
 [connection signal="quit_requested" from="PauseMenu" to="." method="_on_pause_menu_quit_requested"]
 [connection signal="return_to_title_requested" from="PauseMenu" to="." method="_on_pause_menu_return_to_title_requested"]

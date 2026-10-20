@@ -1,6 +1,6 @@
 > Player-facing requirements: [[Features/World]]
 
-Files: `scripts/game/turn_manager.gd`, `scripts/game/world_clock.gd`, `scripts/game/world/world.gd`, `scripts/game/game_scene.gd`, `scenes/game/game_scene.tscn`
+Files: `scripts/game/turn_manager.gd`, `scripts/game/action_system.gd`, `scripts/game/world_clock.gd`, `scripts/game/world/world.gd`, `scripts/game/game_scene.gd`, `scenes/game/game_scene.tscn`
 
 # Turn System
 
@@ -9,7 +9,7 @@ Files: `scripts/game/turn_manager.gd`, `scripts/game/world_clock.gd`, `scripts/g
 - [x] `TRN-3` Ready characters act players first, then NPCs, then by registration order
 - [x] `TRN-4` A player with no action uses up their energy without doing anything
 	- Notes: idle players only use up their energy when they are the only ones ready, which only happens when time has to pass for another player's action. A ready NPC goes first instead, so it can never make an idle player lose their turn, and a single player who is away never lets time pass
-- [x] `TRN-5` `STEP_DELAY` (0.1 s) pauses after each step so movement can be followed by eye. The timer stops while the game is paused
+- [x] `TRN-5` `ActionSystem/StepTimer` (0.1 s, set in the Inspector) pauses after each step so movement can be followed by eye. The timer stops while the game is paused
 - [x] `TRN-6` Speed sets energy gain, so each character's turns per clock hour follow from it (see [[Implementation/World#World Clock]])
 - [x] `TRN-7` New characters start with full energy and can act right away
 - [x] `TRN-8` NPCs that become ready as the player finishes still act before time stops
@@ -20,6 +20,7 @@ Files: `scripts/game/turn_manager.gd`, `scripts/game/world_clock.gd`, `scripts/g
 - Energy is capped at 100, so every ready character has the same energy and no sorting by energy is needed
 - Ticking stops with an error if nobody becomes ready after 5,000 ticks, e.g. when every character has 0 Speed
 - One turn cycle runs at a time. An action that arrives while NPCs are finishing their turns is picked up before the lock is released, instead of waiting for the next click
+- The step pause uses a `Timer` child of `ActionSystem`, not a SceneTree timer, so returning to title frees the timer and a paused cycle never resumes on a freed scene. Loading a save emits `World.cleared`, which raises `_world_generation`; a cycle that wakes up in a newer generation stops, so it never runs on the rebuilt world
 - Registration order is spawn order; loading a save respawns entities in entity ID order so it stays the same. Only characters are registered, never ground items
 - Player and NPC actions are checked and performed the same way (see [[Implementation/Controls#Action pipeline]]). An NPC's turn still always ends, even if its action finished without using energy, so a stuck NPC can't stay ready forever
 
@@ -33,7 +34,7 @@ Player 1 has Speed 100. Player 2 and NPC 1 have Speed 200.
 ### Game Scene
 
 - `World` is a Node2D holding one map and everything on it (`TileMapLayer`, `GroundItems`, `Characters`), so a second map later can be a second `World`. The tree order of its containers is draw order: `GroundItems` before `Characters`
-- `GameScene` is being split into child nodes (see [[Code Review]]). Each part only uses the parts below it and reports upward with signals: `World` emits `character_spawned` / `character_removed`, and `GameScene` adds the character to the turn order and gives it controls
+- `GameScene` is being split into child nodes (see [[Code Review]]). Each part only uses the parts below it and reports upward with signals: `World` emits `character_spawned` / `character_removed` / `cleared`; `ActionSystem` keeps the turn order and queued actions in step, and `GameScene` gives new characters their controls. `ActionSystem` emits `action_accepted`, which marks unsaved changes
 - Every entity is spawned from data; a new world is built from `STARTING_ENTITIES` and each new player gets `NEW_PLAYER_CHARACTER` (see [[Implementation/Characters#Identity]])
 - [ ] Move the starting entities out of code and into data
 
