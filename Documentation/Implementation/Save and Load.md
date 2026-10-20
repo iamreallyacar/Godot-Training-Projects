@@ -9,7 +9,7 @@ Files: `scripts/autoload/save_manager.gd` (autoload `SaveManager`), `scripts/gam
 - [x] `SAV-3` The current game remembers its save file; saving writes to it, or to a new name if there is none
 - [x] `SAV-4` Only the host saves (see [[Implementation/Multiplayer#Host Controls]])
 - [x] `SAV-5` Autosave when the host's character leaves or enters a map (`Maps.host_changed_map`)
-  - Notes: it saves straight away, in the middle of the turn cycle, so the save holds the host already on the new map
+  - Notes: the connection is deferred, so the save happens after the turn step that moved the host. Saving inside the step left `has_unsaved_changes` set, because the step's `world_changed` came after the save
 - [ ] `SAV-5` Autosave when the host sleeps (needs sleeping, and how it works in multiplayer, first)
 - [x] `SAV-6` Autosave goes through the same save path as the pause menu's Save, so it writes to `SaveManager.current_save_file`. No "save as" is offered
 - [x] `SAV-7` `has_unsaved_changes` is set by every step of the turn cycle (`ActionSystem.world_changed`) and by a new joining character, and cleared by saving, loading and starting from a save. Every way out goes through `_request_leave`, including the window's close button (`set_auto_accept_quit(false)` while in the Game Scene). Clients are never prompted, since they can't save. The Leave Dialog offers Save and Leave, Leave Without Saving and Cancel, and shows the `HST-5` warning in the same dialog

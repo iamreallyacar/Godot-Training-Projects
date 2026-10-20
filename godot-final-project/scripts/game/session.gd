@@ -30,8 +30,9 @@ func _ready() -> void:
 	action_system.world_changed.connect(_mark_unsaved_changes)
 	slots.new_character_added.connect(_mark_unsaved_changes)
 
-	# The host leaving or entering a map autosaves (only the host has maps that report it)
-	maps.host_changed_map.connect(_save_game)
+	# The host leaving or entering a map autosaves (only the host has maps that report it).
+	# Deferred until the turn step that moved the host has finished, or that step would mark the save as unsaved again
+	maps.host_changed_map.connect(_save_game, CONNECT_DEFERRED)
 
 
 # Called when the node leaves the scene tree
