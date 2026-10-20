@@ -6,49 +6,40 @@ Status: tested with a host and a client in two running instances (Godot: Debug, 
 
 # Joining
 
-- [x] `JON-1` `Network.host_game(port)`, `join_game(address, port)` and `leave_game()`. Title screen: the "Let others join" checkbox makes New Game, Load Game and Resume host first (`_enter_game`)
-- [x] `JON-2` Title screen: Join Game connects to the address typed in, default `127.0.0.1`, then changes scene without save data (the client gets the world from the host)
+- [x] `JON-1` Host with `Network.host_game`; the "Let others join" checkbox makes New Game, Load Game and Resume host first
+- [x] `JON-2` Join Game connects to the typed address (default `127.0.0.1`); the client gets the world from the host
 - [x] `JON-3` Port `7777`, at most 3 clients (4 players)
-- [x] `JON-4` Playing alone uses `OfflineMultiplayerPeer`, where `multiplayer.is_server()` is true and the peer ID is 1. Single player runs the host code path, with no separate offline path, and opens no port
-- [x] `JON-5` The join sequence below gives the client the whole world and a new character
-- [ ] Stable player IDs (see [[Implementation/Multiplayer#Player IDs]])
-- [ ] Decide what happens to a character whose player leaves (currently removed)
+- [x] `JON-4` Playing alone uses `OfflineMultiplayerPeer`, where the player is the server. Single player runs the host code path, with no separate offline path and no open port
+- [x] `JON-5` On joining, the client receives the whole world (the same data as a save)
 
 ### Model
 
-- The host is the authority: it runs the turn cycle, NPCs, pathfinding and saves. Clients send what the player wants and animate what the host reports
-- Godot's high-level multiplayer with `ENetMultiplayerPeer`
+- The host is the authority: it runs the turn cycle, NPCs, pathfinding and saves. Clients send what the player wants and animate what the host reports, using Godot's high-level multiplayer on `ENetMultiplayerPeer`
 - Clients never run the turn cycle or NPC controllers, so their copies of energy and tick count are only correct at the moment they join
+- The client changes to the Game Scene before it is connected, so `/root/GameScene` exists when the host's first RPCs arrive. Messages about entities it doesn't have yet are ignored until the world arrives
+- `_return_to_title` handles every way of leaving (pause menu, failed connection, host leaving). It disconnects `_on_peer_disconnected` first, so a closing host doesn't react to its own clients dropping
 
 ### Player IDs
 
-- [x] The host is always peer 1 and becomes player ID `"host"`; others become `"peer_<id>"` (`Network.get_player_id`)
-- [x] `Network.local_player_id` is the player ID of the person at this computer
-- [x] `Network.get_peer_id` turns a player ID back into a peer ID (0 if it isn't a connected player), so the host can message one player
-- [ ] Peer IDs change on every connection, so a player who reconnects is a new player. Needs stable IDs, such as a profile name, for saves to work (see [[Implementation/Save and Load]])
+- Today a player's ID is the name from the title screen name box (`Network.player_name`, kept in `user://profile.cfg`). The host maps peer to player ID in `Network` when a join request arrives, and forgets it on disconnect. This is replaced by slots (see [[Implementation/Multiplayer#Character Slots]])
+- A peer that hasn't joined yet has no player ID, so its actions are refused as an unknown player
 
-### Join sequence
+## Character Slots
 
-1. Client: Join Game connects and loads the Game Scene, which waits for `connected_to_server`
-2. Client: `_host_receive_join_request` goes to the host
-3. Host: adds the player to `joined_player_ids`, sends the whole world with `_client_receive_world` (the same data as a save)
-4. Host: `_match_characters_to_joined_players` spawns a character for the player and tells everyone with `_client_spawn_entity`
-
-- [x] The client changes to the Game Scene before it is connected, so `/root/GameScene` exists when the host's first RPCs arrive. Messages about entities it doesn't have yet are ignored until the world arrives
-- [x] When a client disconnects, the host removes the player and despawns their character (`_on_peer_disconnected`)
-
-### Leaving
-
-- [x] `_return_to_title` handles every way of leaving: the pause menu's Return to Title, a failed connection, and the host leaving
-- [x] It disconnects `_on_peer_disconnected` first, so a closing host doesn't react to its own clients dropping
-- [x] A client leaving: the host despawns its character and the client can join again without restarting
-- [x] `leave_game()` closes the connection and goes back to `OfflineMultiplayerPeer`
+- [ ] `JON-6` The save stores 4 slots; slot 1 is the host's. Characters are tracked by slot instead of by player name
+- [ ] `JON-6` Remove the title screen name box and the profile file; the name comes from Character Creation
+- [ ] `JON-7` New Game goes through Character Creation for slot 1; Load Game and Resume put the host in slot 1. Until Character Creation exists, a new slot gets the default character
+- [ ] `JON-8` After connecting, the host sends the slot list and the client shows a slot picker before entering the world. Occupied slots are disabled; an empty slot opens Character Creation
+- [ ] `JON-9` The host accepts any free slot from any peer; no ownership is stored
+- [ ] `JON-10` The host checks the slot is still free when the pick arrives; if not, it refuses and sends the client a fresh list
+- [x] `JON-11` A leaving player's character is saved out of the world (today `away_players`) and despawned; picking it respawns it from there. Saves keep it
+- [ ] `JON-12` Keep character progress on the character's data, never on the peer or player profile
 
 # Shared World
 
-- [x] `SHW-1` Every character move is sent to all clients with `_client_move_character`, and the client animates it
+- [x] `SHW-1` Every character move is sent to all clients, who animate it
 - [ ] `SHW-2` Players on different maps at once (needs more than one map, see [[Implementation/World#Maps]])
-- [x] `SHW-3` Players can only act for their own character: the host never reads who is acting from the action itself
+- [x] `SHW-3` Players can only act for their own character: the host takes the actor from the sender, never from the action
 - [ ] `SHW-4` Each player brings and controls their own party
 - [ ] `SHW-5` Players spawn on the Player team and attacks between them are refused (see [[Implementation/Characters#Hostility]])
 
@@ -65,15 +56,14 @@ Status: tested with a host and a client in two running instances (Godot: Debug, 
 | `_client_set_ground_item_count` | host | Changes a ground item's count after part of the pile was picked up |
 | `_client_receive_inventory` | host | Replaces one character's inventory. Sent only to the player who owns it |
 
-- [x] `"authority"` RPCs can only be called by the host; only the `_host_` ones accept calls from any peer
-- [x] Inventory changes go only to their owner, as the whole inventory each time, so the client can never fall out of step
-- [x] Tested with two running instances: joining, moving, leaving, and resuming a multiplayer save while hosting
+- Only the `_host_` RPCs accept calls from any peer; the rest are host-only
+- Inventory changes go only to their owner, as the whole inventory each time, so the client can never fall out of step
 - [ ] Sync anything else the host changes (energy, ticks, future actions)
-- Known shortcut: spawn messages and the join snapshot use `save()`, so they include everyone's inventory. Strip it if hidden information starts to matter
+- Known shortcut: spawn messages and the join snapshot use `save()`, so they include everyone's inventory. Strip it if hidden information starts to matter. The join snapshot already leaves out `away_players`
 
 # Host Controls
 
-- [x] `HST-1` Save and Load buttons are hidden for clients, and the save and load handlers return early if not the host
+- [x] `HST-1` Save and Load are hidden for clients, and refused by the handlers too
 - [ ] `HST-2` Only the host can change the Game tab of settings (see [[Implementation/User Interface#Settings]])
-- [x] `HST-3` The host leaving: every client gets `server_disconnected` and returns to the title screen
+- [x] `HST-3` When the host leaves, every client returns to the title screen
 - [ ] Test loading a save from the pause menu while clients are connected

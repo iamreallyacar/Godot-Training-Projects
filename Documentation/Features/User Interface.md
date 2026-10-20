@@ -11,9 +11,7 @@
 - `TTL-7` Resume is disabled when there is no save
 - `TTL-8` Settings opens the Graphics and Sound tabs of [[#Settings]]
 - `TTL-9` Quit closes the game
-
-- Should New Game ask for settings first, such as difficulty or permadeath?
-- Should hosting and joining be part of one Multiplayer screen with a name box and an address?
+- The name box at the top is described in [[Features/Multiplayer#Joining]]
 
 # Pause Menu
 
@@ -29,7 +27,6 @@
 - `PAU-10` Quit closes the game
 - `PAU-11` Return to Title leaves the game and goes back to the title screen
 
-
 # Save List
 
 - `SLS-1` Shows every save file name with its saved date and time
@@ -38,17 +35,11 @@
 - `SLS-4` Double-clicking or pressing Enter on a save loads it right away
 - `SLS-5` Back returns to the previous buttons
 
-- Can saves be deleted or renamed in the save list?
-
 # Settings
 
 - `STN-1` Game tab: only affects the current save, only the host can change it, and it can't be opened from the title screen
 - `STN-2` Graphics tab: applies to all saves
 - `STN-3` Sound tab: applies to all saves
-
-- What goes in the Game tab: difficulty, permadeath, multiplayer rules, anything else? Can the host change it mid-game?
-- Is there a Controls tab for rebinding keys?
-- Are there language and accessibility options (text size, colourblind mode) planned?
 
 # Character Creation
 
@@ -59,9 +50,6 @@
 - `CRC-5` Choose [[Features/Characters#Class|class]]
 - `CRC-6` Appearance editor shows the portrait next to the sprite
 - `CRC-7` Appearance parts: hair, clothes, accessory (see [[Features/Characters#Appearance]])
-
-- Do gender and age change anything beyond looks and dialogue, such as stats, skills or lifespan?
-- Can the player pick traits, spend points or choose a background at creation?
 
 # Game Screen
 
@@ -81,15 +69,8 @@
 - `GSC-7` Message log
 - `GSC-8` On-screen pause menu button as an alternative to Esc
 
-- What goes on the hotbar: items, skills, spells, techniques? Is it triggered by keys 1 to 0 or clicks?
-- Is there a clock or date display, a minimap or a quest tracker?
-- How are a party of up to 8 and other players shown: a party panel, HP bars over heads? Is there a hotkey for the settlement board?
-
 # World Map Screen
 
 - `WMS-1` Opens when the player walks off the edge of a map
 - `WMS-2` Shows the world map
 - `WMS-3` Pause menu button
-
-- What does the world map look like: a grid of maps, a graph of locations, a drawn overworld? Does it show danger, type and ownership of each map?
-- Does picking a destination move instantly, or does the trip take time and have random events?

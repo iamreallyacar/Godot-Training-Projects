@@ -4,34 +4,22 @@ Files: `scripts/game/turn_manager.gd`, `scripts/game/game_scene.gd`, `scenes/gam
 
 # Turn System
 
-- [x] `TRN-1` Ticks only advance because a player has something to do (see Turn Cycle below)
+- [x] `TRN-1` Ticks only advance because a player has something to do
 - [x] `TRN-2` Each tick, a character gains Speed / 100 energy (Speed 100 gives 1, Speed 200 gives 2) and can act once it has 100 energy (`ACTION_ENERGY_THRESHOLD`). Acting uses up the 100 energy
-- [x] `TRN-3` `TurnManager.get_ready_characters` sorts players before NPCs, then by registration order
+- [x] `TRN-3` Ready characters act players first, then NPCs, then by registration order
 - [x] `TRN-4` A player with no action uses up their energy without doing anything
 - [x] `TRN-5` `STEP_DELAY` (0.1 s) pauses after each step so movement can be followed by eye. The timer stops while the game is paused
 - [ ] `TRN-6` Speed sets energy gain, so each character's turns per clock hour follow from it (see [[Implementation/World#World Clock]])
 - [x] `TRN-7` New characters start with full energy and can act right away
 - [x] `TRN-8` NPCs that become ready as the player finishes still act before time stops
 
-### Energy and ticks
+### Notes
 
-- Ticking stops with an error if nobody becomes ready after 5,000 ticks (`MAX_TICK_SEARCH`), e.g. when every character has 0 Speed
-- Energy is capped at 100, so every ready character has the same energy. Sorting by energy isn't needed
-
-### Turn cycle
-
-- `_start_turn_cycle` runs one cycle at a time, guarded by `is_processing_turn`
-- One loop keeps taking steps while any player has an action or a path left, or any NPC is ready
-- An action that arrives while NPCs are finishing their turns is picked up before the lock is released, instead of waiting for the next click
-- `_take_step` advances ticks until someone is ready, then lets the first ready character act
-
-### Turn order
-
-- Registration order is spawn order. Loading a save respawns entities in entity ID order so the order stays the same
-- Only characters are registered with the `TurnManager`; ground items never take turns
-- All player actions go through `submit_action` (see [[Implementation/Controls#Action pipeline]])
-- NPC turns run `NPCController.choose_action()` through the same `_perform_action` (see [[Implementation/NPC AI]])
-- `TurnManager.tick_advanced(current_tick)` is emitted every tick; nothing listens to it yet
+- Energy is capped at 100, so every ready character has the same energy and no sorting by energy is needed
+- Ticking stops with an error if nobody becomes ready after 5,000 ticks, e.g. when every character has 0 Speed
+- One turn cycle runs at a time. An action that arrives while NPCs are finishing their turns is picked up before the lock is released, instead of waiting for the next click
+- Registration order is spawn order; loading a save respawns entities in entity ID order so it stays the same. Only characters are registered, never ground items
+- Player and NPC actions go through the same `_perform_action` (see [[Implementation/Controls#Action pipeline]]); NPCs skip validation since they never come from the network
 
 ### Example
 
@@ -42,10 +30,8 @@ Player 1 has Speed 100. Player 2 and NPC 1 have Speed 200.
 
 ### Game Scene
 
-- Scene tree: `GameScene` (Node2D) with `TileMapLayer`, `GroundItems` (parent of every ground item), `Characters` (parent of every character), `InventoryWindow`, `PauseMenu` and `TurnManager`. Tree order is draw order, so items draw under characters
-- `game_scene.gd` sections, in order: Lifecycle & Initialization, Entity Registry & Spawning, Action Pipeline, Turn System & Action Processing, Pathfinding & Collision Checks, Ground Items, Save & Load, Network Sync, Signal Callbacks
-- `player` and `npc` nodes no longer exist in the scene. Every entity is spawned from data (see [[Implementation/Characters#Identity]])
-- A new world is built from `STARTING_ENTITIES` (the NPC and two item piles); each new player gets `NEW_PLAYER_CHARACTER`
+- The tree order of `GameScene`'s containers is draw order: `GroundItems` before `Characters`
+- Every entity is spawned from data; a new world is built from `STARTING_ENTITIES` and each new player gets `NEW_PLAYER_CHARACTER` (see [[Implementation/Characters#Identity]])
 - [ ] Move the starting entities out of code and into data
 
 # World Clock
@@ -67,9 +53,7 @@ Player 1 has Speed 100. Player 2 and NPC 1 have Speed 200.
 
 # Maps
 
-- [x] `MAP-1` `TileMapLayer` with 48 x 48 tiles, using a green placeholder tile (`assets/tiles/Placeholder Tile.png`). The 10 x 10 field is stored in the scene
-- [x] `_setup_astar` builds the pathfinding grid from the tile map's used rect (see [[Implementation/Controls#Pathfinding]])
-- [x] `MAP-2` The placeholder field is square
+- [x] `MAP-1, MAP-2` A square 10 x 10 `TileMapLayer` of 48 x 48 placeholder tiles, stored in the scene
 - [ ] `MAP-3` Map danger
 - [ ] `MAP-4` Map type
 - [ ] More than one map, and a way to switch between them

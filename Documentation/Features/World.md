@@ -11,9 +11,6 @@
 - `TRN-7` New characters can act right away
 - `TRN-8` NPCs that become ready as the player finishes moving still take their turn before time stops
 
-- Do all actions cost one turn (attacking, crafting, using an item, picking something up), or do some cost more?
-- How fast is too fast? Is there a Speed cap, so a very fast cultivator doesn't leave other players waiting (see [[Features/Cultivation#Tier Bonuses]])?
-
 # World Clock
 
 In Elin, time follows the player, so being faster doesn't let you do more in a day. Here, time runs on its own clock, so faster characters get more turns per hour.
@@ -22,11 +19,6 @@ In Elin, time follows the player, so being faster doesn't let you do more in a d
 - `CLK-2` A Speed 100 character gets 100 turns per hour; a Speed 200 character gets 200
 - `CLK-3` Time advances across all maps as long as any player in the world is acting
 - `CLK-4` A player's blocked step never lets time pass, and actions that cannot make progress are canceled before time advances
-
-- Is there a day and night cycle? What does night change: visibility, enemies, NPC sleep?
-- How are the other calendar units defined: month, season, year? Do seasons and weather exist, and what do they change?
-- Do characters age and die of old age?
-- Can the player wait or sleep to skip time? What are the limits?
 
 # Weekly Cycle
 
@@ -37,8 +29,6 @@ In Elin, time follows the player, so being faster doesn't let you do more in a d
 - `WKC-5` Temporary hostility from attacking a Friendly NPC may reset (idea, see [[Features/Characters#Hostility]])
 - `WKC-6` Companion respawns (party members, slaves, pets) run on their own 7-day timer from the moment of death, independent of the weekly cycle reset (see [[Features/Characters#Companion Defeat]])
 
-- What else happens at the start of a week: shop restocks, events, rent, quest refreshes? Does the player see the week change?
-
 # Maps
 
 A map is any area of the world. A map claimed by a faction is a [[Features/Settlement]].
@@ -48,19 +38,7 @@ A map is any area of the world. A map claimed by a faction is a [[Features/Settl
 - `MAP-3` Danger: how strong the enemies that spawn there are
 - `MAP-4` Type: field, forest, mountain, cave, beach, ocean, etc.
 
-- How big is a map in tiles, and is the size the same everywhere?
-- Is the world a fixed set of maps or generated? How are maps connected?
-- Does danger scale with the player or is it fixed per place?
-- What does each type change: resources, enemies, buildable area, cultivation (SP (spirit) and element)? Which types can be settled, can oceans?
-- Do enemies respawn, and how often? Are they visible before the player gets close, or is there line of sight or fog of war?
-- Are there underground or multi-level areas as separate maps (caves) or as floors?
-
 # Dungeons
 
 - `DNG-1` Fixed dungeons
 - `DNG-2` Randomly generated dungeons
-
-- What makes a dungeon different from a cave map: levels, a boss, loot, a reason to enter? How many floors does it have?
-- How and when do dungeons reset? Does time pass differently inside?
-- Is there permadeath or special rules inside (the roguelike element), given the mild death penalty in [[Features/Characters#Death]]?
-- Are the temporary monster extermination areas from [[Features/Quests#Side Quests]] a dungeon type?

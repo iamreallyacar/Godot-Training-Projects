@@ -11,8 +11,10 @@
 ## Features vs Implementation
 
 - Features describe what the user wants: what the player experiences. No mechanism, code names, file names or build status
-- Implementation describes what the developers need to get done: a requirement list with a checkbox for build status (`- [x]` built, `- [ ]` to do), plus the technical notes needed to build it
-- A bullet in Features ending in `?` is an open question for the user to answer. Questions stay in their category and are never tagged. Once answered, rewrite it as a statement and tag it
+- Implementation describes what the developers need to get done: a requirement list with a checkbox for build status (`- [x]` built, `- [ ]` to do). The code is the source of truth for what exists, so Implementation never restates it (no function-by-function descriptions or field lists)
+- Implementation notes are only for decisions that aren't obvious from the code, with the reason (why), plus constraints a future change must respect. Put them under a `- Notes:` bullet or a `###` heading
+- Write the requirement line before building. After building, flip the checkbox and add a note only if something non-obvious was decided
+- Features contain only decided statements. Never put questions there; they live in `Documentation/Open Questions.md`, under the same `#`/`##` headings as the Features file. Once answered, write it as a tagged statement in Features and delete the question
 - Both folders have one file per category with the same name. Implementation mirrors the `#` and `##` headings of its Features file exactly. Developer-only material goes under `###` headings inside the closest matching section
 
 ## Tags
@@ -30,3 +32,13 @@
 - Split a category with many items into `##` subcategories rather than letting one list grow long
 - Keep plain-text bullets. Standardise the writing style, but never drop information or make a rule ambiguous
 - Keep wikilinks folder-qualified (`[[Features/World#Maps]]`) and update every link to a heading when renaming it
+
+## Asking Questions
+
+- Only ask when the answer changes what the player experiences and there is no sensible default
+- Do not ask about anything that can be inferred or is common sense. Pick the default, build it, and state it in one line so the user can overrule it
+- Collect real questions in `Documentation/Open Questions.md` or ask them in chat. Keep them short and specific
+
+## Task List
+
+- `Documentation/Task List.md` lists only what is next. Do not keep a completed log; git history is the record

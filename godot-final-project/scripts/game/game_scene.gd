@@ -1,7 +1,7 @@
 extends Node2D
 
 # Save version. Increase when save format changes
-const SAVE_VERSION: int = 5
+const SAVE_VERSION: int = 6
 # Seconds to pause after each step, so movement can be followed by eye
 const STEP_DELAY: float = 0.1
 
@@ -66,6 +66,8 @@ var players: Dictionary[String, Character] = {}
 
 # Players who are in the game right now (host only)
 var joined_player_ids: Array[String] = []
+# Saved characters of players who aren't in the game, by player ID, until they come back (host only)
+var away_players: Dictionary[String, Dictionary] = {}
 # ID for new entities
 var next_entity_id: int = 1
 # Store action + player character
@@ -114,6 +116,7 @@ func _start_as_host() -> void:
 		_spawn_starting_entities()
 
 	# The host's own player is always in the game
+	Network.register_player(multiplayer.get_unique_id(), Network.local_player_id)
 	joined_player_ids.append(Network.local_player_id)
 	_match_characters_to_joined_players()
 
@@ -233,18 +236,22 @@ func despawn_entity(entity_id: int) -> void:
 		_client_despawn_entity.rpc(entity_id)
 
 
-# Spawns a new character for a player who doesn't have one yet
+# Spawns a player's character: the one they had before if they were away, otherwise a new one
 func _spawn_player_character(player_id: String) -> void:
-	var data: Dictionary = NEW_PLAYER_CHARACTER.duplicate()
-	data["player_id"] = player_id
+	var data: Dictionary = away_players.get(player_id, {})
+	away_players.erase(player_id)
+	if data.is_empty():
+		data = NEW_PLAYER_CHARACTER.duplicate()
+		data["player_id"] = player_id
 	spawn_entity(data)
 
 
-# Host: gives every joined player a character, and removes characters of players who left
+# Host: gives every joined player a character, and puts away the characters of players who left
 func _match_characters_to_joined_players() -> void:
 	# keys() returns a copy, so despawning inside the loop is safe
 	for player_id in players.keys():
 		if player_id not in joined_player_ids:
+			away_players[player_id] = players[player_id].save()
 			despawn_entity(players[player_id].entity_id)
 
 	for player_id in joined_player_ids:
@@ -608,6 +615,7 @@ func _build_save_data() -> Dictionary:
 		"total_ticks": turn_manager.total_ticks,
 		"next_entity_id": next_entity_id,
 		"entities": entity_data,
+		"away_players": away_players,
 	}
 
 # Rebuilds the world from a save Dictionary. Returns true on success
@@ -629,6 +637,9 @@ func _apply_save_data(save_data: Dictionary) -> bool:
 	for entity_id in entity_ids:
 		spawn_entity(entity_data[str(entity_id)], entity_id)
 
+	# Players who were away when the game was saved get their characters back when they join
+	away_players.assign(save_data.get("away_players", {}) if multiplayer.is_server() else {})
+
 	# Restore world counters
 	turn_manager.total_ticks = int(save_data.get("total_ticks", 0))
 	next_entity_id = max(next_entity_id, int(save_data.get("next_entity_id", 1)))
@@ -649,16 +660,26 @@ func _client_set_ground_item_count(entity_id: int, new_count: int) -> void:
 
 # Host: a client's Game Scene is ready, so send it the world and give it a character
 @rpc("any_peer", "call_remote", "reliable")
-func _host_receive_join_request() -> void:
+func _host_receive_join_request(player_name) -> void:
 	if not multiplayer.is_server():
 		return
 
-	var player_id: String = Network.get_player_id(multiplayer.get_remote_sender_id())
-	if player_id not in joined_player_ids:
-		joined_player_ids.append(player_id)
+	# The name is the player ID, so two connected players can't share one
+	var peer_id: int = multiplayer.get_remote_sender_id()
+	var player_id: String = Network.clean_player_name(player_name) if player_name is String else ""
+	if player_id.is_empty() or player_id in joined_player_ids:
+		push_warning("[Network] Refused a player: the name \"%s\" is already in the game" % player_id)
+		multiplayer.multiplayer_peer.disconnect_peer(peer_id)
+		return
 
-	# Send the world first, so the character spawned next lands on top of it
-	_client_receive_world.rpc_id(multiplayer.get_remote_sender_id(), _build_save_data())
+	Network.register_player(peer_id, player_id)
+	joined_player_ids.append(player_id)
+
+	# Send the world first, so the character spawned next lands on top of it.
+	# Other players' away characters stay on the host
+	var world_data: Dictionary = _build_save_data()
+	world_data.erase("away_players")
+	_client_receive_world.rpc_id(peer_id, world_data)
 	_match_characters_to_joined_players()
 
 
@@ -776,12 +797,13 @@ func _on_pause_menu_load_requested(file_name: String) -> void:
 
 # Triggered on a client once it has connected to the host
 func _on_connected_to_server() -> void:
-	_host_receive_join_request.rpc_id(1)
+	_host_receive_join_request.rpc_id(1, Network.local_player_id)
 
 
 # Triggered on the host when a client disconnects
 func _on_peer_disconnected(peer_id: int) -> void:
 	joined_player_ids.erase(Network.get_player_id(peer_id))
+	Network.unregister_player(peer_id)
 	_match_characters_to_joined_players()
 
 

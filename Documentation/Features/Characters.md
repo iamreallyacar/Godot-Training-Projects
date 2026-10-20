@@ -61,8 +61,6 @@ Death should be easy to recover from, but not so lenient that players stop tryin
 - `TEM-10` Attacking a Neutral makes it Hostile
 - `TEM-11` Future idea: attacking a Friendly NPC angers the NPCs around it, who turn Hostile temporarily. It lasts until the player dies, or leaves the map and enough time passes (it may reset at the start of the week together with other mechanics, see [[Features/World#Weekly Cycle]])
 
-- Does attacking a Neutral cost karma? Does it matter whether the Neutral is an animal or a person?
-
 # Stats
 
 Each stat does one thing (e.g. Atk only affects physical damage), unlike Elin where one attribute affects many stats.
@@ -82,27 +80,15 @@ Each stat does one thing (e.g. Atk only affects physical damage), unlike Elin wh
 - `STA-16` Acc and Eva apply to all physical attacks, melee and ranged
 - `STA-15` Spells and mystical arts never miss: Acc and Eva do not apply to them, and Res is their only defence. This balances magic users not getting weapon and wielding style bonuses to damage
 
-- Should Mys, Acc, Eva, Res and Spd have Potential too?
-- What is the damage formula in plain words: attack minus defence, a percentage reduction, something else?
-- How does hit chance work for physical attacks: Acc against Eva as a percentage, with a guaranteed minimum or maximum? Are there critical hits, and which stat controls them?
-
 ## Survival Stats
 
 - `STA-11` Stamina / Max Stamina
 - `STA-12` Hunger / Max Hunger
 - `STA-13` Sleep / Max Sleep
 
-- What is stamina spent on: walking, fighting, working in the settlement, all of them? How does it recover?
-- What happens when hunger or sleep reaches the bad end: damage, penalties, death?
-- Do you want survival to be a constant chore or a light pressure that mostly matters in the field?
-
 ## Element Affinity
 
 - `STA-14` Five elements: Fire, Water, Earth, Metal, Wood
-
-- What does element affinity do outside cultivation: element damage, resistances, crafting bonuses?
-- Does the classic cycle (water feeds wood, wood feeds fire, and so on) matter, or are the five elements independent?
-- Do enemies and items also have elements?
 
 ## Social
 
@@ -128,31 +114,17 @@ Progression happens in several ways across cultivation, skills, attributes and c
 - `PRG-9` NPCs who spawn at higher levels start with trait points according to their level
 - `PRG-10` Trait points let players customise their character, and NPCs with less role overlap (inspired by Elin's feat system, but working consistently for both players and NPCs)
 
-- What can trait points buy: traits, stat points, skill slots, or something else?
-- What stops a player from walking in circles or hitting a training dummy forever to farm skill exp?
-- If stats grow by use and cultivation, what does character Level do beyond handing out trait points? Is there a level cap?
-- Does stat levelling slow down as a stat gets higher? Where is the cap, if there is one?
-
 # Skills
 
 - `SKL-1` Skills improve by using them
 - `SKL-2` Each skill has an associated attribute. Raising the level of a skill grants that attribute some exp
 - `SKL-3` Players can use any skill; skills are never locked behind NPCs
 
-- Which stat does each skill train (for example Mining to Atk)? Does a skill grant attribute exp on every use, or only when the skill levels up?
-- Is there a skill level cap, and how fast does levelling slow down?
-- Are there skills missing from the lists below, such as farming, fishing, swimming, magic or cultivation techniques?
-
 ## Production
 
 - `SKL-4` Production skills raise item quality at production stations and unlock recipes. They are Crafting, Carpentry, Stonework, Blacksmithing and Cooking
 - `SKL-5` Production skills affect the quality of items an NPC crafts when the player assigns them to the production queue in a settlement
 - `SKL-6` NPCs in settlements can automatically use any recipe the player already has
-
-- What does the generic Crafting skill make that the others don't?
-- What do item quality levels look like: tiers with names, a number, stars? What decides quality: skill, station, materials?
-- How are recipes learned: by skill level, from books, from NPCs, by experimenting?
-- Can an NPC's skill be higher than the player's? What stops the player from just hiring better crafters?
 
 ## Collection
 
@@ -162,9 +134,6 @@ Progression happens in several ways across cultivation, skills, attributes and c
 - `SKL-10` Skill exp also improves the quality and quantity of the items they bring back
 - `SKL-11` The player can assign which collection skill an NPC uses
 
-- What is the difference between Mining and Digging? Is digging for dirt, sand and clay?
-- Do the resources (trees, ore, bushes) grow back? How quickly?
-
 ## Combat
 
 - `SKL-12` Wielding style skills are Two-handed, Dual wield and Shield. They apply to whatever weapon is held, so dual wielding two swords uses Dual wield
@@ -173,23 +142,15 @@ Progression happens in several ways across cultivation, skills, attributes and c
 - `SKL-15` Every melee weapon type (Sword, Mace, Spear) has its own weapon skill, which is used together with the wielding style skill
 - `SKL-16` An action only trains the skills it actually uses (a melee hit trains the weapon skill and wielding style skill, a spell trains only Casting)
 
-- How do these skills relate to the attack preference (melee, ranged, adaptive, spell, mystical arts)? (see [[Features/Controls#Combat]])
-
 # Traits
 
 - `TRT-1` Traits that give fixed stat bonuses
 - `TRT-2` Traits with unique effects
 
-- Where do traits come from: trait points, species, class, creation, events?
-- Can you give three or four example traits for each of the kinds above?
-- Are there negative traits? Is there a limit on how many a character can have, and can a trait be lost or swapped?
-
 # Status Effects
 
 - `STE-1` Low priority
 - `STE-2` Breakthrough failure inflicts severe negative status effects lasting several in-game days (see [[Features/Cultivation#Failure Penalties]])
-
-- Which combat effects do you imagine: poison, burning, buffs from food, injuries?
 
 # Appearance
 
@@ -198,10 +159,6 @@ Progression happens in several ways across cultivation, skills, attributes and c
 - `APP-3` Sprite parts map to portrait parts, so the portrait always matches the sprite (long blue hair on the sprite gives long blue hair on the portrait)
 - `APP-4` All portraits share the same base proportions, such as face shape
 - `APP-5` Unique NPCs wear a unique accessory on both their sprite and portrait
-
-- Does equipped gear show on the sprite? On the portrait? (This decides how much art every armour piece needs.)
-- How do non-humanoid species (animals, birds, insects) get portraits? The same rule?
-- Where are portraits shown: character creation, dialogue, the character sheet, tooltips?
 
 # Species
 
@@ -219,12 +176,6 @@ A species decides equipment slots, starting skills, starting stats and appearanc
 - `SPC-5` Species give starting skills
 - `SPC-6` Species decide appearance options
 
-- Which species can the player pick at creation? Only humanoids, or anything?
-- If a player plays a bird or an insect, how do they build, craft and carry things? Since skills are never locked, do they use tools at all?
-- Do species have special abilities (flight, climbing, poison, lifespan, diet) or only stat differences?
-- Which equipment slots does each species group get, and what is the gameplay difference between Animal, Bird, Insect and Arachnid besides the sprite?
-- Can hybrids exist? The offspring rules say the child is one of the parents' races. Is that final?
-
 # Class
 
 A class decides starting stats, skills and traits.
@@ -233,7 +184,3 @@ A class decides starting stats, skills and traits.
 - `CLS-2` Classes give starting skills
 - `CLS-3` Classes give starting traits
 - `CLS-4` Available classes: Farmer
-
-- Does a class matter after the start, or is it only a starting package? Can a character change class later?
-- What other classes do you imagine besides Farmer? Do NPCs have classes, and do they decide which jobs they are good at?
-- Is there overlap between class, traits and skills that should be cleaned up?

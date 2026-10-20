@@ -31,9 +31,10 @@ A hobby project heavily inspired by Elin and Amazing Cultivation Simulator. It b
 
 ## Documentation
 
-- `Features/`: what the player experiences, written as plain bullets. Every feature has a tag (e.g. `TRN-2`). A bullet ending in `?` is an open question to answer; once answered, rewrite it as a statement and tag it
-- `Implementation/`: what the developers need to get done, as a requirement list with checkboxes for what is built (`- [x]`) and what is left (`- [ ]`). Each requirement carries the tag of the feature it fulfils. Same files and `#`/`##` headings as `Features/`; each file links to its counterpart on the first line
-- [[Task List]]: to-do and completed work
+- `Features/`: what the player experiences, as tagged bullets (e.g. `TRN-2`). Only decided statements; no questions
+- `Implementation/`: the requirement list for each feature, with a checkbox (`- [x]` built, `- [ ]` to do) and the feature's tag. Same files and `#`/`##` headings as `Features/`. Plus short notes on decisions that aren't obvious from the code, and why
+- [[Open Questions]]: undecided design questions, grouped like the Features files
+- [[Task List]]: what to work on next. Finished work lives in git history
 - [[Checking Instructions]]: code and documentation quality checks
 
-Both folders have one file per category: Characters, Controls, Cultivation, Minigames, Multiplayer, NPC AI, Objects, Quests, Relationships, Save and Load, Settlement, User Interface and World. A new idea goes straight into the `Features/` file for its category with the next free tag, plus a requirement in the matching `Implementation/` file.
+Both folders have one file per category: Characters, Controls, Cultivation, Minigames, Multiplayer, NPC AI, Objects, Quests, Relationships, Save and Load, Settlement, User Interface and World. A new idea goes into the `Features/` file for its category with the next free tag, plus a `- [ ]` requirement in the matching `Implementation/` file.

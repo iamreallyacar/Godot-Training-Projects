@@ -5,6 +5,7 @@ extends Control
 @onready var resume_button: Button = $CenterContainer/ButtonGroup/ResumeButton
 @onready var host_check_box: CheckBox = $CenterContainer/ButtonGroup/HostCheckBox
 @onready var address_input: LineEdit = $CenterContainer/ButtonGroup/AddressInput
+@onready var name_input: LineEdit = $CenterContainer/ButtonGroup/NameInput
 
 # ==============================================================================
 # Lifecycle & Initialization
@@ -12,6 +13,8 @@ extends Control
 
 # Called when the node enters the scene tree for the first time
 func _ready() -> void:
+	name_input.max_length = Network.MAX_NAME_LENGTH
+	name_input.text = Network.player_name
 	_update_resume_button()
 
 
@@ -33,8 +36,15 @@ func _start_new_game() -> void:
 	_enter_game()
 
 
+# Remembers the typed name. Players are told apart by name, so it must be set before hosting or joining
+func _apply_player_name() -> void:
+	Network.player_name = name_input.text
+	name_input.text = Network.player_name
+
+
 # Enters the Game Scene, hosting first if "Let others join" is ticked
 func _enter_game() -> void:
+	_apply_player_name()
 	if host_check_box.button_pressed and Network.host_game() != OK:
 		push_warning("[Network] Couldn't host. Is another game already using the port?")
 		return
@@ -63,6 +73,7 @@ func _on_join_game_button_pressed() -> void:
 	if address.is_empty():
 		address = Network.DEFAULT_ADDRESS
 
+	_apply_player_name()
 	if Network.join_game(address) != OK:
 		push_warning("[Network] Couldn't start connecting to %s" % address)
 		return

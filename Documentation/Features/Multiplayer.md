@@ -6,12 +6,20 @@
 - `JON-2` A player joins by typing the host's address; leaving it empty joins a host on the same computer
 - `JON-3` Up to 4 players: the host and 3 others
 - `JON-4` Playing alone is just hosting a game that nobody joins
-- `JON-5` A joining player gets a new character and sees the current state of the whole world
+- `JON-5` A joining player sees the current state of the whole world
 
-- Who is the intended audience: friends over the internet, a local network, or both? Is typing an address enough, or do you want invite codes or a friends list so nobody needs port forwarding?
-- How does the game recognise a returning player across sessions: name, account, a list?
-- What happens to a player's character when they leave: it stays in the world (and what controls it), is removed, or is saved?
-- Can players join in the middle of anything, such as a fight, a dungeon or a minigame?
+## Character Slots
+
+- `JON-6` Each save has 4 character slots: one for the host and three for joining players
+- `JON-7` The host always plays the host's character. New Game creates it through [[Features/User Interface#Character Creation|Character Creation]]; Load Game and Resume go straight in as it
+- `JON-8` After connecting, a joining player picks one of the three other slots:
+	- An existing character that nobody is playing right now
+	- An empty slot, which opens Character Creation to make a new character
+	- Characters being played by someone else are shown but can't be picked
+- `JON-9` Any joining player can pick any character nobody is playing, so a new friend can take over an old friend's character, and players can swap characters between sessions
+- `JON-10` If two players pick the same slot at the same moment, the first one gets it and the other picks again
+- `JON-11` When a player leaves, their character leaves the world and waits in its slot, as it was, until someone plays it again. This holds across saving and loading
+- `JON-12` Everything tied to a character (inventory, relationships, quest progress) belongs to the character, not to the person playing it
 
 # Shared World
 
@@ -23,20 +31,8 @@ Time rules are in [[Features/World#Turn System|Turn System]] and [[Features/Worl
 - `SHW-4` Each player can bring their own party (see [[Features/Characters#Character Control]])
 - `SHW-5` Players are on the same team, so there is no plan for them to attack each other (see [[Features/Characters#Teams]])
 
-- Can the party split up on the world map?
-- Do players share a settlement, inventory, money and storage, or does each have their own?
-- Main quest progress is shared by all players (see [[Features/Quests#Main Quests]]). Is side quest progress shared too?
-- Can players trade items with each other? Is there chat, pings or emotes?
-- Is there no PvP at all, or could duels be allowed by choice?
-- When a player is defeated, they wake up at their home settlement (see [[Features/Characters#Death]]). What do other players do meanwhile if they were fighting together?
-- Does difficulty or enemy strength scale with the number of players?
-
 # Host Controls
 
 - `HST-1` Only the host can save and load (see [[Features/Save and Load]])
 - `HST-2` Only the host can change the Game tab of settings (see [[Features/User Interface#Settings|Settings]])
 - `HST-3` If the host leaves, everyone else returns to the title screen
-
-- Does opening the pause menu pause the game for everyone, or only for that player?
-- If the host leaves, should the world be lost, or should another player be able to take over?
-- Can the host kick players or lock the game?
