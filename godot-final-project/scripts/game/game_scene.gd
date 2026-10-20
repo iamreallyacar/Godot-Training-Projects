@@ -1,4 +1,5 @@
 extends Node2D
+class_name GameScene
 
 # Save version. Increase when save format changes
 const SAVE_VERSION: int = 7
@@ -69,8 +70,8 @@ var players: Dictionary[int, Character] = {}
 var away_characters: Dictionary[int, Dictionary] = {}
 # ID for new entities
 var next_entity_id: int = 1
-# Store action + player character, by slot
-var pending_actions: Dictionary[int, Dictionary] = {}
+# Each player's current action, by slot
+var pending_actions: Dictionary[int, Action] = {}
 
 # Client: the empty slot whose new character is being made in Character Creation
 var _creating_slot: int = 0
@@ -226,9 +227,7 @@ func _set_up_character(character: Character) -> void:
 	if character.is_player and character.slot == Network.local_slot:
 		_add_local_player_controls(character)
 	elif not character.is_player and multiplayer.is_server():
-		var npc_controller := NPCController.new()
-		npc_controller.name = "NPCController"
-		character.add_child(npc_controller)
+		character.set_controller(NPCController.new())
 
 	# Send inventory changes to the player who owns it
 	if multiplayer.is_server():
@@ -241,7 +240,7 @@ func _add_local_player_controls(character: Character) -> void:
 	var controller: PlayerController = PLAYER_CONTROLLER_SCENE.instantiate()
 	controller.tile_map = tile_map
 	controller.action_requested.connect(_on_player_controller_action_requested)
-	character.add_child(controller)
+	character.set_controller(controller)
 
 	# The inventory window shows this character's inventory
 	inventory_window.set_inventory(character.inventory)
@@ -338,7 +337,7 @@ func _register_entity(entity: Entity) -> void:
 # ==============================================================================
 
 # The single entry point for all player actions
-func submit_action(slot: int, action: Dictionary) -> void:
+func submit_action(slot: int, action: Action) -> void:
 	# Get the character this player controls
 	var actor: Character = players.get(slot)
 	if actor == null:
@@ -346,7 +345,7 @@ func submit_action(slot: int, action: Dictionary) -> void:
 		return
 
 	# Check action validity
-	if not _is_action_valid(actor, action):
+	if not action.is_valid(self, actor):
 		return
 
 	# Replace current actions with new actions
@@ -356,36 +355,6 @@ func submit_action(slot: int, action: Dictionary) -> void:
 
 	# Start the synchronized turn cycle (if not already running)
 	_start_turn_cycle()
-
-
-# Returns true if the actor is allowed to perform the action
-func _is_action_valid(actor: Character, action: Dictionary) -> bool:
-	match action.get("type", ""):
-		Actions.MOVE:
-			var destination = action.get("destination")
-
-			# The destination must be a tile position
-			if not (destination is Vector2i):
-				return false
-
-			# Reject moves that can't take a single step right now (own tile, blocked, map edge)
-			if _find_path(actor, destination).size() < 2:
-				return false
-
-			return true
-		
-		Actions.PICK_UP:
-			# Always allowed: with nothing on the tile, it's a wait
-			return true
-
-		Actions.DROP:
-			# Slot and count come from the network, so check their types before using them
-			if not (action.get("slot") is int and action.get("count") is int):
-				return false
-			return _can_drop(actor, action)
-	
-	# Unknown action types are always rejected
-	return false
 
 
 # ==============================================================================
@@ -423,27 +392,9 @@ func _end_stuck_player_actions() -> void:
 	# keys() returns a copy, so erasing inside the loop is safe
 	for slot in pending_actions.keys():
 		var actor: Character = players[slot]
-		if not _can_progress(actor, pending_actions[slot]):
+		if not pending_actions[slot].can_progress(self, actor):
 			pending_actions.erase(slot)
 			actor.clear_path()
-
-
-# Returns true if the action can do something on the actor's next turn
-func _can_progress(actor: Character, action: Dictionary) -> bool:
-	match action["type"]:
-		Actions.MOVE:
-			# The current path is still usable
-			if actor.has_path() and not is_tile_blocked_for(actor, actor.path[0]):
-				return true
-
-			# Otherwise, check whether a new path could take at least one step
-			return _find_path(actor, action["destination"]).size() >= 2
-
-		Actions.DROP:
-			# The slot may have changed since the action was sent
-			return _can_drop(actor, action)
-
-	return true
 
 
 # Advances time and lets the next ready character act. Returns true if someone acted
@@ -469,87 +420,29 @@ func _take_step() -> bool:
 
 	# 3. Player Turn
 	if actor.is_player:
-		var action: Dictionary = pending_actions[actor.slot]
-
 		# Perform one step of the action, then remove it once it's finished
-		if _perform_action(actor, action):
+		if pending_actions[actor.slot].perform(self, actor):
 			pending_actions.erase(actor.slot)
 		return true
 
-	# 4. NPC Turn: the controller picks an action, which runs like a player's
-	var npc_controller := actor.get_node_or_null("NPCController") as NPCController
-	if npc_controller:
-		actor.clear_path()
-		_perform_action(actor, npc_controller.choose_action())
+	# 4. NPC Turn: the controller picks an action, which is checked like a player's
+	actor.clear_path()
+	var action: Action = actor.controller.choose_action() if actor.controller else null
+	# An action that can't happen right now becomes a wait, so the NPC still decides how its turn is spent
+	if action == null or not action.is_valid(self, actor):
+		action = WaitAction.new()
+	action.perform(self, actor)
 
-	# An NPC's turn always ends, even if it couldn't move or has no controller
+	# An NPC's turn always ends, even if its action finished without using energy
 	if actor.can_act():
 		actor.consume_energy()
 	return true
 
 
-# Performs one step of an action. Returns true when the action is finished
-func _perform_action(actor: Character, action: Dictionary) -> bool:
-	match action["type"]:
-		Actions.MOVE:
-			return _perform_move(actor, action)
-		Actions.PICK_UP:
-			return _perform_pick_up(actor)
-		Actions.DROP:
-			return _perform_drop(actor, action)
-
-	# Unknown actions finish immediately so they can't block the turn cycle
-	push_warning("[Actions] No handler for action type: %s" % action["type"])
-	return true
-
-
-# Moves the actor one tile towards the destination. Returns true when the move is finished
-func _perform_move(actor: Character, action: Dictionary) -> bool:
-	# Calculate a path if there is none yet, or if the next tile has become blocked
-	if not actor.has_path() or is_tile_blocked_for(actor, actor.path[0]):
-		actor.set_path(_find_path(actor, action["destination"]))
-
-	# No tiles left to walk: the actor has arrived, or is as close as it can get
-	if not actor.has_path():
-		return true
-
-	# Consume energy and step one tile
-	actor.consume_energy()
+# Moves the actor one tile along its path, on every computer
+func step_along_path(actor: Character) -> void:
 	actor.continue_path()
-	
-	# Show the step on every client
 	_client_move_character.rpc(actor.entity_id, actor.grid_pos)
-	
-	# Players pick up whatever is on the tile they stepped onto, as part of the step
-	if actor.is_player:
-		_pick_up_items_at(actor, actor.grid_pos)
-
-	# The move is finished once the whole path has been walked
-	return not actor.has_path()
-
-
-# Picks up everything on the actor's tile, using one action's worth of energy. Always finishes in one turn
-func _perform_pick_up(actor: Character) -> bool:
-	actor.consume_energy()
-	_pick_up_items_at(actor, actor.grid_pos)
-	return true
-
-
-# Drops items from an inventory slot onto the actor's tile, using one action's worth of energy. Always finishes in one turn
-func _perform_drop(actor: Character, action: Dictionary) -> bool:
-	# Read the item before removing it, since an emptied slot forgets what it held
-	var item_path: String = actor.inventory.get_slot_item(action["slot"])
-	if not actor.inventory.remove_from_slot(action["slot"], action["count"]):
-		return true
-
-	actor.consume_energy()
-	_drop_items_at(item_path, action["count"], actor.grid_pos)
-	return true
-
-
-# Returns true if the slot holds at least the number of items being dropped
-func _can_drop(actor: Character, action: Dictionary) -> bool:
-	return action["count"] > 0 and actor.inventory.get_slot_count(action["slot"]) >= action["count"]
 
 
 # Returns true if any NPC currently has enough energy to act
@@ -580,7 +473,7 @@ func has_active_player_actions() -> bool:
 # ==============================================================================
 
 # Returns the path from the actor towards the destination, ending as close as it can get
-func _find_path(actor: Character, destination: Vector2i) -> Array[Vector2i]:
+func find_path(actor: Character, destination: Vector2i) -> Array[Vector2i]:
 	_refresh_astar_obstacles(actor)
 	# true = if the destination can't be reached, path to the closest reachable tile instead
 	return astar.get_id_path(actor.grid_pos, _clamp_to_map(destination), true)
@@ -625,7 +518,7 @@ func _get_ground_items_at(tile: Vector2i) -> Array[GroundItem]:
 
 
 # Host: moves the items on a tile into the actor's inventory, leaving behind what doesn't fit
-func _pick_up_items_at(actor: Character, tile: Vector2i) -> void:
+func pick_up_items_at(actor: Character, tile: Vector2i) -> void:
 	# found is a separate Array, so despawning inside the loop is safe
 	for ground_item in _get_ground_items_at(tile):
 		var left_over: int = actor.inventory.add_item(ground_item.item_path, ground_item.count)
@@ -636,7 +529,7 @@ func _pick_up_items_at(actor: Character, tile: Vector2i) -> void:
 
 
 # Host: puts items on a tile, adding to a pile of the same item if there is one
-func _drop_items_at(item_path: String, count: int, tile: Vector2i) -> void:
+func drop_items_at(item_path: String, count: int, tile: Vector2i) -> void:
 	for ground_item in _get_ground_items_at(tile):
 		if ground_item.item_path == item_path:
 			_set_ground_item_count(ground_item, ground_item.count + count)
@@ -881,8 +774,13 @@ func _describe_character(data: Dictionary) -> String:
 
 # Host: a client wants its character to do something
 @rpc("any_peer", "call_remote", "reliable")
-func _host_receive_action(action: Dictionary) -> void:
+func _host_receive_action(action_data: Dictionary) -> void:
 	if not multiplayer.is_server():
+		return
+
+	# Unknown types and fields of the wrong type are refused
+	var action: Action = Actions.from_dict(action_data)
+	if action == null:
 		return
 
 	# The sender decides whose action it is, never the action itself
@@ -948,21 +846,21 @@ func _client_receive_inventory(entity_id: int, inventory_data: Array) -> void:
 # ==============================================================================
 
 # Triggered when PlayerController requests an action for this computer's player
-func _on_player_controller_action_requested(action: Dictionary) -> void:
+func _on_player_controller_action_requested(action: Action) -> void:
 	_request_local_action(action)
 
 
 # Triggered when the inventory window asks to drop items from a slot
 func _on_inventory_window_drop_requested(slot_index: int, count: int) -> void:
-	_request_local_action(Actions.drop(slot_index, count))
+	_request_local_action(DropAction.new(slot_index, count))
 
 
 # Sends an action for this computer's player: the host handles it directly, a client sends it to the host
-func _request_local_action(action: Dictionary) -> void:
+func _request_local_action(action: Action) -> void:
 	if multiplayer.is_server():
 		submit_action(Network.local_slot, action)
 	else:
-		_host_receive_action.rpc_id(1, action)
+		_host_receive_action.rpc_id(1, action.to_dict())
 
 
 # Host: sends a player's changed inventory to that player

@@ -1,14 +1,13 @@
 # Code
 
-1. Fix NPCs losing their turn when their move is blocked: validate NPC actions and wait instead (`BUG-2`)
-2. Health tracking and combat system (HP, damage calculation, attack action, bump-to-attack), with HP saved and loaded
-3. HUD (health bar and message log)
-4. Hostile enemy AI (aggro detection, pathfinding chase, attacking player)
-5. Enemy loot drops (spawn ground items on death)
-6. Item usage and consumption (consuming items from inventory to restore HP)
-7. Map obstacles and game loop (solid obstacles and walls, map clear condition, defeat and respawn screen)
-8. Shorter join timeout (ENet waits about 30 seconds before giving up)
-9. Hide other players' inventories in spawn and join messages
+1. Health tracking and combat system (HP, damage calculation, attack action, bump-to-attack), with HP saved and loaded
+2. HUD (health bar and message log)
+3. Hostile enemy AI (aggro detection, pathfinding chase, attacking player)
+4. Enemy loot drops (spawn ground items on death)
+5. Item usage and consumption (consuming items from inventory to restore HP)
+6. Map obstacles and game loop (solid obstacles and walls, map clear condition, defeat and respawn screen)
+7. Shorter join timeout (ENet waits about 30 seconds before giving up)
+8. Hide other players' inventories in spawn and join messages
 
 # Design
 

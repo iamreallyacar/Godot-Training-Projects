@@ -1,10 +1,8 @@
-extends Node
+extends CharacterController
 class_name PlayerController
 
 # Signal to request an action for this controller's player
-signal action_requested(action: Dictionary)
-
-@onready var character: Character = get_parent()
+signal action_requested(action: Action)
 
 @export var tile_map: TileMapLayer
 
@@ -19,6 +17,6 @@ func _unhandled_input(event: InputEvent) -> void:
 		var tile_coord = tile_map.local_to_map(tile_map.get_local_mouse_position())
 		# Your own tile picks up (or waits); anywhere else is a move
 		if tile_coord == character.grid_pos:
-			action_requested.emit(Actions.pick_up())
+			action_requested.emit(PickUpAction.new())
 		else:
-			action_requested.emit(Actions.move(tile_coord))
+			action_requested.emit(MoveAction.new(tile_coord))

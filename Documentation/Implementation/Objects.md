@@ -25,10 +25,10 @@ Files: `resources/item_resource.gd`, `data/items/`, `scripts/items/inventory.gd`
 # Ground Items
 
 - [x] `GRD-1` `GroundItem` extends `Entity` (see [[Implementation/Characters#Identity]]), so it is spawned, saved and synced like a character. It is not in the turn order
-- [x] `GRD-2` After each step in `_perform_move`, items on the new tile go into the actor's inventory for no extra energy. Only players pick up while walking, so NPCs don't sweep up items
-- [x] `GRD-3` `Actions.PICK_UP` picks up from the actor's own tile for one turn. It takes no tile, so a client can't pick up from somewhere else
+- [x] `GRD-2` After each step of a `MoveAction`, items on the new tile go into the actor's inventory for no extra energy. Only players pick up while walking, so NPCs don't sweep up items
+- [x] `GRD-3` `PickUpAction` picks up from the actor's own tile for one turn. It takes no tile, so a client can't pick up from somewhere else
 - [x] `GRD-4` The part that doesn't fit stays on the ground; the pile despawns if nothing is left
-- [x] `GRD-5` `Actions.DROP` removes `count` from slot `slot` and puts it on the actor's own tile for one turn, joining a pile of the same item if there is one. `_can_drop` runs on submit and again in `_can_progress`, so a slot that changed in between ends the action without passing time
+- [x] `GRD-5` `DropAction` removes `count` from slot `slot_index` and puts it on the actor's own tile for one turn, joining a pile of the same item if there is one. Its `is_valid` runs on submit and again as `can_progress`, so a slot that changed in between ends the action without passing time
 - Notes:
   - Several piles can share a tile (dropping a different item), so pickup takes every pile on the tile
   - Piles on the ground have no stack limit

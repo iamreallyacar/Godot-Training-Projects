@@ -13,7 +13,7 @@ Files: `scripts/game/turn_manager.gd`, `scripts/game/world_clock.gd`, `scripts/g
 - [x] `TRN-6` Speed sets energy gain, so each character's turns per clock hour follow from it (see [[Implementation/World#World Clock]])
 - [x] `TRN-7` New characters start with full energy and can act right away
 - [x] `TRN-8` NPCs that become ready as the player finishes still act before time stops
-- [ ] NPC actions go through `_is_action_valid` like players'. An NPC whose chosen action can't happen waits instead, as a deliberate choice the controller can later replace with a better one (`BUG-2`)
+- [x] NPC actions go through `Action.is_valid` like players'. An NPC whose chosen action can't happen waits (`WaitAction`) instead, as a deliberate choice a smarter controller can later replace by checking validity itself
 
 ### Notes
 
@@ -21,7 +21,7 @@ Files: `scripts/game/turn_manager.gd`, `scripts/game/world_clock.gd`, `scripts/g
 - Ticking stops with an error if nobody becomes ready after 5,000 ticks, e.g. when every character has 0 Speed
 - One turn cycle runs at a time. An action that arrives while NPCs are finishing their turns is picked up before the lock is released, instead of waiting for the next click
 - Registration order is spawn order; loading a save respawns entities in entity ID order so it stays the same. Only characters are registered, never ground items
-- Player and NPC actions go through the same `_perform_action` (see [[Implementation/Controls#Action pipeline]]); NPCs skip validation since they never come from the network
+- Player and NPC actions are checked and performed the same way (see [[Implementation/Controls#Action pipeline]]). An NPC's turn still always ends, even if its action finished without using energy, so a stuck NPC can't stay ready forever
 
 ### Example
 

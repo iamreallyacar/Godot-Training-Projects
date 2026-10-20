@@ -9,11 +9,11 @@ Already done well: host-side checks on every network input, explicitly numbered 
 - [ ] **Split `game_scene.gd` (1,065 lines).** It holds the entity registry, action pipeline, turn loop, pathfinding, ground items, save/load, leave flow, join/slot-pick flow and every network call. Combat, HP, AI, loot and the HUD would all land here by default
 	- Split into child nodes, e.g. `World` (registry, spawn/despawn and their network calls), `ActionSystem`, `Grid` (A*), `JoinFlow`, `SessionFlow` (leaving and saving)
 	- Network calls still work, since each child sits at the same node path on every computer
-- [ ] **Adding an action means editing four places.** Each action type is a `match` branch in `_is_action_valid`, `_can_progress` and `_perform_action`, plus a builder in `actions.gd`
+- [x] **Adding an action means editing four places.** Each action type is a `match` branch in `_is_action_valid`, `_can_progress` and `_perform_action`, plus a builder in `actions.gd`
 	- Make an `Action` base class with `validate`, `can_progress`, `perform`, `to_dict`, `from_dict`, and a table from type to class
 	- Actions still travel over the network as dictionaries, but each action's logic lives in one file
-- [ ] **NPC actions skip validation.** `_take_step` calls `_perform_action(actor, npc_controller.choose_action())` without `_is_action_valid`. Harmless now, but once enemies attack or drop items they could do things a player can't. Send players and NPCs through the same check
-- [ ] **Controllers aren't consistent.** The game finds the NPC controller by node name `"NPCController"` and pulls an action from it, while `PlayerController` pushes actions through a signal. A shared `CharacterController` base, with the character holding a typed reference to it, lets hostile/friendly/pet AI be added without touching the turn loop
+- [x] **NPC actions skip validation.** `_take_step` calls `_perform_action(actor, npc_controller.choose_action())` without `_is_action_valid`. Harmless now, but once enemies attack or drop items they could do things a player can't. Send players and NPCs through the same check
+- [x] **Controllers aren't consistent.** The game finds the NPC controller by node name `"NPCController"` and pulls an action from it, while `PlayerController` pushes actions through a signal. A shared `CharacterController` base, with the character holding a typed reference to it, lets hostile/friendly/pet AI be added without touching the turn loop
 - [ ] **Pathfinding ignores terrain and scales poorly.** `_refresh_astar_obstacles` clears the whole A* region and re-marks every character on every path lookup. The grid comes from `get_used_rect()` once and no tile is ever solid
 	- For walls (Task List: map obstacles), keep two layers: static walls read from tile data and built once per map, and character positions updated as characters move
 

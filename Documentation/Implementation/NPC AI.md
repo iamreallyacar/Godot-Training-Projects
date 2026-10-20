@@ -1,6 +1,6 @@
 > Player-facing requirements: [[Features/NPC AI]]
 
-Files: `scripts/characters/controllers/npc_controller.gd`, `scripts/game/game_scene.gd` (`_set_up_character`, `_take_step`)
+Files: `scripts/characters/controllers/npc_controller.gd`, `scripts/characters/controllers/character_controller.gd`, `scripts/game/game_scene.gd` (`_set_up_character`, `_take_step`)
 
 # NPC Types
 
@@ -10,7 +10,7 @@ Files: `scripts/characters/controllers/npc_controller.gd`, `scripts/game/game_sc
 
 ### Current behaviour
 
-Placeholder AI: the NPC walks one tile left, then right, and turns around when blocked. `NPCController` exists only on the host, since only the host runs NPCs, and its action runs through `_perform_action` on the NPC's turn (see [[Implementation/World#Turn System]]).
+Placeholder AI: the NPC tries to walk one tile left, then right, alternating every turn. If the step is blocked it waits that turn. `NPCController` exists only on the host, since only the host runs NPCs. New AI is a new `CharacterController` subclass that overrides `choose_action()`; its action is checked and performed like a player's on the NPC's turn (see [[Implementation/World#Turn System]]).
 
 # Hostile Behaviour
 

@@ -40,6 +40,9 @@ var path: Array[Vector2i] = []
 # The step animation currently playing, if any
 var move_tween: Tween
 
+# What decides this character's actions on this computer, if anything
+var controller: CharacterController
+
 
 # ==============================================================================
 # Lifecycle & Initialization
@@ -59,6 +62,14 @@ func _calculate_stats() -> void:
 		# For each stat in character class, add to current stats
 		for stat in character_class.stat_modifiers:
 			current_stats[stat] = current_stats.get(stat, 0) + character_class.stat_modifiers[stat]
+
+
+# Hands control of the character to a new controller, replacing any old one
+func set_controller(new_controller: CharacterController) -> void:
+	if controller:
+		controller.queue_free()
+	controller = new_controller
+	add_child(controller)
 
 
 # ==============================================================================
