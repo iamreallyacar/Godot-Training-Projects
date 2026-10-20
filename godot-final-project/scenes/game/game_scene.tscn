@@ -11,6 +11,7 @@
 [ext_resource type="Script" uid="uid://f30fc3tej61e" path="res://scripts/game/turn_manager.gd" id="8_b5spy"]
 [ext_resource type="PackedScene" uid="uid://31b4yehpunyr" path="res://scenes/ui/leave_dialog.tscn" id="8_gu01l"]
 [ext_resource type="PackedScene" path="res://scenes/ui/inventory_window.tscn" id="9_inv"]
+[ext_resource type="Script" uid="uid://xbeuxkx6dhy1" path="res://scripts/game/slots.gd" id="12_hq7ie"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_mlf6e"]
 texture = ExtResource("1_mlf6e")
@@ -65,15 +66,22 @@ visible = false
 
 [node name="LeaveDialog" parent="." unique_id=287127117 instance=ExtResource("8_gu01l")]
 
+[node name="Slots" type="Node" parent="." unique_id=628020283 node_paths=PackedStringArray("world", "world_clock", "slot_picker", "character_creation")]
+script = ExtResource("12_hq7ie")
+world = NodePath("../World")
+world_clock = NodePath("../WorldClock")
+slot_picker = NodePath("../JoinMenu/SlotPicker")
+character_creation = NodePath("../JoinMenu/CharacterCreation")
+
 [connection signal="drop_requested" from="InventoryWindow" to="ActionSystem" method="_on_inventory_window_drop_requested"]
 [connection signal="load_requested" from="PauseMenu" to="." method="_on_pause_menu_load_requested"]
 [connection signal="quit_requested" from="PauseMenu" to="." method="_on_pause_menu_quit_requested"]
 [connection signal="return_to_title_requested" from="PauseMenu" to="." method="_on_pause_menu_return_to_title_requested"]
 [connection signal="save_requested" from="PauseMenu" to="." method="_on_pause_menu_save_requested"]
 [connection signal="back_requested" from="JoinMenu/SlotPicker" to="." method="_on_slot_picker_back_requested"]
-[connection signal="existing_character_picked" from="JoinMenu/SlotPicker" to="." method="_on_slot_picker_existing_character_picked"]
-[connection signal="new_character_picked" from="JoinMenu/SlotPicker" to="." method="_on_slot_picker_new_character_picked"]
-[connection signal="back_requested" from="JoinMenu/CharacterCreation" to="." method="_on_character_creation_back_requested"]
-[connection signal="character_created" from="JoinMenu/CharacterCreation" to="." method="_on_character_creation_character_created"]
+[connection signal="existing_character_picked" from="JoinMenu/SlotPicker" to="Slots" method="_on_slot_picker_existing_character_picked"]
+[connection signal="new_character_picked" from="JoinMenu/SlotPicker" to="Slots" method="_on_slot_picker_new_character_picked"]
+[connection signal="back_requested" from="JoinMenu/CharacterCreation" to="Slots" method="_on_character_creation_back_requested"]
+[connection signal="character_created" from="JoinMenu/CharacterCreation" to="Slots" method="_on_character_creation_character_created"]
 [connection signal="leave_chosen" from="LeaveDialog" to="." method="_on_leave_dialog_leave_chosen"]
 [connection signal="save_and_leave_chosen" from="LeaveDialog" to="." method="_on_leave_dialog_save_and_leave_chosen"]

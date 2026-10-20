@@ -1,6 +1,6 @@
 > Player-facing requirements: [[Features/Multiplayer]]
 
-Files: `scripts/autoload/network.gd` (autoload `Network`), `scripts/game/game_scene.gd` ("Network Sync" section, `_start_as_host`, `_start_as_client`, `_return_to_title`), `scripts/game/world/world.gd` ("Network Sync" section: entity RPCs), `scripts/game/action_system.gd` (`_host_receive_action`), `scripts/ui/title_screen.gd`, `scripts/ui/slot_picker.gd`, `scripts/ui/character_creation.gd`, `scripts/ui/pause_menu.gd` (`set_host_mode`, `return_to_title_requested`)
+Files: `scripts/autoload/network.gd` (autoload `Network`), `scripts/game/game_scene.gd` (`_start_as_host`, `_start_as_client`, `_return_to_title`), `scripts/game/slots.gd` (joining, slot picking and their RPCs), `scripts/game/world/world.gd` ("Network Sync" section: entity RPCs), `scripts/game/action_system.gd` (`_host_receive_action`), `scripts/ui/title_screen.gd`, `scripts/ui/slot_picker.gd`, `scripts/ui/character_creation.gd`, `scripts/ui/pause_menu.gd` (`set_host_mode`, `return_to_title_requested`)
 
 Status: tested with a host and clients in separate running instances (Godot: Debug, Customize Run Instances), including character slots.
 
@@ -17,7 +17,7 @@ Status: tested with a host and clients in separate running instances (Godot: Deb
 - The host is the authority: it runs the turn cycle, NPCs, pathfinding and saves. Clients send what the player wants and animate what the host reports, using Godot's high-level multiplayer on `ENetMultiplayerPeer`
 - Clients never run the turn cycle or NPC controllers, so their copies of energy and tick count are only correct at the moment they join
 - The client changes to the Game Scene before it is connected, so `/root/GameScene` exists when the host's first RPCs arrive. Messages about entities it doesn't have yet are ignored until the world arrives
-- `_return_to_title` handles every way of leaving (pause menu, failed connection, host leaving). It disconnects `_on_peer_disconnected` first, so a closing host doesn't react to its own clients dropping
+- `_return_to_title` handles every way of leaving (pause menu, failed connection, host leaving). It calls `Slots.stop_tracking_peers` first, so a closing host doesn't react to its own clients dropping
 
 ## Character Slots
 
@@ -59,7 +59,7 @@ Status: tested with a host and clients in separate running instances (Godot: Deb
 - Only the `_host_` RPCs accept calls from any peer; the rest are host-only
 - Inventory changes go only to their owner, as the whole inventory each time, so the client can never fall out of step
 - [ ] Sync anything else the host changes (energy, ticks, future actions)
-- Known shortcut: spawn messages and the join snapshot use `save()`, so they include everyone's inventory. Strip it if hidden information starts to matter. The join snapshot already leaves out `away_characters`
+- Known shortcut: spawn messages and the join snapshot use `save()`, so they include everyone's inventory. Strip it if hidden information starts to matter. The join snapshot is only `World.save()` and `WorldClock.save()`, so it never includes `away_characters`
 
 # Host Controls
 

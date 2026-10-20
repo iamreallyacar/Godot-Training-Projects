@@ -34,8 +34,8 @@ Player 1 has Speed 100. Player 2 and NPC 1 have Speed 200.
 ### Game Scene
 
 - `World` is a Node2D holding one map and everything on it (`TileMapLayer`, `GroundItems`, `Characters`), so a second map later can be a second `World`. The tree order of its containers is draw order: `GroundItems` before `Characters`
-- `GameScene` is being split into child nodes (see [[Code Review]]). Each part only uses the parts below it and reports upward with signals: `World` emits `character_spawned` / `character_removed` / `cleared`; `ActionSystem` keeps the turn order and queued actions in step, and `GameScene` gives new characters their controls. `ActionSystem` emits `action_accepted`, which marks unsaved changes
-- Every entity is spawned from data; a new world is built from `STARTING_ENTITIES` and each new player gets `NEW_PLAYER_CHARACTER` (see [[Implementation/Characters#Identity]])
+- `GameScene` is being split into child nodes (see [[Code Review]]). Each part only uses the parts below it and reports upward with signals: `World` emits `character_spawned` / `character_removed` / `cleared`; `ActionSystem` keeps the turn order and queued actions in step, and `GameScene` gives new characters their controls. `ActionSystem.action_accepted` and `Slots.new_character_added` mark unsaved changes
+- Every entity is spawned from data; a new world is built from `STARTING_ENTITIES` and each new player gets `Slots.NEW_PLAYER_CHARACTER` (see [[Implementation/Characters#Identity]])
 - [ ] Move the starting entities out of code and into data
 
 # World Clock

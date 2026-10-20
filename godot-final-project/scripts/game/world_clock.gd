@@ -65,3 +65,17 @@ func get_hour() -> int:
 func get_day() -> int:
 	@warning_ignore("integer_division")
 	return total_ticks / TICKS_PER_DAY
+
+
+# ==============================================================================
+# Save & Load
+# ==============================================================================
+
+# Returns the clock's part of a save
+func save() -> Dictionary:
+	return {"total_ticks": total_ticks}
+
+
+# Restores the time from a save. Announces nothing, since no time passed
+func load_data(data: Dictionary) -> void:
+	set_total_ticks(int(data.get("total_ticks", 0)))

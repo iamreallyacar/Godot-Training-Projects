@@ -1,6 +1,6 @@
 > Player-facing requirements: [[Features/Save and Load]]
 
-Files: `scripts/autoload/save_manager.gd` (autoload `SaveManager`), `scripts/game/game_scene.gd` ("Save & Load" section), `scripts/game/world/world.gd` (`save`, `load_data`), `scripts/entities/entity.gd`, `scripts/characters/character.gd` and `scripts/items/ground_item.gd` (`save`, `load_data`), `scripts/ui/save_load_menu.gd` (see [[Implementation/User Interface#Save List]]), `scripts/ui/leave_dialog.gd`, `scripts/autoload/settings.gd` (autoload `Settings`)
+Files: `scripts/autoload/save_manager.gd` (autoload `SaveManager`), `scripts/game/game_scene.gd` ("Save & Load" section), `scripts/game/world/world.gd`, `scripts/game/world_clock.gd` and `scripts/game/slots.gd` (`save`, `load_data`: each saves its own section), `scripts/entities/entity.gd`, `scripts/characters/character.gd` and `scripts/items/ground_item.gd` (`save`, `load_data`), `scripts/ui/save_load_menu.gd` (see [[Implementation/User Interface#Save List]]), `scripts/ui/leave_dialog.gd`, `scripts/autoload/settings.gd` (autoload `Settings`)
 
 # Saving
 
@@ -45,6 +45,7 @@ Every entity's data starts with `"kind"` (`"character"` or `"ground_item"`), `"g
 # Loading
 
 - [x] `LOD-1` The title screen hands the data to the Game Scene before changing scene; from the pause menu, the Game Scene loads and applies the file directly
+  - Notes: on the host, `Network.local_slot` must be set before the save is applied. Characters get this computer's controls and camera as they spawn, and the host's saved character spawns from the save, not from `match_characters_to_joined_slots`. Setting it afterwards left a resumed host with no controls and no camera
 - [x] `LOD-2` Loading despawns every entity and respawns them in entity ID order, which also cancels queued actions and paths
 - [x] `LOD-3` Saves older than `SAVE_VERSION` are refused with a warning
 - [x] `LOD-4` Only the host loads
