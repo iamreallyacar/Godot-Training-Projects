@@ -16,6 +16,7 @@
 # Home Settlement
 
 - `HOM-1` The starting settlement is the default home settlement
+- `HOM-3` A new game starts with the player in their own settlement
 - `HOM-2` Party members, slaves and pets count as NPCs of the home settlement (see [[Features/Characters#Companion Defeat]])
 
 Defeated players wake up at their home settlement (see [[Features/Characters#Player Defeat]]).

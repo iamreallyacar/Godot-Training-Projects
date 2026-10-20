@@ -90,7 +90,6 @@ Undecided design questions, grouped by category and heading like the `Features/`
 - Which keyboard shortcuts do you want: WASD, arrow keys, both? Is one key press one tile?
 - With only the left mouse button, how are context actions (talk, inspect, use, trade) reached: a default action per target, or a menu after clicking?
 - What does clicking an NPC, an enemy, an item or an object do: walk next to it, interact, attack?
-- Is there a way to travel to a far away spot you've already visited, like auto-travel?
 - Is the game keyboard and mouse only, or do you want controller or touch support one day?
 
 ## Combat
@@ -164,7 +163,6 @@ Undecided design questions, grouped by category and heading like the `Features/`
 
 ## Shared World
 
-- Can the party split up on the world map?
 - How does sleeping work in multiplayer: does time skip only when everyone sleeps, and what do players who are awake see? (The host sleeping autosaves, see `SAV-5`)
 - Do players share a settlement, inventory, money and storage, or does each have their own?
 - Main quest progress is shared by all players (see [[Features/Quests#Main Quests]]). Is side quest progress shared too?
@@ -412,11 +410,6 @@ Undecided design questions, grouped by category and heading like the `Features/`
 - Is there a clock or date display, a minimap or a quest tracker?
 - How are a party of up to 8 and other players shown: a party panel, HP bars over heads? Is there a hotkey for the settlement board?
 
-## World Map Screen
-
-- What does the world map look like: a grid of maps, a graph of locations, a drawn overworld? Does it show danger, type and ownership of each map?
-- Does picking a destination move instantly, or does the trip take time and have random events?
-
 # World
 
 ## Turn System
@@ -437,8 +430,6 @@ Undecided design questions, grouped by category and heading like the `Features/`
 
 ## Maps
 
-- How big is a map in tiles, and is the size the same everywhere?
-- Is the world a fixed set of maps or generated? How are maps connected?
 - Does danger scale with the player or is it fixed per place?
 - What does each type change: resources, enemies, buildable area, cultivation (SP (spirit) and element)? Which types can be settled, can oceans?
 - Do enemies respawn, and how often? Are they visible before the player gets close, or is there line of sight or fog of war?

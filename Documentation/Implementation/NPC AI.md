@@ -39,7 +39,7 @@ Placeholder AI: the NPC tries to walk one tile left, then right, alternating eve
 ## Exploration Team
 
 - [ ] `ROL-4` Up to 3 exploration teams of 8
-- [ ] `ROL-5` Teams appear on the world map outside the settlement, and entering their tile shows them wandering the map
+- [ ] `ROL-5` Teams move on the world map without loading maps, and spawn in the map centre when a player enters their tile
 - [ ] `ROL-6` Daily abstract work calculation, with rewards deposited when the team returns
 - [ ] `ROL-7` Teams return to base at the end of the week
 

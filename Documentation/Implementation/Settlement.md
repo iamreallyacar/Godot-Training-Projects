@@ -18,6 +18,7 @@ Not started.
 # Home Settlement
 
 - [ ] `HOM-1` The starting settlement is the default home
+- [ ] `HOM-3` A new game starts in the player's settlement
 - [ ] `HOM-2` Party members, slaves and pets belong to the home settlement's NPCs
 
 # Settlement Attributes

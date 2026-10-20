@@ -37,7 +37,7 @@ A recruited NPC can be given one role.
 ## Exploration Team
 
 - `ROL-4` Up to 3 exploration teams of 8
-- `ROL-5` Exploration teams appear on the world map outside the settlement; entering their tile shows them wandering the map
+- `ROL-5` Exploration teams stand and move around on the world map outside the settlement. They never load a map; their work is calculated abstractly. If a player enters the tile a team is on, the team appears in the centre of that map
 - `ROL-6` Work is calculated abstractly each day and rewards are deposited upon return
 - `ROL-7` Teams automatically return to base at the end of the week (see [[Features/World#Weekly Cycle]])
 
