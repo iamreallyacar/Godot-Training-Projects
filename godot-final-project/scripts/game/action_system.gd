@@ -3,8 +3,8 @@ class_name ActionSystem
 
 # Runs the turn cycle: takes players' actions, lets ready characters act in turn, and paces the steps
 
-# Emitted when a player's action is accepted, so the game knows something changed
-signal action_accepted
+# Emitted after every step of the turn cycle, since each step changes positions, energy or the clock
+signal world_changed
 
 @export var world: World
 @export var turn_manager: TurnManager
@@ -50,7 +50,6 @@ func submit_action(slot: int, action: Action) -> void:
 	# Replace current actions with new actions
 	actor.clear_path()
 	pending_actions[slot] = action
-	action_accepted.emit()
 
 	# Start the synchronized turn cycle (if not already running)
 	_start_turn_cycle()
@@ -96,7 +95,9 @@ func _start_turn_cycle() -> void:
 	# Keep going until no player has anything to do and no NPC is ready
 	_end_stuck_player_actions()
 	while has_active_player_actions() or has_ready_npcs():
-		if _take_step():
+		var someone_acted: bool = _take_step()
+		world_changed.emit()
+		if someone_acted:
 			step_timer.start()
 			await step_timer.timeout
 			# The world was rebuilt during the pause, so this cycle belongs to a world that's gone

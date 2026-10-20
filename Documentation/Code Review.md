@@ -6,7 +6,7 @@ Already done well: host-side checks on every network input, explicitly numbered 
 
 # High Impact (before combat and enemy AI)
 
-- [ ] **Split `game_scene.gd` (1,065 lines).** It holds the entity registry, action pipeline, turn loop, pathfinding, ground items, save/load, leave flow, join/slot-pick flow and every network call. Combat, HP, AI, loot and the HUD would all land here by default
+- [x] **Split `game_scene.gd` (1,065 lines).** It holds the entity registry, action pipeline, turn loop, pathfinding, ground items, save/load, leave flow, join/slot-pick flow and every network call. Combat, HP, AI, loot and the HUD would all land here by default
 	- Split into child nodes, e.g. `World` (registry, spawn/despawn and their network calls), `ActionSystem`, `Grid` (A*), `JoinFlow`, `SessionFlow` (leaving and saving)
 	- Network calls still work, since each child sits at the same node path on every computer
 	- Decided plan:
@@ -35,7 +35,7 @@ Already done well: host-side checks on every network input, explicitly numbered 
 	- `save_game` modifies the dictionary passed in (adds timestamp fields)
 	- Files are overwritten directly; write to a `.tmp` file and rename, so a crash mid-write can't corrupt a save
 	- `get_save_time` reads and parses every whole save just to sort them on the title screen; store a small header or use the file's modified time
-	- `SAVE_VERSION` should live in `SaveManager`, not the Game Scene
+	- `SAVE_VERSION` should live in `SaveManager`, not the Game Scene (done)
 - [ ] **Stats are text-keyed dictionaries calculated only in `_ready`.** A typo like `"spped"` silently falls back to 100. Cultivation, equipment and buffs will need recalculation. Use constants or a `StatId` enum, and add a public `recalculate_stats()` (combat's `max_hp` needs it too)
 - [ ] **Updates go to players who haven't joined yet.** Spawn, despawn and move are sent to every peer, including clients still on the slot picker, who then rebuild the world on joining anyway. Send only to joined peers (overlaps with the Task List item about hiding other players' inventories)
 - [x] **The turn loop can resume after the world changes.** `_start_turn_cycle` awaits a SceneTree timer. If the host returns to title mid-step, the loop resumes on a freed scene; if the host loads a save, the loop keeps running on the new world. A counter that goes up on each world rebuild, checked after each pause, fixes both
@@ -47,7 +47,7 @@ Already done well: host-side checks on every network input, explicitly numbered 
 	- Slot states `"empty"`, `"free"`, `"taken"` are typed out separately in two files. Use an enum
 - [ ] **Entity kinds** are written in both `get_kind()` and `ENTITY_SCENES`, and `spawn_entity` puts every non-Character under `GroundItems`, so a third kind (furniture, projectiles) would land there. Let each entity say which container it belongs in
 - [ ] **Team rules** in `is_hostile_to` / `can_share_tile_with` are if-chains. The Relationships feature will want a team-to-team table
-- [ ] **Fragile node paths** like `$Window/MarginContainer/VBoxContainer/...` in the inventory window, save/load menu and pause menu, plus `$PauseMenu` reached directly from the Game Scene. Use `%UniqueName` everywhere. `PauseMenu` also has no `class_name`
+- [ ] **Fragile node paths** like `$Window/MarginContainer/VBoxContainer/...` in the inventory window, save/load menu and pause menu, plus `$PauseMenu` reached directly from the Game Scene (fixed: `Session` takes it as an export, and `PauseMenu` now has a `class_name`). Use `%UniqueName` everywhere
 - [ ] **Untyped variables** remain (`var file_name = ...`, `var save_data = ...`). Turn on the `untyped_declaration` warning in Project Settings → GDScript
 - [ ] **Settings** are read and written by hand per key. A single table of defaults used by both load and save makes each new setting one line
 - [ ] **Silent errors**: failed host/join attempts only `push_warning`, so the player sees nothing. Show them in the title screen's `message_dialog`

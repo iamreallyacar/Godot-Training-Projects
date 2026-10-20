@@ -1,4 +1,5 @@
 extends CanvasLayer
+class_name PauseMenu
 
 signal save_requested
 signal load_requested(file_name: String)

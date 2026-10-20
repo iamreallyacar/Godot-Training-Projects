@@ -1,6 +1,8 @@
 extends Node
 
 const SAVE_DIR: String = "user://saves/"
+# Save version. Increase when save format changes
+const SAVE_VERSION: int = 7
 
 # Save data waiting to be applied once the Game Scene loads
 var pending_save_data: Dictionary = {}
