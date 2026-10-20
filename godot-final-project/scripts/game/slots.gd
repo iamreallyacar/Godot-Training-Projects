@@ -22,7 +22,7 @@ const NEW_PLAYER_CHARACTER: Dictionary = {
 	],
 }
 
-@export var world: World
+@export var maps: Maps
 @export var world_clock: WorldClock
 @export var slot_picker: SlotPicker
 @export var character_creation: CharacterCreation
@@ -66,14 +66,12 @@ func add_new_character(slot: int, choices: Dictionary) -> void:
 func match_characters_to_joined_slots() -> void:
 	var joined_slots: Array[int] = Network.get_joined_slots()
 
-	# keys() returns a copy, so despawning inside the loop is safe
-	for slot in world.players.keys():
+	for slot in maps.get_players():
 		if slot not in joined_slots:
-			away_characters[slot] = world.players[slot].save()
-			world.despawn_entity(world.players[slot].entity_id)
+			away_characters[slot] = maps.despawn_player(slot)
 
 	for slot in joined_slots:
-		if not world.players.has(slot):
+		if maps.get_player(slot) == null:
 			_spawn_player_character(slot)
 
 	# Players still picking see which slots just changed
@@ -84,7 +82,7 @@ func match_characters_to_joined_slots() -> void:
 func _spawn_player_character(slot: int) -> void:
 	if not away_characters.has(slot):
 		add_new_character(slot, {})
-	world.spawn_entity(away_characters[slot])
+	maps.spawn_player(away_characters[slot])
 	away_characters.erase(slot)
 
 
@@ -92,12 +90,15 @@ func _spawn_player_character(slot: int) -> void:
 # Save & Load
 # ==============================================================================
 
-# Returns the slots' part of a save
+# Returns the slots' part of a save: every player character, in the world or away
 func save() -> Dictionary:
-	return {"away_characters": away_characters}
+	var characters: Dictionary = away_characters.duplicate()
+	for slot in maps.get_players():
+		characters[slot] = maps.save_player(maps.get_players()[slot])
+	return {"away_characters": characters}
 
 
-# Restores the characters waiting in their slots from a save (host only)
+# Restores every player character from a save, waiting in its slot until its player joins (host only)
 func load_data(data: Dictionary) -> void:
 	away_characters.clear()
 	if not multiplayer.is_server():
@@ -148,11 +149,9 @@ func _host_receive_slot_pick(slot, choices) -> void:
 		new_character_added.emit()
 	Network.register_player(peer_id, slot)
 
-	# Send the world first, so the character spawned next lands on top of it.
+	# Accept first; spawning the character then sends the player its map.
 	# Characters waiting in their slots stay on the host
-	var world_data: Dictionary = world.save()
-	world_data.merge(world_clock.save())
-	_client_receive_world.rpc_id(peer_id, world_data, slot)
+	_client_receive_pick_accepted.rpc_id(peer_id, slot, world_clock.save())
 	match_characters_to_joined_slots()
 
 
@@ -160,7 +159,7 @@ func _host_receive_slot_pick(slot, choices) -> void:
 func _check_slot_pick(slot, choices) -> String:
 	if not (slot is int and choices is Dictionary) or slot <= Network.HOST_SLOT or slot > Network.SLOT_COUNT:
 		return "That slot doesn't exist."
-	if world.players.has(slot):
+	if maps.get_player(slot) != null:
 		return "Someone else just picked that character."
 
 	var has_character: bool = away_characters.has(slot)
@@ -190,8 +189,9 @@ func _send_slot_lists() -> void:
 
 # Host: describes a slot for the slot picker
 func _describe_slot(slot: int) -> Dictionary:
-	if world.players.has(slot):
-		return {"slot": slot, "state": "taken", "label": _describe_character(world.players[slot].save())}
+	var character: Character = maps.get_player(slot)
+	if character:
+		return {"slot": slot, "state": "taken", "label": _describe_character(character.save())}
 	if away_characters.has(slot):
 		return {"slot": slot, "state": "free", "label": _describe_character(away_characters[slot])}
 	return {"slot": slot, "state": "empty", "label": ""}
@@ -234,15 +234,14 @@ func _client_receive_slots(slots: Array, message: String) -> void:
 			character_creation.close()
 
 
-# Client: the host accepted the pick, so replace the whole world with the host's copy
+# Client: the host accepted the pick. The map and the character arrive next
 @rpc("authority", "call_remote", "reliable")
-func _client_receive_world(world_data: Dictionary, slot: int) -> void:
+func _client_receive_pick_accepted(slot: int, clock_data: Dictionary) -> void:
 	# Set before the character arrives, so it gets this computer's controls
 	Network.local_slot = slot
 	slot_picker.close()
 	character_creation.close()
-	world.load_data(world_data)
-	world_clock.load_data(world_data)
+	world_clock.load_data(clock_data)
 
 
 # Client: connected to the host, so ask for the slots

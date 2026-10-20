@@ -2,14 +2,12 @@ extends Node2D
 class_name World
 
 # One map and everything on it: the tiles, ground items and characters.
-# Keeps every entity in step between the host and the clients
+# Keeps every entity in step between the host and the players on this map. Maps creates one per loaded map
 
 # Emitted after a character is added to the world, in spawn order
 signal character_spawned(character: Character)
 # Emitted just before a character is removed from the world
 signal character_removed(character: Character)
-# Emitted after every entity is removed, before the world is rebuilt (e.g. when loading a save)
-signal cleared
 
 # Scenes used to build entities at runtime
 const CHARACTER_SCENE: PackedScene = preload("res://scenes/characters/character.tscn")
@@ -54,15 +52,29 @@ var players: Dictionary[int, Character] = {}
 # ID for new entities
 var next_entity_id: int = 1
 
+# Which map this is. Also the node's name, so network calls reach the same World on every computer
+var map_id: String = ""
+# The scene the map's tiles come from
+var map_scene_path: String = ""
+# The map's tiles, from the map scene
+var tile_map: TileMapLayer
+
 var pathfinder: Pathfinder
 
-@onready var tile_map: TileMapLayer = $TileMapLayer
 @onready var ground_items_root: Node2D = $GroundItems
 @onready var characters_root: Node2D = $Characters
 
 
-# Called when the node enters the scene tree for the first time
-func _ready() -> void:
+# Builds the map's tiles. Called by Maps before the World enters the scene tree
+func setup(new_map_id: String, scene_path: String) -> void:
+	map_id = new_map_id
+	name = new_map_id
+	map_scene_path = scene_path
+
+	# The tiles go first, so they draw under ground items and characters
+	tile_map = load(scene_path).instantiate()
+	add_child(tile_map)
+	move_child(tile_map, 0)
 	pathfinder = Pathfinder.new(tile_map)
 
 
@@ -98,9 +110,9 @@ func spawn_entity(data: Dictionary, entity_id: int = -1) -> Entity:
 			character.inventory.changed.connect(_on_character_inventory_changed.bind(character))
 		character_spawned.emit(character)
 
-	# Tell every client to create the same entity
+	# Tell the players on this map to create the same entity
 	if multiplayer.is_server():
-		_client_spawn_entity.rpc(entity.save(), entity.entity_id)
+		_send_to_map_peers("_client_spawn_entity", [entity.save(), entity.entity_id])
 
 	return entity
 
@@ -121,9 +133,9 @@ func despawn_entity(entity_id: int) -> void:
 
 	entity.queue_free()
 
-	# Tell every client to remove it too
+	# Tell the players on this map to remove it too
 	if multiplayer.is_server():
-		_client_despawn_entity.rpc(entity_id)
+		_send_to_map_peers("_client_despawn_entity", [entity_id])
 
 
 # Removes every entity, so the world can be rebuilt
@@ -132,7 +144,6 @@ func clear() -> void:
 	for entity_id in entities.keys():
 		despawn_entity(entity_id)
 	next_entity_id = 1
-	cleared.emit()
 
 
 # Fills a new world with the starting entities
@@ -191,7 +202,7 @@ func is_tile_blocked_for(actor: Character, tile: Vector2i) -> bool:
 # Moves the actor one tile along its path, on every computer
 func step_along_path(actor: Character) -> void:
 	actor.continue_path()
-	_client_move_character.rpc(actor.entity_id, actor.grid_pos)
+	_send_to_map_peers("_client_move_character", [actor.entity_id, actor.grid_pos])
 
 
 # ==============================================================================
@@ -238,27 +249,31 @@ func drop_items_at(item_path: String, count: int, tile: Vector2i) -> void:
 # Host: changes a pile's count here and on every client
 func _set_ground_item_count(ground_item: GroundItem, new_count: int) -> void:
 	ground_item.set_count(new_count)
-	_client_set_ground_item_count.rpc(ground_item.entity_id, new_count)
+	_send_to_map_peers("_client_set_ground_item_count", [ground_item.entity_id, new_count])
 
 
 # ==============================================================================
 # Save & Load
 # ==============================================================================
 
-# Returns the world's part of a save
-func save() -> Dictionary:
+# Returns the map and everything on it. Saves leave out player characters, since Slots saves those
+func save(include_players: bool = true) -> Dictionary:
 	# Save every entity under its entity ID
 	var entity_data: Dictionary = {}
 	for entity_id in entities:
+		var character := entities[entity_id] as Character
+		if character and character.is_player and not include_players:
+			continue
 		entity_data[str(entity_id)] = entities[entity_id].save()
 
 	return {
+		"scene": map_scene_path,
 		"next_entity_id": next_entity_id,
 		"entities": entity_data,
 	}
 
 
-# Replaces the whole world with the one in a save
+# Replaces everything on the map with the saved entities. The tiles come from setup
 func load_data(data: Dictionary) -> void:
 	clear()
 
@@ -275,6 +290,14 @@ func load_data(data: Dictionary) -> void:
 # ==============================================================================
 # Network Sync
 # ==============================================================================
+
+# Host: calls a client method on every other computer whose player is on this map
+func _send_to_map_peers(method: String, args: Array) -> void:
+	for slot in players:
+		var peer_id: int = Network.get_peer_id(slot)
+		if peer_id != 0 and peer_id != multiplayer.get_unique_id():
+			callv("rpc_id", [peer_id, method] + args)
+
 
 # Host: sends a player's changed inventory to that player
 func _on_character_inventory_changed(character: Character) -> void:

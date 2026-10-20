@@ -6,7 +6,7 @@ class_name ActionSystem
 # Emitted after every step of the turn cycle, since each step changes positions, energy or the clock
 signal world_changed
 
-@export var world: World
+@export var maps: Maps
 @export var turn_manager: TurnManager
 
 # Each player's current action, by slot
@@ -18,17 +18,17 @@ var is_processing_turn: bool = false
 # Goes up every time the world is rebuilt, so a turn cycle paused in the old world knows to stop
 var _world_generation: int = 0
 
-# Pauses after each step so movement can be followed by eye. Its own child, so it stops with the game when paused
-# and is freed with it on Return to Title
+# Pauses after each step so movement can be followed by eye. Its own child, so it is freed with the scene on
+# Return to Title and a waiting cycle never resumes on a freed scene
 @onready var step_timer: Timer = $StepTimer
 
 
 # Called when the node enters the scene tree for the first time
 func _ready() -> void:
 	# Characters joining or leaving the world join or leave the turn order
-	world.character_spawned.connect(turn_manager.register_character)
-	world.character_removed.connect(_on_world_character_removed)
-	world.cleared.connect(_on_world_cleared)
+	maps.character_spawned.connect(turn_manager.register_character)
+	maps.character_removed.connect(_on_world_character_removed)
+	maps.cleared.connect(_on_world_cleared)
 
 
 # ==============================================================================
@@ -38,13 +38,13 @@ func _ready() -> void:
 # The single entry point for all player actions
 func submit_action(slot: int, action: Action) -> void:
 	# Get the character this player controls
-	var actor: Character = world.players.get(slot)
+	var actor: Character = maps.get_player(slot)
 	if actor == null:
 		push_warning("[Actions] No player in slot %d" % slot)
 		return
 
 	# Check action validity
-	if not action.is_valid(world, actor):
+	if not action.is_valid(maps.world_of(actor), actor):
 		return
 
 	# Replace current actions with new actions
@@ -113,8 +113,8 @@ func _start_turn_cycle() -> void:
 func _end_stuck_player_actions() -> void:
 	# keys() returns a copy, so erasing inside the loop is safe
 	for slot in pending_actions.keys():
-		var actor: Character = world.players[slot]
-		if not pending_actions[slot].can_progress(world, actor):
+		var actor: Character = maps.get_player(slot)
+		if not pending_actions[slot].can_progress(maps.world_of(actor), actor):
 			pending_actions.erase(slot)
 			actor.clear_path()
 
@@ -143,7 +143,7 @@ func _take_step() -> bool:
 	# 3. Player Turn
 	if actor.is_player:
 		# Perform one step of the action, then remove it once it's finished
-		if pending_actions[actor.slot].perform(world, actor):
+		if pending_actions[actor.slot].perform(maps.world_of(actor), actor):
 			pending_actions.erase(actor.slot)
 		return true
 
@@ -151,6 +151,7 @@ func _take_step() -> bool:
 	actor.clear_path()
 	var action: Action = actor.controller.choose_action() if actor.controller else null
 	# An action that can't happen right now becomes a wait, so the NPC still decides how its turn is spent
+	var world: World = maps.world_of(actor)
 	if action == null or not action.is_valid(world, actor):
 		action = WaitAction.new()
 	action.perform(world, actor)
@@ -177,7 +178,7 @@ func has_active_player_actions() -> bool:
 		return true
 
 	# Check if any player still has remaining path tiles to complete
-	for character in world.players.values():
+	for character in maps.get_players().values():
 		if character.has_path():
 			return true
 

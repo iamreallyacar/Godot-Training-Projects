@@ -2,12 +2,12 @@ extends Node2D
 class_name GameScene
 
 # Wires the Game Scene's parts together, gives this computer's player their controls and camera, then starts the session.
-# Everything else lives in the child nodes: World, ActionSystem, Slots and Session
+# Everything else lives in the child nodes: Maps, ActionSystem, Slots and Session
 
 # Scene used to give this computer's player their controls
 const PLAYER_CONTROLLER_SCENE: PackedScene = preload("res://scenes/characters/controllers/player_controller.tscn")
 
-@onready var world: World = $World
+@onready var maps: Maps = $Maps
 @onready var action_system: ActionSystem = $ActionSystem
 @onready var slots: Slots = $Slots
 @onready var session: Session = $Session
@@ -22,7 +22,7 @@ const PLAYER_CONTROLLER_SCENE: PackedScene = preload("res://scenes/characters/co
 # Called when the node enters the scene tree for the first time, after all of its children
 func _ready() -> void:
 	# Characters joining the world get their controls or NPC AI
-	world.character_spawned.connect(_on_world_character_spawned)
+	maps.character_spawned.connect(_on_world_character_spawned)
 
 	# The world clock follows every tick the turn system advances
 	turn_manager.tick_advanced.connect(world_clock.advance_tick)
@@ -48,7 +48,7 @@ func _on_world_character_spawned(character: Character) -> void:
 func _add_local_player_controls(character: Character) -> void:
 	# Input turns into actions for this character
 	var controller: PlayerController = PLAYER_CONTROLLER_SCENE.instantiate()
-	controller.tile_map = world.tile_map
+	controller.tile_map = maps.world_of(character).tile_map
 	controller.action_requested.connect(action_system.request_local_action)
 	character.set_controller(controller)
 

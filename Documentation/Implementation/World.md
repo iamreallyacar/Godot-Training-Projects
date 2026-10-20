@@ -9,7 +9,7 @@ Files: `scripts/game/turn_manager.gd`, `scripts/game/action_system.gd`, `scripts
 - [x] `TRN-3` Ready characters act players first, then NPCs, then by registration order
 - [x] `TRN-4` A player with no action uses up their energy without doing anything
 	- Notes: idle players only use up their energy when they are the only ones ready, which only happens when time has to pass for another player's action. A ready NPC goes first instead, so it can never make an idle player lose their turn, and a single player who is away never lets time pass
-- [x] `TRN-5` `ActionSystem/StepTimer` (0.1 s, set in the Inspector) pauses after each step so movement can be followed by eye. The timer stops while the game is paused
+- [x] `TRN-5` `ActionSystem/StepTimer` (0.1 s, set in the Inspector) pauses after each step so movement can be followed by eye
 - [x] `TRN-6` Speed sets energy gain, so each character's turns per clock hour follow from it (see [[Implementation/World#World Clock]])
 - [x] `TRN-7` New characters start with full energy and can act right away
 - [x] `TRN-8` NPCs that become ready as the player finishes still act before time stops
@@ -42,7 +42,10 @@ Player 1 has Speed 100. Player 2 and NPC 1 have Speed 200.
 
 - [x] `CLK-1` `WorldClock` (a node in `GameScene`) counts every tick the `TurnManager` advances. It gains energy as if it had Speed 100, so a clock turn is every 100 ticks. One hour passes every 100 clock turns (a day is 2,400 clock turns)
 - [x] `CLK-2` A Speed 100 character gets 100 turns per hour; a Speed 200 character gets 200
-- [ ] `CLK-3` The clock runs across all maps as long as any player is acting (there is one map for now, so one clock)
+- [ ] `CLK-3` The clock runs as long as any player is acting (there is one map for now, so one clock)
+- [x] `CLK-5` Only maps with a player on them tick
+	- Notes: a map is unloaded into saved data when its last player leaves, so frozen maps are simply not in the turn order. No per-map clock is needed
+- [ ] `CLK-6` Catch-up ticks for maps that were frozen
 - [x] `CLK-4` Stuck player actions are dropped before ticks advance, and a blocked step never lets time pass
 - Notes:
   - `WorldClock` owns `total_ticks`, which is what a save stores. Everything else (clock turns, hour, day) is worked out from it. It emits `clock_turn_passed`, `hour_passed` and `day_passed`. Loading a save sets the time without emitting anything
@@ -55,15 +58,45 @@ Player 1 has Speed 100. Player 2 and NPC 1 have Speed 200.
 - [ ] `WKC-3` Humiliation drops by 1 every week
 - [ ] `WKC-4` Wild and random maps not owned by players or established towns reset completely
 - [ ] `WKC-5` Temporary hostility from attacking a Friendly NPC may reset
+- [ ] `WKC-7` Delay a due reset until the last player leaves the map
 - [ ] `WKC-6` Companion respawn timers run for 7 days from death, independent of the week reset
 
 # Maps
 
-- [x] `MAP-1, MAP-2` A square 10 x 10 `TileMapLayer` of 48 x 48 placeholder tiles, stored in the scene
+- [x] `MAP-1, MAP-2` A square 50 x 50 `TileMapLayer` of 48 x 48 placeholder tiles, in its own map scene
 - [ ] `MAP-3` Map danger
 - [ ] `MAP-4` Map type
-- [ ] More than one map, and a way to switch between them
+- [x] More than one map loaded at once: `Maps` holds one `World` per loaded map
+	- Notes: a `World` is named after its map ID, so its network calls reach the same node on every computer. Each `World` sends updates only to players on its map, and a client only ever has its own player's map
+	- Notes: player characters are saved by `Slots` with the map they are on, never inside map data, so loading a save can put them back without loading every map
+- [ ] A way to switch between maps
 - [ ] A map as data instead of a hand-painted scene
+- [ ] `MAP-5` Random maps are 50 x 50
+- [ ] `MAP-6` NPC settlement sizes from 50 x 50 to 100 x 100
+- [ ] `MAP-7` Player settlement grows from 50 x 50 up to 100 x 100
+- [ ] `MAP-8` Shared fog of war on generated maps
+	- Notes: low priority, the user wants it pushed far back
+
+# World Map
+
+- [ ] `WLM-1` A hand-made world map of tiles, each tied to a map type
+- [ ] `WLM-2` Walking off any map edge places the player on that map's world-map tile
+- [ ] `WLM-3` A world-map step costs 25 of the mover's own turns
+- [ ] `WLM-4` Entering a tile generates its random map on first entry and keeps it until the weekly reset
+- [ ] `WLM-5` Party members move onto, around and off the world map with their leader
+- [ ] `WLM-6` Each player leads a separate party
+- [ ] `WLM-8` Entry edge matches the direction of approach
+- [ ] `WLM-9` All world-map tiles are walkable
+- [ ] `WLM-10` 200 x 200 world map
+- [ ] `WLM-11` Leaving a map is never blocked, including mid-fight
+- [ ] `WLM-12` Tile info: type, owner or settlement name, danger
+- [ ] `WLM-13` No fog of war on the world map
+- [ ] `WLM-14` Re-entering without moving uses the edge the player left by
+- [ ] `WLM-15` Hostiles stay behind when the player leaves
+- [ ] `WLM-16` Party members are always moved with their leader
+- [ ] `WLM-17` The world map ticks while a player is on it
+- [ ] `WLM-18` One shared map per world-map tile
+- [ ] `WLM-7` Auto-travel
 
 # Dungeons
 

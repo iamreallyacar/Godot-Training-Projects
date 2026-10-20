@@ -3,7 +3,7 @@ class_name Session
 
 # This computer's time in the Game Scene: starting it, saving, loading and leaving
 
-@export var world: World
+@export var maps: Maps
 @export var world_clock: WorldClock
 @export var slots: Slots
 @export var action_system: ActionSystem
@@ -71,7 +71,7 @@ func _start_as_host() -> void:
 			SaveManager.current_save_file = ""
 
 	if not is_loaded:
-		world.spawn_starting_entities()
+		maps.start_new()
 
 		# A new game's host character was made in Character Creation on the title screen
 		if not SaveManager.pending_host_character.is_empty():
@@ -104,7 +104,7 @@ func _mark_unsaved_changes() -> void:
 func _build_save_data() -> Dictionary:
 	# Each part saves its own section
 	var save_data: Dictionary = {"version": SaveManager.SAVE_VERSION}
-	save_data.merge(world.save())
+	save_data.merge(maps.save())
 	save_data.merge(world_clock.save())
 	save_data.merge(slots.save())
 	return save_data
@@ -117,7 +117,7 @@ func _apply_save_data(save_data: Dictionary) -> bool:
 		push_warning("[Save] Save file uses an old format and can't be loaded")
 		return false
 
-	world.load_data(save_data)
+	maps.load_data(save_data)
 	world_clock.load_data(save_data)
 	slots.load_data(save_data)
 	return true
