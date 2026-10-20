@@ -1,6 +1,8 @@
 extends CanvasLayer
 class_name PauseMenu
 
+# The in-game menu: resume, save, load, return to title and quit. It only emits signals; the Session acts on them
+
 signal save_requested
 signal load_requested(file_name: String)
 signal return_to_title_requested
@@ -60,22 +62,22 @@ func _on_load_button_pressed() -> void:
 	save_load_menu.open()
 
 
-# Requests save from Game Scene
+# Asks the Session to save the game
 func _on_save_button_pressed() -> void:
 	save_requested.emit()
 
 
-# Asks the Game Scene to leave the game
+# Asks the Session to return to the title screen
 func _on_title_button_pressed() -> void:
 	return_to_title_requested.emit()
 
 
-# Asks the Game Scene to quit, so it can check for unsaved changes first
+# Asks the Session to quit, so it can check for unsaved changes first
 func _on_quit_button_pressed() -> void:
 	quit_requested.emit()
 
 
-# Requests load of the selected file from Game Scene
+# Asks the Session to load the selected save file
 func _on_save_load_menu_save_file_selected(file_name: String) -> void:
 	_close_save_load_menu()
 	load_requested.emit(file_name)

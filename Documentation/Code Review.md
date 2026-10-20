@@ -1,6 +1,6 @@
 # Code Review
 
-Review of `godot-final-project` (as of commit `ed03692`, 2026-10-20), focused on good coding practice and on keeping the code easy to extend as more features are added. Ordered by how much each item blocks upcoming work in [[Task List]].
+Review of `godot-final-project` (as of commit `2060f1f`, 2026-10-20), focused on good coding practice and on keeping the code easy to extend as more features are added. Ordered by how much each item blocks upcoming work in [[Task List]].
 
 Already done well: host-side checks on every network input, explicitly numbered `Team` enum values, typed dictionaries, and one `spawn_entity` path for saved and starting entities.
 
@@ -20,7 +20,7 @@ Already done well: host-side checks on every network input, explicitly numbered 
 	- Actions still travel over the network as dictionaries, but each action's logic lives in one file
 - [x] **NPC actions skip validation.** `_take_step` calls `_perform_action(actor, npc_controller.choose_action())` without `_is_action_valid`. Harmless now, but once enemies attack or drop items they could do things a player can't. Send players and NPCs through the same check
 - [x] **Controllers aren't consistent.** The game finds the NPC controller by node name `"NPCController"` and pulls an action from it, while `PlayerController` pushes actions through a signal. A shared `CharacterController` base, with the character holding a typed reference to it, lets hostile/friendly/pet AI be added without touching the turn loop
-- [ ] **Pathfinding ignores terrain and scales poorly.** `_refresh_astar_obstacles` clears the whole A* region and re-marks every character on every path lookup. The grid comes from `get_used_rect()` once and no tile is ever solid
+- [ ] **Pathfinding ignores terrain and scales poorly.** `Pathfinder.find_path` clears the whole A* region and re-marks every character on every path lookup. The grid comes from `get_used_rect()` once and no tile is ever solid
 	- For walls (Task List: map obstacles), keep two layers: static walls read from tile data and built once per map, and character positions updated as characters move
 
 # Medium Impact (saves and data)
@@ -51,11 +51,11 @@ Already done well: host-side checks on every network input, explicitly numbered 
 - [ ] **Untyped variables** remain (`var file_name = ...`, `var save_data = ...`). Turn on the `untyped_declaration` warning in Project Settings → GDScript
 - [ ] **Settings** are read and written by hand per key. A single table of defaults used by both load and save makes each new setting one line
 - [ ] **Silent errors**: failed host/join attempts only `push_warning`, so the player sees nothing. Show them in the title screen's `message_dialog`
-- [ ] **Unchecked `load()` calls** in `_describe_character` and `Character.load_data`. An empty or bad path logs errors or assigns the wrong type
+- [ ] **Unchecked `load()` calls** in `Slots._describe_character` and `Character.load_data`. An empty or bad path logs errors or assigns the wrong type
 - [ ] **No tests.** `Inventory`, `TurnManager` and action validation are pure logic and easy to unit test with GUT or gdUnit4. Worth setting up before combat makes turn order matter more
 
 # Suggested Order
 
-1. Split `game_scene.gd`, the `Action` class, and the shared controller base as one refactor, before combat
+1. ~~Split `game_scene.gd`, the `Action` class, and the shared controller base as one refactor, before combat~~ (done)
 2. Stable resource IDs and save upgrade steps, before the save format changes again for HP
 3. The rest as they come up

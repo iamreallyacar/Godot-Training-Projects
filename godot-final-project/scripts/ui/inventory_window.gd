@@ -1,7 +1,7 @@
 extends CanvasLayer
 class_name InventoryWindow
 
-# Asks the Game Scene to drop items from a slot. The window never changes the inventory itself
+# Asks the ActionSystem to drop items from a slot. The window never changes the inventory itself
 signal drop_requested(slot_index: int, count: int)
 
 const SLOT_SCENE: PackedScene = preload("res://scenes/ui/inventory_slot.tscn")

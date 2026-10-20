@@ -1,5 +1,7 @@
 extends Control
 
+# The first screen: new game, resume, load, join a host, quit. Hands saves and the host character to the Game Scene
+
 @onready var center_container: CenterContainer = $CenterContainer
 @onready var save_load_menu: SaveLoadMenu = $SaveLoadMenu
 @onready var resume_button: Button = $CenterContainer/ButtonGroup/ResumeButton

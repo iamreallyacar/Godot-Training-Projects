@@ -4,7 +4,7 @@ class_name Entity
 @export var tile_map: TileMapLayer
 @export var grid_pos: Vector2i = Vector2i(0, 0)
 
-# Unique number for this entity in the current world, assigned by the Game Scene
+# Unique number for this entity in the current world, assigned by the World
 var entity_id: int = -1
 
 
