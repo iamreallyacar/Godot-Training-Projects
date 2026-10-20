@@ -18,7 +18,7 @@ Files: `scenes/characters/character.tscn`, `scripts/characters/character.gd`, `s
 
 - `Character` extends `Entity`, the base for anything on the map (`entity_id`, `grid_pos`, shared `save` and `load_data`)
 - `entity_id` identifies a thing in the world and is never reused; `slot` is the player character slot a character fills, and is 0 for NPCs. They are separate because a node reference can't be saved or sent over the network, and a slot must outlive a connection (see [[Implementation/Multiplayer#Character Slots]])
-- The Game Scene keeps the lookup tables (`entities`, `players`). `spawn_entity` and `despawn_entity` are the only way in and out, so the tables never go stale. Only characters go into `players` and the turn order
+- `World` keeps the lookup tables (`entities`, `players`). `spawn_entity` and `despawn_entity` are the only way in and out, so the tables never go stale. Only characters go into `players` and the turn order
 
 ### Saving
 

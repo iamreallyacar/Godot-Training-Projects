@@ -17,23 +17,23 @@ func get_type() -> String:
 
 
 # Rejects moves that can't take a single step right now (own tile, blocked, map edge)
-func is_valid(game: GameScene, actor: Character) -> bool:
-	return game.find_path(actor, destination).size() >= 2
+func is_valid(world: World, actor: Character) -> bool:
+	return world.find_path(actor, destination).size() >= 2
 
 
-func can_progress(game: GameScene, actor: Character) -> bool:
+func can_progress(world: World, actor: Character) -> bool:
 	# The current path is still usable
-	if actor.has_path() and not game.is_tile_blocked_for(actor, actor.path[0]):
+	if actor.has_path() and not world.is_tile_blocked_for(actor, actor.path[0]):
 		return true
 
 	# Otherwise, check whether a new path could take at least one step
-	return is_valid(game, actor)
+	return is_valid(world, actor)
 
 
-func perform(game: GameScene, actor: Character) -> bool:
+func perform(world: World, actor: Character) -> bool:
 	# Calculate a path if there is none yet, or if the next tile has become blocked
-	if not actor.has_path() or game.is_tile_blocked_for(actor, actor.path[0]):
-		actor.set_path(game.find_path(actor, destination))
+	if not actor.has_path() or world.is_tile_blocked_for(actor, actor.path[0]):
+		actor.set_path(world.find_path(actor, destination))
 
 	# No tiles left to walk: the actor has arrived, or is as close as it can get
 	if not actor.has_path():
@@ -41,11 +41,11 @@ func perform(game: GameScene, actor: Character) -> bool:
 
 	# Consume energy and step one tile, on every computer
 	actor.consume_energy()
-	game.step_along_path(actor)
+	world.step_along_path(actor)
 
 	# Players pick up whatever is on the tile they stepped onto, as part of the step
 	if actor.is_player:
-		game.pick_up_items_at(actor, actor.grid_pos)
+		world.pick_up_items_at(actor, actor.grid_pos)
 
 	# The move is finished once the whole path has been walked
 	return not actor.has_path()

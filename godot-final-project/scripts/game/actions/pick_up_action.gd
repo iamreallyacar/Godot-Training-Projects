@@ -11,7 +11,7 @@ func get_type() -> String:
 	return TYPE
 
 
-func perform(game: GameScene, actor: Character) -> bool:
+func perform(world: World, actor: Character) -> bool:
 	actor.consume_energy()
-	game.pick_up_items_at(actor, actor.grid_pos)
+	world.pick_up_items_at(actor, actor.grid_pos)
 	return true

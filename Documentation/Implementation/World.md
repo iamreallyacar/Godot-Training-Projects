@@ -1,6 +1,6 @@
 > Player-facing requirements: [[Features/World]]
 
-Files: `scripts/game/turn_manager.gd`, `scripts/game/world_clock.gd`, `scripts/game/game_scene.gd`, `scenes/game/game_scene.tscn`
+Files: `scripts/game/turn_manager.gd`, `scripts/game/world_clock.gd`, `scripts/game/world/world.gd`, `scripts/game/game_scene.gd`, `scenes/game/game_scene.tscn`
 
 # Turn System
 
@@ -32,7 +32,8 @@ Player 1 has Speed 100. Player 2 and NPC 1 have Speed 200.
 
 ### Game Scene
 
-- The tree order of `GameScene`'s containers is draw order: `GroundItems` before `Characters`
+- `World` is a Node2D holding one map and everything on it (`TileMapLayer`, `GroundItems`, `Characters`), so a second map later can be a second `World`. The tree order of its containers is draw order: `GroundItems` before `Characters`
+- `GameScene` is being split into child nodes (see [[Code Review]]). Each part only uses the parts below it and reports upward with signals: `World` emits `character_spawned` / `character_removed`, and `GameScene` adds the character to the turn order and gives it controls
 - Every entity is spawned from data; a new world is built from `STARTING_ENTITIES` and each new player gets `NEW_PLAYER_CHARACTER` (see [[Implementation/Characters#Identity]])
 - [ ] Move the starting entities out of code and into data
 

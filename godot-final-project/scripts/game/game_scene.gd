@@ -6,42 +6,8 @@ const SAVE_VERSION: int = 7
 # Seconds to pause after each step, so movement can be followed by eye
 const STEP_DELAY: float = 0.1
 
-# Scenes used to build entities at runtime
-const CHARACTER_SCENE: PackedScene = preload("res://scenes/characters/character.tscn")
+# Scene used to give this computer's player their controls
 const PLAYER_CONTROLLER_SCENE: PackedScene = preload("res://scenes/characters/controllers/player_controller.tscn")
-const GROUND_ITEM_SCENE: PackedScene = preload("res://scenes/items/ground_item.tscn")
-
-# The scene to build for each kind of entity
-const ENTITY_SCENES: Dictionary = {
-	"character": CHARACTER_SCENE,
-	"ground_item": GROUND_ITEM_SCENE,
-}
-
-# The entities a new world starts with, written like saved entity data
-const STARTING_ENTITIES: Array[Dictionary] = [
-	{
-		"kind": "character",
-		"species": "res://data/species/placeholder_species.tres",
-		"class": "res://data/classes/placeholder_class.tres",
-		"team": Character.Team.HOSTILE,
-		"grid_x": 5,
-		"grid_y": 5,
-	},
-	{
-		"kind": "ground_item",
-		"item": "res://data/items/wood.tres",
-		"count": 5,
-		"grid_x": 3,
-		"grid_y": 2,
-	},
-	{
-		"kind": "ground_item",
-		"item": "res://data/items/sword.tres",
-		"count": 1,
-		"grid_x": 2,
-		"grid_y": 4,
-	},
-]
 
 # A new player character, before Character Creation's choices are added
 const NEW_PLAYER_CHARACTER: Dictionary = {
@@ -58,18 +24,8 @@ const NEW_PLAYER_CHARACTER: Dictionary = {
 	],
 }
 
-# Pathfinding grid matching the tile map
-var astar: AStarGrid2D
-
-# Every entity in the world
-var entities: Dictionary[int, Entity] = {}
-# Player characters in the world, by slot
-var players: Dictionary[int, Character] = {}
-
 # Saved characters of slots nobody is playing right now, by slot, until someone picks them (host only)
 var away_characters: Dictionary[int, Dictionary] = {}
-# ID for new entities
-var next_entity_id: int = 1
 # Each player's current action, by slot
 var pending_actions: Dictionary[int, Action] = {}
 
@@ -84,11 +40,9 @@ var has_unsaved_changes: bool = false
 # What to do once the host confirms leaving in the Leave Dialog
 var _pending_leave: Callable
 
-@onready var tile_map: TileMapLayer = $TileMapLayer
+@onready var world: World = $World
 @onready var turn_manager: TurnManager = $TurnManager
 @onready var world_clock: WorldClock = $WorldClock
-@onready var ground_items_root: Node2D = $GroundItems
-@onready var characters_root: Node2D = $Characters
 @onready var inventory_window: InventoryWindow = $InventoryWindow
 @onready var slot_picker: SlotPicker = $JoinMenu/SlotPicker
 @onready var character_creation: CharacterCreation = $JoinMenu/CharacterCreation
@@ -103,8 +57,9 @@ func _ready() -> void:
 	# Closing the window asks first, like Quit does
 	get_tree().set_auto_accept_quit(false)
 
-	# Set up pathfinding grid
-	_setup_astar()
+	# Characters joining or leaving the world join or leave the turn order
+	world.character_spawned.connect(_on_world_character_spawned)
+	world.character_removed.connect(_on_world_character_removed)
 
 	# The world clock follows every tick the turn system advances
 	turn_manager.tick_advanced.connect(world_clock.advance_tick)
@@ -131,7 +86,7 @@ func _start_as_host() -> void:
 			SaveManager.current_save_file = ""
 
 	if not is_loaded:
-		_spawn_starting_entities()
+		world.spawn_starting_entities()
 
 		# A new game's host character was made in Character Creation on the title screen
 		if not SaveManager.pending_host_character.is_empty():
@@ -168,77 +123,33 @@ func _notification(what: int) -> void:
 		_request_leave("Quit", _quit_game)
 
 
-# Initializes the A* 2D pathfinding grid matching the tile map bounds
-func _setup_astar() -> void:
-	# Create a new pathfinding grid instance
-	astar = AStarGrid2D.new()
-
-	# Configure bounds and region based on used tile map cells
-	var bounds: Rect2i = tile_map.get_used_rect()
-	astar.region = bounds
-
-	# Restrict movement to 4 orthogonal directions (can be expanded to 8 in the future)
-	astar.diagonal_mode = AStarGrid2D.DIAGONAL_MODE_NEVER
-
-	# Finalize and build grid structures
-	astar.update()
-
-
 # ==============================================================================
-# Entity Registry & Spawning
+# Characters
 # ==============================================================================
 
-# Creates an entity from its data and adds it to the world
-func spawn_entity(data: Dictionary, entity_id: int = -1) -> Entity:
-	# Pick the scene for this kind of entity
-	var kind: String = str(data.get("kind", ""))
-	if not ENTITY_SCENES.has(kind):
-		push_warning("[Entities] Unknown kind: %s" % kind)
-		return null
+# A character joined the world: it joins the turn order and gets its controls or NPC AI
+func _on_world_character_spawned(character: Character) -> void:
+	turn_manager.register_character(character)
 
-	# Build the entity from its data before it enters the scene tree
-	var entity: Entity = ENTITY_SCENES[kind].instantiate()
-	entity.tile_map = tile_map
-	entity.entity_id = entity_id
-	entity.load_data(data)
-
-	# Items go in their own container so they draw under characters
-	var character := entity as Character
-	if character:
-		characters_root.add_child(character)
-	else:
-		ground_items_root.add_child(entity)
-	_register_entity(entity)
-
-	# Characters also need someone (or something) to control them
-	if character:
-		_set_up_character(character)
-
-	# Tell every client to create the same entity
-	if multiplayer.is_server():
-		_client_spawn_entity.rpc(entity.save(), entity.entity_id)
-
-	return entity
-
-
-# Gives a character its controls or NPC AI, and syncs its inventory (host only)
-func _set_up_character(character: Character) -> void:
 	# Decide who controls it from this computer: this person, the NPC AI (host only), or nobody
 	if character.is_player and character.slot == Network.local_slot:
 		_add_local_player_controls(character)
 	elif not character.is_player and multiplayer.is_server():
 		character.set_controller(NPCController.new())
 
-	# Send inventory changes to the player who owns it
-	if multiplayer.is_server():
-		character.inventory.changed.connect(_on_character_inventory_changed.bind(character))
+
+# A character is leaving the world: forget its turn and its queued action
+func _on_world_character_removed(character: Character) -> void:
+	if character.is_player:
+		pending_actions.erase(character.slot)
+	turn_manager.unregister_character(character)
 
 
 # Lets the person at this computer control the character, and follows it with the camera
 func _add_local_player_controls(character: Character) -> void:
 	# Input turns into actions for this character
 	var controller: PlayerController = PLAYER_CONTROLLER_SCENE.instantiate()
-	controller.tile_map = tile_map
+	controller.tile_map = world.tile_map
 	controller.action_requested.connect(_on_player_controller_action_requested)
 	character.set_controller(controller)
 
@@ -251,35 +162,13 @@ func _add_local_player_controls(character: Character) -> void:
 	camera.make_current()
 
 
-# Removes an entity from the world and from every lookup table
-func despawn_entity(entity_id: int) -> void:
-	var entity: Entity = entities.get(entity_id)
-	if entity == null:
-		return
-
-	# Forget it everywhere before freeing it, so nothing holds a broken reference
-	entities.erase(entity_id)
-	var character := entity as Character
-	if character:
-		if character.is_player:
-			players.erase(character.slot)
-			pending_actions.erase(character.slot)
-		turn_manager.unregister_character(character)
-
-	entity.queue_free()
-
-	# Tell every client to remove it too
-	if multiplayer.is_server():
-		_client_despawn_entity.rpc(entity_id)
-
-
 # Spawns a slot's character from where it waited, or a default one if the slot is empty
 func _spawn_player_character(slot: int) -> void:
 	var data: Dictionary = away_characters.get(slot, {})
 	away_characters.erase(slot)
 	if data.is_empty():
 		data = _build_new_character(slot, {})
-	spawn_entity(data)
+	world.spawn_entity(data)
 
 
 # Builds a new player character from Character Creation's choices. Anything not chosen uses the defaults
@@ -295,41 +184,17 @@ func _match_characters_to_joined_slots() -> void:
 	var joined_slots: Array[int] = Network.get_joined_slots()
 
 	# keys() returns a copy, so despawning inside the loop is safe
-	for slot in players.keys():
+	for slot in world.players.keys():
 		if slot not in joined_slots:
-			away_characters[slot] = players[slot].save()
-			despawn_entity(players[slot].entity_id)
+			away_characters[slot] = world.players[slot].save()
+			world.despawn_entity(world.players[slot].entity_id)
 
 	for slot in joined_slots:
-		if not players.has(slot):
+		if not world.players.has(slot):
 			_spawn_player_character(slot)
 
 	# Players still picking see which slots just changed
 	_send_slot_lists()
-
-
-# Fills a new world with the starting entities
-func _spawn_starting_entities() -> void:
-	for entity_data in STARTING_ENTITIES:
-		spawn_entity(entity_data)
-
-
-# Adds an entity to the lookup tables. Characters also join the players table and the turn order
-func _register_entity(entity: Entity) -> void:
-	# Assign a new ID if the entity doesn't have one
-	if entity.entity_id < 0:
-		entity.entity_id = next_entity_id
-
-	# Never hand out an ID that's already taken, including ones restored from a save
-	next_entity_id = max(next_entity_id, entity.entity_id + 1)
-	entities[entity.entity_id] = entity
-
-	# Only characters can be players and take turns
-	var character := entity as Character
-	if character:
-		if character.is_player:
-			players[character.slot] = character
-		turn_manager.register_character(character)
 
 
 # ==============================================================================
@@ -339,13 +204,13 @@ func _register_entity(entity: Entity) -> void:
 # The single entry point for all player actions
 func submit_action(slot: int, action: Action) -> void:
 	# Get the character this player controls
-	var actor: Character = players.get(slot)
+	var actor: Character = world.players.get(slot)
 	if actor == null:
 		push_warning("[Actions] No player in slot %d" % slot)
 		return
 
 	# Check action validity
-	if not action.is_valid(self, actor):
+	if not action.is_valid(world, actor):
 		return
 
 	# Replace current actions with new actions
@@ -391,8 +256,8 @@ func _take_paced_step() -> void:
 func _end_stuck_player_actions() -> void:
 	# keys() returns a copy, so erasing inside the loop is safe
 	for slot in pending_actions.keys():
-		var actor: Character = players[slot]
-		if not pending_actions[slot].can_progress(self, actor):
+		var actor: Character = world.players[slot]
+		if not pending_actions[slot].can_progress(world, actor):
 			pending_actions.erase(slot)
 			actor.clear_path()
 
@@ -421,7 +286,7 @@ func _take_step() -> bool:
 	# 3. Player Turn
 	if actor.is_player:
 		# Perform one step of the action, then remove it once it's finished
-		if pending_actions[actor.slot].perform(self, actor):
+		if pending_actions[actor.slot].perform(world, actor):
 			pending_actions.erase(actor.slot)
 		return true
 
@@ -429,20 +294,14 @@ func _take_step() -> bool:
 	actor.clear_path()
 	var action: Action = actor.controller.choose_action() if actor.controller else null
 	# An action that can't happen right now becomes a wait, so the NPC still decides how its turn is spent
-	if action == null or not action.is_valid(self, actor):
+	if action == null or not action.is_valid(world, actor):
 		action = WaitAction.new()
-	action.perform(self, actor)
+	action.perform(world, actor)
 
 	# An NPC's turn always ends, even if its action finished without using energy
 	if actor.can_act():
 		actor.consume_energy()
 	return true
-
-
-# Moves the actor one tile along its path, on every computer
-func step_along_path(actor: Character) -> void:
-	actor.continue_path()
-	_client_move_character.rpc(actor.entity_id, actor.grid_pos)
 
 
 # Returns true if any NPC currently has enough energy to act
@@ -461,93 +320,11 @@ func has_active_player_actions() -> bool:
 		return true
 
 	# Check if any player still has remaining path tiles to complete
-	for character in players.values():
+	for character in world.players.values():
 		if character.has_path():
 			return true
 
 	return false
-
-
-# ==============================================================================
-# Pathfinding & Collision Checks
-# ==============================================================================
-
-# Returns the path from the actor towards the destination, ending as close as it can get
-func find_path(actor: Character, destination: Vector2i) -> Array[Vector2i]:
-	_refresh_astar_obstacles(actor)
-	# true = if the destination can't be reached, path to the closest reachable tile instead
-	return astar.get_id_path(actor.grid_pos, _clamp_to_map(destination), true)
-
-# Marks hostile characters as solid obstacles in AStar relative to the moving actor
-func _refresh_astar_obstacles(for_actor: Character) -> void:
-	# 1. Reset all points on the grid to passable
-	astar.fill_solid_region(astar.region, false)
-
-	# 2. Mark characters that for_actor cannot share a tile with as solid
-	for actor in turn_manager.characters:
-		if actor != for_actor and not for_actor.can_share_tile_with(actor):
-			astar.set_point_solid(actor.grid_pos, true)
-
-
-# Checks if a tile is blocked by any character that actor cannot share a tile with
-func is_tile_blocked_for(actor: Character, tile: Vector2i) -> bool:
-	for other in turn_manager.characters:
-		if other != actor and other.grid_pos == tile:
-			if not actor.can_share_tile_with(other):
-				return true
-	return false
-
-
-# Returns the tile inside the map that is closest to the given tile
-func _clamp_to_map(tile: Vector2i) -> Vector2i:
-	return tile.clamp(astar.region.position, astar.region.end - Vector2i.ONE)
-
-
-# ==============================================================================
-# Ground Items
-# ==============================================================================
-
-# Returns every ground item on a tile
-func _get_ground_items_at(tile: Vector2i) -> Array[GroundItem]:
-	var found: Array[GroundItem] = []
-	for entity in entities.values():
-		var ground_item := entity as GroundItem
-		if ground_item and ground_item.grid_pos == tile:
-			found.append(ground_item)
-	return found
-
-
-# Host: moves the items on a tile into the actor's inventory, leaving behind what doesn't fit
-func pick_up_items_at(actor: Character, tile: Vector2i) -> void:
-	# found is a separate Array, so despawning inside the loop is safe
-	for ground_item in _get_ground_items_at(tile):
-		var left_over: int = actor.inventory.add_item(ground_item.item_path, ground_item.count)
-		if left_over == 0:
-			despawn_entity(ground_item.entity_id)
-		elif left_over < ground_item.count:
-			_set_ground_item_count(ground_item, left_over)
-
-
-# Host: puts items on a tile, adding to a pile of the same item if there is one
-func drop_items_at(item_path: String, count: int, tile: Vector2i) -> void:
-	for ground_item in _get_ground_items_at(tile):
-		if ground_item.item_path == item_path:
-			_set_ground_item_count(ground_item, ground_item.count + count)
-			return
-
-	spawn_entity({
-		"kind": "ground_item",
-		"item": item_path,
-		"count": count,
-		"grid_x": tile.x,
-		"grid_y": tile.y,
-	})
-
-
-# Host: changes a pile's count here and on every client
-func _set_ground_item_count(ground_item: GroundItem, new_count: int) -> void:
-	ground_item.set_count(new_count)
-	_client_set_ground_item_count.rpc(ground_item.entity_id, new_count)
 
 
 # ==============================================================================
@@ -556,18 +333,15 @@ func _set_ground_item_count(ground_item: GroundItem, new_count: int) -> void:
 
 # Collects the whole game state into a Dictionary that can be written to a save file
 func _build_save_data() -> Dictionary:
-	# Save every entity under its entity ID
-	var entity_data: Dictionary = {}
-	for entity_id in entities:
-		entity_data[str(entity_id)] = entities[entity_id].save()
-
-	return {
+	var save_data: Dictionary = {
 		"version": SAVE_VERSION,
 		"total_ticks": world_clock.total_ticks,
-		"next_entity_id": next_entity_id,
-		"entities": entity_data,
 		"away_characters": away_characters,
 	}
+	# The world adds its entities and next entity ID
+	save_data.merge(world.save())
+	return save_data
+
 
 # Rebuilds the world from a save Dictionary. Returns true on success
 func _apply_save_data(save_data: Dictionary) -> bool:
@@ -576,17 +350,7 @@ func _apply_save_data(save_data: Dictionary) -> bool:
 		push_warning("[Save] Save file uses an old format and can't be loaded")
 		return false
 
-	# Remove the current world so it can be rebuilt from the save
-	for entity_id in entities.keys():
-		despawn_entity(entity_id)
-	next_entity_id = 1
-
-	# Recreate entities in ID order, since registration order decides turn order
-	var entity_data: Dictionary = save_data.get("entities", {})
-	var entity_ids: Array = entity_data.keys().map(func(id_text): return int(id_text))
-	entity_ids.sort()
-	for entity_id in entity_ids:
-		spawn_entity(entity_data[str(entity_id)], entity_id)
+	world.load_data(save_data)
 
 	# Characters nobody was playing wait in their slots. JSON turns the slot keys into text
 	away_characters.clear()
@@ -595,9 +359,7 @@ func _apply_save_data(save_data: Dictionary) -> bool:
 		for slot_text in away_data:
 			away_characters[int(slot_text)] = away_data[slot_text]
 
-	# Restore world counters
 	world_clock.set_total_ticks(int(save_data.get("total_ticks", 0)))
-	next_entity_id = max(next_entity_id, int(save_data.get("next_entity_id", 1)))
 	return true
 
 
@@ -669,14 +431,6 @@ func _quit_game() -> void:
 # Network Sync
 # ==============================================================================
 
-# Client: shows a pile's new count after part of it was picked up
-@rpc("authority", "call_remote", "reliable")
-func _client_set_ground_item_count(entity_id: int, new_count: int) -> void:
-	var ground_item := entities.get(entity_id) as GroundItem
-	if ground_item:
-		ground_item.set_count(new_count)
-
-
 # Host: a client's Game Scene is ready, so send it the slots to pick from
 @rpc("any_peer", "call_remote", "reliable")
 func _host_receive_join_request() -> void:
@@ -724,7 +478,7 @@ func _host_receive_slot_pick(slot, choices) -> void:
 func _check_slot_pick(slot, choices) -> String:
 	if not (slot is int and choices is Dictionary) or slot <= Network.HOST_SLOT or slot > Network.SLOT_COUNT:
 		return "That slot doesn't exist."
-	if players.has(slot):
+	if world.players.has(slot):
 		return "Someone else just picked that character."
 
 	var has_character: bool = away_characters.has(slot)
@@ -754,8 +508,8 @@ func _send_slot_lists() -> void:
 
 # Host: describes a slot for the slot picker
 func _describe_slot(slot: int) -> Dictionary:
-	if players.has(slot):
-		return {"slot": slot, "state": "taken", "label": _describe_character(players[slot].save())}
+	if world.players.has(slot):
+		return {"slot": slot, "state": "taken", "label": _describe_character(world.players[slot].save())}
 	if away_characters.has(slot):
 		return {"slot": slot, "state": "free", "label": _describe_character(away_characters[slot])}
 	return {"slot": slot, "state": "empty", "label": ""}
@@ -813,34 +567,6 @@ func _client_receive_world(world_data: Dictionary, slot: int) -> void:
 	_apply_save_data(world_data)
 
 
-# Client: creates an entity the host spawned
-@rpc("authority", "call_remote", "reliable")
-func _client_spawn_entity(data: Dictionary, entity_id: int) -> void:
-	spawn_entity(data, entity_id)
-
-
-# Client: removes an entity the host despawned
-@rpc("authority", "call_remote", "reliable")
-func _client_despawn_entity(entity_id: int) -> void:
-	despawn_entity(entity_id)
-
-
-# Client: animates a character the host moved
-@rpc("authority", "call_remote", "reliable")
-func _client_move_character(entity_id: int, tile: Vector2i) -> void:
-	var character := entities.get(entity_id) as Character
-	if character:
-		character.move_to_tile(tile)
-
-
-# Client: replaces a character's inventory with the host's copy
-@rpc("authority", "call_remote", "reliable")
-func _client_receive_inventory(entity_id: int, inventory_data: Array) -> void:
-	var character := entities.get(entity_id) as Character
-	if character:
-		character.inventory.load_data(inventory_data)
-
-
 # ==============================================================================
 # Signal Callbacks
 # ==============================================================================
@@ -861,17 +587,6 @@ func _request_local_action(action: Action) -> void:
 		submit_action(Network.local_slot, action)
 	else:
 		_host_receive_action.rpc_id(1, action.to_dict())
-
-
-# Host: sends a player's changed inventory to that player
-func _on_character_inventory_changed(character: Character) -> void:
-	if not character.is_player:
-		return
-	# The host's own inventory is already up to date, and offline players can't receive it
-	var peer_id: int = Network.get_peer_id(character.slot)
-	if peer_id == 0 or peer_id == multiplayer.get_unique_id():
-		return
-	_client_receive_inventory.rpc_id(peer_id, character.entity_id, character.inventory.save())
 
 
 # Triggered when PauseMenu requests saving the current game state

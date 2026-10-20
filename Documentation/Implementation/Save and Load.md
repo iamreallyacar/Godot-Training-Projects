@@ -1,6 +1,6 @@
 > Player-facing requirements: [[Features/Save and Load]]
 
-Files: `scripts/autoload/save_manager.gd` (autoload `SaveManager`), `scripts/game/game_scene.gd` ("Save & Load" section), `scripts/entities/entity.gd`, `scripts/characters/character.gd` and `scripts/items/ground_item.gd` (`save`, `load_data`), `scripts/ui/save_load_menu.gd` (see [[Implementation/User Interface#Save List]]), `scripts/ui/leave_dialog.gd`, `scripts/autoload/settings.gd` (autoload `Settings`)
+Files: `scripts/autoload/save_manager.gd` (autoload `SaveManager`), `scripts/game/game_scene.gd` ("Save & Load" section), `scripts/game/world/world.gd` (`save`, `load_data`), `scripts/entities/entity.gd`, `scripts/characters/character.gd` and `scripts/items/ground_item.gd` (`save`, `load_data`), `scripts/ui/save_load_menu.gd` (see [[Implementation/User Interface#Save List]]), `scripts/ui/leave_dialog.gd`, `scripts/autoload/settings.gd` (autoload `Settings`)
 
 # Saving
 

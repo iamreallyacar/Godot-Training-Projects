@@ -15,17 +15,17 @@ func get_type() -> String:
 # ==============================================================================
 
 # Returns true if the actor may start this action now. Checked when a player submits it and before an NPC performs it
-func is_valid(_game: GameScene, _actor: Character) -> bool:
+func is_valid(_world: World, _actor: Character) -> bool:
 	return true
 
 
 # Returns true if the action can still do something on the actor's next turn. Checked before time passes
-func can_progress(game: GameScene, actor: Character) -> bool:
-	return is_valid(game, actor)
+func can_progress(world: World, actor: Character) -> bool:
+	return is_valid(world, actor)
 
 
 # Performs one turn of the action. Returns true when the action is finished
-func perform(_game: GameScene, _actor: Character) -> bool:
+func perform(_world: World, _actor: Character) -> bool:
 	return true
 
 

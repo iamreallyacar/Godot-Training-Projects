@@ -2,7 +2,7 @@ extends RefCounted
 class_name Actions
 
 # Every action type that can arrive over the network, by the name it's sent under.
-# A static var rather than a const, since the action scripts refer back to the Game Scene, which refers to this
+# A static var rather than a const: a const fails to compile whenever an action script ends up referring back to this one
 static var types: Dictionary[String, GDScript] = {
 	MoveAction.TYPE: MoveAction,
 	PickUpAction.TYPE: PickUpAction,

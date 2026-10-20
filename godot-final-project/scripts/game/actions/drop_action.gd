@@ -19,18 +19,18 @@ func get_type() -> String:
 
 
 # The slot must hold at least the number of items being dropped. Checked again before each turn, since the slot may change
-func is_valid(_game: GameScene, actor: Character) -> bool:
+func is_valid(_world: World, actor: Character) -> bool:
 	return count > 0 and actor.inventory.get_slot_count(slot_index) >= count
 
 
-func perform(game: GameScene, actor: Character) -> bool:
+func perform(world: World, actor: Character) -> bool:
 	# Read the item before removing it, since an emptied slot forgets what it held
 	var item_path: String = actor.inventory.get_slot_item(slot_index)
 	if not actor.inventory.remove_from_slot(slot_index, count):
 		return true
 
 	actor.consume_energy()
-	game.drop_items_at(item_path, count, actor.grid_pos)
+	world.drop_items_at(item_path, count, actor.grid_pos)
 	return true
 
 

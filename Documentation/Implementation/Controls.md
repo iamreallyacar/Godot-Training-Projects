@@ -1,6 +1,6 @@
 > Player-facing requirements: [[Features/Controls]]
 
-Files: `scripts/characters/controllers/`, `scripts/game/actions/`, `scripts/game/game_scene.gd` ("Action Pipeline", "Turn System" and "Pathfinding & Collision Checks" sections)
+Files: `scripts/characters/controllers/`, `scripts/game/actions/`, `scripts/game/game_scene.gd` ("Action Pipeline" and "Turn System" sections), `scripts/game/world/world.gd` ("Movement & Collision Checks"), `scripts/game/world/pathfinder.gd`
 
 # Movement
 
@@ -27,15 +27,16 @@ Files: `scripts/characters/controllers/`, `scripts/game/actions/`, `scripts/game
 
 - Each action type is one `Action` subclass in `scripts/game/actions/` that keeps all its rules: `is_valid` (on submit, and before an NPC acts), `can_progress` (before time passes, defaults to `is_valid`), `perform` (one turn, returns true when finished). A new action type is one new file plus one line in `Actions.types`
 - Actions travel over the network as Dictionaries (`to_dict`) because Godot can't send custom class instances. The host rebuilds them with `Actions.from_dict`, which refuses unknown types and fields of the wrong type, so `load_data` is where network data is type-checked and `is_valid` only checks game rules
-- `Actions.types` is a `static var`, not a `const`: the action scripts refer to `GameScene`, which refers back to `Actions`, and a `const` in that loop fails to compile
+- `Actions.types` is a `static var`, not a `const`: a `const` fails to compile whenever an action script ends up referring back to `Actions` (it did when actions took `GameScene`)
 - Actions never say who is acting. The host looks the actor up from the sender's player ID
-- `submit_action` is the single entry point for players. Actions call public `GameScene` helpers (`find_path`, `step_along_path`, `pick_up_items_at`, `drop_items_at`) rather than reaching into it
+- `submit_action` is the single entry point for players. Actions are given the `World` only (`find_path`, `is_tile_blocked_for`, `step_along_path`, `pick_up_items_at`, `drop_items_at`), so they never see saving, joining or the turn loop
 - Controllers extend `CharacterController`, and the character keeps a typed `controller` reference (`set_controller`). The turn cycle asks NPC controllers for `choose_action()`; `PlayerController` pushes actions through `action_requested` instead, since remote players' actions arrive over the network
 - [ ] More action types (attack)
 
 ### Pathfinding
 
-- [x] `_refresh_astar_obstacles(actor)` marks tiles of characters the actor can't share with as solid, using the team rules in [[Implementation/Characters#Team Rules]]
+- [x] `World.find_path` passes the tiles of characters the actor can't share with to `Pathfinder` as solid, using the team rules in [[Implementation/Characters#Team Rules]]
+- `Pathfinder` is a RefCounted owned by `World`, not a node: it has nothing in the scene and no RPCs. It knows only tiles, never characters, so map walls can be added to it without touching team rules
 
 # Combat
 
