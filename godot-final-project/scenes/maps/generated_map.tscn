@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://dww8vdgppa4aw"]
+
+[ext_resource type="Texture2D" uid="uid://bc3ittsfsiktd" path="res://assets/tiles/ForestPlaceholderTile.png" id="1_01ynl"]
+[ext_resource type="Texture2D" uid="uid://c20jtyi64u66" path="res://assets/tiles/PlainsPlaceholderTile.png" id="2_lsknr"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_s2jwp"]
+texture = ExtResource("1_01ynl")
+texture_region_size = Vector2i(48, 48)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_v0sv5"]
+texture = ExtResource("2_lsknr")
+texture_region_size = Vector2i(48, 48)
+0:0/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_3dw0h"]
+tile_size = Vector2i(48, 48)
+sources/4 = SubResource("TileSetAtlasSource_s2jwp")
+sources/5 = SubResource("TileSetAtlasSource_v0sv5")
+
+[node name="GeneratedMap" type="TileMapLayer" unique_id=710600726]
+tile_set = SubResource("TileSet_3dw0h")

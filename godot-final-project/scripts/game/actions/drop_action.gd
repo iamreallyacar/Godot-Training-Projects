@@ -18,9 +18,10 @@ func get_type() -> String:
 	return TYPE
 
 
-# The slot must hold at least the number of items being dropped. Checked again before each turn, since the slot may change
-func is_valid(_world: World, actor: Character) -> bool:
-	return count > 0 and actor.inventory.get_slot_count(slot_index) >= count
+# The slot must hold at least the number of items being dropped. Checked again before each turn, since the slot may change.
+# Nothing can be dropped on the world map
+func is_valid(world: World, actor: Character) -> bool:
+	return not world.is_world_map and count > 0 and actor.inventory.get_slot_count(slot_index) >= count
 
 
 func perform(world: World, actor: Character) -> bool:

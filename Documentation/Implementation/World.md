@@ -69,7 +69,7 @@ Player 1 has Speed 100. Player 2 and NPC 1 have Speed 200.
 - [x] More than one map loaded at once: `Maps` holds one `World` per loaded map
 	- Notes: a `World` is named after its map ID, so its network calls reach the same node on every computer. Each `World` sends updates only to players on its map, and a client only ever has its own player's map
 	- Notes: player characters are saved by `Slots` with the map they are on, never inside map data, so loading a save can put them back without loading every map
-- [ ] A way to switch between maps
+- [x] A way to switch between maps
 - [ ] A map as data instead of a hand-painted scene
 - [ ] `MAP-5` Random maps are 50 x 50
 - [ ] `MAP-6` NPC settlement sizes from 50 x 50 to 100 x 100
@@ -79,23 +79,26 @@ Player 1 has Speed 100. Player 2 and NPC 1 have Speed 200.
 
 # World Map
 
-- [ ] `WLM-1` A hand-made world map of tiles, each tied to a map type
-- [ ] `WLM-2` Walking off any map edge places the player on that map's world-map tile
-- [ ] `WLM-3` A world-map step costs 25 of the mover's own turns
-- [ ] `WLM-4` Entering a tile generates its random map on first entry and keeps it until the weekly reset
+- [x] `WLM-1` A hand-made world map of tiles, each tied to a map type
+- [x] `WLM-2` Walking off any map edge places the player on that map's world-map tile
+- [x] `WLM-3` A world-map step costs 25 of the mover's own turns
+	- Notes: energy can go below zero, so a step worth 25 turns is paid back by waiting. `TurnManager.MAX_TICK_SEARCH` must stay high enough for the slowest character to pay it back
+- [x] `WLM-4` Entering a tile generates its random map on first entry and keeps it until the weekly reset
 - [ ] `WLM-5` Party members move onto, around and off the world map with their leader
 - [ ] `WLM-6` Each player leads a separate party
-- [ ] `WLM-8` Entry edge matches the direction of approach
-- [ ] `WLM-9` All world-map tiles are walkable
-- [ ] `WLM-10` 200 x 200 world map
-- [ ] `WLM-11` Leaving a map is never blocked, including mid-fight
+- [x] `WLM-8` Entry edge matches the direction of approach
+- [x] `WLM-9` All world-map tiles are walkable
+- [x] `WLM-10` 200 x 200 world map
+- [x] `WLM-11` Leaving a map is never blocked, including mid-fight
+	- Notes: clicking outside the map walks to the edge first (`MOV-7`); clicking outside again from the edge steps off, so a player never leaves by accident
 - [ ] `WLM-12` Tile info: type, owner or settlement name, danger
-- [ ] `WLM-13` No fog of war on the world map
-- [ ] `WLM-14` Re-entering without moving uses the edge the player left by
-- [ ] `WLM-15` Hostiles stay behind when the player leaves
+- [x] `WLM-13` No fog of war on the world map
+- [x] `WLM-14` Re-entering without moving uses the edge the player left by
+- [x] `WLM-15` Hostiles stay behind when the player leaves
 - [ ] `WLM-16` Party members are always moved with their leader
-- [ ] `WLM-17` The world map ticks while a player is on it
-- [ ] `WLM-18` One shared map per world-map tile
+- [x] `WLM-17` The world map ticks while a player is on it
+- [x] `WLM-18` One shared map per world-map tile
+- [x] `WLM-19` Drop and pick up are refused on the world map
 - [ ] `WLM-7` Auto-travel
 
 # Dungeons

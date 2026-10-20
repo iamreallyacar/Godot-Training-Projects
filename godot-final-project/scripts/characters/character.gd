@@ -36,6 +36,9 @@ var inventory: Inventory = Inventory.new()
 
 # Tiles left to walk, in order
 var path: Array[Vector2i] = []
+# The edge of a map this character enters on next: the side it came from on the world map,
+# or the edge it left by. Zero means the centre
+var entry_side: Vector2i = Vector2i.ZERO
 
 # The step animation currently playing, if any
 var move_tween: Tween
@@ -91,10 +94,10 @@ func gain_tick_energy() -> void:
 	current_energy = min(ACTION_ENERGY_THRESHOLD, current_energy + (get_speed() / 100.0))
 
 
-# Consumes energy for performing an action
+# Consumes energy for performing an action. Actions worth several turns, like a world-map step,
+# leave the energy below zero, so the character waits until it has gained it back
 func consume_energy(amount: float = ACTION_ENERGY_THRESHOLD) -> void:
-	# Max prevents negative energy
-	current_energy = max(0.0, current_energy - amount)
+	current_energy -= amount
 
 
 # ==============================================================================
@@ -118,7 +121,7 @@ func clear_path() -> void:
 	path.clear()
 
 
-# Receives path from Game Scene, dropping the starting tile
+# Receives a path from the World, dropping the starting tile the character already stands on
 func set_path(new_path: Array[Vector2i]) -> void:
 	path = new_path
 	if path.size() > 0:
@@ -199,6 +202,8 @@ func save() -> Dictionary:
 		"team": team,
 		"slot": slot,
 		"current_energy": current_energy,
+		"entry_side_x": entry_side.x,
+		"entry_side_y": entry_side.y,
 		"inventory": inventory.save(),
 	})
 	return data
@@ -223,6 +228,7 @@ func load_data(data: Dictionary) -> void:
 
 	# How ready it is to act (new characters start with full energy)
 	current_energy = float(data.get("current_energy", ACTION_ENERGY_THRESHOLD))
+	entry_side = Vector2i(int(data.get("entry_side_x", 0)), int(data.get("entry_side_y", 0)))
 
 	# What it carries
 	inventory.load_data(data.get("inventory", []))

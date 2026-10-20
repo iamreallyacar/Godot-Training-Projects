@@ -8,6 +8,10 @@ class_name World
 signal character_spawned(character: Character)
 # Emitted just before a character is removed from the world
 signal character_removed(character: Character)
+# Emitted on the host when a player steps off the edge of the map, with the side it left by
+signal edge_exited(character: Character, side: Vector2i)
+# Emitted on the host when a player on the world map enters the map of the tile it stands on
+signal enter_requested(character: Character)
 
 # Scenes used to build entities at runtime
 const CHARACTER_SCENE: PackedScene = preload("res://scenes/characters/character.tscn")
@@ -17,6 +21,15 @@ const GROUND_ITEM_SCENE: PackedScene = preload("res://scenes/items/ground_item.t
 const ENTITY_SCENES: Dictionary = {
 	"character": CHARACTER_SCENE,
 	"ground_item": GROUND_ITEM_SCENE,
+}
+
+# Generated maps are this many tiles across
+const GENERATED_MAP_SIZE: int = 50
+
+# The tile each generated map type is filled with: its source ID in generated_map.tscn's TileSet
+const GENERATED_TILE_SOURCES: Dictionary[String, int] = {
+	"forest": 4,
+	"plains": 5,
 }
 
 # The entities a new world starts with, written like saved entity data
@@ -56,6 +69,14 @@ var next_entity_id: int = 1
 var map_id: String = ""
 # The scene the map's tiles come from
 var map_scene_path: String = ""
+# A generated map's type, which decides its tiles. Empty for hand-made maps
+var map_type: String = ""
+# The world-map tile this map belongs to
+var world_tile: Vector2i = Vector2i.ZERO
+# True for the world map, which has no edges to leave by and enters maps instead
+var is_world_map: bool = false
+# How many turns one step takes here
+var turns_per_step: int = 1
 # The map's tiles, from the map scene
 var tile_map: TileMapLayer
 
@@ -66,16 +87,27 @@ var pathfinder: Pathfinder
 
 
 # Builds the map's tiles. Called by Maps before the World enters the scene tree
-func setup(new_map_id: String, scene_path: String) -> void:
+func setup(new_map_id: String, scene_path: String, new_map_type: String, new_world_tile: Vector2i) -> void:
 	map_id = new_map_id
 	name = new_map_id
 	map_scene_path = scene_path
+	map_type = new_map_type
+	world_tile = new_world_tile
 
 	# The tiles go first, so they draw under ground items and characters
 	tile_map = load(scene_path).instantiate()
 	add_child(tile_map)
 	move_child(tile_map, 0)
+	if GENERATED_TILE_SOURCES.has(map_type):
+		_fill_generated_tiles()
 	pathfinder = Pathfinder.new(tile_map)
+
+
+# Fills a generated map with its type's tile. The same type always gives the same tiles, so every computer builds the same map
+func _fill_generated_tiles() -> void:
+	for x in GENERATED_MAP_SIZE:
+		for y in GENERATED_MAP_SIZE:
+			tile_map.set_cell(Vector2i(x, y), GENERATED_TILE_SOURCES[map_type], Vector2i.ZERO)
 
 
 # ==============================================================================
@@ -201,8 +233,59 @@ func is_tile_blocked_for(actor: Character, tile: Vector2i) -> bool:
 
 # Moves the actor one tile along its path, on every computer
 func step_along_path(actor: Character) -> void:
+	# On the world map, remember the side the actor came from, since it enters the next map on that edge
+	var from_tile: Vector2i = actor.grid_pos
 	actor.continue_path()
+	if is_world_map:
+		actor.entry_side = from_tile - actor.grid_pos
 	_send_to_map_peers("_client_move_character", [actor.entity_id, actor.grid_pos])
+
+
+# Returns the side of the map the actor would step off by walking towards the destination, or zero if it wouldn't.
+# Only an actor already on the edge, heading past it, steps off; anyone else walks to the edge first
+func get_exit_side(actor: Character, destination: Vector2i) -> Vector2i:
+	var edge_tile: Vector2i = pathfinder.clamp_to_map(destination)
+	if is_world_map or edge_tile == destination or actor.grid_pos != edge_tile:
+		return Vector2i.ZERO
+
+	var offset: Vector2i = destination - edge_tile
+	if offset.x != 0:
+		return Vector2i(signi(offset.x), 0)
+	return Vector2i(0, signi(offset.y))
+
+
+# Host: a player steps off the edge of the map
+func exit_by_edge(actor: Character, side: Vector2i) -> void:
+	edge_exited.emit(actor, side)
+
+
+# Host: a player on the world map enters the map of its tile
+func enter_map(actor: Character) -> void:
+	enter_requested.emit(actor)
+
+
+# Returns the tile a character entering from a side lands on: the middle of that edge, or the centre of the map
+func get_entry_tile(side: Vector2i) -> Vector2i:
+	var rect: Rect2i = tile_map.get_used_rect()
+	@warning_ignore("integer_division")
+	var centre: Vector2i = rect.position + rect.size / 2
+	if side.x < 0:
+		return Vector2i(rect.position.x, centre.y)
+	if side.x > 0:
+		return Vector2i(rect.end.x - 1, centre.y)
+	if side.y < 0:
+		return Vector2i(centre.x, rect.position.y)
+	if side.y > 0:
+		return Vector2i(centre.x, rect.end.y - 1)
+	return centre
+
+
+# Returns the type of map a world-map tile leads to, or "" if it has none
+func get_map_type_at(tile: Vector2i) -> String:
+	var tile_data: TileData = tile_map.get_cell_tile_data(tile)
+	if tile_data == null:
+		return ""
+	return str(tile_data.get_custom_data("map_type"))
 
 
 # ==============================================================================
@@ -268,6 +351,9 @@ func save(include_players: bool = true) -> Dictionary:
 
 	return {
 		"scene": map_scene_path,
+		"type": map_type,
+		"world_tile_x": world_tile.x,
+		"world_tile_y": world_tile.y,
 		"next_entity_id": next_entity_id,
 		"entities": entity_data,
 	}

@@ -69,6 +69,7 @@ Travel between maps happens on the world map. The world map screen is in [[Featu
 - `WLM-16` Party members always come along when their leader leaves or enters a map, however far away or busy fighting they are
 - `WLM-17` The world map ticks like any other map while a player is on it (see `CLK-5`)
 - `WLM-18` Every player who enters the same tile enters the same map
+- `WLM-19` On the world map, the player can only move and enter maps; no other action works there
 - `WLM-7` Idea: auto-travel to places the player has already visited
 
 # Dungeons

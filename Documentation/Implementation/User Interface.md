@@ -20,7 +20,7 @@ Files: `scenes/ui/` and `scripts/ui/` (`title_screen`, `pause_menu`, `save_load_
 - [x] `PAU-1, PAU-2` Esc toggles the menu, or closes the save list if it is open
 - [x] `PAU-3` A full-screen overlay stops mouse input, so clicks never reach the field
 - [x] `PAU-4` Resume closes the pause menu
-- [x] `PAU-5, PAU-6, PAU-7` Save and Load only emit signals (`save_requested`, `load_requested`); the Game Scene does the saving and loading, so the menu never touches save data
+- [x] `PAU-5, PAU-6, PAU-7` Save and Load only emit signals (`save_requested`, `load_requested`); `Session` does the saving and loading, so the menu never touches save data
 - [x] `PAU-8` Save and Load are hidden for clients
 - [ ] `PAU-9` Settings button exists but isn't connected
 - [x] `PAU-10` Quit closes the game
@@ -76,13 +76,11 @@ Files: `scenes/ui/character_creation.tscn`, `scripts/ui/character_creation.gd`. 
 - [ ] `GSC-8` Pause menu button
 - Notes:
   - Windows are `CanvasLayer`s that stop mouse input, so clicks never reach the field; buttons have no keyboard focus, so keys don't press them
-  - The window never changes the inventory. It emits `drop_requested`, and the Game Scene turns that into a drop action, the same route as field clicks
+  - The window never changes the inventory. It emits `drop_requested`, and `ActionSystem` turns that into a drop action, the same route as field clicks
   - It redraws on the inventory's `changed` signal; on a client that is the host's copy arriving (see [[Implementation/Multiplayer#Sync]])
 
 # World Map Screen
 
-Not started.
-
-- [ ] `WMS-1` Opens when the player walks off the edge of a map
-- [ ] `WMS-2` Shows the world map
+- [x] `WMS-1` Opens when the player walks off the edge of a map
+- [x] `WMS-2` Shows the world map
 - [ ] `WMS-3` Pause menu button

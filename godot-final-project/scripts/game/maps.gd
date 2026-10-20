@@ -16,11 +16,19 @@ const WORLD_SCENE: PackedScene = preload("res://scenes/game/world.tscn")
 
 # The map new characters and new games start on
 const HOME_MAP_ID: String = "home_settlement"
+# The map players travel between maps on
+const WORLD_MAP_ID: String = "world_map"
 
-# The scene each hand-made map's tiles come from
+# The scene each hand-made map's tiles come from. A world-map tile whose type is listed here leads to that map
 const MAP_SCENES: Dictionary[String, String] = {
 	HOME_MAP_ID: "res://scenes/maps/home_settlement.tscn",
+	WORLD_MAP_ID: "res://scenes/maps/world_map.tscn",
 }
+# The scene generated maps are built on; World fills its tiles
+const GENERATED_MAP_SCENE: String = "res://scenes/maps/generated_map.tscn"
+
+# How many turns one step on the world map takes
+const WORLD_MAP_TURNS_PER_STEP: int = 25
 
 # Saved data of maps that aren't loaded, by map ID (host only)
 var stored_maps: Dictionary[String, Dictionary] = {}
@@ -53,20 +61,27 @@ func world_of(entity: Entity) -> World:
 	return node as World
 
 
-# Host: loads a map from its saved data, or builds it new if it has never been entered
-func load_map(map_id: String) -> World:
+# Host: loads a map from its saved data, or builds it new if it has never been entered.
+# A new generated map needs its type and world-map tile in new_map_info
+func load_map(map_id: String, new_map_info: Dictionary = {}) -> World:
 	var world: World = get_world(map_id)
 	if world:
 		return world
 
-	var data: Dictionary = stored_maps.get(map_id, {})
-	stored_maps.erase(map_id)
-	world = _add_world(map_id, data.get("scene", MAP_SCENES.get(map_id, "")))
-	if data.is_empty():
-		if map_id == HOME_MAP_ID:
-			world.spawn_starting_entities()
-	else:
-		world.load_data(data)
+	# A map that has been entered before comes back as it was
+	if stored_maps.has(map_id):
+		world = _add_world(map_id, stored_maps[map_id])
+		world.load_data(stored_maps[map_id])
+		stored_maps.erase(map_id)
+		return world
+
+	var info: Dictionary = new_map_info.duplicate()
+	if map_id == HOME_MAP_ID:
+		var home_tile: Vector2i = _find_world_tile(HOME_MAP_ID)
+		info.merge({"world_tile_x": home_tile.x, "world_tile_y": home_tile.y})
+	world = _add_world(map_id, info)
+	if map_id == HOME_MAP_ID:
+		world.spawn_starting_entities()
 	return world
 
 
@@ -76,14 +91,37 @@ func unload_map(world: World) -> void:
 	_remove_world(world)
 
 
-# Creates a World for a map, with its tiles but nothing on it yet
-func _add_world(map_id: String, scene_path: String) -> World:
+# Creates a World for a map from its saved data or new map info, with its tiles but nothing on it yet
+func _add_world(map_id: String, info: Dictionary) -> World:
+	var map_type: String = str(info.get("type", ""))
+	var default_scene: String = GENERATED_MAP_SCENE if map_type != "" else MAP_SCENES.get(map_id, "")
+	var world_tile := Vector2i(int(info.get("world_tile_x", 0)), int(info.get("world_tile_y", 0)))
+
 	var world: World = WORLD_SCENE.instantiate()
-	world.setup(map_id, scene_path)
+	world.setup(map_id, str(info.get("scene", default_scene)), map_type, world_tile)
+	if map_id == WORLD_MAP_ID:
+		world.is_world_map = true
+		world.turns_per_step = WORLD_MAP_TURNS_PER_STEP
+
 	world.character_spawned.connect(character_spawned.emit)
 	world.character_removed.connect(character_removed.emit)
+	world.edge_exited.connect(_on_world_edge_exited.bind(world))
+	world.enter_requested.connect(_on_world_enter_requested.bind(world))
 	add_child(world)
 	return world
+
+
+# Returns the world-map tile whose type is map_type, or the world map's centre if there is none
+func _find_world_tile(map_type: String) -> Vector2i:
+	var tiles: TileMapLayer = load(MAP_SCENES[WORLD_MAP_ID]).instantiate()
+	var found: Vector2i = tiles.get_used_rect().get_center()
+	for cell in tiles.get_used_cells():
+		var tile_data: TileData = tiles.get_cell_tile_data(cell)
+		if tile_data and str(tile_data.get_custom_data("map_type")) == map_type:
+			found = cell
+			break
+	tiles.free()
+	return found
 
 
 # Removes a World and everything on it
@@ -137,7 +175,9 @@ func spawn_player(data: Dictionary) -> Character:
 	if peer_id != 0 and peer_id != multiplayer.get_unique_id():
 		_client_enter_map.rpc_id(peer_id, world.map_id, world.save())
 
-	return world.spawn_entity(data) as Character
+	var character := world.spawn_entity(data) as Character
+	_update_visible_map()
+	return character
 
 
 # Host: takes a player character out of the world, returning its data with the map it was on.
@@ -152,7 +192,21 @@ func despawn_player(slot: int) -> Dictionary:
 	world.despawn_entity(character.entity_id)
 	if world.players.is_empty():
 		unload_map(world)
+	_update_visible_map()
 	return data
+
+
+# Host: moves a player character to a tile on another map
+func move_player(character: Character, map_id: String, tile: Vector2i) -> void:
+	var data: Dictionary = despawn_player(character.slot)
+	data.merge({"map": map_id, "grid_x": tile.x, "grid_y": tile.y}, true)
+	spawn_player(data)
+
+
+# Host: shows only the map this computer's player is on, since every loaded map sits in the same place
+func _update_visible_map() -> void:
+	for world in get_worlds():
+		world.visible = world.players.has(Network.local_slot)
 
 
 # Returns a player character's data, with the map it is on
@@ -160,6 +214,35 @@ func save_player(character: Character) -> Dictionary:
 	var data: Dictionary = character.save()
 	data["map"] = world_of(character).map_id
 	return data
+
+
+# ==============================================================================
+# Travel
+# ==============================================================================
+
+# Host: a player stepped off a map's edge, so it goes to that map's world-map tile.
+# It enters the next map on the edge it left by, unless it moves first
+func _on_world_edge_exited(character: Character, side: Vector2i, world: World) -> void:
+	character.entry_side = side
+	move_player(character, WORLD_MAP_ID, world.world_tile)
+
+
+# Host: a player on the world map enters the map of its tile, generating it the first time
+func _on_world_enter_requested(character: Character, world_map: World) -> void:
+	var tile: Vector2i = character.grid_pos
+	var map_type: String = world_map.get_map_type_at(tile)
+	if map_type.is_empty():
+		return
+
+	# Hand-made maps have their own ID; every other tile has its own generated map
+	var map_id: String = map_type
+	var new_map_info: Dictionary = {}
+	if not MAP_SCENES.has(map_type):
+		map_id = "%s_%d_%d" % [map_type, tile.x, tile.y]
+		new_map_info = {"type": map_type, "world_tile_x": tile.x, "world_tile_y": tile.y}
+
+	var world: World = load_map(map_id, new_map_info)
+	move_player(character, map_id, world.get_entry_tile(character.entry_side))
 
 
 # ==============================================================================
@@ -191,5 +274,5 @@ func load_data(data: Dictionary) -> void:
 func _client_enter_map(map_id: String, world_data: Dictionary) -> void:
 	for world in get_worlds():
 		_remove_world(world)
-	var world: World = _add_world(map_id, world_data.get("scene", ""))
+	var world: World = _add_world(map_id, world_data)
 	world.load_data(world_data)

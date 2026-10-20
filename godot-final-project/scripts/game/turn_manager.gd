@@ -1,11 +1,13 @@
 extends Node
 class_name TurnManager
 
+# Keeps the turn order: every acting character, how much energy each gains per tick and who is ready to act
+
 # Emitted every time a tick passes
 signal tick_advanced
 
-# In case no character is in scene for too long
-const MAX_TICK_SEARCH: int = 5000
+# In case no character is in scene for too long. High enough for a slow character to finish a 25-turn world-map step
+const MAX_TICK_SEARCH: int = 100000
 
 # List of acting characters
 var characters: Array[Character] = []
