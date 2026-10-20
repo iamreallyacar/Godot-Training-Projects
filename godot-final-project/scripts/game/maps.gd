@@ -11,6 +11,8 @@ signal character_spawned(character: Character)
 signal character_removed(character: Character)
 # Emitted after every map is unloaded, before the world is rebuilt (e.g. when loading a save)
 signal cleared
+# Emitted on the host after the host's own character leaves one map for another
+signal host_changed_map
 
 const WORLD_SCENE: PackedScene = preload("res://scenes/game/world.tscn")
 
@@ -198,9 +200,12 @@ func despawn_player(slot: int) -> Dictionary:
 
 # Host: moves a player character to a tile on another map
 func move_player(character: Character, map_id: String, tile: Vector2i) -> void:
-	var data: Dictionary = despawn_player(character.slot)
+	var slot: int = character.slot
+	var data: Dictionary = despawn_player(slot)
 	data.merge({"map": map_id, "grid_x": tile.x, "grid_y": tile.y}, true)
 	spawn_player(data)
+	if slot == Network.HOST_SLOT:
+		host_changed_map.emit()
 
 
 # Host: shows only the map this computer's player is on, since every loaded map sits in the same place

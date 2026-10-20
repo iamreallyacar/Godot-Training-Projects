@@ -1,6 +1,6 @@
 > Player-facing requirements: [[Features/Save and Load]]
 
-Files: `scripts/autoload/save_manager.gd` (autoload `SaveManager`), `scripts/game/session.gd` ("Save & Load" and "Leaving the Game" sections), `scripts/game/world/world.gd`, `scripts/game/world_clock.gd` and `scripts/game/slots.gd` (`save`, `load_data`: each saves its own section), `scripts/entities/entity.gd`, `scripts/characters/character.gd` and `scripts/items/ground_item.gd` (`save`, `load_data`), `scripts/ui/save_load_menu.gd` (see [[Implementation/User Interface#Save List]]), `scripts/ui/leave_dialog.gd`, `scripts/autoload/settings.gd` (autoload `Settings`)
+Files: `scripts/autoload/save_manager.gd` (autoload `SaveManager`), `scripts/game/session.gd` ("Save & Load" and "Leaving the Game" sections), `scripts/game/maps.gd`, `scripts/game/world/world.gd`, `scripts/game/world_clock.gd` and `scripts/game/slots.gd` (`save`, `load_data`: each saves its own section), `scripts/entities/entity.gd`, `scripts/characters/character.gd` and `scripts/items/ground_item.gd` (`save`, `load_data`), `scripts/ui/save_load_menu.gd` (see [[Implementation/User Interface#Save List]]), `scripts/ui/leave_dialog.gd`, `scripts/autoload/settings.gd` (autoload `Settings`)
 
 # Saving
 
@@ -8,7 +8,8 @@ Files: `scripts/autoload/save_manager.gd` (autoload `SaveManager`), `scripts/gam
 - [x] `SAV-2` New saves are `save_N.json`, using the highest existing number plus one
 - [x] `SAV-3` The current game remembers its save file; saving writes to it, or to a new name if there is none
 - [x] `SAV-4` Only the host saves (see [[Implementation/Multiplayer#Host Controls]])
-- [ ] `SAV-5` Autosave when the host's character leaves or enters a map (needs maps first)
+- [x] `SAV-5` Autosave when the host's character leaves or enters a map (`Maps.host_changed_map`)
+  - Notes: it saves straight away, in the middle of the turn cycle, so the save holds the host already on the new map
 - [ ] `SAV-5` Autosave when the host sleeps (needs sleeping, and how it works in multiplayer, first)
 - [x] `SAV-6` Autosave goes through the same save path as the pause menu's Save, so it writes to `SaveManager.current_save_file`. No "save as" is offered
 - [x] `SAV-7` `has_unsaved_changes` is set by every step of the turn cycle (`ActionSystem.world_changed`) and by a new joining character, and cleared by saving, loading and starting from a save. Every way out goes through `_request_leave`, including the window's close button (`set_auto_accept_quit(false)` while in the Game Scene). Clients are never prompted, since they can't save. The Leave Dialog offers Save and Leave, Leave Without Saving and Cancel, and shows the `HST-5` warning in the same dialog
@@ -21,22 +22,27 @@ Files: `scripts/autoload/save_manager.gd` (autoload `SaveManager`), `scripts/gam
 
 - [x] `SDT-1` `_build_save_data()` returns the self-contained structure below
 - [x] `SDT-2` `total_ticks`
-- [x] `SDT-3` Every entity, with its inventory saved with its character
-- [x] `SDT-3` `away_characters`: the characters of slots nobody was playing, by slot (see [[Implementation/Multiplayer#Character Slots]])
-- [ ] Save more of the world as it appears (maps, relationships)
+- [x] `SDT-3` Every map that has been entered, loaded or not, with every entity on it except player characters
+- [x] `SDT-3` `away_characters`: every player character by slot, with the map it is on, whether its player is in the game or not (see [[Implementation/Multiplayer#Character Slots]])
+- [ ] Save more of the world as it appears (relationships)
 - [ ] `SDT-3` Save each character's stats once they can change permanently (levelling, `DTH-7`). Today `_calculate_stats` rebuilds them from species and class on load, so changed stats would be lost
 
 ```
 {
   "version": SAVE_VERSION,
   "total_ticks": ...,
-  "next_entity_id": ...,
-  "entities": { "<entity id as text>": <Entity.save()>, ... },
-  "away_characters": { "<slot as text>": <Character.save()>, ... }
+  "maps": {
+    "<map id>": {
+      "scene": ..., "type": ..., "world_tile_x": ..., "world_tile_y": ...,
+      "next_entity_id": ...,
+      "entities": { "<entity id as text>": <Entity.save()>, ... }
+    }, ...
+  },
+  "away_characters": { "<slot as text>": <Character.save()> plus "map", ... }
 }
 ```
 
-Every entity's data starts with `"kind"` (`"character"` or `"ground_item"`), `"grid_x"` and `"grid_y"`. Characters add name, species, class, team, slot, energy and inventory; ground items add item and count.
+Every entity's data starts with `"kind"` (`"character"` or `"ground_item"`), `"grid_x"` and `"grid_y"`. Characters add name, species, class, team, slot, energy, entry side and inventory; ground items add item and count.
 
 - Notes:
   - Entities are keyed by entity ID, so nothing depends on node order or hardcoded names. `"kind"` picks the scene to rebuild
@@ -53,4 +59,4 @@ Every entity's data starts with `"kind"` (`"character"` or `"ground_item"`), `"g
 - [x] `LOD-5` After a successful load from the pause menu, `Network.disconnect_all_clients()` unregisters and disconnects every client before slots are matched, so no client keeps a slot from the old world. A refused save keeps everyone connected
 - [x] A refused save never overwrites the file: at startup a new world starts with no current file; from the pause menu the current file is kept
 - [ ] Convert old saves to the current format instead of refusing them (not needed before release: until then old saves may break freely)
-- Notes: loading spawns every saved character, then moves the ones whose slots nobody has picked into `away_characters`. Version 7 refuses older saves, which stored player IDs instead of slots
+- Notes: loading puts every player character in `away_characters`, and only the joined slots' characters are spawned, loading their maps as they go. Version 9 refuses older saves, which had no maps
