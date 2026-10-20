@@ -135,24 +135,11 @@ Undecided design questions, grouped by category and heading like the `Features/`
 
 # Minigames
 
-- Are minigames optional side content, or required for progress somewhere?
-  - Minigames are strictly optional side content restricted to the casino.
-  - Playing minigames allows players to earn casino chips.
-- Are minigames real-time? How does that fit a turn-based game, and what do other players do while someone plays?
-  - Minigames have different types:
-    - Plumber matches are turn-based and synchronized with the rest of the world.
-    - The copulation Taiko drum game is real-time: in multiplayer, the rest of the world continues moving in real time; in single-player, it does not consume a turn.
 - Are there minigames for production skills (crafting, cooking, fishing), or is production instant?
 
 ## Arcade
 
-- What hits the plumber (projectiles, enemies, other players), and does the player's Eva directly decide the outcome or is it a pure skill game?
-  - The plumber match spawns an enemy; the player takes no damage.
-  - Evasion stat is king: only evasion prevents the plumber from being knocked off the player's head.
-  - Spells and mystical arts are disabled during plumber matches.
-- What is the goal: survive as long as possible, reach a score, beat another player or NPC?
-- Where do arcade machines exist (the player's settlement, towns, both), and what do they reward: money, items, affinity, nothing?
-  - Arcade machines and the like are all located in the casino and award casino chips.
+- What is the goal of the plumber match: survive as long as possible, reach a score, beat another player or NPC?
 - Is blackjack still included? Should there be any gambling at all, and what other minigames do you imagine?
 - Should NPCs play arcade games with the player, and does it raise affinity?
 
@@ -161,8 +148,6 @@ Undecided design questions, grouped by category and heading like the `Features/`
 - What are the controls: mouse clicks, keys, both?
 - Where do the songs come from, and how many are needed? Original music?
 - Does difficulty depend on stats, the partner, or the species?
-- Is the taiko drum used for anything besides offspring?
-  - The Taiko drum minigame is used specifically for copulation / offspring.
 
 # Multiplayer
 
@@ -276,45 +261,11 @@ Undecided design questions, grouped by category and heading like the `Features/`
 
 ## Main Quests
 
-- What is the story: the premise, the goal, an ending? Is there an ending at all, or is it a sandbox the player can ignore the main quest in forever?
-  - The game is an open-ended sandbox; players are free to pursue their own goals and can ignore the main quest and story entirely.
-  - The overarching story premise and ending remain undecided and open for future design.
-- When progress is shared, what happens to a player who joins later or is far weaker than the others?
-  - Shared progression does not enforce artificial catch-up mechanics for late or weaker players.
-  - In co-op (similar to joining an existing Minecraft server), players coordinate organically and choose their own roles and pace.
-- Is there a prologue or tutorial at the start of a new game?
-  - An in-game help menu provides reference documentation explaining basic mechanics.
-  - Story quest NPCs introduce core mechanics organically by incorporating them into early quest objectives.
-  - Story quests remain optional; there is no mandatory tutorial prologue.
-- Does the main quest tie into cultivation tiers, factions or settlement growth?
-  - Main quests do not hard-lock or gate cultivation tiers, factions, or settlement progression.
-  - Main quests award useful items to incentivize engagement without making them mandatory.
+- What is the story premise, and is there an ending?
 
 ## Side Quests
 
-- Where do side quests come from: a quest board, NPCs, randomly generated? Can they be repeated?
-  - Quests are divided into two distinct categories:
-    - Story Quests: The main narrative line accompanied by branching side-story quests.
-    - Town Quests: Repeatable, randomly generated quests accepted from any settlement (planned for future implementation).
-- What are the rewards: money, items, affinity, manuals?
-  - Town quest rewards are strictly currency-based.
-  - Quests award multiple distinct currencies tied to specific quest types rather than a single centralized currency, preventing economy imbalances and encouraging players to engage with diverse gameplay systems.
-  - Specific currency types and denominations remain open for future balance passes.
-- Can side quests expire or be failed? What happens when they do?
-  - Town quests operate on a countdown timer.
-  - Failing or letting a quest expire results in a Karma loss.
-  - Quest failure may also penalize Affinity with the posting NPC.
-- What other quest types are planned besides extermination: fetch, escort, delivery, crafting orders, hunting a unique NPC?
-  - Town quests are initially constrained to two core types:
-    - Monster Extermination: Clearing hostile monsters in a generated field.
-    - Item Turn-in: Delivering specified item types/materials requested by the quest.
-- Is the extermination area its own temporary map? Can the player leave before finishing, and does its danger scale with the player or the quest giver?
-  - Exterminations spawn players into a randomly generated field map filled with monsters.
-  - Quest difficulty levels are randomly generated and clearly advertised on the settlement board prior to acceptance.
-  - Players are permitted to flee by reaching the map boundary and stepping off, but fleeing immediately flags the quest as failed.
-- In multiplayer, can only some players take a quest? Do all of them enter the area?
-  - Accepted quests are independent from other players and bound to the accepting player's party.
-  - Party members follow the player into quest areas.
+- What are the specific currency types and denominations for quest rewards?
 
 # Relationships
 
@@ -443,7 +394,7 @@ Undecided design questions, grouped by category and heading like the `Features/`
 ## Game Screen > HUD Elements
 
 - What goes on the hotbar: items, skills, spells, techniques? Is it triggered by keys 1 to 0 or clicks?
-- Is there a clock or date display, a minimap or a quest tracker?
+- Is there a minimap or a quest tracker?
 - How are a party of up to 8 and other players shown: a party panel, HP bars over heads? Is there a hotkey for the settlement board?
 
 # World
@@ -456,7 +407,7 @@ Undecided design questions, grouped by category and heading like the `Features/`
 ## World Clock
 
 - Is there a day and night cycle? What does night change: visibility, enemies, NPC sleep?
-- How are the other calendar units defined: month, season, year? Do seasons and weather exist, and what do they change?
+- How many months are in a year, and do months have names? Do seasons and weather exist, and what do they change?
 - Do characters age and die of old age?
 - Can the player wait or sleep to skip time? What are the limits?
 

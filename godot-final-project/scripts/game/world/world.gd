@@ -77,6 +77,8 @@ var world_tile: Vector2i = Vector2i.ZERO
 var is_world_map: bool = false
 # How many turns one step takes here
 var turns_per_step: int = 1
+# True when the weekly reset came while players were on this generated map, so it resets once they all leave
+var reset_due: bool = false
 # The map's tiles, from the map scene
 var tile_map: TileMapLayer
 
@@ -354,6 +356,7 @@ func save(include_players: bool = true) -> Dictionary:
 		"type": map_type,
 		"world_tile_x": world_tile.x,
 		"world_tile_y": world_tile.y,
+		"reset_due": reset_due,
 		"next_entity_id": next_entity_id,
 		"entities": entity_data,
 	}

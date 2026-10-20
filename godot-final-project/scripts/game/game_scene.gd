@@ -27,6 +27,9 @@ func _ready() -> void:
 	# The world clock follows every tick the turn system advances
 	turn_manager.tick_advanced.connect(world_clock.advance_tick)
 
+	# Generated maps reset at the start of every week
+	world_clock.week_passed.connect(maps.reset_generated_maps)
+
 	# Start last, so the first characters spawned already get their controls
 	session.start()
 

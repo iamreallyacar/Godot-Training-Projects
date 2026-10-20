@@ -17,4 +17,3 @@
 4. Figure out art development pipeline
 5. Expand on features (answer the questions in [[Open Questions]])
 6. Figure out how cultivation fits into the game
-7. World map

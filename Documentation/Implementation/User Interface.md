@@ -74,6 +74,7 @@ Files: `scenes/ui/character_creation.tscn`, `scripts/ui/character_creation.gd`. 
 - [ ] `GSC-6` Tooltip
 - [ ] `GSC-7` Message log
 - [ ] `GSC-8` Pause menu button
+- [ ] `GSC-11` Time, weekday and date display
 - Notes:
   - Windows are `CanvasLayer`s that stop mouse input, so clicks never reach the field; buttons have no keyboard focus, so keys don't press them
   - The window never changes the inventory. It emits `drop_requested`, and `ActionSystem` turns that into a drop action, the same route as field clicks

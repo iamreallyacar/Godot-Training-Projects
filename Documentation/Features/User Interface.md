@@ -67,6 +67,7 @@
 - `GSC-6` Tooltip
 - `GSC-7` Message log
 - `GSC-8` On-screen pause menu button as an alternative to Esc
+- `GSC-11` A display of the time, the day of the week and the date
 
 # World Map Screen
 

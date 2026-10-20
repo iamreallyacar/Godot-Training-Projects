@@ -7,11 +7,17 @@ signal clock_turn_passed
 signal hour_passed(hour: int)
 # Emitted every time a day passes, with the new day number (starting at 0)
 signal day_passed(day: int)
+# Emitted every time a new week starts (on Sunday), with the new week number (starting at 0)
+signal week_passed(week: int)
 
 # The clock gains energy like a Speed 100 character, so it takes one clock turn per action's worth of energy
 const TICKS_PER_CLOCK_TURN: int = int(Character.ACTION_ENERGY_THRESHOLD)
 const CLOCK_TURNS_PER_HOUR: int = 100
 const HOURS_PER_DAY: int = 24
+# Days are numbered 0 (Sunday) to 6 (Saturday), and a new world starts on a Sunday
+const DAYS_PER_WEEK: int = 7
+# Every month is exactly 4 weeks
+const DAYS_PER_MONTH: int = 28
 
 const TICKS_PER_HOUR: int = TICKS_PER_CLOCK_TURN * CLOCK_TURNS_PER_HOUR
 const TICKS_PER_DAY: int = TICKS_PER_HOUR * HOURS_PER_DAY
@@ -36,8 +42,12 @@ func advance_tick() -> void:
 		return
 	hour_passed.emit(get_hour())
 
-	if total_ticks % TICKS_PER_DAY == 0:
-		day_passed.emit(get_day())
+	if total_ticks % TICKS_PER_DAY != 0:
+		return
+	day_passed.emit(get_day())
+
+	if get_weekday() == 0:
+		week_passed.emit(get_week())
 
 
 # Sets the time directly, e.g. when loading a save. Announces nothing, since no time passed
@@ -65,6 +75,28 @@ func get_hour() -> int:
 func get_day() -> int:
 	@warning_ignore("integer_division")
 	return total_ticks / TICKS_PER_DAY
+
+
+# Returns the day of the week, from 0 (Sunday) to 6 (Saturday)
+func get_weekday() -> int:
+	return get_day() % DAYS_PER_WEEK
+
+
+# Returns the current week, starting at 0
+func get_week() -> int:
+	@warning_ignore("integer_division")
+	return get_day() / DAYS_PER_WEEK
+
+
+# Returns the day of the month, starting at 0
+func get_day_of_month() -> int:
+	return get_day() % DAYS_PER_MONTH
+
+
+# Returns the current month, starting at 0
+func get_month() -> int:
+	@warning_ignore("integer_division")
+	return get_day() / DAYS_PER_MONTH
 
 
 # ==============================================================================

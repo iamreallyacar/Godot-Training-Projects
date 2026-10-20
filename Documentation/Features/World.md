@@ -20,6 +20,7 @@ In Elin, time follows the player, so being faster doesn't let you do more in a d
 - `CLK-3` There is one global clock. It moves like a Speed 100 character as long as any player in the world is acting
 - `CLK-5` Only maps with a player on them tick. Maps without a player are frozen until a player enters
 - `CLK-6` Idea: things that grow over time, like plants, catch up on the ticks they missed when a player returns to their map
+- `CLK-7` A week has 7 days, Sunday to Saturday, and starts on Sunday. A month has 28 days, so every month is exactly 4 weeks. A new world starts on Sunday, the first day of the first month
 - `CLK-4` A player's blocked step never lets time pass, and actions that cannot make progress are canceled before time advances
 
 # Weekly Cycle

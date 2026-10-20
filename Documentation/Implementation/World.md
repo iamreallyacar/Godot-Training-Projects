@@ -46,6 +46,7 @@ Player 1 has Speed 100. Player 2 and NPC 1 have Speed 200.
 - [x] `CLK-5` Only maps with a player on them tick
 	- Notes: a map is unloaded into saved data when its last player leaves, so frozen maps are simply not in the turn order. No per-map clock is needed
 - [ ] `CLK-6` Catch-up ticks for maps that were frozen
+- [x] `CLK-7` Weekday, day of the month and month, worked out from the clock; days are numbered 0 (Sunday) to 6 (Saturday) in code
 - [x] `CLK-4` Stuck player actions are dropped before ticks advance, and a blocked step never lets time pass
 - Notes:
   - `WorldClock` owns `total_ticks`, which is what a save stores. Everything else (clock turns, hour, day) is worked out from it. It emits `clock_turn_passed`, `hour_passed` and `day_passed`. Loading a save sets the time without emitting anything
@@ -56,9 +57,11 @@ Player 1 has Speed 100. Player 2 and NPC 1 have Speed 200.
 - [ ] `WKC-1` Dead NPCs with a role in non-player settlements are replaced at the start of each week
 - [ ] `WKC-2` Exploration teams return to base at the end of each week
 - [ ] `WKC-3` Humiliation drops by 1 every week
-- [ ] `WKC-4` Wild and random maps not owned by players or established towns reset completely
+- [x] `WKC-4` Generated maps reset completely at the start of each week
+	- Notes: a reset map is simply forgotten, so it is generated again on the next entry. The home settlement and the world map have no type, so they never reset
 - [ ] `WKC-5` Temporary hostility from attacking a Friendly NPC may reset
-- [ ] `WKC-7` Delay a due reset until the last player leaves the map
+- [x] `WKC-7` Delay a due reset until the last player leaves the map
+	- Notes: `reset_due` is saved with the map, so a reset still waits after a save and load
 - [ ] `WKC-6` Companion respawn timers run for 7 days from death, independent of the week reset
 
 # Maps

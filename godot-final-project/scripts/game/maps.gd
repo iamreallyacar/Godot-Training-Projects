@@ -87,9 +87,11 @@ func load_map(map_id: String, new_map_info: Dictionary = {}) -> World:
 	return world
 
 
-# Host: saves a map and unloads it, so it stops taking turns until a player enters again
+# Host: saves a map and unloads it, so it stops taking turns until a player enters again.
+# A map whose weekly reset came while players were on it is forgotten instead, so it is generated again next time
 func unload_map(world: World) -> void:
-	stored_maps[world.map_id] = world.save(false)
+	if not world.reset_due:
+		stored_maps[world.map_id] = world.save(false)
 	_remove_world(world)
 
 
@@ -101,6 +103,7 @@ func _add_world(map_id: String, info: Dictionary) -> World:
 
 	var world: World = WORLD_SCENE.instantiate()
 	world.setup(map_id, str(info.get("scene", default_scene)), map_type, world_tile)
+	world.reset_due = bool(info.get("reset_due", false))
 	if map_id == WORLD_MAP_ID:
 		world.is_world_map = true
 		world.turns_per_step = WORLD_MAP_TURNS_PER_STEP
@@ -248,6 +251,24 @@ func _on_world_enter_requested(character: Character, world_map: World) -> void:
 
 	var world: World = load_map(map_id, new_map_info)
 	move_player(character, map_id, world.get_entry_tile(character.entry_side))
+
+
+# ==============================================================================
+# Weekly Reset
+# ==============================================================================
+
+# Host: at the start of a week, every generated map resets completely. Maps with players on them reset once they all leave
+func reset_generated_maps(_week: int = 0) -> void:
+	if not multiplayer.is_server():
+		return
+
+	# keys() returns a copy, so erasing inside the loop is safe
+	for map_id in stored_maps.keys():
+		if not str(stored_maps[map_id].get("type", "")).is_empty():
+			stored_maps.erase(map_id)
+	for world in get_worlds():
+		if not world.map_type.is_empty():
+			world.reset_due = true
 
 
 # ==============================================================================
