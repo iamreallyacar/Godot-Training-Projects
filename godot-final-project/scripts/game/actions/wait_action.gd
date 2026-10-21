@@ -10,6 +10,5 @@ func get_type() -> String:
 	return TYPE
 
 
-func perform(_world: World, actor: Character) -> bool:
-	actor.consume_energy()
+func perform(_world: World, _actor: Character) -> bool:
 	return true

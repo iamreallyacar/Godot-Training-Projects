@@ -11,6 +11,8 @@ const MAX_TICK_SEARCH: int = 100000
 
 # List of acting characters
 var characters: Array[Character] = []
+# The map each acting character is on, so NPCs on different maps keep a fixed order (entity ids repeat across maps)
+var _map_ids: Dictionary[Character, String] = {}
 
 # Ticks passed since the game started on this computer. Used to tell whether time passed, and in the turn log
 var ticks_passed: int = 0
@@ -20,15 +22,17 @@ var ticks_passed: int = 0
 # Character Registration
 # ==============================================================================
 
-# Adds a Character to the acting list
-func register_character(character: Character) -> void:
+# Adds a Character on a map to the acting list
+func register_character(character: Character, map_id: String) -> void:
 	if not characters.has(character):
 		characters.append(character)
+	_map_ids[character] = map_id
 
 
 # Removes a Character from the acting list
 func unregister_character(character: Character) -> void:
 	characters.erase(character)
+	_map_ids.erase(character)
 
 
 # ==============================================================================
@@ -42,15 +46,24 @@ func get_ready_characters() -> Array[Character]:
 		if character.can_act():
 			ready_list.append(character)
 
-	# Deterministic sort:
-	# 1. Players take priority over NPCs
-	# 2. Ties within the same group preserve stable registration order
-	ready_list.sort_custom(func(a: Character, b: Character) -> bool:
-		if a.is_player != b.is_player:
-			return a.is_player # true (player) comes before false (NPC)
-		return characters.find(a) < characters.find(b)
-	)
+	ready_list.sort_custom(_acts_before)
 	return ready_list
+
+
+# Returns true if a acts before b when both are ready on the same tick (TR-11). The order never depends on
+# when characters entered the world, so it stays the same after changing maps and after loading:
+# players before NPCs, players in slot order, NPCs by map and then entity id
+func _acts_before(a: Character, b: Character) -> bool:
+	if a.is_player != b.is_player:
+		return a.is_player
+	if a.is_player:
+		return a.slot < b.slot
+
+	var a_map: String = _map_ids.get(a, "")
+	var b_map: String = _map_ids.get(b, "")
+	if a_map != b_map:
+		return a_map < b_map
+	return a.entity_id < b.entity_id
 
 
 # Advances time by 1 tick

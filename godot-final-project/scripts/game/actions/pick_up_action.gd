@@ -17,6 +17,5 @@ func is_valid(world: World, _actor: Character) -> bool:
 
 
 func perform(world: World, actor: Character) -> bool:
-	actor.consume_energy()
 	world.pick_up_items_at(actor, actor.grid_pos)
 	return true

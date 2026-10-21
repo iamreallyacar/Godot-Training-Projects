@@ -30,6 +30,14 @@ func is_valid(world: World, actor: Character) -> bool:
 	return auto or _is_adjacent(actor, target)
 
 
+# A hit takes one turn, and a chasing step takes a step's worth of turns (several on the world map)
+func get_step_cost(world: World, actor: Character) -> int:
+	var target: Character = _get_target(world)
+	if target == null or _is_adjacent(actor, target):
+		return 1
+	return world.turns_per_step
+
+
 func perform(world: World, actor: Character) -> bool:
 	var target: Character = _get_target(world)
 
@@ -37,7 +45,6 @@ func perform(world: World, actor: Character) -> bool:
 	# an auto attack once the target is defeated
 	if _is_adjacent(actor, target):
 		actor.clear_path()
-		actor.consume_energy()
 		target.take_damage(Combat.calculate_damage(actor, target))
 		if target.is_defeated():
 			world.defeat_character(target)
@@ -48,9 +55,7 @@ func perform(world: World, actor: Character) -> bool:
 	actor.set_path(world.find_path(actor, target.grid_pos))
 	if not actor.has_path():
 		# No way to get closer right now; the turn is spent waiting
-		actor.consume_energy()
 		return false
-	actor.consume_energy(Character.ACTION_ENERGY_THRESHOLD * world.turns_per_step)
 	world.step_along_path(actor)
 	actor.clear_path()
 	return false

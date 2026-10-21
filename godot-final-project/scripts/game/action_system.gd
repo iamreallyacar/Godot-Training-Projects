@@ -41,7 +41,7 @@ var turn_log: TurnLog = TurnLog.new()
 # Called when the node enters the scene tree for the first time
 func _ready() -> void:
 	# Characters joining or leaving the world join or leave the turn order
-	maps.character_spawned.connect(turn_manager.register_character)
+	maps.character_spawned.connect(_on_world_character_spawned)
 	maps.character_removed.connect(_on_world_character_removed)
 	maps.cleared.connect(_on_world_cleared)
 
@@ -194,7 +194,7 @@ func _take_step() -> StepOutcome:
 		var slot: int = actor.slot
 		var action: Action = pending_actions[slot]
 		var actor_name: String = TurnLog.describe(actor)
-		var finished: bool = action.perform(maps.world_of(actor), actor)
+		var finished: bool = _perform_turn(action, maps.world_of(actor), actor)
 		if finished:
 			pending_actions.erase(slot)
 
@@ -213,7 +213,7 @@ func _take_step() -> StepOutcome:
 	var chosen_type: String = npc_action.get_type() if npc_action else "nothing"
 	if npc_action == null or not npc_action.is_valid(world, actor):
 		npc_action = WaitAction.new()
-	npc_action.perform(world, actor)
+	_perform_turn(npc_action, world, actor)
 
 	var npc_text: String = npc_action.get_type()
 	if npc_text != chosen_type:
@@ -222,11 +222,17 @@ func _take_step() -> StepOutcome:
 		TurnLog.describe(actor), npc_text, energy_before, actor.current_energy])
 	turn_log.check(actor.current_energy < energy_before, "TR-15",
 		"%s took a turn without spending energy" % TurnLog.describe(actor))
-
-	# An NPC's turn always ends, even if its action finished without using energy
-	if actor.can_act():
-		actor.consume_energy()
 	return StepOutcome.ACTED
+
+
+# Spends the turns the action's next step costs, then performs it. Returns true when the action is finished.
+# The only place a turn's energy is spent. Spending comes first, since an actor that changes map during perform
+# becomes a new object and energy spent on the old one would be lost
+func _perform_turn(action: Action, world: World, actor: Character) -> bool:
+	var turns: int = action.get_step_cost(world, actor)
+	turn_log.check(turns >= 1, "TR-15", "%s costs %d turns" % [action.get_type(), turns])
+	actor.consume_energy(Character.ACTION_ENERGY_THRESHOLD * maxi(turns, 1))
+	return action.perform(world, actor)
 
 
 # Returns true if any NPC currently has enough energy to act
@@ -296,7 +302,7 @@ func _check_actions_can_progress() -> void:
 			"player %d's %s can't make progress but is still queued" % [slot, pending_actions[slot].get_type()])
 
 
-# TR-11: ready players come before NPCs, in slot order
+# TR-11: ready players come before NPCs, in slot order. NPC order is checked by TurnManager's sort itself
 func _check_ready_order(ready_characters: Array[Character]) -> void:
 	if not OS.is_debug_build():
 		return
@@ -312,6 +318,11 @@ func _check_ready_order(ready_characters: Array[Character]) -> void:
 # ==============================================================================
 # Signal Callbacks
 # ==============================================================================
+
+# A character joined the world: it takes turns, ordered by the map it is on
+func _on_world_character_spawned(character: Character) -> void:
+	turn_manager.register_character(character, maps.world_of(character).map_id)
+
 
 # A character is leaving the world: forget its turn and its queued action
 func _on_world_character_removed(character: Character) -> void:

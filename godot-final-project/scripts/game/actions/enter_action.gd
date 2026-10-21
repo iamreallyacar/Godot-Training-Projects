@@ -17,6 +17,5 @@ func is_valid(world: World, actor: Character) -> bool:
 
 
 func perform(world: World, actor: Character) -> bool:
-	actor.consume_energy()
 	world.enter_map(actor)
 	return true

@@ -294,9 +294,9 @@ Taking a turn:
 
 One commit each, playing the game after each:
 
-1. Rule checks and turn log on the *current* code. Any check that fails shows a rule the code already breaks
-2. Turn order by slot and fixed NPC order; full energy after defeat
-3. `get_step_cost`, with energy spent only by the turn cycle
+1. ~~Rule checks and turn log on the *current* code~~ (done: no rule broke in play)
+2. ~~Turn order by slot and fixed NPC order; full energy after defeat~~ (done)
+3. ~~`get_step_cost`, with energy spent only by the turn cycle~~ (done)
 4. Path into `MoveAction`; a chase ends when it can't get closer
 5. Decide, step and loop; time passing in one jump; idle players left out (`TR-12`, `TR-13`, `BUG-2`). The checks from step 1 confirm nothing else changed
 6. Whole-number energy (optional; changes the save format)

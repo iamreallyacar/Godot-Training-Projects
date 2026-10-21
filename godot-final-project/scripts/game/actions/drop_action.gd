@@ -30,7 +30,6 @@ func perform(world: World, actor: Character) -> bool:
 	if not actor.inventory.remove_from_slot(slot_index, count):
 		return true
 
-	actor.consume_energy()
 	world.drop_items_at(item_path, count, actor.grid_pos)
 	return true
 

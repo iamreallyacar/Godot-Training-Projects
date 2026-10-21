@@ -32,8 +32,8 @@ func set_world(new_world: World) -> void:
 
 # Checks what the mouse is over and updates the hub when it changes
 func _process(_delta: float) -> void:
-	# Nothing to hover without a world
-	if not is_instance_valid(world) or not is_instance_valid(tile_map):
+	# Nothing to hover without a world. A map being unloaded leaves the scene tree before it is freed
+	if not is_instance_valid(world) or not is_instance_valid(tile_map) or not tile_map.is_inside_tree():
 		_hide()
 		return
 

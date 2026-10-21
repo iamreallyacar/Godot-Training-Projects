@@ -24,7 +24,13 @@ func can_progress(world: World, actor: Character) -> bool:
 	return is_valid(world, actor)
 
 
-# Performs one turn of the action. Returns true when the action is finished
+# Returns how many turns the next step of the action takes. The turn cycle spends them before calling perform,
+# since a character that changes map during perform becomes a new object
+func get_step_cost(_world: World, _actor: Character) -> int:
+	return 1
+
+
+# Performs one turn of the action, without spending energy (the turn cycle already has). Returns true when the action is finished
 func perform(_world: World, _actor: Character) -> bool:
 	return true
 

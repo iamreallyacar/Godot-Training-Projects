@@ -33,11 +33,15 @@ func can_progress(world: World, actor: Character) -> bool:
 	return is_valid(world, actor)
 
 
+# Every step, including stepping off the edge, takes a step's worth of turns (several on the world map)
+func get_step_cost(world: World, _actor: Character) -> int:
+	return world.turns_per_step
+
+
 func perform(world: World, actor: Character) -> bool:
-	# Stepping off the edge takes a step's worth of time, then leaves for the world map
+	# Stepping off the edge leaves for the world map
 	var exit_side: Vector2i = world.get_exit_side(actor, destination)
 	if actor.is_player and exit_side != Vector2i.ZERO:
-		actor.consume_energy(Character.ACTION_ENERGY_THRESHOLD * world.turns_per_step)
 		world.exit_by_edge(actor, exit_side)
 		return true
 
@@ -49,8 +53,7 @@ func perform(world: World, actor: Character) -> bool:
 	if not actor.has_path():
 		return true
 
-	# Consume energy and step one tile, on every computer. A world-map step is worth several turns
-	actor.consume_energy(Character.ACTION_ENERGY_THRESHOLD * world.turns_per_step)
+	# Step one tile, on every computer
 	world.step_along_path(actor)
 
 	# Players pick up whatever is on the tile they stepped onto, as part of the step
