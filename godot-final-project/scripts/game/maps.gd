@@ -77,6 +77,7 @@ func load_map(map_id: String, new_map_info: Dictionary = {}) -> World:
 		stored_maps.erase(map_id)
 		return world
 
+	# A map seen for the first time starts from its creation info, with home placed on its world tile
 	var info: Dictionary = new_map_info.duplicate()
 	if map_id == HOME_MAP_ID:
 		var home_tile: Vector2i = _find_world_tile(HOME_MAP_ID)
@@ -100,6 +101,7 @@ func _add_world(map_id: String, info: Dictionary) -> World:
 	var default_scene: String = GENERATED_MAP_SCENE if map_type != "" else MAP_SCENES.get(map_id, "")
 	var world_tile := Vector2i(SaveReader.read_int(info, "world_tile_x", 0, "Map"), SaveReader.read_int(info, "world_tile_y", 0, "Map"))
 
+	# Build the world from the info, falling back to the map scene known for this id
 	var world: World = WORLD_SCENE.instantiate()
 	world.setup(map_id, SaveReader.read_string(info, "scene", default_scene, "Map"), map_type, world_tile)
 	world.reset_due = SaveReader.read_bool(info, "reset_due", false, "Map")
@@ -107,6 +109,7 @@ func _add_world(map_id: String, info: Dictionary) -> World:
 		world.is_world_map = true
 		world.turns_per_step = WORLD_MAP_TURNS_PER_STEP
 
+	# Pass the world's events on, so listeners only need to watch Maps
 	world.character_spawned.connect(character_spawned.emit)
 	world.character_removed.connect(character_removed.emit)
 	world.edge_exited.connect(_on_world_edge_exited.bind(world))
@@ -118,7 +121,8 @@ func _add_world(map_id: String, info: Dictionary) -> World:
 
 # Returns the world-map tile whose type is map_type, or the world map's centre if there is none
 func _find_world_tile(map_type: String) -> Vector2i:
-	var tiles: TileMapLayer = load(MAP_SCENES[WORLD_MAP_ID]).instantiate()
+	var scene: PackedScene = load(MAP_SCENES[WORLD_MAP_ID])
+	var tiles: TileMapLayer = scene.instantiate()
 	var found: Vector2i = tiles.get_used_rect().get_center()
 	for cell in tiles.get_used_cells():
 		var tile_data: TileData = tiles.get_cell_tile_data(cell)
@@ -186,6 +190,7 @@ func spawn_player(data: Dictionary) -> Character:
 	var free_tile: Vector2i = world.find_free_tile_near(tile, team as Character.Team)
 	data = data.merged({"grid_x": free_tile.x, "grid_y": free_tile.y}, true)
 
+	# Put the player in the world and show the map they are on
 	var character := world.spawn_entity(data) as Character
 	if character == null:
 		push_error("[Maps] Player data didn't make a character: %s" % data)
@@ -201,6 +206,7 @@ func despawn_player(slot: int) -> Dictionary:
 		push_error("[Maps] No player in slot %d to despawn" % slot)
 		return {}
 
+	# Save the player before removing them, and forget the map once no player is left on it
 	var world: World = world_of(character)
 	var data: Dictionary = save_player(character)
 	world.despawn_entity(character.entity_id)
@@ -261,6 +267,7 @@ func _on_world_enter_requested(character: Character, world_map: World) -> void:
 		map_id = "%s_%d_%d" % [map_type, tile.x, tile.y]
 		new_map_info = {"type": map_type, "world_tile_x": tile.x, "world_tile_y": tile.y}
 
+	# Load the map and place the player on the side they came in from
 	var world: World = load_map(map_id, new_map_info)
 	move_player(character, map_id, world.get_entry_tile(character.entry_side))
 
@@ -286,7 +293,7 @@ func reset_generated_maps(_week: int = 0) -> void:
 		return
 
 	# keys() returns a copy, so erasing inside the loop is safe
-	for map_id in stored_maps.keys():
+	for map_id: String in stored_maps.keys():
 		if not SaveReader.read_string(stored_maps[map_id], "type", "", "Map").is_empty():
 			stored_maps.erase(map_id)
 	for world in get_worlds():

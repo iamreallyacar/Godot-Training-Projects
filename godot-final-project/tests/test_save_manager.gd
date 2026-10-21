@@ -22,6 +22,7 @@ func after_test() -> void:
 func test_save_then_load() -> void:
 	assert_bool(SaveManager.save_game(FILE_NAME, {"version": 10, "maps": {"a": 1}})).is_true()
 
+	# Loading it back gives the version and a save time
 	var loaded: Dictionary = SaveManager.load_game(FILE_NAME)
 	assert_int(SaveReader.read_int(loaded, "version", 0, "Test")).is_equal(10)
 	assert_bool(loaded.has("last_saved_time")).is_true()
@@ -34,7 +35,7 @@ func test_save_does_not_change_input() -> void:
 	assert_dict(data).is_equal({"version": 10})
 
 
-# No temporary file is left behind
+# Saving leaves no temporary file behind and records a save time
 func test_no_temp_file_left() -> void:
 	SaveManager.save_game(FILE_NAME, {"version": 10})
 	assert_bool(FileAccess.file_exists(SaveManager.SAVE_DIR + FILE_NAME + ".tmp")).is_false()

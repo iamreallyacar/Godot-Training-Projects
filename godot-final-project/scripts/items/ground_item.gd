@@ -14,6 +14,7 @@ var count: int = 1
 @onready var sprite: Sprite2D = $Sprite2D
 @onready var count_label: Label = $CountLabel
 
+
 # Called when the node enters the scene tree for the first time
 func _ready() -> void:
 	super()
@@ -26,10 +27,10 @@ func get_kind() -> String:
 	return KIND
 
 
-# Set the count of the item
+# Sets how many items lie here
 func set_count(new_count: int) -> void:
 	count = new_count
-	# Update count label
+	# The label only exists once the node is ready; _ready draws it otherwise
 	if is_node_ready():
 		_update_count_label()
 
@@ -39,6 +40,7 @@ func _update_sprite() -> void:
 	var item := GameData.get_item(item_id)
 	var icon: Texture2D = item.get_display_icon() if item else ItemResource.MISSING_ICON
 
+	# Scale it so every icon shows at the same size
 	sprite.texture = icon
 	sprite.scale = Vector2.ONE * (ICON_SIZE / icon.get_width())
 

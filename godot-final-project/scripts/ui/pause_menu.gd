@@ -10,6 +10,8 @@ signal quit_requested
 
 @onready var center_container: CenterContainer = $CenterContainer
 @onready var save_load_menu: SaveLoadMenu = $SaveLoadMenu
+@onready var save_button: Button = %SaveButton
+@onready var load_button: Button = %LoadButton
 
 # ==============================================================================
 # Setup
@@ -17,8 +19,20 @@ signal quit_requested
 
 # Shows the buttons only the host may use
 func set_host_mode(is_host: bool) -> void:
-	$CenterContainer/VBoxContainer/SaveButton.visible = is_host
-	$CenterContainer/VBoxContainer/LoadButton.visible = is_host
+	save_button.visible = is_host
+	load_button.visible = is_host
+
+
+# Shows a message box over the menu, e.g. when a save can't be loaded
+func show_message(text: String) -> void:
+	var dialog := AcceptDialog.new()
+	dialog.title = "Notice"
+	dialog.dialog_text = text
+	# The box is only needed once, so it frees itself when closed
+	dialog.confirmed.connect(dialog.queue_free)
+	dialog.canceled.connect(dialog.queue_free)
+	add_child(dialog)
+	dialog.popup_centered()
 
 
 # ==============================================================================

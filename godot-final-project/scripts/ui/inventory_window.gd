@@ -15,9 +15,9 @@ var selected_slot: int = -1
 var slot_group := ButtonGroup.new()
 
 @onready var window: Control = $Window
-@onready var slot_grid: GridContainer = $Window/MarginContainer/VBoxContainer/SlotGrid
-@onready var drop_one_button: Button = $Window/MarginContainer/VBoxContainer/ButtonRow/DropOneButton
-@onready var drop_all_button: Button = $Window/MarginContainer/VBoxContainer/ButtonRow/DropAllButton
+@onready var slot_grid: GridContainer = %SlotGrid
+@onready var drop_one_button: Button = %DropOneButton
+@onready var drop_all_button: Button = %DropAllButton
 
 
 # Called when the node enters the scene tree for the first time
@@ -36,6 +36,7 @@ func set_inventory(new_inventory: Inventory) -> void:
 	if inventory and inventory.changed.is_connected(_refresh):
 		inventory.changed.disconnect(_refresh)
 
+	# Follow the new inventory's changes, if there is one
 	inventory = new_inventory
 	if inventory:
 		inventory.changed.connect(_refresh)
@@ -66,7 +67,8 @@ func _refresh() -> void:
 	var slot_count: int = inventory.slots.size() if inventory else 0
 	_build_slots(slot_count)
 
-	for index in slot_count:
+	# Fill each slot button from its inventory slot
+	for index: int in slot_count:
 		var slot_button: InventorySlot = slot_grid.get_child(index)
 		slot_button.set_contents(inventory.get_slot_item(index), inventory.get_slot_count(index))
 

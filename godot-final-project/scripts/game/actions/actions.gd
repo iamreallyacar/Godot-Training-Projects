@@ -20,6 +20,7 @@ static func from_dict(data: Dictionary) -> Action:
 	if not (type is String and types.has(type)):
 		return null
 
+	# Build the action and let it read its own fields, refusing any of the wrong type
 	var action: Action = types[type].new()
 	if not action.load_data(data):
 		return null

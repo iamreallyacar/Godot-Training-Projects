@@ -40,6 +40,7 @@ func test_paths_become_ids() -> void:
 		"away_characters": {"2": character.duplicate(true)},
 	}
 
+	# Paths are swapped for ids in maps and away characters
 	var upgraded: Dictionary = SaveUpgrades.upgrade(data)
 	var entities: Dictionary = upgraded["maps"]["home_settlement"]["entities"]
 	assert_str(entities["1"]["species"]).is_equal("placeholder")

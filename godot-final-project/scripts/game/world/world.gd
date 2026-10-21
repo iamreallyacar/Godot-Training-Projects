@@ -104,8 +104,8 @@ func spawn_entity(data: Dictionary, entity_id: int = -1) -> Entity:
 	container.add_child(entity)
 	_register_entity(entity)
 
+	# Characters also sync their inventory and HP, and join the turn order
 	var character := entity as Character
-
 	if character:
 		# Send inventory changes to the player who owns it
 		if multiplayer.is_server():
@@ -117,8 +117,12 @@ func spawn_entity(data: Dictionary, entity_id: int = -1) -> Entity:
 	# Tell the players on this map to create the same entity
 	if multiplayer.is_server():
 		_send_to_map_peers(_client_spawn_entity, [entity.save(), entity.entity_id])
-
 	return entity
+
+
+# Returns the entity with this id, or null if it isn't on this map
+func _get_entity(entity_id: int) -> Entity:
+	return entities.get(entity_id)
 
 
 # Removes an entity from the world and from every lookup table
@@ -135,6 +139,7 @@ func despawn_entity(entity_id: int) -> void:
 			players.erase(character.slot)
 		character_removed.emit(character)
 
+	# Free it once it is forgotten everywhere
 	entity.queue_free()
 
 	# Tell the players on this map to remove it too
@@ -153,7 +158,7 @@ func defeat_character(character: Character) -> void:
 # Removes every entity, so the world can be rebuilt
 func clear() -> void:
 	# keys() returns a copy, so despawning inside the loop is safe
-	for entity_id in entities.keys():
+	for entity_id: int in entities.keys():
 		despawn_entity(entity_id)
 	next_entity_id = 1
 
@@ -174,6 +179,7 @@ func _register_entity(entity: Entity) -> void:
 	next_entity_id = max(next_entity_id, entity.entity_id + 1)
 	entities[entity.entity_id] = entity
 
+	# Players are also kept by slot
 	var character := entity as Character
 	if character and character.is_player:
 		players[character.slot] = character
@@ -182,7 +188,7 @@ func _register_entity(entity: Entity) -> void:
 # Returns every character in the world, in spawn order
 func get_characters() -> Array[Character]:
 	var found: Array[Character] = []
-	for entity in entities.values():
+	for entity: Entity in entities.values():
 		var character := entity as Character
 		if character:
 			found.append(character)
@@ -237,6 +243,7 @@ func get_exit_side(actor: Character, destination: Vector2i) -> Vector2i:
 	if is_world_map or edge_tile == destination or actor.grid_pos != edge_tile:
 		return Vector2i.ZERO
 
+	# Step one tile off the map, along whichever axis the destination lies past the edge
 	var offset: Vector2i = destination - edge_tile
 	if offset.x != 0:
 		return Vector2i(signi(offset.x), 0)
@@ -298,6 +305,7 @@ func find_free_tile_near(tile: Vector2i, team: Character.Team) -> Vector2i:
 				seen[next] = true
 				to_visit.append(next)
 
+	# No free tile anywhere, so share the starting one rather than fail the spawn
 	push_warning("[World] Map %s has no free tile, so a character shares %s" % [map_id, tile])
 	return start
 
@@ -317,7 +325,7 @@ func get_map_type_at(tile: Vector2i) -> String:
 # Returns every ground item on a tile
 func get_ground_items_at(tile: Vector2i) -> Array[GroundItem]:
 	var found: Array[GroundItem] = []
-	for entity in entities.values():
+	for entity: Entity in entities.values():
 		var ground_item := entity as GroundItem
 		if ground_item and ground_item.grid_pos == tile:
 			found.append(ground_item)
@@ -342,6 +350,7 @@ func drop_items_at(item_id: String, count: int, tile: Vector2i) -> void:
 			_set_ground_item_count(ground_item, ground_item.count + count)
 			return
 
+	# No pile of this item here yet, so start a new one
 	spawn_entity({
 		"kind": GroundItem.KIND,
 		"item": item_id,
@@ -371,6 +380,7 @@ func save(include_players: bool = true) -> Dictionary:
 			continue
 		entity_data[str(entity_id)] = entities[entity_id].save()
 
+	# Keep the map's own info alongside its entities
 	return {
 		"scene": map_scene_path,
 		"type": map_type,
@@ -397,8 +407,10 @@ func load_data(data: Dictionary) -> void:
 		entity_ids.append(int(str(id_text)))
 	entity_ids.sort()
 	for entity_id in entity_ids:
-		spawn_entity(entity_data[str(entity_id)], entity_id)
+		var entity_entry: Dictionary = entity_data[str(entity_id)]
+		spawn_entity(entity_entry, entity_id)
 
+	# Never reuse an id the saved map had already handed out
 	next_entity_id = maxi(next_entity_id, SaveReader.read_int(data, "next_entity_id", 1, "Map " + map_id))
 
 
@@ -454,7 +466,7 @@ func _client_despawn_entity(entity_id: int) -> void:
 # Client: animates a character the host moved
 @rpc("authority", "call_remote", "reliable")
 func _client_move_character(entity_id: int, tile: Vector2i) -> void:
-	var character := entities.get(entity_id) as Character
+	var character := _get_entity(entity_id) as Character
 	if character == null:
 		_report_desync(entity_id, "move")
 		return
@@ -464,7 +476,7 @@ func _client_move_character(entity_id: int, tile: Vector2i) -> void:
 # Client: shows a pile's new count after part of it was picked up
 @rpc("authority", "call_remote", "reliable")
 func _client_set_ground_item_count(entity_id: int, new_count: int) -> void:
-	var ground_item := entities.get(entity_id) as GroundItem
+	var ground_item := _get_entity(entity_id) as GroundItem
 	if ground_item == null:
 		_report_desync(entity_id, "ground item count")
 		return
@@ -474,7 +486,7 @@ func _client_set_ground_item_count(entity_id: int, new_count: int) -> void:
 # Client: sets a character's HP to the host's value
 @rpc("authority", "call_remote", "reliable")
 func _client_set_hp(entity_id: int, hp: int) -> void:
-	var character := entities.get(entity_id) as Character
+	var character := _get_entity(entity_id) as Character
 	if character == null:
 		_report_desync(entity_id, "HP")
 		return
@@ -484,7 +496,7 @@ func _client_set_hp(entity_id: int, hp: int) -> void:
 # Client: replaces a character's inventory with the host's copy
 @rpc("authority", "call_remote", "reliable")
 func _client_receive_inventory(entity_id: int, inventory_data: Array) -> void:
-	var character := entities.get(entity_id) as Character
+	var character := _get_entity(entity_id) as Character
 	if character == null:
 		_report_desync(entity_id, "inventory")
 		return

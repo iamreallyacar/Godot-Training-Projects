@@ -47,6 +47,7 @@ text = "Inventory"
 horizontal_alignment = 1
 
 [node name="SlotGrid" type="GridContainer" parent="Window/MarginContainer/VBoxContainer"]
+unique_name_in_owner = true
 layout_mode = 2
 theme_override_constants/h_separation = 4
 theme_override_constants/v_separation = 4
@@ -58,6 +59,7 @@ theme_override_constants/separation = 8
 alignment = 1
 
 [node name="DropOneButton" type="Button" parent="Window/MarginContainer/VBoxContainer/ButtonRow"]
+unique_name_in_owner = true
 custom_minimum_size = Vector2(120, 32)
 layout_mode = 2
 focus_mode = 0
@@ -65,6 +67,7 @@ disabled = true
 text = "Drop 1"
 
 [node name="DropAllButton" type="Button" parent="Window/MarginContainer/VBoxContainer/ButtonRow"]
+unique_name_in_owner = true
 custom_minimum_size = Vector2(120, 32)
 layout_mode = 2
 focus_mode = 0

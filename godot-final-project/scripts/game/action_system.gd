@@ -121,8 +121,9 @@ func _start_turn_cycle() -> void:
 
 	# Acquire the turn processing lock
 	is_processing_turn = true
-	var generation: int = _world_generation
+	var cycle_generation: int = _world_generation
 
+	# Keep taking steps until no one has anything left to do
 	while true:
 		var step: Step = run_step()
 		if step == Step.STOP:
@@ -134,7 +135,7 @@ func _start_turn_cycle() -> void:
 			step_timer.start()
 			await step_timer.timeout
 			# The world was rebuilt during the pause, so this cycle belongs to a world that's gone
-			if generation != _world_generation:
+			if cycle_generation != _world_generation:
 				return
 
 	# Release the lock once no one has anything left to do
@@ -184,6 +185,7 @@ func _players_need_time() -> bool:
 	if not pending_actions.is_empty():
 		return true
 
+	# Players paying off a multi-turn action still need time to pass
 	for character: Character in maps.get_players().values():
 		if character.current_energy < 0:
 			return true
@@ -253,10 +255,11 @@ func _take_turn(actor: Character) -> bool:
 		npc_action = WaitAction.new()
 	_perform_turn(npc_action, world, actor)
 
-	var npc_text: String = npc_action.get_type()
-	if npc_text != chosen_type:
-		npc_text = "can't %s, waits instead" % chosen_type
-	turn_log.add(turn_manager.ticks_passed, "%s %s, energy %s -> %s" % [actor_name, npc_text,
+	# Log what the NPC actually did, noting when its choice was swapped for a wait
+	var npc_summary: String = npc_action.get_type()
+	if npc_summary != chosen_type:
+		npc_summary = "can't %s, waits instead" % chosen_type
+	turn_log.add(turn_manager.ticks_passed, "%s %s, energy %s -> %s" % [actor_name, npc_summary,
 		TurnLog.energy_text(energy_before), TurnLog.energy_text(actor.current_energy)])
 	return turn_log.check(actor.current_energy < energy_before, "TR-15", "%s took a turn without spending energy" % actor_name)
 

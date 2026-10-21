@@ -2,11 +2,13 @@ extends Control
 
 # The first screen: new game, resume, load, join a host, quit. Hands saves and the host character to the Game Scene
 
+const GAME_SCENE_PATH: String = "res://scenes/game/game_scene.tscn"
+
 @onready var center_container: CenterContainer = $CenterContainer
 @onready var save_load_menu: SaveLoadMenu = $SaveLoadMenu
-@onready var resume_button: Button = $CenterContainer/ButtonGroup/ResumeButton
-@onready var host_check_box: CheckBox = $CenterContainer/ButtonGroup/HostCheckBox
-@onready var address_input: LineEdit = $CenterContainer/ButtonGroup/AddressInput
+@onready var resume_button: Button = %ResumeButton
+@onready var host_check_box: CheckBox = %HostCheckBox
+@onready var address_input: LineEdit = %AddressInput
 @onready var character_creation: CharacterCreation = $CharacterCreation
 @onready var message_dialog: AcceptDialog = $MessageDialog
 
@@ -31,6 +33,7 @@ func _show_disconnect_message() -> void:
 	if Network.disconnect_message.is_empty():
 		return
 
+	# Clear it, so it only shows once
 	_show_message(Network.disconnect_message)
 	Network.disconnect_message = ""
 
@@ -63,7 +66,8 @@ func _enter_game() -> void:
 		center_container.visible = true
 		return
 
-	get_tree().change_scene_to_file("res://scenes/game/game_scene.tscn")
+	# Hosting worked or wasn't wanted, so go in
+	get_tree().change_scene_to_file(GAME_SCENE_PATH)
 
 
 # Reads a save and enters the Game Scene with it. A save that can't be read or loaded is refused here with a message,
@@ -77,6 +81,7 @@ func _load_and_enter(file_name: String) -> void:
 		_show_message("%s was made by a different version of the game and can't be loaded." % file_name)
 		return
 
+	# The save is usable, so hand it to the Game Scene
 	SaveManager.pending_save_data = save_data
 	_enter_game()
 
@@ -113,13 +118,15 @@ func _on_join_game_button_pressed() -> void:
 	if address.is_empty():
 		address = Network.DEFAULT_ADDRESS
 
+	# Give up with a message if connecting can't even start
 	if Network.join_game(address) != OK:
 		push_warning("[Network] Couldn't start connecting to %s" % address)
 		_show_message("Couldn't connect to \"%s\". Check the address and try again." % address)
 		return
 
+	# A joining player gets the world from the host, not from a save
 	SaveManager.pending_save_data = {}
-	get_tree().change_scene_to_file("res://scenes/game/game_scene.tscn")
+	get_tree().change_scene_to_file(GAME_SCENE_PATH)
 
 
 # Loads the most recent save and enters the Game Scene
@@ -127,7 +134,6 @@ func _on_resume_button_pressed() -> void:
 	var latest_file: String = SaveManager.get_latest_save_file()
 	if latest_file.is_empty():
 		return
-
 	_load_and_enter(latest_file)
 
 

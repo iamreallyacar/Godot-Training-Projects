@@ -62,7 +62,9 @@ Each phase records its findings here, then its fixes are made and play-tested be
 
 ## Phase 4: Readability
 
-- [ ] File by file with [[Checking Instructions]]: function order, block spacing, a comment above each function and block, specific names
+- [x] File by file with [[Checking Instructions]]: function order, block spacing, a comment above each function and block, specific names
+	- Every function and every block after a blank line has a comment; vague local names renamed; deep node paths now `%UniqueName`
+	- Warnings: 0 (from 93), and all five warning types are now Errors
 
 ## Phase 5: Testing Foundation
 
@@ -98,7 +100,7 @@ Open items from the first review, checked against the current code. Done since t
 - [x] **Silent host/join failures** - Visibility, Medium
 	- `TitleScreen` only uses `push_warning`, so the player sees nothing. Show them in `message_dialog`
 	- Done: hosting, joining and loading from the title screen show a message. A save that can't be loaded is refused there instead of quietly starting a new world
-	- Still silent: loading a refused save from the in-game Pause Menu only logs a warning (the world stays as it was)
+	- The Pause Menu now shows a message too when a save can't be read or loaded (the world stays as it was)
 - Untyped variables: now counted by the warnings, see Warnings below
 - [ ] **Pathfinding rebuilds the whole grid on every lookup and ignores terrain** - Extension, Medium (High once map obstacles start)
 	- `Pathfinder.find_path` clears the region and re-marks every blocked tile each call. No tile is ever solid
@@ -108,8 +110,9 @@ Open items from the first review, checked against the current code. Done since t
 	- Slot states `"empty"`, `"free"`, `"taken"` are typed out in both `slots.gd` and `slot_picker.gd`. Use an enum
 - [x] **Entity kinds** - Extension, Low
 	- Kinds are written in both `get_kind()` and `World.ENTITY_SCENES`, and `spawn_entity` puts every non-Character under `GroundItems`. Let each entity say which container it belongs in
-- [ ] **Fragile node paths** (`$CenterContainer/PanelContainer/...`) in `save_load_menu.gd`, `title_screen.gd` and `inventory_window.gd` - Readability, Low
+- [x] **Fragile node paths** (`$CenterContainer/PanelContainer/...`) in `save_load_menu.gd`, `title_screen.gd` and `inventory_window.gd` - Readability, Low
 	- Use `%UniqueName`
+	- Done, along with `info_hub.gd` and the Pause Menu's Save and Load buttons
 - [ ] **Team rules** in `is_hostile_to` / `can_share_tile_with` are if-chains - Extension, Low
 	- The Relationships feature will want a team-to-team table. Leave until then
 - [ ] **Settings** are read and written by hand per key - Extension, Low
@@ -126,25 +129,23 @@ Most per file: `save_manager.gd` 26, `world.gd` 19, `slots.gd` 19, `character.gd
 
 What they come from:
 
-- [ ] **Untyped variables** (49) - Visibility, Medium
+- [x] **Untyped variables** (49) - Visibility, Medium
 	- Each one also makes the lines that use it unsafe. Most of `save_manager.gd`'s 26 come from `var full_path = ...` and `var file = ...`. Fixing these first clears a good share of the rest
-- [ ] **Data read from saves and the network** (about 30, `int(data.get(...))` and similar) - Visibility, Medium
+- [x] **Data read from saves and the network** (about 30, `int(data.get(...))` and similar) - Visibility, Medium
 	- This is where bad data enters the game, so it is exactly where checks belong. Decide in Phase 2 how each part reads its section safely, rather than silencing each line
-- [ ] **Untyped collections in game logic** (about 15) - Visibility, High
+- [x] **Untyped collections in game logic** (about 15) - Visibility, High
 	- `ActionSystem` loops over `maps.get_players().values()` untyped, so `has_path()`, `can_act()` and `consume_energy()` are never checked. A renamed method in `Character` would only fail mid-turn. This is in the turn code
 	- `World`'s entity lookups cast from untyped dictionaries (5 unsafe casts), and `ENTITY_SCENES` is an untyped `Dictionary`
-- [ ] **Engine types not narrowed** (about 10) - Readability, Low
+- [x] **Engine types not narrowed** (about 10) - Readability, Low
 	- `PlayerController` reads `event.button_index` after checking the type but on the untyped `event`; `load(...).instantiate()` on a `Resource`; `PauseMenu` sets `visible` on a `Node`
-- [ ] Once a warning type reaches zero, raise it to Error so it can't come back
+- [x] Once a warning type reaches zero, raise it to Error so it can't come back
+	- Done in Phase 4: all five types are at zero and set to Error
 
 How the count was made: the open editor runs a GDScript language server (port 6005). A small script opened every `.gd` file through it and collected the warnings. It could become a check run before each commit (Phase 2)
 
 ## Open Bugs
 
-- `BUG-1` (error when loading with clients connected) - one-line fix in `Slots._send_slot_lists`. Part of Phase 2's host/client list
-- `BUG-2` (Speed 0 freezes the game) - design problem: tick counting one at a time and the turn cycle looping with no progress. Part of Phase 1
-- `BUG-3` (player placed on a hostile's tile) - small fix, but check in Phase 3 whether there is one shared "nearest free tile" helper or several placement paths
-- `BUG-4` (client clock stops) - design problem: no rule for what state is sent to clients and when. Part of Phase 2's host/client list
+- `BUG-1` to `BUG-5` are fixed. Open bugs are tracked in `Bug Tracker.md` (now only `BUG-6`)
 
 # Phase 1 Results
 

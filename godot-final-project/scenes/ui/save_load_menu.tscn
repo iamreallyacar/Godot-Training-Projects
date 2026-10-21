@@ -48,11 +48,13 @@ text = "Select Save File"
 horizontal_alignment = 1
 
 [node name="SaveItemList" type="ItemList" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=121276385]
+unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 200)
 layout_mode = 2
 size_flags_vertical = 3
 
 [node name="NoSavesLabel" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=532886174]
+unique_name_in_owner = true
 visible = false
 layout_mode = 2
 text = "No save files found"
@@ -64,12 +66,14 @@ theme_override_constants/separation = 20
 alignment = 1
 
 [node name="ConfirmLoadButton" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/ButtonRow" unique_id=348736392]
+unique_name_in_owner = true
 custom_minimum_size = Vector2(120, 40)
 layout_mode = 2
 disabled = true
 text = "Load"
 
 [node name="BackButton" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/ButtonRow" unique_id=1472751406]
+unique_name_in_owner = true
 custom_minimum_size = Vector2(120, 40)
 layout_mode = 2
 text = "Back"

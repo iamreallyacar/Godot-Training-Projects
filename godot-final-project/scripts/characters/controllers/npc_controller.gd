@@ -20,7 +20,6 @@ func choose_action() -> Action:
 	# Otherwise, alternate between stepping left and right
 	var step_direction: Vector2i = Vector2i.LEFT if moving_left else Vector2i.RIGHT
 	moving_left = not moving_left
-
 	return MoveAction.new(character.grid_pos + step_direction)
 
 
@@ -30,8 +29,9 @@ func _find_adjacent_enemy() -> Character:
 		push_error("[NPC] Can't find the world of %s, so it never attacks" % TurnLog.describe(character))
 		return null
 
-	for offset in NEIGHBOUR_OFFSETS:
-		for other in world.get_characters_at(character.grid_pos + offset):
+	# Check the four tiles around the NPC for a living enemy
+	for offset: Vector2i in NEIGHBOUR_OFFSETS:
+		for other: Character in world.get_characters_at(character.grid_pos + offset):
 			if character.is_hostile_to(other) and not other.is_defeated():
 				return other
 	return null

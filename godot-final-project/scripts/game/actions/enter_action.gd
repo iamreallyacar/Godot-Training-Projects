@@ -7,6 +7,7 @@ class_name EnterAction
 const TYPE: String = "enter"
 
 
+# Entering is sent as "enter"
 func get_type() -> String:
 	return TYPE
 
@@ -16,6 +17,7 @@ func is_valid(world: World, actor: Character) -> bool:
 	return actor.is_player and world.is_world_map
 
 
+# Moves the actor into the map of its world-map tile
 func perform(world: World, actor: Character) -> bool:
 	world.enter_map(actor)
 	return true

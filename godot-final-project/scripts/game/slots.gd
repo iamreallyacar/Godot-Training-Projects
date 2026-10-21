@@ -73,10 +73,12 @@ func add_new_character(slot: int, choices: Dictionary) -> void:
 func match_characters_to_joined_slots() -> void:
 	var joined_slots: Array[int] = Network.get_joined_slots()
 
+	# Characters whose players haven't joined go away into their slots
 	for slot in maps.get_players():
 		if slot not in joined_slots:
 			away_characters[slot] = maps.despawn_player(slot)
 
+	# Joined players without a character in the world get theirs back
 	for slot in joined_slots:
 		if maps.get_player(slot) == null:
 			_spawn_player_character(slot)
@@ -131,19 +133,28 @@ func _host_receive_join_request() -> void:
 	if not multiplayer.is_server():
 		return
 
+	# Show the client which slots it can pick
 	_send_slot_list(multiplayer.get_remote_sender_id())
 
 
 # Host: a client picked a slot. choices is empty for an existing character, or Character Creation's choices for an empty slot
 @rpc("any_peer", "call_remote", "reliable")
-func _host_receive_slot_pick(slot, choices) -> void:
+func _host_receive_slot_pick(slot_value: Variant, choices_value: Variant) -> void:
 	if not multiplayer.is_server():
 		return
 
+	# Only a peer that hasn't joined yet can pick a slot
 	var peer_id: int = multiplayer.get_remote_sender_id()
 	if Network.has_joined(peer_id):
 		push_warning("[Slots] Peer %d picked a slot after already joining" % peer_id)
 		return
+
+	# Both values come from the network, so check their types before using them
+	if not (slot_value is int and choices_value is Dictionary):
+		_send_slot_list(peer_id, "That slot doesn't exist.")
+		return
+	var slot: int = slot_value
+	var choices: Dictionary = choices_value
 
 	# Someone else may have got there first, so send a fresh list with the reason
 	var refusal: String = _check_slot_pick(slot, choices)
@@ -154,7 +165,7 @@ func _host_receive_slot_pick(slot, choices) -> void:
 	# A new character waits in its slot like any other, so it spawns the same way
 	if not choices.is_empty():
 		add_new_character(slot, {
-			"name": GameData.clean_name(choices["name"]),
+			"name": GameData.clean_name(str(choices["name"])),
 			"species": choices["species"],
 			"class": choices["class"],
 		})
@@ -167,13 +178,14 @@ func _host_receive_slot_pick(slot, choices) -> void:
 	match_characters_to_joined_slots()
 
 
-# Host: returns why a slot pick is refused, or "" if it's allowed. Both values come from the network
-func _check_slot_pick(slot, choices) -> String:
-	if not (slot is int and choices is Dictionary) or slot <= Network.HOST_SLOT or slot > Network.SLOT_COUNT:
+# Host: returns why a slot pick is refused, or "" if it's allowed
+func _check_slot_pick(slot: int, choices: Dictionary) -> String:
+	if slot <= Network.HOST_SLOT or slot > Network.SLOT_COUNT:
 		return "That slot doesn't exist."
 	if maps.get_player(slot) != null:
 		return "Someone else just picked that character."
 
+	# Existing characters are picked as they are; only empty slots take new choices
 	var has_character: bool = away_characters.has(slot)
 	if choices.is_empty() and not has_character:
 		return "That slot is empty."
@@ -238,6 +250,7 @@ func _client_receive_slots(slots: Array, message: String) -> void:
 	if Network.local_slot != 0:
 		return
 
+	# Show the slots, with the reason if a pick was refused
 	slot_picker.show_slots(slots, message)
 	# A plain update while making a character keeps Character Creation open; a refusal goes back to the slots
 	if character_creation.visible:

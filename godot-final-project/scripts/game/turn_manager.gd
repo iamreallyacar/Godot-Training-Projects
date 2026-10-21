@@ -44,6 +44,7 @@ func get_ready_characters(is_idle: Callable) -> Array[Character]:
 		if character.can_act() and not is_idle.call(character):
 			ready_list.append(character)
 
+	# Put them in turn order
 	ready_list.sort_custom(_acts_before)
 	return ready_list
 
@@ -57,6 +58,7 @@ func _acts_before(a: Character, b: Character) -> bool:
 	if a.is_player:
 		return a.slot < b.slot
 
+	# NPCs act in order of map, then entity id, so the order is the same every run
 	if not (_map_ids.has(a) and _map_ids.has(b)):
 		push_error("[Turns] A character was registered without its map, so its turn order isn't fixed")
 	var a_map: String = _map_ids.get(a, "")
@@ -85,6 +87,7 @@ func ticks_until_energy(character: Character, energy: int) -> int:
 	if missing <= 0:
 		return 0
 
+	# A character that gains no energy will never get there
 	var gain: int = character.get_energy_per_tick()
 	if gain <= 0:
 		return -1
@@ -102,5 +105,6 @@ func advance_ticks(count: int) -> void:
 		character.gain_energy(count)
 	ticks_passed += count
 
-	for i in count:
+	# Announce each tick separately, so per-tick listeners run once per tick
+	for _tick in count:
 		tick_advanced.emit()

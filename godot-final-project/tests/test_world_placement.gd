@@ -33,6 +33,7 @@ func test_empty_tile_is_used() -> void:
 func test_hostile_tile_is_avoided() -> void:
 	_add_character(Character.Team.HOSTILE, Vector2i(10, 10))
 
+	# The player is moved to a tile next to it
 	var tile: Vector2i = _world.find_free_tile_near(Vector2i(10, 10), Character.Team.PLAYER)
 	assert_vector(tile).is_not_equal(Vector2i(10, 10))
 	assert_int(absi(tile.x - 10) + absi(tile.y - 10)).is_equal(1)
@@ -54,6 +55,7 @@ func test_blocked_corner_searches_further() -> void:
 	for tile: Vector2i in [Vector2i(0, 0), Vector2i(1, 0), Vector2i(0, 1)]:
 		_add_character(Character.Team.HOSTILE, tile)
 
+	# The nearest free tiles are two steps from the corner
 	var found: Vector2i = _world.find_free_tile_near(Vector2i(0, 0), Character.Team.PLAYER)
 	assert_int(found.x + found.y).is_equal(2)
 

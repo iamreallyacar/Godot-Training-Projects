@@ -12,7 +12,7 @@ var slots: Array[Dictionary] = []
 
 # Creates an inventory with the given number of empty slots
 func _init(slot_count: int = DEFAULT_SLOT_COUNT) -> void:
-	for i in slot_count:
+	for _slot_number in slot_count:
 		slots.append({})
 
 
@@ -25,6 +25,7 @@ func add_item(item_id: String, count: int) -> int:
 	if count <= 0:
 		return 0
 
+	# remaining counts down as items find a place
 	var max_stack: int = _get_max_stack(item_id)
 	var remaining: int = count
 
@@ -33,7 +34,8 @@ func add_item(item_id: String, count: int) -> int:
 		if remaining <= 0:
 			break
 		if slot.get("item") == item_id:
-			var added: int = mini(remaining, max_stack - slot["count"])
+			var held: int = slot["count"]
+			var added: int = mini(remaining, max_stack - held)
 			slot["count"] += added
 			remaining -= added
 
@@ -47,6 +49,7 @@ func add_item(item_id: String, count: int) -> int:
 			slot["count"] = added
 			remaining -= added
 
+	# Only announce a change if anything was actually added
 	if remaining < count:
 		changed.emit()
 	return remaining
@@ -57,19 +60,20 @@ func remove_item(item_id: String, count: int) -> bool:
 	if count <= 0 or count_item(item_id) < count:
 		return false
 
+	# Take from the first slots holding the item until enough are gone
 	var remaining: int = count
 	for slot in slots:
 		if remaining <= 0:
 			break
 		if slot.get("item") == item_id:
-			var removed: int = mini(remaining, slot["count"])
+			var held: int = slot["count"]
+			var removed: int = mini(remaining, held)
 			slot["count"] -= removed
 			remaining -= removed
 
 			# A slot with nothing left becomes empty again
 			if slot["count"] <= 0:
 				slot.clear()
-
 	changed.emit()
 	return true
 
@@ -79,13 +83,13 @@ func remove_from_slot(index: int, count: int) -> bool:
 	if count <= 0 or count > get_slot_count(index):
 		return false
 
+	# Take the items out of the slot
 	var slot: Dictionary = slots[index]
 	slot["count"] -= count
 
 	# A slot with nothing left becomes empty again
 	if slot["count"] <= 0:
 		slot.clear()
-
 	changed.emit()
 	return true
 
@@ -103,7 +107,7 @@ func count_item(item_id: String) -> int:
 	return total
 
 
-# Returns the item path in a slot, or "" if the slot is empty or doesn't exist
+# Returns the item id in a slot, or "" if the slot is empty or doesn't exist
 func get_slot_item(index: int) -> String:
 	if index < 0 or index >= slots.size():
 		return ""
@@ -159,7 +163,7 @@ func load_data(data: Array) -> void:
 			push_warning("[Save] Inventory: skipped a bad slot: %s" % entry_data)
 			continue
 
+		# The entry is good, so it fills its slot
 		slots[index]["item"] = item_id
 		slots[index]["count"] = count
-
 	changed.emit()

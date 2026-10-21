@@ -21,13 +21,16 @@ mouse_filter = 2
 layout_mode = 2
 
 [node name="NameLabel" type="Label" parent="Panel/VBoxContainer" unique_id=1092355365]
+unique_name_in_owner = true
 layout_mode = 2
 horizontal_alignment = 1
 
 [node name="TeamLabel" type="Label" parent="Panel/VBoxContainer" unique_id=1801394261]
+unique_name_in_owner = true
 layout_mode = 2
 horizontal_alignment = 1
 
 [node name="HPLabel" type="Label" parent="Panel/VBoxContainer" unique_id=1095009608]
+unique_name_in_owner = true
 layout_mode = 2
 horizontal_alignment = 1

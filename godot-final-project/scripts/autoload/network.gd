@@ -37,6 +37,7 @@ func host_game(port: int = DEFAULT_PORT) -> Error:
 	if error != OK:
 		return error
 
+	# Only switch over once the peer has started, so a failure leaves the old connection in place
 	multiplayer.multiplayer_peer = peer
 	return OK
 
@@ -48,6 +49,7 @@ func join_game(address: String, port: int = DEFAULT_PORT) -> Error:
 	if error != OK:
 		return error
 
+	# Only switch over once the peer has started, so a failure leaves the old connection in place
 	multiplayer.multiplayer_peer = peer
 	return OK
 
@@ -90,7 +92,7 @@ func get_slot(peer_id: int) -> int:
 
 # Turns a slot back into the peer playing it, or 0 if nobody is playing it
 func get_peer_id(slot: int) -> int:
-	var peer_id = _peer_slots.find_key(slot)
+	var peer_id: Variant = _peer_slots.find_key(slot)
 	return peer_id if peer_id != null else 0
 
 

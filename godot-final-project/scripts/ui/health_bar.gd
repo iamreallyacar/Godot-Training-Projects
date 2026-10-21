@@ -16,6 +16,7 @@ func set_character(new_character: Character) -> void:
 	if is_instance_valid(character) and character.hp_changed.is_connected(_on_hp_changed):
 		character.hp_changed.disconnect(_on_hp_changed)
 
+	# Follow the new character's HP
 	character = new_character
 	character.hp_changed.connect(_on_hp_changed)
 

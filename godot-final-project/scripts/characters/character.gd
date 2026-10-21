@@ -38,6 +38,7 @@ var is_player: bool:
 
 # Stats after species and class modifiers are applied
 var current_stats: Dictionary = {}
+# Energy saved up towards the next action. The character can act at ENERGY_PER_TURN
 var current_energy: int = ENERGY_PER_TURN
 # How this character acts when no player controls it: a name from NPCBehaviours
 var behaviour: String = NPCBehaviours.DEFAULT
@@ -85,14 +86,10 @@ func recalculate_stats() -> void:
 		for stat: String in character_class.stat_modifiers:
 			current_stats[stat] = current_stats.get(stat, 0) + character_class.stat_modifiers[stat]
 
+	# Warn about stat names that nothing will ever read
 	for stat: String in current_stats:
 		if not Stats.is_known(stat):
 			push_warning("[Stats] Unknown stat \"%s\" on %s, so it is ignored" % [stat, TurnLog.describe(self)])
-
-
-# Returns a stat's value, or its default if species and class don't set it
-func get_stat(stat: String) -> int:
-	return int(current_stats.get(stat, Stats.DEFAULTS.get(stat, 0)))
 
 
 # Hands control of the character to a new controller, replacing any old one
@@ -106,6 +103,12 @@ func set_controller(new_controller: CharacterController) -> void:
 # ==============================================================================
 # Stats & Energy
 # ==============================================================================
+
+# Returns a stat's value, or its default if species and class don't set it
+func get_stat(stat: String) -> int:
+	var value: float = current_stats.get(stat, Stats.DEFAULTS.get(stat, 0))
+	return int(value)
+
 
 # Returns character's speed
 func get_speed() -> float:
@@ -129,7 +132,8 @@ func get_def() -> int:
 
 # Returns a stat's Potential (levelling speed multiplier), or 100 (normal) if undefined
 func get_potential(stat: String) -> int:
-	return int(current_stats.get(stat + Stats.POTENTIAL_SUFFIX, Stats.DEFAULT_POTENTIAL))
+	var value: float = current_stats.get(stat + Stats.POTENTIAL_SUFFIX, Stats.DEFAULT_POTENTIAL)
+	return int(value)
 
 
 # Lowers HP by an amount, never below 0
@@ -277,6 +281,7 @@ func load_data(data: Dictionary) -> void:
 	if species == null or character_class == null:
 		push_warning("[Save] Character: no species or class, so it uses default stats: %s" % data)
 
+	# What it is called, and which player slot it fills
 	character_name = SaveReader.read_string(data, "name", "", "Character")
 	slot = SaveReader.read_int(data, "slot", 0, "Character")
 

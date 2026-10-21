@@ -3,10 +3,13 @@ class_name InfoHub
 
 # Shows the name, team and HP of the character under the mouse, and hides over nothing
 
+# A tile the mouse can never be over, so the next lookup always runs
+const NO_TILE: Vector2i = Vector2i(2147483647, 2147483647)
+
 @onready var panel: PanelContainer = $Panel
-@onready var name_label: Label = $Panel/VBoxContainer/NameLabel
-@onready var team_label: Label = $Panel/VBoxContainer/TeamLabel
-@onready var hp_label: Label = $Panel/VBoxContainer/HPLabel
+@onready var name_label: Label = %NameLabel
+@onready var team_label: Label = %TeamLabel
+@onready var hp_label: Label = %HPLabel
 
 # Tick to also show the hovered character's energy and queued action while developing (host only)
 @export var show_debug_info: bool = false
@@ -22,7 +25,7 @@ var debug_source: Callable
 # Shows the debug text under the HP, added in code so the scene stays unchanged
 var _debug_label: Label
 # The tile the mouse was over last frame, so the lookup only runs when it changes
-var hovered_tile: Vector2i = Vector2i(2147483647, 2147483647)
+var hovered_tile: Vector2i = NO_TILE
 
 
 # Starts hidden until the mouse is over a character
@@ -52,7 +55,7 @@ func _process(_delta: float) -> void:
 	# The shown character may have been defeated or despawned
 	if character and not is_instance_valid(character):
 		character = null
-		hovered_tile = Vector2i(2147483647, 2147483647)
+		hovered_tile = NO_TILE
 
 	# Energy changes every step, so the debug line is refreshed every frame
 	_update_debug_label()
@@ -78,12 +81,13 @@ func _show_character(new_character: Character) -> void:
 		return
 	_disconnect_character()
 
+	# Follow the new character's HP
 	character = new_character
 	character.hp_changed.connect(_on_hp_changed)
 
 	# Fill in the text
 	name_label.text = _get_display_name(character)
-	team_label.text = (Character.Team.find_key(character.team) as String).capitalize()
+	team_label.text = str(Character.Team.find_key(character.team)).capitalize()
 	_on_hp_changed(character.hp, character.get_max_hp())
 	panel.visible = true
 

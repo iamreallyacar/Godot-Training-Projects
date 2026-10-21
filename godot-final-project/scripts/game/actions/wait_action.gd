@@ -6,9 +6,11 @@ class_name WaitAction
 const TYPE: String = "wait"
 
 
+# Waiting is sent as "wait"
 func get_type() -> String:
 	return TYPE
 
 
+# Does nothing, and is finished straight away
 func perform(_world: World, _actor: Character) -> bool:
 	return true

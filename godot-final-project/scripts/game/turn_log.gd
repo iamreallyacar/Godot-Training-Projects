@@ -23,6 +23,7 @@ func add(tick: int, text: String) -> void:
 	if _history.size() > HISTORY_SIZE:
 		_history.pop_front()
 
+	# Also show the line in the Output panel when turn logging is on
 	if print_lines:
 		print(line)
 
@@ -34,6 +35,7 @@ func check(condition: bool, rule: String, message: String) -> bool:
 	if condition:
 		return true
 
+	# Report the broken rule with the recent turns that led up to it
 	push_error("[Turn] Rule %s broken: %s\nRecent turns:\n%s" % [rule, message, "\n".join(_history)])
 	return false
 

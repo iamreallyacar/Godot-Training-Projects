@@ -63,6 +63,7 @@ func save_game(file_name: String, data: Dictionary) -> bool:
 		push_error("Failed to replace save file %s: %s" % [full_path, error_string(result)])
 		return false
 
+	# Later saves of this playthrough go to the same file
 	current_save_file = file_name
 	print("Saved game to: ", full_path)
 	return true
@@ -75,6 +76,7 @@ func load_game(file_name: String) -> Dictionary:
 		push_error("Save file not found: " + full_path)
 		return {}
 
+	# Read the whole file as text
 	var file: FileAccess = FileAccess.open(full_path, FileAccess.READ)
 	if not file:
 		push_error("Failed to open save file %s: %s" % [full_path, error_string(FileAccess.get_open_error())])
@@ -82,10 +84,13 @@ func load_game(file_name: String) -> Dictionary:
 	var json_string: String = file.get_as_text()
 	file.close()
 
+	# Anything but a JSON object is a broken save
 	var parsed: Variant = JSON.parse_string(json_string)
 	if not parsed is Dictionary:
 		push_error("Failed to parse JSON save file: " + full_path)
 		return {}
+
+	# Later saves of this playthrough go to the same file
 	current_save_file = file_name
 	print("Loaded game from: ", full_path)
 	return parsed

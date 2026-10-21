@@ -42,7 +42,7 @@ func _ready() -> void:
 # Opens the picker with every slot disabled, while waiting for the host
 func show_waiting(message: String = "Connecting...") -> void:
 	visible = true
-	for button in slot_buttons.values():
+	for button: Button in slot_buttons.values():
 		button.disabled = true
 	show_status(message)
 
@@ -51,8 +51,12 @@ func show_waiting(message: String = "Connecting...") -> void:
 func show_slots(slots: Array, message: String = "") -> void:
 	visible = true
 	_slot_states.clear()
-	for entry in slots:
-		var slot: int = int(entry.get("slot", 0))
+	for entry_value: Variant in slots:
+		# Entries come from the network, so anything that isn't a Dictionary is skipped
+		if not entry_value is Dictionary:
+			continue
+		var entry: Dictionary = entry_value
+		var slot: int = SaveReader.read_int(entry, "slot", 0, "Slot list")
 		var button: Button = slot_buttons.get(slot)
 		if button == null:
 			continue
@@ -61,7 +65,8 @@ func show_slots(slots: Array, message: String = "") -> void:
 		var state: Slots.SlotState = Slots.SlotState.TAKEN
 		var state_value: Variant = entry.get("state")
 		if state_value is int and Slots.SlotState.values().has(state_value):
-			state = state_value as Slots.SlotState
+			var state_number: int = state_value
+			state = state_number as Slots.SlotState
 		_slot_states[slot] = state
 		button.disabled = state == Slots.SlotState.TAKEN
 		match state:
@@ -72,6 +77,7 @@ func show_slots(slots: Array, message: String = "") -> void:
 			_:
 				button.text = "%s (being played)" % entry.get("label", "")
 
+	# The host's message, if any, goes under the slots
 	show_status(message)
 
 
@@ -96,7 +102,7 @@ func _on_slot_button_pressed(slot: int) -> void:
 		new_character_picked.emit(slot)
 	else:
 		# Stop a second click while the host answers
-		for button in slot_buttons.values():
+		for button: Button in slot_buttons.values():
 			button.disabled = true
 		existing_character_picked.emit(slot)
 

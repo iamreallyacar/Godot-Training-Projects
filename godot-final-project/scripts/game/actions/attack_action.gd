@@ -12,11 +12,13 @@ var target_id: int
 var auto: bool
 
 
+# Makes an attack on a target, chasing it if auto is true
 func _init(new_target_id: int = -1, new_auto: bool = false) -> void:
 	target_id = new_target_id
 	auto = new_auto
 
 
+# Attacks are sent as "attack"
 func get_type() -> String:
 	return TYPE
 
@@ -47,6 +49,7 @@ func get_step_cost(world: World, actor: Character) -> int:
 	return world.turns_per_step
 
 
+# Hits the target if it is beside the actor, or steps towards it. Returns true once the attack is over
 func perform(world: World, actor: Character) -> bool:
 	var target: Character = _get_target(world)
 
@@ -71,7 +74,8 @@ func perform(world: World, actor: Character) -> bool:
 
 # Returns the character being attacked, or null if it's not on this map
 func _get_target(world: World) -> Character:
-	return world.entities.get(target_id) as Character
+	var target: Entity = world.entities.get(target_id)
+	return target as Character
 
 
 # Returns true if the character can be attacked by the actor
@@ -85,6 +89,7 @@ func _is_adjacent(a: Character, b: Character) -> bool:
 	return World.are_adjacent(a.grid_pos, b.grid_pos)
 
 
+# Adds the target and auto to the network Dictionary
 func to_dict() -> Dictionary:
 	var data: Dictionary = super()
 	data["target_id"] = target_id
@@ -92,6 +97,7 @@ func to_dict() -> Dictionary:
 	return data
 
 
+# Reads the target and auto from the network. Returns false if either is the wrong type
 func load_data(data: Dictionary) -> bool:
 	# The target must be an entity id, and auto a true / false
 	if not (data.get("target_id") is int and data.get("auto") is bool):

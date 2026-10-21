@@ -5,11 +5,11 @@ extends GdUnitTestSuite
 
 # Only the most recent lines are kept
 func test_history_is_limited() -> void:
-	var log: TurnLog = TurnLog.new()
-	for i in TurnLog.HISTORY_SIZE + 10:
-		log.add(i, "line")
-	assert_int(log._history.size()).is_equal(TurnLog.HISTORY_SIZE)
-	assert_str(log._history[0]).starts_with("[Turn] 10 ")
+	var turn_log: TurnLog = TurnLog.new()
+	for turn in TurnLog.HISTORY_SIZE + 10:
+		turn_log.add(turn, "line")
+	assert_int(turn_log._history.size()).is_equal(TurnLog.HISTORY_SIZE)
+	assert_str(turn_log._history[0]).starts_with("[Turn] 10 ")
 
 
 # A kept rule passes through

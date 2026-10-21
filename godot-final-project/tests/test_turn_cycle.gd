@@ -38,6 +38,7 @@ func test_stops_when_no_player_needs_time() -> void:
 	_add_player(1)
 	_add_npc(1).consume_energy()
 
+	# No step to take, so no ticks pass
 	assert_int(_system.run_step()).is_equal(ActionSystem.Step.STOP)
 	assert_int(_system.turn_manager.ticks_passed).is_equal(0)
 
@@ -47,6 +48,7 @@ func test_ready_npcs_act_before_stopping() -> void:
 	_add_player(1)
 	var npc: Character = _add_npc(1)
 
+	# The NPC spends its turn, then the cycle stops
 	assert_int(_system.run_step()).is_equal(ActionSystem.Step.ACT)
 	assert_int(npc.current_energy).is_equal(0)
 	assert_int(_system.run_step()).is_equal(ActionSystem.Step.STOP)
@@ -58,6 +60,7 @@ func test_ready_player_acts_before_npc() -> void:
 	var npc: Character = _add_npc(1)
 	_system.submit_action(1, ScriptedAction.new())
 
+	# Only the player spent energy
 	assert_int(_system.run_step()).is_equal(ActionSystem.Step.ACT)
 	assert_int(player.current_energy).is_equal(0)
 	assert_int(npc.current_energy).is_equal(Character.ENERGY_PER_TURN)
@@ -69,16 +72,18 @@ func test_long_action_runs_over_several_turns() -> void:
 	var action: ScriptedAction = ScriptedAction.new(1, 3)
 	_system.submit_action(1, action)
 
+	# Run steps until the cycle stops, with a cap in case it never does
 	var steps: Array[ActionSystem.Step] = []
-	for i in 10:
+	for _attempt in 10:
 		var step: ActionSystem.Step = _system.run_step()
 		steps.append(step)
 		if step == ActionSystem.Step.STOP:
 			break
 
+	# Three steps with time passing between them, one turn each
 	var act: ActionSystem.Step = ActionSystem.Step.ACT
-	var wait: ActionSystem.Step = ActionSystem.Step.PASS_TIME
-	assert_array(steps).contains_exactly([act, wait, act, wait, act, ActionSystem.Step.STOP])
+	var pass_time: ActionSystem.Step = ActionSystem.Step.PASS_TIME
+	assert_array(steps).contains_exactly([act, pass_time, act, pass_time, act, ActionSystem.Step.STOP])
 	assert_int(action.steps_done).is_equal(3)
 	assert_int(_system.turn_manager.ticks_passed).is_equal(200)
 
@@ -88,10 +93,12 @@ func test_multi_turn_debt_is_paid_off_after_action() -> void:
 	var player: Character = _add_player(1)
 	_system.submit_action(1, ScriptedAction.new(25, 1))
 
+	# The whole 25-turn cost is spent at once and the action is done
 	assert_int(_system.run_step()).is_equal(ActionSystem.Step.ACT)
 	assert_bool(_system.pending_actions.has(1)).is_false()
 	assert_int(player.current_energy).is_equal(-24 * Character.ENERGY_PER_TURN)
 
+	# Time passes until the debt is gone, then the cycle stops
 	assert_int(_system.run_step()).is_equal(ActionSystem.Step.PASS_TIME)
 	assert_int(player.current_energy).is_equal(0)
 	assert_int(_system.run_step()).is_equal(ActionSystem.Step.STOP)
@@ -105,6 +112,7 @@ func test_idle_player_does_not_block_others() -> void:
 	npc.consume_energy()
 	_system.submit_action(2, ScriptedAction.new(1, 2))
 
+	# Player 2 acts first
 	assert_int(_system.run_step()).is_equal(ActionSystem.Step.ACT)
 	# Player 1 is full and idle, but time still passes so player 2 and the NPC can act again
 	assert_int(_system.run_step()).is_equal(ActionSystem.Step.PASS_TIME)
@@ -119,6 +127,7 @@ func test_stuck_action_is_cancelled_for_free() -> void:
 	_system.submit_action(1, action)
 	action.can_go = false
 
+	# Stops at once with nothing spent and no time passed
 	assert_int(_system.run_step()).is_equal(ActionSystem.Step.STOP)
 	assert_bool(_system.pending_actions.has(1)).is_false()
 	assert_int(_system.turn_manager.ticks_passed).is_equal(0)
@@ -131,6 +140,7 @@ func test_invalid_click_is_refused() -> void:
 	action.can_go = false
 	_system.submit_action(1, action)
 
+	# Nothing waits in the queue
 	assert_bool(_system.pending_actions.has(1)).is_false()
 
 
@@ -142,6 +152,7 @@ func test_new_click_replaces_action() -> void:
 	_system.submit_action(1, first)
 	_system.submit_action(1, second)
 
+	# Only the newest action takes a step
 	_system.run_step()
 	assert_int(first.steps_done).is_equal(0)
 	assert_int(second.steps_done).is_equal(1)
@@ -155,6 +166,7 @@ func test_npc_invalid_choice_becomes_wait() -> void:
 	npc.set_controller(WaitController.new(blocked))
 	_system.turn_manager.register_character(npc, "home")
 
+	# The NPC waits instead of its blocked action
 	assert_int(_system.run_step()).is_equal(ActionSystem.Step.ACT)
 	assert_int(blocked.steps_done).is_equal(0)
 	assert_int(npc.current_energy).is_equal(0)

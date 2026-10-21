@@ -34,18 +34,22 @@ var total_ticks: int = 0
 func advance_tick() -> void:
 	total_ticks += 1
 
+	# Each larger unit only completes on a boundary of the smaller one, so stop at the first that does not
 	if total_ticks % TICKS_PER_CLOCK_TURN != 0:
 		return
 	clock_turn_passed.emit()
 
+	# An hour may have just passed too
 	if total_ticks % TICKS_PER_HOUR != 0:
 		return
 	hour_passed.emit(get_hour())
 
+	# A day may have just passed too
 	if total_ticks % TICKS_PER_DAY != 0:
 		return
 	day_passed.emit(get_day())
 
+	# A day may also start a new week
 	if get_weekday() == 0:
 		week_passed.emit(get_week())
 

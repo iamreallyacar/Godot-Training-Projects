@@ -6,15 +6,18 @@ class_name MoveAction
 
 const TYPE: String = "move"
 
+# The tile being walked to
 var destination: Vector2i
 # Tiles left to walk, in order, not counting the tile the actor stands on. Found again when the next tile becomes blocked
 var _path: Array[Vector2i] = []
 
 
+# Makes a move towards a tile
 func _init(new_destination: Vector2i = Vector2i.ZERO) -> void:
 	destination = new_destination
 
 
+# Moves are sent as "move"
 func get_type() -> String:
 	return TYPE
 
@@ -26,6 +29,7 @@ func is_valid(world: World, actor: Character) -> bool:
 	return world.find_path(actor, destination).size() >= 2
 
 
+# Returns true if the actor can take another step: along its path, or along a new one
 func can_progress(world: World, actor: Character) -> bool:
 	# The current path is still usable
 	if not _path.is_empty() and not world.is_tile_blocked_for(actor, _path[0]):
@@ -40,6 +44,7 @@ func get_step_cost(world: World, _actor: Character) -> int:
 	return world.turns_per_step
 
 
+# Takes one step along the path, or off the edge of the map. Returns true once there is nowhere left to walk
 func perform(world: World, actor: Character) -> bool:
 	# Stepping off the edge leaves for the world map
 	var exit_side: Vector2i = world.get_exit_side(actor, destination)
@@ -70,12 +75,14 @@ func perform(world: World, actor: Character) -> bool:
 	return _path.is_empty()
 
 
+# Adds the destination to the network Dictionary
 func to_dict() -> Dictionary:
 	var data: Dictionary = super()
 	data["destination"] = destination
 	return data
 
 
+# Reads the destination from the network. Returns false if it isn't a tile position
 func load_data(data: Dictionary) -> bool:
 	# The destination must be a tile position
 	if not (data.get("destination") is Vector2i):
