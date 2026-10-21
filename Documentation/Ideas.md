@@ -31,4 +31,6 @@ Ideas, undecided items and future possibilities. Not features yet: once the user
 - Players can roll a dice on the character screen to get a random birthdate and year. The game will calculate their Bazi chart and element. Every type of item in game will have an element based on the resource it is made out of.
 - Jars can be bought from very rare merchants. Jars have a level stat. If you throw a jar at a neutral npc that is lower level than the jar, you will be able to capture the NPC in the jar.
 
+# Combat
 
+- After a right-click target is defeated, auto combat carries on with the next enemy using the targeting preference (see `ACB-3`), instead of stopping

@@ -67,6 +67,17 @@
 - `GSC-11` A display of the time, the day of the week and the date - [Medium]
 - `GSC-13` A health bar on the HUD shows the player's current HP and Max HP - [Implemented]
 
+## Info Hub
+
+The info hub shows information about whatever the mouse is over. For now that is mainly NPCs; it can show more kinds of information later.
+
+- `GSC-14` An info hub at the top centre of the screen - [Critical]
+- `GSC-15` The info hub shows the name, team and HP of the character under the mouse - [Critical]
+- `GSC-16` The info hub only follows the mouse, and hides when the mouse is over nothing - [Critical]
+- `GSC-17` When several characters share the hovered tile, the info hub shows the most important one: enemy first, then Neutral, then Friendly or Player - [Medium]
+- `GSC-18` When several characters share the hovered tile, the info hub notes how many others there are (e.g. "+2 more") - [Medium]
+- `GSC-19` The scroll wheel cycles through the characters on the hovered tile in the info hub - [Low]
+
 ## Inventory Window
 
 - `GSC-4` Inventory with 100 slots - [Implemented]

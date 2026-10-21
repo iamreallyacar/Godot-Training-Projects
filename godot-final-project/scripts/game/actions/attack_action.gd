@@ -1,0 +1,89 @@
+extends Action
+class_name AttackAction
+
+# Attacks a target. A single attack hits a target beside the actor once (left click).
+# An auto attack chases the target and hits it once per turn until it is defeated, then the fight stops (right click, see ACB-1)
+
+const TYPE: String = "attack"
+
+# The entity id of the character being attacked
+var target_id: int
+# True to chase and keep attacking until the target is defeated, false to hit once
+var auto: bool
+
+
+func _init(new_target_id: int = -1, new_auto: bool = false) -> void:
+	target_id = new_target_id
+	auto = new_auto
+
+
+func get_type() -> String:
+	return TYPE
+
+
+# The actor must still be standing and the target must be an enemy on the same map with HP left.
+# A single attack also needs the target beside the actor
+func is_valid(world: World, actor: Character) -> bool:
+	var target: Character = _get_target(world)
+	if actor.is_defeated() or not _is_valid_target(world, actor, target):
+		return false
+	return auto or _is_adjacent(actor, target)
+
+
+func perform(world: World, actor: Character) -> bool:
+	var target: Character = _get_target(world)
+
+	# Next to the target: hit it, which takes a turn. A single attack is finished after one hit,
+	# an auto attack once the target is defeated
+	if _is_adjacent(actor, target):
+		actor.clear_path()
+		actor.consume_energy()
+		target.take_damage(Combat.calculate_damage(actor, target))
+		if target.is_defeated():
+			world.defeat_character(target)
+			return true
+		return not auto
+
+	# Too far away (auto attack only): take one step towards it. The target may have moved, so the path is found again every turn
+	actor.set_path(world.find_path(actor, target.grid_pos))
+	if not actor.has_path():
+		# No way to get closer right now; the turn is spent waiting
+		actor.consume_energy()
+		return false
+	actor.consume_energy(Character.ACTION_ENERGY_THRESHOLD * world.turns_per_step)
+	world.step_along_path(actor)
+	actor.clear_path()
+	return false
+
+
+# Returns the character being attacked, or null if it's not on this map
+func _get_target(world: World) -> Character:
+	return world.entities.get(target_id) as Character
+
+
+# Returns true if the character can be attacked by the actor
+func _is_valid_target(world: World, actor: Character, target: Character) -> bool:
+	return target != null and is_instance_valid(target) and world.entities.has(target.entity_id) \
+		and actor.is_hostile_to(target) and not target.is_defeated()
+
+
+# Returns true if the two characters stand on neighbouring tiles (no diagonals, like movement)
+func _is_adjacent(a: Character, b: Character) -> bool:
+	var offset: Vector2i = (a.grid_pos - b.grid_pos).abs()
+	return offset.x + offset.y == 1
+
+
+func to_dict() -> Dictionary:
+	var data: Dictionary = super()
+	data["target_id"] = target_id
+	data["auto"] = auto
+	return data
+
+
+func load_data(data: Dictionary) -> bool:
+	# The target must be an entity id, and auto a true / false
+	if not (data.get("target_id") is int and data.get("auto") is bool):
+		return false
+	target_id = data["target_id"]
+	auto = data["auto"]
+	return true

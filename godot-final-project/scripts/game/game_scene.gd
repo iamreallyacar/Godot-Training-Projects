@@ -54,6 +54,7 @@ func _add_local_player_controls(character: Character) -> void:
 	var controller: PlayerController = PLAYER_CONTROLLER_SCENE.instantiate()
 	var world: World = maps.world_of(character)
 	controller.tile_map = world.tile_map
+	controller.world = world
 	controller.on_world_map = world.is_world_map
 	controller.action_requested.connect(action_system.request_local_action)
 	character.set_controller(controller)

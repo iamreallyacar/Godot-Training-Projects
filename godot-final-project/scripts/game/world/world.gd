@@ -174,6 +174,12 @@ func despawn_entity(entity_id: int) -> void:
 		_send_to_map_peers("_client_despawn_entity", [entity_id])
 
 
+# Host: a character's HP reached 0. Defeated NPCs leave the map; player defeat is not handled yet
+func defeat_character(character: Character) -> void:
+	if not character.is_player:
+		despawn_entity(character.entity_id)
+
+
 # Removes every entity, so the world can be rebuilt
 func clear() -> void:
 	# keys() returns a copy, so despawning inside the loop is safe
@@ -216,6 +222,15 @@ func get_characters() -> Array[Character]:
 # ==============================================================================
 # Movement & Collision Checks
 # ==============================================================================
+
+# Returns every character standing on a tile
+func get_characters_at(tile: Vector2i) -> Array[Character]:
+	var found: Array[Character] = []
+	for character in get_characters():
+		if character.grid_pos == tile:
+			found.append(character)
+	return found
+
 
 # Returns the path from the actor towards the destination, ending as close as it can get.
 # Characters the actor can't share a tile with are in the way

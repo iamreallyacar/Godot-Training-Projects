@@ -2,10 +2,12 @@
 
 Combat is automatic: once a target is chosen, the character fights on its own using the preferences below. Party members fight automatically too (see `ROL-12`).
 
-- `ACB-1` Once a target is chosen, the character keeps fighting on its own - [Critical]
-- `ACB-2` The target the player clicked is always attacked first, then the targeting preference takes over - [Critical]
+- `ACB-1` Once a target is chosen, the character keeps fighting on its own - [Implemented]
+- `ACB-2` Right-clicking an enemy chooses it as the target: the character chases it and attacks until it is defeated, then the fight stops - [Implemented]
 - `ACB-3` Targeting preference: Lowest HP, Lowest HP percentage, or Closest - [Medium]
 - `ACB-4` Chase preference, for when the target is out of range: Chase the target, Switch to another target, or Stop - [Medium]
+- `ACB-6` Left-clicking an enemy beside the player attacks it once - [Implemented]
+- `ACB-7` Left-clicking an enemy further away walks to the tile clicked, without chasing the enemy if it moves - [Implemented]
 - `ACB-5` Attack preference: - [Medium]
 	- Melee: always melee
 	- Ranged: always ranged, using the weapon in the ranged slot
