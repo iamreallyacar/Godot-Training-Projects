@@ -21,10 +21,21 @@ func _ready() -> void:
 
 # Reads the settings file. Missing settings keep their defaults
 func _load_settings() -> void:
+	# No file yet is normal on a first run; any other failure (e.g. a corrupt file) is reported
 	var config := ConfigFile.new()
-	if config.load(SETTINGS_FILE) != OK:
+	var result: Error = config.load(SETTINGS_FILE)
+	if result == ERR_FILE_NOT_FOUND:
 		return
-	confirm_unsaved_leave = config.get_value("interface", "confirm_unsaved_leave", true)
+	if result != OK:
+		push_warning("[Settings] Couldn't read %s (%s), using defaults" % [SETTINGS_FILE, error_string(result)])
+		return
+
+	# A setting of the wrong type keeps its default
+	var confirm: Variant = config.get_value("interface", "confirm_unsaved_leave", true)
+	if confirm is bool:
+		confirm_unsaved_leave = confirm
+	else:
+		push_warning("[Settings] confirm_unsaved_leave has a bad value (%s), using the default" % [confirm])
 
 
 # Writes every setting to the settings file

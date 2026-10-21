@@ -28,6 +28,8 @@ func _ready() -> void:
 
 	# The world clock follows every tick the turn system advances
 	turn_manager.tick_advanced.connect(world_clock.advance_tick)
+	# Clients get the time after every step, since their own turn cycle never runs
+	action_system.world_changed.connect(world_clock.send_to_clients)
 
 	# Generated maps reset at the start of every week
 	world_clock.week_passed.connect(maps.reset_generated_maps)
@@ -57,7 +59,9 @@ func _add_local_player_controls(character: Character) -> void:
 	controller.tile_map = world.tile_map
 	controller.world = world
 	controller.on_world_map = world.is_world_map
-	controller.action_requested.connect(action_system.request_local_action)
+	# Deferred, so Godot finishes handling the click before the turn runs. A turn that moves the player to another map
+	# removes these controls, which would otherwise happen in the middle of the click
+	controller.action_requested.connect(action_system.request_local_action, CONNECT_DEFERRED)
 	character.set_controller(controller)
 
 	# The inventory window shows this character's inventory
@@ -68,6 +72,9 @@ func _add_local_player_controls(character: Character) -> void:
 
 	# The info hub shows characters hovered on this character's map
 	info_hub.set_world(world)
+	# Only the host knows every character's energy and action, so only it can show the debug view
+	if multiplayer.is_server():
+		info_hub.debug_source = action_system.get_debug_text
 
 	# The camera follows the character
 	var camera := Camera2D.new()

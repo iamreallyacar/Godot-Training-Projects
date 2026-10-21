@@ -104,6 +104,8 @@ func setup(new_map_id: String, scene_path: String, new_map_type: String, new_wor
 	move_child(tile_map, 0)
 	if GENERATED_TILE_SOURCES.has(map_type):
 		_fill_generated_tiles()
+	elif not map_type.is_empty():
+		push_warning("[Save] Map %s: unknown map type %s, so it has no tiles" % [map_id, map_type])
 	pathfinder = Pathfinder.new(tile_map)
 
 
@@ -150,7 +152,7 @@ func spawn_entity(data: Dictionary, entity_id: int = -1) -> Entity:
 
 	# Tell the players on this map to create the same entity
 	if multiplayer.is_server():
-		_send_to_map_peers("_client_spawn_entity", [entity.save(), entity.entity_id])
+		_send_to_map_peers(_client_spawn_entity, [entity.save(), entity.entity_id])
 
 	return entity
 
@@ -173,7 +175,7 @@ func despawn_entity(entity_id: int) -> void:
 
 	# Tell the players on this map to remove it too
 	if multiplayer.is_server():
-		_send_to_map_peers("_client_despawn_entity", [entity_id])
+		_send_to_map_peers(_client_despawn_entity, [entity_id])
 
 
 # Host: a character's HP reached 0. Defeated NPCs leave the map; defeated players wake up at home (see DTH-1)
@@ -261,7 +263,7 @@ func step_to(actor: Character, tile: Vector2i) -> void:
 	actor.move_to_tile(tile)
 	if is_world_map:
 		actor.entry_side = from_tile - actor.grid_pos
-	_send_to_map_peers("_client_move_character", [actor.entity_id, actor.grid_pos])
+	_send_to_map_peers(_client_move_character, [actor.entity_id, actor.grid_pos])
 
 
 # Returns the side of the map the actor would step off by walking towards the destination, or zero if it wouldn't.
@@ -355,7 +357,7 @@ func drop_items_at(item_path: String, count: int, tile: Vector2i) -> void:
 # Host: changes a pile's count here and on every client
 func _set_ground_item_count(ground_item: GroundItem, new_count: int) -> void:
 	ground_item.set_count(new_count)
-	_send_to_map_peers("_client_set_ground_item_count", [ground_item.entity_id, new_count])
+	_send_to_map_peers(_client_set_ground_item_count, [ground_item.entity_id, new_count])
 
 
 # ==============================================================================
@@ -388,30 +390,37 @@ func load_data(data: Dictionary) -> void:
 	clear()
 
 	# Recreate entities in ID order, since registration order decides turn order
-	var entity_data: Dictionary = data.get("entities", {})
-	var entity_ids: Array = entity_data.keys().map(func(id_text): return int(id_text))
+	# JSON turns the ID keys into text, so each must be a number and each entity a Dictionary
+	var entity_data: Dictionary = SaveReader.read_dict(data, "entities", "Map " + map_id)
+	var entity_ids: Array[int] = []
+	for id_text: Variant in entity_data:
+		if not (str(id_text).is_valid_int() and entity_data[id_text] is Dictionary):
+			push_warning("[Save] Map %s: skipped a bad entity: %s" % [map_id, id_text])
+			continue
+		entity_ids.append(int(str(id_text)))
 	entity_ids.sort()
 	for entity_id in entity_ids:
 		spawn_entity(entity_data[str(entity_id)], entity_id)
 
-	next_entity_id = max(next_entity_id, int(data.get("next_entity_id", 1)))
+	next_entity_id = maxi(next_entity_id, SaveReader.read_int(data, "next_entity_id", 1, "Map " + map_id))
 
 
 # ==============================================================================
 # Network Sync
 # ==============================================================================
 
-# Host: calls a client method on every other computer whose player is on this map
-func _send_to_map_peers(method: String, args: Array) -> void:
+# Host: calls a client RPC on every other computer whose player is on this map.
+# Takes the method itself rather than its name, so a typo is caught by the editor
+func _send_to_map_peers(method: Callable, args: Array) -> void:
 	for slot in players:
 		var peer_id: int = Network.get_peer_id(slot)
 		if peer_id != 0 and peer_id != multiplayer.get_unique_id():
-			callv("rpc_id", [peer_id, method] + args)
+			method.bindv(args).rpc_id(peer_id)
 
 
 # Host: sends a character's new HP to the players on this map
 func _on_character_hp_changed(hp: int, _max_hp: int, character: Character) -> void:
-	_send_to_map_peers("_client_set_hp", [character.entity_id, hp])
+	_send_to_map_peers(_client_set_hp, [character.entity_id, hp])
 
 
 # Host: sends a player's changed inventory to that player
@@ -434,6 +443,9 @@ func _client_spawn_entity(data: Dictionary, entity_id: int) -> void:
 # Client: removes an entity the host despawned
 @rpc("authority", "call_remote", "reliable")
 func _client_despawn_entity(entity_id: int) -> void:
+	if not entities.has(entity_id):
+		_report_desync(entity_id, "despawn")
+		return
 	despawn_entity(entity_id)
 
 
@@ -441,29 +453,42 @@ func _client_despawn_entity(entity_id: int) -> void:
 @rpc("authority", "call_remote", "reliable")
 func _client_move_character(entity_id: int, tile: Vector2i) -> void:
 	var character := entities.get(entity_id) as Character
-	if character:
-		character.move_to_tile(tile)
+	if character == null:
+		_report_desync(entity_id, "move")
+		return
+	character.move_to_tile(tile)
 
 
 # Client: shows a pile's new count after part of it was picked up
 @rpc("authority", "call_remote", "reliable")
 func _client_set_ground_item_count(entity_id: int, new_count: int) -> void:
 	var ground_item := entities.get(entity_id) as GroundItem
-	if ground_item:
-		ground_item.set_count(new_count)
+	if ground_item == null:
+		_report_desync(entity_id, "ground item count")
+		return
+	ground_item.set_count(new_count)
 
 
 # Client: sets a character's HP to the host's value
 @rpc("authority", "call_remote", "reliable")
 func _client_set_hp(entity_id: int, hp: int) -> void:
 	var character := entities.get(entity_id) as Character
-	if character:
-		character.set_hp(hp)
+	if character == null:
+		_report_desync(entity_id, "HP")
+		return
+	character.set_hp(hp)
 
 
 # Client: replaces a character's inventory with the host's copy
 @rpc("authority", "call_remote", "reliable")
 func _client_receive_inventory(entity_id: int, inventory_data: Array) -> void:
 	var character := entities.get(entity_id) as Character
-	if character:
-		character.inventory.load_data(inventory_data)
+	if character == null:
+		_report_desync(entity_id, "inventory")
+		return
+	character.inventory.load_data(inventory_data)
+
+
+# Client: the host sent an update for an entity this computer doesn't have, so host and client disagree about the map
+func _report_desync(entity_id: int, update: String) -> void:
+	push_error("[Sync] %s update for entity #%d, which isn't on this client's %s" % [update, entity_id, map_id])

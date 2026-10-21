@@ -13,6 +13,7 @@ var on_world_map: bool = false
 # Turns mouse clicks into action requests
 func _unhandled_input(event: InputEvent) -> void:
 	if not tile_map:
+		push_error("[Player] Controls have no tile map, so clicks are ignored")
 		return
 
 	# Only mouse button presses become actions
@@ -45,6 +46,7 @@ func _unhandled_input(event: InputEvent) -> void:
 # Returns an enemy of this character standing on a tile, or null if there is none
 func _find_enemy_at(tile: Vector2i) -> Character:
 	if not world:
+		push_error("[Player] Controls have no world, so enemies can't be clicked")
 		return null
 	for other in world.get_characters_at(tile):
 		if character.is_hostile_to(other):

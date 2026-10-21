@@ -8,12 +8,19 @@ class_name InfoHub
 @onready var team_label: Label = $Panel/VBoxContainer/TeamLabel
 @onready var hp_label: Label = $Panel/VBoxContainer/HPLabel
 
+# Tick to also show the hovered character's energy and queued action while developing (host only)
+@export var show_debug_info: bool = false
+
 # The world whose characters can be hovered
 var world: World
 # The tile map used to turn the mouse position into a tile
 var tile_map: TileMapLayer
 # The character currently shown
 var character: Character
+# Returns the debug text for a character. Set on the host only, since clients don't know energy or actions
+var debug_source: Callable
+# Shows the debug text under the HP, added in code so the scene stays unchanged
+var _debug_label: Label
 # The tile the mouse was over last frame, so the lookup only runs when it changes
 var hovered_tile: Vector2i = Vector2i(2147483647, 2147483647)
 
@@ -21,6 +28,11 @@ var hovered_tile: Vector2i = Vector2i(2147483647, 2147483647)
 # Starts hidden until the mouse is over a character
 func _ready() -> void:
 	panel.visible = false
+
+	# The debug line sits under the HP
+	_debug_label = Label.new()
+	_debug_label.visible = false
+	hp_label.get_parent().add_child(_debug_label)
 
 
 # Follows a world, so its characters can be hovered
@@ -41,6 +53,9 @@ func _process(_delta: float) -> void:
 	if character and not is_instance_valid(character):
 		character = null
 		hovered_tile = Vector2i(2147483647, 2147483647)
+
+	# Energy changes every step, so the debug line is refreshed every frame
+	_update_debug_label()
 
 	# Only look again when the mouse moves onto another tile, or the shown character moved away
 	var tile: Vector2i = tile_map.local_to_map(tile_map.get_local_mouse_position())
@@ -93,6 +108,14 @@ func _get_display_name(target: Character) -> String:
 	if target.species:
 		return target.species.display_name
 	return "Unknown"
+
+
+# Shows the shown character's energy and action, when the debug view is on and this computer knows them
+func _update_debug_label() -> void:
+	var showing: bool = show_debug_info and debug_source.is_valid() and is_instance_valid(character)
+	_debug_label.visible = showing
+	if showing:
+		_debug_label.text = debug_source.call(character)
 
 
 # Redraws the HP text

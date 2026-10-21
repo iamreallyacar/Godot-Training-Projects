@@ -27,6 +27,7 @@ func _find_adjacent_enemy() -> Character:
 	# Characters sit in the world's Characters node
 	var world := character.get_parent().get_parent() as World
 	if world == null:
+		push_error("[NPC] Can't find the world of %s, so it never attacks" % TurnLog.describe(character))
 		return null
 
 	for offset in NEIGHBOUR_OFFSETS:

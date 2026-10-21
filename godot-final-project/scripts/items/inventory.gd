@@ -120,7 +120,10 @@ func get_slot_count(index: int) -> int:
 # Returns how many of an item fit in one slot
 func _get_max_stack(item_path: String) -> int:
 	var item := ItemResource.from_path(item_path)
-	return item.max_stack if item else 1
+	if item == null:
+		push_warning("[Items] Unknown item %s, so it doesn't stack" % item_path)
+		return 1
+	return item.max_stack
 
 
 # ==============================================================================
@@ -143,12 +146,17 @@ func load_data(data: Array) -> void:
 	for slot in slots:
 		slot.clear()
 
-	# Fill the saved slots, skipping any that are out of range or empty
-	for entry in data:
-		var index: int = int(entry.get("slot", -1))
-		var item_path: String = str(entry.get("item", ""))
-		var count: int = int(entry.get("count", 0))
+	# Fill the saved slots, skipping (and reporting) any that are out of range, empty or not an entry at all
+	for entry: Variant in data:
+		if not entry is Dictionary:
+			push_warning("[Save] Inventory: skipped an entry that isn't a slot: %s" % [entry])
+			continue
+		var entry_data: Dictionary = entry
+		var index: int = SaveReader.read_int(entry_data, "slot", -1, "Inventory")
+		var item_path: String = SaveReader.read_string(entry_data, "item", "", "Inventory")
+		var count: int = SaveReader.read_int(entry_data, "count", 0, "Inventory")
 		if index < 0 or index >= slots.size() or item_path.is_empty() or count <= 0:
+			push_warning("[Save] Inventory: skipped a bad slot: %s" % entry_data)
 			continue
 
 		slots[index]["item"] = item_path

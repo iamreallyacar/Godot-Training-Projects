@@ -105,9 +105,13 @@ func load_data(data: Dictionary) -> void:
 		return
 
 	# JSON turns the slot keys into text
-	var away_data: Dictionary = data.get("away_characters", {})
-	for slot_text in away_data:
-		away_characters[int(slot_text)] = away_data[slot_text]
+	var away_data: Dictionary = SaveReader.read_dict(data, "away_characters", "Save")
+	for slot_text: Variant in away_data:
+		# Each key must be a slot number and each character a Dictionary
+		if not (str(slot_text).is_valid_int() and away_data[slot_text] is Dictionary):
+			push_warning("[Save] Skipped a bad away character: %s" % [slot_text])
+			continue
+		away_characters[int(str(slot_text))] = away_data[slot_text]
 
 
 # ==============================================================================
@@ -131,6 +135,7 @@ func _host_receive_slot_pick(slot, choices) -> void:
 
 	var peer_id: int = multiplayer.get_remote_sender_id()
 	if Network.has_joined(peer_id):
+		push_warning("[Slots] Peer %d picked a slot after already joining" % peer_id)
 		return
 
 	# Someone else may have got there first, so send a fresh list with the reason
@@ -183,7 +188,8 @@ func _send_slot_list(peer_id: int, message: String = "") -> void:
 # Host: sends a fresh slot list to everyone who is connected but hasn't picked yet
 func _send_slot_lists() -> void:
 	for peer_id in multiplayer.get_peers():
-		if not Network.has_joined(peer_id):
+		# Peers being disconnected (e.g. after loading a save) are skipped, since sending to them fails (BUG-1)
+		if not Network.has_joined(peer_id) and not Network.is_leaving(peer_id):
 			_send_slot_list(peer_id)
 
 
@@ -199,10 +205,12 @@ func _describe_slot(slot: int) -> Dictionary:
 
 # Returns a character's name, species and class as one line, e.g. "Mei, Human Warrior"
 func _describe_character(data: Dictionary) -> String:
-	var species: SpeciesResource = load(data.get("species", ""))
-	var character_class: ClassResource = load(data.get("class", ""))
+	var species_path: String = SaveReader.read_string(data, "species", "", "Character")
+	var class_path: String = SaveReader.read_string(data, "class", "", "Character")
+	var species: SpeciesResource = load(species_path) if not species_path.is_empty() else null
+	var character_class: ClassResource = load(class_path) if not class_path.is_empty() else null
 	return "%s, %s %s" % [
-		data.get("name", ""),
+		SaveReader.read_string(data, "name", "", "Character"),
 		species.display_name if species else "",
 		character_class.display_name if character_class else "",
 	]

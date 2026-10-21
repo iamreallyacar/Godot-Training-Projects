@@ -35,4 +35,4 @@ func save() -> Dictionary:
 
 # Restores the entity's state from saved data
 func load_data(data: Dictionary) -> void:
-	snap_to_tile(Vector2i(int(data.get("grid_x", 0)), int(data.get("grid_y", 0))))
+	snap_to_tile(Vector2i(SaveReader.read_int(data, "grid_x", 0, "Entity"), SaveReader.read_int(data, "grid_y", 0, "Entity")))

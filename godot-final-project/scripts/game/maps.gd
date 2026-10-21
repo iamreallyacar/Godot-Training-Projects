@@ -97,13 +97,13 @@ func unload_map(world: World) -> void:
 
 # Creates a World for a map from its saved data or new map info, with its tiles but nothing on it yet
 func _add_world(map_id: String, info: Dictionary) -> World:
-	var map_type: String = str(info.get("type", ""))
+	var map_type: String = SaveReader.read_string(info, "type", "", "Map")
 	var default_scene: String = GENERATED_MAP_SCENE if map_type != "" else MAP_SCENES.get(map_id, "")
-	var world_tile := Vector2i(int(info.get("world_tile_x", 0)), int(info.get("world_tile_y", 0)))
+	var world_tile := Vector2i(SaveReader.read_int(info, "world_tile_x", 0, "Map"), SaveReader.read_int(info, "world_tile_y", 0, "Map"))
 
 	var world: World = WORLD_SCENE.instantiate()
-	world.setup(map_id, str(info.get("scene", default_scene)), map_type, world_tile)
-	world.reset_due = bool(info.get("reset_due", false))
+	world.setup(map_id, SaveReader.read_string(info, "scene", default_scene, "Map"), map_type, world_tile)
+	world.reset_due = SaveReader.read_bool(info, "reset_due", false, "Map")
 	if map_id == WORLD_MAP_ID:
 		world.is_world_map = true
 		world.turns_per_step = WORLD_MAP_TURNS_PER_STEP
@@ -174,14 +174,16 @@ func get_player(slot: int) -> Character:
 
 # Host: puts a player character on the map named in its data, sending that map to the player first
 func spawn_player(data: Dictionary) -> Character:
-	var world: World = load_map(str(data.get("map", HOME_MAP_ID)))
+	var world: World = load_map(SaveReader.read_string(data, "map", HOME_MAP_ID, "Player"))
 
 	# The player's computer gets the map before the character lands on it
-	var peer_id: int = Network.get_peer_id(int(data.get("slot", 0)))
+	var peer_id: int = Network.get_peer_id(SaveReader.read_int(data, "slot", 0, "Player"))
 	if peer_id != 0 and peer_id != multiplayer.get_unique_id():
 		_client_enter_map.rpc_id(peer_id, world.map_id, world.save())
 
 	var character := world.spawn_entity(data) as Character
+	if character == null:
+		push_error("[Maps] Player data didn't make a character: %s" % data)
 	_update_visible_map()
 	return character
 
@@ -191,6 +193,7 @@ func spawn_player(data: Dictionary) -> Character:
 func despawn_player(slot: int) -> Dictionary:
 	var character: Character = get_player(slot)
 	if character == null:
+		push_error("[Maps] No player in slot %d to despawn" % slot)
 		return {}
 
 	var world: World = world_of(character)
@@ -206,6 +209,9 @@ func despawn_player(slot: int) -> Dictionary:
 func move_player(character: Character, map_id: String, tile: Vector2i) -> void:
 	var slot: int = character.slot
 	var data: Dictionary = despawn_player(slot)
+	# Without its data the player would come back as a blank character
+	if data.is_empty():
+		return
 	data.merge({"map": map_id, "grid_x": tile.x, "grid_y": tile.y}, true)
 	spawn_player(data)
 	if slot == Network.HOST_SLOT:
@@ -276,7 +282,7 @@ func reset_generated_maps(_week: int = 0) -> void:
 
 	# keys() returns a copy, so erasing inside the loop is safe
 	for map_id in stored_maps.keys():
-		if not str(stored_maps[map_id].get("type", "")).is_empty():
+		if not SaveReader.read_string(stored_maps[map_id], "type", "", "Map").is_empty():
 			stored_maps.erase(map_id)
 	for world in get_worlds():
 		if not world.map_type.is_empty():
@@ -298,8 +304,12 @@ func save() -> Dictionary:
 # Replaces every map with the ones in a save. Maps load again as players enter them
 func load_data(data: Dictionary) -> void:
 	clear()
-	var map_data: Dictionary = data.get("maps", {})
-	for map_id in map_data:
+	var map_data: Dictionary = SaveReader.read_dict(data, "maps", "Save")
+	for map_id: Variant in map_data:
+		# Each map must be a Dictionary under its ID
+		if not (map_id is String and map_data[map_id] is Dictionary):
+			push_warning("[Save] Skipped a bad map: %s" % [map_id])
+			continue
 		stored_maps[map_id] = map_data[map_id]
 
 

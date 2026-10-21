@@ -28,6 +28,7 @@ func perform(world: World, actor: Character) -> bool:
 	# Read the item before removing it, since an emptied slot forgets what it held
 	var item_path: String = actor.inventory.get_slot_item(slot_index)
 	if not actor.inventory.remove_from_slot(slot_index, count):
+		push_error("[Actions] Drop passed is_valid but couldn't remove %d from slot %d" % [count, slot_index])
 		return true
 
 	world.drop_items_at(item_path, count, actor.grid_pos)

@@ -24,7 +24,9 @@ func _ready() -> void:
 # If the save directory doesn't exist, create the save directory
 func _ensure_save_directory_exists() -> void:
 	if not DirAccess.dir_exists_absolute(SAVE_DIR):
-		DirAccess.make_dir_recursive_absolute(SAVE_DIR)
+		var result: Error = DirAccess.make_dir_recursive_absolute(SAVE_DIR)
+		if result != OK:
+			push_error("Failed to create save folder %s: %s" % [SAVE_DIR, error_string(result)])
 
 
 # ==============================================================================
@@ -44,8 +46,12 @@ func save_game(file_name: String, data: Dictionary) -> bool:
 	if not file:
 		push_error("Failed to write save file: " + full_path)
 		return false
-	file.store_string(JSON.stringify(data, "\t"))
+	# A full disk or similar can fail the write after the file opened
+	var written: bool = file.store_string(JSON.stringify(data, "\t"))
 	file.close()
+	if not written:
+		push_error("Failed to write save file: " + full_path)
+		return false
 	current_save_file = file_name
 	print("Saved game to: ", full_path)
 	return true
@@ -113,8 +119,10 @@ func get_save_time(file_name: String) -> float:
 	file.close()
 
 	var parsed = JSON.parse_string(json_string)
-	if parsed is Dictionary and parsed.has("last_saved_time"):
-		return float(parsed["last_saved_time"])
+	if parsed == null:
+		push_warning("Save file is corrupt, using its file date: " + full_path)
+	elif parsed is Dictionary and parsed.has("last_saved_time"):
+		return SaveReader.read_float(parsed, "last_saved_time", -1.0, full_path)
 
 	# Fallback for older saves created before last_saved_time existed
 	return float(FileAccess.get_modified_time(full_path))

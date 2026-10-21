@@ -57,6 +57,8 @@ func _acts_before(a: Character, b: Character) -> bool:
 	if a.is_player:
 		return a.slot < b.slot
 
+	if not (_map_ids.has(a) and _map_ids.has(b)):
+		push_error("[Turns] A character was registered without its map, so its turn order isn't fixed")
 	var a_map: String = _map_ids.get(a, "")
 	var b_map: String = _map_ids.get(b, "")
 	if a_map != b_map:

@@ -4,7 +4,7 @@ Second review of `godot-final-project` (started at commit `594b025`, 2026-10-21)
 
 Why this review: one turn-handling bug took several attempts to find. That means broken rules don't show themselves, so making bugs obvious comes first and everything else serves it.
 
-Findings are recorded here only; fixes come after the review, one finding per commit, turn system first. Each finding is tagged with a goal and an impact (High, Medium, Low).
+Each phase records its findings here, then its fixes are made and play-tested before the next phase starts (changed from fixing after the whole review, to keep the work manageable). Each finding is tagged with a goal and an impact (High, Medium, Low).
 
 # Goals
 
@@ -40,14 +40,14 @@ Findings are recorded here only; fixes come after the review, one finding per co
 
 ## Phase 2: Bug Visibility
 
-- [ ] Find every silent failure: early `return`, `return false`, `null` checks with no message. Example: an invalid action from a client is dropped without a word
-- [ ] Agree when to use what:
+- [x] Find every silent failure: early `return`, `return false`, `null` checks with no message. Example: an invalid action from a client is dropped without a word
+- [x] Agree when to use what:
 	- `assert` for "this should be impossible" (only runs in debug builds)
 	- `push_error` / `push_warning` for bad input from outside (network, save files)
 	- Silence only when doing nothing is the intended behaviour
-- [ ] Debug-only views: each character's energy and queued action (maybe in the info hub), and a switch for the turn log
-- [ ] Host and client: list every piece of state the host sends and when, and find state clients never receive (like `BUG-4`)
-- [ ] Network calls by method name (`_send_to_map_peers("_client_set_hp", ...)`): a typo only fails at runtime
+- [x] Debug-only views: each character's energy and queued action (maybe in the info hub), and a switch for the turn log
+- [x] Host and client: list every piece of state the host sends and when, and find state clients never receive (like `BUG-4`)
+- [x] Network calls by method name (`_send_to_map_peers("_client_set_hp", ...)`): a typo only fails at runtime
 
 ## Phase 3: Modularity and Extension Points
 
@@ -66,9 +66,12 @@ Findings are recorded here only; fixes come after the review, one finding per co
 
 ## Phase 5: Testing Foundation
 
-- [ ] Choose a framework: GUT or gdUnit4 (leaning gdUnit4: better with typed GDScript, runs from the command line)
-- [ ] First tests: `TurnManager` order and ticking, energy debt, `is_valid` / `can_progress` for each action, `Inventory`
-- [ ] Phase 1's design should make the turn step testable without starting the game
+- [x] Choose a framework: gdUnit4 6.2.0, in `addons/gdUnit4`
+- [x] Phase 1's design makes the turn step testable without starting the game (`ActionSystem.run_step`)
+- [x] First tests (34, all passing): character energy, `TurnManager` order and ticking, the turn cycle step by step (`TR-6` to `TR-8`, `TR-11` to `TR-13`, `TR-16`, `TR-18`, `TR-20`, `TR-21`), `SaveReader`, `Actions.from_dict`, `TurnLog`
+- [ ] Next tests: `is_valid` / `can_progress` for each real action on a real map, `Inventory`, save then load
+- Run every test with `godot-final-project/run_tests.sh` (exit code 0 means all passed), or from the GdUnit panel in the editor. Reports go to `reports/`, which git ignores
+- Test helpers live in `tests/`: `FakeMaps` (one empty world, players in a list), `ScriptedAction` (cost, length and progress set by the test), `WaitController`, `TestHelpers.make_character`
 
 # Phase 0 Results
 
@@ -300,3 +303,59 @@ One commit each, playing the game after each:
 4. ~~Path into `MoveAction`; a chase ends when it can't get closer~~ (done)
 5. ~~Decide, step and loop; time passing in one jump; idle players left out (`TR-12`, `TR-13`, `BUG-2`)~~ (done)
 6. ~~Whole-number energy~~ (done: saves keep the old scale, so the save version is unchanged)
+
+# Phase 2 Results
+
+## Reporting Policy (proposed)
+
+- **Bad outside input** (client RPCs, save files, settings file): `push_warning` naming the source and the bad value, then refuse it. The game keeps running
+- **Should be impossible** (broken rule, host and client out of sync): `push_error`. No `assert`, so a known problem never halts play
+- **Refused player clicks** (a blocked tile, nothing to pick up): a turn log line only, since they are normal play
+- **Doing nothing on purpose** (no world yet, clicking your own tile, not the host): silent, with a comment saying why
+- Release builds still stop the turn cycle when a guard fails, instead of freezing (see Findings: `TurnLog.check` always returns true in release)
+
+## Silent Failures
+
+About 20 places drop bad outside input with no message, and about 18 hide something that should be impossible. About 75 are intended and stay silent.
+
+Bad outside input, by where it enters:
+- **Client actions**: `_host_receive_action` drops malformed actions, and `submit_action` drops actions that fail `is_valid`. One warning in `Actions.from_dict` covers every action type. The client also gets no feedback (see Host and Client)
+- **Slot picks**: an already-joined peer picking again is dropped silently
+- **Save data**: bad inventory entries are skipped; a missing species or class leaves default stats (100 HP, 100 Speed); an unknown map type leaves a map with no tiles; an unknown item path shows an empty slot that still holds the item
+- **Settings and save files**: a corrupt settings file loads silently as defaults; a corrupt save's time silently falls back to the file date
+- **Coercions**: about 45 `int()`, `str()`, `bool()` and `.get(default)` reads on save or network data. Worst: a bad `slot` silently turns a player into an NPC, `team` has no range check, `bool("false")` is true, and a ground item count of 0 or less is accepted
+
+Should be impossible:
+- **Desync on clients**: `_client_move_character`, `_client_set_hp`, `_client_set_ground_item_count`, `_client_receive_inventory` and `despawn_entity` ignore unknown entity ids. Each means host and client disagree, which is exactly the kind of bug that took several attempts to find in Phase 1
+- **Maps**: `despawn_player` returns `{}` for an empty slot, and `move_player` would then spawn a default character with slot 0
+- **Actions**: `DropAction` and `AttackAction` finish silently when a step fails after the checks passed
+- **Wiring**: `NPCController` silently never attacks if its grandparent isn't a World; `PlayerController` silently ignores input with no tile map or world; an NPC with no controller waits silently
+- **Saving**: the save folder creation and file write results are never checked, so a failed save reports success
+
+## Host and Client
+
+How state reaches clients: a full map snapshot each time a player enters a map, then one RPC per change (spawn, despawn, move, HP, ground item count, own inventory).
+
+Gaps, by player impact:
+1. **`BUG-4` client clock frozen**: a client's clock only ticks from its own turn cycle, which never runs on clients. The host sends the clock once, when the player joins, and never again (not even with map snapshots)
+2. **No feedback for refused or cancelled actions**: a client's click can just do nothing
+3. **`BUG-1`**: after loading, `_send_slot_lists` sends to peers that are still disconnecting (`disconnect_peer` isn't forced, and they are already unregistered). It only logs an error
+4. **Energy on clients** comes from the snapshot only and goes stale. Harmless until energy is shown
+5. **Unused client state**: clients build a turn order, pending actions and a turn log they never use, which could mislead future client code
+
+## Network Calls by Name
+
+Five RPCs go through `World._send_to_map_peers("_client_...", ...)` with `callv`, so a typo only fails at runtime. Every other RPC already uses the typed `method.rpc_id(...)`. Fix: pass the `Callable` (`_client_set_hp`) instead of the string.
+
+## Fix Order (proposed)
+
+1. ~~Client clock: the host sends the time after every step (`BUG-4`)~~ (done)
+2. ~~Skip disconnecting peers in `_send_slot_lists` (`BUG-1`)~~ (done)
+3. ~~Typed calls in `_send_to_map_peers`~~ (done)
+4. ~~Warnings for bad client actions and slot picks; errors for client desync and the impossible cases above~~ (done)
+5. ~~Turn guards stop the cycle in release builds too~~ (done)
+6. ~~Safe reading of save data: one small helper per type that warns on bad values, used by `Character`, `Inventory`, `Maps`, `World` and `Slots`. Clears most of the about 30 "unsafe" warnings in save code~~ (done)
+7. ~~Check save results; warn on a corrupt settings file~~ (done)
+8. ~~Debug view: each character's energy and queued action, shown while developing~~ (done)
+
+Refused actions are logged only, with nothing on screen (decided). The debug view is ticked on with `Show Debug Info` on the InfoHub node. Warnings after the fixes: 102 (from 129).

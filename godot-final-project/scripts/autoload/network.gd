@@ -13,9 +13,21 @@ var local_slot: int = 0
 
 # Which slot each joined peer is playing (host only, plus the host itself)
 var _peer_slots: Dictionary[int, int] = {}
+# Peers the host has started disconnecting. They stay connected for a moment, so nothing more is sent to them (BUG-1)
+var _leaving_peers: Dictionary[int, bool] = {}
 
 # Why this client was sent back to the title screen, shown there once. "" when it left by choice
 var disconnect_message: String = ""
+
+
+# Forgets leaving peers once their connection has fully closed
+func _ready() -> void:
+	multiplayer.peer_disconnected.connect(_on_peer_disconnected)
+
+
+# A peer's connection has fully closed
+func _on_peer_disconnected(peer_id: int) -> void:
+	_leaving_peers.erase(peer_id)
 
 
 # Starts hosting on this computer. Returns OK on success
@@ -45,6 +57,7 @@ func leave_game() -> void:
 	multiplayer.multiplayer_peer.close()
 	multiplayer.multiplayer_peer = OfflineMultiplayerPeer.new()
 	_peer_slots.clear()
+	_leaving_peers.clear()
 	local_slot = 0
 
 
@@ -52,6 +65,7 @@ func leave_game() -> void:
 func disconnect_all_clients() -> void:
 	for peer_id in multiplayer.get_peers():
 		unregister_player(peer_id)
+		_leaving_peers[peer_id] = true
 		multiplayer.multiplayer_peer.disconnect_peer(peer_id)
 
 
@@ -85,6 +99,11 @@ func get_joined_slots() -> Array[int]:
 	var slots: Array[int] = []
 	slots.assign(_peer_slots.values())
 	return slots
+
+
+# Returns true if the host has started disconnecting the peer, so nothing should be sent to it
+func is_leaving(peer_id: int) -> bool:
+	return _leaving_peers.has(peer_id)
 
 
 # Returns true if the peer has picked a slot and is in the world

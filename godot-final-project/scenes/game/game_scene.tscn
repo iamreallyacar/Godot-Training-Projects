@@ -28,6 +28,7 @@ script = ExtResource("12_q06b2")
 [node name="HealthBar" parent="." unique_id=1475961795 instance=ExtResource("5_q06b2")]
 
 [node name="InfoHub" parent="." unique_id=1356667382 instance=ExtResource("6_lbkq5")]
+show_debug_info = true
 
 [node name="TurnManager" type="Node" parent="." unique_id=2062060203]
 script = ExtResource("8_b5spy")

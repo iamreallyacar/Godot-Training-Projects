@@ -56,6 +56,31 @@ func set_total_ticks(ticks: int) -> void:
 
 
 # ==============================================================================
+# Network Sync
+# ==============================================================================
+
+# Host: sends the time to every joined client. Clients don't run the turn cycle, so this is the only way their clock moves (BUG-4)
+func send_to_clients() -> void:
+	if not multiplayer.is_server():
+		return
+	for slot in Network.get_joined_slots():
+		var peer_id: int = Network.get_peer_id(slot)
+		if peer_id != 0 and peer_id != multiplayer.get_unique_id():
+			_client_sync_ticks.rpc_id(peer_id, total_ticks)
+
+
+# Client: catches up to the host's time one tick at a time, so the same clock turn, hour, day and week signals fire as on the host.
+# Going back in time (a newly loaded save) is set directly instead, announcing nothing
+@rpc("authority", "call_remote", "reliable")
+func _client_sync_ticks(ticks: int) -> void:
+	if ticks < total_ticks:
+		set_total_ticks(ticks)
+		return
+	while total_ticks < ticks:
+		advance_tick()
+
+
+# ==============================================================================
 # Queries
 # ==============================================================================
 
@@ -110,4 +135,4 @@ func save() -> Dictionary:
 
 # Restores the time from a save. Announces nothing, since no time passed
 func load_data(data: Dictionary) -> void:
-	set_total_ticks(int(data.get("total_ticks", 0)))
+	set_total_ticks(SaveReader.read_int(data, "total_ticks", 0, "Clock"))

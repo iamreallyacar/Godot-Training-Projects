@@ -247,25 +247,35 @@ func save() -> Dictionary:
 func load_data(data: Dictionary) -> void:
 	super(data)
 
-	# Who the character is
-	var species_path: String = data.get("species", "")
+	# Who the character is. Without a species or class every stat falls back to its default, so a missing one is reported
+	var species_path: String = SaveReader.read_string(data, "species", "", "Character")
 	if not species_path.is_empty():
 		species = load(species_path)
-
-	var class_path: String = data.get("class", "")
+	var class_path: String = SaveReader.read_string(data, "class", "", "Character")
 	if not class_path.is_empty():
 		character_class = load(class_path)
+	if species == null or character_class == null:
+		push_warning("[Save] Character: no species or class, so it uses default stats: %s" % data)
 
-	character_name = str(data.get("name", ""))
-	team = int(data.get("team", Team.NEUTRAL)) as Team
-	slot = int(data.get("slot", 0))
+	character_name = SaveReader.read_string(data, "name", "", "Character")
+	slot = SaveReader.read_int(data, "slot", 0, "Character")
+
+	# The team must be one of the known teams
+	var team_number: int = SaveReader.read_int(data, "team", Team.NEUTRAL, "Character")
+	if Team.values().has(team_number):
+		team = team_number as Team
+	else:
+		push_warning("[Save] Character: unknown team %d, using neutral" % team_number)
+		team = Team.NEUTRAL
 
 	# How ready it is to act (new characters start with full energy)
-	current_energy = roundi(float(data.get("current_energy", ENERGY_PER_TURN / SAVED_ENERGY_SCALE)) * SAVED_ENERGY_SCALE)
+	var saved_energy: float = SaveReader.read_float(data, "current_energy", ENERGY_PER_TURN / SAVED_ENERGY_SCALE, "Character")
+	current_energy = roundi(saved_energy * SAVED_ENERGY_SCALE)
 
 	# How hurt it is (older saves have no HP, so the character starts at full HP)
-	hp = int(data.get("hp", -1))
-	entry_side = Vector2i(int(data.get("entry_side_x", 0)), int(data.get("entry_side_y", 0)))
+	hp = SaveReader.read_int(data, "hp", -1, "Character")
+	entry_side = Vector2i(SaveReader.read_int(data, "entry_side_x", 0, "Character"),
+		SaveReader.read_int(data, "entry_side_y", 0, "Character"))
 
 	# What it carries
-	inventory.load_data(data.get("inventory", []))
+	inventory.load_data(SaveReader.read_array(data, "inventory", "Character"))

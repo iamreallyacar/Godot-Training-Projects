@@ -57,5 +57,9 @@ func save() -> Dictionary:
 # Restores the ground item's state from saved data
 func load_data(data: Dictionary) -> void:
 	super(data)
-	item_path = str(data.get("item", ""))
-	count = int(data.get("count", 1))
+	item_path = SaveReader.read_string(data, "item", "", "Ground item")
+	count = SaveReader.read_int(data, "count", 1, "Ground item")
+	# A pile always holds at least one item
+	if count <= 0:
+		push_warning("[Save] Ground item: count %d, using 1" % count)
+		count = 1

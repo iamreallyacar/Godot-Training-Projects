@@ -27,10 +27,11 @@ func add(tick: int, text: String) -> void:
 		print(line)
 
 
-# Reports a broken turn rule if the condition is false, with the recent history. Only checked in debug builds.
-# Returns the condition, so callers can react to a broken rule
+# Reports a broken turn rule if the condition is false, with the recent history.
+# Returns the condition in every build, so callers can stop the turn cycle instead of looping or freezing on a broken rule.
+# Checks that scan every character are skipped in release builds by their callers
 func check(condition: bool, rule: String, message: String) -> bool:
-	if condition or not OS.is_debug_build():
+	if condition:
 		return true
 
 	push_error("[Turn] Rule %s broken: %s\nRecent turns:\n%s" % [rule, message, "\n".join(_history)])

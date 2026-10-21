@@ -47,6 +47,21 @@ func _ready() -> void:
 
 
 # ==============================================================================
+# Debug
+# ==============================================================================
+
+# Returns a character's energy, Speed and queued action as text for the debug view, e.g. "Energy 85 / 100, Speed 100\nAction: move"
+func get_debug_text(character: Character) -> String:
+	var text: String = "Energy %s / 100, Speed %d" % [TurnLog.energy_text(character.current_energy), character.get_energy_per_tick()]
+
+	# Players keep their action between turns; NPCs choose theirs when their turn comes
+	if not character.is_player:
+		return text + "\nAction: chosen on its turn"
+	var action: Action = pending_actions.get(character.slot)
+	return text + "\nAction: %s" % (action.get_type() if action else "none")
+
+
+# ==============================================================================
 # Action Pipeline
 # ==============================================================================
 
@@ -58,8 +73,9 @@ func submit_action(slot: int, action: Action) -> void:
 		push_warning("[Actions] No player in slot %d" % slot)
 		return
 
-	# Check action validity
+	# Check action validity. A refused click is normal play (e.g. a blocked tile), so it's only logged
 	if not action.is_valid(maps.world_of(actor), actor):
+		turn_log.add(turn_manager.ticks_passed, "%s %s refused" % [TurnLog.describe(actor), action.get_type()])
 		return
 
 	# Replace current actions with new actions
@@ -83,9 +99,10 @@ func _host_receive_action(action_data: Dictionary) -> void:
 	if not multiplayer.is_server():
 		return
 
-	# Unknown types and fields of the wrong type are refused
+	# Unknown types and fields of the wrong type are refused. Our own game never sends these, so warn
 	var action: Action = Actions.from_dict(action_data)
 	if action == null:
+		push_warning("[Actions] Refused a malformed action from peer %d: %s" % [multiplayer.get_remote_sender_id(), action_data])
 		return
 
 	# The sender decides whose action it is, never the action itself
@@ -200,12 +217,15 @@ func _cancel_stuck_player_actions() -> void:
 
 
 # Lets a ready character take one turn: a player continues their action, an NPC's controller picks one.
-# Returns false if the turn broke TR-15 by spending no energy
+# Returns false if the turn broke a rule it can't continue past, which stops the turn cycle
 func _take_turn(actor: Character) -> bool:
 	var actor_name: String = TurnLog.describe(actor)
 	var world: World = maps.world_of(actor)
-	turn_log.check(world != null, "TR-5", "%s acts but isn't on a loaded map" % actor_name)
-	turn_log.check(not _is_idle(actor), "TR-12", "%s acts with no action" % actor_name)
+	# Either broken rule would crash the turn below, so stop here
+	if not turn_log.check(world != null, "TR-5", "%s acts but isn't on a loaded map" % actor_name):
+		return false
+	if not turn_log.check(not _is_idle(actor), "TR-12", "%s acts with no action" % actor_name):
+		return false
 	var energy_before: int = actor.current_energy
 
 	# Player turn: perform one step of their action, then remove it once it's finished
@@ -225,6 +245,8 @@ func _take_turn(actor: Character) -> bool:
 
 	# NPC turn: the controller picks an action, which is checked like a player's. An action that can't happen
 	# right now becomes a wait, so the NPC still decides how its turn is spent (TR-18)
+	if actor.controller == null:
+		push_error("[Actions] %s has no controller, so it can only wait" % TurnLog.describe(actor))
 	var npc_action: Action = actor.controller.choose_action() if actor.controller else null
 	var chosen_type: String = npc_action.get_type() if npc_action else "nothing"
 	if npc_action == null or not npc_action.is_valid(world, actor):
