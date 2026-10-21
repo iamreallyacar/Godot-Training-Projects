@@ -4,6 +4,7 @@ Combat is automatic: once a target is chosen, the character fights on its own us
 
 - `ACB-1` Once a target is chosen, the character keeps fighting on its own - [Implemented]
 - `ACB-2` Right-clicking an enemy chooses it as the target: the character chases it and attacks until it is defeated, then the fight stops - [Implemented]
+- `ACB-8` A chase stops once the character can't get any closer to the target, without spending a turn - [High]
 - `ACB-3` Targeting preference: Lowest HP, Lowest HP percentage, or Closest - [Medium]
 - `ACB-4` Chase preference, for when the target is out of range: Chase the target, Switch to another target, or Stop - [Medium]
 - `ACB-6` Left-clicking an enemy beside the player attacks it once - [Implemented]
@@ -32,6 +33,7 @@ Death should be easy to recover from, but not so lenient that players stop tryin
 ## Player Defeat
 
 - `DTH-1` Defeated players wake up immediately at their home settlement (see [[Features/Settlement#Home Settlement]]) - [Implemented]
+- `DTH-15` Defeated players can act as soon as they wake up - [High]
 - `DTH-10` Defeat ends the fight - [Implemented]
 - `DTH-11` Defeat returns all of the player's party members to the home settlement with them - [Medium]
 - `DTH-3` A defeated player never loses items, because that is luck-based and unfair (a stack of blocks versus a main weapon) - [High]
