@@ -1,6 +1,6 @@
 # Items
 
-- `ITM-1` Each food has a related attribute (eating it gives that attribute exp, see `PRG-3`)
+- `ITM-1` Each food has a related attribute (eating it gives that attribute exp, see `PRG-3`) - [Medium]
 - `ITM-2` Items define a maximum stack count (1 for unstackable items, up to 999) - [Implemented]
 
 # Inventory
@@ -21,55 +21,55 @@
 
 Used by production skills and the [[Features/Settlement#Production Queue|production queue]].
 
-- `PST-1` Production stations: Crafting, Carpentry, Stonework, Blacksmith and Cooking
+- `PST-1` Production stations: Crafting, Carpentry, Stonework, Blacksmith and Cooking - [Medium]
 
 # Storage
 
-- `STG-1` Chest (its settings are in [[Features/Settlement#Storage]])
+- `STG-1` Chest (its settings are in [[Features/Settlement#Storage]]) - [Medium]
 
 # Settlement Management
 
-- `SMB-1` Settlement Management Board
+- `SMB-1` Settlement Management Board - [Medium]
 
 # Building Parts
 
-- `BLP-1` Wall
-- `BLP-2` Door
-- `BLP-3` Ladder (see [[Features/Settlement#Ladders]])
+- `BLP-1` Wall - [High]
+- `BLP-2` Door - [High]
+- `BLP-3` Ladder (see [[Features/Settlement#Ladders]]) - [Medium]
 
 # Tools
 
-- `TLS-1` Axe
-- `TLS-2` Pickaxe
-- `TLS-3` Shovel
+- `TLS-1` Axe - [High]
+- `TLS-2` Pickaxe - [High]
+- `TLS-3` Shovel - [Medium]
 
 # Equipment
 
 ## Equipment Types
 
-- `EQP-1` Weapons: Sword, Mace, Spear (melee), Bow (ranged), Shield
-- `EQP-3` Armour: Helmet, Chest plate, Leggings, Boots
-- `EQP-4` Accessories: Necklace, Ring, Cape
-- `EQP-8` No gear helps with magic for now
+- `EQP-1` Weapons: Sword, Mace, Spear (melee), Bow (ranged), Shield - [High]
+- `EQP-3` Armour: Helmet, Chest plate, Leggings, Boots - [Medium]
+- `EQP-4` Accessories: Necklace, Ring, Cape - [Low]
+- `EQP-8` No gear helps with magic for now - [Low]
 
 ## Equipment Slots
 
-- `EQP-5` Ranged slot: a dedicated slot, separate from the hands, that holds the ranged weapon (a Bow)
-- `EQP-11` Ranged attacks use the ranged slot, so a character holding two swords can still shoot without swapping gear
-- `EQP-6` Main hand accepts only melee weapons
-- `EQP-7` Off hand accepts melee weapons or a shield
+- `EQP-5` Ranged slot: a dedicated slot, separate from the hands, that holds the ranged weapon (a Bow) - [High]
+- `EQP-11` Ranged attacks use the ranged slot, so a character holding two swords can still shoot without swapping gear - [High]
+- `EQP-6` Main hand accepts only melee weapons - [High]
+- `EQP-7` Off hand accepts melee weapons or a shield - [High]
 
 ## Wielding Styles
 
 Each style has its own skill (see `SKL-12`).
 
-- `EQP-9` Two-handed means equipping a melee weapon in one hand and leaving the other hand empty
-- `EQP-10` Dual wield means equipping a melee weapon in each hand
-- `EQP-12` Any melee weapon can be dual wielded, including two spears
+- `EQP-9` Two-handed means equipping a melee weapon in one hand and leaving the other hand empty - [Medium]
+- `EQP-10` Dual wield means equipping a melee weapon in each hand - [Medium]
+- `EQP-12` Any melee weapon can be dual wielded, including two spears - [Low]
 
 # Currency
 
 There are many currencies. Quest currencies are in `SQS-12`.
 
-- `CUR-1` Moni is the general currency
-- `CUR-2` Most merchants trade in Moni
+- `CUR-1` Moni is the general currency - [Medium]
+- `CUR-2` Most merchants trade in Moni - [Medium]

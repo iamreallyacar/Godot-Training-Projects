@@ -7,7 +7,7 @@
 - `TTL-5` Join Game connects to a host at the typed address (see `JON-2`) - [Implemented]
 - `TTL-6` Resume continues the most recent save - [Implemented]
 - `TTL-7` Resume is disabled when there is no save - [Implemented]
-- `TTL-8` Settings opens the Graphics and Sound tabs of [[#Settings]]
+- `TTL-8` Settings opens the Graphics and Sound tabs of [[#Settings]] - [Medium]
 - `TTL-9` Quit closes the game - [Implemented]
 
 # Pause Menu
@@ -20,14 +20,14 @@
 - `PAU-6` Load opens the [[#Save List]] - [Implemented]
 - `PAU-7` Loading from the pause menu closes the pause menu - [Implemented]
 - `PAU-8` Save and Load are only shown to the host (see `HST-1`) - [Implemented]
-- `PAU-9` Settings opens [[#Settings]]
+- `PAU-9` Settings opens [[#Settings]] - [Medium]
 - `PAU-10` Quit closes the game - [Implemented]
 - `PAU-11` Return to Title leaves the game and goes back to the title screen - [Implemented]
 
 # Save List
 
 - `SLS-1` Shows every save file name - [Implemented]
-- `SLS-6` Shows each save's saved date and time
+- `SLS-6` Shows each save's saved date and time - [Medium]
 - `SLS-2` Shows a message when there are no saves - [Implemented]
 - `SLS-3` The Load button is enabled only once a save is selected - [Implemented]
 - `SLS-4` Double-clicking or pressing Enter on a save loads it right away - [Implemented]
@@ -35,20 +35,20 @@
 
 # Settings
 
-- `STN-1` Game tab: only affects the current save (only the host can change it, see `HST-2`)
-- `STN-4` The Game tab can't be opened from the title screen
-- `STN-2` Graphics tab: applies to all saves
-- `STN-3` Sound tab: applies to all saves
+- `STN-1` Game tab: only affects the current save (only the host can change it, see `HST-2`) - [Low]
+- `STN-4` The Game tab can't be opened from the title screen - [Low]
+- `STN-2` Graphics tab: applies to all saves - [Medium]
+- `STN-3` Sound tab: applies to all saves - [Medium]
 
 # Character Creation
 
 - `CRC-1` Choose name - [Implemented]
-- `CRC-2` Choose gender
-- `CRC-3` Choose age
+- `CRC-2` Choose gender - [Low]
+- `CRC-3` Choose age - [Low]
 - `CRC-4` Choose [[Features/Characters#Species|species]] - [Implemented]
 - `CRC-5` Choose [[Features/Characters#Class|class]] - [Implemented]
-- `CRC-6` Appearance editor shows the portrait next to the sprite
-- `CRC-7` Appearance parts: hair, clothes, accessory (see [[Features/Characters#Appearance]])
+- `CRC-6` Appearance editor shows the portrait next to the sprite - [Low]
+- `CRC-7` Appearance parts: hair, clothes, accessory (see [[Features/Characters#Appearance]]) - [Low]
 
 # Game Screen
 
@@ -59,12 +59,12 @@
 
 ## HUD Elements
 
-- `GSC-3` Hotbar with 10 slots
-- `GSC-5` Equipment slots, which depend on [[Features/Characters#Species|species]]
-- `GSC-6` Tooltip
-- `GSC-7` Message log
-- `GSC-8` On-screen pause menu button as an alternative to Esc
-- `GSC-11` A display of the time, the day of the week and the date
+- `GSC-3` Hotbar with 10 slots - [Medium]
+- `GSC-5` Equipment slots, which depend on [[Features/Characters#Species|species]] - [High]
+- `GSC-6` Tooltip - [Medium]
+- `GSC-7` Message log - [High]
+- `GSC-8` On-screen pause menu button as an alternative to Esc - [Medium]
+- `GSC-11` A display of the time, the day of the week and the date - [Medium]
 
 ## Inventory Window
 
@@ -77,4 +77,4 @@
 
 - `WMS-1` Opens when the player walks off the edge of a map (see `WLM-2`) - [Implemented]
 - `WMS-2` Shows the world map - [Implemented]
-- `WMS-3` Pause menu button
+- `WMS-3` Pause menu button - [Medium]

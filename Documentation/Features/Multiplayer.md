@@ -32,7 +32,7 @@ Time rules are in [[Features/World#Turn System|Turn System]] and [[Features/Worl
 # Host Controls
 
 - `HST-1` Only the host can save and load (see [[Features/Save and Load]]) - [Implemented]
-- `HST-2` Only the host can change the Game tab of settings (see `STN-1`)
+- `HST-2` Only the host can change the Game tab of settings (see `STN-1`) - [Medium]
 - `HST-3` If the host leaves, everyone else returns to the title screen - [Implemented]
 - `HST-4` Players sent back to the title screen are told the host has closed the current save - [Implemented]
 - `HST-6` The same message covers the host returning to title, quitting and loading another save - [Implemented]

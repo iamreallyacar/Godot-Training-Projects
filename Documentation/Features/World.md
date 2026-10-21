@@ -29,7 +29,7 @@ In Elin, time follows the player, so being faster doesn't let you do more in a d
 
 At the start of each week:
 
-- `WKC-1` Dead NPCs with a role in non-player settlements (such as towns) are replaced by a new NPC (see `NPT-3`)
+- `WKC-1` Dead NPCs with a role in non-player settlements (such as towns) are replaced by a new NPC (see `NPT-3`) - [Medium]
 - `WKC-4` Wild and random maps that do not belong to players or established towns reset completely - [Implemented]
 - `WKC-7` A random map that is due a reset while a player is inside it resets when the last player leaves - [Implemented]
 
@@ -43,21 +43,21 @@ A map is any area of the world. A map claimed by a faction is a [[Features/Settl
 
 - `MAP-1` Straight square tile grid instead of isometric, so WASD and arrow keys feel natural - [Implemented]
 - `MAP-2` Maps are always square - [Implemented]
-- `MAP-3` Danger: how strong the enemies that spawn there are
-- `MAP-4` Type: field, forest, mountain, cave, beach, ocean, etc.
+- `MAP-3` Danger: how strong the enemies that spawn there are - [High]
+- `MAP-4` Type: field, forest, mountain, cave, beach, ocean, etc. - [High]
 
 ## Map Sizes
 
 - `MAP-5` Random maps are 50 x 50 tiles - [Implemented]
-- `MAP-6` NPC settlements range from 50 x 50 to 100 x 100 tiles
-- `MAP-7` Player settlements start at 50 x 50 tiles
-- `MAP-9` Player settlements can grow up to 100 x 100 tiles
+- `MAP-6` NPC settlements range from 50 x 50 to 100 x 100 tiles - [Medium]
+- `MAP-7` Player settlements start at 50 x 50 tiles - [Medium]
+- `MAP-9` Player settlements can grow up to 100 x 100 tiles - [Medium]
 
 ## Fog of War
 
-- `MAP-8` A newly generated map starts hidden under fog of war
-- `MAP-10` Fog clears as players explore the map
-- `MAP-11` Fog is shared: tiles one player has explored are visible to every player
+- `MAP-8` A newly generated map starts hidden under fog of war - [Medium]
+- `MAP-10` Fog clears as players explore the map - [Medium]
+- `MAP-11` Fog is shared: tiles one player has explored are visible to every player - [Medium]
 
 # World Map
 
@@ -70,8 +70,8 @@ Travel between maps happens on the world map. The world map screen is in [[Featu
 - `WLM-9` Every world-map tile can be walked on; there are no impassable tiles - [Implemented]
 - `WLM-13` The world map is fully visible, with no fog of war - [Implemented]
 - `WLM-20` Each tile shows the type of map it leads to: a tree is a forest, a plain-looking tile is a plains field, and so on - [Implemented]
-- `WLM-12` Each tile shows its owner: the name of an NPC settlement, or that it is the player's land
-- `WLM-27` Each tile shows its danger (see `MAP-3`)
+- `WLM-12` Each tile shows its owner: the name of an NPC settlement, or that it is the player's land - [Medium]
+- `WLM-27` Each tile shows its danger (see `MAP-3`) - [Medium]
 
 ## Leaving and Entering Maps
 
@@ -95,13 +95,13 @@ Travel between maps happens on the world map. The world map screen is in [[Featu
 
 ## Party Travel
 
-- `WLM-6` Players are never in the same party. Each player leads only their own party
-- `WLM-5` Stepping onto the world map moves every party member onto the tiles around the player, never onto the player's own tile, so it is clear who is with whom
-- `WLM-25` Party members stay close as the player moves across the world map
-- `WLM-26` Entering a map brings the whole party in, placed around the player
-- `WLM-16` Party members always come along when their leader leaves or enters a map, however far away or busy fighting they are
+- `WLM-6` Players are never in the same party. Each player leads only their own party - [Medium]
+- `WLM-5` Stepping onto the world map moves every party member onto the tiles around the player, never onto the player's own tile, so it is clear who is with whom - [Medium]
+- `WLM-25` Party members stay close as the player moves across the world map - [Medium]
+- `WLM-26` Entering a map brings the whole party in, placed around the player - [Medium]
+- `WLM-16` Party members always come along when their leader leaves or enters a map, however far away or busy fighting they are - [Medium]
 
 # Dungeons
 
-- `DNG-1` Fixed dungeons
-- `DNG-2` Randomly generated dungeons
+- `DNG-1` Fixed dungeons - [Medium]
+- `DNG-2` Randomly generated dungeons - [Medium]

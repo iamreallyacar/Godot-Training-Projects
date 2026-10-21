@@ -15,7 +15,7 @@ Mistakes are meant to be recoverable in the game itself, so save scumming is nev
 ## Autosave
 
 - `SAV-5` The game saves automatically whenever the host leaves or enters a map - [Implemented]
-- `SAV-10` The game saves automatically when the host sleeps
+- `SAV-10` The game saves automatically when the host sleeps - [Low]
 - `SAV-11` Other players never trigger an autosave - [Implemented]
 
 ## Leaving

@@ -3,8 +3,8 @@
 ## Controls
 
 - `MOV-1` Only the left mouse button is used - [Implemented]
-- `MOV-2` Everything can be done with the mouse alone
-- `MOV-3` Optional keyboard shortcuts
+- `MOV-2` Everything can be done with the mouse alone - [High]
+- `MOV-3` Optional keyboard shortcuts - [Medium]
 - `MOV-4` Movement uses 4 directions (no diagonals) - [Implemented]
 - `MOV-14` Clicking your own tile waits one turn, unless there's an item to pick up (see `GRD-3`) - [Implemented]
 
