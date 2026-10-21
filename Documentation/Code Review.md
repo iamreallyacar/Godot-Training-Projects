@@ -75,6 +75,13 @@ Each phase records its findings here, then its fixes are made and play-tested be
 - Run every test with `godot-final-project/run_tests.sh` (exit code 0 means all passed), or from the GdUnit panel in the editor. Reports go to `reports/`, which git ignores
 - Test helpers live in `tests/`: `FakeMaps` (one empty world, players in a list), `ScriptedAction` (cost, length and progress set by the test), `WaitController`, `TestHelpers.make_character`
 
+## Phase 6: Sync
+
+- [x] Map changes can't lose a turn's energy (see Phase 1 Results)
+- [x] Clients keep no turn order, queued actions or turn log
+- [x] Energy on clients stays stale: only the host's debug view shows energy, so it's left until energy is shown to players
+- [x] `BUG-6`: found and fixed: a client now frees its old map at once, so the host's messages can't reach it (confirmed in play)
+
 # Phase 0 Results
 
 ## Carried Over
@@ -221,10 +228,11 @@ Findings:
 - [x] **Energy is changed from 14 places in 8 files** - Visibility, High
 	- The rule "every turn taken costs energy" is only true if all 14 are right. A player action that forgets to spend gives a free turn, with no error
 	- Suggested: actions report what a turn cost, and only the turn cycle spends it (see Proposals)
-- [ ] **A character that changes map becomes a new object** - Visibility, High
+- [x] **A character that changes map becomes a new object** - Visibility, High
 	- `Maps.move_player` despawns the character and spawns a fresh one from its saved data. Anything done to the old object after that is silently lost
 	- Today this works only because every action spends energy *before* calling `exit_by_edge` / `enter_map`, and defeat happens inside an attack. Nothing enforces that order
 	- So if the turn cycle took over spending energy, it must spend *before* the action runs, or look the player up again by slot afterwards. Spending afterwards on the old object would give every map change a free turn
+	- Done: `ActionSystem._perform_turn` is the only place energy is spent, always before `perform`; players are looked up again by slot after their turn, and an NPC that disappears during its own turn breaks `TR-5` loudly
 - [x] **"Does this player still have something to do?" has three answers** - Visibility, Medium
 	- `pending_actions`, `Character.path` and `current_energy < 0` are each checked separately. The path check should never matter, since a player with a path always has a queued action, but if it ever did, the turn cycle would keep running with no action to perform
 	- The path is really the `MoveAction`'s own working state. Keeping it inside the action removes `ActionSystem`'s three `clear_path` calls and the path check (Extension, Medium)
@@ -233,7 +241,8 @@ Findings:
 - [x] **Turn order comes from registration order** - Extension, Medium
 	- Ties use `characters.find(...)`, so order changes when a player changes maps and after loading (the `TR-11` change). Sorting by slot for players, and by map and entity id for NPCs, makes it fixed. Entity ids are only unique within one map, so the map is needed too
 	- `find` inside the sort also gets slow with many characters (100 NPCs is about 10,000 lookups per sort)
-- [ ] **Clients register characters in their own turn order but never use it** - Readability, Low
+- [x] **Clients register characters in their own turn order but never use it** - Readability, Low
+	- Done: `ActionSystem` only connects the turn signals on the host
 	- `ActionSystem._ready` connects the signals on every computer. Harmless, but it looks as if clients run turns
 - Well done: queued actions, the cycle lock and the world counter each have a single owner
 

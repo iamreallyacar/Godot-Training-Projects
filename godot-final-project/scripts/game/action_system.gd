@@ -40,6 +40,10 @@ var turn_log: TurnLog = TurnLog.new()
 
 # Called when the node enters the scene tree for the first time
 func _ready() -> void:
+	# Only the host runs turns. Clients keep no turn order, queued actions or turn log, and send their actions to the host
+	if not multiplayer.is_server():
+		return
+
 	# Characters joining or leaving the world join or leave the turn order
 	maps.character_spawned.connect(_on_world_character_spawned)
 	maps.character_removed.connect(_on_world_character_removed)
@@ -254,6 +258,9 @@ func _take_turn(actor: Character) -> bool:
 	if npc_action == null or not npc_action.is_valid(world, actor):
 		npc_action = WaitAction.new()
 	_perform_turn(npc_action, world, actor)
+	# NPCs never change map, so the same object should still be here (see _perform_turn)
+	if not turn_log.check(is_instance_valid(actor) and not actor.is_queued_for_deletion(), "TR-5", "%s left its map during its own turn" % actor_name):
+		return false
 
 	# Log what the NPC actually did, noting when its choice was swapped for a wait
 	var npc_summary: String = npc_action.get_type()

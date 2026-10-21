@@ -134,11 +134,17 @@ func _find_world_tile(map_type: String) -> Vector2i:
 
 
 # Removes a World and everything on it
-func _remove_world(world: World) -> void:
+func _remove_world(world: World, free_now: bool = false) -> void:
 	world.clear()
 	# Removed straight away, so a new World for the same map can take its name this frame
 	remove_child(world)
-	world.queue_free()
+	# Godot remembers which object received a node's messages until that object is freed. A client frees its old
+	# map at once, or the host's next message for the same map would still reach the removed one (BUG-6).
+	# The host can't always: it may be removing a map in the middle of that map's own code, such as a defeat
+	if free_now:
+		world.free()
+	else:
+		world.queue_free()
 
 
 # Unloads every map and forgets the stored ones
@@ -332,7 +338,9 @@ func load_data(data: Dictionary) -> void:
 # Client: this computer's player is entering a map, so replace the current one with the host's copy
 @rpc("authority", "call_remote", "reliable")
 func _client_enter_map(map_id: String, world_data: Dictionary) -> void:
+	# Logged so a missing map can be traced to the last change (BUG-6)
+	print("[Sync] Entering map %s (replacing %s)" % [map_id, get_worlds().map(func(w: World) -> String: return w.map_id)])
 	for world in get_worlds():
-		_remove_world(world)
+		_remove_world(world, true)
 	var world: World = _add_world(map_id, world_data)
 	world.load_data(world_data)
