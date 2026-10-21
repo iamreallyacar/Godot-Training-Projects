@@ -7,6 +7,9 @@
 - Documentation/Questions.md
 - Documentation/Ideas.md
 - Documentation/Bug Tracker.md
+- Documentation/Architecture.md - where to add things, how problems are reported, host and client, checks
+- Documentation/Turn Rules.md - the turn system's rules (TR ids cited by code and tests)
+- Documentation/Code Review.md - known limits waiting for a feature
 
 # Documentation
 
