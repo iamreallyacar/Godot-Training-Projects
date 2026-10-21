@@ -32,11 +32,11 @@ Findings are recorded here only; fixes come after the review, one finding per co
 	- The turn cycle always ends
 	- Turn order is the same on every run
 - [x] Map who reads and writes each piece of turn state: energy, `pending_actions`, paths, the lock and the world counter (see Turn State Map below)
-- [ ] Questions to answer:
+- [x] Questions to answer (all yes, see Proposals below):
 	- Should one place own all energy changes? Energy is currently changed by `Character`, `TurnManager` and four places in `ActionSystem`
 	- Can one step be worked out without the scene tree or timer, with the pause handled separately? That makes it testable
 	- Can the three loop conditions plus the two clean-up passes become one clear "what happens next" decision?
-- [ ] Result: the rules as checks to add, a design for a turn log that can be switched on, and restructuring proposals
+- [x] Result: the rules as checks to add, a design for a turn log that can be switched on, and restructuring proposals
 
 ## Phase 2: Bug Visibility
 
@@ -230,3 +230,73 @@ Findings:
 - [ ] **Clients register characters in their own turn order but never use it** - Readability, Low
 	- `ActionSystem._ready` connects the signals on every computer. Harmless, but it looks as if clients run turns
 - Well done: queued actions, the cycle lock and the world counter each have a single owner
+
+## Proposals
+
+### Rule Checks
+
+`assert` only runs in debug builds, which includes every run from the editor, so these cost nothing in a released game. Each check names its rule, so a failure says which rule broke.
+
+| Rule | Check | Where |
+|---|---|---|
+| `TR-2` | Energy is never above 100 | `Character`, wherever energy changes |
+| `TR-11` | The ready list is sorted: players by slot, then NPCs by their fixed order | `TurnManager.get_ready_characters` |
+| `TR-12` | The character chosen to act is never an idle player | Turn cycle, when choosing who acts |
+| `TR-6` | Time only passes while a player has an action or owes turns | Turn cycle, before passing time |
+| `TR-8` | Every queued player action can still make progress when time passes | Turn cycle, before passing time |
+| `TR-15` | Every turn taken costs at least one turn of energy | Turn cycle, after each turn |
+| `TR-5` | The character acting is on a loaded map | Turn cycle, when choosing who acts |
+| Ending | Every step either passes time or spends someone's energy. A step that does neither means the cycle would never end: report it and stop the cycle instead of freezing | Turn cycle, after each step |
+
+### Turn Log
+
+- One line per decision, printed when the log is switched on. For example:
+	- `[Turn] 41200 (11:42) Mei (P1) moves to (5, 7), energy 100 -> 0`
+	- `[Turn] 41200 Goblin #12 can't attack Mei, waits instead, energy 100 -> 0`
+	- `[Turn] 41200 Mei (P1) move cancelled: can't make progress`
+	- `[Turn] 41200 -> 41300 time passes 100 ticks (P2 owes 23 turns)`
+	- `[Turn] 41300 cycle stops: no player needs time`
+- Switched on with an exported `log_turns` checkbox on `ActionSystem`, so it can be ticked in the Inspector without editing code
+- The last 50 lines are always kept in memory, even with the log off, and printed when a rule check fails. Every failure then arrives with the turns that led up to it
+
+### Reworked Turn Cycle
+
+The cycle is built from three parts:
+
+1. **Decide** (`_decide_next_step`): looks at the current state and returns one of three answers, checked in this order:
+	1. Cancel queued player actions that can't make progress (`TR-8`)
+	2. Someone is ready → **that character acts**. Idle players are left out and the list is sorted (`TR-7`, `TR-11`, `TR-12`)
+	3. A player has an action or owes turns → **time passes**, by exactly the number of ticks until the next character is ready (`TR-6`)
+	4. Otherwise → **stop**
+2. **Step** (`run_step`): carries out that one decision, writes the log line and runs the checks. No waiting inside, so tests can call it directly
+3. **Loop** (`_start_turn_cycle`): calls `run_step` until it says stop, updating the screen and pausing 0.1s after each turn (`TR-10`). The world-rebuild check stays here
+
+Taking a turn:
+
+- [ ] **Actions say what a step will cost; the cycle spends it before the action runs** - Visibility, High
+	- New `Action.get_step_cost(world, actor)` returns how many turns the next step takes (1, or the world map's 25 for a step). Actions no longer call `consume_energy`
+	- Spending *before* `perform` is required, because a player who changes map becomes a new object (see Turn State Map)
+	- Since stuck actions are cancelled just before (`TR-8`), every action that runs does something, so every turn costs at least one turn (`TR-15`, `TR-18`). A blocked move is cancelled for free instead (`TR-17`)
+	- An NPC action that isn't valid becomes a `WaitAction`, as now
+- [ ] **Time passes in one jump, worked out exactly** - Visibility, High
+	- For each character, the ticks needed to reach 100 is `ceil((100 - energy) / gain per tick)`. Time jumps by the smallest of these. The clock still counts every tick, so hour and day events still fire
+	- This fixes `BUG-2`: a Speed 0 character simply never becomes ready and is left out of the count, so nothing loops. If no one can ever become ready, the cycle reports it and stops
+	- Suggested: keep energy as a whole number (threshold 10,000, gaining Speed per tick) so the jump is exact. Decimal energy can land at 99.9999 and miss its turn by one tick. This changes the save format, so saves from version 9 would multiply their energy by 100 when loaded
+- [ ] **`TurnManager` owns readiness and order** - Readability, Medium
+	- `get_ready_characters` leaves out idle players and sorts by a fixed key: players by slot, then NPCs by map and entity id (`TR-11`)
+	- `has_ready_npcs`, `has_active_player_actions`, `_end_stuck_player_actions`, `_end_idle_players_turns` and `_can_time_stop` all go away
+- [ ] **The path moves into `MoveAction`** - Extension, Medium
+	- `ActionSystem` no longer clears paths, and `Character.path` goes. `AttackAction` already finds a fresh path each turn
+	- `AttackAction.can_progress` checks that a step can get closer, so a chase that can't ends for free (`TR-22`, `ACB-8`)
+- [ ] **Defeated players wake up with full energy** (`TR-25`, `DTH-15`) - set in `Maps._on_world_player_defeated` before the player is moved
+
+### Fix Order
+
+One commit each, playing the game after each:
+
+1. Rule checks and turn log on the *current* code. Any check that fails shows a rule the code already breaks
+2. Turn order by slot and fixed NPC order; full energy after defeat
+3. `get_step_cost`, with energy spent only by the turn cycle
+4. Path into `MoveAction`; a chase ends when it can't get closer
+5. Decide, step and loop; time passing in one jump; idle players left out (`TR-12`, `TR-13`, `BUG-2`). The checks from step 1 confirm nothing else changed
+6. Whole-number energy (optional; changes the save format)

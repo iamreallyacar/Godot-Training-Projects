@@ -36,6 +36,7 @@ script = ExtResource("8_b5spy")
 script = ExtResource("7_ecdjj")
 maps = NodePath("../Maps")
 turn_manager = NodePath("../TurnManager")
+log_turns = true
 
 [node name="StepTimer" type="Timer" parent="ActionSystem" unique_id=1803710672]
 wait_time = 0.1

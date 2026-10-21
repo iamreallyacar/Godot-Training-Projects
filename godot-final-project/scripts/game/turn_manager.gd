@@ -12,6 +12,9 @@ const MAX_TICK_SEARCH: int = 100000
 # List of acting characters
 var characters: Array[Character] = []
 
+# Ticks passed since the game started on this computer. Used to tell whether time passed, and in the turn log
+var ticks_passed: int = 0
+
 
 # ==============================================================================
 # Character Registration
@@ -55,6 +58,7 @@ func advance_single_tick() -> void:
 	# Gives every character 1 tick worth of energy
 	for character in characters:
 		character.gain_tick_energy()
+	ticks_passed += 1
 
 	# Announce that a tick has passed
 	tick_advanced.emit()
