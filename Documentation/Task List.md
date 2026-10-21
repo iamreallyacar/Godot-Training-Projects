@@ -25,18 +25,22 @@
 
 - This section will be solely managed by the user, do not make changes to this section
 
-1. Style the inventory window (panel, slot look, selection highlight, position)
-2. Draw icons for wood, sword and other items in Pixelorama (also used as dropped item sprites)
-3. Texture for floor tiles
-4. Figure out art development pipeline
-5. Expand on features (answer the questions in [[Questions]])
-6. Figure out how cultivation fits into the game
-7. A distinct world-map tile for the home settlement (it currently uses the plains tile)
+1. Figure out art development pipeline
+2. Texture for map tiles 64 x 64:
+	1. Grass Tile
+	2. Dirt Tile
+3. Texture for world map tiles 32 x 32:
+	1. Field
+	2. Forest
+	3. Home
+4. Convert all floor tiles in map to 64 x 64
+5. Convert all floor tiles in world map to 32 x 32
+6. Draw icons 32 x 32 for:
+	1. Sword
+7. Draw tree and wood
+8. Style UI
+9. Figure out how cultivation fits into the game
 
 # Big Picture Plan
 
 - This section will be solely managed by the user, do not make changes to this section
-
-1. Finish all critical tasks
-2. Improving code modularity and structure
-3. Unit testing for critical features
