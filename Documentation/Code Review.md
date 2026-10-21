@@ -71,7 +71,7 @@ Each phase records its findings here, then its fixes are made and play-tested be
 - [x] Choose a framework: gdUnit4 6.2.0, in `addons/gdUnit4`
 - [x] Phase 1's design makes the turn step testable without starting the game (`ActionSystem.run_step`)
 - [x] First tests (34, all passing): character energy, `TurnManager` order and ticking, the turn cycle step by step (`TR-6` to `TR-8`, `TR-11` to `TR-13`, `TR-16`, `TR-18`, `TR-20`, `TR-21`), `SaveReader`, `Actions.from_dict`, `TurnLog`
-- [ ] Next tests: `is_valid` / `can_progress` for each real action on a real map, `Inventory`, save then load
+- [x] Next tests (77 in total, all passing): each real action on a real map (`test_map_actions.gd`), `Inventory` edge cases (`test_inventory.gd`), saving then loading a map (`test_world_save.gd`)
 - Run every test with `godot-final-project/run_tests.sh` (exit code 0 means all passed), or from the GdUnit panel in the editor. Reports go to `reports/`, which git ignores
 - Test helpers live in `tests/`: `FakeMaps` (one empty world, players in a list), `ScriptedAction` (cost, length and progress set by the test), `WaitController`, `TestHelpers.make_character`
 

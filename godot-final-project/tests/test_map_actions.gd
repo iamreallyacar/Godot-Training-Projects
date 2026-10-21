@@ -1,0 +1,144 @@
+extends GdUnitTestSuite
+
+# The real actions on a real map: when they may start, whether they can go on, and what one turn of them does
+
+const WORLD_SCENE: PackedScene = preload("res://scenes/game/world.tscn")
+
+var _world: World
+
+
+# A generated 50 x 50 plains map with nothing on it, in the scene tree so its entities are ready
+func before_test() -> void:
+	_world = WORLD_SCENE.instantiate()
+	_world.setup("test_plains", Maps.GENERATED_MAP_SCENE, "plains", Vector2i.ZERO)
+	add_child(_world)
+
+
+# Frees the map after each test
+func after_test() -> void:
+	_world.free()
+
+
+# Adds a character on a tile. slot 0 makes an NPC, 1 to 4 a player
+func _add_character(team: Character.Team, tile: Vector2i, slot: int = 0) -> Character:
+	return _world.spawn_entity({"kind": Character.KIND, "team": team, "slot": slot, "grid_x": tile.x, "grid_y": tile.y}) as Character
+
+
+# A move walks one tile per turn and finishes on arrival
+func test_move_walks_one_step_per_turn() -> void:
+	var player: Character = _add_character(Character.Team.PLAYER, Vector2i(5, 5), 1)
+	var move: MoveAction = MoveAction.new(Vector2i(7, 5))
+	assert_bool(move.is_valid(_world, player)).is_true()
+
+	# Two tiles away: the first step isn't the end, the second is
+	assert_bool(move.perform(_world, player)).is_false()
+	assert_vector(player.grid_pos).is_equal(Vector2i(6, 5))
+	assert_bool(move.perform(_world, player)).is_true()
+	assert_vector(player.grid_pos).is_equal(Vector2i(7, 5))
+
+
+# A move to the tile the actor already stands on can't start
+func test_move_to_own_tile_is_refused() -> void:
+	var player: Character = _add_character(Character.Team.PLAYER, Vector2i(5, 5), 1)
+	assert_bool(MoveAction.new(Vector2i(5, 5)).is_valid(_world, player)).is_false()
+
+
+# A move whose next tile becomes blocked finds a way around it
+func test_move_goes_around_a_new_blocker() -> void:
+	var player: Character = _add_character(Character.Team.PLAYER, Vector2i(5, 5), 1)
+	var move: MoveAction = MoveAction.new(Vector2i(8, 5))
+	move.perform(_world, player)
+
+	# A hostile steps onto the next tile on the path, so the next step goes around it
+	_add_character(Character.Team.HOSTILE, Vector2i(7, 5))
+	assert_bool(move.can_progress(_world, player)).is_true()
+	move.perform(_world, player)
+	assert_vector(player.grid_pos).is_not_equal(Vector2i(7, 5))
+
+
+# A single attack needs the target beside the actor; an auto attack doesn't
+func test_attack_reach() -> void:
+	var player: Character = _add_character(Character.Team.PLAYER, Vector2i(5, 5), 1)
+	var hostile: Character = _add_character(Character.Team.HOSTILE, Vector2i(8, 5))
+	assert_bool(AttackAction.new(hostile.entity_id).is_valid(_world, player)).is_false()
+	assert_bool(AttackAction.new(hostile.entity_id, true).is_valid(_world, player)).is_true()
+
+
+# A single attack hits once and is finished
+func test_single_attack_hits_once() -> void:
+	var player: Character = _add_character(Character.Team.PLAYER, Vector2i(5, 5), 1)
+	var hostile: Character = _add_character(Character.Team.HOSTILE, Vector2i(6, 5))
+	var hp_before: int = hostile.hp
+	assert_bool(AttackAction.new(hostile.entity_id).perform(_world, player)).is_true()
+	assert_int(hostile.hp).is_less(hp_before)
+
+
+# An auto attack steps towards a target that is too far away, and keeps going
+func test_auto_attack_chases() -> void:
+	var player: Character = _add_character(Character.Team.PLAYER, Vector2i(5, 5), 1)
+	var hostile: Character = _add_character(Character.Team.HOSTILE, Vector2i(8, 5))
+	var attack: AttackAction = AttackAction.new(hostile.entity_id, true)
+	assert_bool(attack.perform(_world, player)).is_false()
+	assert_vector(player.grid_pos).is_equal(Vector2i(6, 5))
+
+
+# Friends can't be attacked
+func test_friends_cant_be_attacked() -> void:
+	var player: Character = _add_character(Character.Team.PLAYER, Vector2i(5, 5), 1)
+	var other_player: Character = _add_character(Character.Team.PLAYER, Vector2i(6, 5), 2)
+	assert_bool(AttackAction.new(other_player.entity_id).is_valid(_world, player)).is_false()
+
+
+# An NPC hit down to 0 HP is removed from the map
+func test_defeated_npc_is_removed() -> void:
+	var player: Character = _add_character(Character.Team.PLAYER, Vector2i(5, 5), 1)
+	var hostile: Character = _add_character(Character.Team.HOSTILE, Vector2i(6, 5))
+	hostile.set_hp(1)
+	AttackAction.new(hostile.entity_id).perform(_world, player)
+	assert_bool(_world.entities.has(hostile.entity_id)).is_false()
+
+
+# Dropping then picking up moves the items to the ground and back
+func test_drop_then_pick_up() -> void:
+	var player: Character = _add_character(Character.Team.PLAYER, Vector2i(5, 5), 1)
+	player.inventory.add_item("wood", 5)
+
+	# Drop 3: they lie on the player's tile
+	var drop: DropAction = DropAction.new(0, 3)
+	assert_bool(drop.is_valid(_world, player)).is_true()
+	drop.perform(_world, player)
+	assert_int(player.inventory.count_item("wood")).is_equal(2)
+	assert_int(_world.get_ground_items_at(Vector2i(5, 5))[0].count).is_equal(3)
+
+	# Pick them back up: the pile is gone
+	PickUpAction.new().perform(_world, player)
+	assert_int(player.inventory.count_item("wood")).is_equal(5)
+	assert_array(_world.get_ground_items_at(Vector2i(5, 5))).is_empty()
+
+
+# A drop of more than the slot holds can't start
+func test_drop_too_many_is_refused() -> void:
+	var player: Character = _add_character(Character.Team.PLAYER, Vector2i(5, 5), 1)
+	player.inventory.add_item("wood", 2)
+	assert_bool(DropAction.new(0, 3).is_valid(_world, player)).is_false()
+
+
+# Dropping the same item twice adds to one pile
+func test_drops_share_a_pile() -> void:
+	_world.drop_items_at("wood", 2, Vector2i(3, 3))
+	_world.drop_items_at("wood", 4, Vector2i(3, 3))
+	var piles: Array[GroundItem] = _world.get_ground_items_at(Vector2i(3, 3))
+	assert_int(piles.size()).is_equal(1)
+	assert_int(piles[0].count).is_equal(6)
+
+
+# Entering a map only works on the world map, and picking up only off it
+func test_world_map_only_actions() -> void:
+	var player: Character = _add_character(Character.Team.PLAYER, Vector2i(5, 5), 1)
+	assert_bool(EnterAction.new().is_valid(_world, player)).is_false()
+	assert_bool(PickUpAction.new().is_valid(_world, player)).is_true()
+
+	# The same map marked as the world map flips both
+	_world.is_world_map = true
+	assert_bool(EnterAction.new().is_valid(_world, player)).is_true()
+	assert_bool(PickUpAction.new().is_valid(_world, player)).is_false()
