@@ -5,6 +5,7 @@
 - Documentation/Features/
 - Documentation/Task List.md
 - Documentation/Questions.md
+- Documentation/Ideas.md
 - Documentation/Bug Tracker.md
 
 # Documentation
@@ -26,6 +27,16 @@
 - Features should be categorized
 - Features should be further categorized into subcategories if there are too many under a category
 - Features should be written in plain text bullet points
+
+- Each feature describes one thing; split complex features into several
+- When a feature is split, the first part keeps its id and the new parts take the next free number. Ids are never renumbered
+- A duplicate is written once, and other places link to it by id (e.g. see `DTH-8`) instead of repeating it
+- Ideas, undecided items and reasoning are not features: ideas go in Ideas.md, and reasoning goes in the section's intro text
+
+## Ideas
+
+- Ideas.md holds ideas that are still important but not decided yet
+- Once the user decides on an idea, move it into Features as a feature
 
 ## Task List
 

@@ -35,7 +35,7 @@ Undecided design questions, grouped by category and heading like the `Features/`
 
 ## Skills
 
-- How do these skills relate to the attack preference (melee, ranged, adaptive, spell, mystical arts)? (see [[Features/Controls#Combat]])
+- How do these skills relate to the attack preference (melee, ranged, adaptive, spell, mystical arts)? (see [[Features/Combat#Auto Combat]])
 - Which stat does each skill train (for example Mining to Atk)? Does a skill grant attribute exp on every use, or only when the skill levels up?
 - Is there a skill level cap, and how fast does levelling slow down?
 - Are there skills missing from the lists below, such as farming, fishing, swimming, magic or cultivation techniques?
@@ -92,7 +92,7 @@ Undecided design questions, grouped by category and heading like the `Features/`
 - What does clicking an NPC, an enemy, an item or an object do: walk next to it, interact, attack?
 - Is the game keyboard and mouse only, or do you want controller or touch support one day?
 
-## Combat
+## Auto Combat
 
 - Does the fight stop when the target dies, or does the character keep going until no enemy is left?
 - Can the player take over at any moment for a single manual attack or move? What interrupts auto combat: low HP, a new enemy appearing, the player clicking elsewhere?
@@ -163,7 +163,7 @@ Undecided design questions, grouped by category and heading like the `Features/`
 - Main quest progress is shared by all players (see [[Features/Quests#Main Quests]]). Is side quest progress shared too?
 - Can players trade items with each other? Is there chat, pings or emotes?
 - Is there no PvP at all, or could duels be allowed by choice?
-- When a player is defeated, they wake up at their home settlement (see [[Features/Characters#Death]]). What do other players do meanwhile if they were fighting together?
+- When a player is defeated, they wake up at their home settlement (see [[Features/Combat#Death]]). What do other players do meanwhile if they were fighting together?
 - Does difficulty or enemy strength scale with the number of players?
 
 ## Host Controls
@@ -426,5 +426,5 @@ Undecided design questions, grouped by category and heading like the `Features/`
 
 - What makes a dungeon different from a cave map: levels, a boss, loot, a reason to enter? How many floors does it have?
 - How and when do dungeons reset? Does time pass differently inside?
-- Is there permadeath or special rules inside (the roguelike element), given the mild death penalty in [[Features/Characters#Death]]?
+- Is there permadeath or special rules inside (the roguelike element), given the mild death penalty in [[Features/Combat#Death]]?
 - Are the temporary monster extermination areas from [[Features/Quests#Side Quests]] a dungeon type?
