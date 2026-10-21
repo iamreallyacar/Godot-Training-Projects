@@ -62,7 +62,12 @@ func setup(new_map_id: String, scene_path: String, new_map_type: String, new_wor
 	world_tile = new_world_tile
 
 	# The tiles go first, so they draw under ground items and characters
-	tile_map = load(scene_path).instantiate()
+	# The scene path comes from the save, so a missing or wrong scene falls back to an empty map
+	var map_scene: PackedScene = load(scene_path) as PackedScene if ResourceLoader.exists(scene_path) else null
+	if map_scene == null:
+		push_warning("[Save] Map %s: no map scene at \"%s\", so it has no tiles" % [new_map_id, scene_path])
+		map_scene = load(Maps.GENERATED_MAP_SCENE)
+	tile_map = map_scene.instantiate()
 	add_child(tile_map)
 	move_child(tile_map, 0)
 	if MapGenerator.has_type(map_type):
@@ -429,6 +434,11 @@ func _on_character_inventory_changed(character: Character) -> void:
 # Client: creates an entity the host spawned
 @rpc("authority", "call_remote", "reliable")
 func _client_spawn_entity(data: Dictionary, entity_id: int) -> void:
+	# A map that has left the scene tree is being replaced, so the entity would land on a map nobody sees (BUG-6)
+	if not is_inside_tree():
+		push_error("[Sync] Spawn of %s #%d reached map %s after it was removed (players here: %s)" % [
+			SaveReader.read_string(data, "kind", "?", "Entity"), entity_id, map_id, players.keys()])
+		return
 	spawn_entity(data, entity_id)
 
 

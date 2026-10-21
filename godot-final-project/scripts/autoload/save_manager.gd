@@ -33,25 +33,36 @@ func _ensure_save_directory_exists() -> void:
 # Save & Load
 # ==============================================================================
 
-# Writes the save data to a file. Returns true on success
+# Writes the save data to a file. Returns true on success. The data passed in is left unchanged.
+# The file is written under a temporary name first and then renamed, so a crash mid-write never ruins the old save
 func save_game(file_name: String, data: Dictionary) -> bool:
 	_ensure_save_directory_exists()
-	var full_path = SAVE_DIR + file_name
+	var full_path: String = SAVE_DIR + file_name
+	var temp_path: String = full_path + ".tmp"
 
-	# Save timestamp
-	data["last_saved_time"] = int(Time.get_unix_time_from_system())
-	data["last_saved_display"] = Time.get_datetime_string_from_system(false, true)
+	# Add when it was saved, on a copy so the caller's data stays as it was
+	var file_data: Dictionary = data.duplicate()
+	file_data["last_saved_time"] = int(Time.get_unix_time_from_system())
+	file_data["last_saved_display"] = Time.get_datetime_string_from_system(false, true)
 
-	var file = FileAccess.open(full_path, FileAccess.WRITE)
+	# Write the temporary file. A full disk or similar can fail the write after the file opened
+	var file: FileAccess = FileAccess.open(temp_path, FileAccess.WRITE)
 	if not file:
-		push_error("Failed to write save file: " + full_path)
+		push_error("Failed to write save file %s: %s" % [temp_path, error_string(FileAccess.get_open_error())])
 		return false
-	# A full disk or similar can fail the write after the file opened
-	var written: bool = file.store_string(JSON.stringify(data, "\t"))
+	var written: bool = file.store_string(JSON.stringify(file_data, "\t"))
 	file.close()
 	if not written:
-		push_error("Failed to write save file: " + full_path)
+		push_error("Failed to write save file: " + temp_path)
+		DirAccess.remove_absolute(temp_path)
 		return false
+
+	# Swap the finished file in for the old one
+	var result: Error = DirAccess.rename_absolute(temp_path, full_path)
+	if result != OK:
+		push_error("Failed to replace save file %s: %s" % [full_path, error_string(result)])
+		return false
+
 	current_save_file = file_name
 	print("Saved game to: ", full_path)
 	return true
@@ -59,18 +70,20 @@ func save_game(file_name: String, data: Dictionary) -> bool:
 
 # Reads the save data from a file. Returns an empty Dictionary on failure
 func load_game(file_name: String) -> Dictionary:
-	var full_path = SAVE_DIR + file_name
+	var full_path: String = SAVE_DIR + file_name
 	if not FileAccess.file_exists(full_path):
 		push_error("Save file not found: " + full_path)
 		return {}
-	var file = FileAccess.open(full_path, FileAccess.READ)
+
+	var file: FileAccess = FileAccess.open(full_path, FileAccess.READ)
 	if not file:
-		push_error("Failed to open save file: " + full_path)
+		push_error("Failed to open save file %s: %s" % [full_path, error_string(FileAccess.get_open_error())])
 		return {}
-	var json_string = file.get_as_text()
+	var json_string: String = file.get_as_text()
 	file.close()
-	var parsed = JSON.parse_string(json_string)
-	if parsed == null or not (parsed is Dictionary):
+
+	var parsed: Variant = JSON.parse_string(json_string)
+	if not parsed is Dictionary:
 		push_error("Failed to parse JSON save file: " + full_path)
 		return {}
 	current_save_file = file_name
@@ -95,52 +108,31 @@ func get_save_files() -> Array[String]:
 
 # Returns the next unused save file name, e.g. "save_3.json"
 func get_next_save_file_name() -> String:
-	var files = get_save_files()
-	var max_index = 0
-	for file in files:
-		if file.begins_with("save_") and file.ends_with(".json"):
-			var number_part = file.trim_prefix("save_").trim_suffix(".json")
+	var max_index: int = 0
+	for file_name in get_save_files():
+		if file_name.begins_with("save_"):
+			var number_part: String = file_name.trim_prefix("save_").trim_suffix(".json")
 			if number_part.is_valid_int():
-				max_index = max(max_index, int(number_part))
+				max_index = maxi(max_index, int(number_part))
 	return "save_%d.json" % (max_index + 1)
 
 
-# Reads the saved timestamp for a file without altering current_save_file
+# Returns when a save was last written, as a Unix time, or -1 if it doesn't exist. Uses the file's own date
+# rather than reading the whole save, since the game writes each save in one go
 func get_save_time(file_name: String) -> float:
-	var full_path = SAVE_DIR + file_name
+	var full_path: String = SAVE_DIR + file_name
 	if not FileAccess.file_exists(full_path):
 		return -1.0
-
-	var file = FileAccess.open(full_path, FileAccess.READ)
-	if not file:
-		return -1.0
-
-	var json_string = file.get_as_text()
-	file.close()
-
-	var parsed = JSON.parse_string(json_string)
-	if parsed == null:
-		push_warning("Save file is corrupt, using its file date: " + full_path)
-	elif parsed is Dictionary and parsed.has("last_saved_time"):
-		return SaveReader.read_float(parsed, "last_saved_time", -1.0, full_path)
-
-	# Fallback for older saves created before last_saved_time existed
 	return float(FileAccess.get_modified_time(full_path))
 
 
 # Returns the file name of the most recently saved game, or "" if no saves exist
 func get_latest_save_file() -> String:
-	var files: Array[String] = get_save_files()
-	if files.is_empty():
-		return ""
-
 	var latest_file: String = ""
 	var latest_time: float = -1.0
-
-	for file_name in files:
-		var save_time = get_save_time(file_name)
+	for file_name in get_save_files():
+		var save_time: float = get_save_time(file_name)
 		if save_time > latest_time:
 			latest_time = save_time
 			latest_file = file_name
-
 	return latest_file

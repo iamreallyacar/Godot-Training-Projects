@@ -89,14 +89,16 @@ Open items from the first review, checked against the current code. Done since t
 - [x] **Stats are text-keyed** (`current_stats.get("speed", 100.0)`) - Visibility, Medium
 	- A typo silently falls back to the default. Use constants or a `StatId` enum
 	- `_calculate_stats` is private and only runs in `_ready`; equipment, buffs and cultivation will need a public `recalculate_stats()`
-- [ ] **`SaveManager` fixes** - Visibility, Medium
+- [x] **`SaveManager` fixes** - Visibility, Medium
 	- `save_game` changes the dictionary passed in (adds timestamp fields)
 	- Files are overwritten directly; write to a `.tmp` file and rename, so a crash mid-write can't corrupt a save
 	- `get_save_time` reads and parses every whole save just to sort them; use a small header or the file's modified time
-- [ ] **Unchecked `load()` calls** in `Slots._describe_character`, `Character.load_data` and `CharacterCreation` - Visibility, Medium
+- [x] **Unchecked `load()` calls** in `Slots._describe_character`, `Character.load_data` and `CharacterCreation` - Visibility, Medium
 	- An empty or bad path logs a confusing engine error or assigns the wrong type
-- [ ] **Silent host/join failures** - Visibility, Medium
+- [x] **Silent host/join failures** - Visibility, Medium
 	- `TitleScreen` only uses `push_warning`, so the player sees nothing. Show them in `message_dialog`
+	- Done: hosting, joining and loading from the title screen show a message. A save that can't be loaded is refused there instead of quietly starting a new world
+	- Still silent: loading a refused save from the in-game Pause Menu only logs a warning (the world stays as it was)
 - Untyped variables: now counted by the warnings, see Warnings below
 - [ ] **Pathfinding rebuilds the whole grid on every lookup and ignores terrain** - Extension, Medium (High once map obstacles start)
 	- `Pathfinder.find_path` clears the region and re-marks every blocked tile each call. No tile is ever solid
