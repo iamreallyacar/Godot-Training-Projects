@@ -166,12 +166,12 @@ How turns should work, agreed with the user on 2026-10-21. Rules marked **Change
 ### Who Acts
 
 - `TR-11` When several characters are ready on the same tick, players go before NPCs (`TRN-3`). Players go in slot order (1, 2, 3, 4). NPCs go in any order, as long as it is always the same
-	- **Change:** the code orders both groups by when each character entered the world, so a player who changed maps moves behind the others, and NPC order can change after saving and loading
+	- **Fixed:** the code orders both groups by when each character entered the world, so a player who changed maps moves behind the others, and NPC order can change after saving and loading
 - `TR-12` A player with no action is left out of the turn order. Their energy fills up to 100 and stays there, so a ready NPC can never use up their turn, and time can still pass for everyone else
 - `TR-13` A player who clicks after being idle is already ready, so they act on the very next step (`TRN-4`). They gain no extra turns, since energy can't go above 100
-	- **Change:** the code makes idle players spend a turn each time they become ready while others act, so they act within one turn of clicking, at their own pace
+	- **Fixed:** the code makes idle players spend a turn each time they become ready while others act, so they act within one turn of clicking, at their own pace
 - `TR-14` Removed: idle players no longer wait out the last turn of a cycle, since `TR-12` leaves them out entirely
-	- **Change:** remove `_end_idle_players_turns` and the idle-player wait in `_take_step`
+	- **Fixed:** remove `_end_idle_players_turns` and the idle-player wait in `_take_step`
 
 ### What a Turn Costs
 
@@ -186,7 +186,7 @@ How turns should work, agreed with the user on 2026-10-21. Rules marked **Change
 - `TR-20` A player's action continues over their turns, one step per turn (walking a path, chasing with an auto attack), until it finishes or is cancelled
 - `TR-21` A new click replaces the current action and starts on the player's next turn; the old path is dropped
 - `TR-22` An auto attack hits the target if it is beside the actor, otherwise takes one step closer; each costs one turn. Once no step can get it any closer, the action ends without spending a turn, like any other action that can't make progress (`TR-8`)
-	- **Change:** the code spends the turn waiting and tries again, so time keeps passing for as long as the target is alive and on the same map
+	- **Fixed:** the code spends the turn waiting and tries again, so time keeps passing for as long as the target is alive and on the same map
 
 ### Multiplayer and Defeat
 
@@ -194,7 +194,7 @@ How turns should work, agreed with the user on 2026-10-21. Rules marked **Change
 - `TR-24` Players on different maps share the turn order: while one player acts, the other player's map ticks too, its NPCs act, and the idle player waits (`TRN-4`, `CLK-3`)
 - `TR-25` A defeated NPC leaves the map at once. A defeated player is moved home at once with full HP, and their current action is cancelled (`DTH-1`, `DTH-10`)
 	- The defeated player wakes up with full energy
-	- **Change:** the code keeps whatever energy they had
+	- **Fixed:** the code keeps whatever energy they had
 
 ## Turn State Map
 
@@ -297,6 +297,6 @@ One commit each, playing the game after each:
 1. ~~Rule checks and turn log on the *current* code~~ (done: no rule broke in play)
 2. ~~Turn order by slot and fixed NPC order; full energy after defeat~~ (done)
 3. ~~`get_step_cost`, with energy spent only by the turn cycle~~ (done)
-4. Path into `MoveAction`; a chase ends when it can't get closer
-5. Decide, step and loop; time passing in one jump; idle players left out (`TR-12`, `TR-13`, `BUG-2`). The checks from step 1 confirm nothing else changed
-6. Whole-number energy (optional; changes the save format)
+4. ~~Path into `MoveAction`; a chase ends when it can't get closer~~ (done)
+5. ~~Decide, step and loop; time passing in one jump; idle players left out (`TR-12`, `TR-13`, `BUG-2`)~~ (done)
+6. ~~Whole-number energy~~ (done: saves keep the old scale, so the save version is unchanged)

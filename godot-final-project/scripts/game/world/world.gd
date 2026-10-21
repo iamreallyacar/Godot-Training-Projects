@@ -254,11 +254,11 @@ func is_tile_blocked_for(actor: Character, tile: Vector2i) -> bool:
 	return false
 
 
-# Moves the actor one tile along its path, on every computer
-func step_along_path(actor: Character) -> void:
+# Moves the actor one step onto a neighbouring tile, on every computer
+func step_to(actor: Character, tile: Vector2i) -> void:
 	# On the world map, remember the side the actor came from, since it enters the next map on that edge
 	var from_tile: Vector2i = actor.grid_pos
-	actor.continue_path()
+	actor.move_to_tile(tile)
 	if is_world_map:
 		actor.entry_side = from_tile - actor.grid_pos
 	_send_to_map_peers("_client_move_character", [actor.entity_id, actor.grid_pos])

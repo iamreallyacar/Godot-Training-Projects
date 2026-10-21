@@ -11,7 +11,7 @@ signal day_passed(day: int)
 signal week_passed(week: int)
 
 # The clock gains energy like a Speed 100 character, so it takes one clock turn per action's worth of energy
-const TICKS_PER_CLOCK_TURN: int = int(Character.ACTION_ENERGY_THRESHOLD)
+const TICKS_PER_CLOCK_TURN: int = 100
 const CLOCK_TURNS_PER_HOUR: int = 100
 const HOURS_PER_DAY: int = 24
 # Days are numbered 0 (Sunday) to 6 (Saturday), and a new world starts on a Sunday

@@ -7,6 +7,8 @@ class_name MoveAction
 const TYPE: String = "move"
 
 var destination: Vector2i
+# Tiles left to walk, in order, not counting the tile the actor stands on. Found again when the next tile becomes blocked
+var _path: Array[Vector2i] = []
 
 
 func _init(new_destination: Vector2i = Vector2i.ZERO) -> void:
@@ -26,7 +28,7 @@ func is_valid(world: World, actor: Character) -> bool:
 
 func can_progress(world: World, actor: Character) -> bool:
 	# The current path is still usable
-	if actor.has_path() and not world.is_tile_blocked_for(actor, actor.path[0]):
+	if not _path.is_empty() and not world.is_tile_blocked_for(actor, _path[0]):
 		return true
 
 	# Otherwise, check whether a new path could take at least one step
@@ -46,22 +48,26 @@ func perform(world: World, actor: Character) -> bool:
 		return true
 
 	# Calculate a path if there is none yet, or if the next tile has become blocked
-	if not actor.has_path() or world.is_tile_blocked_for(actor, actor.path[0]):
-		actor.set_path(world.find_path(actor, destination))
+	if _path.is_empty() or world.is_tile_blocked_for(actor, _path[0]):
+		_path = world.find_path(actor, destination)
+		# The path starts with the tile the actor already stands on
+		if not _path.is_empty():
+			_path.remove_at(0)
 
 	# No tiles left to walk: the actor has arrived, or is as close as it can get
-	if not actor.has_path():
+	if _path.is_empty():
 		return true
 
 	# Step one tile, on every computer
-	world.step_along_path(actor)
+	var next_tile: Vector2i = _path.pop_front()
+	world.step_to(actor, next_tile)
 
 	# Players pick up whatever is on the tile they stepped onto, as part of the step
 	if actor.is_player:
 		world.pick_up_items_at(actor, actor.grid_pos)
 
 	# The move is finished once the whole path has been walked
-	return not actor.has_path()
+	return _path.is_empty()
 
 
 func to_dict() -> Dictionary:

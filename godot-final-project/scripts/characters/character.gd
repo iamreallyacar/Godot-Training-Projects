@@ -11,8 +11,11 @@ enum Team {
 	HOSTILE = 4,
 }
 
-# Energy needed before the character can act
-const ACTION_ENERGY_THRESHOLD: float = 100.0
+# Energy needed before the character can act. Each tick a character gains its Speed in energy, so a Speed 100 character
+# acts every 100 ticks. A whole number, so the ticks until a character is ready can be worked out exactly
+const ENERGY_PER_TURN: int = 10000
+# Saves store energy with a turn worth 100, as before energy became a whole number, so older saves still load
+const SAVED_ENERGY_SCALE: float = 100.0
 
 # How long the step animation takes, in seconds
 const STEP_ANIMATION_TIME: float = 0.1
@@ -32,15 +35,13 @@ var is_player: bool:
 
 # Stats after species and class modifiers are applied
 var current_stats: Dictionary = {}
-var current_energy: float = ACTION_ENERGY_THRESHOLD
+var current_energy: int = ENERGY_PER_TURN
 # Current HP. -1 means not set yet, so the character starts at full HP
 var hp: int = -1
 
 # Items this character carries
 var inventory: Inventory = Inventory.new()
 
-# Tiles left to walk, in order
-var path: Array[Vector2i] = []
 # The edge of a map this character enters on next: the side it came from on the world map,
 # or the edge it left by. Zero means the centre
 var entry_side: Vector2i = Vector2i.ZERO
@@ -138,17 +139,22 @@ func set_hp(new_hp: int) -> void:
 
 # Checks if character has enough energy to act
 func can_act() -> bool:
-	return current_energy >= ACTION_ENERGY_THRESHOLD
+	return current_energy >= ENERGY_PER_TURN
 
 
-# Gives character 1 tick worth of energy (scaled with speed), capped at threshold
-func gain_tick_energy() -> void:
-	current_energy = min(ACTION_ENERGY_THRESHOLD, current_energy + (get_speed() / 100.0))
+# Returns the energy the character gains each tick: its Speed. A character with Speed 0 never gains any
+func get_energy_per_tick() -> int:
+	return maxi(0, roundi(get_speed()))
+
+
+# Gives the character a number of ticks' worth of energy, never more than one turn (TR-2)
+func gain_energy(ticks: int) -> void:
+	current_energy = mini(ENERGY_PER_TURN, current_energy + get_energy_per_tick() * ticks)
 
 
 # Consumes energy for performing an action. Actions worth several turns, like a world-map step,
 # leave the energy below zero, so the character waits until it has gained it back
-func consume_energy(amount: float = ACTION_ENERGY_THRESHOLD) -> void:
+func consume_energy(amount: int = ENERGY_PER_TURN) -> void:
 	current_energy -= amount
 
 
@@ -163,23 +169,6 @@ func snap_to_tile(new_pos: Vector2i) -> void:
 	super(new_pos)
 
 
-# Returns true if the character has tiles left to walk
-func has_path() -> bool:
-	return not path.is_empty()
-
-
-# Clears any remaining movement path
-func clear_path() -> void:
-	path.clear()
-
-
-# Receives a path from the World, dropping the starting tile the character already stands on
-func set_path(new_path: Array[Vector2i]) -> void:
-	path = new_path
-	if path.size() > 0:
-		path.remove_at(0)
-
-
 # Moves the character to a tile. The position changes now; the animation only follows
 func move_to_tile(tile: Vector2i) -> void:
 	grid_pos = tile
@@ -191,14 +180,6 @@ func move_to_tile(tile: Vector2i) -> void:
 	# Slide the sprite to the new tile
 	move_tween = create_tween()
 	move_tween.tween_property(self, "position", tile_map.map_to_local(tile), STEP_ANIMATION_TIME)
-
-
-# Moves the character one tile along its path
-func continue_path() -> void:
-	if path.is_empty():
-		return
-
-	move_to_tile(path.pop_front())
 
 
 # ==============================================================================
@@ -253,7 +234,7 @@ func save() -> Dictionary:
 		"name": character_name,
 		"team": team,
 		"slot": slot,
-		"current_energy": current_energy,
+		"current_energy": current_energy / SAVED_ENERGY_SCALE,
 		"hp": hp,
 		"entry_side_x": entry_side.x,
 		"entry_side_y": entry_side.y,
@@ -280,7 +261,7 @@ func load_data(data: Dictionary) -> void:
 	slot = int(data.get("slot", 0))
 
 	# How ready it is to act (new characters start with full energy)
-	current_energy = float(data.get("current_energy", ACTION_ENERGY_THRESHOLD))
+	current_energy = roundi(float(data.get("current_energy", ENERGY_PER_TURN / SAVED_ENERGY_SCALE)) * SAVED_ENERGY_SCALE)
 
 	# How hurt it is (older saves have no HP, so the character starts at full HP)
 	hp = int(data.get("hp", -1))

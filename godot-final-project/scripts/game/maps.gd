@@ -259,7 +259,7 @@ func _on_world_enter_requested(character: Character, world_map: World) -> void:
 func _on_world_player_defeated(character: Character) -> void:
 	# They wake up rested: full HP, and able to act straight away (DTH-15)
 	character.set_hp(character.get_max_hp())
-	character.current_energy = Character.ACTION_ENERGY_THRESHOLD
+	character.current_energy = Character.ENERGY_PER_TURN
 	character.entry_side = Vector2i.ZERO
 	var home: World = load_map(HOME_MAP_ID)
 	move_player(character, HOME_MAP_ID, home.get_entry_tile(Vector2i.ZERO))

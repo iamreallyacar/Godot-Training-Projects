@@ -1,20 +1,17 @@
 extends Node
 class_name TurnManager
 
-# Keeps the turn order: every acting character, how much energy each gains per tick and who is ready to act
+# Keeps the turn order: every acting character, who is ready to act, and how long until the next one is
 
 # Emitted every time a tick passes
 signal tick_advanced
-
-# In case no character is in scene for too long. High enough for a slow character to finish a 25-turn world-map step
-const MAX_TICK_SEARCH: int = 100000
 
 # List of acting characters
 var characters: Array[Character] = []
 # The map each acting character is on, so NPCs on different maps keep a fixed order (entity ids repeat across maps)
 var _map_ids: Dictionary[Character, String] = {}
 
-# Ticks passed since the game started on this computer. Used to tell whether time passed, and in the turn log
+# Ticks passed since the game started on this computer. Used in the turn log
 var ticks_passed: int = 0
 
 
@@ -36,14 +33,15 @@ func unregister_character(character: Character) -> void:
 
 
 # ==============================================================================
-# Tick Processing
+# Readiness
 # ==============================================================================
 
-# Returns a list of characters ready to act, sorted deterministically
-func get_ready_characters() -> Array[Character]:
+# Returns the characters ready to act, in the order they act (TR-11). Characters for which is_idle returns true
+# (players with no action) are left out, so their full energy never blocks anyone else (TR-12)
+func get_ready_characters(is_idle: Callable) -> Array[Character]:
 	var ready_list: Array[Character] = []
 	for character in characters:
-		if character.can_act():
+		if character.can_act() and not is_idle.call(character):
 			ready_list.append(character)
 
 	ready_list.sort_custom(_acts_before)
@@ -66,36 +64,41 @@ func _acts_before(a: Character, b: Character) -> bool:
 	return a.entity_id < b.entity_id
 
 
-# Advances time by 1 tick
-func advance_single_tick() -> void:
-	# Gives every character 1 tick worth of energy
+# Returns how many ticks until the next character that isn't idle can act, or -1 if none ever will
+# (everyone left has Speed 0)
+func ticks_until_next_ready(is_idle: Callable) -> int:
+	var fewest_ticks: int = -1
 	for character in characters:
-		character.gain_tick_energy()
-	ticks_passed += 1
+		if is_idle.call(character):
+			continue
+		var ticks: int = ticks_until_energy(character, Character.ENERGY_PER_TURN)
+		if ticks >= 0 and (fewest_ticks < 0 or ticks < fewest_ticks):
+			fewest_ticks = ticks
+	return fewest_ticks
 
-	# Announce that a tick has passed
-	tick_advanced.emit()
+
+# Returns how many ticks until a character has at least the given energy, or -1 if it never will (Speed 0)
+func ticks_until_energy(character: Character, energy: int) -> int:
+	var missing: int = energy - character.current_energy
+	if missing <= 0:
+		return 0
+
+	var gain: int = character.get_energy_per_tick()
+	if gain <= 0:
+		return -1
+	return ceili(float(missing) / gain)
 
 
-# Advances time until at least one character is ready, or until can_stop returns true
-func advance_ticks_until_ready(can_stop: Callable = Callable()) -> Array[Character]:
-	var ready_characters = get_ready_characters()
-	var iterations = 0
+# ==============================================================================
+# Time
+# ==============================================================================
 
-	# As long as no one is ready and the acting list is not empty, keep on ticking
-	while ready_characters.is_empty() and not characters.is_empty():
-		# Time is no longer needed, so stop before anyone becomes ready
-		if can_stop.is_valid() and can_stop.call():
-			break
+# Advances time by a number of ticks at once. Every character gains that much energy, and the clock still hears
+# about every single tick, so hours and days are counted as usual
+func advance_ticks(count: int) -> void:
+	for character in characters:
+		character.gain_energy(count)
+	ticks_passed += count
 
-		advance_single_tick()
-		ready_characters = get_ready_characters()
-
-		# If too many iterations happen but no ready characters, push an error
-		iterations += 1
-		if iterations >= MAX_TICK_SEARCH:
-			push_error("[TurnManager] Exceeded maximum tick safety limit without any character becoming ready. Check character speeds!")
-			break
-
-	# Returns a list of ready characters
-	return ready_characters
+	for i in count:
+		tick_advanced.emit()

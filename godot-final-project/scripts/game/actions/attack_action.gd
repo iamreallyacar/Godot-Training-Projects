@@ -30,6 +30,15 @@ func is_valid(world: World, actor: Character) -> bool:
 	return auto or _is_adjacent(actor, target)
 
 
+# An auto attack can go on while it can hit the target or take a step closer to it. Once it can't get any closer,
+# it ends without spending a turn (ACB-8)
+func can_progress(world: World, actor: Character) -> bool:
+	if not is_valid(world, actor):
+		return false
+	var target: Character = _get_target(world)
+	return _is_adjacent(actor, target) or world.find_path(actor, target.grid_pos).size() >= 2
+
+
 # A hit takes one turn, and a chasing step takes a step's worth of turns (several on the world map)
 func get_step_cost(world: World, actor: Character) -> int:
 	var target: Character = _get_target(world)
@@ -44,7 +53,6 @@ func perform(world: World, actor: Character) -> bool:
 	# Next to the target: hit it, which takes a turn. A single attack is finished after one hit,
 	# an auto attack once the target is defeated
 	if _is_adjacent(actor, target):
-		actor.clear_path()
 		target.take_damage(Combat.calculate_damage(actor, target))
 		if target.is_defeated():
 			world.defeat_character(target)
@@ -52,12 +60,12 @@ func perform(world: World, actor: Character) -> bool:
 		return not auto
 
 	# Too far away (auto attack only): take one step towards it. The target may have moved, so the path is found again every turn
-	actor.set_path(world.find_path(actor, target.grid_pos))
-	if not actor.has_path():
-		# No way to get closer right now; the turn is spent waiting
-		return false
-	world.step_along_path(actor)
-	actor.clear_path()
+	# The path starts with the tile the actor already stands on. A path with nowhere to go ends the chase,
+	# though can_progress normally ends it before the turn starts
+	var path: Array[Vector2i] = world.find_path(actor, target.grid_pos)
+	if path.size() < 2:
+		return true
+	world.step_to(actor, path[1])
 	return false
 
 

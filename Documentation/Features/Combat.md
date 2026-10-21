@@ -4,7 +4,7 @@ Combat is automatic: once a target is chosen, the character fights on its own us
 
 - `ACB-1` Once a target is chosen, the character keeps fighting on its own - [Implemented]
 - `ACB-2` Right-clicking an enemy chooses it as the target: the character chases it and attacks until it is defeated, then the fight stops - [Implemented]
-- `ACB-8` A chase stops once the character can't get any closer to the target, without spending a turn - [High]
+- `ACB-8` A chase stops once the character can't get any closer to the target, without spending a turn - [Implemented]
 - `ACB-3` Targeting preference: Lowest HP, Lowest HP percentage, or Closest - [Medium]
 - `ACB-4` Chase preference, for when the target is out of range: Chase the target, Switch to another target, or Stop - [Medium]
 - `ACB-6` Left-clicking an enemy beside the player attacks it once - [Implemented]

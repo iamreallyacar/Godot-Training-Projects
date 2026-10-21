@@ -37,6 +37,11 @@ func check(condition: bool, rule: String, message: String) -> bool:
 	return false
 
 
+# Returns energy as shown in log lines, where a full turn is 100, e.g. "100" or "-2400"
+static func energy_text(energy: int) -> String:
+	return "%d" % roundi(energy / Character.SAVED_ENERGY_SCALE)
+
+
 # Returns a short name for a character for log lines, e.g. "Mei (P1)" or "Goblin #12"
 static func describe(character: Character) -> String:
 	var shown_name: String = character.character_name if not character.character_name.is_empty() else "NPC"

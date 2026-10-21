@@ -5,7 +5,7 @@
 - `TRN-3` When several characters are ready at once, players act before NPCs - [Implemented]
 - `TRN-9` When several players are ready at once, they act in slot order: player 1, then 2, 3 and 4 - [Implemented]
 - `TRN-10` When several NPCs are ready at once, they always act in the same order - [Implemented]
-- `TRN-4` A player with no action stays ready while other players act, and acts on the very next step once they choose an action - [High]
+- `TRN-4` A player with no action stays ready while other players act, and acts on the very next step once they choose an action - [Implemented]
 - `TRN-5` Each step is paced with a brief pause (0.1s) so movements and actions can be followed visually - [Implemented]
 - `TRN-6` In real time, characters appear to act less often when more players and NPCs share turns, but every character still receives their full quota of turns per in-game day based on Speed - [Implemented]
 - `TRN-7` New characters can act right away - [Implemented]
