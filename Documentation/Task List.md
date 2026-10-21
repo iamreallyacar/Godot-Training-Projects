@@ -3,9 +3,8 @@
 - Critical tasks only: the game can't be played without them.
 
 1. Attacking: clicking a target attacks it first, and the character keeps fighting on its own until the fight ends (`ACB-1`, `ACB-2`). Damage uses Atk against Def
-2. Health bar on the HUD, so the player can see their HP
-3. Hostile enemy AI: notices the player, chases them and attacks
-4. Defeat: a defeated player wakes up at their home settlement and the fight ends (`DTH-1`, `DTH-10`)
+2. Hostile enemy AI: notices the player, chases them and attacks
+3. Defeat: a defeated player wakes up at their home settlement and the fight ends (`DTH-1`, `DTH-10`)
 
 # Design and Art
 

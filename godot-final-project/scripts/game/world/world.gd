@@ -142,6 +142,8 @@ func spawn_entity(data: Dictionary, entity_id: int = -1) -> Entity:
 		# Send inventory changes to the player who owns it
 		if multiplayer.is_server():
 			character.inventory.changed.connect(_on_character_inventory_changed.bind(character))
+			# Send HP changes to the players on this map
+			character.hp_changed.connect(_on_character_hp_changed.bind(character))
 		character_spawned.emit(character)
 
 	# Tell the players on this map to create the same entity
@@ -388,6 +390,11 @@ func _send_to_map_peers(method: String, args: Array) -> void:
 			callv("rpc_id", [peer_id, method] + args)
 
 
+# Host: sends a character's new HP to the players on this map
+func _on_character_hp_changed(hp: int, _max_hp: int, character: Character) -> void:
+	_send_to_map_peers("_client_set_hp", [character.entity_id, hp])
+
+
 # Host: sends a player's changed inventory to that player
 func _on_character_inventory_changed(character: Character) -> void:
 	if not character.is_player:
@@ -425,6 +432,14 @@ func _client_set_ground_item_count(entity_id: int, new_count: int) -> void:
 	var ground_item := entities.get(entity_id) as GroundItem
 	if ground_item:
 		ground_item.set_count(new_count)
+
+
+# Client: sets a character's HP to the host's value
+@rpc("authority", "call_remote", "reliable")
+func _client_set_hp(entity_id: int, hp: int) -> void:
+	var character := entities.get(entity_id) as Character
+	if character:
+		character.set_hp(hp)
 
 
 # Client: replaces a character's inventory with the host's copy

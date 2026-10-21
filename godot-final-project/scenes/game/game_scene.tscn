@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bn675y0iglx6n" path="res://scripts/game/game_scene.gd" id="1_ycayy"]
 [ext_resource type="PackedScene" uid="uid://b5m2ditcbtrut" path="res://scenes/ui/pause_menu.tscn" id="4_bw6k5"]
+[ext_resource type="PackedScene" uid="uid://copuhvwp6tqol" path="res://scenes/ui/health_bar.tscn" id="5_q06b2"]
 [ext_resource type="PackedScene" uid="uid://cbp42xed443yy" path="res://scenes/ui/slot_picker.tscn" id="6_06uhe"]
 [ext_resource type="Script" uid="uid://cflpt4tdy0s3p" path="res://scripts/game/world_clock.gd" id="6_axn74"]
 [ext_resource type="Script" uid="uid://b526g1cjcu8qw" path="res://scripts/game/action_system.gd" id="7_ecdjj"]
@@ -22,6 +23,8 @@ script = ExtResource("12_q06b2")
 [node name="InventoryWindow" parent="." unique_id=1648535458 instance=ExtResource("9_inv")]
 
 [node name="PauseMenu" parent="." unique_id=1510525606 instance=ExtResource("4_bw6k5")]
+
+[node name="HealthBar" parent="." unique_id=1475961795 instance=ExtResource("5_q06b2")]
 
 [node name="TurnManager" type="Node" parent="." unique_id=2062060203]
 script = ExtResource("8_b5spy")

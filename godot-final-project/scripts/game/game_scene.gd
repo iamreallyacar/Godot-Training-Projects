@@ -14,6 +14,7 @@ const PLAYER_CONTROLLER_SCENE: PackedScene = preload("res://scenes/characters/co
 @onready var turn_manager: TurnManager = $TurnManager
 @onready var world_clock: WorldClock = $WorldClock
 @onready var inventory_window: InventoryWindow = $InventoryWindow
+@onready var health_bar: HealthBar = $HealthBar
 
 # ==============================================================================
 # Lifecycle & Initialization
@@ -59,6 +60,9 @@ func _add_local_player_controls(character: Character) -> void:
 
 	# The inventory window shows this character's inventory
 	inventory_window.set_inventory(character.inventory)
+
+	# The health bar shows this character's HP
+	health_bar.set_character(character)
 
 	# The camera follows the character
 	var camera := Camera2D.new()

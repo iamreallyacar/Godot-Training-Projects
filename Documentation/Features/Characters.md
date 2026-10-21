@@ -43,10 +43,10 @@ Each stat does one thing (e.g. Atk only affects physical damage), unlike Elin wh
 
 ## Combat Stats
 
-- `STA-1` HP / Max HP / Max HP Potential - [Critical]
+- `STA-1` HP / Max HP / Max HP Potential - [Implemented]
 - `STA-2` SP (spirit) / Max SP / Max SP Potential (what SP is spent on is in [[Features/Cultivation#Magic and Cultivation]]) - [Medium]
-- `STA-3` Atk / Atk Potential: physical damage - [Critical]
-- `STA-4` Def / Def Potential: physical defence - [Critical]
+- `STA-3` Atk / Atk Potential: physical damage - [Implemented]
+- `STA-4` Def / Def Potential: physical defence - [Implemented]
 - `STA-5` Acc: accuracy of all physical attacks, melee and ranged (not magic) - [High]
 - `STA-6` Eva: evasion against all physical attacks, melee and ranged (not magic) - [High]
 - `STA-7` Mys: mystic damage, the strength of both spells and mystical arts - [Medium]

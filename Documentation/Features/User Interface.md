@@ -65,6 +65,7 @@
 - `GSC-7` Message log - [High]
 - `GSC-8` On-screen pause menu button as an alternative to Esc - [Medium]
 - `GSC-11` A display of the time, the day of the week and the date - [Medium]
+- `GSC-13` A health bar on the HUD shows the player's current HP and Max HP - [Implemented]
 
 ## Inventory Window
 

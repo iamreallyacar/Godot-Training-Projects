@@ -117,12 +117,12 @@ func get_potential(stat: String) -> int:
 
 # Lowers HP by an amount, never below 0
 func take_damage(amount: int) -> void:
-	_set_hp(hp - maxi(amount, 0))
+	set_hp(hp - maxi(amount, 0))
 
 
 # Raises HP by an amount, never above Max HP
 func heal(amount: int) -> void:
-	_set_hp(hp + maxi(amount, 0))
+	set_hp(hp + maxi(amount, 0))
 
 
 # Returns true if the character has no HP left
@@ -130,8 +130,8 @@ func is_defeated() -> bool:
 	return hp <= 0
 
 
-# Sets HP within 0 and Max HP, and announces the change
-func _set_hp(new_hp: int) -> void:
+# Sets HP within 0 and Max HP, and announces the change (clients use it for the host's value)
+func set_hp(new_hp: int) -> void:
 	hp = clampi(new_hp, 0, get_max_hp())
 	hp_changed.emit(hp, get_max_hp())
 

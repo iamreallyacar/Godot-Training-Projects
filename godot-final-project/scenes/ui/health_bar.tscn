@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://copuhvwp6tqol"]
+
+[ext_resource type="Script" uid="uid://dy4ov0ne4sont" path="res://scripts/ui/health_bar.gd" id="1_1vcc2"]
+
+[node name="HealthBar" type="CanvasLayer" unique_id=1475961795]
+layer = 4
+script = ExtResource("1_1vcc2")
+
+[node name="Bar" type="ProgressBar" parent="."]
+offset_left = 16.0
+offset_top = 16.0
+offset_right = 216.0
+offset_bottom = 39.0
+mouse_filter = 2
+step = 1.0
+value = 100.0
+show_percentage = false
+
+[node name="Label" type="Label" parent="." unique_id=956472329]
+offset_left = 16.0
+offset_top = 16.0
+offset_right = 216.0
+offset_bottom = 39.0
+text = "HP"
+horizontal_alignment = 1
+vertical_alignment = 1
