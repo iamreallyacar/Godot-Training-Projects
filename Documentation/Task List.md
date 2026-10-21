@@ -15,6 +15,12 @@
 2. Draw icons for wood, sword and other items in Pixelorama (also used as dropped item sprites)
 3. Texture for floor tiles
 4. Figure out art development pipeline
-5. Expand on features (answer the questions in [[Open Questions]])
+5. Expand on features (answer the questions in [[Questions]])
 6. Figure out how cultivation fits into the game
 7. A distinct world-map tile for the home settlement (it currently uses the plains tile)
+
+# Others
+
+1. Implementation folder is no longer needed and only adds to bloat since in code documentation is already good enough. Clear out the folder.
+2. Features should be structured better soon, with a priority/complete markers for each feature
+3. Move the research folder into another repository

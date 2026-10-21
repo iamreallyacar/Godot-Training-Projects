@@ -1,43 +1,49 @@
+# CLAUDE
+
+# Directory
+
 - Documentation/Features/
-	- Mainly editted by the user unless instructed
-- Documentation/Implementation/
-	- Mainly maintained by you whilst the user only intervenes when necessary
-- Execute commands to read the files within the user's project
-- Default to making suggestions in the chat unless instructed otherwise
+- Documentation/Task List.md
+- Documentation/Questions.md
+- Documentation/Bug Tracker.md
 
-# Documentation Conventions
+# Documentation
 
-## Features vs Implementation
+## Features
 
-- Features describe what the user wants: what the player experiences. No mechanism, code names, file names or build status
-- Implementation describes what the developers need to get done: a requirement list with a checkbox for build status (`- [x]` built, `- [ ]` to do). The code is the source of truth for what exists, so Implementation never restates it (no function-by-function descriptions or field lists)
-- Implementation notes are only for decisions that aren't obvious from the code, with the reason (why), plus constraints a future change must respect. Put them under a `- Notes:` bullet or a `###` heading
-- Write the requirement line before building. After building, flip the checkbox and add a note only if something non-obvious was decided
-- Features contain only decided statements. Never put questions there; they live in `Documentation/Open Questions.md`, under the same `#`/`##` headings as the Features file. Once answered, write it as a tagged statement in Features and delete the question
-- Both folders have one file per category with the same name. Implementation mirrors the `#` and `##` headings of its Features file exactly. Developer-only material goes under `###` headings inside the closest matching section
-
-## Tags
-
-- Every feature (a statement of what the game does) in Features gets a tag: a 3-letter prefix and a number, written in backticks at the start of the bullet, e.g. `- `TRN-2` Faster characters act more often`
-- Each `#` category has its own unique prefix, shared by its `##` subcategories, numbered 1, 2, 3, ... in file order. Prefixes are unique across the whole project
-- A list that belongs to one feature gets one tag on the lead bullet, with the list items as children. Give separate tags only to items that are separate features
-- Numbers are never reused. If a feature is removed, leave its number unused; a new feature takes the next free number even if it sits in the middle of the file
-- Every requirement in Implementation carries the tag(s) of the feature(s) it fulfils, after the checkbox: `- [x] `TRN-2, TRN-3` ...`. Several tags are separated by a comma inside one pair of backticks
-- Every feature needs at least one requirement. Add a `- [ ]` requirement in the matching Implementation file whenever a feature is added. Technical requirements with no player-facing feature (infrastructure, refactors) have no tag
-- Use each fact once. If a rule belongs to two categories, keep it in one home and link to it from the other with a short pointer line (no tag)
-
-## Organisation
-
-- Split a category with many items into `##` subcategories rather than letting one list grow long
-- Keep plain-text bullets. Standardise the writing style, but never drop information or make a rule ambiguous
-- Keep wikilinks folder-qualified (`[[Features/World#Maps]]`) and update every link to a heading when renaming it
-
-## Asking Questions
-
-- Only ask when the answer changes what the player experiences and there is no sensible default
-- Do not ask about anything that can be inferred or is common sense. Pick the default, build it, and state it in one line so the user can overrule it
-- Collect real questions in `Documentation/Open Questions.md` or ask them in chat. Keep them short and specific
+- Features describe what is expected by the player
+- Features is only interested in what the player experiences
+- Features is not interested in how it is implemented
+- Features only contains statements that the user has made a decision on
+- Features should be tagged by its importance:
+	- Critical - Game cannot function without this
+	- High
+	- Medium
+	- Low
+	- Implemented
+- Features should have an id composed of a three letters and a number
+- Features should not overlap as much as possible
+- Features should be categorized
+- Features should be further categorized into subcategories if there are too many under a category
+- Features should be written in plain text bullet points
 
 ## Task List
 
-- `Documentation/Task List.md` lists only what is next.
+- List of specific and actionable tasks
+- Sorted by priority
+
+## Code Documentation
+
+- Description above each function
+- Description above each block of code within a function
+
+## Asking Questions
+
+- Only ask questions when the answer is important to the player's experience and that there are no sensible defaults
+- Avoid asking anything that can be inferred or is common sense
+- Collect questions following the above rules in Documentation/Questions.md or ask the user directly in chat
+
+## Commits
+
+- Notify the user when it is a good time to commit
+- However, leave the commiting task to Gemini, which the user should handle themselves

@@ -6,7 +6,7 @@ Files: `resources/item_resource.gd`, `data/items/`, `scripts/items/inventory.gd`
 
 - [x] `ITM-2` `ItemResource` with `max_stack`; items are `.tres` files in `data/items/`
 - [ ] `ITM-1` Food names the attribute it gives exp to, and grants it when eaten
-- [ ] Item categories, weight, durability and quality (see [[Open Questions#Objects]])
+- [ ] Item categories, weight, durability and quality (see [[Questions#Objects]])
 - Notes:
   - An item's file path is its identity, like species and classes, so it can go in saves and network messages as text
   - `wood.tres` and `sword.tres` are placeholders without icons
@@ -15,7 +15,7 @@ Files: `resources/item_resource.gd`, `data/items/`, `scripts/items/inventory.gd`
 
 - [x] `INV-1` 100 slots, no weight limit
 - [x] `INV-2` `add_item` tops up existing stacks first, then empty slots, and returns how many didn't fit
-- [ ] Shared inventory or storage between players (see [[Open Questions#Multiplayer]])
+- [ ] Shared inventory or storage between players (see [[Questions#Multiplayer]])
 - Notes:
   - `Inventory` is a `RefCounted`, not a node, so characters and chests can share it
   - `remove_item` and `remove_from_slot` are all-or-nothing, and counts of 0 or less are rejected, since counts come from player actions
