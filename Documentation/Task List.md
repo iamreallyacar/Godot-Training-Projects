@@ -4,6 +4,23 @@
 
 - All critical tasks are done
 
+## Next: Combat basics
+
+1. Add Acc and Eva stats to characters (`STA-5`, `STA-6`)
+2. Physical attacks roll Acc against Eva and can miss (`HIT-1`)
+3. Add a message log to the game screen showing hits, misses and damage (`GSC-7`)
+4. Attacking a Neutral turns it Hostile (`TEM-10`)
+5. A defeated player keeps all their items (`DTH-3`)
+
+## Next: Equipment
+
+6. Add Sword and Shield items (first part of `EQP-1`)
+7. Add main hand and off hand equipment slots to characters
+8. Main hand accepts only melee weapons (`EQP-6`)
+9. Off hand accepts melee weapons or a shield (`EQP-7`)
+10. Show equipment slots in the UI, based on species (`GSC-5`)
+11. Equipped weapons and shields affect combat
+
 # Design and Art
 
 - This section will be solely managed by the user, do not make changes to this section
