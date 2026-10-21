@@ -1,6 +1,9 @@
 extends Entity
 class_name Character
 
+# Emitted whenever current HP or Max HP changes
+signal hp_changed(hp: int, max_hp: int)
+
 enum Team {
 	PLAYER = 1,
 	FRIENDLY = 2,
@@ -30,6 +33,8 @@ var is_player: bool:
 # Stats after species and class modifiers are applied
 var current_stats: Dictionary = {}
 var current_energy: float = ACTION_ENERGY_THRESHOLD
+# Current HP. -1 means not set yet, so the character starts at full HP
+var hp: int = -1
 
 # Items this character carries
 var inventory: Inventory = Inventory.new()
@@ -54,6 +59,12 @@ var controller: CharacterController
 # Called when the node enters the scene tree for the first time
 func _ready() -> void:
 	_calculate_stats()
+
+	# New characters start at full HP; loaded ones keep theirs, capped at Max HP
+	if hp < 0:
+		hp = get_max_hp()
+	else:
+		hp = mini(hp, get_max_hp())
 	super()
 
 
@@ -82,6 +93,47 @@ func set_controller(new_controller: CharacterController) -> void:
 # Returns character's speed, or 100.0 if undefined
 func get_speed() -> float:
 	return float(current_stats.get("speed", 100.0))
+
+
+# Returns character's Max HP, or 100 if undefined
+func get_max_hp() -> int:
+	return int(current_stats.get("max_hp", 100))
+
+
+# Returns character's Atk (physical damage), or 0 if undefined
+func get_atk() -> int:
+	return int(current_stats.get("atk", 0))
+
+
+# Returns character's Def (physical defence), or 0 if undefined
+func get_def() -> int:
+	return int(current_stats.get("def", 0))
+
+
+# Returns a stat's Potential (levelling speed multiplier), or 100 (normal) if undefined
+func get_potential(stat: String) -> int:
+	return int(current_stats.get(stat + "_potential", 100))
+
+
+# Lowers HP by an amount, never below 0
+func take_damage(amount: int) -> void:
+	_set_hp(hp - maxi(amount, 0))
+
+
+# Raises HP by an amount, never above Max HP
+func heal(amount: int) -> void:
+	_set_hp(hp + maxi(amount, 0))
+
+
+# Returns true if the character has no HP left
+func is_defeated() -> bool:
+	return hp <= 0
+
+
+# Sets HP within 0 and Max HP, and announces the change
+func _set_hp(new_hp: int) -> void:
+	hp = clampi(new_hp, 0, get_max_hp())
+	hp_changed.emit(hp, get_max_hp())
 
 
 # Checks if character has enough energy to act
@@ -202,6 +254,7 @@ func save() -> Dictionary:
 		"team": team,
 		"slot": slot,
 		"current_energy": current_energy,
+		"hp": hp,
 		"entry_side_x": entry_side.x,
 		"entry_side_y": entry_side.y,
 		"inventory": inventory.save(),
@@ -228,6 +281,9 @@ func load_data(data: Dictionary) -> void:
 
 	# How ready it is to act (new characters start with full energy)
 	current_energy = float(data.get("current_energy", ACTION_ENERGY_THRESHOLD))
+
+	# How hurt it is (older saves have no HP, so the character starts at full HP)
+	hp = int(data.get("hp", -1))
 	entry_side = Vector2i(int(data.get("entry_side_x", 0)), int(data.get("entry_side_y", 0)))
 
 	# What it carries
