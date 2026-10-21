@@ -22,3 +22,13 @@ Ideas, undecided items and future possibilities. Not features yet: once the user
 
 - Things that grow over time, like plants, catch up on the ticks they missed when a player returns to their map
 - Auto-travel to places the player has already visited
+
+# Uncategorized
+
+- Players can allow NPC masters to drain their attribute exp
+- NPC masters will occasionally confiscate items they like from the player's inventory but give a bonus affinity multiplier compared to giving them the item alone
+- Instead of giving 1 trait point per level, give 10 per level. Consuming a trait fruit will consume trait points to raise various stats and give various effects
+- Players can roll a dice on the character screen to get a random birthdate and year. The game will calculate their Bazi chart and element. Every type of item in game will have an element based on the resource it is made out of.
+- Jars can be bought from very rare merchants. Jars have a level stat. If you throw a jar at a neutral npc that is lower level than the jar, you will be able to capture the NPC in the jar.
+
+
