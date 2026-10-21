@@ -10,6 +10,9 @@ Companion respawns (party members, slaves, pets) are in [[Features/Combat#Compan
 
 Friendlies fighting Hostiles automatically is in `TEM-8`.
 
+- `HOS-1` A hostile attacks any enemy standing right beside it - [Implemented]
+- `HOS-2` A hostile with no enemy beside it keeps up its simple wandering - [Implemented]
+
 # Goals
 
 - `GOL-1` Equipment goals - [Low]

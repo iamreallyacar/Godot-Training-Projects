@@ -12,6 +12,8 @@ signal character_removed(character: Character)
 signal edge_exited(character: Character, side: Vector2i)
 # Emitted on the host when a player on the world map enters the map of the tile it stands on
 signal enter_requested(character: Character)
+# Emitted on the host when a player's HP reaches 0
+signal player_defeated(character: Character)
 
 # Scenes used to build entities at runtime
 const CHARACTER_SCENE: PackedScene = preload("res://scenes/characters/character.tscn")
@@ -174,9 +176,11 @@ func despawn_entity(entity_id: int) -> void:
 		_send_to_map_peers("_client_despawn_entity", [entity_id])
 
 
-# Host: a character's HP reached 0. Defeated NPCs leave the map; player defeat is not handled yet
+# Host: a character's HP reached 0. Defeated NPCs leave the map; defeated players wake up at home (see DTH-1)
 func defeat_character(character: Character) -> void:
-	if not character.is_player:
+	if character.is_player:
+		player_defeated.emit(character)
+	else:
 		despawn_entity(character.entity_id)
 
 

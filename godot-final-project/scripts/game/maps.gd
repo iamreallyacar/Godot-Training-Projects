@@ -112,6 +112,7 @@ func _add_world(map_id: String, info: Dictionary) -> World:
 	world.character_removed.connect(character_removed.emit)
 	world.edge_exited.connect(_on_world_edge_exited.bind(world))
 	world.enter_requested.connect(_on_world_enter_requested.bind(world))
+	world.player_defeated.connect(_on_world_player_defeated)
 	add_child(world)
 	return world
 
@@ -251,6 +252,15 @@ func _on_world_enter_requested(character: Character, world_map: World) -> void:
 
 	var world: World = load_map(map_id, new_map_info)
 	move_player(character, map_id, world.get_entry_tile(character.entry_side))
+
+
+# Host: a defeated player wakes up at full HP in the centre of the home settlement, keeping its items (DTH-1, DTH-3).
+# Leaving the map removes it from the fight, which ends its queued action (DTH-10)
+func _on_world_player_defeated(character: Character) -> void:
+	character.set_hp(character.get_max_hp())
+	character.entry_side = Vector2i.ZERO
+	var home: World = load_map(HOME_MAP_ID)
+	move_player(character, HOME_MAP_ID, home.get_entry_tile(Vector2i.ZERO))
 
 
 # ==============================================================================

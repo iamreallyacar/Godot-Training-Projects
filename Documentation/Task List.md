@@ -2,8 +2,7 @@
 
 - Critical tasks only: the game can't be played without them.
 
-1. Hostile enemy AI: notices the player, chases them and attacks
-2. Defeat: a defeated player wakes up at their home settlement and the fight ends (`DTH-1`, `DTH-10`)
+- All critical tasks are done
 
 # Design and Art
 

@@ -31,8 +31,8 @@ Death should be easy to recover from, but not so lenient that players stop tryin
 
 ## Player Defeat
 
-- `DTH-1` Defeated players wake up immediately at their home settlement (see [[Features/Settlement#Home Settlement]]) - [Critical]
-- `DTH-10` Defeat ends the fight - [Critical]
+- `DTH-1` Defeated players wake up immediately at their home settlement (see [[Features/Settlement#Home Settlement]]) - [Implemented]
+- `DTH-10` Defeat ends the fight - [Implemented]
 - `DTH-11` Defeat returns all of the player's party members to the home settlement with them - [Medium]
 - `DTH-3` A defeated player never loses items, because that is luck-based and unfair (a stack of blocks versus a main weapon) - [High]
 - `DTH-4` Death in the first 90 days has no penalties, giving new players a period to experiment - [Low]
