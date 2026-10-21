@@ -1,61 +1,142 @@
 # Code Review
 
-Review of `godot-final-project` (as of commit `2060f1f`, 2026-10-20), focused on good coding practice and on keeping the code easy to extend as more features are added. Ordered by how much each item blocks upcoming work in [[Task List]].
+Second review of `godot-final-project` (started at commit `594b025`, 2026-10-21). The first review (commit `2060f1f`) split `game_scene.gd`, added the `Action` class and the shared controller base; its finished items are in the git history, and its open items are carried over in Phase 0 below.
 
-Already done well: host-side checks on every network input, explicitly numbered `Team` enum values, typed dictionaries, and one `spawn_entity` path for saved and starting entities.
+Why this review: one turn-handling bug took several attempts to find. That means broken rules don't show themselves, so making bugs obvious comes first and everything else serves it.
 
-# High Impact (before combat and enemy AI)
+Findings are recorded here only; fixes come after the review, one finding per commit, turn system first. Each finding is tagged with a goal and an impact (High, Medium, Low).
 
-- [x] **Split `game_scene.gd` (1,065 lines).** It holds the entity registry, action pipeline, turn loop, pathfinding, ground items, save/load, leave flow, join/slot-pick flow and every network call. Combat, HP, AI, loot and the HUD would all land here by default
-	- Split into child nodes, e.g. `World` (registry, spawn/despawn and their network calls), `ActionSystem`, `Grid` (A*), `JoinFlow`, `SessionFlow` (leaving and saving)
-	- Network calls still work, since each child sits at the same node path on every computer
-	- Decided plan:
-		- `World` (Node2D containing `TileMapLayer`, `GroundItems`, `Characters`; owns a RefCounted `Pathfinder`), `ActionSystem`, `Slots`, `Session`. `GameScene` keeps startup and the local player's camera and controls
-		- Layers only use the ones below them (World → ActionSystem/Slots → Session → GameScene); lower layers report upward through signals
-		- References are `@export` vars assigned in the Inspector. UI signals connect directly to the owning part
-		- Each part saves and loads its own section of the save; actions take `World` instead of `GameScene`
-		- One part per commit, in order World, ActionSystem, Slots, Session
-- [x] **Adding an action means editing four places.** Each action type is a `match` branch in `_is_action_valid`, `_can_progress` and `_perform_action`, plus a builder in `actions.gd`
-	- Make an `Action` base class with `validate`, `can_progress`, `perform`, `to_dict`, `from_dict`, and a table from type to class
-	- Actions still travel over the network as dictionaries, but each action's logic lives in one file
-- [x] **NPC actions skip validation.** `_take_step` calls `_perform_action(actor, npc_controller.choose_action())` without `_is_action_valid`. Harmless now, but once enemies attack or drop items they could do things a player can't. Send players and NPCs through the same check
-- [x] **Controllers aren't consistent.** The game finds the NPC controller by node name `"NPCController"` and pulls an action from it, while `PlayerController` pushes actions through a signal. A shared `CharacterController` base, with the character holding a typed reference to it, lets hostile/friendly/pet AI be added without touching the turn loop
-- [ ] **Pathfinding ignores terrain and scales poorly.** `Pathfinder.find_path` clears the whole A* region and re-marks every character on every path lookup. The grid comes from `get_used_rect()` once and no tile is ever solid
-	- For walls (Task List: map obstacles), keep two layers: static walls read from tile data and built once per map, and character positions updated as characters move
+# Goals
 
-# Medium Impact (saves and data)
+1. **Visibility** - Bugs show themselves. A broken rule fails loudly at the moment it breaks, not three turns later as odd behaviour
+2. **Testing** - Bugs can be caught before you play. Core rules (turns, energy, actions, inventory) can be checked automatically
+3. **Extension** - Adding a feature changes only a few files. Each piece of state has one clear owner, and there's a known place to add a new action, NPC behaviour, stat or entity kind
+4. **Readability** - The same conventions in every file, following [[Checking Instructions]]
+5. **Rules** - The turn system's rules are written down once, so they can become checks and tests
+6. **Sync** - Host and client stay in step; every piece of state a client needs reaches it
 
-- [ ] **Saves and network messages store resource paths** (`res://data/...tres`). Renaming or moving one file breaks every save and Character Creation validation
-	- Give each resource a stable `id` and look it up through a registry autoload that scans `data/`, or store `uid://` strings
-	- Move `get_species_paths` / `is_valid_choice` into that registry; game rules currently live in a UI class (`CharacterCreation`) that the host calls for validation
-- [ ] **Older saves can't be loaded.** `_apply_save_data` refuses anything below `SAVE_VERSION` (already 7), and adding HP will invalidate saves again
-	- Add a chain of upgrade steps (one small function per version bump)
-	- Also refuse saves with a version above `SAVE_VERSION`; they currently load silently
-- [ ] **`SaveManager` fixes**
-	- `save_game` modifies the dictionary passed in (adds timestamp fields)
+# Plan
+
+## Phase 0: Starting Point
+
+- [x] Check each open item from the first review against the current code (see Carried Over below)
+- [x] Turn on GDScript warnings and record how many there are (see Warnings below)
+- [x] Sort open bugs into one-line fixes and design problems (see Open Bugs below)
+
+## Phase 1: Turn System
+
+- [ ] Write the turn rules as a short section. Candidates:
+	- Energy never goes above the threshold
+	- Each step spends exactly one character's turn, or advances time
+	- An NPC never makes a player lose a turn
+	- The turn cycle always ends
+	- Turn order is the same on every run
+- [ ] Map who reads and writes each piece of turn state: energy, `pending_actions`, paths, the lock and the world counter
+- [ ] Questions to answer:
+	- Should one place own all energy changes? Energy is currently changed by `Character`, `TurnManager` and four places in `ActionSystem`
+	- Can one step be worked out without the scene tree or timer, with the pause handled separately? That makes it testable
+	- Can the three loop conditions plus the two clean-up passes become one clear "what happens next" decision?
+- [ ] Result: the rules as checks to add, a design for a turn log that can be switched on, and restructuring proposals
+
+## Phase 2: Bug Visibility
+
+- [ ] Find every silent failure: early `return`, `return false`, `null` checks with no message. Example: an invalid action from a client is dropped without a word
+- [ ] Agree when to use what:
+	- `assert` for "this should be impossible" (only runs in debug builds)
+	- `push_error` / `push_warning` for bad input from outside (network, save files)
+	- Silence only when doing nothing is the intended behaviour
+- [ ] Debug-only views: each character's energy and queued action (maybe in the info hub), and a switch for the turn log
+- [ ] Host and client: list every piece of state the host sends and when, and find state clients never receive (like `BUG-4`)
+- [ ] Network calls by method name (`_send_to_map_peers("_client_set_hp", ...)`): a typo only fails at runtime
+
+## Phase 3: Modularity and Extension Points
+
+- [ ] For each script, list what it owns, what it reads and what it reaches into. Mark hidden couplings: node-path walking (`NPCController` uses `get_parent().get_parent()` to find its world, while `PlayerController` is given one), other scripts' variables changed directly, values kept matching by hand
+- [ ] Count how many files each likely next feature would touch:
+	- A new action
+	- A new NPC behaviour (flee, follow)
+	- A new stat or status effect
+	- A new entity kind (furniture)
+	- A new save field
+- [ ] Check the two largest files, `world.gd` (469 lines) and `maps.gd` (314 lines), for mixed jobs
+
+## Phase 4: Readability
+
+- [ ] File by file with [[Checking Instructions]]: function order, block spacing, a comment above each function and block, specific names
+
+## Phase 5: Testing Foundation
+
+- [ ] Choose a framework: GUT or gdUnit4 (leaning gdUnit4: better with typed GDScript, runs from the command line)
+- [ ] First tests: `TurnManager` order and ticking, energy debt, `is_valid` / `can_progress` for each action, `Inventory`
+- [ ] Phase 1's design should make the turn step testable without starting the game
+
+# Phase 0 Results
+
+## Carried Over
+
+Open items from the first review, checked against the current code. Done since then: updates now only go to players on the same map (`World._send_to_map_peers`), the Pause Menu uses `%UniqueName`, and `SAVE_VERSION` lives in `SaveManager`.
+
+- [ ] **Saves and network messages store resource paths** (`res://data/...tres`) - Extension, High
+	- Renaming or moving one file breaks every save and Character Creation validation. Starting characters in `slots.gd` hardcode the paths too
+	- Give each resource a stable `id` looked up through a registry, or store `uid://` strings
+	- Move `get_species_paths` / `is_valid_choice` out of `CharacterCreation` (UI) into that registry; the host calls a UI class to validate
+- [ ] **Older saves can't be loaded** - Extension, High
+	- `Session` refuses anything below `SAVE_VERSION` (now 9), and newer versions still load silently
+	- Add a chain of upgrade steps (one small function per version bump), and refuse versions above `SAVE_VERSION`
+- [ ] **Stats are text-keyed** (`current_stats.get("speed", 100.0)`) - Visibility, Medium
+	- A typo silently falls back to the default. Use constants or a `StatId` enum
+	- `_calculate_stats` is private and only runs in `_ready`; equipment, buffs and cultivation will need a public `recalculate_stats()`
+- [ ] **`SaveManager` fixes** - Visibility, Medium
+	- `save_game` changes the dictionary passed in (adds timestamp fields)
 	- Files are overwritten directly; write to a `.tmp` file and rename, so a crash mid-write can't corrupt a save
-	- `get_save_time` reads and parses every whole save just to sort them on the title screen; store a small header or use the file's modified time
-	- `SAVE_VERSION` should live in `SaveManager`, not the Game Scene (done)
-- [ ] **Stats are text-keyed dictionaries calculated only in `_ready`.** A typo like `"spped"` silently falls back to 100. Cultivation, equipment and buffs will need recalculation. Use constants or a `StatId` enum, and add a public `recalculate_stats()` (combat's `max_hp` needs it too)
-- [ ] **Updates go to players who haven't joined yet.** Spawn, despawn and move are sent to every peer, including clients still on the slot picker, who then rebuild the world on joining anyway. Send only to joined peers (overlaps with the Task List item about hiding other players' inventories)
-- [x] **The turn loop can resume after the world changes.** `_start_turn_cycle` awaits a SceneTree timer. If the host returns to title mid-step, the loop resumes on a freed scene; if the host loads a save, the loop keeps running on the new world. A counter that goes up on each world rebuild, checked after each pause, fixes both
+	- `get_save_time` reads and parses every whole save just to sort them; use a small header or the file's modified time
+- [ ] **Unchecked `load()` calls** in `Slots._describe_character`, `Character.load_data` and `CharacterCreation` - Visibility, Medium
+	- An empty or bad path logs a confusing engine error or assigns the wrong type
+- [ ] **Silent host/join failures** - Visibility, Medium
+	- `TitleScreen` only uses `push_warning`, so the player sees nothing. Show them in `message_dialog`
+- Untyped variables: now counted by the warnings, see Warnings below
+- [ ] **Pathfinding rebuilds the whole grid on every lookup and ignores terrain** - Extension, Medium (High once map obstacles start)
+	- `Pathfinder.find_path` clears the region and re-marks every blocked tile each call. No tile is ever solid
+	- Keep static walls (built once per map from tile data) separate from character positions (updated as they move)
+- [ ] **Slot values that must stay in step** - Extension, Low
+	- `SlotPicker` hardcodes buttons for slots 2-4, so changing `Network.MAX_CLIENTS` breaks it silently. Build them in a loop
+	- Slot states `"empty"`, `"free"`, `"taken"` are typed out in both `slots.gd` and `slot_picker.gd`. Use an enum
+- [ ] **Entity kinds** - Extension, Low
+	- Kinds are written in both `get_kind()` and `World.ENTITY_SCENES`, and `spawn_entity` puts every non-Character under `GroundItems`. Let each entity say which container it belongs in
+- [ ] **Fragile node paths** (`$CenterContainer/PanelContainer/...`) in `save_load_menu.gd`, `title_screen.gd` and `inventory_window.gd` - Readability, Low
+	- Use `%UniqueName`
+- [ ] **Team rules** in `is_hostile_to` / `can_share_tile_with` are if-chains - Extension, Low
+	- The Relationships feature will want a team-to-team table. Leave until then
+- [ ] **Settings** are read and written by hand per key - Extension, Low
+	- Only one setting exists. Leave until a second one is added
+- No tests: moved into Phase 5
 
-# Lower Impact (consistency and good practice)
+## Warnings
 
-- [ ] **Values that must stay in step**
-	- `SlotPicker` hardcodes buttons for slots 2–4, so changing `Network.MAX_CLIENTS` breaks it silently. Build the buttons in a loop
-	- Slot states `"empty"`, `"free"`, `"taken"` are typed out separately in two files. Use an enum
-- [ ] **Entity kinds** are written in both `get_kind()` and `ENTITY_SCENES`, and `spawn_entity` puts every non-Character under `GroundItems`, so a third kind (furniture, projectiles) would land there. Let each entity say which container it belongs in
-- [ ] **Team rules** in `is_hostile_to` / `can_share_tile_with` are if-chains. The Relationships feature will want a team-to-team table
-- [ ] **Fragile node paths** like `$Window/MarginContainer/VBoxContainer/...` in the inventory window, save/load menu and pause menu, plus `$PauseMenu` reached directly from the Game Scene (fixed: `Session` takes it as an export, and `PauseMenu` now has a `class_name`). Use `%UniqueName` everywhere
-- [ ] **Untyped variables** remain (`var file_name = ...`, `var save_data = ...`). Turn on the `untyped_declaration` warning in Project Settings → GDScript
-- [ ] **Settings** are read and written by hand per key. A single table of defaults used by both load and save makes each new setting one line
-- [ ] **Silent errors**: failed host/join attempts only `push_warning`, so the player sees nothing. Show them in the title screen's `message_dialog`
-- [ ] **Unchecked `load()` calls** in `Slots._describe_character` and `Character.load_data`. An empty or bad path logs errors or assigns the wrong type
-- [ ] **No tests.** `Inventory`, `TurnManager` and action validation are pure logic and easy to unit test with GUT or gdUnit4. Worth setting up before combat makes turn order matter more
+Turned on in Project Settings → Debug → GDScript: `untyped_declaration`, `unsafe_property_access`, `unsafe_method_access`, `unsafe_cast`, `unsafe_call_argument` (all Warn). Starting count: **140 warnings in 21 of 41 scripts, no errors**.
 
-# Suggested Order
+By type: 59 unsafe call argument, 49 untyped declaration, 18 unsafe method access, 8 unsafe cast, 6 unsafe property access.
 
-1. ~~Split `game_scene.gd`, the `Action` class, and the shared controller base as one refactor, before combat~~ (done)
-2. Stable resource IDs and save upgrade steps, before the save format changes again for HP
-3. The rest as they come up
+Most per file: `save_manager.gd` 26, `world.gd` 19, `slots.gd` 19, `character.gd` 14, then 8 or fewer each.
+
+What they come from:
+
+- [ ] **Untyped variables** (49) - Visibility, Medium
+	- Each one also makes the lines that use it unsafe. Most of `save_manager.gd`'s 26 come from `var full_path = ...` and `var file = ...`. Fixing these first clears a good share of the rest
+- [ ] **Data read from saves and the network** (about 30, `int(data.get(...))` and similar) - Visibility, Medium
+	- This is where bad data enters the game, so it is exactly where checks belong. Decide in Phase 2 how each part reads its section safely, rather than silencing each line
+- [ ] **Untyped collections in game logic** (about 15) - Visibility, High
+	- `ActionSystem` loops over `maps.get_players().values()` untyped, so `has_path()`, `can_act()` and `consume_energy()` are never checked. A renamed method in `Character` would only fail mid-turn. This is in the turn code
+	- `World`'s entity lookups cast from untyped dictionaries (5 unsafe casts), and `ENTITY_SCENES` is an untyped `Dictionary`
+- [ ] **Engine types not narrowed** (about 10) - Readability, Low
+	- `PlayerController` reads `event.button_index` after checking the type but on the untyped `event`; `load(...).instantiate()` on a `Resource`; `PauseMenu` sets `visible` on a `Node`
+- [ ] Once a warning type reaches zero, raise it to Error so it can't come back
+
+How the count was made: the open editor runs a GDScript language server (port 6005). A small script opened every `.gd` file through it and collected the warnings. It could become a check run before each commit (Phase 2)
+
+## Open Bugs
+
+- `BUG-1` (error when loading with clients connected) - one-line fix in `Slots._send_slot_lists`. Part of Phase 2's host/client list
+- `BUG-2` (Speed 0 freezes the game) - design problem: tick counting one at a time and the turn cycle looping with no progress. Part of Phase 1
+- `BUG-3` (player placed on a hostile's tile) - small fix, but check in Phase 3 whether there is one shared "nearest free tile" helper or several placement paths
+- `BUG-4` (client clock stops) - design problem: no rule for what state is sent to clients and when. Part of Phase 2's host/client list
