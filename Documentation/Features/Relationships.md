@@ -1,5 +1,3 @@
-> How this is built: [[Implementation/Relationships]]
-
 # Affinity
 
 - `AFF-1` Each NPC has an affinity towards the player, with no upper or lower limit

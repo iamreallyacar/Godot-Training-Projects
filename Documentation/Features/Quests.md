@@ -1,5 +1,3 @@
-> How this is built: [[Implementation/Quests]]
-
 # Main Quests
 
 - `MQS-1` All players share the same quest progression

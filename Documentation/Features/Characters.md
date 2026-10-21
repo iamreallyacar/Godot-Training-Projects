@@ -1,15 +1,13 @@
-> How this is built: [[Implementation/Characters]]
-
 # Character Basics
 
 ## Character Control
 
-- `CHR-1` Players are Characters controlled by a player
-- `CHR-2` NPCs are Characters controlled by AI
-- `CHR-3` Each Character has a species and a class
-- `CHR-4` Stats are the species' base stats plus the class's modifiers
+- `CHR-1` Players are Characters controlled by a player - [Implemented]
+- `CHR-2` NPCs are Characters controlled by AI - [Implemented]
+- `CHR-3` Each Character has a species and a class - [Implemented]
+- `CHR-4` Stats are the species' base stats plus the class's modifiers - [Implemented]
 - `CHR-5` Players and NPCs share the same progression system (see [[#Progression]])
-- `CHR-6` A player controls only their own character, never an NPC (possession spells and direct control are not a priority)
+- `CHR-6` A player controls only their own character, never an NPC (possession spells and direct control are not a priority) - [Implemented]
 - `CHR-7` A player can bring a party along. A recruited NPC follows the player instead of wandering off, but still acts automatically, including in fights
 
 ## NPC Advantages and Growth
@@ -43,10 +41,10 @@ Death should be easy to recover from, but not so lenient that players stop tryin
 
 ## Team Rules
 
-- `TEM-1` Teams: Player, Friendly, Neutral, Hostile
-- `TEM-2` Hostiles are enemies of Players and Friendlies; Neutrals are nobody's enemy
-- `TEM-3` A character can't share a tile with an enemy, and Hostiles can't share tiles with each other
-- `TEM-4` Player and Friendly characters can share a tile for quality of life: players can walk through characters within their base without bumping, party members don't block corridors, and multiplayer runs smoothly
+- `TEM-1` Teams: Player, Friendly, Neutral, Hostile - [Implemented]
+- `TEM-2` Hostiles are enemies of Players and Friendlies; Neutrals are nobody's enemy - [Implemented]
+- `TEM-3` A character can't share a tile with an enemy, and Hostiles can't share tiles with each other - [Implemented]
+- `TEM-4` Player and Friendly characters can share a tile for quality of life: players can walk through characters within their base without bumping, party members don't block corridors, and multiplayer runs smoothly - [Implemented]
 - `TEM-5` Name colours: allies green, enemies red, neutrals white
 
 ## Friendly Team
@@ -75,7 +73,7 @@ Each stat does one thing (e.g. Atk only affects physical damage), unlike Elin wh
 - `STA-6` Eva: evasion against physical and ranged attacks (not magic)
 - `STA-7` Mys: mystic damage, the strength of both spells and mystical arts
 - `STA-8` Res: resistance, defence against spells and mystical arts
-- `STA-9` Spd: how often the character acts (see [[Features/World#Turn System|Turn System]])
+- `STA-9` Spd: how often the character acts (see [[Features/World#Turn System|Turn System]]) - [Implemented]
 - `STA-10` Potential: cultivation permanently raises it, and it acts as a multiplier on levelling speed (see [[#Progression]])
 - `STA-16` Acc and Eva apply to all physical attacks, melee and ranged
 - `STA-15` Spells and mystical arts never miss: Acc and Eva do not apply to them, and Res is their only defence. This balances magic users not getting weapon and wielding style bonuses to damage
@@ -170,8 +168,8 @@ A species decides equipment slots, starting skills, starting stats and appearanc
 
 ## Species Properties
 
-- `SPC-2` Species set base stats
-- `SPC-3` Species set armour slots: head, body, legs, feet
+- `SPC-2` Species set base stats - [Implemented]
+- `SPC-3` Species set armour slots: head, body, legs, feet - [Implemented]
 - `SPC-4` Each species group has its own equipment slots
 - `SPC-5` Species give starting skills
 - `SPC-6` Species decide appearance options
@@ -180,7 +178,7 @@ A species decides equipment slots, starting skills, starting stats and appearanc
 
 A class decides starting stats, skills and traits.
 
-- `CLS-1` Classes modify starting stats
+- `CLS-1` Classes modify starting stats - [Implemented]
 - `CLS-2` Classes give starting skills
 - `CLS-3` Classes give starting traits
 - `CLS-4` Available classes: Farmer

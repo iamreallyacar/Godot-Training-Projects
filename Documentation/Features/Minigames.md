@@ -1,5 +1,3 @@
-> How this is built: [[Implementation/Minigames]]
-
 # Arcade
 
 Elin's arcade games are weak: basketball is repetitive, the slot machine mostly encourages save scumming, and blackjack is just blackjack (acceptable).

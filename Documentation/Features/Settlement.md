@@ -1,5 +1,3 @@
-> How this is built: [[Implementation/Settlement]]
-
 # Terminology
 
 - `TRM-1` Map: any area of the world (see [[Features/World#Maps]])

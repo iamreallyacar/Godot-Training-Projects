@@ -21,6 +21,5 @@
 
 # Others
 
-1. Implementation folder is no longer needed and only adds to bloat since in code documentation is already good enough. Clear out the folder.
-2. Features should be structured better soon, with a priority/complete markers for each feature
-3. Move the research folder into another repository
+1. Features should be structured better soon, with a priority/complete markers for each feature
+2. Move the research folder into another repository

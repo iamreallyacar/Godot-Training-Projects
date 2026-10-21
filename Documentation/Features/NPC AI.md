@@ -1,5 +1,3 @@
-> How this is built: [[Implementation/NPC AI]]
-
 # NPC Types
 
 - `NPT-1` Unique NPC: respawns after a week if killed

@@ -1,5 +1,3 @@
-> How this is built: [[Implementation/Cultivation]]
-
 # Magic and Cultivation
 
 - `MAG-1` Magic and mystical arts (Chinese cultivation style techniques) coexist
