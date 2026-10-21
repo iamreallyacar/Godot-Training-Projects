@@ -2,9 +2,8 @@
 
 - Critical tasks only: the game can't be played without them.
 
-1. Info hub at the top centre showing the name, team and HP of the character under the mouse, hidden over nothing (`GSC-14`, `GSC-15`, `GSC-16`)
-2. Hostile enemy AI: notices the player, chases them and attacks
-3. Defeat: a defeated player wakes up at their home settlement and the fight ends (`DTH-1`, `DTH-10`)
+1. Hostile enemy AI: notices the player, chases them and attacks
+2. Defeat: a defeated player wakes up at their home settlement and the fight ends (`DTH-1`, `DTH-10`)
 
 # Design and Art
 

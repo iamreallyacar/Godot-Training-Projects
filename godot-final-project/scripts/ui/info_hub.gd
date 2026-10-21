@@ -1,0 +1,100 @@
+extends CanvasLayer
+class_name InfoHub
+
+# Shows the name, team and HP of the character under the mouse, and hides over nothing
+
+@onready var panel: PanelContainer = $Panel
+@onready var name_label: Label = $Panel/VBoxContainer/NameLabel
+@onready var team_label: Label = $Panel/VBoxContainer/TeamLabel
+@onready var hp_label: Label = $Panel/VBoxContainer/HPLabel
+
+# The world whose characters can be hovered
+var world: World
+# The tile map used to turn the mouse position into a tile
+var tile_map: TileMapLayer
+# The character currently shown
+var character: Character
+# The tile the mouse was over last frame, so the lookup only runs when it changes
+var hovered_tile: Vector2i = Vector2i(2147483647, 2147483647)
+
+
+# Starts hidden until the mouse is over a character
+func _ready() -> void:
+	panel.visible = false
+
+
+# Follows a world, so its characters can be hovered
+func set_world(new_world: World) -> void:
+	world = new_world
+	tile_map = world.tile_map
+	_hide()
+
+
+# Checks what the mouse is over and updates the hub when it changes
+func _process(_delta: float) -> void:
+	# Nothing to hover without a world
+	if not is_instance_valid(world) or not is_instance_valid(tile_map):
+		_hide()
+		return
+
+	# The shown character may have been defeated or despawned
+	if character and not is_instance_valid(character):
+		character = null
+		hovered_tile = Vector2i(2147483647, 2147483647)
+
+	# Only look again when the mouse moves onto another tile, or the shown character moved away
+	var tile: Vector2i = tile_map.local_to_map(tile_map.get_local_mouse_position())
+	if tile == hovered_tile and (character == null or character.grid_pos == tile):
+		return
+	hovered_tile = tile
+
+	# Show the first character on the tile, or hide over nothing
+	var found: Array[Character] = world.get_characters_at(tile)
+	if found.is_empty():
+		_hide()
+	else:
+		_show_character(found[0])
+
+
+# Shows a character, and follows its HP as it changes
+func _show_character(new_character: Character) -> void:
+	if new_character == character:
+		panel.visible = true
+		return
+	_disconnect_character()
+
+	character = new_character
+	character.hp_changed.connect(_on_hp_changed)
+
+	# Fill in the text
+	name_label.text = _get_display_name(character)
+	team_label.text = (Character.Team.find_key(character.team) as String).capitalize()
+	_on_hp_changed(character.hp, character.get_max_hp())
+	panel.visible = true
+
+
+# Hides the hub and stops following the shown character
+func _hide() -> void:
+	_disconnect_character()
+	character = null
+	panel.visible = false
+
+
+# Stops following the shown character's HP, if it still exists
+func _disconnect_character() -> void:
+	if is_instance_valid(character) and character.hp_changed.is_connected(_on_hp_changed):
+		character.hp_changed.disconnect(_on_hp_changed)
+
+
+# Returns the character's name, falling back to its species for unnamed NPCs
+func _get_display_name(target: Character) -> String:
+	if target.character_name != "":
+		return target.character_name
+	if target.species:
+		return target.species.display_name
+	return "Unknown"
+
+
+# Redraws the HP text
+func _on_hp_changed(hp: int, max_hp: int) -> void:
+	hp_label.text = "HP %d / %d" % [hp, max_hp]

@@ -1,4 +1,4 @@
-# Open Questions
+# Questions
 
 Undecided design questions, grouped by category and heading like the `Features/` files. Once answered, write the answer as a tagged statement in the matching `Features/` file and delete the question here. Anything with a sensible default is not asked: it is built with the default, which is noted in the Implementation file.
 
