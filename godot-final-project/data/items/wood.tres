@@ -4,6 +4,7 @@
 
 [resource]
 script = ExtResource("1_pkq13")
+id = "wood"
 display_name = "Wood"
 max_stack = 999
 metadata/_custom_type_script = "uid://cmhvo3jovqrut"

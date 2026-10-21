@@ -48,7 +48,9 @@ func _on_world_character_spawned(character: Character) -> void:
 	if character.is_player and character.slot == Network.local_slot:
 		_add_local_player_controls(character)
 	elif not character.is_player and multiplayer.is_server():
-		character.set_controller(NPCController.new())
+		var npc_controller: CharacterController = NPCBehaviours.create(character.behaviour)
+		npc_controller.world = maps.world_of(character)
+		character.set_controller(npc_controller)
 
 
 # Lets the person at this computer control the character, and follows it with the camera
@@ -58,7 +60,6 @@ func _add_local_player_controls(character: Character) -> void:
 	var world: World = maps.world_of(character)
 	controller.tile_map = world.tile_map
 	controller.world = world
-	controller.on_world_map = world.is_world_map
 	# Deferred, so Godot finishes handling the click before the turn runs. A turn that moves the player to another map
 	# removes these controls, which would otherwise happen in the middle of the click
 	controller.action_requested.connect(action_system.request_local_action, CONNECT_DEFERRED)

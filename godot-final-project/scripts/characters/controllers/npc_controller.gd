@@ -1,6 +1,8 @@
 extends CharacterController
 class_name NPCController
 
+# The "wander" behaviour (see NPCBehaviours): hits an enemy beside it, otherwise steps left and right
+
 # The four tiles beside a character (no diagonals, like movement)
 const NEIGHBOUR_OFFSETS: Array[Vector2i] = [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN]
 
@@ -24,8 +26,6 @@ func choose_action() -> Action:
 
 # Returns the first enemy standing on a tile beside the NPC, or null if there is none
 func _find_adjacent_enemy() -> Character:
-	# Characters sit in the world's Characters node
-	var world := character.get_parent().get_parent() as World
 	if world == null:
 		push_error("[NPC] Can't find the world of %s, so it never attacks" % TurnLog.describe(character))
 		return null

@@ -4,21 +4,28 @@ class_name Slots
 # Character slots: which player plays which character, the characters waiting in slots nobody is playing,
 # and the slot picker flow for joining players
 
+# What a joining player sees for a slot: nobody's character, a character nobody is playing, or one being played
+enum SlotState {
+	EMPTY,
+	FREE,
+	TAKEN,
+}
+
 # Emitted on the host when a joining player makes a new character, so the game knows something changed
 signal new_character_added
 
 # A new player character, before Character Creation's choices are added
 const NEW_PLAYER_CHARACTER: Dictionary = {
-	"kind": "character",
+	"kind": Character.KIND,
 	"name": "Player",
-	"species": "res://data/species/placeholder_species.tres",
-	"class": "res://data/classes/placeholder_class.tres",
+	"species": "placeholder",
+	"class": "placeholder",
 	"team": Character.Team.PLAYER,
 	"grid_x": 0,
 	"grid_y": 0,
 	"inventory": [
-		{"slot": 0, "item": "res://data/items/wood.tres", "count": 10},
-		{"slot": 1, "item": "res://data/items/sword.tres", "count": 1},
+		{"slot": 0, "item": "wood", "count": 10},
+		{"slot": 1, "item": "sword", "count": 1},
 	],
 }
 
@@ -147,7 +154,7 @@ func _host_receive_slot_pick(slot, choices) -> void:
 	# A new character waits in its slot like any other, so it spawns the same way
 	if not choices.is_empty():
 		add_new_character(slot, {
-			"name": CharacterCreation.clean_name(choices["name"]),
+			"name": GameData.clean_name(choices["name"]),
 			"species": choices["species"],
 			"class": choices["class"],
 		})
@@ -172,7 +179,7 @@ func _check_slot_pick(slot, choices) -> String:
 		return "That slot is empty."
 	if not choices.is_empty() and has_character:
 		return "Someone else just made a character in that slot."
-	if not choices.is_empty() and not CharacterCreation.is_valid_choice(choices):
+	if not choices.is_empty() and not GameData.is_valid_choice(choices):
 		return "That character can't be made."
 	return ""
 
@@ -197,18 +204,16 @@ func _send_slot_lists() -> void:
 func _describe_slot(slot: int) -> Dictionary:
 	var character: Character = maps.get_player(slot)
 	if character:
-		return {"slot": slot, "state": "taken", "label": _describe_character(character.save())}
+		return {"slot": slot, "state": SlotState.TAKEN, "label": _describe_character(character.save())}
 	if away_characters.has(slot):
-		return {"slot": slot, "state": "free", "label": _describe_character(away_characters[slot])}
-	return {"slot": slot, "state": "empty", "label": ""}
+		return {"slot": slot, "state": SlotState.FREE, "label": _describe_character(away_characters[slot])}
+	return {"slot": slot, "state": SlotState.EMPTY, "label": ""}
 
 
 # Returns a character's name, species and class as one line, e.g. "Mei, Human Warrior"
 func _describe_character(data: Dictionary) -> String:
-	var species_path: String = SaveReader.read_string(data, "species", "", "Character")
-	var class_path: String = SaveReader.read_string(data, "class", "", "Character")
-	var species: SpeciesResource = load(species_path) if not species_path.is_empty() else null
-	var character_class: ClassResource = load(class_path) if not class_path.is_empty() else null
+	var species: SpeciesResource = GameData.get_species(SaveReader.read_string(data, "species", "", "Character"))
+	var character_class: ClassResource = GameData.get_class_resource(SaveReader.read_string(data, "class", "", "Character"))
 	return "%s, %s %s" % [
 		SaveReader.read_string(data, "name", "", "Character"),
 		species.display_name if species else "",

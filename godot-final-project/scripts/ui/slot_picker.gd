@@ -7,17 +7,17 @@ signal existing_character_picked(slot: int)
 signal new_character_picked(slot: int)
 signal back_requested
 
-@onready var status_label: Label = %StatusLabel
+# Each slot button is this tall, in pixels
+const SLOT_BUTTON_HEIGHT: float = 60.0
 
-# One button per joining player's slot, by slot number
-@onready var slot_buttons: Dictionary[int, Button] = {
-	2: %Slot2Button,
-	3: %Slot3Button,
-	4: %Slot4Button,
-}
+@onready var status_label: Label = %StatusLabel
+@onready var slot_list: VBoxContainer = %SlotList
+
+# One button per joining player's slot, by slot number. Built in _ready, so it follows Network.SLOT_COUNT
+var slot_buttons: Dictionary[int, Button] = {}
 
 # The state of each slot, from the host, by slot number
-var _slot_states: Dictionary[int, String] = {}
+var _slot_states: Dictionary[int, Slots.SlotState] = {}
 
 # ==============================================================================
 # Lifecycle & Initialization
@@ -25,8 +25,14 @@ var _slot_states: Dictionary[int, String] = {}
 
 # Called when the node enters the scene tree for the first time
 func _ready() -> void:
-	for slot in slot_buttons:
-		slot_buttons[slot].pressed.connect(_on_slot_button_pressed.bind(slot))
+	# One button for every slot a joining player can pick (the host's slot is never offered)
+	for slot in range(Network.HOST_SLOT + 1, Network.SLOT_COUNT + 1):
+		var button := Button.new()
+		button.custom_minimum_size = Vector2(0, SLOT_BUTTON_HEIGHT)
+		button.disabled = true
+		button.pressed.connect(_on_slot_button_pressed.bind(slot))
+		slot_list.add_child(button)
+		slot_buttons[slot] = button
 
 
 # ==============================================================================
@@ -41,7 +47,7 @@ func show_waiting(message: String = "Connecting...") -> void:
 	show_status(message)
 
 
-# Shows the slots the host sent. Each entry has "slot", "state" ("empty", "free" or "taken") and "label"
+# Shows the slots the host sent. Each entry has "slot", "state" (a Slots.SlotState) and "label"
 func show_slots(slots: Array, message: String = "") -> void:
 	visible = true
 	_slot_states.clear()
@@ -51,13 +57,17 @@ func show_slots(slots: Array, message: String = "") -> void:
 		if button == null:
 			continue
 
-		var state: String = str(entry.get("state", "taken"))
+		# An unknown state is shown as taken, so it can't be picked
+		var state: Slots.SlotState = Slots.SlotState.TAKEN
+		var state_value: Variant = entry.get("state")
+		if state_value is int and Slots.SlotState.values().has(state_value):
+			state = state_value as Slots.SlotState
 		_slot_states[slot] = state
-		button.disabled = state == "taken"
+		button.disabled = state == Slots.SlotState.TAKEN
 		match state:
-			"empty":
+			Slots.SlotState.EMPTY:
 				button.text = "Empty slot: new character"
-			"free":
+			Slots.SlotState.FREE:
 				button.text = str(entry.get("label", ""))
 			_:
 				button.text = "%s (being played)" % entry.get("label", "")
@@ -82,7 +92,7 @@ func close() -> void:
 
 # Empty slots go to Character Creation; existing characters are asked for straight away
 func _on_slot_button_pressed(slot: int) -> void:
-	if _slot_states.get(slot) == "empty":
+	if _slot_states.get(slot) == Slots.SlotState.EMPTY:
 		new_character_picked.emit(slot)
 	else:
 		# Stop a second click while the host answers

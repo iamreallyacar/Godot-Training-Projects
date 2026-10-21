@@ -4,5 +4,6 @@
 
 [resource]
 script = ExtResource("1_o3b1o")
+id = "placeholder"
 display_name = "Placeholder"
 metadata/_custom_type_script = "uid://bcmxt5tuvjpms"

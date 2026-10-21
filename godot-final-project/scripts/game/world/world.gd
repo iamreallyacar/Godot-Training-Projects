@@ -19,46 +19,11 @@ signal player_defeated(character: Character)
 const CHARACTER_SCENE: PackedScene = preload("res://scenes/characters/character.tscn")
 const GROUND_ITEM_SCENE: PackedScene = preload("res://scenes/items/ground_item.tscn")
 
-# The scene to build for each kind of entity
-const ENTITY_SCENES: Dictionary = {
-	"character": CHARACTER_SCENE,
-	"ground_item": GROUND_ITEM_SCENE,
+# The scene to build for each kind of entity. A new kind of entity adds its script's KIND here
+const ENTITY_SCENES: Dictionary[String, PackedScene] = {
+	Character.KIND: CHARACTER_SCENE,
+	GroundItem.KIND: GROUND_ITEM_SCENE,
 }
-
-# Generated maps are this many tiles across
-const GENERATED_MAP_SIZE: int = 50
-
-# The tile each generated map type is filled with: its source ID in generated_map.tscn's TileSet
-const GENERATED_TILE_SOURCES: Dictionary[String, int] = {
-	"forest": 4,
-	"plains": 5,
-}
-
-# The entities a new world starts with, written like saved entity data
-const STARTING_ENTITIES: Array[Dictionary] = [
-	{
-		"kind": "character",
-		"species": "res://data/species/placeholder_species.tres",
-		"class": "res://data/classes/placeholder_class.tres",
-		"team": Character.Team.HOSTILE,
-		"grid_x": 5,
-		"grid_y": 5,
-	},
-	{
-		"kind": "ground_item",
-		"item": "res://data/items/wood.tres",
-		"count": 5,
-		"grid_x": 3,
-		"grid_y": 2,
-	},
-	{
-		"kind": "ground_item",
-		"item": "res://data/items/sword.tres",
-		"count": 1,
-		"grid_x": 2,
-		"grid_y": 4,
-	},
-]
 
 # Every entity in the world
 var entities: Dictionary[int, Entity] = {}
@@ -86,8 +51,6 @@ var tile_map: TileMapLayer
 
 var pathfinder: Pathfinder
 
-@onready var ground_items_root: Node2D = $GroundItems
-@onready var characters_root: Node2D = $Characters
 
 
 # Builds the map's tiles. Called by Maps before the World enters the scene tree
@@ -102,18 +65,11 @@ func setup(new_map_id: String, scene_path: String, new_map_type: String, new_wor
 	tile_map = load(scene_path).instantiate()
 	add_child(tile_map)
 	move_child(tile_map, 0)
-	if GENERATED_TILE_SOURCES.has(map_type):
-		_fill_generated_tiles()
+	if MapGenerator.has_type(map_type):
+		MapGenerator.fill_tiles(tile_map, map_type)
 	elif not map_type.is_empty():
 		push_warning("[Save] Map %s: unknown map type %s, so it has no tiles" % [map_id, map_type])
 	pathfinder = Pathfinder.new(tile_map)
-
-
-# Fills a generated map with its type's tile. The same type always gives the same tiles, so every computer builds the same map
-func _fill_generated_tiles() -> void:
-	for x in GENERATED_MAP_SIZE:
-		for y in GENERATED_MAP_SIZE:
-			tile_map.set_cell(Vector2i(x, y), GENERATED_TILE_SOURCES[map_type], Vector2i.ZERO)
 
 
 # ==============================================================================
@@ -123,7 +79,7 @@ func _fill_generated_tiles() -> void:
 # Creates an entity from its data and adds it to the world
 func spawn_entity(data: Dictionary, entity_id: int = -1) -> Entity:
 	# Pick the scene for this kind of entity
-	var kind: String = str(data.get("kind", ""))
+	var kind: String = SaveReader.read_string(data, "kind", "", "Entity")
 	if not ENTITY_SCENES.has(kind):
 		push_warning("[Entities] Unknown kind: %s" % kind)
 		return null
@@ -134,13 +90,16 @@ func spawn_entity(data: Dictionary, entity_id: int = -1) -> Entity:
 	entity.entity_id = entity_id
 	entity.load_data(data)
 
-	# Items go in their own container so they draw under characters
-	var character := entity as Character
-	if character:
-		characters_root.add_child(character)
-	else:
-		ground_items_root.add_child(entity)
+	# Each entity says which container it goes in, which decides what draws on top
+	var container: Node = get_node_or_null(NodePath(entity.get_container_name()))
+	if container == null:
+		push_error("[Entities] World has no %s node for a %s" % [entity.get_container_name(), kind])
+		entity.free()
+		return null
+	container.add_child(entity)
 	_register_entity(entity)
+
+	var character := entity as Character
 
 	if character:
 		# Send inventory changes to the player who owns it
@@ -194,9 +153,9 @@ func clear() -> void:
 	next_entity_id = 1
 
 
-# Fills a new world with the starting entities
-func spawn_starting_entities() -> void:
-	for entity_data in STARTING_ENTITIES:
+# Fills a map with the entities it starts with, written like saved entity data
+func spawn_starting_entities(entity_list: Array[Dictionary]) -> void:
+	for entity_data in entity_list:
 		spawn_entity(entity_data)
 
 
@@ -305,6 +264,39 @@ func get_entry_tile(side: Vector2i) -> Vector2i:
 	return centre
 
 
+# Returns true if two tiles are side by side (no diagonals, like movement)
+static func are_adjacent(a: Vector2i, b: Vector2i) -> bool:
+	var offset: Vector2i = (a - b).abs()
+	return offset.x + offset.y == 1
+
+
+# Returns the free tile closest to the given one (by steps, no diagonals) that a member of the team can stand on,
+# so a character never lands on someone it can't share a tile with (BUG-3). Returns the tile itself if the map is full
+func find_free_tile_near(tile: Vector2i, team: Character.Team) -> Vector2i:
+	# Tiles where someone the team can't share with already stands
+	var taken: Dictionary[Vector2i, bool] = {}
+	for other in get_characters():
+		if not Character.can_teams_share_tile(team, other.team):
+			taken[other.grid_pos] = true
+
+	# Search outwards from the tile, nearest first, staying on the map
+	var start: Vector2i = pathfinder.clamp_to_map(tile)
+	var to_visit: Array[Vector2i] = [start]
+	var seen: Dictionary[Vector2i, bool] = {start: true}
+	while not to_visit.is_empty():
+		var current: Vector2i = to_visit.pop_front()
+		if not taken.has(current):
+			return current
+		for offset: Vector2i in [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN]:
+			var next: Vector2i = pathfinder.clamp_to_map(current + offset)
+			if not seen.has(next):
+				seen[next] = true
+				to_visit.append(next)
+
+	push_warning("[World] Map %s has no free tile, so a character shares %s" % [map_id, tile])
+	return start
+
+
 # Returns the type of map a world-map tile leads to, or "" if it has none
 func get_map_type_at(tile: Vector2i) -> String:
 	var tile_data: TileData = tile_map.get_cell_tile_data(tile)
@@ -331,7 +323,7 @@ func get_ground_items_at(tile: Vector2i) -> Array[GroundItem]:
 func pick_up_items_at(actor: Character, tile: Vector2i) -> void:
 	# found is a separate Array, so despawning inside the loop is safe
 	for ground_item in get_ground_items_at(tile):
-		var left_over: int = actor.inventory.add_item(ground_item.item_path, ground_item.count)
+		var left_over: int = actor.inventory.add_item(ground_item.item_id, ground_item.count)
 		if left_over == 0:
 			despawn_entity(ground_item.entity_id)
 		elif left_over < ground_item.count:
@@ -339,15 +331,15 @@ func pick_up_items_at(actor: Character, tile: Vector2i) -> void:
 
 
 # Host: puts items on a tile, adding to a pile of the same item if there is one
-func drop_items_at(item_path: String, count: int, tile: Vector2i) -> void:
+func drop_items_at(item_id: String, count: int, tile: Vector2i) -> void:
 	for ground_item in get_ground_items_at(tile):
-		if ground_item.item_path == item_path:
+		if ground_item.item_id == item_id:
 			_set_ground_item_count(ground_item, ground_item.count + count)
 			return
 
 	spawn_entity({
-		"kind": "ground_item",
-		"item": item_path,
+		"kind": GroundItem.KIND,
+		"item": item_id,
 		"count": count,
 		"grid_x": tile.x,
 		"grid_y": tile.y,

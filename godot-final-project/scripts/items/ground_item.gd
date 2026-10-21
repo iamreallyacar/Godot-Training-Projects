@@ -1,11 +1,14 @@
 extends Entity
 class_name GroundItem
 
+# The kind ground items are saved and sent as
+const KIND: String = "ground_item"
+
 # Icons are shown at this size in pixels, whatever size the image is
 const ICON_SIZE: float = 32.0
 
 # The item lying here, and how many of it
-var item_path: String = ""
+var item_id: String = ""
 var count: int = 1
 
 @onready var sprite: Sprite2D = $Sprite2D
@@ -20,7 +23,7 @@ func _ready() -> void:
 
 # Ground items are saved as this kind
 func get_kind() -> String:
-	return "ground_item"
+	return KIND
 
 
 # Set the count of the item
@@ -33,7 +36,7 @@ func set_count(new_count: int) -> void:
 
 # Shows the item's icon, scaled to ICON_SIZE
 func _update_sprite() -> void:
-	var item := ItemResource.from_path(item_path)
+	var item := GameData.get_item(item_id)
 	var icon: Texture2D = item.get_display_icon() if item else ItemResource.MISSING_ICON
 
 	sprite.texture = icon
@@ -49,7 +52,7 @@ func _update_count_label() -> void:
 # Returns the ground item's state as a Dictionary for save files and network messages
 func save() -> Dictionary:
 	var data: Dictionary = super()
-	data["item"] = item_path
+	data["item"] = item_id
 	data["count"] = count
 	return data
 
@@ -57,7 +60,7 @@ func save() -> Dictionary:
 # Restores the ground item's state from saved data
 func load_data(data: Dictionary) -> void:
 	super(data)
-	item_path = SaveReader.read_string(data, "item", "", "Ground item")
+	item_id = SaveReader.read_string(data, "item", "", "Ground item")
 	count = SaveReader.read_int(data, "count", 1, "Ground item")
 	# A pile always holds at least one item
 	if count <= 0:

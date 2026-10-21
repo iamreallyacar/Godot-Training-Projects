@@ -82,8 +82,7 @@ func _is_valid_target(world: World, actor: Character, target: Character) -> bool
 
 # Returns true if the two characters stand on neighbouring tiles (no diagonals, like movement)
 func _is_adjacent(a: Character, b: Character) -> bool:
-	var offset: Vector2i = (a.grid_pos - b.grid_pos).abs()
-	return offset.x + offset.y == 1
+	return World.are_adjacent(a.grid_pos, b.grid_pos)
 
 
 func to_dict() -> Dictionary:

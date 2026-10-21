@@ -13,9 +13,16 @@ func _ready() -> void:
 	snap_to_tile(grid_pos)
 
 
-# Returns what kind of entity this is, so a save can recreate the right scene
+# Returns what kind of entity this is, so a save can recreate the right scene. Every subclass returns its KIND,
+# which World.ENTITY_SCENES links to its scene
 func get_kind() -> String:
 	return ""
+
+
+# Returns the name of the World's child node this entity is added under. The order of those nodes decides
+# what draws on top, so items lie under characters
+func get_container_name() -> String:
+	return "GroundItems"
 
 
 # Places the entity exactly on a tile

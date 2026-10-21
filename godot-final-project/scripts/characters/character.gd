@@ -17,6 +17,9 @@ const ENERGY_PER_TURN: int = 10000
 # Saves store energy with a turn worth 100, as before energy became a whole number, so older saves still load
 const SAVED_ENERGY_SCALE: float = 100.0
 
+# The kind characters are saved and sent as
+const KIND: String = "character"
+
 # How long the step animation takes, in seconds
 const STEP_ANIMATION_TIME: float = 0.1
 
@@ -36,6 +39,8 @@ var is_player: bool:
 # Stats after species and class modifiers are applied
 var current_stats: Dictionary = {}
 var current_energy: int = ENERGY_PER_TURN
+# How this character acts when no player controls it: a name from NPCBehaviours
+var behaviour: String = NPCBehaviours.DEFAULT
 # Current HP. -1 means not set yet, so the character starts at full HP
 var hp: int = -1
 
@@ -59,7 +64,7 @@ var controller: CharacterController
 
 # Called when the node enters the scene tree for the first time
 func _ready() -> void:
-	_calculate_stats()
+	recalculate_stats()
 
 	# New characters start at full HP; loaded ones keep theirs, capped at Max HP
 	if hp < 0:
@@ -69,14 +74,25 @@ func _ready() -> void:
 	super()
 
 
-# Calculates the character's stats
-func _calculate_stats() -> void:
+# Works out the character's stats from its species and class. Anything that changes stats (equipment, status effects,
+# cultivation) adds to this and calls it again. Unknown stat names in the resources are reported, since they'd never be read
+func recalculate_stats() -> void:
+	current_stats = {}
 	if species:
 		current_stats = species.base_stats.duplicate()
 	if character_class:
 		# For each stat in character class, add to current stats
-		for stat in character_class.stat_modifiers:
+		for stat: String in character_class.stat_modifiers:
 			current_stats[stat] = current_stats.get(stat, 0) + character_class.stat_modifiers[stat]
+
+	for stat: String in current_stats:
+		if not Stats.is_known(stat):
+			push_warning("[Stats] Unknown stat \"%s\" on %s, so it is ignored" % [stat, TurnLog.describe(self)])
+
+
+# Returns a stat's value, or its default if species and class don't set it
+func get_stat(stat: String) -> int:
+	return int(current_stats.get(stat, Stats.DEFAULTS.get(stat, 0)))
 
 
 # Hands control of the character to a new controller, replacing any old one
@@ -91,29 +107,29 @@ func set_controller(new_controller: CharacterController) -> void:
 # Stats & Energy
 # ==============================================================================
 
-# Returns character's speed, or 100.0 if undefined
+# Returns character's speed
 func get_speed() -> float:
-	return float(current_stats.get("speed", 100.0))
+	return float(get_stat(Stats.SPEED))
 
 
-# Returns character's Max HP, or 100 if undefined
+# Returns character's Max HP
 func get_max_hp() -> int:
-	return int(current_stats.get("max_hp", 100))
+	return get_stat(Stats.MAX_HP)
 
 
-# Returns character's Atk (physical damage), or 0 if undefined
+# Returns character's Atk (physical damage)
 func get_atk() -> int:
-	return int(current_stats.get("atk", 0))
+	return get_stat(Stats.ATK)
 
 
-# Returns character's Def (physical defence), or 0 if undefined
+# Returns character's Def (physical defence)
 func get_def() -> int:
-	return int(current_stats.get("def", 0))
+	return get_stat(Stats.DEF)
 
 
 # Returns a stat's Potential (levelling speed multiplier), or 100 (normal) if undefined
 func get_potential(stat: String) -> int:
-	return int(current_stats.get(stat + "_potential", 100))
+	return int(current_stats.get(stat + Stats.POTENTIAL_SUFFIX, Stats.DEFAULT_POTENTIAL))
 
 
 # Lowers HP by an amount, never below 0
@@ -190,30 +206,32 @@ func move_to_tile(tile: Vector2i) -> void:
 func is_hostile_to(other: Character) -> bool:
 	if not other or other == self:
 		return false
-
-	# Hostiles are enemies with Players and Friendlies
-	if team == Team.HOSTILE:
-		return other.team == Team.PLAYER or other.team == Team.FRIENDLY
-	if team == Team.PLAYER or team == Team.FRIENDLY:
-		return other.team == Team.HOSTILE
-
-	# Neutrals are currently neutral to everyone
-	return false
+	return Character.are_teams_hostile(team, other.team)
 
 
 # Returns true if this character can share a tile / phase with the other character
 func can_share_tile_with(other: Character) -> bool:
 	if not other or other == self:
 		return true
+	return Character.can_teams_share_tile(team, other.team)
 
-	# Enemies can NEVER share a tile with enemies, players, or allies
-	if is_hostile_to(other):
-		return false
-	if team == Team.HOSTILE and other.team == Team.HOSTILE:
-		return false
 
-	# Players, Friendlies, and Neutrals can share tiles
-	return true
+# Returns true if members of the two teams are enemies. Hostiles are enemies with Players and Friendlies;
+# Neutrals are currently neutral to everyone
+static func are_teams_hostile(a: Team, b: Team) -> bool:
+	if a == Team.HOSTILE:
+		return b == Team.PLAYER or b == Team.FRIENDLY
+	if a == Team.PLAYER or a == Team.FRIENDLY:
+		return b == Team.HOSTILE
+	return false
+
+
+# Returns true if members of the two teams can stand on the same tile. Enemies never can, and neither can two Hostiles;
+# Players, Friendlies and Neutrals can
+static func can_teams_share_tile(a: Team, b: Team) -> bool:
+	if Character.are_teams_hostile(a, b):
+		return false
+	return not (a == Team.HOSTILE and b == Team.HOSTILE)
 
 
 # ==============================================================================
@@ -222,18 +240,24 @@ func can_share_tile_with(other: Character) -> bool:
 
 # Characters are saved as this kind
 func get_kind() -> String:
-	return "character"
+	return KIND
+
+
+# Characters draw above everything on the ground
+func get_container_name() -> String:
+	return "Characters"
 
 
 # Returns the character's state as a Dictionary for save files and network messages
 func save() -> Dictionary:
 	var data: Dictionary = super()
 	data.merge({
-		"species": species.resource_path if species else "",
-		"class": character_class.resource_path if character_class else "",
+		"species": species.id if species else "",
+		"class": character_class.id if character_class else "",
 		"name": character_name,
 		"team": team,
 		"slot": slot,
+		"behaviour": behaviour,
 		"current_energy": current_energy / SAVED_ENERGY_SCALE,
 		"hp": hp,
 		"entry_side_x": entry_side.x,
@@ -248,17 +272,19 @@ func load_data(data: Dictionary) -> void:
 	super(data)
 
 	# Who the character is. Without a species or class every stat falls back to its default, so a missing one is reported
-	var species_path: String = SaveReader.read_string(data, "species", "", "Character")
-	if not species_path.is_empty():
-		species = load(species_path)
-	var class_path: String = SaveReader.read_string(data, "class", "", "Character")
-	if not class_path.is_empty():
-		character_class = load(class_path)
+	species = GameData.get_species(SaveReader.read_string(data, "species", "", "Character"))
+	character_class = GameData.get_class_resource(SaveReader.read_string(data, "class", "", "Character"))
 	if species == null or character_class == null:
 		push_warning("[Save] Character: no species or class, so it uses default stats: %s" % data)
 
 	character_name = SaveReader.read_string(data, "name", "", "Character")
 	slot = SaveReader.read_int(data, "slot", 0, "Character")
+
+	# The behaviour must be a known one (older saves have none, so they get the default)
+	behaviour = SaveReader.read_string(data, "behaviour", NPCBehaviours.DEFAULT, "Character")
+	if not NPCBehaviours.has(behaviour):
+		push_warning("[Save] Character: unknown behaviour %s, using %s" % [behaviour, NPCBehaviours.DEFAULT])
+		behaviour = NPCBehaviours.DEFAULT
 
 	# The team must be one of the known teams
 	var team_number: int = SaveReader.read_int(data, "team", Team.NEUTRAL, "Character")

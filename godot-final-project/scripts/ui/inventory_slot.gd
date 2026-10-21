@@ -5,9 +5,9 @@ class_name InventorySlot
 @onready var count_label: Label = $CountLabel
 
 
-# Shows an item and its count, or nothing if item_path is empty
-func set_contents(item_path: String, count: int) -> void:
-	var item := ItemResource.from_path(item_path)
+# Shows an item and its count, or nothing if item_id is empty
+func set_contents(item_id: String, count: int) -> void:
+	var item := GameData.get_item(item_id)
 	if item == null:
 		icon_rect.texture = null
 		count_label.text = ""

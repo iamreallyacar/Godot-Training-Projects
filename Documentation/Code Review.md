@@ -51,14 +51,14 @@ Each phase records its findings here, then its fixes are made and play-tested be
 
 ## Phase 3: Modularity and Extension Points
 
-- [ ] For each script, list what it owns, what it reads and what it reaches into. Mark hidden couplings: node-path walking (`NPCController` uses `get_parent().get_parent()` to find its world, while `PlayerController` is given one), other scripts' variables changed directly, values kept matching by hand
-- [ ] Count how many files each likely next feature would touch:
+- [x] For each script, list what it owns, what it reads and what it reaches into. Mark hidden couplings: node-path walking (`NPCController` uses `get_parent().get_parent()` to find its world, while `PlayerController` is given one), other scripts' variables changed directly, values kept matching by hand
+- [x] Count how many files each likely next feature would touch:
 	- A new action
 	- A new NPC behaviour (flee, follow)
 	- A new stat or status effect
 	- A new entity kind (furniture)
 	- A new save field
-- [ ] Check the two largest files, `world.gd` (469 lines) and `maps.gd` (314 lines), for mixed jobs
+- [x] Check the two largest files, `world.gd` (469 lines) and `maps.gd` (314 lines), for mixed jobs
 
 ## Phase 4: Readability
 
@@ -79,14 +79,14 @@ Each phase records its findings here, then its fixes are made and play-tested be
 
 Open items from the first review, checked against the current code. Done since then: updates now only go to players on the same map (`World._send_to_map_peers`), the Pause Menu uses `%UniqueName`, and `SAVE_VERSION` lives in `SaveManager`.
 
-- [ ] **Saves and network messages store resource paths** (`res://data/...tres`) - Extension, High
+- [x] **Saves and network messages store resource paths** (`res://data/...tres`) - Extension, High
 	- Renaming or moving one file breaks every save and Character Creation validation. Starting characters in `slots.gd` hardcode the paths too
 	- Give each resource a stable `id` looked up through a registry, or store `uid://` strings
 	- Move `get_species_paths` / `is_valid_choice` out of `CharacterCreation` (UI) into that registry; the host calls a UI class to validate
-- [ ] **Older saves can't be loaded** - Extension, High
+- [x] **Older saves can't be loaded** - Extension, High
 	- `Session` refuses anything below `SAVE_VERSION` (now 9), and newer versions still load silently
 	- Add a chain of upgrade steps (one small function per version bump), and refuse versions above `SAVE_VERSION`
-- [ ] **Stats are text-keyed** (`current_stats.get("speed", 100.0)`) - Visibility, Medium
+- [x] **Stats are text-keyed** (`current_stats.get("speed", 100.0)`) - Visibility, Medium
 	- A typo silently falls back to the default. Use constants or a `StatId` enum
 	- `_calculate_stats` is private and only runs in `_ready`; equipment, buffs and cultivation will need a public `recalculate_stats()`
 - [ ] **`SaveManager` fixes** - Visibility, Medium
@@ -101,10 +101,10 @@ Open items from the first review, checked against the current code. Done since t
 - [ ] **Pathfinding rebuilds the whole grid on every lookup and ignores terrain** - Extension, Medium (High once map obstacles start)
 	- `Pathfinder.find_path` clears the region and re-marks every blocked tile each call. No tile is ever solid
 	- Keep static walls (built once per map from tile data) separate from character positions (updated as they move)
-- [ ] **Slot values that must stay in step** - Extension, Low
+- [x] **Slot values that must stay in step** - Extension, Low
 	- `SlotPicker` hardcodes buttons for slots 2-4, so changing `Network.MAX_CLIENTS` breaks it silently. Build them in a loop
 	- Slot states `"empty"`, `"free"`, `"taken"` are typed out in both `slots.gd` and `slot_picker.gd`. Use an enum
-- [ ] **Entity kinds** - Extension, Low
+- [x] **Entity kinds** - Extension, Low
 	- Kinds are written in both `get_kind()` and `World.ENTITY_SCENES`, and `spawn_entity` puts every non-Character under `GroundItems`. Let each entity say which container it belongs in
 - [ ] **Fragile node paths** (`$CenterContainer/PanelContainer/...`) in `save_load_menu.gd`, `title_screen.gd` and `inventory_window.gd` - Readability, Low
 	- Use `%UniqueName`
@@ -215,19 +215,19 @@ Who reads and changes each piece of turn state.
 
 Findings:
 
-- [ ] **Energy is changed from 14 places in 8 files** - Visibility, High
+- [x] **Energy is changed from 14 places in 8 files** - Visibility, High
 	- The rule "every turn taken costs energy" is only true if all 14 are right. A player action that forgets to spend gives a free turn, with no error
 	- Suggested: actions report what a turn cost, and only the turn cycle spends it (see Proposals)
 - [ ] **A character that changes map becomes a new object** - Visibility, High
 	- `Maps.move_player` despawns the character and spawns a fresh one from its saved data. Anything done to the old object after that is silently lost
 	- Today this works only because every action spends energy *before* calling `exit_by_edge` / `enter_map`, and defeat happens inside an attack. Nothing enforces that order
 	- So if the turn cycle took over spending energy, it must spend *before* the action runs, or look the player up again by slot afterwards. Spending afterwards on the old object would give every map change a free turn
-- [ ] **"Does this player still have something to do?" has three answers** - Visibility, Medium
+- [x] **"Does this player still have something to do?" has three answers** - Visibility, Medium
 	- `pending_actions`, `Character.path` and `current_energy < 0` are each checked separately. The path check should never matter, since a player with a path always has a queued action, but if it ever did, the turn cycle would keep running with no action to perform
 	- The path is really the `MoveAction`'s own working state. Keeping it inside the action removes `ActionSystem`'s three `clear_path` calls and the path check (Extension, Medium)
-- [ ] **Readiness is decided in two places** - Readability, Medium
+- [x] **Readiness is decided in two places** - Readability, Medium
 	- `TurnManager` lists who is ready; `ActionSystem` then filters out idle players and checks for ready NPCs on its own. Under `TR-12`, idle players should be left out in one place
-- [ ] **Turn order comes from registration order** - Extension, Medium
+- [x] **Turn order comes from registration order** - Extension, Medium
 	- Ties use `characters.find(...)`, so order changes when a player changes maps and after loading (the `TR-11` change). Sorting by slot for players, and by map and entity id for NPCs, makes it fixed. Entity ids are only unique within one map, so the map is needed too
 	- `find` inside the sort also gets slow with many characters (100 NPCs is about 10,000 lookups per sort)
 - [ ] **Clients register characters in their own turn order but never use it** - Readability, Low
@@ -276,22 +276,22 @@ The cycle is built from three parts:
 
 Taking a turn:
 
-- [ ] **Actions say what a step will cost; the cycle spends it before the action runs** - Visibility, High
+- [x] **Actions say what a step will cost; the cycle spends it before the action runs** - Visibility, High
 	- New `Action.get_step_cost(world, actor)` returns how many turns the next step takes (1, or the world map's 25 for a step). Actions no longer call `consume_energy`
 	- Spending *before* `perform` is required, because a player who changes map becomes a new object (see Turn State Map)
 	- Since stuck actions are cancelled just before (`TR-8`), every action that runs does something, so every turn costs at least one turn (`TR-15`, `TR-18`). A blocked move is cancelled for free instead (`TR-17`)
 	- An NPC action that isn't valid becomes a `WaitAction`, as now
-- [ ] **Time passes in one jump, worked out exactly** - Visibility, High
+- [x] **Time passes in one jump, worked out exactly** - Visibility, High
 	- For each character, the ticks needed to reach 100 is `ceil((100 - energy) / gain per tick)`. Time jumps by the smallest of these. The clock still counts every tick, so hour and day events still fire
 	- This fixes `BUG-2`: a Speed 0 character simply never becomes ready and is left out of the count, so nothing loops. If no one can ever become ready, the cycle reports it and stops
 	- Suggested: keep energy as a whole number (threshold 10,000, gaining Speed per tick) so the jump is exact. Decimal energy can land at 99.9999 and miss its turn by one tick. This changes the save format, so saves from version 9 would multiply their energy by 100 when loaded
-- [ ] **`TurnManager` owns readiness and order** - Readability, Medium
+- [x] **`TurnManager` owns readiness and order** - Readability, Medium
 	- `get_ready_characters` leaves out idle players and sorts by a fixed key: players by slot, then NPCs by map and entity id (`TR-11`)
 	- `has_ready_npcs`, `has_active_player_actions`, `_end_stuck_player_actions`, `_end_idle_players_turns` and `_can_time_stop` all go away
-- [ ] **The path moves into `MoveAction`** - Extension, Medium
+- [x] **The path moves into `MoveAction`** - Extension, Medium
 	- `ActionSystem` no longer clears paths, and `Character.path` goes. `AttackAction` already finds a fresh path each turn
 	- `AttackAction.can_progress` checks that a step can get closer, so a chase that can't ends for free (`TR-22`, `ACB-8`)
-- [ ] **Defeated players wake up with full energy** (`TR-25`, `DTH-15`) - set in `Maps._on_world_player_defeated` before the player is moved
+- [x] **Defeated players wake up with full energy** (`TR-25`, `DTH-15`) - set in `Maps._on_world_player_defeated` before the player is moved
 
 ### Fix Order
 
@@ -359,3 +359,59 @@ Five RPCs go through `World._send_to_map_peers("_client_...", ...)` with `callv`
 8. ~~Debug view: each character's energy and queued action, shown while developing~~ (done)
 
 Refused actions are logged only, with nothing on screen (decided). The debug view is ticked on with `Show Debug Info` on the InfoHub node. Warnings after the fixes: 102 (from 129).
+
+# Phase 3 Results
+
+## Files Touched per Feature
+
+How many places change today for each likely next feature, and what would bring it down.
+
+| Feature | Places today | Problem | After the fixes |
+|---|---|---|---|
+| New action | 2-3: the action script, `Actions.types`, and `PlayerController` if a click starts it | None: actions already keep their own rules | Same |
+| New NPC behaviour (flee, follow) | 3+: a new controller, and `GameScene` always creates `NPCController`, so nothing can pick another | No place says which behaviour an NPC has | 2: the controller, and one line in a behaviour table chosen by the character's data |
+| New stat | 3: the `.tres` files, a getter in `Character`, and every text key like `"speed"` | A typo in a key silently uses the default | 2, with names checked by the editor |
+| Status effect or equipment bonus | No place for it | Stats are only worked out once, in `_ready`, from species and class | One public `recalculate_stats()` that every bonus feeds into |
+| New entity kind (furniture) | 4: script, scene, `World.ENTITY_SCENES`, and the if/else in `spawn_entity` that puts every non-character under `GroundItems`. The kind name is typed twice | | 2: script and scene. The entity names its kind and container once |
+| New save field | 2, both in the same script (`save` and `load_data`). `SaveReader` defaults handle older saves | Fine for new fields. Renaming or removing one, or moving a resource file, breaks every save | An upgrade step per save version |
+
+## Hidden Couplings
+
+- [x] **`NPCController` finds its world by walking up two parents** - Extension, Medium
+	- `PlayerController` is given its world; `NPCController` guesses it from the node tree, so moving the Characters node breaks every NPC's attacks
+	- `PlayerController.on_world_map` copies `world.is_world_map`, a value kept matching by hand
+	- Fix: `CharacterController` holds `world` for both, set by `GameScene`; `on_world_map` reads it from the world
+- [x] **Resource paths written out in code** - Extension, High (carried from Phase 0)
+	- `slots.gd` (new player) and `world.gd` (starting entities) write `res://data/...tres` paths, and saves and network messages store them
+- [x] **Slot states and slot buttons** - Extension, Low (carried from Phase 0)
+	- Still unchanged: `"empty"`, `"free"`, `"taken"` typed in two files; buttons for slots 2-4 hardcoded
+- [x] **"Beside" is worked out three ways** - Readability, Low
+	- `AttackAction._is_adjacent`, `NPCController.NEIGHBOUR_OFFSETS` and `PlayerController`'s `distance_squared_to(...) == 1`. One shared helper keeps them agreeing
+
+## Placement (`BUG-3`)
+
+- Characters are placed in three ways: `get_entry_tile` (entering a map, waking up after defeat), saved positions (loading, joining), and `NEW_PLAYER_CHARACTER`'s fixed (0, 0)
+- None checks whether the tile is free. One `World.find_free_tile_near(tile, character)` used by `spawn_player` covers all three, since every player arrives through it
+
+## Large Files
+
+- **`world.gd` (494 lines)** has six jobs: tiles and map generation, the entity registry, movement checks, ground items, save, and network sync. Only generation (`GENERATED_TILE_SOURCES`, `_fill_generated_tiles`, `STARTING_ENTITIES`) is a separate concern that will grow, so it moves to its own `MapGenerator`. The rest is one map's state and stays together
+- **`maps.gd` (326 lines)** is one job, the life of maps: loading, players moving between them, weekly reset and saving. It stays as it is
+
+## Left Alone
+
+- Team rules as if-chains, Settings per key and pathfinding rebuilds: as decided in Phase 0, they wait until the feature that needs them
+
+## Fix Order
+
+1. ~~`BUG-3`: `find_free_tile_near`, used whenever a player is placed, with tests~~ (done)
+2. ~~Controllers are given their world; remove the parent walking and `on_world_map`~~ (done)
+3. ~~Stat names as constants, and a public `recalculate_stats()`~~ (done)
+4. ~~Entity kinds: each entity names its kind and container once~~ (done)
+5. ~~NPC behaviours: a table from a behaviour name in the character's data to its controller (only `"wander"` for now)~~ (done)
+6. ~~Save upgrades: one small function per version bump; refuse versions newer than the game~~ (done)
+7. ~~Resource ids: each species, class and item has an `id`, looked up through a registry that scans `data/`. Saves store ids, with an upgrade step that turns old paths into ids. `get_species_paths` / `is_valid_choice` move out of `CharacterCreation` into the registry~~ (done)
+8. ~~Slot states as an enum, slot buttons built in a loop~~ (done)
+9. ~~Map generation moves out of `World` into `MapGenerator`~~ (done)
+
+All fixes covered by tests: 51 passing. Warnings after the fixes: 93 (from 102). Save version is now 10; version 9 saves are upgraded when loaded (checked on a real save).

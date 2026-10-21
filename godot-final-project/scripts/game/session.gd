@@ -115,10 +115,10 @@ func _build_save_data() -> Dictionary:
 
 
 # Rebuilds the world from a save Dictionary. Returns true on success
-func _apply_save_data(save_data: Dictionary) -> bool:
-	# Refuse saves written in an older format
-	if int(save_data.get("version", 1)) < SaveManager.SAVE_VERSION:
-		push_warning("[Save] Save file uses an old format and can't be loaded")
+func _apply_save_data(loaded_data: Dictionary) -> bool:
+	# Older saves are brought up to the current format; ones too old or too new are refused
+	var save_data: Dictionary = SaveUpgrades.upgrade(loaded_data)
+	if save_data.is_empty():
 		return false
 
 	maps.load_data(save_data)

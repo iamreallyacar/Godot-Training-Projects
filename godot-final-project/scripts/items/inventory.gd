@@ -6,7 +6,7 @@ signal changed
 
 const DEFAULT_SLOT_COUNT: int = 100
 
-# Each slot is {"item": path, "count": n}, or an empty Dictionary if it's empty
+# Each slot is {"item": item id, "count": n}, or an empty Dictionary if it's empty
 var slots: Array[Dictionary] = []
 
 
@@ -21,18 +21,18 @@ func _init(slot_count: int = DEFAULT_SLOT_COUNT) -> void:
 # ==============================================================================
 
 # Adds items, topping up existing stacks first. Returns how many didn't fit
-func add_item(item_path: String, count: int) -> int:
+func add_item(item_id: String, count: int) -> int:
 	if count <= 0:
 		return 0
 
-	var max_stack: int = _get_max_stack(item_path)
+	var max_stack: int = _get_max_stack(item_id)
 	var remaining: int = count
 
 	# 1. Top up slots that already hold this item
 	for slot in slots:
 		if remaining <= 0:
 			break
-		if slot.get("item") == item_path:
+		if slot.get("item") == item_id:
 			var added: int = mini(remaining, max_stack - slot["count"])
 			slot["count"] += added
 			remaining -= added
@@ -43,7 +43,7 @@ func add_item(item_path: String, count: int) -> int:
 			break
 		if slot.is_empty():
 			var added: int = mini(remaining, max_stack)
-			slot["item"] = item_path
+			slot["item"] = item_id
 			slot["count"] = added
 			remaining -= added
 
@@ -53,15 +53,15 @@ func add_item(item_path: String, count: int) -> int:
 
 
 # Removes items if there are enough. Otherwise removes nothing and returns false
-func remove_item(item_path: String, count: int) -> bool:
-	if count <= 0 or count_item(item_path) < count:
+func remove_item(item_id: String, count: int) -> bool:
+	if count <= 0 or count_item(item_id) < count:
 		return false
 
 	var remaining: int = count
 	for slot in slots:
 		if remaining <= 0:
 			break
-		if slot.get("item") == item_path:
+		if slot.get("item") == item_id:
 			var removed: int = mini(remaining, slot["count"])
 			slot["count"] -= removed
 			remaining -= removed
@@ -95,10 +95,10 @@ func remove_from_slot(index: int, count: int) -> bool:
 # ==============================================================================
 
 # Returns how many of an item the inventory holds in total
-func count_item(item_path: String) -> int:
+func count_item(item_id: String) -> int:
 	var total: int = 0
 	for slot in slots:
-		if slot.get("item") == item_path:
+		if slot.get("item") == item_id:
 			total += slot["count"]
 	return total
 
@@ -118,10 +118,10 @@ func get_slot_count(index: int) -> int:
 
 
 # Returns how many of an item fit in one slot
-func _get_max_stack(item_path: String) -> int:
-	var item := ItemResource.from_path(item_path)
+func _get_max_stack(item_id: String) -> int:
+	var item := GameData.get_item(item_id)
 	if item == null:
-		push_warning("[Items] Unknown item %s, so it doesn't stack" % item_path)
+		push_warning("[Items] Unknown item %s, so it doesn't stack" % item_id)
 		return 1
 	return item.max_stack
 
@@ -153,13 +153,13 @@ func load_data(data: Array) -> void:
 			continue
 		var entry_data: Dictionary = entry
 		var index: int = SaveReader.read_int(entry_data, "slot", -1, "Inventory")
-		var item_path: String = SaveReader.read_string(entry_data, "item", "", "Inventory")
+		var item_id: String = SaveReader.read_string(entry_data, "item", "", "Inventory")
 		var count: int = SaveReader.read_int(entry_data, "count", 0, "Inventory")
-		if index < 0 or index >= slots.size() or item_path.is_empty() or count <= 0:
+		if index < 0 or index >= slots.size() or item_id.is_empty() or count <= 0:
 			push_warning("[Save] Inventory: skipped a bad slot: %s" % entry_data)
 			continue
 
-		slots[index]["item"] = item_path
+		slots[index]["item"] = item_id
 		slots[index]["count"] = count
 
 	changed.emit()

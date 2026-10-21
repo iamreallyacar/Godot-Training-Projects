@@ -82,8 +82,7 @@ func load_map(map_id: String, new_map_info: Dictionary = {}) -> World:
 		var home_tile: Vector2i = _find_world_tile(HOME_MAP_ID)
 		info.merge({"world_tile_x": home_tile.x, "world_tile_y": home_tile.y})
 	world = _add_world(map_id, info)
-	if map_id == HOME_MAP_ID:
-		world.spawn_starting_entities()
+	world.spawn_starting_entities(MapGenerator.get_starting_entities(map_id))
 	return world
 
 
@@ -180,6 +179,12 @@ func spawn_player(data: Dictionary) -> Character:
 	var peer_id: int = Network.get_peer_id(SaveReader.read_int(data, "slot", 0, "Player"))
 	if peer_id != 0 and peer_id != multiplayer.get_unique_id():
 		_client_enter_map.rpc_id(peer_id, world.map_id, world.save())
+
+	# Every player arrives here, so this is the one place that keeps them off tiles they can't share (BUG-3)
+	var tile := Vector2i(SaveReader.read_int(data, "grid_x", 0, "Player"), SaveReader.read_int(data, "grid_y", 0, "Player"))
+	var team: int = SaveReader.read_int(data, "team", Character.Team.PLAYER, "Player")
+	var free_tile: Vector2i = world.find_free_tile_near(tile, team as Character.Team)
+	data = data.merged({"grid_x": free_tile.x, "grid_y": free_tile.y}, true)
 
 	var character := world.spawn_entity(data) as Character
 	if character == null:

@@ -1,16 +1,18 @@
 extends Resource
 class_name SpeciesResource
 
+# Unique name stored in saves and network messages instead of the file path. Never change it once saves use it
+@export var id: String = ""
 @export var display_name: String = "Unknown Species"
 @export var base_stats: Dictionary = {
-	"max_hp": 100,
-	"atk": 10,
-	"def": 5,
-	"speed": 100,
+	Stats.MAX_HP: 100,
+	Stats.ATK: 10,
+	Stats.DEF: 5,
+	Stats.SPEED: 100,
 	# Levelling speed multipliers, where 100 is normal. Unused until progression exists
-	"max_hp_potential": 100,
-	"atk_potential": 100,
-	"def_potential": 100,
+	Stats.MAX_HP + Stats.POTENTIAL_SUFFIX: 100,
+	Stats.ATK + Stats.POTENTIAL_SUFFIX: 100,
+	Stats.DEF + Stats.POTENTIAL_SUFFIX: 100,
 }
 @export var armor_slots: Dictionary = {
 	"head": 1,
