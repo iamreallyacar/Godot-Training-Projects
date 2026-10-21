@@ -60,13 +60,17 @@ func advance_single_tick() -> void:
 	tick_advanced.emit()
 
 
-# Advances time until at least one character is ready
-func advance_ticks_until_ready() -> Array[Character]:
+# Advances time until at least one character is ready, or until can_stop returns true
+func advance_ticks_until_ready(can_stop: Callable = Callable()) -> Array[Character]:
 	var ready_characters = get_ready_characters()
 	var iterations = 0
 
 	# As long as no one is ready and the acting list is not empty, keep on ticking
 	while ready_characters.is_empty() and not characters.is_empty():
+		# Time is no longer needed, so stop before anyone becomes ready
+		if can_stop.is_valid() and can_stop.call():
+			break
+
 		advance_single_tick()
 		ready_characters = get_ready_characters()
 

@@ -92,18 +92,25 @@ func _start_turn_cycle() -> void:
 	is_processing_turn = true
 	var generation: int = _world_generation
 
-	# Keep going until no player has anything to do and no NPC is ready
+	# Keep going until no player has anything to do or turns left to pay for, and no NPC is ready
+	var anyone_acted: bool = false
 	_end_stuck_player_actions()
-	while has_active_player_actions() or has_ready_npcs():
+	while has_active_player_actions() or has_player_energy_debt() or has_ready_npcs():
 		var someone_acted: bool = _take_step()
 		world_changed.emit()
 		if someone_acted:
+			anyone_acted = true
 			step_timer.start()
 			await step_timer.timeout
 			# The world was rebuilt during the pause, so this cycle belongs to a world that's gone
 			if generation != _world_generation:
 				return
 		_end_stuck_player_actions()
+
+	# Idle players still ready on the last turn wait it out, like on every other turn of the cycle.
+	# Otherwise they keep that turn and their next action happens before anyone else can act
+	if anyone_acted:
+		_end_idle_players_turns()
 
 	# Release the lock once all characters have finished their turns for this round
 	is_processing_turn = false
@@ -121,8 +128,9 @@ func _end_stuck_player_actions() -> void:
 
 # Advances time and lets the next ready character act. Returns true if someone acted
 func _take_step() -> bool:
-	# 1. Advance simulation ticks until at least one character has enough energy
-	var ready_characters: Array[Character] = turn_manager.advance_ticks_until_ready()
+	# 1. Advance simulation ticks until at least one character has enough energy. Stops early once a player's
+	# multi-turn action has been paid for, so its turns pass straight after it and not when the next action starts
+	var ready_characters: Array[Character] = turn_manager.advance_ticks_until_ready(_can_time_stop)
 	if ready_characters.is_empty():
 		return false
 
@@ -183,6 +191,27 @@ func has_active_player_actions() -> bool:
 			return true
 
 	return false
+
+
+# Idle players who are ready to act wait a full turn
+func _end_idle_players_turns() -> void:
+	for character in maps.get_players().values():
+		if character.can_act() and not pending_actions.has(character.slot):
+			character.consume_energy()
+
+
+# Returns true if any player still owes turns for an action worth several turns, like a world-map step
+func has_player_energy_debt() -> bool:
+	for character in maps.get_players().values():
+		if character.current_energy < 0:
+			return true
+
+	return false
+
+
+# Returns true if no player needs time to pass any more
+func _can_time_stop() -> bool:
+	return not has_active_player_actions() and not has_player_energy_debt()
 
 
 # ==============================================================================
