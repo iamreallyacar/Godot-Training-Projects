@@ -1,6 +1,6 @@
-# Code
+# Task List
 
-## Next: Equipment
+## Current Tasks
 
 1. Add main hand and off hand equipment slots to characters
 2. Main hand accepts only melee weapons (`EQP-6`)
@@ -8,9 +8,13 @@
 4. Show equipment slots in the UI, based on species (`GSC-5`)
 5. Equipped weapons and shields affect combat
 
-# Design and Art
+## Long Term Plan
 
-- This section will be solely managed by the user, do not make changes to this section
+
+
+## Graphics
+
+- This section is managed by the user, ignore this section
 
 1. Figure out art development pipeline
 2. Texture for map tiles 48 x 48:
@@ -26,6 +30,10 @@
 6. Adjust UI
 7. Figure out how cultivation fits into the game
 
-# Big Picture Plan
+## Development
 
-- This section will be solely managed by the user, do not make changes to this section
+- This section is managed by the user, ignore this section
+
+1. Shorten AGENTS.md
+2. Modify AGENTS.md to reduce verbosity
+3. Modify Gemini to reduce verbosity
