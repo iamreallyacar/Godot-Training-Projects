@@ -2,9 +2,8 @@
 
 ## Current Tasks
 
-1. Off hand accepts melee weapons or a shield (`EQP-7`)
-2. Show equipment slots in the UI, based on species (`GSC-5`)
-3. Equipped weapons and shields affect combat
+1. Show equipment slots in the UI, based on species (`GSC-5`)
+2. Equipped weapons and shields affect combat
 
 ## Long Term Plan
 

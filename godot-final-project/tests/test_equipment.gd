@@ -75,6 +75,24 @@ func test_main_hand_accepts_only_melee_weapons() -> void:
 	assert_str(_equipment.get_slot_item(Equipment.SLOT_MAIN_HAND)).is_equal("sword")
 
 
+# Off hand accepts melee weapons or a shield (EQP-7)
+func test_off_hand_accepts_melee_weapons_or_shield() -> void:
+	# Shield is accepted in off hand
+	assert_bool(_equipment.can_equip(Equipment.SLOT_OFF_HAND, "shield")).is_true()
+	assert_bool(_equipment.equip(Equipment.SLOT_OFF_HAND, "shield")).is_true()
+	assert_str(_equipment.get_slot_item(Equipment.SLOT_OFF_HAND)).is_equal("shield")
+
+	# Melee weapon is accepted in off hand (dual wielding)
+	assert_bool(_equipment.can_equip(Equipment.SLOT_OFF_HAND, "sword")).is_true()
+	assert_bool(_equipment.equip(Equipment.SLOT_OFF_HAND, "sword")).is_true()
+	assert_str(_equipment.get_slot_item(Equipment.SLOT_OFF_HAND)).is_equal("sword")
+
+	# Non-equipment item is rejected in off hand
+	assert_bool(_equipment.can_equip(Equipment.SLOT_OFF_HAND, "wood")).is_false()
+	assert_bool(_equipment.equip(Equipment.SLOT_OFF_HAND, "wood")).is_false()
+	assert_str(_equipment.get_slot_item(Equipment.SLOT_OFF_HAND)).is_equal("sword")
+
+
 # Saving then loading gives back the equipped items
 func test_save_and_load() -> void:
 	_equipment.equip(Equipment.SLOT_MAIN_HAND, "sword")
@@ -95,7 +113,7 @@ func test_load_skips_bad_data() -> void:
 	_equipment.load_data({
 		"invalid_slot": "sword",
 		Equipment.SLOT_MAIN_HAND: "shield",
-		Equipment.SLOT_OFF_HAND: "non_existent_item",
+		Equipment.SLOT_OFF_HAND: "wood",
 	})
 	assert_str(_equipment.get_slot_item(Equipment.SLOT_MAIN_HAND)).is_empty()
 	assert_str(_equipment.get_slot_item(Equipment.SLOT_OFF_HAND)).is_empty()
@@ -103,8 +121,10 @@ func test_load_skips_bad_data() -> void:
 	# Valid data loads properly
 	_equipment.load_data({
 		Equipment.SLOT_MAIN_HAND: "sword",
+		Equipment.SLOT_OFF_HAND: "shield",
 	})
 	assert_str(_equipment.get_slot_item(Equipment.SLOT_MAIN_HAND)).is_equal("sword")
+	assert_str(_equipment.get_slot_item(Equipment.SLOT_OFF_HAND)).is_equal("shield")
 
 
 # Character has equipment initialized, which saves and loads properly

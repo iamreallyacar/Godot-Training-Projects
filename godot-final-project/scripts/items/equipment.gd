@@ -61,6 +61,10 @@ func can_equip(slot: String, item_id: String) -> bool:
 	# Main hand accepts only melee weapons (EQP-6)
 	if slot == SLOT_MAIN_HAND and not item.is_melee_weapon():
 		return false
+
+	# Off hand accepts melee weapons or a shield (EQP-7)
+	if slot == SLOT_OFF_HAND and not (item.is_melee_weapon() or item.is_shield()):
+		return false
 	return true
 
 
