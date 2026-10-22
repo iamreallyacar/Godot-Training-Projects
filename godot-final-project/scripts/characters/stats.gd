@@ -8,6 +8,8 @@ const MAX_HP: String = "max_hp"
 const ATK: String = "atk"
 const DEF: String = "def"
 const SPEED: String = "speed"
+const ACC: String = "acc"
+const EVA: String = "eva"
 
 # Each stat's value when neither species nor class sets it
 const DEFAULTS: Dictionary[String, int] = {
@@ -15,6 +17,8 @@ const DEFAULTS: Dictionary[String, int] = {
 	ATK: 0,
 	DEF: 0,
 	SPEED: 100,
+	ACC: 100,
+	EVA: 0,
 }
 
 # A stat's Potential (levelling speed multiplier) is stored under the stat's name plus this, e.g. "atk_potential"

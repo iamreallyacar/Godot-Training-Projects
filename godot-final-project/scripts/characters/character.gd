@@ -130,6 +130,16 @@ func get_def() -> int:
 	return get_stat(Stats.DEF)
 
 
+# Returns character's Acc (accuracy of physical attacks)
+func get_acc() -> int:
+	return get_stat(Stats.ACC)
+
+
+# Returns character's Eva (evasion against physical attacks)
+func get_eva() -> int:
+	return get_stat(Stats.EVA)
+
+
 # Returns a stat's Potential (levelling speed multiplier), or 100 (normal) if undefined
 func get_potential(stat: String) -> int:
 	var value: float = current_stats.get(stat + Stats.POTENTIAL_SUFFIX, Stats.DEFAULT_POTENTIAL)

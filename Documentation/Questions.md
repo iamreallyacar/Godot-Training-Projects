@@ -10,7 +10,7 @@ Undecided design questions, grouped by category and heading like the `Features/`
 
 ## Stats > Combat Stats
 
-- Should Mys, Acc, Eva, Res and Spd have Potential too?
+- Should Mys, Res and Spd have Potential too?
 - What is the damage formula in plain words: attack minus defence, a percentage reduction, something else?
 - How does hit chance work for physical attacks: Acc against Eva as a percentage, with a guaranteed minimum or maximum? Are there critical hits, and which stat controls them?
 

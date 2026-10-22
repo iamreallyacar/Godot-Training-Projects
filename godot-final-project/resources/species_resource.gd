@@ -10,6 +10,8 @@ class_name SpeciesResource
 	Stats.ATK: 10,
 	Stats.DEF: 5,
 	Stats.SPEED: 100,
+	Stats.ACC: 100,
+	Stats.EVA: 0,
 	# Levelling speed multipliers, where 100 is normal. Unused until progression exists
 	Stats.MAX_HP + Stats.POTENTIAL_SUFFIX: 100,
 	Stats.ATK + Stats.POTENTIAL_SUFFIX: 100,

@@ -90,6 +90,9 @@ func load_map(map_id: String, new_map_info: Dictionary = {}) -> World:
 # Host: saves a map and unloads it, so it stops taking turns until a player enters again.
 # A map whose weekly reset came while players were on it is forgotten instead, so it is generated again next time
 func unload_map(world: World) -> void:
+	# If the world was freed, is queued for deletion, or has players again, do not unload
+	if not is_instance_valid(world) or world.is_queued_for_deletion() or not world.players.is_empty():
+		return
 	if not world.reset_due:
 		stored_maps[world.map_id] = world.save(false)
 	_remove_world(world)
@@ -212,12 +215,13 @@ func despawn_player(slot: int) -> Dictionary:
 		push_error("[Maps] No player in slot %d to despawn" % slot)
 		return {}
 
-	# Save the player before removing them, and forget the map once no player is left on it
+	# Save the player before removing them, and forget the map once no player is left on it.
+	# Defer unloading so an acting character isn't destroyed mid-turn on the call stack
 	var world: World = world_of(character)
 	var data: Dictionary = save_player(character)
 	world.despawn_entity(character.entity_id)
 	if world.players.is_empty():
-		unload_map(world)
+		unload_map.call_deferred(world)
 	_update_visible_map()
 	return data
 

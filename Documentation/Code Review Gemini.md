@@ -6,8 +6,8 @@ Conducted on 2026-10-21 following the Phase 0–6 refactor, and updated on 2026-
 
 ## 1. Critical & High-Priority Findings
 
-### A. Defeat Sequence Unloading Acting NPC Mid-Turn (`ActionSystem` & `Maps`)
-* **Location:** [`scripts/game/action_system.gd`](../godot-final-project/scripts/game/action_system.gd) (around lines 261–264) and [`scripts/game/maps.gd`](../godot-final-project/scripts/game/maps.gd) (around lines 218–220)
+### A. Defeat Sequence Unloading Acting NPC Mid-Turn (`ActionSystem` & `Maps`) - [Resolved]
+* **Location:** [`scripts/game/maps.gd`](../godot-final-project/scripts/game/maps.gd) (around lines 92–96 and 220–223)
 * **Issue:**
   When an NPC attacks and defeats the sole player on a map:
   1. `AttackAction.perform` calls `world.defeat_character(player)`.
@@ -20,8 +20,8 @@ Conducted on 2026-10-21 following the Phase 0–6 refactor, and updated on 2026-
          return false
      ```
      Because the map unloaded while the NPC was in the middle of executing its turn, this triggers an error (`[Turn] Rule TR-5 broken: %s left its map during its own turn`) and aborts the turn cycle.
-* **Recommendation:**
-  Defer map unloading until the current turn step completes, or verify whether the map was unloaded due to player defeat before flagging rule TR-5 as violated.
+* **Resolution:**
+  `unload_map` is called deferred (`unload_map.call_deferred(world)`), allowing the current turn call stack to complete cleanly without mid-turn entity deletion. In addition, `unload_map` guards against already-queued-for-deletion worlds and worlds where players were re-spawned or entered before the deferred call runs. Verified with automated test in `tests/test_map_actions.gd`.
 
 ---
 

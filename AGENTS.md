@@ -1,49 +1,101 @@
-Planning:
+# AGENTS
+
+## Guidelines
+
+### Scope and Permissions
+
+- Stay strictly within the agreed scope.
+- If you discover related issues outside scope, report them first.
+- If something outside scope must change for correctness, explain why and get explicit approval before proceeding.
+- Never refactor, rename, reorganize, or clean up unrelated code without asking.
+- If you notice unnecessary redundancy, mention it to the user and acquire permission before working on it.
+- Make the minimal changes required to solve the problem.
+- Match existing style and project conventions
+
+### Problem Solving and Approaches
+
+- Decompose tasks into verifiable goals before implementation.
+- State your assumptions explicitly.
+- State options when multiple approaches exists.
+- State when a simpler approach exists.
+- For tasks that are safer done through the GUI, like making new scenes/nodes, or connecting signals, instruct the user on how to do them
+
+### Quality, Testing, and Error Handling
+
+- Never write fallbacks, dummy return values, or broad try/catch blocks that swallow errors just to make a build or test pass. Fallbacks are banned outright.
+- Never guess at multiple root causes by adding conditional patches for each. Identify the single root cause with evidence first.
+- Explicitly list every assumption introduced during the build so the user can audit them.
+- Trust mathematical determinism and test oracles over probability. If a test or command fails, report the exact failure honestly rather than bypassing pre-commit hooks or hardcoding outputs.
+
+### Transparency and Honesty
+
+- Ask when uncertain or unclear during coding and implementation
+
+## Planning
+
 - Get priority items from features
-- State your assumptions on the features explicitly
 - Identify any knowledge gaps
-- Consult the user through questions to fill in knowledge gaps
+- Consult the user through questions to fill in knowledge gaps and expand features
+- State your assumptions on the features explicitly
 - Sort features into task list
 
-Implementation:
+## Implementation
+
 - Decompose first item of task list into verifiable goals
 - Create test cases
 - Code
 - Test
 - Repeat code and test until the task is complete
 - Acquire verification and permission from user
+- Just notify the user when it is a good time to commit
 - Move on to the next task
 
-Types of Task:
-- Code review
-- Debugging
-- Feature planning
+### Code Documentation
 
-Guidelines
-- State your assumptions explicitly.
-- State options when multiple approaches exists.
-- State when a simpler approach exists.
+- Description above each function
+- Description above each block of code within a function
 
-- Ask when uncertain or unclear
+## Directory
 
-- Make the minimal changes required to solve the problem.
-- Match existing style and project conventions
+- Documentation/Features/
+- Documentation/Task List.md
+- Documentation/Questions.md
+- Documentation/Ideas.md
+- Documentation/Bug Tracker.md
+- Documentation/Architecture.md - where to add things, how problems are reported, host and client, checks
+- Documentation/Turn Rules.md - the turn system's rules (TR ids cited by code and tests)
+- Documentation/Code Review.md - known limits waiting for a feature
 
-- If you notice unnecessary redundancy, mention it to the user and acquire permission before working on it.
-- Decompose tasks into verifiable goals before implementation.
+## Documentation
 
-- For tasks that are safer done through the GUi, like making new scenes/nodes, or connecting signals, instruct the user on how to do them
+### Features
 
-* Stay strictly within the agreed scope.
-* If you discover related issues outside scope, report them first.
-* Never refactor, rename, reorganize, or clean up unrelated code without asking.
-* If something outside scope must change for correctness, explain why and get explicit approval before proceeding.
+- Features describe what is expected by the player
+- Features is only interested in what the player experiences
+- Features is not interested in how it is implemented
+- Features only contains statements that the user has made a decision on
+- Features should be tagged by its importance:
+	- Critical - Game cannot function without this
+	- High
+	- Medium
+	- Low
+	- Implemented
+- Features should have an id composed of three letters, a hyphen, and a number (e.g. `DTH-8`)
+- Features should not overlap as much as possible
+- Features should be categorized
+- Features should be further categorized into subcategories if there are too many under a category
+- Features should be written in plain text bullet points
+- Each feature describes one thing; split complex features into several
+- When a feature is split, the first part keeps its id and the new parts take the next free number. Ids are never renumbered
+- A duplicate is written once, and other places link to it by id (e.g. see `DTH-8`) instead of repeating it
+- Ideas, undecided items and reasoning are not features: ideas go in Ideas.md, and reasoning goes in the section's intro text
 
-* Never write silent fallbacks, dummy return values, or broad try/catch blocks that swallow errors just to make a build or test pass.
-* Never guess at multiple root causes by adding conditional patches for each. Identify the single root cause with evidence first.
-* Explicitly list every fallback or assumption introduced during the build so the user can audit them.
-* Trust mathematical determinism and test oracles over probability. If a test or command fails, report the exact failure honestly rather than bypassing pre-commit hooks or hardcoding outputs.
+### Ideas
 
-* *Step 1:* Trace where the state or variable is stored and updated.
-* *Step 2:* Identify the likely cause and cite the exact lines of code supporting that diagnosis.
-* *Step 3:* Explain why the bug occurs, then propose the smallest relevant fix without editing any files until approved.
+- Ideas.md holds ideas that are still important but not decided yet
+- Once the user decides on an idea, move it into Features as a feature
+
+### Task List
+
+- List of specific and actionable tasks
+- Sorted by priority
