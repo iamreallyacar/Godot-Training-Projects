@@ -2,8 +2,7 @@
 
 ## Next: Combat basics
 
-1. Attacking a Neutral turns it Hostile (`TEM-10`)
-2. A defeated player keeps all their items (`DTH-3`)
+1. A defeated player keeps all their items (`DTH-3`)
 
 ## Next: Equipment
 

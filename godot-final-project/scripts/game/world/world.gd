@@ -164,6 +164,13 @@ func log_message(text: String) -> void:
 		_send_to_map_peers(_client_log_message, [text])
 
 
+# Changes a character's team and syncs it to players on this map
+func set_character_team(character: Character, new_team: Character.Team) -> void:
+	character.set_team(new_team)
+	if is_inside_tree() and multiplayer and multiplayer.is_server():
+		_send_to_map_peers(_client_set_team, [character.entity_id, new_team])
+
+
 # Removes every entity, so the world can be rebuilt
 func clear() -> void:
 	# keys() returns a copy, so despawning inside the loop is safe
@@ -515,6 +522,16 @@ func _client_receive_inventory(entity_id: int, inventory_data: Array) -> void:
 # Client: the host sent an update for an entity this computer doesn't have, so host and client disagree about the map
 func _report_desync(entity_id: int, update: String) -> void:
 	push_error("[Sync] %s update for entity #%d, which isn't on this client's %s" % [update, entity_id, map_id])
+
+
+# Client: sets a character's team to the host's value
+@rpc("authority", "call_remote", "reliable")
+func _client_set_team(entity_id: int, new_team: int) -> void:
+	var character := _get_entity(entity_id) as Character
+	if character == null:
+		_report_desync(entity_id, "team")
+		return
+	character.set_team(new_team as Character.Team)
 
 
 # Client: receives a message logged by the host

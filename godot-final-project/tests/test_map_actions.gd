@@ -140,6 +140,72 @@ func test_friends_cant_be_attacked() -> void:
 	assert_bool(AttackAction.new(other_player.entity_id).is_valid(_world, player)).is_false()
 
 
+# Players can target neutrals to attack them (TEM-10), but cannot attack friends (TEM-9)
+func test_neutral_can_be_targeted_by_player() -> void:
+	# Add player, neutral and friendly characters
+	var player: Character = _add_character(Character.Team.PLAYER, Vector2i(5, 5), 1)
+	var neutral: Character = _add_character(Character.Team.NEUTRAL, Vector2i(6, 5))
+	var friendly: Character = _add_character(Character.Team.FRIENDLY, Vector2i(5, 6))
+
+	# Neutrals are valid targets for single and auto attacks
+	assert_bool(AttackAction.new(neutral.entity_id).is_valid(_world, player)).is_true()
+	assert_bool(AttackAction.new(neutral.entity_id, true).is_valid(_world, player)).is_true()
+
+	# Friendlies and other players cannot be targeted
+	assert_bool(AttackAction.new(friendly.entity_id).is_valid(_world, player)).is_false()
+
+
+# Attacking a neutral turns it hostile immediately and logs it, even when the attack hits
+func test_attacking_neutral_turns_it_hostile_on_hit() -> void:
+	# Add player and neutral characters
+	var player: Character = _add_character(Character.Team.PLAYER, Vector2i(5, 5), 1)
+	player.character_name = "Hero"
+	player.current_stats[Stats.ATK] = 5
+	var neutral: Character = _add_character(Character.Team.NEUTRAL, Vector2i(6, 5))
+	neutral.character_name = "Villager"
+	var logged_messages: Array[String] = []
+	_world.message_logged.connect(func(msg: String) -> void: logged_messages.append(msg))
+
+	# Player attacks neutral
+	assert_int(neutral.team).is_equal(Character.Team.NEUTRAL)
+	assert_bool(AttackAction.new(neutral.entity_id).perform(_world, player)).is_true()
+
+	# Target became hostile immediately and both directions recognize hostility
+	assert_int(neutral.team).is_equal(Character.Team.HOSTILE)
+	assert_bool(neutral.is_hostile_to(player)).is_true()
+	assert_bool(player.is_hostile_to(neutral)).is_true()
+
+	# Log contains hostile announcement and hit damage
+	assert_int(logged_messages.size()).is_equal(2)
+	assert_str(logged_messages[0]).is_equal("Villager became hostile!")
+	assert_str(logged_messages[1]).is_equal("Hero hits Villager for 5 damage")
+
+
+# Attacking a neutral turns it hostile even when the attack misses (TEM-10)
+func test_attacking_neutral_turns_it_hostile_on_miss() -> void:
+	# Add player and high-evasion neutral character
+	var player: Character = _add_character(Character.Team.PLAYER, Vector2i(5, 5), 1)
+	player.character_name = "Hero"
+	var neutral: Character = _add_character(Character.Team.NEUTRAL, Vector2i(6, 5))
+	neutral.character_name = "Villager"
+	neutral.current_stats[Stats.EVA] = 100
+	var logged_messages: Array[String] = []
+	_world.message_logged.connect(func(msg: String) -> void: logged_messages.append(msg))
+
+	# Player attacks neutral and misses
+	assert_bool(AttackAction.new(neutral.entity_id).perform(_world, player)).is_true()
+
+	# Target still became hostile
+	assert_int(neutral.team).is_equal(Character.Team.HOSTILE)
+	assert_bool(neutral.is_hostile_to(player)).is_true()
+	assert_bool(player.is_hostile_to(neutral)).is_true()
+
+	# Log contains hostile announcement and miss message
+	assert_int(logged_messages.size()).is_equal(2)
+	assert_str(logged_messages[0]).is_equal("Villager became hostile!")
+	assert_str(logged_messages[1]).is_equal("Hero misses Villager")
+
+
 # An NPC hit down to 0 HP is removed from the map
 func test_defeated_npc_is_removed() -> void:
 	var player: Character = _add_character(Character.Team.PLAYER, Vector2i(5, 5), 1)

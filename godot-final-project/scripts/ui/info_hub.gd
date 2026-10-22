@@ -74,16 +74,17 @@ func _process(_delta: float) -> void:
 		_show_character(found[0])
 
 
-# Shows a character, and follows its HP as it changes
+# Shows a character, and follows its HP and team as they change
 func _show_character(new_character: Character) -> void:
 	if new_character == character:
 		panel.visible = true
 		return
 	_disconnect_character()
 
-	# Follow the new character's HP
+	# Follow the new character's HP and team
 	character = new_character
 	character.hp_changed.connect(_on_hp_changed)
+	character.team_changed.connect(_on_team_changed)
 
 	# Fill in the text
 	name_label.text = _get_display_name(character)
@@ -99,10 +100,18 @@ func _hide() -> void:
 	panel.visible = false
 
 
-# Stops following the shown character's HP, if it still exists
+# Stops following the shown character's HP and team, if it still exists
 func _disconnect_character() -> void:
-	if is_instance_valid(character) and character.hp_changed.is_connected(_on_hp_changed):
-		character.hp_changed.disconnect(_on_hp_changed)
+	if is_instance_valid(character):
+		if character.hp_changed.is_connected(_on_hp_changed):
+			character.hp_changed.disconnect(_on_hp_changed)
+		if character.team_changed.is_connected(_on_team_changed):
+			character.team_changed.disconnect(_on_team_changed)
+
+
+# Refreshes the team label when the displayed character's team changes
+func _on_team_changed(new_team: Character.Team) -> void:
+	team_label.text = str(Character.Team.find_key(new_team)).capitalize()
 
 
 # Returns the character's name, falling back to its species for unnamed NPCs

@@ -3,6 +3,8 @@ class_name Character
 
 # Emitted whenever current HP or Max HP changes
 signal hp_changed(hp: int, max_hp: int)
+# Emitted whenever the character's team changes
+signal team_changed(team: Team)
 
 enum Team {
 	PLAYER = 1,
@@ -226,6 +228,14 @@ func move_to_tile(tile: Vector2i) -> void:
 # ==============================================================================
 # Team Relations
 # ==============================================================================
+
+# Sets the character's team and announces the change
+func set_team(new_team: Team) -> void:
+	if team == new_team:
+		return
+	team = new_team
+	team_changed.emit(team)
+
 
 # Returns true if the other character is an enemy
 func is_hostile_to(other: Character) -> bool:

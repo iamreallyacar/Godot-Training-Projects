@@ -35,7 +35,7 @@ NPCs away from the player grow on their own, see `WRK-2` to `WRK-5` in [[Feature
 
 - `TEM-8` Friendlies automatically fight Hostiles even if the player does not start the fight - [High]
 - `TEM-9` Players can't attack their own team members - [Low]
-- `TEM-10` Attacking a Neutral makes it Hostile - [High]
+- `TEM-10` Attacking a Neutral makes it Hostile - [Implemented]
 
 # Stats
 

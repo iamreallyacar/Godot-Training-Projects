@@ -21,19 +21,19 @@ func _unhandled_input(event: InputEvent) -> void:
 
 	# Get the tile map location clicked, even if it's outside the map
 	var tile_coord: Vector2i = tile_map.local_to_map(tile_map.get_local_mouse_position())
-	var enemy: Character = _find_enemy_at(tile_coord)
+	var target: Character = _find_attackable_at(tile_coord)
 
-	# Right clicking an enemy chases it and keeps attacking until it is defeated
+	# Right clicking an attackable character chases it and keeps attacking until it is defeated
 	if click.button_index == MOUSE_BUTTON_RIGHT:
-		if enemy:
-			action_requested.emit(AttackAction.new(enemy.entity_id, true))
+		if target:
+			action_requested.emit(AttackAction.new(target.entity_id, true))
 		return
 
 	# Left clicking attacks, enters, picks up or moves, depending on the tile
 	if click.button_index == MOUSE_BUTTON_LEFT:
-		# Left clicking an enemy beside you hits it once; one further away is walked to like any other tile
-		if enemy and World.are_adjacent(character.grid_pos, enemy.grid_pos):
-			action_requested.emit(AttackAction.new(enemy.entity_id))
+		# Left clicking an attackable character beside you hits it once; one further away is walked to like any other tile
+		if target and World.are_adjacent(character.grid_pos, target.grid_pos):
+			action_requested.emit(AttackAction.new(target.entity_id))
 		# Your own tile enters its map on the world map, and picks up (or waits) anywhere else; any other tile is a move
 		elif tile_coord == character.grid_pos and world.is_world_map:
 			action_requested.emit(EnterAction.new())
@@ -43,9 +43,15 @@ func _unhandled_input(event: InputEvent) -> void:
 			action_requested.emit(MoveAction.new(tile_coord))
 
 
-# Returns an enemy of this character standing on a tile, or null if there is none
-func _find_enemy_at(tile: Vector2i) -> Character:
+# Returns an enemy or neutral that this character can attack on a tile, or null if there is none
+func _find_attackable_at(tile: Vector2i) -> Character:
+	var neutral: Character = null
 	for other: Character in world.get_characters_at(tile):
+		if other == character or other.is_defeated():
+			continue
 		if character.is_hostile_to(other):
 			return other
-	return null
+		if neutral == null and other.team == Character.Team.NEUTRAL:
+			neutral = other
+	return neutral
+
