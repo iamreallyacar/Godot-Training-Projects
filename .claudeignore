@@ -4,9 +4,18 @@ godot-final-project/.godot/
 godot-final-project/android/
 export_templates/
 godot-final-project/export_templates/
+reports/
+godot-final-project/reports/
 *.translation
 
-# Binary assets (images, audio, sprite sources) -- not useful as text
+# Godot export binaries
+*.pck
+*.apk
+*.aab
+*.exe
+*.x86_64
+
+# Binary assets (images, audio, fonts, sprite sources) -- not useful as text
 *.png
 *.jpg
 *.jpeg
@@ -15,16 +24,32 @@ godot-final-project/export_templates/
 *.ogg
 *.wav
 *.mp3
+*.ogv
+*.mp4
+*.webm
+*.ttf
+*.otf
+*.woff
+*.woff2
 *.pxo
+*.ase
+*.aseprite
+*.psd
 *.import
 *.uid
 
-# Obsidian per-device state
-.obsidian/workspace.json
-.obsidian/workspace-mobile.json
-.obsidian/workspaces.json
-.obsidian/cache
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Obsidian
+.obsidian/
 .trash/
+
+# OS and temporary files
+.DS_Store
+Thumbs.db
+*.tmp
 
 # Version control
 .git/

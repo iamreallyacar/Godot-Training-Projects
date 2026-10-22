@@ -7,6 +7,7 @@
 
 - `INV-1` Inventory is limited by slot count only (100 slots, see `GSC-4`), with no weight restrictions - [Implemented]
 - `INV-2` Adding items fills existing matching stacks before taking new slots - [Implemented]
+- `INV-3` Moving items between inventory slots or equipment slots costs no turns - [High]
 
 # Ground Items
 

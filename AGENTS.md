@@ -33,11 +33,11 @@
 
 ## Planning
 
-- Get priority items from features
-- Identify any knowledge gaps
-- Consult the user through questions to fill in knowledge gaps and expand features
-- State your assumptions on the features explicitly
-- Sort features into task list
+1. Get priority items from features
+2. Identify  knowledge gaps
+3. Consult the user to fill knowledge gaps
+4. State your assumptions on the features explicitly
+5. Sort features into task list
 
 ## Implementation
 
@@ -88,14 +88,25 @@
 - Each feature describes one thing; split complex features into several
 - When a feature is split, the first part keeps its id and the new parts take the next free number. Ids are never renumbered
 - A duplicate is written once, and other places link to it by id (e.g. see `DTH-8`) instead of repeating it
-- Ideas, undecided items and reasoning are not features: ideas go in Ideas.md, and reasoning goes in the section's intro text
+- Ideas, undecided items and reasoning are not features:
+	- Ideas go in Ideas.md
+	- Reasoning goes in the section's intro text
+- Features should be written in consistent terminology
+
+### Task List
+
+- List of specific and actionable tasks
+- Sorted by priority
 
 ### Ideas
 
 - Ideas.md holds ideas that are still important but not decided yet
 - Once the user decides on an idea, move it into Features as a feature
 
-### Task List
+## Code Documentation Quality
 
-- List of specific and actionable tasks
-- Sorted by priority
+- Functions ordering within a file
+- Line spacing separating blocks of code within a function
+- Comments above functions to explain what they do
+- Comments above each block of code within a function to explain what they do
+- Function and variable names are specific, clear, not generic, and gives a clear idea of what it is used for
