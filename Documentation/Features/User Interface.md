@@ -62,7 +62,7 @@
 - `GSC-3` Hotbar with 10 slots - [Medium]
 - `GSC-5` Equipment slots, which depend on [[Features/Characters#Species|species]] - [High]
 - `GSC-6` Tooltip - [Medium]
-- `GSC-7` Message log - [High]
+- `GSC-7` Message log - [Implemented]
 - `GSC-8` On-screen pause menu button as an alternative to Esc - [Medium]
 - `GSC-11` A display of the time, the day of the week and the date - [Medium]
 - `GSC-13` A health bar on the HUD shows the player's current HP and Max HP - [Implemented]

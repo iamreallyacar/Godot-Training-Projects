@@ -14,6 +14,8 @@ signal edge_exited(character: Character, side: Vector2i)
 signal enter_requested(character: Character)
 # Emitted on the host when a player's HP reaches 0
 signal player_defeated(character: Character)
+# Emitted when a message is logged to this map's message log
+signal message_logged(text: String)
 
 # Scenes used to build entities at runtime
 const CHARACTER_SCENE: PackedScene = preload("res://scenes/characters/character.tscn")
@@ -153,6 +155,13 @@ func defeat_character(character: Character) -> void:
 		player_defeated.emit(character)
 	else:
 		despawn_entity(character.entity_id)
+
+
+# Logs a message to this map's message log and syncs it to players on this map
+func log_message(text: String) -> void:
+	message_logged.emit(text)
+	if is_inside_tree() and multiplayer and multiplayer.is_server():
+		_send_to_map_peers(_client_log_message, [text])
 
 
 # Removes every entity, so the world can be rebuilt
@@ -506,3 +515,9 @@ func _client_receive_inventory(entity_id: int, inventory_data: Array) -> void:
 # Client: the host sent an update for an entity this computer doesn't have, so host and client disagree about the map
 func _report_desync(entity_id: int, update: String) -> void:
 	push_error("[Sync] %s update for entity #%d, which isn't on this client's %s" % [update, entity_id, map_id])
+
+
+# Client: receives a message logged by the host
+@rpc("authority", "call_remote", "reliable")
+func _client_log_message(text: String) -> void:
+	message_logged.emit(text)

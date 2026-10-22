@@ -16,6 +16,7 @@ const PLAYER_CONTROLLER_SCENE: PackedScene = preload("res://scenes/characters/co
 @onready var inventory_window: InventoryWindow = $InventoryWindow
 @onready var health_bar: HealthBar = $HealthBar
 @onready var info_hub: InfoHub = $InfoHub
+@onready var message_log: MessageLog = $MessageLog
 
 # ==============================================================================
 # Lifecycle & Initialization
@@ -76,6 +77,9 @@ func _add_local_player_controls(character: Character) -> void:
 	# Only the host knows every character's energy and action, so only it can show the debug view
 	if multiplayer.is_server():
 		info_hub.debug_source = action_system.get_debug_text
+
+	# The message log follows events on this character's map
+	message_log.set_world(world)
 
 	# The camera follows the character
 	var camera := Camera2D.new()

@@ -61,8 +61,8 @@ Referring to `Documentation/Task List.md` (`Next: Combat basics` & `Next: Equipm
    `Combat.calculate_hit_chance`, `Combat.roll_hit`, and `Combat.resolve_attack` calculate hit chance from Acc vs. Eva and determine hit/miss and damage. `AttackAction.perform` executes the roll, dealing damage only on hits and continuing auto-attacks if a miss occurs.
 2. **Network Sync for Team Changes (`TEM-10` Attacking Neutral turns it Hostile):**
    `World` currently syncs HP, position, inventory, and ground items to clients via RPCs, but lacks a `_client_set_team` RPC. When an NPC turns hostile upon being attacked, clients will not know its team has changed unless a team sync RPC is added.
-3. **In-game Combat Log (`GSC-7`):**
-   `TurnLog` is currently an internal debugging tool for verifying engine turn rules. The upcoming in-game combat log (`GSC-7`) will need its own UI component and signal connection (e.g. `combat_event(text: String)`).
+3. **In-game Combat Log (`GSC-7`) - [Resolved]:**
+   Implemented `MessageLog` UI (`res://scenes/ui/message_log.tscn`) and connected it via `World.message_logged` and `World.log_message(text)`. `AttackAction.perform` logs hits, misses, damage, and defeat messages, synced across map peers via RPC.
 
 ---
 

@@ -14,12 +14,15 @@
 [ext_resource type="Script" uid="uid://xbeuxkx6dhy1" path="res://scripts/game/slots.gd" id="12_hq7ie"]
 [ext_resource type="Script" uid="uid://ynl2a40efklr" path="res://scripts/game/maps.gd" id="12_q06b2"]
 [ext_resource type="Script" uid="uid://cj88whl4o0mrh" path="res://scripts/game/session.gd" id="13_q06b2"]
+[ext_resource type="PackedScene" path="res://scenes/ui/message_log.tscn" id="14_log"]
 
 [node name="GameScene" type="Node2D" unique_id=777211476]
 script = ExtResource("1_ycayy")
 
 [node name="Maps" type="Node2D" parent="." unique_id=90021094]
 script = ExtResource("12_q06b2")
+
+[node name="MessageLog" parent="." instance=ExtResource("14_log")]
 
 [node name="InventoryWindow" parent="." unique_id=1648535458 instance=ExtResource("9_inv")]
 

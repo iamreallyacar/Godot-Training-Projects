@@ -94,6 +94,36 @@ func test_auto_attack_misses_and_continues() -> void:
 	assert_int(hostile.hp).is_equal(hp_before)
 
 
+# Attacks log hits and misses with character names and damage to the world message log
+func test_attack_logs_combat_events() -> void:
+	var player: Character = _add_character(Character.Team.PLAYER, Vector2i(5, 5), 1)
+	player.character_name = "Hero"
+	player.current_stats[Stats.ATK] = 10
+	var hostile: Character = _add_character(Character.Team.HOSTILE, Vector2i(6, 5))
+	hostile.character_name = "Goblin"
+	var logged_messages: Array[String] = []
+	_world.message_logged.connect(func(msg: String) -> void: logged_messages.append(msg))
+
+	# Successful hit logs attacker, target, and damage
+	AttackAction.new(hostile.entity_id).perform(_world, player)
+	assert_int(logged_messages.size()).is_equal(1)
+	assert_str(logged_messages[0]).is_equal("Hero hits Goblin for 10 damage")
+
+	# Missed attack logs miss
+	hostile.current_stats[Stats.EVA] = 100
+	AttackAction.new(hostile.entity_id).perform(_world, player)
+	assert_int(logged_messages.size()).is_equal(2)
+	assert_str(logged_messages[1]).is_equal("Hero misses Goblin")
+
+	# Defeating attack logs both the hit and defeat
+	hostile.current_stats[Stats.EVA] = 0
+	hostile.set_hp(1)
+	AttackAction.new(hostile.entity_id).perform(_world, player)
+	assert_int(logged_messages.size()).is_equal(4)
+	assert_str(logged_messages[2]).is_equal("Hero hits Goblin for 10 damage")
+	assert_str(logged_messages[3]).is_equal("Goblin was defeated")
+
+
 # An auto attack steps towards a target that is too far away, and keeps going
 func test_auto_attack_chases() -> void:
 	var player: Character = _add_character(Character.Team.PLAYER, Vector2i(5, 5), 1)

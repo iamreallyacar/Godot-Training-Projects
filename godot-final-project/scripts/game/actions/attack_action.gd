@@ -56,11 +56,18 @@ func perform(world: World, actor: Character) -> bool:
 	# Next to the target: attack it, which takes a turn. A single attack is finished after one swing,
 	# an auto attack once the target is defeated
 	if _is_adjacent(actor, target):
+		var attacker_name: String = actor.get_display_name()
+		var target_name: String = target.get_display_name()
 		if Combat.roll_hit(actor, target):
-			target.take_damage(Combat.calculate_damage(actor, target))
+			var damage: int = Combat.calculate_damage(actor, target)
+			target.take_damage(damage)
+			world.log_message("%s hits %s for %d damage" % [attacker_name, target_name, damage])
 			if target.is_defeated():
+				world.log_message("%s was defeated" % target_name)
 				world.defeat_character(target)
 				return true
+		else:
+			world.log_message("%s misses %s" % [attacker_name, target_name])
 		return not auto
 
 	# Too far away (auto attack only): take one step towards it. The target may have moved, so the path is found again every turn

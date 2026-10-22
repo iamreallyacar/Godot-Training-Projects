@@ -107,11 +107,7 @@ func _disconnect_character() -> void:
 
 # Returns the character's name, falling back to its species for unnamed NPCs
 func _get_display_name(target: Character) -> String:
-	if target.character_name != "":
-		return target.character_name
-	if target.species:
-		return target.species.display_name
-	return "Unknown"
+	return target.get_display_name()
 
 
 # Shows the shown character's energy and action, when the debug view is on and this computer knows them

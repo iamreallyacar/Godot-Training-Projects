@@ -104,6 +104,17 @@ func set_controller(new_controller: CharacterController) -> void:
 # Stats & Energy
 # ==============================================================================
 
+# Returns the character's display name, falling back to species, player slot, or NPC
+func get_display_name() -> String:
+	if not character_name.is_empty():
+		return character_name
+	if species and not species.display_name.is_empty():
+		return species.display_name
+	if is_player:
+		return "Player %d" % slot
+	return "NPC"
+
+
 # Returns a stat's value, or its default if species and class don't set it
 func get_stat(stat: String) -> int:
 	var value: float = current_stats.get(stat, Stats.DEFAULTS.get(stat, 0))

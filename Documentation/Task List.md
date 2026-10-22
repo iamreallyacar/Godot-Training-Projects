@@ -2,18 +2,17 @@
 
 ## Next: Combat basics
 
-1. Add a message log to the game screen showing hits, misses and damage (`GSC-7`)
-2. Attacking a Neutral turns it Hostile (`TEM-10`)
-3. A defeated player keeps all their items (`DTH-3`)
+1. Attacking a Neutral turns it Hostile (`TEM-10`)
+2. A defeated player keeps all their items (`DTH-3`)
 
 ## Next: Equipment
 
-6. Add Sword and Shield items (first part of `EQP-1`)
-7. Add main hand and off hand equipment slots to characters
-8. Main hand accepts only melee weapons (`EQP-6`)
-9. Off hand accepts melee weapons or a shield (`EQP-7`)
-10. Show equipment slots in the UI, based on species (`GSC-5`)
-11. Equipped weapons and shields affect combat
+1. Add Sword and Shield items (first part of `EQP-1`)
+2. Add main hand and off hand equipment slots to characters
+3. Main hand accepts only melee weapons (`EQP-6`)
+4. Off hand accepts melee weapons or a shield (`EQP-7`)
+5. Show equipment slots in the UI, based on species (`GSC-5`)
+6. Equipped weapons and shields affect combat
 
 # Design and Art
 
