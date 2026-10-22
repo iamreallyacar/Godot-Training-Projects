@@ -155,6 +155,20 @@ func test_neutral_can_be_targeted_by_player() -> void:
 	assert_bool(AttackAction.new(friendly.entity_id).is_valid(_world, player)).is_false()
 
 
+# Hostile NPCs cannot target neutrals; only the player side can (TEM-10)
+func test_neutral_cant_be_targeted_by_hostile() -> void:
+	var hostile: Character = _add_character(Character.Team.HOSTILE, Vector2i(5, 5))
+	var neutral: Character = _add_character(Character.Team.NEUTRAL, Vector2i(6, 5))
+	assert_bool(AttackAction.new(neutral.entity_id).is_valid(_world, hostile)).is_false()
+	assert_bool(AttackAction.new(neutral.entity_id, true).is_valid(_world, hostile)).is_false()
+
+
+# A character cannot target itself
+func test_self_cant_be_targeted() -> void:
+	var player: Character = _add_character(Character.Team.PLAYER, Vector2i(5, 5), 1)
+	assert_bool(AttackAction.new(player.entity_id).is_valid(_world, player)).is_false()
+
+
 # Attacking a neutral turns it hostile immediately and logs it, even when the attack hits
 func test_attacking_neutral_turns_it_hostile_on_hit() -> void:
 	# Add player and neutral characters
