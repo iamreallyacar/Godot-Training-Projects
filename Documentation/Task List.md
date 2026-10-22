@@ -7,6 +7,11 @@
 
 ## Long Term Plan
 
+1. Phase 1 – Finish equipment
+2. Phase 2 – Progression
+3. Phase 3 – Map variety and danger
+4. Phase 4 – Home settlement
+5. Phase 5 – Building and tools
 
 
 ## Graphics
