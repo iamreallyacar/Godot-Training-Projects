@@ -66,8 +66,8 @@ func _add_local_player_controls(character: Character) -> void:
 	controller.action_requested.connect(action_system.request_local_action, CONNECT_DEFERRED)
 	character.set_controller(controller)
 
-	# The inventory window shows this character's inventory
-	inventory_window.set_inventory(character.inventory)
+	# The inventory window shows this character's inventory and equipment
+	inventory_window.set_character(character)
 
 	# The health bar shows this character's HP
 	health_bar.set_character(character)

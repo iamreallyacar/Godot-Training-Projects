@@ -60,7 +60,7 @@
 ## HUD Elements
 
 - `GSC-3` Hotbar with 10 slots - [Medium]
-- `GSC-5` Equipment slots, which depend on [[Features/Characters#Species|species]] - [High]
+- `GSC-5` Equipment slots, which depend on [[Features/Characters#Species|species]] - [Implemented]
 - `GSC-6` Tooltip - [Medium]
 - `GSC-7` Message log - [Implemented]
 - `GSC-8` On-screen pause menu button as an alternative to Esc - [Medium]

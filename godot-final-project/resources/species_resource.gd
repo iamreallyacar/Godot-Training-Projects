@@ -17,10 +17,12 @@ class_name SpeciesResource
 	Stats.ATK + Stats.POTENTIAL_SUFFIX: 100,
 	Stats.DEF + Stats.POTENTIAL_SUFFIX: 100,
 }
-# How many pieces of armour each body part can wear
-@export var armor_slots: Dictionary = {
-	"head": 1,
-	"body": 1,
-	"legs": 1,
-	"feet": 1,
-}
+# The equipment slots this species has (hands, armor, etc.)
+@export var equipment_slots: Array[String] = [
+	"main_hand",
+	"off_hand",
+	"head",
+	"body",
+	"legs",
+	"feet",
+]

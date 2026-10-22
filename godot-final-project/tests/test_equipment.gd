@@ -1,6 +1,6 @@
 extends GdUnitTestSuite
 
-# Equipment slots: main hand and off hand slots on characters and equipment objects
+# Equipment slots: hands and armor slots on characters and equipment objects
 
 var _equipment: Equipment
 
@@ -19,6 +19,23 @@ func test_default_slots_empty() -> void:
 	assert_str(_equipment.get_slot_item(Equipment.SLOT_OFF_HAND)).is_empty()
 	assert_bool(_equipment.is_slot_empty(Equipment.SLOT_MAIN_HAND)).is_true()
 	assert_bool(_equipment.is_slot_empty(Equipment.SLOT_OFF_HAND)).is_true()
+
+
+# Setting up custom slots configures available slots and readable names
+func test_setup_slots_and_display_names() -> void:
+	_equipment.setup_slots([Equipment.SLOT_HEAD, Equipment.SLOT_BODY, Equipment.SLOT_FEET])
+	assert_bool(_equipment.has_slot(Equipment.SLOT_HEAD)).is_true()
+	assert_bool(_equipment.has_slot(Equipment.SLOT_BODY)).is_true()
+	assert_bool(_equipment.has_slot(Equipment.SLOT_FEET)).is_true()
+	assert_bool(_equipment.has_slot(Equipment.SLOT_MAIN_HAND)).is_false()
+
+	# Display names format cleanly for each slot
+	assert_str(Equipment.get_slot_display_name(Equipment.SLOT_MAIN_HAND)).is_equal("Main Hand")
+	assert_str(Equipment.get_slot_display_name(Equipment.SLOT_OFF_HAND)).is_equal("Off Hand")
+	assert_str(Equipment.get_slot_display_name(Equipment.SLOT_HEAD)).is_equal("Head")
+	assert_str(Equipment.get_slot_display_name(Equipment.SLOT_BODY)).is_equal("Body")
+	assert_str(Equipment.get_slot_display_name(Equipment.SLOT_LEGS)).is_equal("Legs")
+	assert_str(Equipment.get_slot_display_name(Equipment.SLOT_FEET)).is_equal("Feet")
 
 
 # Equipping and unequipping items updates the slot contents and emits changed
@@ -93,6 +110,24 @@ func test_off_hand_accepts_melee_weapons_or_shield() -> void:
 	assert_str(_equipment.get_slot_item(Equipment.SLOT_OFF_HAND)).is_equal("sword")
 
 
+# Armor slots accept only the matching armor type and reject weapons
+func test_armor_slot_validation() -> void:
+	_equipment.setup_slots([Equipment.SLOT_MAIN_HAND, Equipment.SLOT_HEAD])
+
+	# Head armor is accepted in the head slot
+	assert_bool(_equipment.can_equip(Equipment.SLOT_HEAD, "helmet")).is_true()
+	assert_bool(_equipment.equip(Equipment.SLOT_HEAD, "helmet")).is_true()
+	assert_str(_equipment.get_slot_item(Equipment.SLOT_HEAD)).is_equal("helmet")
+
+	# Weapon, shield, and wood are rejected in head slot
+	assert_bool(_equipment.can_equip(Equipment.SLOT_HEAD, "sword")).is_false()
+	assert_bool(_equipment.can_equip(Equipment.SLOT_HEAD, "shield")).is_false()
+	assert_bool(_equipment.can_equip(Equipment.SLOT_HEAD, "wood")).is_false()
+
+	# Head armor is rejected in weapon hands
+	assert_bool(_equipment.can_equip(Equipment.SLOT_MAIN_HAND, "helmet")).is_false()
+
+
 # Saving then loading gives back the equipped items
 func test_save_and_load() -> void:
 	_equipment.equip(Equipment.SLOT_MAIN_HAND, "sword")
@@ -127,7 +162,7 @@ func test_load_skips_bad_data() -> void:
 	assert_str(_equipment.get_slot_item(Equipment.SLOT_OFF_HAND)).is_equal("shield")
 
 
-# Character has equipment initialized, which saves and loads properly
+# Character has equipment initialized from species, which saves and loads properly
 func test_character_equipment_integration() -> void:
 	var tile_map: TileMapLayer = auto_free(TileMapLayer.new())
 	tile_map.tile_set = TileSet.new()
@@ -138,9 +173,12 @@ func test_character_equipment_integration() -> void:
 	assert_object(character.equipment).is_not_null()
 	assert_bool(character.equipment.has_slot(Equipment.SLOT_MAIN_HAND)).is_true()
 	assert_bool(character.equipment.has_slot(Equipment.SLOT_OFF_HAND)).is_true()
+	assert_bool(character.equipment.has_slot(Equipment.SLOT_HEAD)).is_true()
+	assert_bool(character.equipment.has_slot(Equipment.SLOT_BODY)).is_true()
 
-	# Equip gear on the character
+	# Equip weapons and armor on the character
 	assert_bool(character.equipment.equip(Equipment.SLOT_MAIN_HAND, "sword")).is_true()
+	assert_bool(character.equipment.equip(Equipment.SLOT_HEAD, "helmet")).is_true()
 	var saved_data: Dictionary = character.save()
 	assert_bool(saved_data.has("equipment")).is_true()
 
@@ -149,6 +187,7 @@ func test_character_equipment_integration() -> void:
 	loaded_character.tile_map = tile_map
 	loaded_character.load_data(saved_data)
 	assert_str(loaded_character.equipment.get_slot_item(Equipment.SLOT_MAIN_HAND)).is_equal("sword")
+	assert_str(loaded_character.equipment.get_slot_item(Equipment.SLOT_HEAD)).is_equal("helmet")
 	assert_str(loaded_character.equipment.get_slot_item(Equipment.SLOT_OFF_HAND)).is_empty()
 
 	# Loading older data without equipment leaves slots empty
@@ -159,3 +198,4 @@ func test_character_equipment_integration() -> void:
 	older_character.load_data(older_data)
 	assert_str(older_character.equipment.get_slot_item(Equipment.SLOT_MAIN_HAND)).is_empty()
 	assert_str(older_character.equipment.get_slot_item(Equipment.SLOT_OFF_HAND)).is_empty()
+	assert_str(older_character.equipment.get_slot_item(Equipment.SLOT_HEAD)).is_empty()

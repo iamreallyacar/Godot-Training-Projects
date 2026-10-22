@@ -2,8 +2,7 @@
 
 ## Current Tasks
 
-1. Show equipment slots in the UI, based on species (`GSC-5`)
-2. Equipped weapons and shields affect combat
+1. Equipped weapons and shields affect combat
 
 ## Long Term Plan
 

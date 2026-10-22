@@ -41,6 +41,24 @@ theme_override_constants/margin_bottom = 12
 layout_mode = 2
 theme_override_constants/separation = 8
 
+[node name="EquipmentSection" type="VBoxContainer" parent="Window/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="EquipmentTitleLabel" type="Label" parent="Window/MarginContainer/VBoxContainer/EquipmentSection"]
+layout_mode = 2
+text = "Equipment"
+horizontal_alignment = 1
+
+[node name="EquipmentGrid" type="HBoxContainer" parent="Window/MarginContainer/VBoxContainer/EquipmentSection"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="HSeparator" type="HSeparator" parent="Window/MarginContainer/VBoxContainer"]
+layout_mode = 2
+
 [node name="TitleLabel" type="Label" parent="Window/MarginContainer/VBoxContainer"]
 layout_mode = 2
 text = "Inventory"

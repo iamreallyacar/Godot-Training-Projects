@@ -25,7 +25,10 @@ const KIND: String = "character"
 # How long the step animation takes, in seconds
 const STEP_ANIMATION_TIME: float = 0.1
 
-@export var species: SpeciesResource
+@export var species: SpeciesResource:
+	set(value):
+		species = value
+		_update_equipment_slots()
 @export var character_class: ClassResource
 @export var team: Team = Team.NEUTRAL
 
@@ -77,6 +80,12 @@ func _ready() -> void:
 	else:
 		hp = mini(hp, get_max_hp())
 	super()
+
+
+# Updates equipment slots based on the character's species
+func _update_equipment_slots() -> void:
+	if equipment and species and not species.equipment_slots.is_empty():
+		equipment.setup_slots(species.equipment_slots)
 
 
 # Works out the character's stats from its species and class. Anything that changes stats (equipment, status effects,

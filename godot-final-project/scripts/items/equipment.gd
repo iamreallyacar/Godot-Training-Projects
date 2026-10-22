@@ -1,46 +1,89 @@
 extends RefCounted
 class_name Equipment
 
-# Equipment slots for a character: main hand and off hand (EQP-6, EQP-7)
+# Equipment slots for a character: hands and armor based on species (GSC-5, EQP-6, EQP-7)
 
 # Emitted whenever an equipment slot changes
 signal changed
 
-# Slot names for the hands
+# Slot names for hands and armor
 const SLOT_MAIN_HAND: String = "main_hand"
 const SLOT_OFF_HAND: String = "off_hand"
+const SLOT_HEAD: String = "head"
+const SLOT_BODY: String = "body"
+const SLOT_LEGS: String = "legs"
+const SLOT_FEET: String = "feet"
 
-# The recognized hand equipment slots
-const SLOTS: Array[String] = [
+# Default equipment slots when no custom slots are specified
+const DEFAULT_SLOTS: Array[String] = [
 	SLOT_MAIN_HAND,
 	SLOT_OFF_HAND,
 ]
+
+# Alias for backwards compatibility
+const SLOTS: Array[String] = DEFAULT_SLOTS
+
+# Currently available equipment slots on this instance
+var _available_slots: Array[String] = []
 
 # Currently equipped items by slot name, holding item ids
 var _slots: Dictionary[String, String] = {}
 
 
-# Initializes main hand and off hand slots to empty
-func _init() -> void:
-	for slot_name: String in SLOTS:
-		_slots[slot_name] = ""
+# Initializes equipment slots to default hands or given slot list
+func _init(initial_slots: Array[String] = []) -> void:
+	var slots_to_use: Array[String] = initial_slots if not initial_slots.is_empty() else DEFAULT_SLOTS
+	setup_slots(slots_to_use)
+
+
+# Configures the active equipment slots on this instance
+func setup_slots(new_slots: Array[String]) -> void:
+	_available_slots = new_slots.duplicate()
+	for slot_name: String in _available_slots:
+		if not _slots.has(slot_name):
+			_slots[slot_name] = ""
+
+	# Remove entries for slots that are no longer available
+	for slot_name: String in _slots.keys():
+		if not _available_slots.has(slot_name):
+			_slots.erase(slot_name)
+	changed.emit()
+
+
+# Returns a readable display name for a slot
+static func get_slot_display_name(slot: String) -> String:
+	match slot:
+		SLOT_MAIN_HAND:
+			return "Main Hand"
+		SLOT_OFF_HAND:
+			return "Off Hand"
+		SLOT_HEAD:
+			return "Head"
+		SLOT_BODY:
+			return "Body"
+		SLOT_LEGS:
+			return "Legs"
+		SLOT_FEET:
+			return "Feet"
+		_:
+			return slot.capitalize()
 
 
 # Returns a copy of the available equipment slots
 func get_slots() -> Array[String]:
-	return SLOTS.duplicate()
+	return _available_slots.duplicate()
 
 
-# Returns true if the slot is a recognized equipment slot
+# Returns true if the slot is an available equipment slot on this instance
 func has_slot(slot: String) -> bool:
-	return SLOTS.has(slot)
+	return _available_slots.has(slot)
 
 
 # Returns the item id in a slot, or "" if empty or not a slot
 func get_slot_item(slot: String) -> String:
 	if not has_slot(slot):
 		return ""
-	return _slots[slot]
+	return _slots.get(slot, "")
 
 
 # Returns true if a slot is empty, or false if occupied or invalid
@@ -65,6 +108,23 @@ func can_equip(slot: String, item_id: String) -> bool:
 	# Off hand accepts melee weapons or a shield (EQP-7)
 	if slot == SLOT_OFF_HAND and not (item.is_melee_weapon() or item.is_shield()):
 		return false
+
+	# Head slot accepts only head armor
+	if slot == SLOT_HEAD and item.equipment_type != ItemResource.EquipmentType.HEAD:
+		return false
+
+	# Body slot accepts only body armor
+	if slot == SLOT_BODY and item.equipment_type != ItemResource.EquipmentType.BODY:
+		return false
+
+	# Legs slot accepts only legs armor
+	if slot == SLOT_LEGS and item.equipment_type != ItemResource.EquipmentType.LEGS:
+		return false
+
+	# Feet slot accepts only feet armor
+	if slot == SLOT_FEET and item.equipment_type != ItemResource.EquipmentType.FEET:
+		return false
+
 	return true
 
 
@@ -94,8 +154,8 @@ func unequip(slot: String) -> String:
 # Returns the equipped slots for save files and network messages
 func save() -> Dictionary:
 	var data: Dictionary = {}
-	for slot_name: String in SLOTS:
-		var item_id: String = _slots[slot_name]
+	for slot_name: String in _available_slots:
+		var item_id: String = _slots.get(slot_name, "")
 		if not item_id.is_empty():
 			data[slot_name] = item_id
 	return data
@@ -104,7 +164,7 @@ func save() -> Dictionary:
 # Restores equipped slots from saved data
 func load_data(data: Dictionary) -> void:
 	# Clear every slot first
-	for slot_name: String in SLOTS:
+	for slot_name: String in _available_slots:
 		_slots[slot_name] = ""
 
 	# Fill saved slots, reporting and skipping bad or unknown ones
