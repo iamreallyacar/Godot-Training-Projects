@@ -57,6 +57,10 @@ func can_equip(slot: String, item_id: String) -> bool:
 	var item: ItemResource = GameData.get_item(item_id)
 	if item == null:
 		return false
+
+	# Main hand accepts only melee weapons (EQP-6)
+	if slot == SLOT_MAIN_HAND and not item.is_melee_weapon():
+		return false
 	return true
 
 
@@ -107,7 +111,7 @@ func load_data(data: Dictionary) -> void:
 			continue
 
 		var item_id: String = SaveReader.read_string(data, slot_name, "", "Equipment")
-		if item_id.is_empty() or GameData.get_item(item_id) == null:
+		if item_id.is_empty() or not can_equip(slot_name, item_id):
 			push_warning("[Save] Equipment: skipped bad item %s in slot %s" % [item_id, slot_name])
 			continue
 
