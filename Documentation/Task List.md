@@ -2,11 +2,10 @@
 
 ## Current Tasks
 
-1. Add main hand and off hand equipment slots to characters
-2. Main hand accepts only melee weapons (`EQP-6`)
-3. Off hand accepts melee weapons or a shield (`EQP-7`)
-4. Show equipment slots in the UI, based on species (`GSC-5`)
-5. Equipped weapons and shields affect combat
+1. Main hand accepts only melee weapons (`EQP-6`)
+2. Off hand accepts melee weapons or a shield (`EQP-7`)
+3. Show equipment slots in the UI, based on species (`GSC-5`)
+4. Equipped weapons and shields affect combat
 
 ## Long Term Plan
 
@@ -37,3 +36,4 @@
 1. Shorten AGENTS.md
 2. Modify AGENTS.md to reduce verbosity
 3. Modify Gemini to reduce verbosity
+4. Features folder has too many files, considering dividing into subfolders

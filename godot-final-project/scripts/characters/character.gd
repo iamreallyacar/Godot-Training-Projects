@@ -49,6 +49,8 @@ var hp: int = -1
 
 # Items this character carries
 var inventory: Inventory = Inventory.new()
+# Equipment this character wears
+var equipment: Equipment = Equipment.new()
 
 # The edge of a map this character enters on next: the side it came from on the world map,
 # or the edge it left by. Zero means the centre
@@ -298,6 +300,7 @@ func save() -> Dictionary:
 		"entry_side_x": entry_side.x,
 		"entry_side_y": entry_side.y,
 		"inventory": inventory.save(),
+		"equipment": equipment.save(),
 	})
 	return data
 
@@ -341,3 +344,6 @@ func load_data(data: Dictionary) -> void:
 
 	# What it carries
 	inventory.load_data(SaveReader.read_array(data, "inventory", "Character"))
+
+	# What it wears
+	equipment.load_data(SaveReader.read_dict(data, "equipment", "Character"))

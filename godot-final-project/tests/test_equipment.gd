@@ -1,0 +1,117 @@
+extends GdUnitTestSuite
+
+# Equipment slots: main hand and off hand slots on characters and equipment objects
+
+var _equipment: Equipment
+
+
+# A fresh Equipment instance before each test
+func before_test() -> void:
+	_equipment = Equipment.new()
+
+
+# New equipment starts with main hand and off hand slots, both empty
+func test_default_slots_empty() -> void:
+	assert_bool(_equipment.has_slot(Equipment.SLOT_MAIN_HAND)).is_true()
+	assert_bool(_equipment.has_slot(Equipment.SLOT_OFF_HAND)).is_true()
+	assert_bool(_equipment.has_slot("head")).is_false()
+	assert_str(_equipment.get_slot_item(Equipment.SLOT_MAIN_HAND)).is_empty()
+	assert_str(_equipment.get_slot_item(Equipment.SLOT_OFF_HAND)).is_empty()
+	assert_bool(_equipment.is_slot_empty(Equipment.SLOT_MAIN_HAND)).is_true()
+	assert_bool(_equipment.is_slot_empty(Equipment.SLOT_OFF_HAND)).is_true()
+
+
+# Equipping and unequipping items updates the slot contents and emits changed
+func test_equip_and_unequip() -> void:
+	var changed_count: Array[int] = [0]
+	_equipment.changed.connect(func() -> void: changed_count[0] += 1)
+
+	# Equip a sword into main hand
+	assert_bool(_equipment.equip(Equipment.SLOT_MAIN_HAND, "sword")).is_true()
+	assert_str(_equipment.get_slot_item(Equipment.SLOT_MAIN_HAND)).is_equal("sword")
+	assert_bool(_equipment.is_slot_empty(Equipment.SLOT_MAIN_HAND)).is_false()
+	assert_int(changed_count[0]).is_equal(1)
+
+	# Equip a shield into off hand
+	assert_bool(_equipment.equip(Equipment.SLOT_OFF_HAND, "shield")).is_true()
+	assert_str(_equipment.get_slot_item(Equipment.SLOT_OFF_HAND)).is_equal("shield")
+	assert_bool(_equipment.is_slot_empty(Equipment.SLOT_OFF_HAND)).is_false()
+	assert_int(changed_count[0]).is_equal(2)
+
+	# Unequipping main hand clears the slot and returns the item id
+	assert_str(_equipment.unequip(Equipment.SLOT_MAIN_HAND)).is_equal("sword")
+	assert_str(_equipment.get_slot_item(Equipment.SLOT_MAIN_HAND)).is_empty()
+	assert_bool(_equipment.is_slot_empty(Equipment.SLOT_MAIN_HAND)).is_true()
+	assert_int(changed_count[0]).is_equal(3)
+
+	# Unequipping an already empty slot returns empty string
+	assert_str(_equipment.unequip(Equipment.SLOT_MAIN_HAND)).is_empty()
+	assert_int(changed_count[0]).is_equal(3)
+
+
+# Invalid slot names, empty items, or unknown item IDs cannot be equipped
+func test_invalid_equip_rejected() -> void:
+	assert_bool(_equipment.equip("invalid_slot", "sword")).is_false()
+	assert_bool(_equipment.equip(Equipment.SLOT_MAIN_HAND, "")).is_false()
+	assert_bool(_equipment.equip(Equipment.SLOT_MAIN_HAND, "non_existent_item_id")).is_false()
+	assert_str(_equipment.unequip("invalid_slot")).is_empty()
+
+
+# Saving then loading gives back the equipped items
+func test_save_and_load() -> void:
+	_equipment.equip(Equipment.SLOT_MAIN_HAND, "sword")
+	_equipment.equip(Equipment.SLOT_OFF_HAND, "shield")
+	var saved: Dictionary = _equipment.save()
+	assert_str(saved.get(Equipment.SLOT_MAIN_HAND, "")).is_equal("sword")
+	assert_str(saved.get(Equipment.SLOT_OFF_HAND, "")).is_equal("shield")
+
+	# Load into fresh equipment
+	var loaded: Equipment = Equipment.new()
+	loaded.load_data(saved)
+	assert_str(loaded.get_slot_item(Equipment.SLOT_MAIN_HAND)).is_equal("sword")
+	assert_str(loaded.get_slot_item(Equipment.SLOT_OFF_HAND)).is_equal("shield")
+
+
+# Bad or unknown saved slots are skipped when loading
+func test_load_skips_bad_data() -> void:
+	_equipment.load_data({
+		"invalid_slot": "sword",
+		Equipment.SLOT_MAIN_HAND: "sword",
+		Equipment.SLOT_OFF_HAND: "non_existent_item",
+	})
+	assert_str(_equipment.get_slot_item(Equipment.SLOT_MAIN_HAND)).is_equal("sword")
+	assert_str(_equipment.get_slot_item(Equipment.SLOT_OFF_HAND)).is_empty()
+
+
+# Character has equipment initialized, which saves and loads properly
+func test_character_equipment_integration() -> void:
+	var tile_map: TileMapLayer = auto_free(TileMapLayer.new())
+	tile_map.tile_set = TileSet.new()
+	var character: Character = auto_free(Character.new())
+	character.tile_map = tile_map
+	character.species = GameData.get_species("placeholder")
+	character.character_class = GameData.get_class_resource("placeholder")
+	assert_object(character.equipment).is_not_null()
+	assert_bool(character.equipment.has_slot(Equipment.SLOT_MAIN_HAND)).is_true()
+	assert_bool(character.equipment.has_slot(Equipment.SLOT_OFF_HAND)).is_true()
+
+	# Equip gear on the character
+	assert_bool(character.equipment.equip(Equipment.SLOT_MAIN_HAND, "sword")).is_true()
+	var saved_data: Dictionary = character.save()
+	assert_bool(saved_data.has("equipment")).is_true()
+
+	# Load into a second character
+	var loaded_character: Character = auto_free(Character.new())
+	loaded_character.tile_map = tile_map
+	loaded_character.load_data(saved_data)
+	assert_str(loaded_character.equipment.get_slot_item(Equipment.SLOT_MAIN_HAND)).is_equal("sword")
+	assert_str(loaded_character.equipment.get_slot_item(Equipment.SLOT_OFF_HAND)).is_empty()
+
+	# Loading older data without equipment leaves slots empty
+	var older_data: Dictionary = saved_data.duplicate()
+	older_data.erase("equipment")
+	var older_character: Character = auto_free(Character.new())
+	older_character.tile_map = tile_map
+	older_character.load_data(older_data)
+	assert_str(older_character.equipment.get_slot_item(Equipment.SLOT_MAIN_HAND)).is_empty()
+	assert_str(older_character.equipment.get_slot_item(Equipment.SLOT_OFF_HAND)).is_empty()
