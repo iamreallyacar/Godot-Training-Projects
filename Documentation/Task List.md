@@ -1,9 +1,5 @@
 # Code
 
-## Next: Combat basics
-
-1. A defeated player keeps all their items (`DTH-3`)
-
 ## Next: Equipment
 
 1. Add Sword and Shield items (first part of `EQP-1`)

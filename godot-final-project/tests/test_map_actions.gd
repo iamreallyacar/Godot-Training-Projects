@@ -233,6 +233,28 @@ func test_npc_defeats_player_does_not_despawn_acting_npc_immediately() -> void:
 	assert_bool(npc.is_queued_for_deletion()).is_false()
 
 
+# A defeated player keeps all their items when waking up at home (DTH-3)
+func test_defeated_player_keeps_items() -> void:
+	# Set up Maps with home settlement and a player holding items
+	var maps: Maps = auto_free(Maps.new())
+	add_child(maps)
+	var world: World = maps.load_map(Maps.HOME_MAP_ID)
+	var player: Character = maps.spawn_player({"slot": 1, "kind": Character.KIND, "team": Character.Team.PLAYER, "grid_x": 5, "grid_y": 5})
+	player.inventory.add_item("wood", 10)
+	player.inventory.add_item("sword", 1)
+	var npc: Character = world.spawn_entity({"kind": Character.KIND, "team": Character.Team.HOSTILE, "grid_x": 6, "grid_y": 5}) as Character
+
+	# NPC attacks and defeats the player
+	player.set_hp(1)
+	AttackAction.new(player.entity_id).perform(world, npc)
+
+	# The player respawned at home and kept all items (DTH-3)
+	var respawned_player: Character = maps.get_player(1)
+	assert_object(respawned_player).is_not_null()
+	assert_int(respawned_player.inventory.count_item("wood")).is_equal(10)
+	assert_int(respawned_player.inventory.count_item("sword")).is_equal(1)
+
+
 # Dropping then picking up moves the items to the ground and back
 func test_drop_then_pick_up() -> void:
 	var player: Character = _add_character(Character.Team.PLAYER, Vector2i(5, 5), 1)
