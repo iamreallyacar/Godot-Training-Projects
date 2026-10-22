@@ -2,12 +2,11 @@
 
 ## Next: Equipment
 
-1. Add Sword and Shield items (first part of `EQP-1`)
-2. Add main hand and off hand equipment slots to characters
-3. Main hand accepts only melee weapons (`EQP-6`)
-4. Off hand accepts melee weapons or a shield (`EQP-7`)
-5. Show equipment slots in the UI, based on species (`GSC-5`)
-6. Equipped weapons and shields affect combat
+1. Add main hand and off hand equipment slots to characters
+2. Main hand accepts only melee weapons (`EQP-6`)
+3. Off hand accepts melee weapons or a shield (`EQP-7`)
+4. Show equipment slots in the UI, based on species (`GSC-5`)
+5. Equipped weapons and shields affect combat
 
 # Design and Art
 

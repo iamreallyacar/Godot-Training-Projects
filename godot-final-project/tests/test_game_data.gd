@@ -27,3 +27,44 @@ func test_inventory_stacks_by_id() -> void:
 	assert_int(inventory.count_item("wood")).is_equal(10)
 	assert_str(inventory.get_slot_item(0)).is_equal("wood")
 	assert_int(inventory.get_slot_count(0)).is_equal(10)
+
+
+# Sword and shield equipment items are loaded and have correct equipment types
+func test_equipment_items_defined() -> void:
+	# Sword item checks
+	var sword: ItemResource = GameData.get_item("sword")
+	assert_object(sword).is_not_null()
+	assert_str(sword.display_name).is_equal("Sword")
+	assert_int(sword.max_stack).is_equal(1)
+	assert_bool(sword.is_equipment()).is_true()
+	assert_bool(sword.is_melee_weapon()).is_true()
+	assert_bool(sword.is_shield()).is_false()
+
+	# Shield item checks
+	var shield: ItemResource = GameData.get_item("shield")
+	assert_object(shield).is_not_null()
+	assert_str(shield.display_name).is_equal("Shield")
+	assert_int(shield.max_stack).is_equal(1)
+	assert_bool(shield.is_equipment()).is_true()
+	assert_bool(shield.is_melee_weapon()).is_false()
+	assert_bool(shield.is_shield()).is_true()
+
+	# Non-equipment item checks
+	var wood: ItemResource = GameData.get_item("wood")
+	assert_object(wood).is_not_null()
+	assert_bool(wood.is_equipment()).is_false()
+	assert_bool(wood.is_melee_weapon()).is_false()
+	assert_bool(wood.is_shield()).is_false()
+
+
+# Equipment items with max_stack of 1 do not stack together in inventory slots
+func test_equipment_items_in_inventory() -> void:
+	var inventory: Inventory = Inventory.new()
+	assert_int(inventory.add_item("sword", 1)).is_equal(0)
+	assert_int(inventory.add_item("shield", 1)).is_equal(0)
+	assert_int(inventory.count_item("sword")).is_equal(1)
+	assert_int(inventory.count_item("shield")).is_equal(1)
+	assert_str(inventory.get_slot_item(0)).is_equal("sword")
+	assert_int(inventory.get_slot_count(0)).is_equal(1)
+	assert_str(inventory.get_slot_item(1)).is_equal("shield")
+	assert_int(inventory.get_slot_count(1)).is_equal(1)
