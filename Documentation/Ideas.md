@@ -34,3 +34,49 @@ Ideas, undecided items and future possibilities. Not features yet: once the user
 # Combat
 
 - After a right-click target is defeated, auto combat carries on with the next enemy using the targeting preference (see `ACB-3`), instead of stopping
+
+# UI
+
+- Info Hub:
+	- Top Center
+	- Level - Name (Gender, Age)
+	- HP/Max HP, SP/Max SP
+
+- Inventory:
+	- Bottom Right
+- Equipment Slots:
+	- Bottom Right
+- HUD
+	- Bottom Center
+
+- Spell + Mystical Arts List:
+	- Top Right
+
+- Pause Menu
+- Character Sheet
+	- Attributes
+	- Skills
+	- Spells
+	- Mystical Arts
+	- Etc...
+
+# Advanced Features
+
+- Storage nesting in inventory for extra slots
+- Using production stations in inventory
+- Using bed in inventory
+
+# More advanced teaming 
+
+- Player Team 1
+- Player Team 2
+- Player Team 3
+- Player Team 4
+- Default Friendly NPC
+- Default Neutral NPC
+- Default Hostile NPC
+
+- Player team attacking each other will set each other to hostile to each other
+
+# Species Ideas
+
