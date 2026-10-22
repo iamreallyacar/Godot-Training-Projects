@@ -57,8 +57,8 @@ Conducted on 2026-10-21 following the Phase 0–6 refactor, and updated on 2026-
 ### C. Preparation for Upcoming Roadmap Tasks
 Referring to `Documentation/Task List.md` (`Next: Combat basics` & `Next: Equipment`):
 
-1. **Combat Result Structure (`HIT-1` Acc vs. Eva):**
-   `Combat.calculate_damage` currently only returns an `int` for damage. When adding accuracy, evasion, and hit/miss mechanics, returning a structured result (or dictionary/refcounted object with `hit: bool`, `damage: int`, `is_crit: bool`) will prevent `AttackAction.perform` from needing duplicated roll logic.
+1. **Combat Result Structure (`HIT-1` Acc vs. Eva) - [Resolved]:**
+   `Combat.calculate_hit_chance`, `Combat.roll_hit`, and `Combat.resolve_attack` calculate hit chance from Acc vs. Eva and determine hit/miss and damage. `AttackAction.perform` executes the roll, dealing damage only on hits and continuing auto-attacks if a miss occurs.
 2. **Network Sync for Team Changes (`TEM-10` Attacking Neutral turns it Hostile):**
    `World` currently syncs HP, position, inventory, and ground items to clients via RPCs, but lacks a `_client_set_team` RPC. When an NPC turns hostile upon being attacked, clients will not know its team has changed unless a team sync RPC is added.
 3. **In-game Combat Log (`GSC-7`):**

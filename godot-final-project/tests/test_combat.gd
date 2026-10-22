@@ -1,0 +1,93 @@
+extends GdUnitTestSuite
+
+# Physical attacks roll Acc against Eva and can miss (HIT-1)
+
+
+# Baseline characters with default Acc (100) and Eva (0) have a 100% hit chance
+func test_default_stats_hit_chance_is_100() -> void:
+	var attacker: Character = auto_free(Character.new())
+	var defender: Character = auto_free(Character.new())
+	attacker.recalculate_stats()
+	defender.recalculate_stats()
+	assert_int(Combat.calculate_hit_chance(attacker, defender)).is_equal(100)
+
+
+# Defender Eva reduces hit chance by the Eva amount
+func test_eva_reduces_hit_chance() -> void:
+	var attacker: Character = auto_free(Character.new())
+	var defender: Character = auto_free(Character.new())
+	attacker.recalculate_stats()
+	defender.recalculate_stats()
+	defender.current_stats[Stats.EVA] = 25
+	assert_int(Combat.calculate_hit_chance(attacker, defender)).is_equal(75)
+
+
+# Hit chance never drops below MIN_HIT_CHANCE (0%) even with high defender Eva
+func test_hit_chance_clamped_to_minimum() -> void:
+	var attacker: Character = auto_free(Character.new())
+	var defender: Character = auto_free(Character.new())
+	attacker.recalculate_stats()
+	defender.recalculate_stats()
+	defender.current_stats[Stats.EVA] = 150
+	assert_int(Combat.calculate_hit_chance(attacker, defender)).is_equal(0)
+
+
+# Hit chance never exceeds MAX_HIT_CHANCE (100%) even with high attacker Acc
+func test_hit_chance_clamped_to_maximum() -> void:
+	var attacker: Character = auto_free(Character.new())
+	var defender: Character = auto_free(Character.new())
+	attacker.recalculate_stats()
+	defender.recalculate_stats()
+	attacker.current_stats[Stats.ACC] = 150
+	assert_int(Combat.calculate_hit_chance(attacker, defender)).is_equal(100)
+
+
+# Roll at or below hit chance succeeds; roll above hit chance fails
+func test_roll_hit_with_explicit_roll() -> void:
+	var attacker: Character = auto_free(Character.new())
+	var defender: Character = auto_free(Character.new())
+	attacker.recalculate_stats()
+	defender.recalculate_stats()
+	defender.current_stats[Stats.EVA] = 20
+	# Hit chance is 80%
+	assert_bool(Combat.roll_hit(attacker, defender, 80)).is_true()
+	assert_bool(Combat.roll_hit(attacker, defender, 81)).is_false()
+
+
+# With 100% hit chance, random roll is guaranteed to hit
+func test_100_percent_hit_chance_always_hits() -> void:
+	var attacker: Character = auto_free(Character.new())
+	var defender: Character = auto_free(Character.new())
+	attacker.recalculate_stats()
+	defender.recalculate_stats()
+	# Random roll without specifying explicit roll
+	assert_bool(Combat.roll_hit(attacker, defender)).is_true()
+
+
+# With 0% hit chance, random roll is guaranteed to miss
+func test_0_percent_hit_chance_always_misses() -> void:
+	var attacker: Character = auto_free(Character.new())
+	var defender: Character = auto_free(Character.new())
+	attacker.recalculate_stats()
+	defender.recalculate_stats()
+	defender.current_stats[Stats.EVA] = 100
+	# Random roll without specifying explicit roll
+	assert_bool(Combat.roll_hit(attacker, defender)).is_false()
+
+
+# Resolving an attack returns hit status and calculated damage on hit, 0 damage on miss
+func test_resolve_attack_hit_and_miss() -> void:
+	var attacker: Character = auto_free(Character.new())
+	var defender: Character = auto_free(Character.new())
+	attacker.recalculate_stats()
+	defender.recalculate_stats()
+	attacker.current_stats[Stats.ATK] = 15
+	defender.current_stats[Stats.DEF] = 5
+	# On hit (explicit roll 50 <= 100)
+	var hit_result: Dictionary = Combat.resolve_attack(attacker, defender, 50)
+	assert_bool(hit_result["hit"]).is_true()
+	assert_int(hit_result["damage"]).is_equal(10)
+	# On miss (explicit roll 101 > 100)
+	var miss_result: Dictionary = Combat.resolve_attack(attacker, defender, 101)
+	assert_bool(miss_result["hit"]).is_false()
+	assert_int(miss_result["damage"]).is_equal(0)

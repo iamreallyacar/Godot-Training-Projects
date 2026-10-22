@@ -46,8 +46,8 @@
 - Code
 - Test
 - Repeat code and test until the task is complete
-- Acquire verification and permission from user
-- Just notify the user when it is a good time to commit
+- Acquire verification from user that the task is completed
+- Notify the user when the task is completed and acquire verification from the user before removing from the task list and committing
 - Move on to the next task
 
 ### Code Documentation

@@ -22,7 +22,7 @@ Combat is automatic: once a target is chosen, the character fights on its own us
 
 Magic users get no weapon or wielding style bonuses to damage; never missing balances that.
 
-- `HIT-1` Physical attacks, melee and ranged, can miss: Acc against Eva (see `STA-5`, `STA-6`) - [High]
+- `HIT-1` Physical attacks, melee and ranged, can miss: Acc against Eva (see `STA-5`, `STA-6`) - [Implemented]
 - `HIT-2` Spells and mystical arts never miss: Acc and Eva do not apply to them - [Medium]
 - `HIT-3` Res is the only defence against spells and mystical arts (see `STA-8`) - [Medium]
 

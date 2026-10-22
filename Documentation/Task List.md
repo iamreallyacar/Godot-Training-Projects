@@ -2,11 +2,9 @@
 
 ## Next: Combat basics
 
-1. Add Acc and Eva stats to characters (`STA-5`, `STA-6`)
-2. Physical attacks roll Acc against Eva and can miss (`HIT-1`)
-3. Add a message log to the game screen showing hits, misses and damage (`GSC-7`)
-4. Attacking a Neutral turns it Hostile (`TEM-10`)
-5. A defeated player keeps all their items (`DTH-3`)
+1. Add a message log to the game screen showing hits, misses and damage (`GSC-7`)
+2. Attacking a Neutral turns it Hostile (`TEM-10`)
+3. A defeated player keeps all their items (`DTH-3`)
 
 ## Next: Equipment
 

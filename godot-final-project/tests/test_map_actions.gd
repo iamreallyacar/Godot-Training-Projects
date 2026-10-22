@@ -73,6 +73,27 @@ func test_single_attack_hits_once() -> void:
 	assert_int(hostile.hp).is_less(hp_before)
 
 
+# A single attack that misses deals no damage and finishes
+func test_single_attack_misses() -> void:
+	var player: Character = _add_character(Character.Team.PLAYER, Vector2i(5, 5), 1)
+	var hostile: Character = _add_character(Character.Team.HOSTILE, Vector2i(6, 5))
+	hostile.current_stats[Stats.EVA] = 100
+	var hp_before: int = hostile.hp
+	assert_bool(AttackAction.new(hostile.entity_id).perform(_world, player)).is_true()
+	assert_int(hostile.hp).is_equal(hp_before)
+
+
+# An auto attack that misses deals no damage and continues the attack
+func test_auto_attack_misses_and_continues() -> void:
+	var player: Character = _add_character(Character.Team.PLAYER, Vector2i(5, 5), 1)
+	var hostile: Character = _add_character(Character.Team.HOSTILE, Vector2i(6, 5))
+	hostile.current_stats[Stats.EVA] = 100
+	var hp_before: int = hostile.hp
+	var attack: AttackAction = AttackAction.new(hostile.entity_id, true)
+	assert_bool(attack.perform(_world, player)).is_false()
+	assert_int(hostile.hp).is_equal(hp_before)
+
+
 # An auto attack steps towards a target that is too far away, and keeps going
 func test_auto_attack_chases() -> void:
 	var player: Character = _add_character(Character.Team.PLAYER, Vector2i(5, 5), 1)

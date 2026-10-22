@@ -53,13 +53,14 @@ func get_step_cost(world: World, actor: Character) -> int:
 func perform(world: World, actor: Character) -> bool:
 	var target: Character = _get_target(world)
 
-	# Next to the target: hit it, which takes a turn. A single attack is finished after one hit,
+	# Next to the target: attack it, which takes a turn. A single attack is finished after one swing,
 	# an auto attack once the target is defeated
 	if _is_adjacent(actor, target):
-		target.take_damage(Combat.calculate_damage(actor, target))
-		if target.is_defeated():
-			world.defeat_character(target)
-			return true
+		if Combat.roll_hit(actor, target):
+			target.take_damage(Combat.calculate_damage(actor, target))
+			if target.is_defeated():
+				world.defeat_character(target)
+				return true
 		return not auto
 
 	# Too far away (auto attack only): take one step towards it. The target may have moved, so the path is found again every turn
