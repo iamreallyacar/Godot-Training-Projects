@@ -74,8 +74,8 @@ The info hub shows information about whatever the mouse is over. For now that is
 - `GSC-14` An info hub at the top centre of the screen - [Implemented]
 - `GSC-15` The info hub shows the name, team and HP of the character under the mouse - [Implemented]
 - `GSC-16` The info hub only follows the mouse, and hides when the mouse is over nothing - [Implemented]
-- `GSC-17` When several characters share the hovered tile, the info hub shows the most important one: enemy first, then Neutral, then Friendly or Player - [Medium]
-- `GSC-18` When several characters share the hovered tile, the info hub notes how many others there are (e.g. "+2 more") - [Medium]
+- `GSC-17` When several characters share the hovered tile, the info hub shows the most important one: enemy first, then Neutral, then Friendly or Player - [Implemented]
+- `GSC-18` When several characters share the hovered tile, the info hub notes how many others there are (e.g. "+2 more") - [Implemented]
 - `GSC-19` The scroll wheel cycles through the characters on the hovered tile in the info hub - [Low]
 
 ## Inventory Window

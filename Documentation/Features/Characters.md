@@ -24,7 +24,7 @@ NPCs away from the player grow on their own, see `WRK-2` to `WRK-5` in [[Feature
 - `TEM-2` Hostiles are enemies of Players and Friendlies; Neutrals are nobody's enemy - [Implemented]
 - `TEM-3` A character can't share a tile with an enemy, and Hostiles can't share tiles with each other - [Implemented]
 - `TEM-4` Player and Friendly characters can share a tile, so players walk through characters in their base without bumping, party members don't block corridors, and multiplayer runs smoothly - [Implemented]
-- `TEM-5` Name colours: allies green, enemies red, neutrals white - [Medium]
+- `TEM-5` Name colours: allies green, enemies red, neutrals white - [Implemented]
 
 ## Friendly Team
 

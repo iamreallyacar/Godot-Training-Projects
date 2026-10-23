@@ -2,17 +2,13 @@
 
 ## Current Tasks
 
-1. Info Hub tile stacking & team colors:
-	- Prioritize hovered characters: Hostile > Neutral > Player/Friendly (`GSC-17`)
-	- Display count of additional characters on tile `(+N more)` (`GSC-18`)
-	- Display name colors based on team: allies green, enemies red, neutrals white (`TEM-5`)
-2. Save list timestamp display:
+1. Save list timestamp display:
 	- Show formatted saved date and time for each save entry in Save List (`SLS-6`)
-3. On-screen pause menu buttons:
+2. On-screen pause menu buttons:
 	- Add on-screen pause menu button to game HUD (`GSC-8`) and World Map screen (`WMS-3`)
-4. Item tooltips in inventory and equipment:
+3. Item tooltips in inventory and equipment:
 	- Show item tooltip on hover in inventory and equipment slots (`GSC-6`)
-5. Documentation tag updates:
+4. Documentation tag updates:
 	- Update `Objects.md` (`EQP-6`, `EQP-7`, `EQP-10`, `EQP-12` to `[Implemented]`)
 	- Update `Characters.md` (`TEM-9` to `[Implemented]`)
 	- Update `Code Review.md` to reflect resolved review items
