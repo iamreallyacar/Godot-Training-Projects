@@ -1,0 +1,100 @@
+# Turn System
+
+- `TRN-1` World time advances only while at least one player has an action to perform (see [[Requirements/Multiplayer]]) - [Implemented]
+- `TRN-2` Characters with higher Speed act more often: energy gained per tick scales with Speed (see `STA-9`) - [Implemented]
+- `TRN-3` When multiple characters reach full energy on the same tick, players act before NPCs - [Implemented]
+- `TRN-4` A player with no active action stays at full energy while other players act, and acts on the next step once given an action - [Implemented]
+- `TRN-5` Each action step has a brief pause (0.1 seconds) to show animations and results - [Implemented]
+- `TRN-6` Multi-character time sharing ensures each character gets their full turn quota per day based on Speed - [Implemented]
+- `TRN-7` Newly created or loaded characters start with full energy (10,000 units) to act immediately - [Implemented]
+- `TRN-8` NPCs that reach full energy during a player's step act before time stops - [Implemented]
+- `TRN-9` When multiple players are ready, actions run in slot order (Slot 1, then 2, 3, 4) - [Implemented]
+- `TRN-10` When multiple NPCs are ready, actions run in fixed order by map and entity ID - [Implemented]
+
+# World Clock
+
+- `CLK-1` 1 clock hour passes every 100 clock turns (2,400 clock turns per 24-hour day) - [Implemented]
+- `CLK-2` A Speed 100 character gets 100 turns per clock hour; a Speed 200 character gets 200 turns per clock hour - [Implemented]
+- `CLK-3` The world clock advances at base speed (100 Speed equivalent) whenever any player acts - [Implemented]
+- `CLK-4` Actions that cannot make progress (like blocked movement) are canceled before time advances, costing 0 turns - [Implemented]
+- `CLK-5` Only maps with at least one player advance world clock time; empty maps stay frozen - [Implemented]
+
+## Calendar
+
+- `CLK-6` A week has 7 days (Sunday through Saturday), starting on Sunday - [Implemented]
+- `CLK-7` A month has 28 days, split into 4 weeks - [Implemented]
+- `CLK-8` A new world starts on Sunday, Day 1 of Month 1 - [Implemented]
+
+# Weekly Cycle
+
+At the start of each week (Sunday 00:00):
+
+- `WKC-1` Dead NPCs with fixed roles in NPC settlements (like towns) are replaced by new NPCs (see `NPT-3`) - [Medium]
+- `WKC-2` Maps reset completely at the start of each week, regenerating terrain (settlements do not reset, see `CLM-7`) - [Implemented]
+- `WKC-3` A map due for reset that has a player on it delays resetting until all players leave - [Implemented]
+- `WKC-4` Maps regenerate enemies on weekly reset - [High]
+- `WKC-5` Maps regenerate items on weekly reset - [Medium]
+
+Also occurring on the weekly cycle: exploration teams return (`ROL-16`) and humiliation decreases (`HUM-2`). Companion respawns use a separate 7-day timer (see `DTH-11`).
+
+# Maps
+
+A map is any explorable area. A claimed map is a [[Requirements/Settlement]].
+
+## Map Properties
+
+- `MAP-1` Maps use a square tile grid (not isometric) - [Implemented]
+- `MAP-2` Maps are square, with equal width and height - [Implemented]
+- `MAP-3` Each map has a Danger rating that decides the level and difficulty of enemies - [High]
+- `MAP-4` Each map has a biome type (field, forest, mountain, cave, beach, ocean) - [High]
+
+## Map Sizes
+
+- `MAP-5` Wild maps are 50 x 50 tiles - [Implemented]
+- `MAP-6` NPC settlements are 50 x 50 to 100 x 100 tiles - [Medium]
+- `MAP-7` Player settlements start at 50 x 50 tiles - [Medium]
+- `MAP-8` Player settlements can expand up to 100 x 100 tiles - [Medium]
+
+## Fog of War
+
+- `MAP-9` Newly generated maps start covered in fog of war - [Medium]
+- `MAP-10` Fog of war clears as players explore tiles - [Medium]
+- `MAP-11` Cleared fog of war is shared across all players - [Medium]
+
+# World Map
+
+Travel between maps happens on the world map (see [[Requirements/User Interface#World Map Screen]]).
+
+## Layout
+
+- `WLM-1` The world map is a single fixed, hand-crafted map - [Implemented]
+- `WLM-2` Walking off the edge of a map puts the character on the world map at that map's coordinate (see `WMS-1`) - [Implemented]
+- `WLM-3` Moving 1 tile on the world map costs 25 turns (see `TR-15`) - [Implemented]
+- `WLM-4` Interacting with the current world map tile enters that map - [Implemented]
+- `WLM-5` Moving to the world map places party members on tiles around the player - [Medium]
+- `WLM-6` Each player in multiplayer commands only their own party (see `CHR-7`) - [Medium]
+- `WLM-7` Entering a map puts the character on the edge they arrived from - [Implemented]
+- `WLM-8` Leaving a map and immediately re-entering without moving places the character back on the same edge - [Implemented]
+- `WLM-9` All 200 x 200 world map tiles are walkable with no impassable barriers - [Implemented]
+- `WLM-10` The world map is 200 x 200 tiles - [Implemented]
+- `WLM-11` Players can walk off map edges at any time, including during combat - [Implemented]
+- `WLM-12` World map tiles show ownership (NPC settlement name, player land, or unclaimed) - [Medium]
+- `WLM-13` The entire world map is visible with no fog of war - [Implemented]
+- `WLM-14` Enemies cannot follow characters onto the world map - [Implemented]
+- `WLM-15` Party members follow their leader across map transitions regardless of distance or combat - [Medium]
+- `WLM-16` The world map advances clock time while at least one player is on it (see `CLK-5`) - [Implemented]
+- `WLM-17` Multiple players entering the same world map coordinate enter the same map - [Implemented]
+- `WLM-18` Characters on the world map can only move and enter maps - [Implemented]
+- `WLM-19` World map tile art represents its biome type (trees for forest, grass for field) - [Implemented]
+- `WLM-20` Maps do not connect directly to each other; all travel goes through the world map - [Implemented]
+- `WLM-21` Speed scales travel time on the world map (a Speed 2,500 character crosses at normal walking pace) - [Implemented]
+- `WLM-22` Multi-turn world map movement is spread across turns in multiplayer while other players act - [Implemented]
+- `WLM-23` Entering an unvisited tile generates a new map for that biome - [Implemented]
+- `WLM-24` Party members stay close to the player while travelling on the world map - [Medium]
+- `WLM-25` Entering a map brings the player's active party inside, placed beside the player - [Medium]
+- `WLM-26` World map tiles show their Danger rating (see `MAP-3`) - [Medium]
+
+# Dungeons
+
+- `DNG-1` Handcrafted fixed dungeons - [Medium]
+- `DNG-2` Procedurally generated random dungeons - [Medium]

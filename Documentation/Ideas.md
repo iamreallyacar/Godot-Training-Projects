@@ -1,6 +1,6 @@
 # Ideas
 
-Ideas, undecided items and future possibilities. Not features yet: once the user decides on one, write it as a feature in the matching `Features/` file and delete it here.
+Ideas, undecided items and future possibilities. Not requirements yet: once the user decides on one, write it as a requirement in the matching `Requirements/` file and delete it here.
 
 # Characters
 
@@ -135,6 +135,13 @@ Ideas, undecided items and future possibilities. Not features yet: once the user
 ## Map Simulation & Time
 
 - Things that grow over time, like plants, catch up on the ticks they missed when a player returns to their map
+
+## Danger Levels
+
+- The overall world has a stat that determines the average danger levels of generated maps and dungeons
+- Players can easily influence the overall world danger stat in a way that isn't too cumbersome
+- Enemies and rewards that spawn on a map are scaled according to the map's danger level
+- Every map has a danger level
 
 ## World Map & Travel
 

@@ -368,21 +368,44 @@ func pick_up_items_at(actor: Character, tile: Vector2i) -> void:
 			_set_ground_item_count(ground_item, left_over)
 
 
-# Host: puts items on a tile, adding to a pile of the same item if there is one
-func drop_items_at(item_id: String, count: int, tile: Vector2i) -> void:
-	for ground_item in get_ground_items_at(tile):
-		if ground_item.item_id == item_id:
-			_set_ground_item_count(ground_item, ground_item.count + count)
-			return
+# Returns how many of an item fit in one ground stack
+func _get_item_max_stack(item_id: String) -> int:
+	var item: ItemResource = GameData.get_item(item_id)
+	if item == null:
+		push_warning("[World] Unknown item %s, defaulting stack limit to 1" % item_id)
+		return 1
+	return item.max_stack
 
-	# No pile of this item here yet, so start a new one
-	spawn_entity({
-		"kind": GroundItem.KIND,
-		"item": item_id,
-		"count": count,
-		"grid_x": tile.x,
-		"grid_y": tile.y,
-	})
+
+# Host: puts items on a tile, merging into matching piles up to the stack limit (GRD-6, ITM-2)
+func drop_items_at(item_id: String, count: int, tile: Vector2i) -> void:
+	if count <= 0:
+		return
+
+	# Look up the stack limit for this item
+	var max_stack: int = _get_item_max_stack(item_id)
+	var remaining: int = count
+
+	# 1. Top up existing ground stacks of this item up to the stack limit
+	for ground_item in get_ground_items_at(tile):
+		if remaining <= 0:
+			break
+		if ground_item.item_id == item_id and ground_item.count < max_stack:
+			var added: int = mini(remaining, max_stack - ground_item.count)
+			_set_ground_item_count(ground_item, ground_item.count + added)
+			remaining -= added
+
+	# 2. Put any remaining items into new ground stack(s) capped at max_stack
+	while remaining > 0:
+		var spawn_count: int = mini(remaining, max_stack)
+		spawn_entity({
+			"kind": GroundItem.KIND,
+			"item": item_id,
+			"count": spawn_count,
+			"grid_x": tile.x,
+			"grid_y": tile.y,
+		})
+		remaining -= spawn_count
 
 
 # Host: changes a pile's count here and on every client

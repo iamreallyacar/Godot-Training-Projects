@@ -58,7 +58,7 @@ func perform(world: World, actor: Character) -> bool:
 
 	# Next to the target: melee attack
 	if _is_adjacent(actor, target):
-		# Attacking a Neutral turns it Hostile immediately, even on a miss (TEM-10)
+		# Attacking a Neutral turns it Hostile immediately, even on a miss (TEM-12)
 		if target.team == Character.Team.NEUTRAL:
 			world.set_character_team(target, Character.Team.HOSTILE)
 			world.log_message("%s became hostile!" % MessageLog.escape_bbcode(target.get_display_name()))
@@ -81,7 +81,7 @@ func perform(world: World, actor: Character) -> bool:
 
 	# Farther than 1 tile away and within ranged weapon range: shoot ranged attack using ranged slot weapon (EQP-11)
 	if _can_shoot(actor, target):
-		# Attacking a Neutral turns it Hostile immediately, even on a miss (TEM-10)
+		# Attacking a Neutral turns it Hostile immediately, even on a miss (TEM-12)
 		if target.team == Character.Team.NEUTRAL:
 			world.set_character_team(target, Character.Team.HOSTILE)
 			world.log_message("%s became hostile!" % MessageLog.escape_bbcode(target.get_display_name()))
@@ -130,7 +130,7 @@ func _is_valid_target(world: World, actor: Character, target: Character) -> bool
 	if actor.is_hostile_to(target):
 		return true
 
-	# Neutrals can be attacked by players or allies (TEM-10)
+	# Neutrals can be attacked by players or allies (TEM-12)
 	return target.team == Character.Team.NEUTRAL and actor.is_player_side()
 
 

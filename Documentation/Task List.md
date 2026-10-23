@@ -34,8 +34,7 @@
 
 - This section is managed by the user, ignore this section
 
-1. Considering refactoring features
-2. Considering refactoring project code
-3. Considering checking test cases, and removing unmeaningful tests
-4. Considering answering questions
-5. Considering migrating ideas to features
+1. Considering refactoring project code
+2. Considering checking test cases, and removing unmeaningful tests
+3. Considering answering questions
+4. Considering migrating ideas to features

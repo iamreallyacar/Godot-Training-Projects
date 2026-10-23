@@ -33,12 +33,12 @@
 
 ## Planning
 
-1. Get priority items from features
-2. Get similar items from features that can be implemented together without much overhead
+1. Get priority items from requirements
+2. Get similar items from requirements that can be implemented together without much overhead
 3. Identify knowledge gaps
 4. Consult the user to fill knowledge gaps
-5. State your assumptions on the features explicitly
-6. Sort features into task list in order of implementation
+5. State your assumptions on the requirements explicitly
+6. Sort requirements into task list in order of implementation
 
 ## Implementation
 
@@ -58,41 +58,44 @@
 
 ## Directory
 
-- Documentation/Features/
+- Documentation/Requirements/
 - Documentation/Task List.md
 - Documentation/Questions.md
 - Documentation/Ideas.md
 - Documentation/Bug Tracker.md
 - Documentation/Architecture.md - where to add things, how problems are reported, host and client, checks
 - Documentation/Turn Rules.md - the turn system's rules (TR ids cited by code and tests)
-- Documentation/Code Review.md - known limits waiting for a feature
+- Documentation/Code Review.md - known limits waiting for a requirements
 
 ## Documentation
 
-### Features
+### Requirements
 
-- Features describe what is expected by the player
-- Features is only interested in what the player experiences
-- Features is not interested in how it is implemented
-- Features only contains statements that the user has made a decision on
-- Features should be tagged by its importance:
-	- Critical - Game cannot function without this
+- Requirements describe what is expected
+- Requirements are simple, specific, and measurable
+- Requirements should be written with standardized and boring terminology
+- Requirements should only do one thing
+- Requirements are not interested in the implementation specifics
+- Requirements must only contain statements that the user has confirmed on
+- Requirements should be tagged by its importance
+	- Critical
 	- High
 	- Medium
 	- Low
 	- Implemented
-- Features should have an id composed of three letters, a hyphen, and a number (e.g. `DTH-8`)
-- Features should not overlap as much as possible
-- Features should be categorized
-- Features should be further categorized into subcategories if there are too many under a category
-- Features should be written in plain text bullet points
-- Each feature describes one thing; split complex features into several
-- When a feature is split, the first part keeps its id and the new parts take the next free number. Ids are never renumbered
-- A duplicate is written once, and other places link to it by id (e.g. see `DTH-8`) instead of repeating it
-- Ideas, undecided items and reasoning are not features:
+- Requirements should have an id composed of three letters, a hyphen, and a number
+- Requirements should not overlap as much as possible
+- Requirements should be categorized and further categorized into subcategories if there are too many under a category
+- Requirements should be written in plain bullet points
+- Requirements should only describe one thing
+- Requirements that do more than one thing should be split up
+- When a requirement is split, the first part keeps its id and the new parts take the next free number. Ids are never renumbered unless instructed by the user.
+- A duplicate is written once, and other places link to it by id instead of repeating it
+- Ideas, undecided items, important information, and reasoning are not requirements:
 	- Ideas go in Ideas.md
-	- Reasoning goes in the section's intro text
-- Features should be written in consistent terminology
+	- Important information right below the category heading
+	- Reasoning right below the category he
+- Requirements should be written in consistent terminology
 
 ### Task List
 
@@ -102,7 +105,7 @@
 ### Ideas
 
 - Ideas.md holds ideas that are still important but not decided yet
-- Once the user decides on an idea, move it into Features as a feature
+- Once the user decides on an idea, deconstruct it into requirements and move it to requirements
 
 ## Code Documentation Quality
 

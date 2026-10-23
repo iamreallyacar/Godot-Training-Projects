@@ -200,7 +200,7 @@ func test_equip_and_unequip_ranged() -> void:
 	assert_int(changed_count[0]).is_equal(2)
 
 
-# Weapon resources (Mace, Spear, Bow) obey slot constraints and wielding rules (EQP-1, EQP-5, EQP-12)
+# Weapon resources (Mace, Spear, Bow) obey slot constraints and wielding rules (EQP-1, EQP-5, EQP-10)
 func test_weapon_resources_equip_compatibility() -> void:
 	_equipment.setup_slots([
 		Equipment.SLOT_MAIN_HAND,
@@ -216,7 +216,7 @@ func test_weapon_resources_equip_compatibility() -> void:
 	assert_str(_equipment.get_slot_item(Equipment.SLOT_MAIN_HAND)).is_equal("mace")
 	assert_str(_equipment.get_slot_item(Equipment.SLOT_OFF_HAND)).is_equal("spear")
 
-	# Dual wielding two spears is supported (EQP-12)
+	# Dual wielding two spears is supported (EQP-10)
 	assert_bool(_equipment.equip(Equipment.SLOT_MAIN_HAND, "spear")).is_true()
 	assert_str(_equipment.get_slot_item(Equipment.SLOT_MAIN_HAND)).is_equal("spear")
 	assert_str(_equipment.get_slot_item(Equipment.SLOT_OFF_HAND)).is_equal("spear")

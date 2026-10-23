@@ -6,7 +6,7 @@ class_name InfoHub
 # A tile the mouse can never be over, so the next lookup always runs
 const NO_TILE: Vector2i = Vector2i(2147483647, 2147483647)
 
-# Team name colors (TEM-5: allies green, enemies red, neutrals white)
+# Team name colors (TEM-7: allies green, enemies red, neutrals white)
 const COLOR_ALLY: Color = Color.GREEN
 const COLOR_ENEMY: Color = Color.RED
 const COLOR_NEUTRAL: Color = Color.WHITE
@@ -156,7 +156,7 @@ func _show_character(new_character: Character, extra_count: int = 0) -> void:
 	panel.visible = true
 
 
-# Updates the name label text with display name, extra count (GSC-18), and team color (TEM-5)
+# Updates the name label text with display name, extra count (GSC-18), and team color (TEM-7)
 func _update_name_label(target: Character, extra_count: int) -> void:
 	# Set base display name and append extra character count if any
 	var base_name: String = _get_display_name(target)
@@ -169,7 +169,7 @@ func _update_name_label(target: Character, extra_count: int) -> void:
 	_apply_team_color(target.team)
 
 
-# Applies name color based on team (TEM-5: allies green, enemies red, neutrals white)
+# Applies name color based on team (TEM-7: allies green, enemies red, neutrals white)
 func _apply_team_color(target_team: Character.Team) -> void:
 	# Choose color based on team relation
 	var color: Color = COLOR_NEUTRAL

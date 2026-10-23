@@ -283,9 +283,9 @@ func _on_world_enter_requested(character: Character, world_map: World) -> void:
 
 
 # Host: a defeated player wakes up at full HP in the centre of the home settlement, keeping its items (DTH-1, DTH-3).
-# Leaving the map removes it from the fight, which ends its queued action (DTH-10)
+# Leaving the map removes it from the fight, which ends its queued action (DTH-2)
 func _on_world_player_defeated(character: Character) -> void:
-	# They wake up rested: full HP, and able to act straight away (DTH-15)
+	# They wake up rested: full HP, and able to act straight away (DTH-4)
 	character.set_hp(character.get_max_hp())
 	character.current_energy = Character.ENERGY_PER_TURN
 	character.entry_side = Vector2i.ZERO

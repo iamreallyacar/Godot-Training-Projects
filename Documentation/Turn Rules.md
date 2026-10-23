@@ -31,7 +31,7 @@ The code and tests cite these ids. `TurnLog.check` reports a broken rule as `Rul
 
 - `TR-15` An action that does something costs one turn. A step on the world map costs 25 turns (`WLM-3`), and so does an auto attack's chasing step on the world map. Only the turn cycle spends energy, always before the action runs
 - `TR-16` Multi-turn costs are paid up front. The world-map step happens at once and the player then waits 25 turns, rather than waiting first and stepping at the end
-- `TR-17` A player action that ends up doing nothing costs nothing and the player keeps their turn (blocked move `MOV-12`; a drop whose items are already gone). Waiting is not doing nothing: clicking your own tile waits one turn and costs one turn (`MOV-14`)
+- `TR-17` A player action that ends up doing nothing costs nothing and the player keeps their turn (blocked move `MOV-11`; a drop whose items are already gone). Waiting is not doing nothing: clicking your own tile waits one turn and costs one turn (`MOV-4`)
 - `TR-18` An NPC's turn always costs at least one turn, even if its action did nothing. An NPC action that can't happen becomes a wait
 - `TR-19` Walking onto items picks them up as part of the step, at no extra cost (`GRD-2`)
 
@@ -45,4 +45,4 @@ The code and tests cite these ids. `TurnLog.check` reports a broken rule as `Rul
 
 - `TR-23` Only the host decides turns. Clients send actions and are told the results; they keep no turn order of their own
 - `TR-24` Players on different maps share the turn order: while one player acts, the other player's map ticks too, its NPCs act, and the idle player waits (`TRN-4`, `CLK-3`)
-- `TR-25` A defeated NPC leaves the map at once. A defeated player is moved home at once with full HP and full energy, and their current action is cancelled (`DTH-1`, `DTH-10`)
+- `TR-25` A defeated NPC leaves the map at once. A defeated player is moved home at once with full HP and full energy, and their current action is cancelled (`DTH-1`, `DTH-2`)

@@ -1,6 +1,6 @@
 # Questions
 
-Undecided design questions, grouped by category and heading like the `Features/` files. Once answered, write the answer as a tagged statement in the matching `Features/` file and delete the question here. Anything with a sensible default is not asked: it is built with the default, which is noted in the Implementation file.
+Undecided design questions, grouped by category and heading like the `Requirements/` files. Once answered, write the answer as a tagged statement in the matching `Requirements/` file and delete the question here. Anything with a sensible default is not asked: it is built with the default, which is noted in the Implementation file.
 
 # Characters
 
@@ -35,7 +35,7 @@ Undecided design questions, grouped by category and heading like the `Features/`
 
 ## Skills
 
-- How do these skills relate to the attack preference (melee, ranged, adaptive, spell, mystical arts)? (see [[Features/Combat#Auto Combat]])
+- How do these skills relate to the attack preference (melee, ranged, adaptive, spell, mystical arts)? (see [[Requirements/Combat#Auto Combat]])
 - Which stat does each skill train (for example Mining to Atk)? Does a skill grant attribute exp on every use, or only when the skill levels up?
 - Is there a skill level cap, and how fast does levelling slow down?
 - Are there skills missing from the lists below, such as farming, fishing, swimming, magic or cultivation techniques?
@@ -94,7 +94,6 @@ Undecided design questions, grouped by category and heading like the `Features/`
 
 ## Auto Combat
 
-- Does the fight stop when the target dies, or does the character keep going until no enemy is left?
 - Can the player take over at any moment for a single manual attack or move? What interrupts auto combat: low HP, a new enemy appearing, the player clicking elsewhere?
 - Does auto combat have safety options, such as flee below X% HP or drink a potion automatically?
 - Where are the preferences set: one global setting, per character, per fight? Do party members use their own, and can the player give them orders such as focus fire or hold position?
@@ -139,7 +138,6 @@ Undecided design questions, grouped by category and heading like the `Features/`
 
 ## Arcade
 
-- What is the goal of the plumber match: survive as long as possible, reach a score, beat another player or NPC?
 - Is blackjack still included? Should there be any gambling at all, and what other minigames do you imagine?
 - Should NPCs play arcade games with the player, and does it raise affinity?
 
@@ -158,18 +156,16 @@ Undecided design questions, grouped by category and heading like the `Features/`
 
 ## Shared World
 
-- How does sleeping work in multiplayer: does time skip only when everyone sleeps, and what do players who are awake see? (The host sleeping autosaves, see `SAV-5`)
+- How does sleeping work in multiplayer: does time skip only when everyone sleeps, and what do players who are awake see? (The host sleeping autosaves, see `SAV-8`)
 - Do players share a settlement, inventory, money and storage, or does each have their own?
-- Main quest progress is shared by all players (see [[Features/Quests#Main Quests]]). Is side quest progress shared too?
 - Can players trade items with each other? Is there chat, pings or emotes?
 - Is there no PvP at all, or could duels be allowed by choice?
-- When a player is defeated, they wake up at their home settlement (see [[Features/Combat#Death]]). What do other players do meanwhile if they were fighting together?
+- When a player is defeated, they wake up at their home settlement (see [[Requirements/Combat#Death]]). What do other players do meanwhile if they were fighting together?
 - Does difficulty or enemy strength scale with the number of players?
 
 ## Host Controls
 
 - Does opening the pause menu pause the game for everyone, or only for that player?
-- If the host leaves, should the world be lost, or should another player be able to take over?
 - Can the host kick players or lock the game?
 
 # NPC AI
@@ -182,7 +178,6 @@ Undecided design questions, grouped by category and heading like the `Features/`
 - Where does a respawned NPC appear, and does it keep its stats, affinity and equipment? What happens to its items when it dies?
 - Does killing a unique NPC have consequences, such as karma or its friends' affinity?
 - Is the replacement for a regular NPC generated at random (species, class, personality), or does it copy the old one?
-- Is the Master NPC (who owns a player slave) one of the respawning types?
 
 ## Hostile Behaviour
 
@@ -281,7 +276,7 @@ Undecided design questions, grouped by category and heading like the `Features/`
 
 ## Karma
 
-- What changes karma: killing, stealing, helping, slavery, attacking a Neutral (see [[Features/Characters#Hostility]]), quests?
+- What changes karma: killing, stealing, helping, slavery, attacking a Neutral (see [[Requirements/Characters#Hostility]]), quests?
 - What does karma affect: prices, quests, how NPCs treat you, cultivation, hostile spawns? Does it return to zero over time?
 
 ## Humiliation
@@ -359,7 +354,6 @@ Undecided design questions, grouped by category and heading like the `Features/`
 
 ## Ladders
 
-- Who sells ladders and why can't the player craft them?
 - What does "identical floor" mean: the upper floor copies the layout of the one below, or just has the same footprint? Can the player change it freely afterwards?
 - How many floors can a building have, and how does the player see a floor: one floor at a time, a roof that hides, a floor switch?
 - What does "mined" mean here (is mining how the player removes walls and objects?) and what does "empty" mean: no objects, no characters, or both?
@@ -370,11 +364,6 @@ Undecided design questions, grouped by category and heading like the `Features/`
 - Can food rot? Is there any reason to separate food from other items?
 
 # User Interface
-
-## Title Screen
-
-- Should New Game ask for settings first, such as difficulty or permadeath?
-- Should hosting and joining be part of one Multiplayer screen with a name box and an address?
 
 ## Save List
 
@@ -402,7 +391,7 @@ Undecided design questions, grouped by category and heading like the `Features/`
 ## Turn System
 
 - Do all actions cost one turn (attacking, crafting, using an item, picking something up), or do some cost more?
-- How fast is too fast? Is there a Speed cap, so a very fast cultivator doesn't leave other players waiting (see [[Features/Cultivation#Tier Bonuses]])?
+- How fast is too fast? Is there a Speed cap, so a very fast cultivator doesn't leave other players waiting (see [[Requirements/Cultivation#Tier Bonuses]])?
 
 ## World Clock
 
@@ -426,5 +415,5 @@ Undecided design questions, grouped by category and heading like the `Features/`
 
 - What makes a dungeon different from a cave map: levels, a boss, loot, a reason to enter? How many floors does it have?
 - How and when do dungeons reset? Does time pass differently inside?
-- Is there permadeath or special rules inside (the roguelike element), given the mild death penalty in [[Features/Combat#Death]]?
-- Are the temporary monster extermination areas from [[Features/Quests#Side Quests]] a dungeon type?
+- Is there permadeath or special rules inside (the roguelike element), given the mild death penalty in [[Requirements/Combat#Death]]?
+- Are the temporary monster extermination areas from [[Requirements/Quests#Side Quests]] a dungeon type?

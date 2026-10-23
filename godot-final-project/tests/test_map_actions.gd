@@ -140,7 +140,7 @@ func test_friends_cant_be_attacked() -> void:
 	assert_bool(AttackAction.new(other_player.entity_id).is_valid(_world, player)).is_false()
 
 
-# Players can target neutrals to attack them (TEM-10), but cannot attack friends (TEM-9)
+# Players can target neutrals to attack them (TEM-12), but cannot attack friends (TEM-11)
 func test_neutral_can_be_targeted_by_player() -> void:
 	# Add player, neutral and friendly characters
 	var player: Character = _add_character(Character.Team.PLAYER, Vector2i(5, 5), 1)
@@ -155,7 +155,7 @@ func test_neutral_can_be_targeted_by_player() -> void:
 	assert_bool(AttackAction.new(friendly.entity_id).is_valid(_world, player)).is_false()
 
 
-# Hostile NPCs cannot target neutrals; only the player side can (TEM-10)
+# Hostile NPCs cannot target neutrals; only the player side can (TEM-12)
 func test_neutral_cant_be_targeted_by_hostile() -> void:
 	var hostile: Character = _add_character(Character.Team.HOSTILE, Vector2i(5, 5))
 	var neutral: Character = _add_character(Character.Team.NEUTRAL, Vector2i(6, 5))
@@ -195,7 +195,7 @@ func test_attacking_neutral_turns_it_hostile_on_hit() -> void:
 	assert_str(logged_messages[1]).is_equal("Hero hits Villager for 5 damage")
 
 
-# Attacking a neutral turns it hostile even when the attack misses (TEM-10)
+# Attacking a neutral turns it hostile even when the attack misses (TEM-12)
 func test_attacking_neutral_turns_it_hostile_on_miss() -> void:
 	# Add player and high-evasion neutral character
 	var player: Character = _add_character(Character.Team.PLAYER, Vector2i(5, 5), 1)
@@ -337,6 +337,77 @@ func test_drops_share_a_pile() -> void:
 	var piles: Array[GroundItem] = _world.get_ground_items_at(Vector2i(3, 3))
 	assert_int(piles.size()).is_equal(1)
 	assert_int(piles[0].count).is_equal(6)
+
+
+# Dropping items onto a tile merges up to max_stack, spawning remainder as a new stack (GRD-6, ITM-2)
+func test_drops_merge_up_to_max_stack_and_split_excess() -> void:
+	# Drop near-full stack then drop more than fits
+	_world.drop_items_at("wood", 995, Vector2i(3, 3))
+	_world.drop_items_at("wood", 10, Vector2i(3, 3))
+
+	# First stack should be capped at 999 and the remainder of 6 spawns as a second stack
+	var piles: Array[GroundItem] = _world.get_ground_items_at(Vector2i(3, 3))
+	assert_int(piles.size()).is_equal(2)
+	assert_int(piles[0].count).is_equal(999)
+	assert_int(piles[1].count).is_equal(6)
+
+
+# Dropping items onto an already full ground stack creates a new stack (GRD-6)
+func test_drops_on_already_full_pile_creates_new_pile() -> void:
+	# Drop a full stack of 999 wood then drop 5 more
+	_world.drop_items_at("wood", 999, Vector2i(4, 4))
+	_world.drop_items_at("wood", 5, Vector2i(4, 4))
+
+	# The full stack remains 999 and a new stack holds the 5
+	var piles: Array[GroundItem] = _world.get_ground_items_at(Vector2i(4, 4))
+	assert_int(piles.size()).is_equal(2)
+	assert_int(piles[0].count).is_equal(999)
+	assert_int(piles[1].count).is_equal(5)
+
+
+# Dropping unstackable items creates separate piles of 1 (ITM-2, GRD-6)
+func test_drops_unstackable_item_creates_separate_piles() -> void:
+	# Dropping a sword twice creates two separate ground items since sword max_stack is 1
+	_world.drop_items_at("sword", 1, Vector2i(6, 6))
+	_world.drop_items_at("sword", 1, Vector2i(6, 6))
+
+	# Each sword occupies its own ground item stack of 1
+	var piles: Array[GroundItem] = _world.get_ground_items_at(Vector2i(6, 6))
+	assert_int(piles.size()).is_equal(2)
+	assert_int(piles[0].count).is_equal(1)
+	assert_int(piles[1].count).is_equal(1)
+
+
+# Dropping a count exceeding max_stack onto an empty tile splits across multiple piles (ITM-2, GRD-6)
+func test_drop_count_exceeding_max_stack_splits_into_multiple_piles() -> void:
+	# Dropping 2 swords at once splits into two stacks of 1
+	_world.drop_items_at("sword", 2, Vector2i(7, 7))
+
+	# Two distinct piles of count 1 should exist
+	var piles: Array[GroundItem] = _world.get_ground_items_at(Vector2i(7, 7))
+	assert_int(piles.size()).is_equal(2)
+	assert_int(piles[0].count).is_equal(1)
+	assert_int(piles[1].count).is_equal(1)
+
+
+# Dropping items tops up multiple partially filled stacks before creating a new stack (GRD-6)
+func test_drop_merges_across_multiple_partially_filled_stacks() -> void:
+	# Set up two partial stacks on the same tile
+	_world.drop_items_at("wood", 990, Vector2i(8, 8))
+	_world.drop_items_at("wood", 995, Vector2i(8, 8))
+	# Note: since 990 + 995 > 999, the second call already topped up stack 1 to 999 and created stack 2 with 986
+	var initial_piles: Array[GroundItem] = _world.get_ground_items_at(Vector2i(8, 8))
+	assert_int(initial_piles.size()).is_equal(2)
+	assert_int(initial_piles[0].count).is_equal(999)
+	assert_int(initial_piles[1].count).is_equal(986)
+
+	# Drop 20 more wood: stack 2 needs 13 to reach 999, leaving 7 for a new 3rd stack
+	_world.drop_items_at("wood", 20, Vector2i(8, 8))
+	var final_piles: Array[GroundItem] = _world.get_ground_items_at(Vector2i(8, 8))
+	assert_int(final_piles.size()).is_equal(3)
+	assert_int(final_piles[0].count).is_equal(999)
+	assert_int(final_piles[1].count).is_equal(999)
+	assert_int(final_piles[2].count).is_equal(7)
 
 
 # Entering a map only works on the world map, and picking up only off it

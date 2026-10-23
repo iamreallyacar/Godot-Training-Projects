@@ -1,6 +1,6 @@
 extends GdUnitTestSuite
 
-# Tests for Info Hub character prioritization (GSC-17), stacking count (GSC-18), and team colors (TEM-5)
+# Tests for Info Hub character prioritization (GSC-17), stacking count (GSC-18), and team colors (TEM-7)
 
 const INFO_HUB_SCENE: PackedScene = preload("res://scenes/ui/info_hub.tscn")
 const WORLD_SCENE: PackedScene = preload("res://scenes/game/world.tscn")
@@ -107,8 +107,8 @@ func test_stacking_count_multiple_characters() -> void:
 	assert_str(_hub.name_label.text).is_equal("Orc (+2 more)")
 
 
-# Team colors correctly match TEM-5: allies green, enemies red, neutrals white
-func test_team_colors_match_tem_5() -> void:
+# Team colors correctly match TEM-7: allies green, enemies red, neutrals white
+func test_team_colors_match_tem_7() -> void:
 	var _ally: Character = _add_char("Ally", Character.Team.FRIENDLY, Vector2i(1, 0))
 	var _enemy: Character = _add_char("Enemy", Character.Team.HOSTILE, Vector2i(2, 0))
 	var _neutral: Character = _add_char("Neutral", Character.Team.NEUTRAL, Vector2i(3, 0))
