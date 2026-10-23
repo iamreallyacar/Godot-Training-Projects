@@ -2,26 +2,7 @@
 
 Audit findings comparing requirements marked `[Implemented]` in `Documentation/Requirements/` against the project codebase (`godot-final-project/`).
 
-## High
-
-- **`WKC-2` Wild/random maps do not regenerate enemies or items on reset** — Resolved: split into `WKC-2` (terrain reset on weekly cycle, [Implemented]), `WKC-4` (enemy regeneration on weekly reset, [High]), and `WKC-5` (item regeneration on weekly reset, [Medium]).
-- **`GRD-6` Ground item stack limits are not enforced when merging dropped items** — Resolved: `World.drop_items_at` enforces `item.max_stack` when merging onto existing matching ground stacks and spawns excess items into new stacks.
-
-## Medium
-
-- **`TEM-7` Character overhead names do not exist in world** — Resolved: split into `TEM-7` (UI labels colored by team, [Implemented]) and `TEM-13` (overhead names in world, [Medium]).
-- **`SPC-2` Species resources do not define survival stats** — Resolved: split into `SPC-2` (species base combat stats, [Implemented]) and `SPC-7` (species base survival stats, [Medium]).
-- **`GSC-10` & `GSC-12` Inventory slot selection model is obsolete / superseded by cursor-held item model** — Resolved: `GSC-10` updated to link to cursor pickup (`GSC-20`), and `GSC-12` updated to drop items from cursor-held stack.
-- **`WMS-2` Faction settlements are not displayed on world map** — Resolved: split into `WMS-2` (displays world map tiles, [Implemented]) and `WMS-4` (displays settlements on world map, [Medium]).
-- **`WMS-3` Pause menu Settings button is non-functional** — Resolved: split into `WMS-3` (pause menu save and load options, [Implemented]) and `WMS-5` (pause menu settings access, [Medium]).
-- **`GSC-6` Item tooltips do not include item descriptions** — Resolved: split into `GSC-6` (tooltip name, type, and stats, [Implemented]) and `GSC-25` (tooltip item description, [Medium]).
-- **`GSC-7` Message log does not display dialogue or world announcements** — Resolved: split into `GSC-7` (combat events, [Implemented]), `GSC-26` (dialogue, [Medium]), and `GSC-27` (world announcements, [Medium]).
-
-## Low
-
-- **`HOS-2` Hostile NPC wandering is a fixed 1-tile oscillation** — Resolved: split into `HOS-2` (stepping between adjacent tiles, [Implemented]) and `HOS-3` (autonomous roaming and wandering across the map, [Low]).
-- **`EQP-9` Dual wield style mechanic is not implemented** — Resolved: split into `EQP-9` (equipping a melee weapon in each hand, [Implemented]) and `EQP-12` (dual wield style combat bonuses, [Medium]).
-- **`TTL-1` Save file creation on New Game is deferred to first save** — Resolved: split into `TTL-1` (assigning next available save slot, [Implemented]) and `TTL-10` (writing initial save file to disk immediately upon game start, [Low]).
+- None.
 
 ---
 
