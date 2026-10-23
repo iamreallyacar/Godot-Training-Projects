@@ -124,3 +124,6 @@ Advance AI Update:
 	- Once an additional player character is made, if the player controls it leaves, the character is left there and is controlled by an AI to continue making progress
 	- A very difficult update to implement
 	- Not necessary but very impressive
+
+Players can pick up friendly npcs. Friendly NPC will be unable to move, but can still attack adjacent enemies or use range weapons on far enemies. Players can toss the friendly NPC in 4 directions and the NPC will be thrown an additional 1 square for each 10 atk of the player. NPC cannot be thrown off the map and will stop at the border.
+
