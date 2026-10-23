@@ -131,6 +131,31 @@ func get_save_time(file_name: String) -> float:
 	return float(FileAccess.get_modified_time(full_path))
 
 
+# Returns when a save was last written formatted as a string (YYYY-MM-DD HH:MM:SS), or "" if not found
+func get_save_datetime_string(file_name: String) -> String:
+	# Fetch unix timestamp of file modification
+	var save_time: float = get_save_time(file_name)
+	if save_time <= 0.0:
+		return ""
+
+	# Format unix time as date and time string
+	return Time.get_datetime_string_from_unix_time(int(save_time), true)
+
+
+# Returns save files sorted by last modified time, newest first
+func get_save_files_sorted_by_date() -> Array[String]:
+	# Get all save files and sort them chronologically
+	var files: Array[String] = get_save_files()
+	files.sort_custom(func(a: String, b: String) -> bool:
+		var time_a: int = int(get_save_time(a))
+		var time_b: int = int(get_save_time(b))
+		if time_a == time_b:
+			return a < b
+		return time_a > time_b
+	)
+	return files
+
+
 # Returns the file name of the most recently saved game, or "" if no saves exist
 func get_latest_save_file() -> String:
 	var latest_file: String = ""

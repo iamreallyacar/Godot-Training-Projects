@@ -2,13 +2,11 @@
 
 ## Current Tasks
 
-1. Save list timestamp display:
-	- Show formatted saved date and time for each save entry in Save List (`SLS-6`)
-2. On-screen pause menu buttons:
+1. On-screen pause menu buttons:
 	- Add on-screen pause menu button to game HUD (`GSC-8`) and World Map screen (`WMS-3`)
-3. Item tooltips in inventory and equipment:
+2. Item tooltips in inventory and equipment:
 	- Show item tooltip on hover in inventory and equipment slots (`GSC-6`)
-4. Documentation tag updates:
+3. Documentation tag updates:
 	- Update `Objects.md` (`EQP-6`, `EQP-7`, `EQP-10`, `EQP-12` to `[Implemented]`)
 	- Update `Characters.md` (`TEM-9` to `[Implemented]`)
 	- Update `Code Review.md` to reflect resolved review items

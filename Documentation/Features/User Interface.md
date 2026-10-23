@@ -27,7 +27,7 @@
 # Save List
 
 - `SLS-1` Shows every save file name - [Implemented]
-- `SLS-6` Shows each save's saved date and time - [Medium]
+- `SLS-6` Shows each save's saved date and time - [Implemented]
 - `SLS-2` Shows a message when there are no saves - [Implemented]
 - `SLS-3` The Load button is enabled only once a save is selected - [Implemented]
 - `SLS-4` Double-clicking or pressing Enter on a save loads it right away - [Implemented]
