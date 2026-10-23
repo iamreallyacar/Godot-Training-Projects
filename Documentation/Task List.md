@@ -2,20 +2,17 @@
 
 ## Current Tasks
 
-1. Multiplayer inventory & equipment zero-turn synchronization:
-	- Client-to-host RPC requests for moving items between inventory slots (`INV-3`, `GSC-21`)
-	- Client-to-host RPC requests for equipping and unequipping items (`GSC-22`)
-2. Info Hub tile stacking & team colors:
+1. Info Hub tile stacking & team colors:
 	- Prioritize hovered characters: Hostile > Neutral > Player/Friendly (`GSC-17`)
 	- Display count of additional characters on tile `(+N more)` (`GSC-18`)
 	- Display name colors based on team: allies green, enemies red, neutrals white (`TEM-5`)
-3. Save list timestamp display:
+2. Save list timestamp display:
 	- Show formatted saved date and time for each save entry in Save List (`SLS-6`)
-4. On-screen pause menu buttons:
+3. On-screen pause menu buttons:
 	- Add on-screen pause menu button to game HUD (`GSC-8`) and World Map screen (`WMS-3`)
-5. Item tooltips in inventory and equipment:
+4. Item tooltips in inventory and equipment:
 	- Show item tooltip on hover in inventory and equipment slots (`GSC-6`)
-6. Documentation tag updates:
+5. Documentation tag updates:
 	- Update `Objects.md` (`EQP-6`, `EQP-7`, `EQP-10`, `EQP-12` to `[Implemented]`)
 	- Update `Characters.md` (`TEM-9` to `[Implemented]`)
 	- Update `Code Review.md` to reflect resolved review items

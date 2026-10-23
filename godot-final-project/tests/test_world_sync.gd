@@ -58,3 +58,82 @@ func test_client_log_message_emits_signal() -> void:
 	# Emitted message matches expected string
 	assert_int(received_messages.size()).is_equal(1)
 	assert_str(received_messages[0]).is_equal("Player defeated Goblin")
+
+
+# Item conservation accepts valid slot rearrangements without item count changes
+func test_validate_item_conservation_accepts_rearrangements() -> void:
+	# Add items to character inventory
+	_character.inventory.add_item("wood", 5)
+	_character.inventory.add_item("sword", 1)
+
+	# Client rearranged: wood in slot 3, sword in slot 7
+	var new_inventory: Array = [
+		{"item": "", "count": 0},
+		{"item": "", "count": 0},
+		{"item": "", "count": 0},
+		{"item": "wood", "count": 5},
+		{"item": "", "count": 0},
+		{"item": "", "count": 0},
+		{"item": "", "count": 0},
+		{"item": "sword", "count": 1},
+	]
+	var new_equipment: Dictionary = {}
+
+	# Conservation check must succeed
+	assert_bool(_world._validate_item_conservation(_character, new_inventory, new_equipment)).is_true()
+
+
+# Item conservation accepts moving weapon from inventory into valid equipment slot
+func test_validate_item_conservation_accepts_equipping() -> void:
+	# Add sword to character inventory
+	_character.inventory.add_item("sword", 1)
+
+	# Client equipped sword in main hand, removing from inventory
+	var new_inventory: Array = [{"item": "", "count": 0}]
+	var new_equipment: Dictionary = {Equipment.SLOT_MAIN_HAND: "sword"}
+
+	# Conservation check must succeed
+	assert_bool(_world._validate_item_conservation(_character, new_inventory, new_equipment)).is_true()
+
+
+# Item conservation accepts fewer items when items are temporarily held on cursor
+func test_validate_item_conservation_accepts_fewer_items() -> void:
+	# Character has 5 wood
+	_character.inventory.add_item("wood", 5)
+
+	# Client has 2 wood in slot while 3 are on cursor
+	var new_inventory: Array = [{"item": "wood", "count": 2}]
+	var new_equipment: Dictionary = {}
+
+	# Fewer items than existing inventory is accepted
+	assert_bool(_world._validate_item_conservation(_character, new_inventory, new_equipment)).is_true()
+
+
+# Item conservation rejects updates that invent additional items
+func test_validate_item_conservation_rejects_extra_items() -> void:
+	# Character has 5 wood
+	_character.inventory.add_item("wood", 5)
+
+	# Client attempts to report 6 wood
+	var extra_wood_inventory: Array = [{"item": "wood", "count": 6}]
+	var empty_equipment: Dictionary = {}
+	assert_bool(_world._validate_item_conservation(_character, extra_wood_inventory, empty_equipment)).is_false()
+
+	# Client attempts to report a sword they do not own
+	var spawned_sword_inventory: Array = [
+		{"item": "wood", "count": 5},
+		{"item": "sword", "count": 1},
+	]
+	assert_bool(_world._validate_item_conservation(_character, spawned_sword_inventory, empty_equipment)).is_false()
+
+
+# Item conservation rejects updates placing items into invalid equipment slots
+func test_validate_item_conservation_rejects_invalid_equipment() -> void:
+	# Character has shield in inventory
+	_character.inventory.add_item("shield", 1)
+
+	# Client attempts to equip shield in main hand (main hand only accepts melee weapons)
+	var new_inventory: Array = [{"item": "", "count": 0}]
+	var invalid_equipment: Dictionary = {Equipment.SLOT_MAIN_HAND: "shield"}
+	assert_bool(_world._validate_item_conservation(_character, new_inventory, invalid_equipment)).is_false()
+

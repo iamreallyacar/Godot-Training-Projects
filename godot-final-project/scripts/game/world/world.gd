@@ -53,6 +53,11 @@ var tile_map: TileMapLayer
 
 var pathfinder: Pathfinder
 
+# Guard to prevent echoing when applying client inventory sync on the host
+var _applying_client_sync: bool = false
+# Guard to prevent echoing when applying host inventory sync on the client
+var _suppress_host_sync: bool = false
+
 
 
 # Builds the map's tiles. Called by Maps before the World enters the scene tree
@@ -115,6 +120,9 @@ func spawn_entity(data: Dictionary, entity_id: int = -1) -> Entity:
 			character.equipment.changed.connect(_on_character_equipment_changed.bind(character))
 			# Send HP changes to the players on this map
 			character.hp_changed.connect(_on_character_hp_changed.bind(character))
+		elif character.is_player and character.slot == Network.local_slot:
+			character.inventory.changed.connect(_on_local_player_inventory_changed.bind(character))
+			character.equipment.changed.connect(_on_local_player_equipment_changed.bind(character))
 		character_spawned.emit(character)
 
 	# Tell the players on this map to create the same entity
@@ -451,6 +459,8 @@ func _on_character_hp_changed(hp: int, _max_hp: int, character: Character) -> vo
 
 # Host: sends a player's changed inventory to that player
 func _on_character_inventory_changed(character: Character) -> void:
+	if _applying_client_sync:
+		return
 	if not character.is_player:
 		return
 	# The host's own inventory is already up to date, and offline players can't receive it
@@ -462,6 +472,8 @@ func _on_character_inventory_changed(character: Character) -> void:
 
 # Host: sends a player's changed equipment to that player
 func _on_character_equipment_changed(character: Character) -> void:
+	if _applying_client_sync:
+		return
 	if not character.is_player:
 		return
 	# The host's own equipment is already up to date, and offline players can't receive it
@@ -528,7 +540,11 @@ func _client_receive_inventory(entity_id: int, inventory_data: Array) -> void:
 	if character == null:
 		_report_desync(entity_id, "inventory")
 		return
+
+	# Load host inventory data without echoing back to host
+	_suppress_host_sync = true
 	character.inventory.load_data(inventory_data)
+	_suppress_host_sync = false
 
 
 # Client: replaces a character's equipment with the host's copy
@@ -538,7 +554,11 @@ func _client_receive_equipment(entity_id: int, equipment_data: Dictionary) -> vo
 	if character == null:
 		_report_desync(entity_id, "equipment")
 		return
+
+	# Load host equipment data without echoing back to host
+	_suppress_host_sync = true
 	character.equipment.load_data(equipment_data)
+	_suppress_host_sync = false
 
 
 # Client: the host sent an update for an entity this computer doesn't have, so host and client disagree about the map
@@ -566,3 +586,108 @@ func _client_set_team(entity_id: int, new_team: int) -> void:
 @rpc("authority", "call_remote", "reliable")
 func _client_log_message(text: String) -> void:
 	message_logged.emit(text)
+
+
+# Client: sends local player inventory and equipment to the host
+func send_player_inventory_to_host(character: Character) -> void:
+	# Only client peers send their inventory to the host
+	if not (is_inside_tree() and multiplayer and not multiplayer.is_server()):
+		return
+	if character == null or not character.is_player or character.slot != Network.local_slot:
+		return
+	_host_receive_inventory_and_equipment.rpc_id(1, character.entity_id, character.inventory.save(), character.equipment.save())
+
+
+# Client: triggered when local player inventory changes
+func _on_local_player_inventory_changed(character: Character) -> void:
+	# Skip syncing if currently applying incoming data from host
+	if _suppress_host_sync:
+		return
+	send_player_inventory_to_host(character)
+
+
+# Client: triggered when local player equipment changes
+func _on_local_player_equipment_changed(character: Character) -> void:
+	# Skip syncing if currently applying incoming data from host
+	if _suppress_host_sync:
+		return
+	send_player_inventory_to_host(character)
+
+
+# Returns true if the new inventory and equipment do not exceed the character's currently owned item counts
+func _validate_item_conservation(character: Character, new_inventory: Array, new_equipment: Dictionary) -> bool:
+	# Tally existing items in character's inventory
+	var current_counts: Dictionary = {}
+	for slot_index: int in character.inventory.slots.size():
+		var item_id: String = character.inventory.get_slot_item(slot_index)
+		var count: int = character.inventory.get_slot_count(slot_index)
+		if not item_id.is_empty() and count > 0:
+			current_counts[item_id] = current_counts.get(item_id, 0) + count
+
+	# Tally existing items in character's equipment
+	for eq_slot: String in character.equipment.get_slots():
+		var item_id: String = character.equipment.get_slot_item(eq_slot)
+		if not item_id.is_empty():
+			current_counts[item_id] = current_counts.get(item_id, 0) + 1
+
+	# Tally requested items in new inventory
+	var new_counts: Dictionary = {}
+	for slot_variant: Variant in new_inventory:
+		if not slot_variant is Dictionary:
+			return false
+		var slot_dict: Dictionary = slot_variant
+		var item_id: String = SaveReader.read_string(slot_dict, "item", "", "InventorySync")
+		var count: int = SaveReader.read_int(slot_dict, "count", 0, "InventorySync")
+		if not item_id.is_empty() and count > 0:
+			new_counts[item_id] = new_counts.get(item_id, 0) + count
+
+	# Tally requested items in new equipment
+	for slot_name: String in character.equipment.get_slots():
+		var item_id: String = SaveReader.read_string(new_equipment, slot_name, "", "EquipmentSync")
+		if not item_id.is_empty():
+			# Ensure the item can actually be equipped in this slot
+			if not character.equipment.can_equip(slot_name, item_id):
+				return false
+			new_counts[item_id] = new_counts.get(item_id, 0) + 1
+
+	# New counts cannot exceed existing counts for any item
+	for item_id: String in new_counts:
+		if new_counts[item_id] > current_counts.get(item_id, 0):
+			return false
+
+	return true
+
+
+# Host: receives updated inventory and equipment from a client player
+@rpc("any_peer", "call_remote", "reliable")
+func _host_receive_inventory_and_equipment(entity_id: int, inventory_data: Array, equipment_data: Dictionary) -> void:
+	# Only the host processes client inventory updates
+	if not (is_inside_tree() and multiplayer and multiplayer.is_server()):
+		return
+
+	# Identify the sending peer and verify player slot ownership
+	var peer_id: int = multiplayer.get_remote_sender_id()
+	var slot: int = Network.get_slot(peer_id)
+	var character := _get_entity(entity_id) as Character
+	if character == null or not character.is_player or character.slot != slot:
+		push_warning("[Sync] Host: rejected inventory sync for entity #%d from peer %d (slot %d)" % [entity_id, peer_id, slot])
+		return
+
+	# Validate format
+	if not (inventory_data is Array and equipment_data is Dictionary):
+		push_warning("[Sync] Host: invalid inventory sync data format from peer %d" % peer_id)
+		return
+
+	# Validate item conservation so items cannot be duplicated or invented
+	if not _validate_item_conservation(character, inventory_data, equipment_data):
+		push_warning("[Sync] Host: item conservation check failed for peer %d" % peer_id)
+		_client_receive_inventory.rpc_id(peer_id, character.entity_id, character.inventory.save())
+		_client_receive_equipment.rpc_id(peer_id, character.entity_id, character.equipment.save())
+		return
+
+	# Apply the client's inventory and equipment changes without re-broadcasting to sender
+	_applying_client_sync = true
+	character.inventory.load_data(inventory_data)
+	character.equipment.load_data(equipment_data)
+	_applying_client_sync = false
+
