@@ -19,4 +19,4 @@ Open findings from the review of commits since `d209c54` (HIT-1, GSC-7, TEM-10, 
 - **Two places decide who counts as the player side** — `AttackAction._is_valid_target` checks PLAYER or FRIENDLY, and `PlayerController._find_attackable_at` has its own similar rule. Could be one helper on `Character`.
 - **Team value from the host isn't checked** — `World._client_set_team` turns any number into `Character.Team` without checking it's valid. The message only comes from the host, so the risk is low.
 - **Equipment loading depends on GameData being ready** — `Equipment.load_data` checks items through `can_equip` and GameData. If GameData isn't loaded yet, every equipped item is dropped with a warning.
-- **Equipping doesn't use the inventory** — equipping an item doesn't take it out of the inventory. This may be decided by a later task; there is no test either way.
+- **Equipping doesn't use the inventory** — Resolved: equipping via the inventory window cursor moves the item from the inventory slot onto the cursor and into the equipment slot.

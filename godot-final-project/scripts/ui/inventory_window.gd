@@ -1,8 +1,8 @@
 extends CanvasLayer
 class_name InventoryWindow
 
-# Asks the ActionSystem to drop items from a slot. The window never changes the inventory itself
-signal drop_requested(slot_index: int, count: int)
+# Asks the ActionSystem to drop items from a slot or from cursor. The window never changes ground items itself
+signal drop_requested(slot_index: int, count: int, item_id: String)
 
 const SLOT_SCENE: PackedScene = preload("res://scenes/ui/inventory_slot.tscn")
 
@@ -14,11 +14,15 @@ var inventory: Inventory
 var equipment: Equipment
 # The species deciding which equipment slots appear
 var species: SpeciesResource
-# The slot picked for dropping, or -1 if none
-var selected_slot: int = -1
 
-# Shared by every slot, so only one can be selected at a time
-var slot_group := ButtonGroup.new()
+# Currently held item on the mouse cursor
+var _held_item_id: String = ""
+var _held_count: int = 0
+
+# Floating visual element following the mouse cursor when holding an item
+var _held_item_cursor: Control
+var _held_item_icon: TextureRect
+var _held_count_label: Label
 
 @onready var window: Control = $Window
 @onready var slot_grid: GridContainer = %SlotGrid
@@ -29,10 +33,50 @@ var slot_group := ButtonGroup.new()
 
 # Called when the node enters the scene tree for the first time
 func _ready() -> void:
-	# Clicking the selected slot again deselects it
-	slot_group.allow_unpress = true
+	# Set up the floating cursor visual for holding items
+	_setup_held_cursor_visual()
 	_refresh()
 	_refresh_equipment()
+
+
+# Ensures any held item is returned to inventory if the window leaves the scene tree
+func _exit_tree() -> void:
+	_return_held_item_to_inventory()
+
+
+# Updates the position of the floating item cursor every frame to track the mouse
+func _process(_delta: float) -> void:
+	if _held_item_cursor and _held_item_cursor.visible:
+		_held_item_cursor.global_position = _held_item_cursor.get_global_mouse_position()
+
+
+# Creates and configures the floating visual indicator that follows the cursor
+func _setup_held_cursor_visual() -> void:
+	_held_item_cursor = Control.new()
+	_held_item_cursor.name = "HeldItemCursor"
+	_held_item_cursor.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_held_item_cursor.z_index = 100
+	_held_item_cursor.visible = false
+
+	# Floating icon centered at mouse position
+	_held_item_icon = TextureRect.new()
+	_held_item_icon.custom_minimum_size = Vector2(32, 32)
+	_held_item_icon.position = Vector2(-16, -16)
+	_held_item_icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_held_item_icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_held_item_icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	_held_item_cursor.add_child(_held_item_icon)
+
+	# Label showing stack count at bottom right of icon
+	_held_count_label = Label.new()
+	_held_count_label.position = Vector2(4, 2)
+	_held_count_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_held_count_label.add_theme_color_override("font_outline_color", Color.BLACK)
+	_held_count_label.add_theme_constant_override("outline_size", 4)
+	_held_count_label.add_theme_font_size_override("font_size", 10)
+	_held_item_cursor.add_child(_held_count_label)
+
+	add_child(_held_item_cursor)
 
 
 # ==============================================================================
@@ -41,6 +85,9 @@ func _ready() -> void:
 
 # Shows a character's inventory and equipment, replacing what was shown before
 func set_character(new_character: Character) -> void:
+	# Return any currently held item before switching character
+	_return_held_item_to_inventory()
+
 	character = new_character
 	if character:
 		set_inventory(character.inventory)
@@ -76,18 +123,36 @@ func set_equipment(new_equipment: Equipment, new_species: SpeciesResource = null
 
 
 # ==============================================================================
-# Input
+# Input & Toggling
 # ==============================================================================
 
-# Opens and closes the window with the inventory key
+# Opens and closes the window with the inventory key, or drops held item when clicking outside
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("toggle_inventory"):
 		toggle()
+		return
+
+	# Clicking outside the inventory window while holding an item drops it (GSC-24)
+	if window.visible and has_held_item():
+		var mouse_button_event := event as InputEventMouseButton
+		if mouse_button_event and mouse_button_event.button_index == MOUSE_BUTTON_LEFT and mouse_button_event.pressed:
+			var mouse_pos: Vector2 = mouse_button_event.position
+			var window_rect: Rect2 = window.get_global_rect()
+			if not window_rect.has_point(mouse_pos):
+				# Drop all held items onto player's tile, costing one turn
+				drop_requested.emit(-1, _held_count, _held_item_id)
+				_clear_held_item()
+				get_viewport().set_input_as_handled()
 
 
-# Opens the window if it's closed, otherwise closes it
+# Opens the window if it's closed, otherwise closes it and returns any held items (GSC-23)
 func toggle() -> void:
-	window.visible = not window.visible
+	if window.visible:
+		# Closing returns any item held on cursor back to the inventory
+		_return_held_item_to_inventory()
+		window.visible = false
+	else:
+		window.visible = true
 
 
 # ==============================================================================
@@ -104,12 +169,10 @@ func _refresh() -> void:
 
 	# Fill each slot button from its inventory slot
 	for index: int in slot_count:
-		var slot_button: InventorySlot = slot_grid.get_child(index)
+		var slot_button: InventorySlot = slot_grid.get_child(index) as InventorySlot
 		slot_button.set_contents(inventory.get_slot_item(index), inventory.get_slot_count(index))
 
-	# Forget a selection whose slot has been emptied
-	if selected_slot >= 0 and (not inventory or inventory.get_slot_count(selected_slot) == 0):
-		_select_slot(-1)
+	_update_slot_interactivity()
 	_update_drop_buttons()
 
 
@@ -137,26 +200,29 @@ func _refresh_equipment() -> void:
 		var item_id: String = equipment.get_slot_item(slot_name) if equipment else ""
 		slot_button.set_contents(item_id, 1 if not item_id.is_empty() else 0)
 
+	_update_slot_interactivity()
+
 
 # Makes the grid hold exactly slot_count slot buttons
 func _build_slots(slot_count: int) -> void:
-	# Remove extra slots. remove_child first, since queue_free leaves them in the grid until the frame ends
+	# Remove extra slots
 	while slot_grid.get_child_count() > slot_count:
 		var extra: Node = slot_grid.get_child(slot_grid.get_child_count() - 1)
 		slot_grid.remove_child(extra)
 		extra.queue_free()
 
-	# Add missing slots
+	# Add missing slots with click handlers
 	while slot_grid.get_child_count() < slot_count:
 		var slot_button: InventorySlot = SLOT_SCENE.instantiate()
-		slot_button.button_group = slot_group
-		slot_button.toggled.connect(_on_slot_toggled)
+		slot_button.toggle_mode = false
+		slot_button.pressed.connect(func() -> void: _on_inventory_slot_clicked(slot_button.get_index()))
 		slot_grid.add_child(slot_button)
 
 
 # Makes the equipment container hold exactly slots_to_show.size() slot entries
 func _build_equipment_slots(slots_to_show: Array[String]) -> void:
 	var required_count: int = slots_to_show.size()
+
 	# Remove extra slots
 	while equipment_container.get_child_count() > required_count:
 		var extra: Node = equipment_container.get_child(equipment_container.get_child_count() - 1)
@@ -179,48 +245,257 @@ func _build_equipment_slots(slots_to_show: Array[String]) -> void:
 		# Slot button showing the equipped item icon
 		var slot_button: InventorySlot = SLOT_SCENE.instantiate()
 		slot_button.name = "SlotButton"
+		slot_button.toggle_mode = false
+		slot_button.pressed.connect(func() -> void: _on_equipment_cell_clicked(cell))
 		cell.add_child(slot_button)
 
 		equipment_container.add_child(cell)
 
 
-# Selects a slot, or clears the selection with -1
-func _select_slot(index: int) -> void:
-	selected_slot = index
-	if index < 0:
-		var pressed: BaseButton = slot_group.get_pressed_button()
-		if pressed:
-			pressed.set_pressed_no_signal(false)
-	_update_drop_buttons()
+# Updates clickability of slots based on whether an item is held on cursor
+func _update_slot_interactivity() -> void:
+	var holding: bool = has_held_item()
+
+	# Inventory slots: enabled if holding an item or slot holds an item
+	if slot_grid:
+		for index: int in slot_grid.get_child_count():
+			var slot_button: InventorySlot = slot_grid.get_child(index) as InventorySlot
+			if slot_button:
+				var has_item: bool = inventory != null and not inventory.get_slot_item(index).is_empty()
+				slot_button.disabled = not (holding or has_item)
+
+	# Equipment slots: enabled if holding an item or slot has equipped item
+	if equipment_container and equipment:
+		var slots_to_show: Array[String] = []
+		if species and not species.equipment_slots.is_empty():
+			slots_to_show = species.equipment_slots
+		else:
+			slots_to_show = equipment.get_slots()
+
+		for index: int in equipment_container.get_child_count():
+			var slot_cell: Control = equipment_container.get_child(index)
+			var slot_button: InventorySlot = slot_cell.get_node_or_null("SlotButton") as InventorySlot
+			if slot_button and index < slots_to_show.size():
+				var slot_name: String = slots_to_show[index]
+				var has_item: bool = not equipment.is_slot_empty(slot_name)
+				slot_button.disabled = not (holding or has_item)
 
 
-# Enables the drop buttons only while a slot is selected
+# Enables drop buttons only while an item is held on cursor
 func _update_drop_buttons() -> void:
-	var has_selection: bool = selected_slot >= 0
-	drop_one_button.disabled = not has_selection
-	drop_all_button.disabled = not has_selection
+	var holding: bool = has_held_item()
+	drop_one_button.disabled = not holding
+	drop_all_button.disabled = not holding
 
 
-# ==============================================================================
-# Signal Callbacks
-# ==============================================================================
+# Updates the floating cursor visual to match the currently held item
+func _update_held_item_display() -> void:
+	if not _held_item_cursor:
+		return
 
-# Remembers the slot that is pressed now, or none if it was clicked again
-# Reads the group rather than the toggled slot, since switching slots also unpresses the old one
-func _on_slot_toggled(_is_pressed: bool) -> void:
-	var pressed: BaseButton = slot_group.get_pressed_button()
-	selected_slot = pressed.get_index() if pressed else -1
+	if not has_held_item():
+		_held_item_cursor.visible = false
+		return
+
+	# Show the held item icon and count
+	var item: ItemResource = GameData.get_item(_held_item_id)
+	if item:
+		_held_item_icon.texture = item.get_display_icon()
+		_held_count_label.text = str(_held_count) if _held_count > 1 else ""
+		_held_item_cursor.visible = true
+		_held_item_cursor.global_position = _held_item_cursor.get_global_mouse_position()
+	else:
+		_held_item_cursor.visible = false
+
+
+# Clears the held item state and hides the floating cursor
+func _clear_held_item() -> void:
+	_held_item_id = ""
+	_held_count = 0
+	_update_held_item_display()
 	_update_drop_buttons()
+	_update_slot_interactivity()
 
 
-# Asks to drop one item from the selected slot
+# Returns held items back into inventory; drops any remainder on tile (GSC-23)
+func _return_held_item_to_inventory() -> void:
+	if not has_held_item():
+		return
+
+	# If inventory exists, try to put items back into slots
+	if inventory:
+		var leftover: int = inventory.add_item(_held_item_id, _held_count)
+		if leftover > 0:
+			drop_requested.emit(-1, leftover, _held_item_id)
+	else:
+		drop_requested.emit(-1, _held_count, _held_item_id)
+
+	_clear_held_item()
+
+
+# ==============================================================================
+# Queries
+# ==============================================================================
+
+# Returns true if an item is currently held on the cursor
+func has_held_item() -> bool:
+	return not _held_item_id.is_empty() and _held_count > 0
+
+
+# Returns the id of the item currently held on the cursor
+func get_held_item_id() -> String:
+	return _held_item_id
+
+
+# Returns the count of the item currently held on the cursor
+func get_held_count() -> int:
+	return _held_count
+
+
+# ==============================================================================
+# Slot Interaction Callbacks
+# ==============================================================================
+
+# Handles clicking on an inventory slot: picks up, places, swaps, or merges (GSC-20, GSC-21)
+func _on_inventory_slot_clicked(index: int) -> void:
+	if not inventory or index < 0 or index >= inventory.slots.size():
+		return
+
+	# 1. Cursor is empty: pick up the slot's stack onto cursor (GSC-20)
+	if not has_held_item():
+		var slot_item: String = inventory.get_slot_item(index)
+		var slot_count: int = inventory.get_slot_count(index)
+		if slot_item.is_empty() or slot_count <= 0:
+			return
+
+		_held_item_id = slot_item
+		_held_count = slot_count
+		inventory.remove_from_slot(index, slot_count)
+		_update_held_item_display()
+		_update_drop_buttons()
+		_update_slot_interactivity()
+		return
+
+	# 2. Cursor is holding an item (GSC-21)
+	var target_item: String = inventory.get_slot_item(index)
+	var target_count: int = inventory.get_slot_count(index)
+
+	# 2A. Target slot is empty: place entire held stack into slot
+	if target_item.is_empty() or target_count <= 0:
+		inventory.slots[index] = {"item": _held_item_id, "count": _held_count}
+		_clear_held_item()
+		inventory.changed.emit()
+		return
+
+	# 2B. Target slot has the same item: merge stacks up to max stack
+	if target_item == _held_item_id:
+		var max_stack: int = inventory._get_max_stack(_held_item_id)
+		var available_space: int = max_stack - target_count
+		if available_space > 0:
+			var transfer_amount: int = mini(_held_count, available_space)
+			inventory.slots[index]["count"] += transfer_amount
+			_held_count -= transfer_amount
+			if _held_count <= 0:
+				_clear_held_item()
+			else:
+				_update_held_item_display()
+			inventory.changed.emit()
+			return
+
+	# 2C. Target slot has a different item or is at max stack: swap them
+	inventory.slots[index] = {"item": _held_item_id, "count": _held_count}
+	_held_item_id = target_item
+	_held_count = target_count
+	_update_held_item_display()
+	_update_drop_buttons()
+	_update_slot_interactivity()
+	inventory.changed.emit()
+
+
+# Handles clicking on an equipment slot cell: picks up or equips/swaps (GSC-22)
+func _on_equipment_cell_clicked(cell: Control) -> void:
+	if not equipment or not equipment_container:
+		return
+
+	var slots_to_show: Array[String] = []
+	if species and not species.equipment_slots.is_empty():
+		slots_to_show = species.equipment_slots
+	else:
+		slots_to_show = equipment.get_slots()
+
+	var index: int = cell.get_index()
+	if index < 0 or index >= slots_to_show.size():
+		return
+	var slot_name: String = slots_to_show[index]
+
+	# 1. Cursor is empty: pick up the equipped item onto cursor (GSC-22)
+	if not has_held_item():
+		if equipment.is_slot_empty(slot_name):
+			return
+		var unequipped_id: String = equipment.unequip(slot_name)
+		if not unequipped_id.is_empty():
+			_held_item_id = unequipped_id
+			_held_count = 1
+			_update_held_item_display()
+			_update_drop_buttons()
+			_update_slot_interactivity()
+		return
+
+	# 2. Cursor is holding an item: check if it can be equipped in this slot
+	if not equipment.can_equip(slot_name, _held_item_id):
+		return
+
+	# 2A. Equipment slot is empty: equip one item from cursor
+	if equipment.is_slot_empty(slot_name):
+		equipment.equip(slot_name, _held_item_id)
+		_held_count -= 1
+		if _held_count <= 0:
+			_clear_held_item()
+		else:
+			_update_held_item_display()
+		_update_drop_buttons()
+		_update_slot_interactivity()
+		return
+
+	# 2B. Equipment slot has an item: swap if held count is exactly 1
+	if _held_count == 1:
+		var old_equipped_id: String = equipment.unequip(slot_name)
+		equipment.equip(slot_name, _held_item_id)
+		_held_item_id = old_equipped_id
+		_held_count = 1
+		_update_held_item_display()
+		_update_drop_buttons()
+		_update_slot_interactivity()
+
+
+# ==============================================================================
+# Button Callbacks
+# ==============================================================================
+
+# Drops 1 item from the cursor stack onto player tile (GSC-24)
 func _on_drop_one_button_pressed() -> void:
-	drop_requested.emit(selected_slot, 1)
+	if not has_held_item():
+		return
+
+	# Drop 1 item and keep the rest on the cursor
+	drop_requested.emit(-1, 1, _held_item_id)
+	_held_count -= 1
+	if _held_count <= 0:
+		_clear_held_item()
+	else:
+		_update_held_item_display()
+	_update_drop_buttons()
+	_update_slot_interactivity()
 
 
-# Asks to drop the whole stack in the selected slot
+# Drops all items from the cursor stack onto player tile (GSC-24)
 func _on_drop_all_button_pressed() -> void:
-	drop_requested.emit(selected_slot, inventory.get_slot_count(selected_slot))
+	if not has_held_item():
+		return
+
+	# Drop all items and clear the cursor
+	drop_requested.emit(-1, _held_count, _held_item_id)
+	_clear_held_item()
 
 
 # Opens or closes the window from the on-screen button

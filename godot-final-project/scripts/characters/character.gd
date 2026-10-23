@@ -70,6 +70,11 @@ var controller: CharacterController
 # Lifecycle & Initialization
 # ==============================================================================
 
+# Connects equipment change signals to stat recalculation
+func _init() -> void:
+	equipment.changed.connect(recalculate_stats)
+
+
 # Called when the node enters the scene tree for the first time
 func _ready() -> void:
 	recalculate_stats()
@@ -88,7 +93,7 @@ func _update_equipment_slots() -> void:
 		equipment.setup_slots(species.equipment_slots)
 
 
-# Works out the character's stats from its species and class. Anything that changes stats (equipment, status effects,
+# Works out the character's stats from its species, class, and equipped items. Anything that changes stats (equipment, status effects,
 # cultivation) adds to this and calls it again. Unknown stat names in the resources are reported, since they'd never be read
 func recalculate_stats() -> void:
 	current_stats = {}
@@ -98,6 +103,26 @@ func recalculate_stats() -> void:
 		# For each stat in character class, add to current stats
 		for stat: String in character_class.stat_modifiers:
 			current_stats[stat] = current_stats.get(stat, 0) + character_class.stat_modifiers[stat]
+
+	# Add stat modifiers from all equipped items
+	if equipment:
+		for slot_name: String in equipment.get_slots():
+			var item_id: String = equipment.get_slot_item(slot_name)
+			if item_id.is_empty():
+				continue
+			var item: ItemResource = GameData.get_item(item_id)
+			if item == null:
+				continue
+			for stat: String in item.stat_modifiers:
+				var mod_val: Variant = item.stat_modifiers[stat]
+				var amount: int = 0
+				if mod_val is int:
+					var whole_amount: int = mod_val
+					amount = whole_amount
+				elif mod_val is float:
+					var decimal_amount: float = mod_val
+					amount = roundi(decimal_amount)
+				current_stats[stat] = current_stats.get(stat, 0) + amount
 
 	# Warn about stat names that nothing will ever read
 	for stat: String in current_stats:

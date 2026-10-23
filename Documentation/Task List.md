@@ -2,8 +2,7 @@
 
 ## Current Tasks
 
-1. Move, stack, equip, and drop items using the cursor in the inventory window (`INV-3`, `GSC-20` to `GSC-24`)
-2. Equipped weapons and shields affect combat
+- All current tasks are done
 
 ## Long Term Plan
 

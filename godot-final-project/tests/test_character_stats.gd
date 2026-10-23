@@ -46,3 +46,37 @@ func test_known_stat_names() -> void:
 	assert_bool(Stats.is_known(Stats.EVA)).is_true()
 	assert_bool(Stats.is_known("atk_potential")).is_true()
 	assert_bool(Stats.is_known("sped")).is_false()
+
+
+# Equipped weapons and armor add their stat modifiers to character stats
+func test_equipment_stat_modifiers_add_to_stats() -> void:
+	var character: Character = auto_free(Character.new())
+	character.species = SpeciesResource.new()
+	character.recalculate_stats()
+	var base_atk: int = character.get_atk()
+	var base_def: int = character.get_def()
+
+	# Equipping sword (+5 Atk) and shield (+3 Def)
+	character.equipment.equip(Equipment.SLOT_MAIN_HAND, "sword")
+	character.equipment.equip(Equipment.SLOT_OFF_HAND, "shield")
+	assert_int(character.get_atk()).is_equal(base_atk + 5)
+	assert_int(character.get_def()).is_equal(base_def + 3)
+
+	# Unequipping restores base stats immediately
+	character.equipment.unequip(Equipment.SLOT_MAIN_HAND)
+	character.equipment.unequip(Equipment.SLOT_OFF_HAND)
+	assert_int(character.get_atk()).is_equal(base_atk)
+	assert_int(character.get_def()).is_equal(base_def)
+
+
+# Dual wielding two melee weapons sums their stat bonuses
+func test_dual_wielding_swords_stacks_atk() -> void:
+	var character: Character = auto_free(Character.new())
+	character.species = SpeciesResource.new()
+	character.recalculate_stats()
+	var base_atk: int = character.get_atk()
+
+	# Equip a sword in both main hand and off hand (+5 Atk each = +10 Atk)
+	character.equipment.equip(Equipment.SLOT_MAIN_HAND, "sword")
+	character.equipment.equip(Equipment.SLOT_OFF_HAND, "sword")
+	assert_int(character.get_atk()).is_equal(base_atk + 10)

@@ -84,11 +84,11 @@ The info hub shows information about whatever the mouse is over. For now that is
 - `GSC-9` The inventory window opens and closes with the I key or an on-screen Inventory button - [Implemented]
 - `GSC-10` Clicking a slot selects it - [Implemented]
 - `GSC-12` Drop 1 or Drop All drops from the selected slot onto your tile (see `GRD-5`) - [Implemented]
-- `GSC-20` Clicking an item attaches its stack to the mouse cursor to move it - [High]
-- `GSC-21` Clicking an inventory slot while holding an item places, swaps, or merges it into that slot - [High]
-- `GSC-22` Clicking an equipment slot with a valid item equips it; clicking an equipped slot picks it up - [High]
-- `GSC-23` Closing the inventory window returns any item held on the cursor back to the inventory - [High]
-- `GSC-24` Clicking outside the inventory window or clicking Drop drops the held item onto your tile, costing one turn (see `GRD-5`) - [High]
+- `GSC-20` Clicking an item attaches its stack to the mouse cursor to move it - [Implemented]
+- `GSC-21` Clicking an inventory slot while holding an item places, swaps, or merges it into that slot - [Implemented]
+- `GSC-22` Clicking an equipment slot with a valid item equips it; clicking an equipped slot picks it up - [Implemented]
+- `GSC-23` Closing the inventory window returns any item held on the cursor back to the inventory - [Implemented]
+- `GSC-24` Clicking outside the inventory window or clicking Drop drops the held item onto your tile, costing one turn (see `GRD-5`) - [Implemented]
 
 # World Map Screen
 

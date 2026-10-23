@@ -109,9 +109,10 @@ func spawn_entity(data: Dictionary, entity_id: int = -1) -> Entity:
 	# Characters also sync their inventory and HP, and join the turn order
 	var character := entity as Character
 	if character:
-		# Send inventory changes to the player who owns it
+		# Send inventory and equipment changes to the player who owns it
 		if multiplayer.is_server():
 			character.inventory.changed.connect(_on_character_inventory_changed.bind(character))
+			character.equipment.changed.connect(_on_character_equipment_changed.bind(character))
 			# Send HP changes to the players on this map
 			character.hp_changed.connect(_on_character_hp_changed.bind(character))
 		character_spawned.emit(character)
@@ -459,6 +460,17 @@ func _on_character_inventory_changed(character: Character) -> void:
 	_client_receive_inventory.rpc_id(peer_id, character.entity_id, character.inventory.save())
 
 
+# Host: sends a player's changed equipment to that player
+func _on_character_equipment_changed(character: Character) -> void:
+	if not character.is_player:
+		return
+	# The host's own equipment is already up to date, and offline players can't receive it
+	var peer_id: int = Network.get_peer_id(character.slot)
+	if peer_id == 0 or peer_id == multiplayer.get_unique_id():
+		return
+	_client_receive_equipment.rpc_id(peer_id, character.entity_id, character.equipment.save())
+
+
 # Client: creates an entity the host spawned
 @rpc("authority", "call_remote", "reliable")
 func _client_spawn_entity(data: Dictionary, entity_id: int) -> void:
@@ -517,6 +529,16 @@ func _client_receive_inventory(entity_id: int, inventory_data: Array) -> void:
 		_report_desync(entity_id, "inventory")
 		return
 	character.inventory.load_data(inventory_data)
+
+
+# Client: replaces a character's equipment with the host's copy
+@rpc("authority", "call_remote", "reliable")
+func _client_receive_equipment(entity_id: int, equipment_data: Dictionary) -> void:
+	var character := _get_entity(entity_id) as Character
+	if character == null:
+		_report_desync(entity_id, "equipment")
+		return
+	character.equipment.load_data(equipment_data)
 
 
 # Client: the host sent an update for an entity this computer doesn't have, so host and client disagree about the map

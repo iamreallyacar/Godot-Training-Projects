@@ -7,4 +7,7 @@ script = ExtResource("1_shld1")
 id = "shield"
 display_name = "Shield"
 equipment_type = 2
+stat_modifiers = {
+"def": 3
+}
 metadata/_custom_type_script = "uid://cmhvo3jovqrut"

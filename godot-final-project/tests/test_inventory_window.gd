@@ -89,3 +89,208 @@ func test_set_character_integration() -> void:
 	assert_str(main_hand_button.tooltip_text).is_equal("Sword")
 	assert_bool(off_hand_button.disabled).is_true()
 	assert_str(head_button.tooltip_text).is_equal("Helmet")
+
+
+# Clicking an item attaches its stack to the cursor and clears the slot (GSC-20)
+func test_cursor_picks_up_item_from_inventory() -> void:
+	var inventory: Inventory = Inventory.new(5)
+	inventory.add_item("wood", 5)
+	_window.set_inventory(inventory)
+
+	# Click slot 0: attaches stack to cursor and clears slot 0
+	_window._on_inventory_slot_clicked(0)
+	assert_bool(_window.has_held_item()).is_true()
+	assert_str(_window.get_held_item_id()).is_equal("wood")
+	assert_int(_window.get_held_count()).is_equal(5)
+	assert_str(inventory.get_slot_item(0)).is_empty()
+	assert_int(inventory.get_slot_count(0)).is_equal(0)
+
+
+# Clicking an empty slot while holding an item places the stack into that slot (GSC-21)
+func test_cursor_places_item_in_empty_slot() -> void:
+	var inventory: Inventory = Inventory.new(5)
+	inventory.add_item("wood", 3)
+	_window.set_inventory(inventory)
+
+	# Pick up from slot 0 and place into slot 1
+	_window._on_inventory_slot_clicked(0)
+	_window._on_inventory_slot_clicked(1)
+	assert_bool(_window.has_held_item()).is_false()
+	assert_str(inventory.get_slot_item(0)).is_empty()
+	assert_str(inventory.get_slot_item(1)).is_equal("wood")
+	assert_int(inventory.get_slot_count(1)).is_equal(3)
+
+
+# Clicking an occupied slot with a different item swaps the stacks (GSC-21)
+func test_cursor_swaps_different_items() -> void:
+	var inventory: Inventory = Inventory.new(5)
+	inventory.add_item("wood", 4)
+	inventory.add_item("sword", 1)
+	_window.set_inventory(inventory)
+
+	# Pick up wood from slot 0, then click slot 1 (sword)
+	_window._on_inventory_slot_clicked(0)
+	_window._on_inventory_slot_clicked(1)
+
+	# Cursor now holds sword; slot 1 now holds wood
+	assert_bool(_window.has_held_item()).is_true()
+	assert_str(_window.get_held_item_id()).is_equal("sword")
+	assert_int(_window.get_held_count()).is_equal(1)
+	assert_str(inventory.get_slot_item(1)).is_equal("wood")
+	assert_int(inventory.get_slot_count(1)).is_equal(4)
+
+
+# Clicking an occupied slot with matching items merges them up to max stack (GSC-21)
+func test_cursor_merges_same_item_stacks() -> void:
+	var inventory: Inventory = Inventory.new(5)
+	inventory.add_item("wood", 5)
+	inventory.add_item("wood", 10)
+	_window.set_inventory(inventory)
+
+	# Pick up wood from slot 0 (count 5) and merge into slot 1 (count 10)
+	_window._on_inventory_slot_clicked(0)
+	_window._on_inventory_slot_clicked(1)
+	assert_bool(_window.has_held_item()).is_false()
+	assert_int(inventory.get_slot_count(1)).is_equal(15)
+
+
+# Merging matching items over max stack fills slot and leaves remainder on cursor (GSC-21)
+func test_cursor_merges_overflow_keeps_remainder() -> void:
+	var inventory: Inventory = Inventory.new(5)
+	inventory.add_item("wood", 600)
+	inventory.add_item("wood", 600)
+	_window.set_inventory(inventory)
+
+	# Pick up 600 wood and click slot with 600 (max stack 999)
+	_window._on_inventory_slot_clicked(0)
+	_window._on_inventory_slot_clicked(1)
+	assert_int(inventory.get_slot_count(1)).is_equal(999)
+	assert_bool(_window.has_held_item()).is_true()
+	assert_int(_window.get_held_count()).is_equal(201)
+
+
+# Equipping a valid item into empty equipment slot and unequipping onto cursor (GSC-22)
+func test_cursor_equips_and_unequips() -> void:
+	var species: SpeciesResource = SpeciesResource.new()
+	species.equipment_slots = [Equipment.SLOT_MAIN_HAND, Equipment.SLOT_OFF_HAND]
+	var equipment: Equipment = Equipment.new(species.equipment_slots)
+	var inventory: Inventory = Inventory.new(5)
+	inventory.add_item("sword", 1)
+	_window.set_inventory(inventory)
+	_window.set_equipment(equipment, species)
+
+	# Pick up sword and equip into main hand
+	_window._on_inventory_slot_clicked(0)
+	var main_hand_cell: Control = _window.equipment_container.get_child(0)
+	_window._on_equipment_cell_clicked(main_hand_cell)
+	assert_bool(_window.has_held_item()).is_false()
+	assert_str(equipment.get_slot_item(Equipment.SLOT_MAIN_HAND)).is_equal("sword")
+
+	# Clicking equipped main hand unequips it back onto cursor
+	_window._on_equipment_cell_clicked(main_hand_cell)
+	assert_bool(_window.has_held_item()).is_true()
+	assert_str(_window.get_held_item_id()).is_equal("sword")
+	assert_bool(equipment.is_slot_empty(Equipment.SLOT_MAIN_HAND)).is_true()
+
+
+# Attempting to equip an invalid item keeps the item on cursor and leaves slot empty (GSC-22)
+func test_cursor_rejects_invalid_equipment() -> void:
+	var species: SpeciesResource = SpeciesResource.new()
+	species.equipment_slots = [Equipment.SLOT_MAIN_HAND]
+	var equipment: Equipment = Equipment.new(species.equipment_slots)
+	var inventory: Inventory = Inventory.new(5)
+	inventory.add_item("wood", 1)
+	_window.set_inventory(inventory)
+	_window.set_equipment(equipment, species)
+
+	# Wood cannot be equipped in weapon slot
+	_window._on_inventory_slot_clicked(0)
+	var main_hand_cell: Control = _window.equipment_container.get_child(0)
+	_window._on_equipment_cell_clicked(main_hand_cell)
+	assert_bool(_window.has_held_item()).is_true()
+	assert_str(_window.get_held_item_id()).is_equal("wood")
+	assert_bool(equipment.is_slot_empty(Equipment.SLOT_MAIN_HAND)).is_true()
+
+
+# Closing the inventory window returns held items to inventory (GSC-23)
+func test_closing_window_returns_held_item() -> void:
+	var inventory: Inventory = Inventory.new(5)
+	inventory.add_item("wood", 5)
+	_window.set_inventory(inventory)
+	_window.window.visible = true
+
+	# Pick up wood onto cursor
+	_window._on_inventory_slot_clicked(0)
+	assert_bool(_window.has_held_item()).is_true()
+
+	# Close window via toggle
+	_window.toggle()
+	assert_bool(_window.window.visible).is_false()
+	assert_bool(_window.has_held_item()).is_false()
+	assert_int(inventory.count_item("wood")).is_equal(5)
+
+
+# Drop 1 and Drop All buttons drop from the cursor stack (GSC-24)
+func test_drop_buttons_with_cursor_item() -> void:
+	var inventory: Inventory = Inventory.new(5)
+	inventory.add_item("wood", 3)
+	_window.set_inventory(inventory)
+
+	var drop_calls: Array[Dictionary] = []
+	_window.drop_requested.connect(func(slot: int, count: int, item: String) -> void:
+		drop_calls.append({"slot": slot, "count": count, "item": item})
+	)
+
+	# Drop buttons are disabled when cursor is empty
+	assert_bool(_window.drop_one_button.disabled).is_true()
+	assert_bool(_window.drop_all_button.disabled).is_true()
+
+	# Pick up 3 wood: buttons become enabled
+	_window._on_inventory_slot_clicked(0)
+	assert_bool(_window.drop_one_button.disabled).is_false()
+	assert_bool(_window.drop_all_button.disabled).is_false()
+
+	# Drop 1: drops 1, leaves 2 on cursor
+	_window._on_drop_one_button_pressed()
+	assert_int(drop_calls.size()).is_equal(1)
+	assert_int(drop_calls[0]["count"]).is_equal(1)
+	assert_str(drop_calls[0]["item"]).is_equal("wood")
+	assert_int(_window.get_held_count()).is_equal(2)
+
+	# Drop All: drops remaining 2, clears cursor and disables buttons
+	_window._on_drop_all_button_pressed()
+	assert_int(drop_calls.size()).is_equal(2)
+	assert_int(drop_calls[1]["count"]).is_equal(2)
+	assert_bool(_window.has_held_item()).is_false()
+	assert_bool(_window.drop_one_button.disabled).is_true()
+
+
+# Clicking outside the inventory window drops the held stack (GSC-24)
+func test_click_outside_drops_held_item() -> void:
+	var inventory: Inventory = Inventory.new(5)
+	inventory.add_item("wood", 4)
+	_window.set_inventory(inventory)
+	_window.window.visible = true
+	_window.window.size = Vector2(200, 200)
+	_window.window.global_position = Vector2(300, 300)
+
+	var drop_calls: Array[Dictionary] = []
+	_window.drop_requested.connect(func(slot: int, count: int, item: String) -> void:
+		drop_calls.append({"slot": slot, "count": count, "item": item})
+	)
+
+	# Pick up wood onto cursor
+	_window._on_inventory_slot_clicked(0)
+	assert_bool(_window.has_held_item()).is_true()
+
+	# Simulate left mouse click outside window bounds (at 10, 10)
+	var mouse_event := InputEventMouseButton.new()
+	mouse_event.button_index = MOUSE_BUTTON_LEFT
+	mouse_event.pressed = true
+	mouse_event.position = Vector2(10, 10)
+	_window._unhandled_input(mouse_event)
+
+	assert_int(drop_calls.size()).is_equal(1)
+	assert_int(drop_calls[0]["count"]).is_equal(4)
+	assert_str(drop_calls[0]["item"]).is_equal("wood")
+	assert_bool(_window.has_held_item()).is_false()

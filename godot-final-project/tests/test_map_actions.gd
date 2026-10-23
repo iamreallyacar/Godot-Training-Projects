@@ -294,6 +294,18 @@ func test_drop_too_many_is_refused() -> void:
 	assert_bool(DropAction.new(0, 3).is_valid(_world, player)).is_false()
 
 
+# Dropping directly by item id places items on the actor's tile without touching inventory
+func test_drop_by_item_id() -> void:
+	var player: Character = _add_character(Character.Team.PLAYER, Vector2i(5, 5), 1)
+
+	# Direct drop of 2 wood: lies on the player's tile
+	var drop: DropAction = DropAction.new(-1, 2, "wood")
+	assert_bool(drop.is_valid(_world, player)).is_true()
+	drop.perform(_world, player)
+	assert_int(_world.get_ground_items_at(Vector2i(5, 5))[0].count).is_equal(2)
+	assert_int(player.inventory.count_item("wood")).is_equal(0)
+
+
 # Dropping the same item twice adds to one pile
 func test_drops_share_a_pile() -> void:
 	_world.drop_items_at("wood", 2, Vector2i(3, 3))

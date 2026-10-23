@@ -91,3 +91,76 @@ func test_resolve_attack_hit_and_miss() -> void:
 	var miss_result: Dictionary = Combat.resolve_attack(attacker, defender, 101)
 	assert_bool(miss_result["hit"]).is_false()
 	assert_int(miss_result["damage"]).is_equal(0)
+
+
+# Equipping a weapon increases combat damage dealt by the weapon's Atk bonus
+func test_equipped_weapon_increases_damage() -> void:
+	var attacker: Character = auto_free(Character.new())
+	var defender: Character = auto_free(Character.new())
+	attacker.species = SpeciesResource.new()
+	defender.species = SpeciesResource.new()
+	attacker.recalculate_stats()
+	defender.recalculate_stats()
+
+	# Base unarmed damage
+	var base_damage: int = Combat.calculate_damage(attacker, defender)
+
+	# Attacker equips a sword (+5 Atk)
+	attacker.equipment.equip(Equipment.SLOT_MAIN_HAND, "sword")
+	var weapon_damage: int = Combat.calculate_damage(attacker, defender)
+	assert_int(weapon_damage).is_equal(base_damage + 5)
+
+
+# Equipping a shield reduces damage taken by the shield's Def bonus
+func test_equipped_shield_reduces_damage() -> void:
+	var attacker: Character = auto_free(Character.new())
+	var defender: Character = auto_free(Character.new())
+	attacker.species = SpeciesResource.new()
+	defender.species = SpeciesResource.new()
+	attacker.equipment.equip(Equipment.SLOT_MAIN_HAND, "sword")
+	attacker.recalculate_stats()
+	defender.recalculate_stats()
+
+	# Defender has no shield
+	var unshielded_damage: int = Combat.calculate_damage(attacker, defender)
+
+	# Defender equips shield (+3 Def)
+	defender.equipment.equip(Equipment.SLOT_OFF_HAND, "shield")
+	var shielded_damage: int = Combat.calculate_damage(attacker, defender)
+	assert_int(shielded_damage).is_equal(unshielded_damage - 3)
+
+
+# Dual wielding two weapons increases combat damage by both weapons' Atk bonuses
+func test_dual_wield_increases_combat_damage() -> void:
+	var attacker: Character = auto_free(Character.new())
+	var defender: Character = auto_free(Character.new())
+	attacker.species = SpeciesResource.new()
+	defender.species = SpeciesResource.new()
+	attacker.recalculate_stats()
+	defender.recalculate_stats()
+
+	var base_damage: int = Combat.calculate_damage(attacker, defender)
+
+	# Equip sword in main hand and off hand (+5 + 5 = +10 Atk)
+	attacker.equipment.equip(Equipment.SLOT_MAIN_HAND, "sword")
+	attacker.equipment.equip(Equipment.SLOT_OFF_HAND, "sword")
+	var dual_wield_damage: int = Combat.calculate_damage(attacker, defender)
+	assert_int(dual_wield_damage).is_equal(base_damage + 10)
+
+
+# High defense from shield and armor never reduces damage below MIN_DAMAGE
+func test_equipped_combat_respects_minimum_damage() -> void:
+	var attacker: Character = auto_free(Character.new())
+	var defender: Character = auto_free(Character.new())
+	attacker.species = SpeciesResource.new()
+	defender.species = SpeciesResource.new()
+	attacker.recalculate_stats()
+	defender.recalculate_stats()
+
+	# Defender equips shield and helmet and has high Def
+	defender.equipment.equip(Equipment.SLOT_OFF_HAND, "shield")
+	defender.equipment.equip(Equipment.SLOT_HEAD, "helmet")
+	defender.current_stats[Stats.DEF] = 1000
+
+	# Damage is clamped to at least MIN_DAMAGE (1)
+	assert_int(Combat.calculate_damage(attacker, defender)).is_equal(Combat.MIN_DAMAGE)

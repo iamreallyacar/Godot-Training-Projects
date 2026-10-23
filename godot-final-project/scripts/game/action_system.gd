@@ -339,6 +339,10 @@ func _on_world_cleared() -> void:
 	is_processing_turn = false
 
 
-# Triggered when the inventory window asks to drop items from a slot
-func _on_inventory_window_drop_requested(slot_index: int, count: int) -> void:
-	request_local_action(DropAction.new(slot_index, count))
+# Triggered when the inventory window asks to drop items from a slot or from the cursor
+func _on_inventory_window_drop_requested(slot_index: int, count: int, item_id: String = "") -> void:
+	# If a slot index is provided, drop from slot; otherwise drop the specified item directly
+	if slot_index >= 0:
+		request_local_action(DropAction.new(slot_index, count))
+	else:
+		request_local_action(DropAction.new(-1, count, item_id))

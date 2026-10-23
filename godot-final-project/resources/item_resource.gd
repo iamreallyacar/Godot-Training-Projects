@@ -23,11 +23,25 @@ enum EquipmentType {
 @export_range(1, 999) var max_stack: int = 1
 # What gear slot this item fits into, if any
 @export var equipment_type: EquipmentType = EquipmentType.NONE
+# Stat bonuses granted to the wearer when this item is equipped (e.g. atk, def)
+@export var stat_modifiers: Dictionary = {}
 
 
 # Returns the item's icon, or MISSING_ICON if it has none yet
 func get_display_icon() -> Texture2D:
 	return icon if icon else MISSING_ICON
+
+
+# Returns the bonus to a stat granted by this item, or 0 if none
+func get_stat_modifier(stat: String) -> int:
+	var value: Variant = stat_modifiers.get(stat, 0)
+	if value is int:
+		var whole: int = value
+		return whole
+	if value is float:
+		var decimal_number: float = value
+		return roundi(decimal_number)
+	return 0
 
 
 # Returns true if this item can be equipped
