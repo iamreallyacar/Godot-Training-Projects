@@ -177,3 +177,27 @@ func test_equipped_combat_respects_minimum_damage() -> void:
 
 	# Damage is clamped to at least MIN_DAMAGE (1)
 	assert_int(Combat.calculate_damage(attacker, defender)).is_equal(Combat.MIN_DAMAGE)
+
+
+# Ranged attacks use the ranged slot weapon without swapping hand gear (EQP-11)
+func test_ranged_attack_damage_uses_ranged_slot_weapon() -> void:
+	var attacker: Character = auto_free(Character.new())
+	var defender: Character = auto_free(Character.new())
+	attacker.species = SpeciesResource.new()
+	defender.species = SpeciesResource.new()
+
+	# Attacker dual-wields two swords (+5 + 5 = +10 Atk) and holds a bow in ranged slot (+4 Atk)
+	attacker.equipment.equip(Equipment.SLOT_MAIN_HAND, "sword")
+	attacker.equipment.equip(Equipment.SLOT_OFF_HAND, "sword")
+	attacker.equipment.equip(Equipment.SLOT_RANGED, "bow")
+	attacker.recalculate_stats()
+	defender.recalculate_stats()
+
+	# Base attacker Atk is 10, defender Def is 5
+	# Melee attack damage uses dual swords: (10 + 10) - 5 = 15
+	var melee_damage: int = Combat.calculate_damage(attacker, defender, false)
+	assert_int(melee_damage).is_equal(15)
+
+	# Ranged attack damage uses bow without hand weapon bonuses: (10 + 4) - 5 = 9
+	var ranged_damage: int = Combat.calculate_damage(attacker, defender, true)
+	assert_int(ranged_damage).is_equal(9)

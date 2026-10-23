@@ -6,6 +6,9 @@ class_name AttackAction
 
 const TYPE: String = "attack"
 
+# Maximum tile distance for a ranged weapon attack (e.g. Bow, EQP-11)
+const RANGED_ATTACK_RANGE: int = 4
+
 # The entity id of the character being attacked
 var target_id: int
 # True to chase and keep attacking until the target is defeated, false to hit once
@@ -24,12 +27,12 @@ func get_type() -> String:
 
 
 # The actor must still be standing and the target must be an enemy on the same map with HP left.
-# A single attack also needs the target beside the actor
+# A single attack also needs the target beside the actor or within ranged weapon attack range (EQP-11)
 func is_valid(world: World, actor: Character) -> bool:
 	var target: Character = _get_target(world)
 	if actor.is_defeated() or not _is_valid_target(world, actor, target):
 		return false
-	return auto or _is_adjacent(actor, target)
+	return auto or _is_adjacent(actor, target) or _can_shoot(actor, target)
 
 
 # An auto attack can go on while it can hit the target or take a step closer to it. Once it can't get any closer,
@@ -38,23 +41,22 @@ func can_progress(world: World, actor: Character) -> bool:
 	if not is_valid(world, actor):
 		return false
 	var target: Character = _get_target(world)
-	return _is_adjacent(actor, target) or world.find_path(actor, target.grid_pos).size() >= 2
+	return _is_adjacent(actor, target) or _can_shoot(actor, target) or world.find_path(actor, target.grid_pos).size() >= 2
 
 
 # A hit takes one turn, and a chasing step takes a step's worth of turns (several on the world map)
 func get_step_cost(world: World, actor: Character) -> int:
 	var target: Character = _get_target(world)
-	if target == null or _is_adjacent(actor, target):
+	if target == null or _is_adjacent(actor, target) or _can_shoot(actor, target):
 		return 1
 	return world.turns_per_step
 
 
-# Hits the target if it is beside the actor, or steps towards it. Returns true once the attack is over
+# Hits the target if beside the actor, shoots it if within ranged range, or steps towards it. Returns true once the attack is over
 func perform(world: World, actor: Character) -> bool:
 	var target: Character = _get_target(world)
 
-	# Next to the target: attack it, which takes a turn. A single attack is finished after one swing,
-	# an auto attack once the target is defeated
+	# Next to the target: melee attack
 	if _is_adjacent(actor, target):
 		# Attacking a Neutral turns it Hostile immediately, even on a miss (TEM-10)
 		if target.team == Character.Team.NEUTRAL:
@@ -64,7 +66,7 @@ func perform(world: World, actor: Character) -> bool:
 		# Roll to hit and apply damage on success, or log a miss
 		var attacker_name: String = MessageLog.escape_bbcode(actor.get_display_name())
 		var target_name: String = MessageLog.escape_bbcode(target.get_display_name())
-		var attack_result: Dictionary = Combat.resolve_attack(actor, target)
+		var attack_result: Dictionary = Combat.resolve_attack(actor, target, -1, false)
 		if attack_result["hit"]:
 			var damage: int = attack_result["damage"]
 			target.take_damage(damage)
@@ -75,6 +77,29 @@ func perform(world: World, actor: Character) -> bool:
 				return true
 		else:
 			world.log_message("%s misses %s" % [attacker_name, target_name])
+		return not auto
+
+	# Farther than 1 tile away and within ranged weapon range: shoot ranged attack using ranged slot weapon (EQP-11)
+	if _can_shoot(actor, target):
+		# Attacking a Neutral turns it Hostile immediately, even on a miss (TEM-10)
+		if target.team == Character.Team.NEUTRAL:
+			world.set_character_team(target, Character.Team.HOSTILE)
+			world.log_message("%s became hostile!" % MessageLog.escape_bbcode(target.get_display_name()))
+
+		# Roll to hit with ranged weapon and apply damage on success, or log a miss
+		var attacker_name: String = MessageLog.escape_bbcode(actor.get_display_name())
+		var target_name: String = MessageLog.escape_bbcode(target.get_display_name())
+		var attack_result: Dictionary = Combat.resolve_attack(actor, target, -1, true)
+		if attack_result["hit"]:
+			var damage: int = attack_result["damage"]
+			target.take_damage(damage)
+			world.log_message("%s shoots %s for %d damage" % [attacker_name, target_name, damage])
+			if target.is_defeated():
+				world.log_message("%s was defeated" % target_name)
+				world.defeat_character(target)
+				return true
+		else:
+			world.log_message("%s shoots at %s and misses" % [attacker_name, target_name])
 		return not auto
 
 	# Too far away (auto attack only): take one step towards it. The target may have moved, so the path is found again every turn
@@ -112,6 +137,20 @@ func _is_valid_target(world: World, actor: Character, target: Character) -> bool
 # Returns true if the two characters stand on neighbouring tiles (no diagonals, like movement)
 func _is_adjacent(a: Character, b: Character) -> bool:
 	return World.are_adjacent(a.grid_pos, b.grid_pos)
+
+
+# Returns true if the actor can shoot the target at range with a ranged weapon (EQP-11)
+func _can_shoot(actor: Character, target: Character) -> bool:
+	if not (actor and target and actor.has_ranged_weapon()):
+		return false
+	var distance: int = _get_range_distance(actor.grid_pos, target.grid_pos)
+	return distance > 1 and distance <= RANGED_ATTACK_RANGE
+
+
+# Returns the Chebyshev distance between two tile coordinates
+static func _get_range_distance(a: Vector2i, b: Vector2i) -> int:
+	var offset: Vector2i = (a - b).abs()
+	return maxi(offset.x, offset.y)
 
 
 # Adds the target and auto to the network Dictionary

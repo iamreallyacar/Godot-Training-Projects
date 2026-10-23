@@ -48,7 +48,7 @@ Used by production skills and the [[Features/Settlement#Production Queue|product
 
 ## Equipment Types
 
-- `EQP-1` Weapons: Sword, Mace, Spear (melee), Bow (ranged), Shield - [High]
+- `EQP-1` Weapons: Sword, Mace, Spear (melee), Bow (ranged), Shield - [Implemented]
 - `EQP-3` Armour: Helmet, Chest plate, Leggings, Boots - [Medium]
 - `EQP-4` Accessories: Necklace, Ring, Cape - [Low]
 - `EQP-8` No gear helps with magic for now - [Low]
@@ -56,7 +56,7 @@ Used by production skills and the [[Features/Settlement#Production Queue|product
 ## Equipment Slots
 
 - `EQP-5` Ranged slot: a dedicated slot, separate from the hands, that holds the ranged weapon (a Bow) - [Implemented]
-- `EQP-11` Ranged attacks use the ranged slot, so a character holding two swords can still shoot without swapping gear - [High]
+- `EQP-11` Ranged attacks use the ranged slot, so a character holding two swords can still shoot without swapping gear - [Implemented]
 - `EQP-6` Main hand accepts only melee weapons - [Implemented]
 - `EQP-7` Off hand accepts melee weapons or a shield - [Implemented]
 

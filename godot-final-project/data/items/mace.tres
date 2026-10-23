@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ItemResource" format=3]
+
+[ext_resource type="Script" uid="uid://cmhvo3jovqrut" path="res://resources/item_resource.gd" id="1_mace1"]
+
+[resource]
+script = ExtResource("1_mace1")
+id = "mace"
+display_name = "Mace"
+equipment_type = 1
+stat_modifiers = {
+"atk": 5
+}
+metadata/_custom_type_script = "uid://cmhvo3jovqrut"

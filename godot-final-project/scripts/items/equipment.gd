@@ -19,6 +19,7 @@ const SLOT_FEET: String = "feet"
 const DEFAULT_SLOTS: Array[String] = [
 	SLOT_MAIN_HAND,
 	SLOT_OFF_HAND,
+	SLOT_RANGED,
 ]
 
 # Alias for backwards compatibility

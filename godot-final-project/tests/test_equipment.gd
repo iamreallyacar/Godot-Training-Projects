@@ -31,15 +31,18 @@ func _unregister_test_ranged_weapon() -> void:
 	GameData._get_resources(GameData.ITEM_DIR).erase("test_bow")
 
 
-# New equipment starts with main hand and off hand slots, both empty
+# New equipment starts with main hand, off hand, and ranged slots, all empty
 func test_default_slots_empty() -> void:
 	assert_bool(_equipment.has_slot(Equipment.SLOT_MAIN_HAND)).is_true()
 	assert_bool(_equipment.has_slot(Equipment.SLOT_OFF_HAND)).is_true()
+	assert_bool(_equipment.has_slot(Equipment.SLOT_RANGED)).is_true()
 	assert_bool(_equipment.has_slot("head")).is_false()
 	assert_str(_equipment.get_slot_item(Equipment.SLOT_MAIN_HAND)).is_empty()
 	assert_str(_equipment.get_slot_item(Equipment.SLOT_OFF_HAND)).is_empty()
+	assert_str(_equipment.get_slot_item(Equipment.SLOT_RANGED)).is_empty()
 	assert_bool(_equipment.is_slot_empty(Equipment.SLOT_MAIN_HAND)).is_true()
 	assert_bool(_equipment.is_slot_empty(Equipment.SLOT_OFF_HAND)).is_true()
+	assert_bool(_equipment.is_slot_empty(Equipment.SLOT_RANGED)).is_true()
 
 
 # Setting up custom slots configures available slots and readable names
@@ -195,6 +198,41 @@ func test_equip_and_unequip_ranged() -> void:
 	assert_str(_equipment.get_slot_item(Equipment.SLOT_RANGED)).is_empty()
 	assert_bool(_equipment.is_slot_empty(Equipment.SLOT_RANGED)).is_true()
 	assert_int(changed_count[0]).is_equal(2)
+
+
+# Weapon resources (Mace, Spear, Bow) obey slot constraints and wielding rules (EQP-1, EQP-5, EQP-12)
+func test_weapon_resources_equip_compatibility() -> void:
+	_equipment.setup_slots([
+		Equipment.SLOT_MAIN_HAND,
+		Equipment.SLOT_OFF_HAND,
+		Equipment.SLOT_RANGED,
+	])
+
+	# Mace and Spear can be equipped in main hand and off hand
+	assert_bool(_equipment.can_equip(Equipment.SLOT_MAIN_HAND, "mace")).is_true()
+	assert_bool(_equipment.can_equip(Equipment.SLOT_OFF_HAND, "spear")).is_true()
+	assert_bool(_equipment.equip(Equipment.SLOT_MAIN_HAND, "mace")).is_true()
+	assert_bool(_equipment.equip(Equipment.SLOT_OFF_HAND, "spear")).is_true()
+	assert_str(_equipment.get_slot_item(Equipment.SLOT_MAIN_HAND)).is_equal("mace")
+	assert_str(_equipment.get_slot_item(Equipment.SLOT_OFF_HAND)).is_equal("spear")
+
+	# Dual wielding two spears is supported (EQP-12)
+	assert_bool(_equipment.equip(Equipment.SLOT_MAIN_HAND, "spear")).is_true()
+	assert_str(_equipment.get_slot_item(Equipment.SLOT_MAIN_HAND)).is_equal("spear")
+	assert_str(_equipment.get_slot_item(Equipment.SLOT_OFF_HAND)).is_equal("spear")
+
+	# Bow equips into the ranged slot (EQP-5)
+	assert_bool(_equipment.can_equip(Equipment.SLOT_RANGED, "bow")).is_true()
+	assert_bool(_equipment.equip(Equipment.SLOT_RANGED, "bow")).is_true()
+	assert_str(_equipment.get_slot_item(Equipment.SLOT_RANGED)).is_equal("bow")
+
+	# Bow is rejected in melee hands
+	assert_bool(_equipment.can_equip(Equipment.SLOT_MAIN_HAND, "bow")).is_false()
+	assert_bool(_equipment.can_equip(Equipment.SLOT_OFF_HAND, "bow")).is_false()
+
+	# Mace and Spear are rejected in the ranged slot
+	assert_bool(_equipment.can_equip(Equipment.SLOT_RANGED, "mace")).is_false()
+	assert_bool(_equipment.can_equip(Equipment.SLOT_RANGED, "spear")).is_false()
 
 
 # Saving then loading gives back the equipped items

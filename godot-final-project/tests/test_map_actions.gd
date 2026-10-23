@@ -349,3 +349,79 @@ func test_world_map_only_actions() -> void:
 	_world.is_world_map = true
 	assert_bool(EnterAction.new().is_valid(_world, player)).is_true()
 	assert_bool(PickUpAction.new().is_valid(_world, player)).is_false()
+
+
+# Ranged attacks use the ranged slot to hit enemies at a distance without moving (EQP-11)
+func test_ranged_attack_via_ranged_slot_at_distance() -> void:
+	var player: Character = _add_character(Character.Team.PLAYER, Vector2i(5, 5), 1)
+	var hostile: Character = _add_character(Character.Team.HOSTILE, Vector2i(8, 5))
+	var initial_hp: int = hostile.hp
+
+	# Without a ranged weapon, attacking a non-adjacent enemy is invalid
+	var melee_single: AttackAction = AttackAction.new(hostile.entity_id, false)
+	assert_bool(melee_single.is_valid(_world, player)).is_false()
+
+	# Equip a bow into the dedicated ranged slot
+	player.equipment.equip(Equipment.SLOT_RANGED, "bow")
+
+	# With bow equipped, attacking at distance 3 (<= 4) is valid
+	var ranged_single: AttackAction = AttackAction.new(hostile.entity_id, false)
+	assert_bool(ranged_single.is_valid(_world, player)).is_true()
+
+	# Performing the attack shoots the enemy from afar without moving the player
+	assert_bool(ranged_single.perform(_world, player)).is_true()
+	assert_vector(player.grid_pos).is_equal(Vector2i(5, 5))
+	assert_bool(hostile.hp < initial_hp).is_true()
+
+
+# Adaptive combat uses melee when adjacent and ranged when at a distance (EQP-11, ACB-5)
+func test_adaptive_attack_melee_when_adjacent_ranged_when_far() -> void:
+	var player: Character = _add_character(Character.Team.PLAYER, Vector2i(5, 5), 1)
+	var hostile: Character = _add_character(Character.Team.HOSTILE, Vector2i(7, 5))
+
+	# Player equips sword in main hand (+5 Atk) and bow in ranged slot (+4 Atk)
+	player.equipment.equip(Equipment.SLOT_MAIN_HAND, "sword")
+	player.equipment.equip(Equipment.SLOT_RANGED, "bow")
+
+	# Target at distance 2: auto attack shoots with ranged weapon without moving
+	var attack: AttackAction = AttackAction.new(hostile.entity_id, true)
+	var hp_before_shot: int = hostile.hp
+	assert_bool(attack.perform(_world, player)).is_false()
+	assert_vector(player.grid_pos).is_equal(Vector2i(5, 5))
+	var ranged_damage_dealt: int = hp_before_shot - hostile.hp
+	assert_int(ranged_damage_dealt).is_equal(Combat.calculate_damage(player, hostile, true))
+
+	# Move hostile to adjacent tile (6, 5)
+	_world.step_to(hostile, Vector2i(6, 5))
+	var hp_before_melee: int = hostile.hp
+	assert_bool(attack.perform(_world, player)).is_false()
+	var melee_damage_dealt: int = hp_before_melee - hostile.hp
+	assert_int(melee_damage_dealt).is_equal(Combat.calculate_damage(player, hostile, false))
+
+
+# Auto attack with ranged weapon beyond max range (4 tiles) steps closer before shooting
+func test_ranged_attack_beyond_range_chases_until_in_range() -> void:
+	var player: Character = _add_character(Character.Team.PLAYER, Vector2i(0, 0), 1)
+	var hostile: Character = _add_character(Character.Team.HOSTILE, Vector2i(6, 0))
+	player.equipment.equip(Equipment.SLOT_RANGED, "bow")
+
+	# Single attack beyond range 4 is invalid
+	assert_bool(AttackAction.new(hostile.entity_id, false).is_valid(_world, player)).is_false()
+
+	# Auto attack can chase
+	var auto_attack: AttackAction = AttackAction.new(hostile.entity_id, true)
+	assert_bool(auto_attack.is_valid(_world, player)).is_true()
+
+	# First step moves from (0,0) to (1,0) (distance 5 > 4)
+	assert_bool(auto_attack.perform(_world, player)).is_false()
+	assert_vector(player.grid_pos).is_equal(Vector2i(1, 0))
+
+	# Second step moves from (1,0) to (2,0) (distance 4 <= 4)
+	assert_bool(auto_attack.perform(_world, player)).is_false()
+	assert_vector(player.grid_pos).is_equal(Vector2i(2, 0))
+
+	# At distance 4, next turn shoots instead of stepping closer
+	var hp_before: int = hostile.hp
+	assert_bool(auto_attack.perform(_world, player)).is_false()
+	assert_vector(player.grid_pos).is_equal(Vector2i(2, 0))
+	assert_bool(hostile.hp < hp_before).is_true()

@@ -41,8 +41,14 @@ var is_player: bool:
 	get:
 		return slot > 0
 
-# Stats after species and class modifiers are applied
+# Stats after species, class, and equipment modifiers are applied
 var current_stats: Dictionary = {}
+# General stats combining species, class, and armor/accessory modifiers
+var _general_stats: Dictionary = {}
+# Melee weapon stat modifiers from hands (main_hand, off_hand)
+var _melee_weapon_stats: Dictionary = {}
+# Ranged weapon stat modifiers from the dedicated ranged slot
+var _ranged_weapon_stats: Dictionary = {}
 # Energy saved up towards the next action. The character can act at ENERGY_PER_TURN
 var current_energy: int = ENERGY_PER_TURN
 # How this character acts when no player controls it: a name from NPCBehaviours
@@ -96,15 +102,18 @@ func _update_equipment_slots() -> void:
 # Works out the character's stats from its species, class, and equipped items. Anything that changes stats (equipment, status effects,
 # cultivation) adds to this and calls it again. Unknown stat names in the resources are reported, since they'd never be read
 func recalculate_stats() -> void:
-	current_stats = {}
-	if species:
-		current_stats = species.base_stats.duplicate()
-	if character_class:
-		# For each stat in character class, add to current stats
-		for stat: String in character_class.stat_modifiers:
-			current_stats[stat] = current_stats.get(stat, 0) + character_class.stat_modifiers[stat]
+	_general_stats = {}
+	_melee_weapon_stats = {}
+	_ranged_weapon_stats = {}
 
-	# Add stat modifiers from all equipped items
+	if species:
+		_general_stats = species.base_stats.duplicate()
+	if character_class:
+		# For each stat in character class, add to general stats
+		for stat: String in character_class.stat_modifiers:
+			_general_stats[stat] = _general_stats.get(stat, 0) + character_class.stat_modifiers[stat]
+
+	# Add stat modifiers from equipped items, categorizing hand weapons, ranged weapons, and armor/accessories (EQP-11)
 	if equipment:
 		for slot_name: String in equipment.get_slots():
 			var item_id: String = equipment.get_slot_item(slot_name)
@@ -113,6 +122,14 @@ func recalculate_stats() -> void:
 			var item: ItemResource = GameData.get_item(item_id)
 			if item == null:
 				continue
+
+			# Select target dictionary based on slot type: hands are melee, ranged slot is ranged, armor is general
+			var target_dict: Dictionary = _general_stats
+			if slot_name == Equipment.SLOT_MAIN_HAND or slot_name == Equipment.SLOT_OFF_HAND:
+				target_dict = _melee_weapon_stats
+			elif slot_name == Equipment.SLOT_RANGED:
+				target_dict = _ranged_weapon_stats
+
 			for stat: String in item.stat_modifiers:
 				var mod_val: Variant = item.stat_modifiers[stat]
 				var amount: int = 0
@@ -122,7 +139,12 @@ func recalculate_stats() -> void:
 				elif mod_val is float:
 					var decimal_amount: float = mod_val
 					amount = roundi(decimal_amount)
-				current_stats[stat] = current_stats.get(stat, 0) + amount
+				target_dict[stat] = target_dict.get(stat, 0) + amount
+
+	# Default current_stats combines general stats with melee weapon stats for standard melee and display
+	current_stats = _general_stats.duplicate()
+	for stat: String in _melee_weapon_stats:
+		current_stats[stat] = current_stats.get(stat, 0) + _melee_weapon_stats[stat]
 
 	# Warn about stat names that nothing will ever read
 	for stat: String in current_stats:
@@ -169,8 +191,12 @@ func get_max_hp() -> int:
 	return get_stat(Stats.MAX_HP)
 
 
-# Returns character's Atk (physical damage)
-func get_atk() -> int:
+# Returns character's Atk: melee weapon attack by default, or ranged weapon attack if is_ranged is true (EQP-11)
+func get_atk(is_ranged: bool = false) -> int:
+	if is_ranged:
+		var base_value: float = _general_stats.get(Stats.ATK, Stats.DEFAULTS.get(Stats.ATK, 0))
+		var ranged_value: float = _ranged_weapon_stats.get(Stats.ATK, 0)
+		return int(base_value + ranged_value)
 	return get_stat(Stats.ATK)
 
 
@@ -179,9 +205,24 @@ func get_def() -> int:
 	return get_stat(Stats.DEF)
 
 
-# Returns character's Acc (accuracy of physical attacks)
-func get_acc() -> int:
+# Returns character's Acc (accuracy of physical attacks): melee by default, ranged if is_ranged is true
+func get_acc(is_ranged: bool = false) -> int:
+	if is_ranged:
+		var base_value: float = _general_stats.get(Stats.ACC, Stats.DEFAULTS.get(Stats.ACC, 0))
+		var ranged_value: float = _ranged_weapon_stats.get(Stats.ACC, 0)
+		return int(base_value + ranged_value)
 	return get_stat(Stats.ACC)
+
+
+# Returns true if the character has a ranged weapon equipped in the ranged slot
+func has_ranged_weapon() -> bool:
+	if not (equipment and equipment.has_slot(Equipment.SLOT_RANGED)):
+		return false
+	var item_id: String = equipment.get_slot_item(Equipment.SLOT_RANGED)
+	if item_id.is_empty():
+		return false
+	var item: ItemResource = GameData.get_item(item_id)
+	return item != null and item.is_ranged_weapon()
 
 
 # Returns character's Eva (evasion against physical attacks)

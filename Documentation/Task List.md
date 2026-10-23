@@ -2,10 +2,7 @@
 
 ## Current Tasks
 
-1. Missing weapon item resources:
-	- Create item resources for Mace, Spear, and Bow (`EQP-1`)
-2. Ranged attacks via ranged slot:
-	- Allow attacking with the ranged slot weapon without swapping hand gear (`EQP-11`)
+- All current tasks are done
 
 ## Long Term Plan
 
@@ -14,7 +11,6 @@
 3. Phase 3 – Map variety and danger
 4. Phase 4 – Home settlement
 5. Phase 5 – Building and tools
-
 
 ## Graphics
 
@@ -38,7 +34,8 @@
 
 - This section is managed by the user, ignore this section
 
-1. Shorten AGENTS.md
-2. Modify AGENTS.md to reduce verbosity
-3. Modify Gemini to reduce verbosity
-4. Features folder has too many files, considering dividing into subfolders
+1. Considering refactoring features
+2. Considering refactoring project code
+3. Considering checking test cases, and removing unmeaningful tests
+4. Considering answering questions
+5. Considering migrating ideas to features
