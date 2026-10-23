@@ -81,3 +81,15 @@ func test_character_display_name_fallbacks() -> void:
 	species.display_name = "Wolf"
 	npc.species = species
 	assert_str(npc.get_display_name()).is_equal("Wolf")
+
+
+# Escaping BBCode replaces opening square brackets with [lb] tag
+func test_escape_bbcode_replaces_markup_brackets() -> void:
+	# Raw text without brackets remains identical
+	var plain_text: String = "Alice"
+	assert_str(MessageLog.escape_bbcode(plain_text)).is_equal("Alice")
+
+	# Text with BBCode markup brackets is escaped
+	var malicious_name: String = "[color=red]Dragon[/color]"
+	assert_str(MessageLog.escape_bbcode(malicious_name)).is_equal("[lb]color=red]Dragon[lb]/color]")
+

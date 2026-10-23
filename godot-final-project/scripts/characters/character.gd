@@ -287,6 +287,13 @@ func can_share_tile_with(other: Character) -> bool:
 	return Character.can_teams_share_tile(team, other.team)
 
 
+# Returns true if this character is on the Player or Friendly team
+func is_player_side() -> bool:
+	# Check whether current team belongs to the player or friendly side
+	return team == Team.PLAYER or team == Team.FRIENDLY
+
+
+
 # Returns true if members of the two teams are enemies. Hostiles are enemies with Players and Friendlies;
 # Neutrals are currently neutral to everyone
 static func are_teams_hostile(a: Team, b: Team) -> bool:

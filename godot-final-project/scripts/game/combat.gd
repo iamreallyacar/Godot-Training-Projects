@@ -25,6 +25,12 @@ static func calculate_hit_chance(attacker: Character, defender: Character) -> in
 # If roll is negative, generates a random roll from 1 to 100
 static func roll_hit(attacker: Character, defender: Character, roll: int = -1) -> bool:
 	var chance: int = calculate_hit_chance(attacker, defender)
+
+	# 0% hit chance always misses regardless of roll
+	if chance <= MIN_HIT_CHANCE:
+		return false
+
+	# Roll against hit chance
 	var actual_roll: int = roll if roll >= 0 else randi_range(1, 100)
 	return actual_roll <= chance
 

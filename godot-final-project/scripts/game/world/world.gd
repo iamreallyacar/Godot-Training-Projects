@@ -553,6 +553,12 @@ func _client_set_team(entity_id: int, new_team: int) -> void:
 	if character == null:
 		_report_desync(entity_id, "team")
 		return
+
+	# Check that the received team is a valid team value
+	if not Character.Team.values().has(new_team):
+		push_warning("[Sync] Client: unknown team %d received from host" % new_team)
+		return
+
 	character.set_team(new_team as Character.Team)
 
 

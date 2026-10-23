@@ -75,6 +75,19 @@ func test_0_percent_hit_chance_always_misses() -> void:
 	assert_bool(Combat.roll_hit(attacker, defender)).is_false()
 
 
+# Hit chance of 0% never hits even with an explicit roll of 0
+func test_0_percent_hit_chance_misses_even_with_roll_zero() -> void:
+	var attacker: Character = auto_free(Character.new())
+	var defender: Character = auto_free(Character.new())
+	attacker.recalculate_stats()
+	defender.recalculate_stats()
+	defender.current_stats[Stats.EVA] = 100
+	assert_bool(Combat.roll_hit(attacker, defender, 0)).is_false()
+	var result: Dictionary = Combat.resolve_attack(attacker, defender, 0)
+	assert_bool(result["hit"]).is_false()
+	assert_int(result["damage"]).is_equal(0)
+
+
 # Resolving an attack returns hit status and calculated damage on hit, 0 damage on miss
 func test_resolve_attack_hit_and_miss() -> void:
 	var attacker: Character = auto_free(Character.new())

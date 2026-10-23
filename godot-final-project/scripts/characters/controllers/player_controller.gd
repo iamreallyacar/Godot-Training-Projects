@@ -51,7 +51,7 @@ func _find_attackable_at(tile: Vector2i) -> Character:
 			continue
 		if character.is_hostile_to(other):
 			return other
-		if neutral == null and other.team == Character.Team.NEUTRAL:
+		if neutral == null and other.team == Character.Team.NEUTRAL and character.is_player_side():
 			neutral = other
 	return neutral
 

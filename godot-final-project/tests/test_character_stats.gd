@@ -80,3 +80,21 @@ func test_dual_wielding_swords_stacks_atk() -> void:
 	character.equipment.equip(Equipment.SLOT_MAIN_HAND, "sword")
 	character.equipment.equip(Equipment.SLOT_OFF_HAND, "sword")
 	assert_int(character.get_atk()).is_equal(base_atk + 10)
+
+
+# A character on Player or Friendly team counts as the player side
+func test_character_is_player_side() -> void:
+	var character: Character = auto_free(Character.new())
+
+	# Player and Friendly teams return true
+	character.team = Character.Team.PLAYER
+	assert_bool(character.is_player_side()).is_true()
+	character.team = Character.Team.FRIENDLY
+	assert_bool(character.is_player_side()).is_true()
+
+	# Neutral and Hostile teams return false
+	character.team = Character.Team.NEUTRAL
+	assert_bool(character.is_player_side()).is_false()
+	character.team = Character.Team.HOSTILE
+	assert_bool(character.is_player_side()).is_false()
+

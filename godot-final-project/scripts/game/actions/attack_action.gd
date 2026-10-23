@@ -59,13 +59,14 @@ func perform(world: World, actor: Character) -> bool:
 		# Attacking a Neutral turns it Hostile immediately, even on a miss (TEM-10)
 		if target.team == Character.Team.NEUTRAL:
 			world.set_character_team(target, Character.Team.HOSTILE)
-			world.log_message("%s became hostile!" % target.get_display_name())
+			world.log_message("%s became hostile!" % MessageLog.escape_bbcode(target.get_display_name()))
 
 		# Roll to hit and apply damage on success, or log a miss
-		var attacker_name: String = actor.get_display_name()
-		var target_name: String = target.get_display_name()
-		if Combat.roll_hit(actor, target):
-			var damage: int = Combat.calculate_damage(actor, target)
+		var attacker_name: String = MessageLog.escape_bbcode(actor.get_display_name())
+		var target_name: String = MessageLog.escape_bbcode(target.get_display_name())
+		var attack_result: Dictionary = Combat.resolve_attack(actor, target)
+		if attack_result["hit"]:
+			var damage: int = attack_result["damage"]
 			target.take_damage(damage)
 			world.log_message("%s hits %s for %d damage" % [attacker_name, target_name, damage])
 			if target.is_defeated():
@@ -105,8 +106,7 @@ func _is_valid_target(world: World, actor: Character, target: Character) -> bool
 		return true
 
 	# Neutrals can be attacked by players or allies (TEM-10)
-	var actor_is_player_side: bool = actor.team == Character.Team.PLAYER or actor.team == Character.Team.FRIENDLY
-	return target.team == Character.Team.NEUTRAL and actor_is_player_side
+	return target.team == Character.Team.NEUTRAL and actor.is_player_side()
 
 
 # Returns true if the two characters stand on neighbouring tiles (no diagonals, like movement)

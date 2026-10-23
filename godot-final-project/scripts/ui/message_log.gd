@@ -45,6 +45,13 @@ func get_messages() -> Array[String]:
 	return messages.duplicate()
 
 
+# Escapes BBCode opening brackets in text so it renders literally in RichTextLabel
+static func escape_bbcode(raw_text: String) -> String:
+	# Replace opening brackets with [lb] tag so markup is not parsed
+	return raw_text.replace("[", "[lb]")
+
+
+
 # Clears all messages from the log
 func clear() -> void:
 	messages.clear()
