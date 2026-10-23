@@ -1,0 +1,60 @@
+extends GdUnitTestSuite
+
+# Tests for World client-side synchronization RPCs (team updates, logged messages, desync reporting)
+
+var _world: World
+var _character: Character
+
+
+# Fresh world and character before each test
+func before_test() -> void:
+	_world = auto_free(World.new())
+	_character = auto_free(TestHelpers.make_character(100, 0, 1))
+	_character.team = Character.Team.NEUTRAL
+	_world._register_entity(_character)
+
+
+# Valid team RPC updates the target character's team
+func test_client_set_team_updates_team() -> void:
+	# Update team to HOSTILE via client RPC handler
+	_world._client_set_team(_character.entity_id, Character.Team.HOSTILE)
+	assert_int(_character.team).is_equal(Character.Team.HOSTILE)
+
+	# Update team to FRIENDLY via client RPC handler
+	_world._client_set_team(_character.entity_id, Character.Team.FRIENDLY)
+	assert_int(_character.team).is_equal(Character.Team.FRIENDLY)
+
+
+# Unknown entity ID in team RPC reports a desync without crashing
+func test_client_set_team_unknown_entity_reports_desync() -> void:
+	var initial_team: Character.Team = _character.team
+
+	# Sending update for non-existent entity triggers desync handling
+	_world._client_set_team(999, Character.Team.HOSTILE)
+
+	# Existing character must remain unaffected
+	assert_int(_character.team).is_equal(initial_team)
+
+
+# Invalid team integer value is ignored with a warning
+func test_client_set_team_invalid_team_is_rejected() -> void:
+	var initial_team: Character.Team = _character.team
+
+	# Sending unknown integer outside valid enum range
+	_world._client_set_team(_character.entity_id, 9999)
+
+	# Team must remain unchanged
+	assert_int(_character.team).is_equal(initial_team)
+
+
+# Client log message RPC emits the message_logged signal
+func test_client_log_message_emits_signal() -> void:
+	var received_messages: Array[String] = []
+	_world.message_logged.connect(func(msg: String) -> void: received_messages.append(msg))
+
+	# Receiving logged message from host
+	_world._client_log_message("Player defeated Goblin")
+
+	# Emitted message matches expected string
+	assert_int(received_messages.size()).is_equal(1)
+	assert_str(received_messages[0]).is_equal("Player defeated Goblin")

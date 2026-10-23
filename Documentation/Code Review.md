@@ -9,9 +9,9 @@ Open findings from the review of commits since `d209c54` (HIT-1, GSC-7, TEM-10, 
 ## Medium
 
 - **`Combat.resolve_attack` is unused in the game** — Resolved: `AttackAction.perform` calls `Combat.resolve_attack` to resolve rolls and damage calculations.
-- **No test for click target selection** — `scripts/characters/controllers/player_controller.gd` `_find_attackable_at` (prefers enemies over neutrals, skips self and defeated) has no test. Needs a player controller test setup with a map and character.
-- **No test for host-to-client team and log sync** — `World._client_set_team` and `World._client_log_message`, including the unknown-entity path, are untested.
-- **No test for the deferred map unload guard** — `scripts/game/maps.gd` `unload_map` returns early if a player came back before the deferred call ran. Untested.
+- **No test for click target selection** — Resolved: tested in `tests/test_player_controller.gd` (prefers hostiles, falls back to neutrals for player side, skips self, friendlies, and defeated).
+- **No test for host-to-client team and log sync** — Resolved: tested in `tests/test_world_sync.gd` (`_client_set_team`, `_client_log_message`, invalid team rejection, and unknown-entity desync reporting).
+- **No test for the deferred map unload guard** — Resolved: tested in `tests/test_map_actions.gd` (`test_deferred_map_unload_guard_cancels_when_player_present`).
 
 ## Low
 

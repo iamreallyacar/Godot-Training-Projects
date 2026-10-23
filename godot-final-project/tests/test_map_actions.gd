@@ -269,6 +269,30 @@ func test_defeated_player_keeps_items() -> void:
 	assert_int(respawned_player.inventory.count_item("sword")).is_equal(1)
 
 
+# Unload map cancels early if a player returned to the map before the deferred unload ran
+func test_deferred_map_unload_guard_cancels_when_player_present() -> void:
+	# Set up Maps with home settlement and a player
+	var maps: Maps = auto_free(Maps.new())
+	add_child(maps)
+	var world: World = maps.load_map(Maps.HOME_MAP_ID)
+	maps.spawn_player({"slot": 1, "kind": Character.KIND, "team": Character.Team.PLAYER, "grid_x": 5, "grid_y": 5})
+
+	# Despawn the player so players list becomes empty
+	maps.despawn_player(1)
+	assert_bool(world.players.is_empty()).is_true()
+
+	# Re-spawn a player on the world before unload executes
+	maps.spawn_player({"slot": 1, "kind": Character.KIND, "team": Character.Team.PLAYER, "grid_x": 5, "grid_y": 5})
+	assert_bool(world.players.is_empty()).is_false()
+
+	# Invoking unload_map must detect the presence of players and abort unloading
+	maps.unload_map(world)
+	assert_bool(is_instance_valid(world)).is_true()
+	assert_bool(world.is_inside_tree()).is_true()
+	assert_bool(maps.get_worlds().has(world)).is_true()
+
+
+
 # Dropping then picking up moves the items to the ground and back
 func test_drop_then_pick_up() -> void:
 	var player: Character = _add_character(Character.Team.PLAYER, Vector2i(5, 5), 1)

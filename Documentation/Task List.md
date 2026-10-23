@@ -2,24 +2,20 @@
 
 ## Current Tasks
 
-1. Missing automated test coverage:
-	- Unit tests for `PlayerController._find_attackable_at` (prefer hostile over neutral, skip self and defeated)
-	- Unit tests for `World._client_set_team` and `World._client_log_message` (including desync / unknown entity paths)
-	- Unit test for `Maps.unload_map` deferred unload guard (cancels if player returns before deferred call)
-2. Multiplayer inventory & equipment zero-turn synchronization:
+1. Multiplayer inventory & equipment zero-turn synchronization:
 	- Client-to-host RPC requests for moving items between inventory slots (`INV-3`, `GSC-21`)
 	- Client-to-host RPC requests for equipping and unequipping items (`GSC-22`)
-3. Info Hub tile stacking & team colors:
+2. Info Hub tile stacking & team colors:
 	- Prioritize hovered characters: Hostile > Neutral > Player/Friendly (`GSC-17`)
 	- Display count of additional characters on tile `(+N more)` (`GSC-18`)
 	- Display name colors based on team: allies green, enemies red, neutrals white (`TEM-5`)
-4. Save list timestamp display:
+3. Save list timestamp display:
 	- Show formatted saved date and time for each save entry in Save List (`SLS-6`)
-5. On-screen pause menu buttons:
+4. On-screen pause menu buttons:
 	- Add on-screen pause menu button to game HUD (`GSC-8`) and World Map screen (`WMS-3`)
-6. Item tooltips in inventory and equipment:
+5. Item tooltips in inventory and equipment:
 	- Show item tooltip on hover in inventory and equipment slots (`GSC-6`)
-7. Documentation tag updates:
+6. Documentation tag updates:
 	- Update `Objects.md` (`EQP-6`, `EQP-7`, `EQP-10`, `EQP-12` to `[Implemented]`)
 	- Update `Characters.md` (`TEM-9` to `[Implemented]`)
 	- Update `Code Review.md` to reflect resolved review items
