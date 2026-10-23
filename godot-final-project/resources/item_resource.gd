@@ -24,6 +24,8 @@ enum EquipmentType {
 @export_range(1, 999) var max_stack: int = 1
 # What gear slot this item fits into, if any
 @export var equipment_type: EquipmentType = EquipmentType.NONE
+# Weapon or equipment subtype for progression skills (e.g. sword, mace, spear, bow, shield, SKL-11)
+@export var weapon_type: String = ""
 # Stat bonuses granted to the wearer when this item is equipped (e.g. atk, def)
 @export var stat_modifiers: Dictionary = {}
 
@@ -71,6 +73,26 @@ func is_armor() -> bool:
 		or equipment_type == EquipmentType.BODY \
 		or equipment_type == EquipmentType.LEGS \
 		or equipment_type == EquipmentType.FEET
+
+
+# Returns the weapon subtype for skill progression (SKL-11, SKL-12, SKL-13)
+func get_weapon_type() -> String:
+	# Explicit weapon type takes precedence if defined
+	if not weapon_type.is_empty():
+		return weapon_type
+
+	# Infer weapon skill from equipment type or item identifier
+	if is_shield():
+		return Skills.SHIELD
+	if is_ranged_weapon():
+		return Skills.BOW
+	if id.begins_with("sword"):
+		return Skills.SWORD
+	if id.begins_with("mace"):
+		return Skills.MACE
+	if id.begins_with("spear"):
+		return Skills.SPEAR
+	return ""
 
 
 # Returns a readable name for the equipment type

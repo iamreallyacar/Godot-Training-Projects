@@ -1,131 +1,105 @@
 # Code Review
 
-Audit findings comparing requirements marked `[Implemented]` in `Documentation/Requirements/` against the project codebase (`godot-final-project/`).
+I reviewed everything with unimplemented work in mind, starting with the High items, since those are likely next. I did not have Turn Rules.md, Architecture.md or the code, so some gaps may already be settled there. Where a requirement cites something I can't see, I flag it.
 
-- None.
+## 1. Contradictions and inconsistencies (resolve before any work)
 
----
+- **Right-click vs. "left mouse only":** `ACB-2` uses right-click to choose a target, but `MOV-1` says only the left button is used. Both are Implemented. Which one wins?
+	- Left mouse click on hostile target triggers attack once
+	- Right mouse click on hostile target triggers auto attack
+- **Duels vs. `TEM-11`:** Duels are fought against Friendly NPCs (`Relationships.md`, Challenge Duels), but `TEM-11` says Players and Friendlies cannot attack each other. Does a duel override this, and how is it initiated?
+	- Left clicking players and friendlies does not attack them
+	- Right clicking players and friendlies does not auto attack them
+	- Duels can be fought with certain NPC who are classified as adventurers, left click to talk, then select challenge to a duel option
+- **Progression intro vs. `SKL-19`:** The intro says Potential is "not applied to skill exp gains", but `SKL-19` applies Potential to skill exp. `PRG-14` applies it to attribute exp. Which is intended?
+	- Each attribute and skills have their own potential that apply to each
+- **Potential scope:** `STA-10` says Potential is per stat, `PRG-4` says it defaults to 100 "for all characters", and `PRG-14` uses a single value. Is it one value per character or one per stat?
+	- 
+- **Party size:** `CHR-7` says up to 8 NPCs, but `ROL-1`/`ROL-2` allow more than 8 with a speed penalty. Is 8 a hard cap?
+- **"One role" vs. residents in the party:** Roles says an NPC gets one role, but `ROL-6` lets a resident also be a party member while keeping the resident slot.
+- **Party members and population:** `HOM-2` says all party members count toward Home Settlement population, while `ROL-6` only mentions residents. Does a world-recruited party member consume population? Can you recruit when population is full?
+- **Production vs. resident jobs:** `PQU-2` assigns residents to production stations, but the resident jobs in `ROL-19` have no crafting job.
+- **Duplicated respawn rules:** `NPT-2` and `DTH-11` both state the 7-day respawn, which breaks the "write once, link by id" rule.
+- **Duplicated party placement:** `WLM-5` and `WLM-25` both cover placing the party on map transitions.
+- **Autosave on map change:** `SAV-8` says the host changing maps triggers an autosave, while `SAV-10` says "map changes never trigger an autosave". Presumably `SAV-10` means client map changes, but it should say so.
+- **Humiliation on winning:** `PER-1` and `PER-2` modify humiliation "when winning", but no requirement says winning gives humiliation (`HUM-3` covers only losing).
+- **Party on defeat:** `DTH-5` returns party members home with a defeated player. Are they also considered dead for `DTH-11`?
+- **Neutral enemies:** `TEM-3` says Neutrals are nobody's enemy. `SKL-18` grants exp only for hitting an "enemy". Does hitting a Neutral grant exp? How can the player attack one at all, given `ACB-2`/`ACB-3` say "enemy"?
+- **Missing id:** `WLM-3` cites `TR-15`, which isn't in these files. I assume it's in Turn Rules.md.
 
-# Audit For Consistency and Accuracy
+## 2. High-priority items that can't be implemented yet
 
-I skipped most `[Implemented]` items and focused on those not yet built. Items are grouped by how much they block.
+**Progression and skills**
 
-## 1. Foundational gaps (block many requirements)
+- **Attributes vs. stats:** Attributes are never enumerated. `SKL-22`/`SKL-23` suggest attributes are Atk and Def, but can HP, Spd, Acc or Eva be attributes? `PRG-15` adds +1 to the base stat, which is meaningless for Max HP. Which stats level this way?
+- **Associated attributes:** Skills outside `SKL-22`/`SKL-23` (Casting, Mystical Arts, production, collection) have no associated attribute, but `SKL-2` says each skill has one.
+- **Starting levels:** `PRG-16` gives no values. Do attributes start at level 0 or 1? Does a starting attribute level also add to base stats, or would that double-count with `CHR-4`?
+- **What skill levels do:** Nothing says what a skill level does (damage, accuracy, or nothing). `EQP-12` and Combat.md mention wielding-style "bonuses", but none are specified.
+- **Wielding-style exp:** `SKL-3` says a melee hit trains the weapon skill and the wielding style, but `SKL-18` grants exp only to the weapon skill. Does Two-handed get 10, or does `SKL-25` mean the weapon skill gets 20? Does one-handed with a shield train Shield on attacks?
+- **Raw vs. final exp:** Does `PRG-2` (1 level exp per skill exp) use raw or Potential-adjusted exp?
+- **Shield exp on misses:** `SKL-27` says "hit by an enemy attack", while `SKL-28` says misses grant 0. Does a shield train when the enemy misses?
+- **Dual-wield attribute exp:** Dual wield produces three skill exp grants (main, off hand, Dual wield). Each gives 10% attribute exp, so Atk gets 3 instead of 1. Is that intended?
+- **Death penalty stats:** `DTH-9` picks from "stats that increase from food", which isn't defined (see `PRG-3`/`ITM-1`). What are they, and what does "level" of a stat mean?
+- **Day 90 and multiplayer:** Is "day 90" `DTH-6`/`DTH-7` measured from world start or per character? This matters for characters who join later.
 
-- **Attribute vs stat vs skill terminology.** `PRG-2`, `PRG-3`, `SKL-2`, `STA-10`, `DTH-9` and `TIR-2` use "attribute", "stat", "primary stat" and "common attribute" interchangeably.
-    - Is an attribute the same thing as a stat?
-    - What is a "primary stat" versus a "common attribute"?
-    - How does attribute level turn into stat value? This is not defined anywhere, and `CHR-4` only covers the starting stats.
-    - Which attribute governs each skill (`SKL-2`)?
-- **All experience numbers.** Nothing defines exp per skill use, the character level threshold curve (`PRG-1`), exp per food (`PRG-3`), exp from an attribute level-up to the character (`PRG-2`), or the attribute-level thresholds. `CHR-5` is High, but its "formulas" don't exist yet.
-- **Damage formula.** `STA-3`/`STA-4` say Atk raises and Def reduces damage, but there is no formula, minimum damage, weapon base damage, or turn cost per attack. Ranged range, line of sight (`BLP-1`) and whether bows use ammo are also undefined.
-- **Magic content.** There are no spells or mystical arts, no SP costs, ranges or targeting, no source of Max SP (`STA-2`), and no way to learn them. `GSC-3` also puts "abilities" on the hotbar without saying what they are.
-- **Elements.** `STA-14` doesn't say how elemental damage works, which attacks have an element, or what the numbers are.
-- **Factions.** `SAT-1`, `TRM-2`, `WLM-12` and `MQS-7` reference factions and "faction standings", but no faction requirements exist.
-- **Multiplayer ownership of settlements and homes.** `CLM-1` says "one starting settlement owned by _the_ player", but sessions have up to 4 players.
-    - Is there one shared settlement or one per player?
-    - Is the Home Settlement (`CLM-8`, `DTH-1`, `HOM-3`) per character or per save?
-    - Who may build or assign residents (`BLD-3`)?
-    - Where does a newly created client character spawn?
-- **Survival stats consequences.** `STA-11` to `STA-13` don't say decay rates, what happens at 0, what restores sleep (beds?), or which actions cost stamina. It's also unclear whether they apply to NPCs, and `WRK-5` implies food comes from somewhere undefined.
+**Combat**
 
-## 2. Contradictions and conflicts
+- **Damage formula:** Atk, Def and weapon stats have no damage calculation. No formula exists for Atk vs. Def, for weapon damage values, or for Mys and Res. Is it in code only?
+- **Hit chance scale:** `HIT-1` says "Acc minus Eva" clamped to 0–100, but no base values or scale are given.
+- **Ranged rules:** Bow range, line of sight, ammo, and "close" vs. "far" for `ACB-5` are all undefined, as are spear reach and unarmed attacks.
+- **Hostile and Friendly AI:**
+    - `HOS-1` and `HOS-2` say "in range" without defining the range. Does a hostile chase, and does it have an aggro or leash radius?
+    - `HOS-2` says it "steps between adjacent tiles", which doesn't say whether the step is random.
+    - `TEM-10` doesn't say how far a Friendly perceives enemies.
+- **Combat preferences:** `ACB-5` to `ACB-7` have no stated defaults, and nothing says where the player sets them. `ACB-7` doesn't say when "chase" applies (target flees vs. target out of reach).
 
-- **Party size.** `CHR-7` and the inline note say a hard cap of 8 total. `ROL-1`/`ROL-2` allow more than 8 with a speed penalty.
-- **"Exactly one active role"** (Roles intro) conflicts with `ROL-6`, where a party member keeps their resident slot.
-- **Resident jobs.** `ROL-19` has no Crafting job, yet `PQU-2` assigns residents to production stations. Fishing is a job, but there is no fishing skill (`SKL-10`). The effect of the Training job and the "passive bonus" (`ROL-18`) are undefined.
-- **Duels vs friendly fire.** `TEM-11` forbids attacking Friendly NPCs, but `DUL-*` are duels against friendly NPCs.
-- **Memory of Defeat.**
-    - `MOD-1` only applies to unique named NPCs, but `DUL-3` applies it to any duel opponent.
-    - `MOD-2`/`MOD-3` define effects at 5 stacks, but `MOD-4` enslaves immediately at 5, so those effects never apply.
-    - There is no decay, and no reset after buying freedom (`COM-6`).
-- **Breakthrough timing.** `BRK-6` says 100 "turns" equals one clock hour, but `CLK-2` says a Speed 200 character gets 200 turns per hour, and `TIR-3` raises Speed. It is unclear whether the 100 is clock turns or the character's own turns. "Uninterruptible" (`BRK-6`) also sits oddly with "interrupted" (`BRK-8`).
-- **SP at breakthrough.** `MAG-5` says it consumes SP, while `BRK-3` says SP must meet a threshold. It is unclear whether SP is spent, checked, or both.
-- **Potential formula.** `PRG-4` is `level_up_exp * potential / 100`. If that's the exp _required_, higher Potential slows leveling, which contradicts `STA-10` and `TIR-2`. It probably should scale exp _gained_.
-- **Quest classification.** `SQS-1` says side quests exist independently of the main narrative, but `SQS-2` lists Story Quests (main narrative) as a side quest class. Story quests have no requirements of their own.
-- **Taiko in multiplayer.** `TKO-4` lets the world advance in real time while one player plays. The character's vulnerability during that time is not covered.
+**World, maps and weeks**
 
-## 3. Undefined values or behaviors by area
+- **Danger rating:** `MAP-3` doesn't say the scale, how it maps to enemy level, or how tile ratings are assigned.
+- **Map generation:** Nothing says how biome maps are generated, which enemies and items spawn, or whether a visited map persists within a week.
+- **`WKC-4`/`WKC-5`:** Both say maps regenerate enemies and items on reset, which `WKC-2` already says ("reset completely"). What do they add?
+- **Weekly reset and edge cases:** Does reset happen when the day ticks over or when the map is next entered? What happens to dropped items and structures on non-claimed maps?
+- **Global clock vs. per-map:** `CLK-5` says only maps with players advance time, while `SHW-2` allows players on different maps. Is the clock global or per map? How are weekly and daily events triggered when players are on different maps?
+- **Edge entry:** `WLM-7` doesn't say where along the edge the character is placed, or what happens if the tile is occupied.
 
-**Teams and AI**
+**Settlement**
 
-- "Detection range" (`TEM-10`) and "in range" (`HOS-1`/`HOS-2`) have no definition.
-- It is unclear whether hostiles chase, whether they use ranged or magic attacks, and how Neutral NPCs behave.
-- `TEM-2` only states Hostile's enemies. Is Player to Hostile symmetric?
-- Neutral and Neutral tile sharing is not covered.
-- `TEM-12` doesn't say if the Hostile change is permanent, or whether it spreads to a faction or witnesses.
-- `TEM-9` is garbled: "subordinate and master NPCs (pets, slaves, master)".
-- Combat preferences (`ACB-5` to `ACB-7`) don't say whether they are per party member or global, or where they are configured. "At distance" and "out of range" need a numeric definition, and there is no fallback when the preferred mode is unavailable.
+- **Starting settlement ownership:** `CLM-1`/`HOM-1` say "one fixed starting settlement owned by the player". In multiplayer, who owns it? Does each player have a Home Settlement (`CLM-8`)?
+- **Unclaimed building:** `BLD-1` allows building anywhere, but `BLD-2` doesn't say what counts as a "permanent" facility vs. a temporary one.
+- **`BLD-3`:** "Construction permissions" aren't defined, and nothing says who has them in multiplayer.
 
-**Death and humiliation**
+**Objects**
 
-- "Day 90" is ambiguous: per world or per character, and how it applies to late-joining clients.
-- `DTH-8` doesn't say how much the increment is.
-- `DTH-9` doesn't define "common attribute".
-- `DTH-11` doesn't say where companions respawn.
-- Dying inside quest instances and duels isn't covered.
-- Humiliation, Karma and Affinity have no effects at any level. `KRM-1` and `AFF-*` have no gain sources, and the recruitment threshold (`RCT-2`) is unspecified.
-- It is unclear whether NPCs have a Humiliation meter (`PER-1` says humiliation is "inflicted").
+- **Building parts and tools:** Nothing says how walls and doors are placed, removed or opened. `BLP-1` mentions blocking vision, but there is no vision or line-of-sight system.
+- **Tool use:** `TLS-1` to `TLS-3` don't say what chopping or mining does (resource yield, tile changes, tool tiers).
 
-**Recruitment and slavery**
+## 3. Missing systems that Medium and High items assume
 
-- The Submission and Devotion meters (`RCT-4`) are never defined.
-- It isn't stated how recruitment is performed, or what the benefit of recruiting is. The Ideas note covers this, but it is not a requirement.
-- Pets have no acquisition mechanism (`COM-1`).
-- `COM-5` and `COM-6` don't say what an enslaved player can do, how confiscation happens, or how the ransom is set.
+- **Interaction:** There is no general interaction command (doors, chests, boards, stations, NPC dialogue), and `MOV-1` limits input to left-click. This blocks many items.
+- **Regeneration and survival:** HP and SP regeneration, hunger and sleep effects at 0, and what stamina is spent on are all missing. `SAV-9` mentions sleeping, but no sleeping mechanic exists.
+- **Items:** There are no item definitions (food, weapons, armour values), loot drops or quality scale (`SKL-6`), and `SKL-7` has no recipe or unlock rules.
+- **Economy:** There is nothing on how Moni is earned or spent, which merchants exist, or what other currencies exist (`SQS-9`).
+- **Cultivation:**
+    - Tier thresholds, cultivation exp amounts, and the Spd and Potential gains for `TIR-2`/`TIR-3` are all unspecified.
+    - "Feng Shui" and location SP/element (`BRK-2` to `BRK-4`) are not defined anywhere. "Passive cultivation" (`MAG-4`) has no requirement.
+    - It isn't stated whether "100 turns" (`BRK-6`) is per character turn or per clock turn, nor what counts as a "hit" in `BRK-8`.
+- **Magic:** There is no spell or mystical art list, and nothing about learning them, costs, range, areas, or who trains them.
+- **Factions:** `SAT-1` and `WLM-12` mention factions, but they are never defined.
+- **Housing and population:** `CLM-5` and `SAT-3` mention housing and max population, but nothing says how they work. Resident output amounts (`ROL-17`), passive bonuses (`ROL-18`), Fishing and Training jobs, and farming/fertility are all unspecified.
+- **Exploration teams:** `ROL-9` to `ROL-16` don't say how teams are directed on the world map, how long travel takes, what they gather per biome, or whether teams face risk.
+- **Daily jobs vs. a frozen map:** `WRK-1` and `WRK-2` say work happens while the player is away, but `CLK-5` freezes empty maps. Which clock triggers the daily calculation? `WRK-5` doesn't say where NPCs get food or what happens if there is none.
+- **Quests:** Item Delivery has no rules. Time limits (`SQS-10`) don't say the unit or how they run while time is frozen. Karma and Affinity penalty amounts are missing. `SQS-12` assumes a quest giver, but a board has none.
+- **Affinity:** Nothing says how Affinity rises or falls, or what the recruitment threshold is.
+- **UI:** The hotbar holds "abilities", which don't exist yet. Settings options are unlisted, and name rules for character creation are missing.
 
-**Cultivation**
+## 4. Lower priority, but worth settling
 
-- Feng Shui rating, location SP and elemental density have no definition or values. It is not stated where location values come from or whether they are visible.
-- Tier thresholds, Potential and Speed increments, and the "several" attributes and "multiple days" in `BRK-10`/`BRK-11` are unspecified.
-- `MAN-5` stat distributions are undefined.
-- It is unclear whether the manual is consumed if requirements fail at initiation.
-- It is unclear whether Foundation is the final tier.
-- "Reaches" the cultivator (`BRK-8`) needs a definition: adjacent, or ranged attack?
+- **Terminology:** "turn", "tick", "step" and "clock turn" are used interchangeably across World.md. "Stat" and "attribute" are mixed, as are "party member" and "companion", and "enemy" and "hostile".
+- **Save naming:** `SAV-2` says "next free number". Is that the lowest unused number or highest plus one?
+- **Save contents:** `SDT-3` doesn't list fog of war, quest state, generated maps, relationships or week state. Should it?
+- **Healers and merchants:** `DTH-12` refers to NPC Types, but no healer or merchant type exists there. What does healing cost?
+- **Arcade:** Plumber's score, end condition and recovery after a knock-off, the Casino Chip exchange, and Taiko scoring are undefined.
+- **Humiliation, Karma and Memory of Defeat:** Their effects beyond Memory of Defeat are undefined. Also unspecified: the "slightly" in `DTH-8`, whether the `DTH-9` penalty is uniform, whether stacks decay, how a duel starts, and what being an enslaved player does.
+- **Offspring:** Initiation conditions, what the egg becomes, the target score and time to hatch are all unspecified.
 
-**Economy and items**
-
-- Quality tiers (`SKL-6`) and the recipe list are undefined. `SKL-9` doesn't say if unlocked recipes are per player or global in multiplayer.
-- There is no merchant requirement (prices, stock, buy/sell), although `LAD-1`, `COM-3`, `CUR-2` depend on one.
-- `SQS-9` currencies are unnamed, and Casino Chip spending (`ARC-3`) is undefined.
-- Tools: required equipped or just carried, the click mechanic, and the resource node definitions are missing.
-- Farming, crops and fertility use (`SAT-2`), livestock acquisition and feeding (`ROL-21`), and building costs and materials have no requirements.
-- Wielding styles (`EQP-8` to `EQP-10`) have no stated effects. `SPC-3`/`EQP-3` mean no accessory slots exist. Non-humanoid layouts and weapon use are unspecified.
-
-**Exploration and world**
-
-- Exploration teams: how they are dispatched, destination, yield formula, risk or death, and travel time (`ROL-9`) versus the weekly return (`ROL-16`).
-- `CLK-5` (unoccupied maps frozen) versus daily abstract work (`WRK-1`, `WRK-2`, `PQU-3`): what triggers the daily calculation when no player is on that map?
-- Fog of war: vision radius, and whether it hides enemies (`MAP-9`/`MAP-10`).
-- Danger rating scale and effect on enemy level, and whether claimed maps spawn enemies. `CLM-3` doesn't say if existing enemies must be cleared or what happens to claimed terrain. Expansion from 50 to 100 tiles (`MAP-8`) has no mechanism or cost.
-- Ocean and mountain biomes versus fully walkable tiles (`WLM-9`): can maps be swum, and how does fishing work?
-- Dungeons (`DNG-*`) have no entry, structure or rewards defined.
-- The calendar defines months, but not months per year, month names or seasons (`GSC-11`).
-
-**Quests**
-
-- Item Delivery has no details. The quest board object isn't in `Objects.md`. Countdown length, Karma and Affinity deduction amounts, the difficulty scale, the exit mechanism and failure on death are all undefined.
-
-**Minigames, offspring and character creation**
-
-- Plumber scoring, the Chips conversion, the end condition and the Taiko score thresholds are undefined.
-- Offspring: "consenting" has no rule, egg hatching and growth are missing, and the offspring's class and stats are undefined.
-- Character creation: what gender and age category do (`CRC-2`/`CRC-3`)? Age categories and mating need an explicit adults-only rule. That should be confirmed as a requirement before the mating system is built.
-- Traits: no list, no spend/unlock rules, and no costs (`PRG-5` to `PRG-8`, `TRT-*`). "Starting trait points corresponding to level" (`PRG-7`) is ambiguous. Personality traits aren't classified as Stat or Effect Traits, and the status effect list is needed for `BRK-10`.
-
-## 4. Housekeeping (AGENTS.md violations and dangling references)
-
-- **Inline author notes** in `CHR-6` ("weird, necessary?"), `CHR-7` and Characters' NPC Growth ("don't link ideas") still need resolving. `CHR-6` duplicates `SHW-3`, and the `[[Ideas]]` link should be removed. `CHR-7` is also missing a closing parenthesis.
-- **Duplicates** that should be written once and linked by ID:
-    - `ITM-1` / `PRG-3`
-    - `CHR-7` / `ROL-1` / `ROL-3`
-    - `DTH-11` / `NPT-2`
-    - `NPT-3` / `WKC-1`
-    - `WLM-5` / `WLM-24` / `WLM-25`
-    - `HOM-2` / `ROL-6` / `SAT-3`
-    - `PQU-3` / `WRK-1`
-- **Dangling references.** `TR-15` (`WLM-3`) points to Turn Rules.md, which wasn't included. `DTH-12` links to a Healer in "NPC Types", but that section defines no Healer.
-- **Compound requirements** to split: `SKL-12`, `BRK-1`, `TIR-2`/`TIR-3` and `TEM-12` each bundle more than one behavior.
-- **Priority tags.** Nothing is tagged Critical, which may be intentional. Several `Low` items, such as the Memory of Defeat and humiliation chain, are deeply coupled to `Medium` ones.
-
-If useful, I can turn this into a prioritized `Questions.md` in your format, with the foundational items (section 1) first so you can answer them before any of the dependent work starts.
+Since AGENTS.md says to ask and not assume, the section 1 contradictions are the first thing I'd settle with you, followed by the section 2 damage formula, attribute list and hostile AI. These block most of the Medium work behind them.

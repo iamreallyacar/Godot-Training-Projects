@@ -7,6 +7,7 @@ script = ExtResource("1_spear1")
 id = "spear"
 display_name = "Spear"
 equipment_type = 1
+weapon_type = "spear"
 stat_modifiers = {
 "atk": 5
 }

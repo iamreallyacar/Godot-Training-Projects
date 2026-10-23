@@ -6,7 +6,7 @@
 - `CHR-2` NPCs are Characters controlled by AI - [Implemented]
 - `CHR-3` Each Character has a species and a class - [Implemented]
 - `CHR-4` Stats are the species' base stats plus the class's modifiers - [Implemented]
-- `CHR-5` Players and NPCs share the same progression system (see [[#Progression]]) - [High]
+- `CHR-5` Players and NPCs share the same progression system (see [[#Progression]]) - [Implemented]
 - `CHR-6` A player controls only their own character, never an NPC - [Implemented]
 - `CHR-7` A player can lead a party of up to 8 friendly NPCs (see [[Requirements/NPC AI#Party Member]]) - [Medium]
 
@@ -35,7 +35,7 @@ NPCs away from the player grow on their own, see `WRK-2` to `WRK-5` in [[Require
 ## Hostility
 
 - `TEM-10` Friendlies automatically fight Hostiles without waiting for the player - [High]
-- `TEM-11` Players and Friendlies cannot attack members of their own or allied team - [Implemented]
+- `TEM-11` Players and Friendlies cannot attack members of their own or allied team - [Implemented] (EDIT: CANNOT ATTACK UNLESS IN DUEL)
 - `TEM-12` Attacking a Neutral makes it Hostile, even on a miss - [Implemented]
 
 # Stats
@@ -75,14 +75,22 @@ Affinity, Humiliation and Karma are described in [[Requirements/Relationships]].
 
 Progression happens in several ways across cultivation, skills, attributes and character levels:
 
-skill use → skill exp (`SKL-1`) → attribute exp on skill level up (`SKL-2`) → character exp (`PRG-2`). Food (`PRG-3`) and cultivation (`TIR-2`) feed into attributes too.
+skill use → skill exp (`SKL-1`) + level exp (`PRG-2`). Raw skill exp feeds raw attribute exp (`PRG-11`). Attribute level-up raises base stat (`PRG-15`). Food (`PRG-3`) and cultivation (`TIR-2`) feed into attributes too. Attribute potential is currently reserved for future food-based attribute progression and is not applied to skill exp gains.
 
 ## Progression Flow
 
-- `PRG-1` Gaining enough character exp levels up the character - [High]
-- `PRG-2` When an attribute levels up, the character gains character exp towards their level - [High]
+- `PRG-1` Gaining enough character exp levels up the character - [Implemented]
+- `PRG-2` Each point of skill exp gained also grants 1 character level exp - [Implemented]
 - `PRG-3` Eating food grants exp to the food's related attribute (see `ITM-1`) - [Medium]
-- `PRG-4` Potential is a multiplier on levelling speed (usual level-up exp × potential / 100, where 100 is normal) - [Medium]
+- `PRG-4` Potential defaults to 100 for all characters - [Implemented]
+- `PRG-9` Attributes require 1,000 attribute exp to level up - [Implemented]
+- `PRG-10` When an attribute levels up, 1,000 attribute exp is deducted and excess exp carries over - [Implemented]
+- `PRG-11` Gaining raw skill exp grants 10% of that raw amount as raw attribute exp to the skill's associated attribute - [Implemented]
+- `PRG-12` Character exp required to reach the next character level is `500 + 300 × Character Level` - [Implemented]
+- `PRG-13` When a character reaches the required character exp, they level up, the required exp is deducted, and excess exp carries over - [Implemented]
+- `PRG-14` Gain in attribute exp equals raw attribute exp multiplied by potential divided by 100 plus 25 times current attribute level: `Raw Attribute Exp × (Potential / (100 + 25 × Attribute Level))` - [Implemented]
+- `PRG-15` Levelling up an attribute increases the character's base stat by 1 - [Implemented]
+- `PRG-16` Starting attribute and skill levels are determined by the character's species and class - [High]
 
 ## Trait Points
 
@@ -97,10 +105,22 @@ Trait points let players customise their character and give NPCs less role overl
 
 ## Skill Basics
 
-- `SKL-1` Skills improve by using them - [High]
-- `SKL-2` Each skill has an associated attribute. Raising the level of a skill grants that attribute exp - [High]
+- `SKL-1` Skills improve by using them - [Implemented]
+- `SKL-2` Each skill has an associated attribute - [Implemented]
 - `SKL-3` An action only trains the skills it actually uses (a melee hit trains weapon and wielding style; a spell trains only Casting) - [Medium]
 - `SKL-4` Players can use any skill; skills are never locked behind NPCs - [Medium]
+- `SKL-18` Landing a physical attack on an enemy grants 10 raw skill exp to that weapon's skill - [Implemented]
+- `SKL-19` Gain in skill exp equals raw skill exp multiplied by potential divided by 100 plus 25 times current skill level: `Raw Skill Exp × (Potential / (100 + 25 × Skill Level))` - [Implemented]
+- `SKL-20` Skills require 1,000 skill exp to level up - [Implemented]
+- `SKL-21` When a skill reaches 1,000 skill exp or more, it levels up, 1,000 skill exp is deducted, and excess exp carries over - [Implemented]
+- `SKL-22` Sword, Mace, Spear, Bow, Two-handed, and Dual wield skills are associated with Atk - [Implemented]
+- `SKL-23` Shield skill is associated with Def - [Implemented]
+- `SKL-24` Landing a physical attack while dual wielding grants 10 raw skill exp to main hand weapon, 10 raw skill exp to off hand weapon, and 10 raw skill exp to Dual wield skill - [Implemented]
+- `SKL-25` Landing a physical attack while two-handing grants double skill exp (20 raw skill exp) - [Implemented]
+- `SKL-26` Landing a ranged attack with a bow grants 10 raw skill exp to Bow skill - [Implemented]
+- `SKL-27` When a character equipped with a shield is hit by an enemy attack, they gain 10 raw skill exp in Shield skill - [Implemented]
+- `SKL-28` Attacks that miss grant 0 skill exp; attacks that land grant skill exp even if damage dealt is 0 - [Implemented]
+- `SKL-29` Experience values are tracked as floating-point numbers - [Implemented]
 
 ## Production
 

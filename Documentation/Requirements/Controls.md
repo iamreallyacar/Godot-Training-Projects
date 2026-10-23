@@ -4,7 +4,7 @@
 
 Everything can be done with the mouse alone.
 
-- `MOV-1` Only the left mouse button is used - [Implemented]
+- `MOV-1` Only the left mouse button is used - [Implemented] (NOT NECESSARY, REMOVE)
 - `MOV-2` Optional keyboard shortcuts - [Medium]
 - `MOV-3` Movement uses 4 directions (no diagonals) - [Implemented]
 - `MOV-4` Clicking your own tile waits one turn, unless there is an item to pick up (see `GRD-3`) - [Implemented]

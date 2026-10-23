@@ -44,6 +44,7 @@ Ideas, undecided items and future possibilities. Not requirements yet: once the 
 
 - Instead of giving 1 trait point per level, give 10 per level
 - Consuming a trait fruit will consume trait points to raise various stats and give various effects
+- Attribute potential will scale attribute exp gained from eating food (currently inactive until food and cultivation mechanics are implemented)
 
 ## Element Affinity
 
@@ -146,3 +147,14 @@ Ideas, undecided items and future possibilities. Not requirements yet: once the 
 ## World Map & Travel
 
 - Auto-travel to places the player has already visited
+
+# Combat
+
+Damage Multiplier = 1 + (atk + weapon skill)/100
+Raw Damage = Weapon Damage x Damage Multiplier
+Taking Damage (if hit)
+Damage Taken = Raw Damage x (100/max(100 + Def, 1))
+
+Attribute Exp = Raw Attribute Exp x (Potential/(100 + Attribute Level x 25))
+For now, let potential be 100 across all attributes
+

@@ -60,6 +60,8 @@ var hp: int = -1
 var inventory: Inventory = Inventory.new()
 # Equipment this character wears
 var equipment: Equipment = Equipment.new()
+# Progression and skill tracking shared by players and NPCs (CHR-5)
+var progression: Progression = Progression.new()
 
 # The edge of a map this character enters on next: the side it came from on the world map,
 # or the edge it left by. Zero means the centre
@@ -76,9 +78,15 @@ var controller: CharacterController
 # Lifecycle & Initialization
 # ==============================================================================
 
-# Connects equipment change signals to stat recalculation
+# Connects equipment change and progression attribute signals to stat recalculation
 func _init() -> void:
 	equipment.changed.connect(recalculate_stats)
+	progression.attribute_leveled_up.connect(_on_attribute_leveled_up)
+
+
+# Recalculates stats when an attribute levels up (PRG-15)
+func _on_attribute_leveled_up(_attribute_name: String, _new_level: int) -> void:
+	recalculate_stats()
 
 
 # Called when the node enters the scene tree for the first time
@@ -112,6 +120,10 @@ func recalculate_stats() -> void:
 		# For each stat in character class, add to general stats
 		for stat: String in character_class.stat_modifiers:
 			_general_stats[stat] = _general_stats.get(stat, 0) + character_class.stat_modifiers[stat]
+	if progression:
+		# For each attribute bonus from progression, add to general stats (PRG-15)
+		for stat: String in progression.get_attribute_bonuses():
+			_general_stats[stat] = _general_stats.get(stat, 0) + progression.get_attribute_bonus(stat)
 
 	# Add stat modifiers from equipped items, categorizing hand weapons, ranged weapons, and armor/accessories (EQP-11)
 	if equipment:
@@ -383,6 +395,7 @@ func save() -> Dictionary:
 		"entry_side_y": entry_side.y,
 		"inventory": inventory.save(),
 		"equipment": equipment.save(),
+		"progression": progression.save(),
 	})
 	return data
 
@@ -429,3 +442,6 @@ func load_data(data: Dictionary) -> void:
 
 	# What it wears
 	equipment.load_data(SaveReader.read_dict(data, "equipment", "Character"))
+
+	# How experienced it is (CHR-5)
+	progression.load_data(SaveReader.read_dict(data, "progression", "Character"))

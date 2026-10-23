@@ -9,6 +9,7 @@ id = "sword"
 display_name = "Sword"
 icon = ExtResource("2_sword")
 equipment_type = 1
+weapon_type = "sword"
 stat_modifiers = {
 "atk": 5
 }
