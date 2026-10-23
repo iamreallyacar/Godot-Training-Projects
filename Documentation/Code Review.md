@@ -18,5 +18,5 @@ Open findings from the review of commits since `d209c54` (HIT-1, GSC-7, TEM-10, 
 - **A roll of 0 always hits** — Resolved: `Combat.roll_hit` checks `chance <= MIN_HIT_CHANCE` first and always returns false at 0% hit chance.
 - **Two places decide who counts as the player side** — Resolved: `Character.is_player_side()` helper added and shared by `AttackAction` and `PlayerController`.
 - **Team value from the host isn't checked** — Resolved: `World._client_set_team` validates `new_team` against `Character.Team.values()` before casting.
-- **Equipment loading depends on GameData being ready** — `Equipment.load_data` checks items through `can_equip` and GameData. If GameData isn't loaded yet, every equipped item is dropped with a warning.
+- **Equipment loading depends on GameData being ready** — Resolved: `GameData` loads item resources on demand via static methods, so items are always available when `Equipment.load_data` is called.
 - **Equipping doesn't use the inventory** — Resolved: equipping via the inventory window cursor moves the item from the inventory slot onto the cursor and into the equipment slot.

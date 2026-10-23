@@ -57,16 +57,16 @@ Used by production skills and the [[Features/Settlement#Production Queue|product
 
 - `EQP-5` Ranged slot: a dedicated slot, separate from the hands, that holds the ranged weapon (a Bow) - [High]
 - `EQP-11` Ranged attacks use the ranged slot, so a character holding two swords can still shoot without swapping gear - [High]
-- `EQP-6` Main hand accepts only melee weapons - [High]
-- `EQP-7` Off hand accepts melee weapons or a shield - [High]
+- `EQP-6` Main hand accepts only melee weapons - [Implemented]
+- `EQP-7` Off hand accepts melee weapons or a shield - [Implemented]
 
 ## Wielding Styles
 
 Each style has its own skill (see `SKL-12`).
 
 - `EQP-9` Two-handed means equipping a melee weapon in one hand and leaving the other hand empty - [Medium]
-- `EQP-10` Dual wield means equipping a melee weapon in each hand - [Medium]
-- `EQP-12` Any melee weapon can be dual wielded, including two spears - [Low]
+- `EQP-10` Dual wield means equipping a melee weapon in each hand - [Implemented]
+- `EQP-12` Any melee weapon can be dual wielded, including two spears - [Implemented]
 
 # Currency
 
