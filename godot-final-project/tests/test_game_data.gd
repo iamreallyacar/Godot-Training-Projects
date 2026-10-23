@@ -38,7 +38,11 @@ func test_equipment_items_defined() -> void:
 	assert_int(sword.max_stack).is_equal(1)
 	assert_bool(sword.is_equipment()).is_true()
 	assert_bool(sword.is_melee_weapon()).is_true()
+	assert_bool(sword.is_ranged_weapon()).is_false()
 	assert_bool(sword.is_shield()).is_false()
+	assert_object(sword.icon).is_not_null()
+	assert_int(sword.icon.get_width()).is_equal(48)
+	assert_int(sword.icon.get_height()).is_equal(48)
 
 	# Shield item checks
 	var shield: ItemResource = GameData.get_item("shield")
@@ -47,6 +51,7 @@ func test_equipment_items_defined() -> void:
 	assert_int(shield.max_stack).is_equal(1)
 	assert_bool(shield.is_equipment()).is_true()
 	assert_bool(shield.is_melee_weapon()).is_false()
+	assert_bool(shield.is_ranged_weapon()).is_false()
 	assert_bool(shield.is_shield()).is_true()
 
 	# Non-equipment item checks
@@ -54,6 +59,7 @@ func test_equipment_items_defined() -> void:
 	assert_object(wood).is_not_null()
 	assert_bool(wood.is_equipment()).is_false()
 	assert_bool(wood.is_melee_weapon()).is_false()
+	assert_bool(wood.is_ranged_weapon()).is_false()
 	assert_bool(wood.is_shield()).is_false()
 
 
@@ -68,3 +74,17 @@ func test_equipment_items_in_inventory() -> void:
 	assert_int(inventory.get_slot_count(0)).is_equal(1)
 	assert_str(inventory.get_slot_item(1)).is_equal("shield")
 	assert_int(inventory.get_slot_count(1)).is_equal(1)
+
+
+# Ranged weapons are identified as equipment and ranged weapons, not melee or shield
+func test_ranged_weapon_item_type() -> void:
+	var bow: ItemResource = ItemResource.new()
+	bow.id = "mock_bow"
+	bow.display_name = "Mock Bow"
+	bow.equipment_type = ItemResource.EquipmentType.RANGED_WEAPON
+	assert_bool(bow.is_equipment()).is_true()
+	assert_bool(bow.is_ranged_weapon()).is_true()
+	assert_bool(bow.is_melee_weapon()).is_false()
+	assert_bool(bow.is_shield()).is_false()
+	assert_bool(bow.is_armor()).is_false()
+	assert_str(bow.get_equipment_type_name()).is_equal("Ranged Weapon")

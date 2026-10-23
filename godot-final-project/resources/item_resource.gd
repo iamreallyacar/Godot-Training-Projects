@@ -13,6 +13,7 @@ enum EquipmentType {
 	BODY,
 	LEGS,
 	FEET,
+	RANGED_WEAPON,
 }
 
 # Unique name stored in saves and network messages instead of the file path. Never change it once saves use it
@@ -54,6 +55,11 @@ func is_melee_weapon() -> bool:
 	return equipment_type == EquipmentType.MELEE_WEAPON
 
 
+# Returns true if this item is a ranged weapon
+func is_ranged_weapon() -> bool:
+	return equipment_type == EquipmentType.RANGED_WEAPON
+
+
 # Returns true if this item is a shield
 func is_shield() -> bool:
 	return equipment_type == EquipmentType.SHIELD
@@ -72,6 +78,8 @@ func get_equipment_type_name() -> String:
 	match equipment_type:
 		EquipmentType.MELEE_WEAPON:
 			return "Melee Weapon"
+		EquipmentType.RANGED_WEAPON:
+			return "Ranged Weapon"
 		EquipmentType.SHIELD:
 			return "Shield"
 		EquipmentType.HEAD:

@@ -80,16 +80,18 @@ func test_set_character_integration() -> void:
 	character.equipment.equip(Equipment.SLOT_HEAD, "helmet")
 	_window.set_character(character)
 
-	# Placeholder species has six slots: main_hand, off_hand, head, body, legs, feet
+	# Placeholder species has seven slots: main_hand, off_hand, ranged, head, body, legs, feet
 	var container: Container = _window.equipment_container
-	assert_int(container.get_child_count()).is_equal(6)
+	assert_int(container.get_child_count()).is_equal(7)
 
-	# Main hand and head slots reflect the equipped items
+	# Main hand, ranged, and head slots reflect the equipped items and layout
 	var main_hand_button: InventorySlot = container.get_child(0).get_node("SlotButton") as InventorySlot
 	var off_hand_button: InventorySlot = container.get_child(1).get_node("SlotButton") as InventorySlot
-	var head_button: InventorySlot = container.get_child(2).get_node("SlotButton") as InventorySlot
+	var ranged_button: InventorySlot = container.get_child(2).get_node("SlotButton") as InventorySlot
+	var head_button: InventorySlot = container.get_child(3).get_node("SlotButton") as InventorySlot
 	assert_bool(main_hand_button.tooltip_text.contains("Sword")).is_true()
 	assert_bool(off_hand_button.disabled).is_true()
+	assert_bool(ranged_button.disabled).is_true()
 	assert_bool(head_button.tooltip_text.contains("Helmet")).is_true()
 
 
@@ -315,3 +317,83 @@ func test_click_outside_drops_held_item() -> void:
 	assert_int(drop_calls[0]["count"]).is_equal(4)
 	assert_str(drop_calls[0]["item"]).is_equal("wood")
 	assert_bool(_window.has_held_item()).is_false()
+
+
+# Equipping and unequipping a ranged weapon in the dedicated ranged slot via UI interaction
+func test_ranged_slot_ui_equip_and_unequip() -> void:
+	var bow: ItemResource = ItemResource.new()
+	bow.id = "test_bow_ui"
+	bow.display_name = "Longbow"
+	bow.max_stack = 1
+	bow.equipment_type = ItemResource.EquipmentType.RANGED_WEAPON
+	bow.stat_modifiers = {Stats.ATK: 7}
+	GameData._get_resources(GameData.ITEM_DIR)["test_bow_ui"] = bow
+
+	var species: SpeciesResource = SpeciesResource.new()
+	species.equipment_slots = [Equipment.SLOT_MAIN_HAND, Equipment.SLOT_RANGED]
+	var equipment: Equipment = Equipment.new(species.equipment_slots)
+	_window.set_equipment(equipment, species)
+
+	var container: Container = _window.equipment_container
+	assert_int(container.get_child_count()).is_equal(2)
+	var ranged_cell: Control = container.get_child(1)
+	var ranged_label: Label = ranged_cell.get_node("SlotLabel") as Label
+	var ranged_button: InventorySlot = ranged_cell.get_node("SlotButton") as InventorySlot
+	assert_str(ranged_label.text).is_equal("Ranged")
+	assert_bool(ranged_button.disabled).is_true()
+
+	# Equip bow onto ranged slot
+	equipment.equip(Equipment.SLOT_RANGED, "test_bow_ui")
+	assert_bool(ranged_button.disabled).is_false()
+	assert_bool(ranged_button.tooltip_text.contains("Longbow")).is_true()
+	assert_bool(ranged_button.tooltip_text.contains("Type: Ranged Weapon")).is_true()
+	assert_bool(ranged_button.tooltip_text.contains("+7 Atk")).is_true()
+
+	# Clicking the occupied ranged cell picks up the bow onto cursor
+	_window._on_equipment_cell_clicked(ranged_cell)
+	assert_bool(_window.has_held_item()).is_true()
+	assert_str(_window.get_held_item_id()).is_equal("test_bow_ui")
+	assert_int(_window.get_held_count()).is_equal(1)
+	assert_bool(equipment.is_slot_empty(Equipment.SLOT_RANGED)).is_true()
+
+	# Clean up registered test resource
+	GameData._get_resources(GameData.ITEM_DIR).erase("test_bow_ui")
+
+
+# Equipment slot buttons maintain square dimensions and shrink centering across all slot types
+func test_equipment_slot_buttons_are_square_and_not_stretched() -> void:
+	# Configure species with all equipment slot types
+	var species: SpeciesResource = SpeciesResource.new()
+	species.equipment_slots = [
+		Equipment.SLOT_MAIN_HAND,
+		Equipment.SLOT_OFF_HAND,
+		Equipment.SLOT_RANGED,
+		Equipment.SLOT_HEAD,
+		Equipment.SLOT_BODY,
+		Equipment.SLOT_LEGS,
+		Equipment.SLOT_FEET,
+	]
+	var equipment: Equipment = Equipment.new(species.equipment_slots)
+	_window.set_equipment(equipment, species)
+
+	var container: Container = _window.equipment_container
+	assert_int(container.get_child_count()).is_equal(7)
+
+	# Verify every equipment slot button is square and all cells have standardized equal width for even spacing
+	for index: int in container.get_child_count():
+		var cell: Control = container.get_child(index)
+		assert_float(cell.custom_minimum_size.x).is_equal(InventoryWindow.EQUIPMENT_SLOT_CELL_WIDTH)
+		assert_float(cell.get_combined_minimum_size().x).is_equal(InventoryWindow.EQUIPMENT_SLOT_CELL_WIDTH)
+		var slot_button: InventorySlot = cell.get_node("SlotButton") as InventorySlot
+		assert_object(slot_button).is_not_null()
+		assert_int(slot_button.size_flags_horizontal).is_equal(Control.SIZE_SHRINK_CENTER)
+		assert_float(slot_button.custom_minimum_size.x).is_equal(slot_button.custom_minimum_size.y)
+		assert_float(slot_button.custom_minimum_size.x).is_equal(40.0)
+
+	# Verify equipping sword sets the 48x48 sword texture onto the slot's icon
+	equipment.equip(Equipment.SLOT_MAIN_HAND, "sword")
+	var main_hand_button: InventorySlot = container.get_child(0).get_node("SlotButton") as InventorySlot
+	var icon_rect: TextureRect = main_hand_button.get_node("Icon") as TextureRect
+	assert_object(icon_rect.texture).is_not_null()
+	assert_int(icon_rect.texture.get_width()).is_equal(48)
+	assert_int(icon_rect.texture.get_height()).is_equal(48)

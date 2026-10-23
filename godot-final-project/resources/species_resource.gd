@@ -17,10 +17,11 @@ class_name SpeciesResource
 	Stats.ATK + Stats.POTENTIAL_SUFFIX: 100,
 	Stats.DEF + Stats.POTENTIAL_SUFFIX: 100,
 }
-# The equipment slots this species has (hands, armor, etc.)
+# The equipment slots this species has (hands, ranged weapons, armor, etc.)
 @export var equipment_slots: Array[String] = [
 	"main_hand",
 	"off_hand",
+	"ranged",
 	"head",
 	"body",
 	"legs",

@@ -10,6 +10,27 @@ func before_test() -> void:
 	_equipment = Equipment.new()
 
 
+# Cleans up temporary test items from GameData after each test
+func after_test() -> void:
+	_unregister_test_ranged_weapon()
+
+
+# Registers a temporary test ranged weapon in GameData
+func _register_test_ranged_weapon() -> void:
+	var bow: ItemResource = ItemResource.new()
+	bow.id = "test_bow"
+	bow.display_name = "Test Bow"
+	bow.max_stack = 1
+	bow.equipment_type = ItemResource.EquipmentType.RANGED_WEAPON
+	bow.stat_modifiers = {Stats.ATK: 4}
+	GameData._get_resources(GameData.ITEM_DIR)["test_bow"] = bow
+
+
+# Removes the temporary test ranged weapon from GameData
+func _unregister_test_ranged_weapon() -> void:
+	GameData._get_resources(GameData.ITEM_DIR).erase("test_bow")
+
+
 # New equipment starts with main hand and off hand slots, both empty
 func test_default_slots_empty() -> void:
 	assert_bool(_equipment.has_slot(Equipment.SLOT_MAIN_HAND)).is_true()
@@ -32,6 +53,7 @@ func test_setup_slots_and_display_names() -> void:
 	# Display names format cleanly for each slot
 	assert_str(Equipment.get_slot_display_name(Equipment.SLOT_MAIN_HAND)).is_equal("Main Hand")
 	assert_str(Equipment.get_slot_display_name(Equipment.SLOT_OFF_HAND)).is_equal("Off Hand")
+	assert_str(Equipment.get_slot_display_name(Equipment.SLOT_RANGED)).is_equal("Ranged")
 	assert_str(Equipment.get_slot_display_name(Equipment.SLOT_HEAD)).is_equal("Head")
 	assert_str(Equipment.get_slot_display_name(Equipment.SLOT_BODY)).is_equal("Body")
 	assert_str(Equipment.get_slot_display_name(Equipment.SLOT_LEGS)).is_equal("Legs")
@@ -128,19 +150,79 @@ func test_armor_slot_validation() -> void:
 	assert_bool(_equipment.can_equip(Equipment.SLOT_MAIN_HAND, "helmet")).is_false()
 
 
+# Ranged slot accepts only ranged weapons and rejects melee, shields, and armor (EQP-5)
+func test_ranged_slot_validation() -> void:
+	_register_test_ranged_weapon()
+	_equipment.setup_slots([
+		Equipment.SLOT_MAIN_HAND,
+		Equipment.SLOT_OFF_HAND,
+		Equipment.SLOT_RANGED,
+		Equipment.SLOT_HEAD,
+	])
+
+	# Ranged weapon is accepted in the ranged slot
+	assert_bool(_equipment.can_equip(Equipment.SLOT_RANGED, "test_bow")).is_true()
+	assert_bool(_equipment.equip(Equipment.SLOT_RANGED, "test_bow")).is_true()
+	assert_str(_equipment.get_slot_item(Equipment.SLOT_RANGED)).is_equal("test_bow")
+
+	# Melee weapons, shields, armor, and non-equipment are rejected in ranged slot
+	assert_bool(_equipment.can_equip(Equipment.SLOT_RANGED, "sword")).is_false()
+	assert_bool(_equipment.can_equip(Equipment.SLOT_RANGED, "shield")).is_false()
+	assert_bool(_equipment.can_equip(Equipment.SLOT_RANGED, "helmet")).is_false()
+	assert_bool(_equipment.can_equip(Equipment.SLOT_RANGED, "wood")).is_false()
+
+	# Ranged weapons are rejected in melee hand and armor slots
+	assert_bool(_equipment.can_equip(Equipment.SLOT_MAIN_HAND, "test_bow")).is_false()
+	assert_bool(_equipment.can_equip(Equipment.SLOT_OFF_HAND, "test_bow")).is_false()
+	assert_bool(_equipment.can_equip(Equipment.SLOT_HEAD, "test_bow")).is_false()
+
+
+# Equipping and unequipping ranged weapon updates slot contents and emits changed
+func test_equip_and_unequip_ranged() -> void:
+	_register_test_ranged_weapon()
+	_equipment.setup_slots([Equipment.SLOT_RANGED])
+	var changed_count: Array[int] = [0]
+	_equipment.changed.connect(func() -> void: changed_count[0] += 1)
+
+	# Equip test bow into ranged slot
+	assert_bool(_equipment.equip(Equipment.SLOT_RANGED, "test_bow")).is_true()
+	assert_str(_equipment.get_slot_item(Equipment.SLOT_RANGED)).is_equal("test_bow")
+	assert_bool(_equipment.is_slot_empty(Equipment.SLOT_RANGED)).is_false()
+	assert_int(changed_count[0]).is_equal(1)
+
+	# Unequip clears the slot and returns the item id
+	assert_str(_equipment.unequip(Equipment.SLOT_RANGED)).is_equal("test_bow")
+	assert_str(_equipment.get_slot_item(Equipment.SLOT_RANGED)).is_empty()
+	assert_bool(_equipment.is_slot_empty(Equipment.SLOT_RANGED)).is_true()
+	assert_int(changed_count[0]).is_equal(2)
+
+
 # Saving then loading gives back the equipped items
 func test_save_and_load() -> void:
+	_register_test_ranged_weapon()
+	_equipment.setup_slots([
+		Equipment.SLOT_MAIN_HAND,
+		Equipment.SLOT_OFF_HAND,
+		Equipment.SLOT_RANGED,
+	])
 	_equipment.equip(Equipment.SLOT_MAIN_HAND, "sword")
 	_equipment.equip(Equipment.SLOT_OFF_HAND, "shield")
+	_equipment.equip(Equipment.SLOT_RANGED, "test_bow")
 	var saved: Dictionary = _equipment.save()
 	assert_str(saved.get(Equipment.SLOT_MAIN_HAND, "")).is_equal("sword")
 	assert_str(saved.get(Equipment.SLOT_OFF_HAND, "")).is_equal("shield")
+	assert_str(saved.get(Equipment.SLOT_RANGED, "")).is_equal("test_bow")
 
 	# Load into fresh equipment
-	var loaded: Equipment = Equipment.new()
+	var loaded: Equipment = Equipment.new([
+		Equipment.SLOT_MAIN_HAND,
+		Equipment.SLOT_OFF_HAND,
+		Equipment.SLOT_RANGED,
+	])
 	loaded.load_data(saved)
 	assert_str(loaded.get_slot_item(Equipment.SLOT_MAIN_HAND)).is_equal("sword")
 	assert_str(loaded.get_slot_item(Equipment.SLOT_OFF_HAND)).is_equal("shield")
+	assert_str(loaded.get_slot_item(Equipment.SLOT_RANGED)).is_equal("test_bow")
 
 
 # Bad or unknown saved slots are skipped when loading
@@ -173,6 +255,7 @@ func test_character_equipment_integration() -> void:
 	assert_object(character.equipment).is_not_null()
 	assert_bool(character.equipment.has_slot(Equipment.SLOT_MAIN_HAND)).is_true()
 	assert_bool(character.equipment.has_slot(Equipment.SLOT_OFF_HAND)).is_true()
+	assert_bool(character.equipment.has_slot(Equipment.SLOT_RANGED)).is_true()
 	assert_bool(character.equipment.has_slot(Equipment.SLOT_HEAD)).is_true()
 	assert_bool(character.equipment.has_slot(Equipment.SLOT_BODY)).is_true()
 
@@ -189,6 +272,7 @@ func test_character_equipment_integration() -> void:
 	assert_str(loaded_character.equipment.get_slot_item(Equipment.SLOT_MAIN_HAND)).is_equal("sword")
 	assert_str(loaded_character.equipment.get_slot_item(Equipment.SLOT_HEAD)).is_equal("helmet")
 	assert_str(loaded_character.equipment.get_slot_item(Equipment.SLOT_OFF_HAND)).is_empty()
+	assert_str(loaded_character.equipment.get_slot_item(Equipment.SLOT_RANGED)).is_empty()
 
 	# Loading older data without equipment leaves slots empty
 	var older_data: Dictionary = saved_data.duplicate()
@@ -198,4 +282,5 @@ func test_character_equipment_integration() -> void:
 	older_character.load_data(older_data)
 	assert_str(older_character.equipment.get_slot_item(Equipment.SLOT_MAIN_HAND)).is_empty()
 	assert_str(older_character.equipment.get_slot_item(Equipment.SLOT_OFF_HAND)).is_empty()
+	assert_str(older_character.equipment.get_slot_item(Equipment.SLOT_RANGED)).is_empty()
 	assert_str(older_character.equipment.get_slot_item(Equipment.SLOT_HEAD)).is_empty()

@@ -1,14 +1,15 @@
 extends RefCounted
 class_name Equipment
 
-# Equipment slots for a character: hands and armor based on species (GSC-5, EQP-6, EQP-7)
+# Equipment slots for a character: hands, ranged, and armor based on species (GSC-5, EQP-5, EQP-6, EQP-7)
 
 # Emitted whenever an equipment slot changes
 signal changed
 
-# Slot names for hands and armor
+# Slot names for hands, ranged weapons, and armor
 const SLOT_MAIN_HAND: String = "main_hand"
 const SLOT_OFF_HAND: String = "off_hand"
+const SLOT_RANGED: String = "ranged"
 const SLOT_HEAD: String = "head"
 const SLOT_BODY: String = "body"
 const SLOT_LEGS: String = "legs"
@@ -57,6 +58,8 @@ static func get_slot_display_name(slot: String) -> String:
 			return "Main Hand"
 		SLOT_OFF_HAND:
 			return "Off Hand"
+		SLOT_RANGED:
+			return "Ranged"
 		SLOT_HEAD:
 			return "Head"
 		SLOT_BODY:
@@ -107,6 +110,10 @@ func can_equip(slot: String, item_id: String) -> bool:
 
 	# Off hand accepts melee weapons or a shield (EQP-7)
 	if slot == SLOT_OFF_HAND and not (item.is_melee_weapon() or item.is_shield()):
+		return false
+
+	# Ranged slot accepts only ranged weapons (EQP-5)
+	if slot == SLOT_RANGED and not item.is_ranged_weapon():
 		return false
 
 	# Head slot accepts only head armor

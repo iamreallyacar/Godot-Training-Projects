@@ -2,7 +2,10 @@
 
 ## Current Tasks
 
-- All current tasks are done
+1. Missing weapon item resources:
+	- Create item resources for Mace, Spear, and Bow (`EQP-1`)
+2. Ranged attacks via ranged slot:
+	- Allow attacking with the ranged slot weapon without swapping hand gear (`EQP-11`)
 
 ## Long Term Plan
 

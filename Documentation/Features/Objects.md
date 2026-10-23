@@ -55,7 +55,7 @@ Used by production skills and the [[Features/Settlement#Production Queue|product
 
 ## Equipment Slots
 
-- `EQP-5` Ranged slot: a dedicated slot, separate from the hands, that holds the ranged weapon (a Bow) - [High]
+- `EQP-5` Ranged slot: a dedicated slot, separate from the hands, that holds the ranged weapon (a Bow) - [Implemented]
 - `EQP-11` Ranged attacks use the ranged slot, so a character holding two swords can still shoot without swapping gear - [High]
 - `EQP-6` Main hand accepts only melee weapons - [Implemented]
 - `EQP-7` Off hand accepts melee weapons or a shield - [Implemented]
