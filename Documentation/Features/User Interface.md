@@ -63,7 +63,7 @@
 - `GSC-5` Equipment slots, which depend on [[Features/Characters#Species|species]] - [Implemented]
 - `GSC-6` Tooltip - [Medium]
 - `GSC-7` Message log - [Implemented]
-- `GSC-8` On-screen pause menu button as an alternative to Esc - [Medium]
+- `GSC-8` On-screen pause menu button as an alternative to Esc - [Implemented]
 - `GSC-11` A display of the time, the day of the week and the date - [Medium]
 - `GSC-13` A health bar on the HUD shows the player's current HP and Max HP - [Implemented]
 
@@ -94,4 +94,4 @@ The info hub shows information about whatever the mouse is over. For now that is
 
 - `WMS-1` Opens when the player walks off the edge of a map (see `WLM-2`) - [Implemented]
 - `WMS-2` Shows the world map - [Implemented]
-- `WMS-3` Pause menu button - [Medium]
+- `WMS-3` Pause menu button - [Implemented]

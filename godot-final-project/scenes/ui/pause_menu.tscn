@@ -5,10 +5,24 @@
 
 [node name="PauseMenu" type="CanvasLayer" unique_id=1510525606]
 layer = 10
-visible = false
 script = ExtResource("1_n87rw")
 
+[node name="PauseButton" type="Button" parent="." unique_id=987654321]
+unique_name_in_owner = true
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 184.0
+offset_top = -56.0
+offset_right = 304.0
+offset_bottom = -16.0
+grow_vertical = 0
+focus_mode = 0
+text = "Pause (Esc)"
+
 [node name="Overlay" type="ColorRect" parent="." unique_id=165607302]
+unique_name_in_owner = true
+visible = false
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -17,6 +31,7 @@ grow_vertical = 2
 color = Color(0, 0, 0, 0.6)
 
 [node name="CenterContainer" type="CenterContainer" parent="." unique_id=468671414]
+visible = false
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -63,6 +78,7 @@ text = "Quit"
 [node name="SaveLoadMenu" parent="." unique_id=1816309855 instance=ExtResource("2_myx47")]
 visible = false
 
+[connection signal="pressed" from="PauseButton" to="." method="_on_pause_button_pressed"]
 [connection signal="pressed" from="CenterContainer/VBoxContainer/Resume" to="." method="_on_resume_pressed"]
 [connection signal="pressed" from="CenterContainer/VBoxContainer/LoadButton" to="." method="_on_load_button_pressed"]
 [connection signal="pressed" from="CenterContainer/VBoxContainer/SaveButton" to="." method="_on_save_button_pressed"]
