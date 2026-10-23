@@ -6,6 +6,9 @@ signal drop_requested(slot_index: int, count: int, item_id: String)
 
 const SLOT_SCENE: PackedScene = preload("res://scenes/ui/inventory_slot.tscn")
 
+# Standardized minimum width for each equipment slot column to ensure uniform spacing
+const EQUIPMENT_SLOT_CELL_WIDTH: float = 56.0
+
 # The character being shown, if provided
 var character: Character
 # The inventory being shown, or null before the local player has a character
@@ -200,6 +203,18 @@ func _refresh_equipment() -> void:
 		var item_id: String = equipment.get_slot_item(slot_name) if equipment else ""
 		slot_button.set_contents(item_id, 1 if not item_id.is_empty() else 0)
 
+	# Standardize all equipment cell widths so slots are spaced evenly
+	var standardized_width: float = EQUIPMENT_SLOT_CELL_WIDTH
+	for index: int in equipment_container.get_child_count():
+		var cell: Control = equipment_container.get_child(index)
+		var label: Label = cell.get_node_or_null("SlotLabel") as Label
+		if label:
+			standardized_width = maxf(standardized_width, label.get_combined_minimum_size().x)
+
+	for index: int in equipment_container.get_child_count():
+		var cell: Control = equipment_container.get_child(index)
+		cell.custom_minimum_size = Vector2(standardized_width, 0)
+
 	_update_slot_interactivity()
 
 
@@ -232,6 +247,7 @@ func _build_equipment_slots(slots_to_show: Array[String]) -> void:
 	# Add missing slots
 	while equipment_container.get_child_count() < required_count:
 		var cell := VBoxContainer.new()
+		cell.custom_minimum_size = Vector2(EQUIPMENT_SLOT_CELL_WIDTH, 0)
 		cell.add_theme_constant_override("separation", 2)
 		cell.alignment = BoxContainer.ALIGNMENT_CENTER
 
@@ -242,10 +258,12 @@ func _build_equipment_slots(slots_to_show: Array[String]) -> void:
 		label.add_theme_font_size_override("font_size", 10)
 		cell.add_child(label)
 
-		# Slot button showing the equipped item icon
+		# Slot button showing the equipped item icon (centered to stay square regardless of label width)
 		var slot_button: InventorySlot = SLOT_SCENE.instantiate()
 		slot_button.name = "SlotButton"
 		slot_button.toggle_mode = false
+		slot_button.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+		slot_button.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		slot_button.pressed.connect(func() -> void: _on_equipment_cell_clicked(cell))
 		cell.add_child(slot_button)
 
