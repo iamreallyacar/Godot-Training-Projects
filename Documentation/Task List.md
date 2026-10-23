@@ -2,9 +2,7 @@
 
 ## Current Tasks
 
-1. Item tooltips in inventory and equipment:
-	- Show item tooltip on hover in inventory and equipment slots (`GSC-6`)
-2. Documentation tag updates:
+1. Documentation tag updates:
 	- Update `Objects.md` (`EQP-6`, `EQP-7`, `EQP-10`, `EQP-12` to `[Implemented]`)
 	- Update `Characters.md` (`TEM-9` to `[Implemented]`)
 	- Update `Code Review.md` to reflect resolved review items

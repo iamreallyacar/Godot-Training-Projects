@@ -61,7 +61,7 @@
 
 - `GSC-3` Hotbar with 10 slots - [Medium]
 - `GSC-5` Equipment slots, which depend on [[Features/Characters#Species|species]] - [Implemented]
-- `GSC-6` Tooltip - [Medium]
+- `GSC-6` Tooltip - [Implemented]
 - `GSC-7` Message log - [Implemented]
 - `GSC-8` On-screen pause menu button as an alternative to Esc - [Implemented]
 - `GSC-11` A display of the time, the day of the week and the date - [Medium]

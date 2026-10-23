@@ -58,11 +58,13 @@ func test_equipment_slot_updates_reactively() -> void:
 	# Equipping items immediately updates the UI slots
 	equipment.equip(Equipment.SLOT_MAIN_HAND, "sword")
 	assert_bool(main_hand_button.disabled).is_false()
-	assert_str(main_hand_button.tooltip_text).is_equal("Sword")
+	assert_bool(main_hand_button.tooltip_text.contains("Sword")).is_true()
+	assert_bool(main_hand_button.tooltip_text.contains("+5 Atk")).is_true()
 
 	equipment.equip(Equipment.SLOT_HEAD, "helmet")
 	assert_bool(head_button.disabled).is_false()
-	assert_str(head_button.tooltip_text).is_equal("Helmet")
+	assert_bool(head_button.tooltip_text.contains("Helmet")).is_true()
+	assert_bool(head_button.tooltip_text.contains("+2 Def")).is_true()
 
 	# Unequipping immediately updates the slot back to empty
 	equipment.unequip(Equipment.SLOT_MAIN_HAND)
@@ -86,9 +88,28 @@ func test_set_character_integration() -> void:
 	var main_hand_button: InventorySlot = container.get_child(0).get_node("SlotButton") as InventorySlot
 	var off_hand_button: InventorySlot = container.get_child(1).get_node("SlotButton") as InventorySlot
 	var head_button: InventorySlot = container.get_child(2).get_node("SlotButton") as InventorySlot
-	assert_str(main_hand_button.tooltip_text).is_equal("Sword")
+	assert_bool(main_hand_button.tooltip_text.contains("Sword")).is_true()
 	assert_bool(off_hand_button.disabled).is_true()
-	assert_str(head_button.tooltip_text).is_equal("Helmet")
+	assert_bool(head_button.tooltip_text.contains("Helmet")).is_true()
+
+
+# Tooltips display detailed information including name, type, and stats (GSC-6)
+func test_detailed_item_tooltips_in_inventory_and_equipment() -> void:
+	var inventory: Inventory = Inventory.new(5)
+	inventory.add_item("wood", 10)
+	inventory.add_item("sword", 1)
+	_window.set_inventory(inventory)
+
+	# Slot 0 has wood with max stack info
+	var slot_0: InventorySlot = _window.slot_grid.get_child(0) as InventorySlot
+	assert_bool(slot_0.tooltip_text.contains("Wood")).is_true()
+	assert_bool(slot_0.tooltip_text.contains("Max Stack: 999")).is_true()
+
+	# Slot 1 has sword with weapon type and attack bonus
+	var slot_1: InventorySlot = _window.slot_grid.get_child(1) as InventorySlot
+	assert_bool(slot_1.tooltip_text.contains("Sword")).is_true()
+	assert_bool(slot_1.tooltip_text.contains("Type: Melee Weapon")).is_true()
+	assert_bool(slot_1.tooltip_text.contains("+5 Atk")).is_true()
 
 
 # Clicking an item attaches its stack to the cursor and clears the slot (GSC-20)

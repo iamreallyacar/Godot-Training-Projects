@@ -65,3 +65,65 @@ func is_armor() -> bool:
 		or equipment_type == EquipmentType.BODY \
 		or equipment_type == EquipmentType.LEGS \
 		or equipment_type == EquipmentType.FEET
+
+
+# Returns a readable name for the equipment type
+func get_equipment_type_name() -> String:
+	match equipment_type:
+		EquipmentType.MELEE_WEAPON:
+			return "Melee Weapon"
+		EquipmentType.SHIELD:
+			return "Shield"
+		EquipmentType.HEAD:
+			return "Head"
+		EquipmentType.BODY:
+			return "Body"
+		EquipmentType.LEGS:
+			return "Legs"
+		EquipmentType.FEET:
+			return "Feet"
+		_:
+			return ""
+
+
+# Returns a formatted display name for a stat key
+static func format_stat_name(stat_key: String) -> String:
+	match stat_key:
+		Stats.MAX_HP:
+			return "Max HP"
+		Stats.ATK:
+			return "Atk"
+		Stats.DEF:
+			return "Def"
+		Stats.SPEED:
+			return "Speed"
+		Stats.ACC:
+			return "Acc"
+		Stats.EVA:
+			return "Eva"
+		_:
+			return stat_key.capitalize()
+
+
+# Returns the detailed tooltip text for this item (GSC-6)
+func get_tooltip_text() -> String:
+	var lines: Array[String] = [display_name]
+
+	# Add equipment type line if equippable
+	if is_equipment():
+		var type_name: String = get_equipment_type_name()
+		if not type_name.is_empty():
+			lines.append("Type: %s" % type_name)
+
+	# Add stat bonus lines
+	for stat_key: String in stat_modifiers:
+		var bonus: int = get_stat_modifier(stat_key)
+		var sign_prefix: String = "+" if bonus >= 0 else ""
+		lines.append("%s%d %s" % [sign_prefix, bonus, format_stat_name(stat_key)])
+
+	# Add max stack count if the item stacks
+	if max_stack > 1:
+		lines.append("Max Stack: %d" % max_stack)
+
+	# Combine all lines into the final tooltip text
+	return "\n".join(lines)
