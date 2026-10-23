@@ -34,10 +34,11 @@
 ## Planning
 
 1. Get priority items from features
-2. Identify  knowledge gaps
-3. Consult the user to fill knowledge gaps
-4. State your assumptions on the features explicitly
-5. Sort features into task list
+2. Get similar items from features that can be implemented together without much overhead
+3. Identify knowledge gaps
+4. Consult the user to fill knowledge gaps
+5. State your assumptions on the features explicitly
+6. Sort features into task list in order of implementation
 
 ## Implementation
 
