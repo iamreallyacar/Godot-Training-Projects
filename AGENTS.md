@@ -73,7 +73,7 @@
 
 - Requirements describe what is expected
 - Requirements are simple, specific, and measurable
-- Requirements should be written with standardized and boring terminology
+- Requirements should be written with standardized, consistent, and boring terminology
 - Requirements should only do one thing
 - Requirements are not interested in the implementation specifics
 - Requirements must only contain statements that the user has confirmed on
@@ -91,11 +91,9 @@
 - Requirements that do more than one thing should be split up
 - When a requirement is split, the first part keeps its id and the new parts take the next free number. Ids are never renumbered unless instructed by the user.
 - A duplicate is written once, and other places link to it by id instead of repeating it
-- Ideas, undecided items, important information, and reasoning are not requirements:
+- Ideas, undecided items and reasoning are not requirements:
 	- Ideas go in Ideas.md
-	- Important information right below the category heading
-	- Reasoning right below the category he
-- Requirements should be written in consistent terminology
+	- Reasoning right below the category heading
 
 ### Task List
 
