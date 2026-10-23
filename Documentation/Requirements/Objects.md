@@ -64,9 +64,10 @@ Used by production skills and the [[Requirements/Settlement#Production Queue|pro
 Each style has its own skill (see `SKL-14`).
 
 - `EQP-8` Two-handed style applies when one hand has a melee weapon and the other is empty - [Medium]
-- `EQP-9` Dual wield style applies when a melee weapon is in each hand - [Implemented]
+- `EQP-9` Characters can equip a melee weapon in each hand simultaneously - [Implemented]
 - `EQP-10` Any melee weapon can be dual wielded, including two spears - [Implemented]
 - `EQP-11` Ranged attacks use the ranged slot without swapping weapons - [Implemented]
+- `EQP-12` Dual wield style applies combat bonuses when a melee weapon is in each hand (see `SKL-14`) - [Medium]
 
 # Currency
 

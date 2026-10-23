@@ -1,6 +1,6 @@
 # Title Screen
 
-- `TTL-1` New Game creates a new save file with the next available number (see [[Requirements/Save and Load]]) - [Implemented]
+- `TTL-1` New Game assigns a new save slot with the next available number (see [[Requirements/Save and Load]]) - [Implemented]
 - `TTL-2` New Game opens character creation for the host (see `JON-8`) - [Implemented]
 - `TTL-3` Load Game opens the Save List - [Implemented]
 - `TTL-4` The "Let others join" checkbox allows other players to connect (see [[Requirements/Multiplayer]]) - [Implemented]
@@ -9,6 +9,7 @@
 - `TTL-7` The Resume button is disabled when there are no saves - [Implemented]
 - `TTL-8` Settings opens the Settings menu with Graphics and Sound tabs - [Medium]
 - `TTL-9` Quit closes the game - [Implemented]
+- `TTL-10` New Game immediately creates and writes the save file to disk upon starting - [Low]
 
 # Pause Menu
 

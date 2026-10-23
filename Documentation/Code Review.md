@@ -19,9 +19,9 @@ Audit findings comparing requirements marked `[Implemented]` in `Documentation/R
 
 ## Low
 
-- **`HOS-2` Hostile NPC wandering is a fixed 1-tile oscillation** — `scripts/characters/controllers/npc_controller.gd:20`. `HOS-2` states: *"A hostile character with no enemies in range maintains autonomous wandering movement"*. In `NPCController.choose_action()`, wandering simply alternates one step left and one step right between two adjacent tiles (`moving_left = not moving_left`). There is no autonomous roaming across the map or randomized movement.
-- **`EQP-9` Dual wield style mechanic is not implemented** — `scripts/characters/character.gd:104`. `EQP-9` states: *"Dual wield style applies when a melee weapon is equipped in each hand"*. Dual-wielding weapons in both hands is supported and additively combines stat modifiers, but the dedicated "Dual wield style" system (referenced in `SKL-14`) does not exist in the code because skill proficiencies and combat styles have not yet been implemented.
-- **`TTL-1` Save file creation on New Game is deferred to first save** — `scripts/ui/title_screen.gd:56` and `scripts/game/session.gd:87`. `TTL-1` states: *"Selecting New Game creates a new dedicated save file with the next available index"*. `TitleScreen._start_new_game()` determines and assigns the next save file name (`SaveManager.current_save_file`), but the actual file is not written to disk until the player saves manually or triggers an autosave via map transition.
+- **`HOS-2` Hostile NPC wandering is a fixed 1-tile oscillation** — Resolved: split into `HOS-2` (stepping between adjacent tiles, [Implemented]) and `HOS-3` (autonomous roaming and wandering across the map, [Low]).
+- **`EQP-9` Dual wield style mechanic is not implemented** — Resolved: split into `EQP-9` (equipping a melee weapon in each hand, [Implemented]) and `EQP-12` (dual wield style combat bonuses, [Medium]).
+- **`TTL-1` Save file creation on New Game is deferred to first save** — Resolved: split into `TTL-1` (assigning next available save slot, [Implemented]) and `TTL-10` (writing initial save file to disk immediately upon game start, [Low]).
 
 ---
 

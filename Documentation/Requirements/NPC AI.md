@@ -11,7 +11,8 @@ Companion respawn is in [[Requirements/Combat#Companion Defeat]].
 Friendly companion fighting rules are in `TEM-10`.
 
 - `HOS-1` A hostile character next to an enemy attacks it - [Implemented]
-- `HOS-2` A hostile character with no enemies in range wanders - [Implemented]
+- `HOS-2` A hostile character with no enemies in range steps between adjacent tiles - [Implemented]
+- `HOS-3` Hostile characters autonomously roam and wander across the map - [Low]
 
 # Goals
 
