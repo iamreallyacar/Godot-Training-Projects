@@ -1,419 +1,167 @@
 # Questions
 
-Undecided design questions, grouped by category and heading like the `Requirements/` files. Once answered, write the answer as a tagged statement in the matching `Requirements/` file and delete the question here. Anything with a sensible default is not asked: it is built with the default, which is noted in the Implementation file.
-
-# Characters
-
-## Teams > Hostility
-
-- Does attacking a Neutral cost karma? Does it matter whether the Neutral is an animal or a person?
-
-## Stats > Combat Stats
-
-- Should Mys, Res and Spd have Potential too?
-- What is the damage formula in plain words: attack minus defence, a percentage reduction, something else?
-- Are there critical hits for physical attacks, and which stat controls them?
-
-## Stats > Survival Stats
-
-- What is stamina spent on: walking, fighting, working in the settlement, all of them? How does it recover?
-- What happens when hunger or sleep reaches the bad end: damage, penalties, death?
-- Do you want survival to be a constant chore or a light pressure that mostly matters in the field?
-
-## Stats > Element Affinity
-
-- What does element affinity do outside cultivation: element damage, resistances, crafting bonuses?
-- Does the classic cycle (water feeds wood, wood feeds fire, and so on) matter, or are the five elements independent?
-- Do enemies and items also have elements?
-
-## Progression > Trait Points
-
-- What can trait points buy: traits, stat points, skill slots, or something else?
-- What stops a player from walking in circles or hitting a training dummy forever to farm skill exp?
-- If stats grow by use and cultivation, what does character Level do beyond handing out trait points? Is there a level cap?
-- Does stat levelling slow down as a stat gets higher? Where is the cap, if there is one?
-
-## Skills
-
-- How do these skills relate to the attack preference (melee, ranged, adaptive, spell, mystical arts)? (see [[Requirements/Combat#Auto Combat]])
-- Which stat does each skill train (for example Mining to Atk)? Does a skill grant attribute exp on every use, or only when the skill levels up?
-- Is there a skill level cap, and how fast does levelling slow down?
-- Are there skills missing from the lists below, such as farming, fishing, swimming, magic or cultivation techniques?
-
-## Skills > Production
-
-- What does the generic Crafting skill make that the others don't?
-- What do item quality levels look like: tiers with names, a number, stars? What decides quality: skill, station, materials?
-- How are recipes learned: by skill level, from books, from NPCs, by experimenting?
-- Can an NPC's skill be higher than the player's? What stops the player from just hiring better crafters?
-
-## Skills > Collection
-
-- What is the difference between Mining and Digging? Is digging for dirt, sand and clay?
-- Do the resources (trees, ore, bushes) grow back? How quickly?
-
-## Traits
-
-- Where do traits come from: trait points, species, class, creation, events?
-- Can you give three or four example traits for each of the kinds above?
-- Are there negative traits? Is there a limit on how many a character can have, and can a trait be lost or swapped?
-
-## Status Effects
-
-- Which combat effects do you imagine: poison, burning, buffs from food, injuries?
-
-## Appearance
-
-- Does equipped gear show on the sprite? On the portrait? (This decides how much art every armour piece needs.)
-- How do non-humanoid species (animals, birds, insects) get portraits? The same rule?
-- Where are portraits shown: character creation, dialogue, the character sheet, tooltips?
-
-## Species > Species Properties
-
-- Which species can the player pick at creation? Only humanoids, or anything?
-- If a player plays a bird or an insect, how do they build, craft and carry things? Since skills are never locked, do they use tools at all?
-- Do species have special abilities (flight, climbing, poison, lifespan, diet) or only stat differences?
-- Which equipment slots does each species group get, and what is the gameplay difference between Animal, Bird, Insect and Arachnid besides the sprite?
-- Can hybrids exist? The offspring rules say the child is one of the parents' races. Is that final?
-
-## Class
-
-- Does a class matter after the start, or is it only a starting package? Can a character change class later?
-- What other classes do you imagine besides Farmer? Do NPCs have classes, and do they decide which jobs they are good at?
-- Is there overlap between class, traits and skills that should be cleaned up?
-
-# Controls
-
-## Movement > Pathfinding and Movement
-
-- Does the character stop walking automatically when a hostile comes into view?
-- Which keyboard shortcuts do you want: WASD, arrow keys, both? Is one key press one tile?
-- With only the left mouse button, how are context actions (talk, inspect, use, trade) reached: a default action per target, or a menu after clicking?
-- What does clicking an NPC, an enemy, an item or an object do: walk next to it, interact, attack?
-- Is the game keyboard and mouse only, or do you want controller or touch support one day?
-
-## Auto Combat
-
-- Can the player take over at any moment for a single manual attack or move? What interrupts auto combat: low HP, a new enemy appearing, the player clicking elsewhere?
-- Does auto combat have safety options, such as flee below X% HP or drink a potion automatically?
-- Where are the preferences set: one global setting, per character, per fight? Do party members use their own, and can the player give them orders such as focus fire or hold position?
-- For the Spell preference, which spell is cast: is there a spell list or a priority order the player sets?
-
-# Cultivation
-
-- How central is cultivation compared to base building and combat? Is it the main progression path or one of several?
-
-## Magic and Cultivation
-
-- How do spells and cultivation techniques differ for the player: where are they learned and how are they used? Can a character use both, or do species, classes or tiers limit that?
-
-## Tiers > Tier List
-
-- How many tiers are there in the full game, what are they called after Foundation, and which one is the end of a normal playthrough?
-- Is each tier split into smaller stages, such as early, middle and late?
-- Do NPCs and enemies have tiers too? Are most NPCs Mortal?
-
-## Tiers > Tier Bonuses
-
-- Is a tier a small step or a big jump, for example roughly doubling potential? Is there a Speed cap?
-- Does a tier unlock anything else: Max SP (spirit), lower hunger and sleep needs, abilities, a higher level cap, new equipment or new areas?
-
-## Breakthrough > Failure Penalties
-
-- Is Feng Shui a property of a tile, a room, a whole map, or a building? Can the player improve it with objects or layout, so it becomes a base-building goal?
-- Where does a location's SP (spirit) and element density come from: fixed per map type, random per map, built by the player? Does a breakthrough use it up, and does it recover?
-- Is "cultivation" a single number per tier that resets, or does it keep accumulating?
-
-## Manuals
-
-- Where do manuals come from: shops, dungeons, crafting, teachers, written by the player? Do they have rarity?
-- Does reading take game time? Can a manual be read more than once?
-- If every manual gives the same cultivation, what makes the choice interesting besides affinity? Should manuals also teach techniques?
-- What do the stat boosts of a breakthrough manual look like for one example element at one tier?
-- Can NPCs, pets and livestock cultivate? Can residents train and read manuals on their own?
-
-# Minigames
-
-- Are there minigames for production skills (crafting, cooking, fishing), or is production instant?
-
-## Arcade
-
-- Is blackjack still included? Should there be any gambling at all, and what other minigames do you imagine?
-- Should NPCs play arcade games with the player, and does it raise affinity?
-
-## Taiko Drum
-
-- What are the controls: mouse clicks, keys, both?
-- Where do the songs come from, and how many are needed? Original music?
-- Does difficulty depend on stats, the partner, or the species?
-
-# Multiplayer
-
-## Joining
-
-- Who is the intended audience: friends over the internet, a local network, or both? Is typing an address enough, or do you want invite codes or a friends list so nobody needs port forwarding?
-- Can players join in the middle of anything, such as a fight, a dungeon or a minigame?
-
-## Shared World
-
-- How does sleeping work in multiplayer: does time skip only when everyone sleeps, and what do players who are awake see? (The host sleeping autosaves, see `SAV-8`)
-- Do players share a settlement, inventory, money and storage, or does each have their own?
-- Can players trade items with each other? Is there chat, pings or emotes?
-- Is there no PvP at all, or could duels be allowed by choice?
-- When a player is defeated, they wake up at their home settlement (see [[Requirements/Combat#Death]]). What do other players do meanwhile if they were fighting together?
-- Does difficulty or enemy strength scale with the number of players?
-
-## Host Controls
-
-- Does opening the pause menu pause the game for everyone, or only for that player?
-- Can the host kick players or lock the game?
-
-# NPC AI
-
-- Do NPCs follow daily schedules (sleep, eat, work, wander) and have the same needs as players (hunger, sleep, stamina), or only act when given a role?
-
-## NPC Types
-
-- Who or what is the healer: a person, a building, a service? Does it cost money, and does every town have one?
-- Where does a respawned NPC appear, and does it keep its stats, affinity and equipment? What happens to its items when it dies?
-- Does killing a unique NPC have consequences, such as karma or its friends' affinity?
-- Is the replacement for a regular NPC generated at random (species, class, personality), or does it copy the old one?
-
-## Hostile Behaviour
-
-- How do hostiles behave: stand still, patrol, hunt the player when seen? Do they have an aggro range, and do they lose track of the player?
-- Do hostiles flee at low HP, call for help, or fight in groups with tactics?
-- Do hostile groups exist in the open world, or only in dungeons and quests? Do they ever raid the player's settlement?
-
-## Goals
-
-- What is a goal: something an NPC wants on their own, or something the player assigns? Where do goals come from: personality, class, random?
-- What happens when an NPC reaches a goal, and what happens when a goal stays unmet: ask for help, leave, lose affinity?
-- Is there an example of a full goal from start to finish, for example a resident who wants a better sword?
-
-## Roles > Livestock
-
-- Can an NPC change roles? Does switching cost time or lose progress?
-- How do party members move: follow the leader tile by tile, take turns after the leader? Do eight turns in a row feel too slow, and should they be grouped?
-- Which buffs can the spawn trait give (defence, speed, loot, healing)? Do buffs from several party members stack, and is a cap needed?
-- Since NPCs never penalise death, what stops the player from using them as disposable shields?
-- What passive bonus does each resident job give the settlement (food, wood, ore, stamina, and so on)? Can a resident also work a production station?
-- Who does Training train: the player, other NPCs, or both? How?
-- Are livestock characters with species like Animal, or objects? How do they differ from pets?
-
-## Work
-
-- How does an NPC choose between different jobs, and what happens when it can't do one (materials missing, stamina empty)?
-- Can the player set job priorities, schedules or work areas?
-
-# Objects
-
-## Items
-
-- Which item categories exist besides those below: food, potions, materials, seeds, manuals, quest items?
-- Do items have durability or quality? Are there extra containers like bags?
-- How is food tied to attributes: one attribute per food? What stops a player from eating non-stop to level a stat (hunger limit, diminishing returns)?
-- What do world objects like trees, rocks, ore veins and bushes look like, and where do farm plots, crops, seeds and animal pens fit in?
-- Are beds and furniture planned? Sleep is a survival stat, so what do beds do?
-
-## Production Stations
-
-- What does each station make? Could you list a few example recipes per station?
-- Do stations have tiers or quality that limit what can be made?
-- How big is a station on the grid, and can more than one NPC use it?
-
-## Storage
-
-- How many slots does a chest have? Are there other containers like shelves, barrels or a fridge for food?
-
-## Settlement Management
-
-- What can the board do: assign residents, show statistics, set policies, set the production queue?
-- Can there be more than one, and can every player in multiplayer use it?
-
-## Building Parts
-
-- Are there floors, roofs and windows as separate parts? What are the materials?
-- Do walls and doors have HP? Can enemies break them, and can doors be locked?
-
-## Tools
-
-- Are tools required for Chopping, Mining and Digging, or do they just make them faster? Do they wear out or have quality?
-- Is there a fishing rod, hoe or hammer, and are those in the plan?
-
-## Equipment
-
-- What other ranged weapons are planned?
-- How do the species slots (head, body, legs, feet) match necklace, ring, cape and the ranged slot?
-- What do equipment pieces give: stats, traits, skills, set bonuses? Do items have rarity, enchantments or random affixes, and do monsters drop loot?
-- Do items wear out or break?
-
-## Currency
-
-- Where does money come from: selling, quests, loot, settlement income? Who buys and sells, and what are shops like (merchants, slave traders)?
-
-# Quests
-
-## Main Quests
-
-- What is the story premise, and is there an ending?
-
-## Side Quests
-
-- What are the specific currency types and denominations for quest rewards?
-
-# Relationships
-
-- Do NPCs have relationships with each other, or only with the player?
-- In multiplayer, does each player have their own affinity, karma and humiliation with an NPC, or is it shared?
-- How much of this is shown to the player: exact numbers, a descriptive stage, hidden?
-
-## Affinity
-
-- What raises and lowers affinity: gifts, talking, fighting together, quests, time? Does it fade?
-- Are there named stages (stranger, friend, close friend, lover), and what does each unlock: recruitment, discounts, mating, managing a pet's items?
-- With no limit, what stops a player from farming affinity (diminishing returns)?
-
-## Karma
-
-- What changes karma: killing, stealing, helping, slavery, attacking a Neutral (see [[Requirements/Characters#Hostility]]), quests?
-- What does karma affect: prices, quests, how NPCs treat you, cultivation, hostile spawns? Does it return to zero over time?
-
-## Humiliation
-
-- Whose humiliation is this: the player's, NPCs', or both?
-- What happens at high humiliation: lower affinity, submission, becoming a slave? What else adds humiliation?
-- A drop of 1 a week means 20 humiliation takes 20 weeks to fade. Is that intended?
-
-## Personality
-
-- What other personalities are planned, and do they also affect job preferences, recruitment or combat behaviour?
-- Are they assigned randomly, fixed for unique NPCs, or chosen by the player at creation?
-- How is dialogue presented: menus of choices, text lines? Is it unique for unique NPCs or shared by personality?
-
-## Memory of Defeat
-
-- At 5 memories the player deals 100% less damage (zero). Is that intended?
-- How are memories removed: revenge, time, items, never?
-
-## Slaves, Pets and Party Members
-
-- How are these three defined: what makes an NPC a pet, a slave or a party member? How does the player get a pet: taming, buying, born as offspring?
-- Can slaves rebel, escape, be freed, killed or sold?
-- Is there content that should be optional or toggled off in settings?
-
-## Slaves, Pets and Party Members > Player Slave, NPC Master
-
-- What can the player do while enslaved? Do they still control their character, and does the master give orders with a penalty for refusing?
-- How long does it last, and what if the player can't afford their freedom?
-- Does the master keep following the player? What happens to the player's settlement meanwhile?
-
-## Slaves, Pets and Party Members > NPC Slave, Player Master
-
-- Are slaves only bought, or also gained by defeating NPCs?
-- Can slaves refuse orders, and does their affinity matter?
-
-## Offspring
-
-- How are the child's stats, traits and class combined?
-- What does the NPC need before mating: affinity, a bed, a compatible species? Can NPCs mate with each other?
-- How long does an egg take to hatch and the child to grow up? What does the child become: a pet, an NPC resident, a playable heir after the player dies?
-- Is the mating shown, or does the game cut away?
-
-# Save and Load
-
-## Loading
-
-- After release, should old saves always keep working? (Not needed until release; old saves may break freely before then)
-
-# Settlement
-
-## Terminology
-
-- Which factions exist, and how do they relate to each other: allies, enemies, trade? Do other settlements trade, hire, or send visitors?
-- Can the player take over an NPC settlement, or can NPCs take over the player's? Can a settlement be attacked (raids, monster waves), and how does the player defend it?
-- In multiplayer, is the settlement shared by all players or does each player have one?
-
-## Home Settlement
-
-- How many settlements can the player have? Can the home be changed freely, or does it cost something or need a bed or building?
-- What else does the home settlement do: where mail or merchants find the player, special facilities?
-- What happens to the NPCs of a settlement that is no longer home?
-
-## Settlement Attributes
-
-- How does fertility change: farming, fertiliser, seasons?
-- What decides Max Population: beds, buildings, food?
-- Where do new residents come from: recruiting only, immigration, births?
-
-## Building
-
-- Does "everywhere" include other factions' settlements? What are the exceptions to "most land"?
-- How does the player build: place a blueprint and builders do the work, or place it instantly using materials? Are materials spent when placing and refunded when breaking, and does it take game time?
-- Can the player change the ground (dig, pave, flatten)?
-
-## Ladders
-
-- What does "identical floor" mean: the upper floor copies the layout of the one below, or just has the same footprint? Can the player change it freely afterwards?
-- How many floors can a building have, and how does the player see a floor: one floor at a time, a roof that hides, a floor switch?
-- What does "mined" mean here (is mining how the player removes walls and objects?) and what does "empty" mean: no objects, no characters, or both?
-
-## Storage
-
-- Are these settings per container or can they be set for all?
-- Can food rot? Is there any reason to separate food from other items?
-
-# User Interface
-
-## Save List
-
-- Can saves be deleted or renamed in the save list?
-
-## Settings
-
-- What goes in the Game tab: difficulty, permadeath, multiplayer rules, anything else? Can the host change it mid-game?
-- Is there a Controls tab for rebinding keys?
-- Are there language and accessibility options (text size, colourblind mode) planned?
-
-## Character Creation
-
-- Do gender and age change anything beyond looks and dialogue, such as stats, skills or lifespan?
-- Can the player pick traits, spend points or choose a background at creation?
-
-## Game Screen > HUD Elements
-
-- What goes on the hotbar: items, skills, spells, techniques? Is it triggered by keys 1 to 0 or clicks?
-- Is there a minimap or a quest tracker?
-- How are a party of up to 8 and other players shown: a party panel, HP bars over heads? Is there a hotkey for the settlement board?
-
-# World
-
-## Turn System
-
-- Do all actions cost one turn (attacking, crafting, using an item, picking something up), or do some cost more?
-- How fast is too fast? Is there a Speed cap, so a very fast cultivator doesn't leave other players waiting (see [[Requirements/Cultivation#Tier Bonuses]])?
-
-## World Clock
-
-- Is there a day and night cycle? What does night change: visibility, enemies, NPC sleep?
-- How many months are in a year, and do months have names? Do seasons and weather exist, and what do they change?
-- Do characters age and die of old age?
-- Can the player wait or sleep to skip time? What are the limits?
-
-## Weekly Cycle
-
-- What else happens at the start of a week: shop restocks, events, rent, quest refreshes? Does the player see the week change?
-
-## Maps
-
-- Does danger scale with the player or is it fixed per place?
-- What does each type change: resources, enemies, buildable area, cultivation (SP (spirit) and element)? Which types can be settled, can oceans?
-- Do enemies respawn, and how often? Are they visible before the player gets close, or is there line of sight or fog of war?
-- Are there underground or multi-level areas as separate maps (caves) or as floors?
-
-## Dungeons
-
-- What makes a dungeon different from a cave map: levels, a boss, loot, a reason to enter? How many floors does it have?
-- How and when do dungeons reset? Does time pass differently inside?
-- Is there permadeath or special rules inside (the roguelike element), given the mild death penalty in [[Requirements/Combat#Death]]?
-- Are the temporary monster extermination areas from [[Requirements/Quests#Side Quests]] a dungeon type?
+Undecided design questions.
+- **Immediate Review Questions** (the remaining High-Priority questions from the latest code review) are placed at the top for upcoming review.
+- The remaining **Backlog Questions** (including all missing systems and lower-priority items flagged in the code review) are prioritized below into **Critical**, **High**, **Medium**, **Low**, and **Unnecessary / Answered**.
+- Once answered, write the confirmed answer into the matching `Requirements/` file and remove or archive the question here.
+
+---
+
+# Immediate Review Questions (High-Priority Items)
+
+These are the 16 open questions from the latest code review to be addressed next:
+
+### Progression & Skills
+1. **Associated Attributes for Non-Combat Skills (`SKL-2`):**
+   - Every skill requires an associated attribute (`SKL-2`). What are the governing attributes for:
+     - Magic skills: `Casting`, `Mystical Arts` (e.g. `Mys` or `Res`)?
+     - Production skills: `Crafting`, `Carpentry`, `Stonework`, `Blacksmithing`, `Cooking`?
+     - Collection skills: `Foraging`, `Chopping`, `Mining`, `Digging`?
+2. **Starting Attribute Levels & Base Stats (`PRG-16`, `CHR-4`):**
+   - Do attributes start at Level 1 by default?
+   - Do starting attribute levels modify starting base stats, or are base stats solely derived from Species + Class (`CHR-4`), with attribute levels adding +1 stat (+10 HP) only when progressing in-game?
+3. **Skill Level Benefits & Wielding Style Bonuses (`EQP-8`, `EQP-12`):**
+   - What mechanical benefit do weapon or wielding skill levels provide (e.g. bonus damage, accuracy, unlockable abilities)?
+   - `EQP-12` mentions "combat bonuses" for dual wielding, and `EQP-8` mentions two-handed style. What specific combat bonuses do these styles grant?
+4. **Dual-Wield Attribute Exp Gain (`SKL-24`, `SKL-22`):**
+   - Dual-wielding awards 10 raw exp to Main Hand, Off Hand, and Dual Wield skills simultaneously. Since all three feed `Atk` (`SKL-22`), a single attack yields 3 raw Atk exp (vs. 1 for 1H or 2 for 2H). Is this 3x attribute exp intentional?
+5. **Death Penalty Stats & Stat Level Reduction (`DTH-9`, `DTH-10`):**
+   - Which stats are eligible to decrease upon death ("stats that increase from food")?
+   - When `DTH-10` says the penalty "permanently reduces that stat's level", does it reduce the attribute's level or the base stat directly?
+6. **Day 90 Grace Period Scope (`DTH-6`, `DTH-7`):**
+   - Is Day 90 measured by the global world calendar (`World.day >= 90`), or by each individual character's in-game survival days?
+
+### Combat Rules
+7. **Damage Formulas in Requirements:**
+   - Physical attack damage is implemented in code as `max(1, Atk - Def)`. Should this be formally documented as a requirement under `Combat.md`?
+   - How is magic / mystical art damage calculated (e.g. `Mys` vs `Res`)?
+8. **Ranged Combat, Reach & Ammo:**
+   - What is the max tile range for bow attacks?
+   - Do bow attacks consume ammunition items (arrows), or are bow shots unlimited?
+   - In `ACB-5` (Adaptive/Spellsword combat preference), what tile distance defines "close" vs. "far"?
+   - Do spears have a reach of 2 tiles, or are they strictly adjacent-only (1 tile)?
+9. **Hostile & Friendly AI Perception / Leash Radius:**
+   - What is the detection/aggro range (tile radius) for Hostiles and Friendlies (`TEM-10`)?
+   - Does a hostile pursue indefinitely, or does it stop/leash if the player flees past a certain distance?
+10. **Combat Preferences UI & Defaults (`ACB-5`–`ACB-7`):**
+    - Where does the player configure character and companion combat preferences (Character Sheet, HUD popup, or Settings)?
+    - What are the default combat preferences for newly created characters and companions?
+
+### World & Settlements
+11. **Weekly Reset on Unclaimed Wild Maps (`WKC-2`, `BLD-2`):**
+    - When an unclaimed wild map resets at the end of the week, are player-dropped items and player-built walls/structures completely deleted?
+12. **Blocked Edge Entry Tiles (`WLM-7`):**
+    - If the middle tile of an arrival edge is blocked by a solid obstacle (rock, tree, or character), should the game place the character on the closest walkable tile along that same edge?
+13. **Starting Settlement Ownership in Multiplayer (`CLM-1`, `CLM-8`):**
+    - In multiplayer, is the starting Home Settlement owned jointly by all players, or owned exclusively by the host?
+    - When defeated, do all players wake up at the host's designated Home Settlement, or can each player bind to a different home settlement?
+14. **Construction Permissions (`BLD-3`):**
+    - How do construction permissions work in multiplayer: can all connected players build freely on player-owned land, or does the host configure permissions?
+
+### Objects, Tools & Building Parts
+15. **Walls and Doors Interaction (`BLP-1`, `BLP-2`):**
+    - How does a player open and close a door (left-click adjacent door, walk directly into it, or middle-click context menu)?
+    - Does "walls and doors block vision" mean they cast line-of-sight shadows in the fog of war?
+16. **Tool Mechanics (`TLS-1`–`TLS-3`):**
+    - How are axes, pickaxes, and shovels used (equipped in the main hand and clicked on an adjacent target, or used from inventory)?
+    - What resources are yielded (e.g. Wood from trees, Stone from rocks), and does harvesting replace the tile with an empty/stump tile?
+
+---
+
+# Backlog Questions Sorted by Priority
+
+## Critical Priority (Blocks Immediate Phases & Core Loops)
+
+- **Building Construction Mechanics (`BLD-1`, `BLD-2` - Phase 5):** How does the player build structures: place a blueprint and builders do the work, or place it instantly using inventory materials? Are materials refunded when dismantled?
+- **Resource Depletion & Regrowth (`TLS-1`, `TLS-2` - Phase 5):** When trees and rocks are chopped/mined, do they disappear, leave stumps/depleted tiles, and do they regenerate over time or only on weekly reset?
+- **Object Interaction Commands (`MOV-1`, `MOV-13`):** How does a player initiate interactions with stationary objects (chests `STG-1`, crafting stations `PST-1`, settlement management board `SMB-1`) — adjacent left-click, right-click, or middle-click context menu?
+
+---
+
+## High Priority (Core Systems, Survival, Economy & AI)
+
+- **Daily Calculations on Frozen Maps (`WRK-1`, `CLK-5`):** Since empty maps are frozen by `CLK-5`, how and when are daily resident outputs, exploration team gathering, and livestock production calculated (e.g. globally triggered at midnight 00:00 by the world clock)?
+- **HP & SP Natural Regeneration:** Do HP and SP regenerate naturally per turn/tick, per clock hour, or strictly through sleep, food, and healing items?
+- **Sleeping Mechanics (`SAV-9`):** How does sleeping function in-game (bed interaction, duration in hours, survival stat restoration, passing turns)?
+- **Survival Penalties (`STA-11`–`STA-13`):** What happens when hunger or sleep reaches zero: gradual HP loss, stat penalties, or fainting?
+- **Stamina Drain & Recovery (`STA-11`):** What specific actions consume stamina (walking, fighting, harvesting, crafting), and how does it recover?
+- **Food & Attribute Association (`PRG-3`, `ITM-1`):** How are food items tied to attributes (e.g. one specific attribute per food item)? What prevents infinite eating (hunger cap, digestion cooldown)?
+- **Trait Points Spending (`PRG-5`–`PRG-8`):** What can trait points buy: permanent passive perks, stat boosts, or skill masteries?
+- **Magic & Technique System:** How do spells and mystical arts differ from physical attacks? Where are they learned, what are their SP costs, and who can cast them?
+- **Multiplayer Sleep Synchronization:** How does sleeping work in multiplayer when players are on different maps: does time fast-forward only when everyone sleeps, or can individuals sleep independently?
+- **Settlement Max Population (`SAT-3`):** What determines Max Population in a settlement (number of constructed beds, houses, or food capacity)?
+- **Affinity Progression:** What actions increase or decrease NPC Affinity (gifting items, dialogue, completing quests, fighting alongside them)? Does Affinity decay over time?
+- **Save State Completeness (`SDT-3`):** Should `SDT-3` explicitly enumerate saving fog of war, active quest states, relationships/affinity, and weekly reset timers?
+
+---
+
+## Medium Priority (Secondary Systems, Progression Balance & Economy)
+
+- **Equipment Stats & Affixes:** What do equipment pieces provide beyond base Atk/Def (e.g. bonus traits, stat modifiers, durability)? Do monsters drop loot tables?
+- **Currency & Economy Sources:** Where does Moni come from besides selling items: daily settlement taxes, dungeon chests, bounties? What merchant types exist in NPC settlements?
+- **Town Healers & Revivals (`DTH-12`):** What does a town healer charge to instantly revive dead party members, and where are healers found in NPC settlements?
+- **Quest Time Limits & Delivery Rules (`SQS-10`, `SQS-12`):** What units are quest time limits measured in (hours, days), and how are item delivery quests turned in when accepted from a bulletin board with no physical quest giver?
+- **Cultivation Tiers & Bonuses (`TIR-1`–`TIR-3`):** How many cultivation tiers exist, what are their breakthrough conditions, and what bonuses do higher tiers grant beyond Potential?
+- **Feng Shui & Location SP (`BRK-2`–`BRK-4`):** Is Feng Shui a property of a tile, a room, or an entire settlement? How do players raise room Feng Shui?
+- **Cultivation Manuals Acquisition & Usage:** Where are cultivation manuals acquired (dungeon chests, shops, quest rewards), and can companions/residents also read manuals?
+- **Production Recipes & Quality:** How are crafting recipes unlocked (skill level, blueprints, experimentation), and how is item quality decided?
+- **Settlement Jobs Passive Output (`ROL-17`, `ROL-18`):** How much resource output does each resident job produce per day (Farming, Lumber, Mining, Fishing)?
+- **Exploration Teams Gathering & Risk (`ROL-9`–`ROL-16`):** How does the player direct exploration teams on the world map, what do they gather per biome, and do they face danger or combat?
+- **Dungeon Progression & Reset (`DNG-1`, `DNG-2`):** How many floors do dungeons have, do they contain unique bosses/chests, and do they reset on the weekly cycle?
+- **Karma Effects (`KRM-1`):** What actions raise or lower Karma (e.g. stealing, attacking neutrals, completing quests), and what does Karma influence (shop prices, NPC reactions)?
+- **Settlement Factions & Territory (`SAT-1`, `CLM-4`):** Can players conquer other settlements, and can NPC factions ever attack player-owned settlements?
+- **Settlement Fertility (`SAT-2`):** How does current/max fertility change (farming crops, applying fertilizer, weather)?
+- **Multi-floor Building Ladders (`LAD-2`):** How many vertical floors can a building have, and how does the player switch viewing layers?
+- **Memory of Defeat Removal (`MOD-1`):** Can Memory of Defeat stacks ever decay or be removed (revenge victory, time, special items)?
+
+---
+
+## Low Priority (Flavor, Polish, Minigames & Edge Cases)
+
+- **Humiliation Death Scaling Curve (`DTH-8`):** What is the exact formula for the "slight" increase in humiliation per death after day 90?
+- **Arcade & Minigame Details:** What are the exact scoring rules and song counts for the Taiko Drum minigame? Is gambling/blackjack included?
+- **Character Appearance Customization:** Does equipped armor change character sprites or portrait artwork? Where are portraits displayed?
+- **Species Flavor & Non-Humanoid Mechanics:** Do animal/bird/insect species have distinct abilities (flight, venom, diet) or purely stat differences?
+- **Dialogue System Presentation:** Is NPC dialogue presented as branching dialogue trees, popup speech bubbles, or simple text prompts?
+- **Personality Flavor:** What other personalities exist beyond Humble and Brat, and do they alter idle chatter or daily job output?
+- **Calendar & Weather Flavor:** Do seasons exist, and do weather events (rain, storms) affect crop growth or visibility?
+- **Offspring Growth:** How long does an offspring egg take to hatch, and can grown offspring become full settlement residents or party members?
+- **Hotbar Keyboard Shortcuts:** Can hotbar slots be triggered via keys `1`–`0` in addition to mouse clicks?
+- **Language & Accessibility Options:** Are colorblind options or text-scaling settings planned?
+- **Save File Naming Sequential Logic (`SAV-2`):** Does "next free number" mean lowest unused number or highest number plus one?
+- **Terminology Alignment Audit:** Standardizing "turn/tick", "companion/party member", and "enemy/hostile" throughout older documentation text.
+
+---
+
+## Unnecessary / Answered (Settled by Requirements, Turn Rules, or Code)
+
+- *Should Mys, Res and Spd have Potential too?*
+  - **Answered:** Confirmed in `Characters.md` (`PRG-4`, `STA-10`): Every individual stat and skill tracks its own Potential, starting/defaulting to 100.
+- *What is the physical damage formula?*
+  - **Answered:** Implemented in `combat.gd`: `max(1, Atk - Def)`. (Moved to Immediate Review Questions to formalize in `Combat.md`).
+- *Does raw or final exp feed character level exp (`PRG-2`)?*
+  - **Answered:** Settled in code and `PRG-2`. Character exp is awarded 1:1 based on final Potential-adjusted skill exp.
+- *Does a shield gain exp on misses (`SKL-27`, `SKL-28`)?*
+  - **Answered:** Settled in `combat.gd`. Only attacks that land grant shield exp; misses grant 0 exp.
+- *Is the world clock global or per-map (`CLK-5`)?*
+  - **Answered:** Settled in `Turn Rules.md` (`TR-5`, `TR-24`). All loaded maps share one unified global clock and turn order.
+- *Do maps persist within a week?*
+  - **Answered:** Settled in `World.md` (`WLM-23`, `WKC-2`). Generated maps persist and reset completely on Sunday 00:00.
+- *Does danger scale with player level or reputation?*
+  - **Answered:** Settled in `World.md` (`MAP-12`, `MAP-13`, `MAP-16`). Danger scales with player reputation, not character level.
+- *Can players attack each other in multiplayer?*
+  - **Answered:** Settled in `Characters.md` (`TEM-11`). Players cannot attack each other; duels are strictly fought with Adventurer NPCs (`DUL-4`).
+- *With only left-click, how do context interactions work?*
+  - **Answered:** Settled in `Controls.md` (`MOV-1`, `MOV-14`). Controls support Left, Right, and Middle click (context menu), plus mouse hover tooltips (`MOV-13`).
+- *Can players interrupt auto-combat at any time?*
+  - **Answered:** Settled in `Turn Rules.md` (`TR-21`) and `Combat.md` (`ACB-3`, `ACB-4`). Clicking a new destination or enemy replaces the current action on the next turn.
+- *Can party members and residents switch roles?*
+  - **Answered:** Confirmed by design rules in `NPC AI.md`. Residents can be reassigned between jobs and active party, or demoted to livestock.
+- *How are relationships tracked in multiplayer?*
+  - **Answered:** Settled in `Multiplayer.md` (`JON-17`). Relationships, inventory, and stats belong to the character, not the network connection.
+- *Do dead companions return home immediately upon player defeat?*
+  - **Answered:** Settled in `Combat.md` (`DTH-5`, `DTH-14`). Living companions teleport home; dead companions must wait 7 days to respawn (`DTH-11` / `NPT-2`).
+- *How do challenge duels initiate and conclude?*
+  - **Answered:** Settled in `Relationships.md` (`DUL-4`–`DUL-8`). Left-click Adventurer to talk and challenge, opponent is temporary hostile on duel map, and reverts to friendly without affinity changes.
+- *What happens to master NPCs during enslavement?*
+  - **Answered:** Settled in `Relationships.md` (`COM-5`–`COM-19`) and `NPC AI.md` (`RCT-4`–`RCT-7`). Master forces party slot until Tier 5 Submission makes them a resident; freedom can be bought for 1,000,000 Moni.

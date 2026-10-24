@@ -47,6 +47,7 @@
 - Code
 - Test
 - Repeat code and test until the task is complete
+- When using placeholder assets, create dedicated and properly named files in their target asset directories and wire them directly into scenes/resources so they can be replaced later simply by dropping in new files with matching names
 - Acquire verification from user that the task is completed
 - Notify the user when the task is completed and acquire verification from the user before removing from the task list and committing
 - Move on to the next task
@@ -71,29 +72,23 @@
 
 ### Requirements
 
-- Requirements describe what is expected
-- Requirements are simple, specific, and measurable
-- Requirements should be written with standardized, consistent, and boring terminology
-- Requirements should only do one thing
-- Requirements are not interested in the implementation specifics
-- Requirements must only contain statements that the user has confirmed on
-- Requirements should be tagged by its importance
+- ID should be composed of three alphabets + a hyphen + a number
+- Priority:
 	- Critical
 	- High
 	- Medium
 	- Low
 	- Implemented
-- Requirements should have an id composed of three letters, a hyphen, and a number
+- Requirements must be written in a table
+- Requirements must be written with consistent terminology
+- Requirements must be simple, specific, and measurable
+- Requirements must only do one thing and describe one thing
+- Requirements that are complex must be split up
+- When a requirement is split, the first part keeps its id and the new parts take the next free number
+- Requirements must only contain statements that the user has confirmed on
 - Requirements should not overlap as much as possible
-- Requirements should be categorized and further categorized into subcategories if there are too many under a category
-- Requirements should be written in plain bullet points
-- Requirements should only describe one thing
-- Requirements that do more than one thing should be split up
-- When a requirement is split, the first part keeps its id and the new parts take the next free number. Ids are never renumbered unless instructed by the user.
-- A duplicate is written once, and other places link to it by id instead of repeating it
-- Ideas, undecided items and reasoning are not requirements:
-	- Ideas go in Ideas.md
-	- Reasoning right below the category heading
+- Requirements should be categorized and subcategorized
+- Requirements that need to be repeated across multiple categories should utilize wikilinks instead of being rewritten
 
 ### Task List
 

@@ -13,6 +13,10 @@ signal character_removed(character: Character)
 signal cleared
 # Emitted on the host after the host's own character leaves one map for another
 signal host_changed_map
+# Emitted when the player designates a new home settlement (CLM-8)
+signal home_settlement_changed(new_home_id: String)
+# Emitted when a settlement is claimed by a faction (CLM-1)
+signal settlement_claimed(map_id: String, faction: String)
 
 const WORLD_SCENE: PackedScene = preload("res://scenes/game/world.tscn")
 
@@ -49,6 +53,8 @@ var stored_maps: Dictionary[String, Dictionary] = {}
 var current_week: int = 0
 # Reference to world clock if available
 var world_clock: WorldClock
+# The map ID of the player's designated home settlement (CLM-8, HOM-1)
+var home_settlement_id: String = HOME_MAP_ID
 
 
 # ==============================================================================
@@ -108,13 +114,13 @@ func load_map(map_id: String, new_map_info: Dictionary = {}) -> World:
 
 # Host: saves a map and unloads it, so it stops taking turns until a player enters again.
 # A map whose weekly reset came while players were on it is forgotten instead, so it is generated again next time
-func unload_map(world: World) -> void:
+func unload_map(world: World, free_now: bool = false) -> void:
 	# If the world was freed, is queued for deletion, or has players again, do not unload
 	if not is_instance_valid(world) or world.is_queued_for_deletion() or not world.players.is_empty():
 		return
 	if not world.reset_due:
 		stored_maps[world.map_id] = world.save(false)
-	_remove_world(world)
+	_remove_world(world, free_now)
 
 
 # Creates a World for a map from its saved data or new map info, with its tiles but nothing on it yet
@@ -172,9 +178,9 @@ func _remove_world(world: World, free_now: bool = false) -> void:
 
 
 # Unloads every map and forgets the stored ones
-func clear() -> void:
+func clear(free_now: bool = false) -> void:
 	for world in get_worlds():
-		_remove_world(world)
+		_remove_world(world, free_now)
 	stored_maps.clear()
 	cleared.emit()
 
@@ -182,6 +188,7 @@ func clear() -> void:
 # Host: starts a new world
 func start_new() -> void:
 	clear()
+	home_settlement_id = HOME_MAP_ID
 	load_map(HOME_MAP_ID)
 
 
@@ -262,9 +269,86 @@ func get_tile_danger_rating(tile: Vector2i, map_type: String) -> int:
 	return maxi(MIN_WILD_DANGER, overall + offset)
 
 
+# Returns true if a map (loaded or stored) is a claimed settlement (TRM-2, CLM-7)
+func is_settlement_map(target_map_id: String, map_info: Dictionary = {}) -> bool:
+	# Static settlement id check
+	if is_settlement(target_map_id):
+		return true
+
+	# Check loaded world if present
+	var world: World = get_world(target_map_id)
+	if world:
+		return world.is_settlement
+
+	# Check map_info or stored maps dictionary
+	var info: Dictionary = map_info if not map_info.is_empty() else stored_maps.get(target_map_id, {})
+	if SaveReader.read_bool(info, "is_settlement", false, "Map") or not SaveReader.read_string(info, "owning_faction", "", "Map").is_empty():
+		return true
+
+	# Not a settlement
+	return false
+
+
+# Returns true if a map is a settlement owned by the player (CLM-1, CLM-8)
+func is_player_settlement(target_map_id: String) -> bool:
+	# Home settlement is player-owned by default
+	if target_map_id == HOME_MAP_ID:
+		return true
+
+	# Check loaded world if present
+	var world: World = get_world(target_map_id)
+	if world:
+		return world.is_settlement and world.owning_faction == World.FACTION_PLAYER
+
+	# Check stored map data
+	if stored_maps.has(target_map_id):
+		var info: Dictionary = stored_maps[target_map_id]
+		return SaveReader.read_string(info, "owning_faction", "", "Map") == World.FACTION_PLAYER
+
+	# Not a player settlement
+	return false
+
+
+# Host: claims a map as a settlement owned by a faction (CLM-1, TRM-2)
+func claim_settlement(target_map_id: String, faction: String = World.FACTION_PLAYER) -> bool:
+	# If the world is currently loaded, update its live properties
+	var world: World = get_world(target_map_id)
+	if world:
+		world.set_owning_faction(faction)
+	elif stored_maps.has(target_map_id):
+		stored_maps[target_map_id]["is_settlement"] = true
+		stored_maps[target_map_id]["owning_faction"] = faction
+		stored_maps[target_map_id]["danger_rating"] = SETTLEMENT_DANGER
+	else:
+		world = load_map(target_map_id)
+		world.set_owning_faction(faction)
+
+	# Emit signal notifying that the settlement has been claimed
+	settlement_claimed.emit(target_map_id, faction)
+	return true
+
+
+# Host: designates a player-owned settlement as the Home Settlement (CLM-8)
+func set_home_settlement(target_map_id: String) -> bool:
+	# Verify that the target map is a player-owned settlement
+	if not is_player_settlement(target_map_id):
+		push_warning("[Maps] Cannot designate %s as home: not a player-owned settlement" % target_map_id)
+		return false
+
+	# If unchanged, do nothing
+	if home_settlement_id == target_map_id:
+		return true
+
+	# Update designated home settlement and notify listeners
+	home_settlement_id = target_map_id
+	home_settlement_changed.emit(home_settlement_id)
+	return true
+
+
 # Host: puts a player character on the map named in its data, sending that map to the player first
 func spawn_player(data: Dictionary) -> Character:
-	var world: World = load_map(SaveReader.read_string(data, "map", HOME_MAP_ID, "Player"))
+	var target_map: String = SaveReader.read_string(data, "map", home_settlement_id, "Player")
+	var world: World = load_map(target_map)
 
 	# The player's computer gets the map before the character lands on it
 	var peer_id: int = Network.get_peer_id(SaveReader.read_int(data, "slot", 0, "Player"))
@@ -272,9 +356,13 @@ func spawn_player(data: Dictionary) -> Character:
 		_client_enter_map.rpc_id(peer_id, world.map_id, world.save())
 
 	# Every player arrives here, so this is the one place that keeps them off tiles they can't share (BUG-3)
-	var tile := Vector2i(SaveReader.read_int(data, "grid_x", 0, "Player"), SaveReader.read_int(data, "grid_y", 0, "Player"))
+	# If no coordinate is provided, spawn at the center of the home settlement (HOM-3)
+	var default_tile: Vector2i = world.get_entry_tile(Vector2i.ZERO)
+	var target_tile: Vector2i = default_tile
+	if data.has("grid_x") or data.has("grid_y"):
+		target_tile = Vector2i(SaveReader.read_int(data, "grid_x", default_tile.x, "Player"), SaveReader.read_int(data, "grid_y", default_tile.y, "Player"))
 	var team: int = SaveReader.read_int(data, "team", Character.Team.PLAYER, "Player")
-	var free_tile: Vector2i = world.find_free_tile_near(tile, team as Character.Team)
+	var free_tile: Vector2i = world.find_free_tile_near(target_tile, team as Character.Team)
 	data = data.merged({"grid_x": free_tile.x, "grid_y": free_tile.y}, true)
 
 	# Put the player in the world and show the map they are on
@@ -361,22 +449,23 @@ func _on_world_enter_requested(character: Character, world_map: World) -> void:
 	move_player(character, map_id, world.get_entry_tile(character.entry_side))
 
 
-# Host: a defeated player wakes up at full HP in the centre of the home settlement, keeping its items (DTH-1, DTH-3).
+# Host: a defeated player wakes up at full HP in the centre of their designated home settlement, keeping its items (DTH-1, DTH-3, CLM-8).
 # Leaving the map removes it from the fight, which ends its queued action (DTH-2)
 func _on_world_player_defeated(character: Character) -> void:
 	# They wake up rested: full HP, and able to act straight away (DTH-4)
 	character.set_hp(character.get_max_hp())
 	character.current_energy = Character.ENERGY_PER_TURN
 	character.entry_side = Vector2i.ZERO
-	var home: World = load_map(HOME_MAP_ID)
-	move_player(character, HOME_MAP_ID, home.get_entry_tile(Vector2i.ZERO))
+	var home: World = load_map(home_settlement_id)
+	move_player(character, home_settlement_id, home.get_entry_tile(Vector2i.ZERO))
 
 
 # ==============================================================================
 # Weekly Reset
 # ==============================================================================
 
-# Host: at the start of a week, every generated map resets completely. Maps with players on them reset once they all leave
+# Host: at the start of a week, every generated map resets completely. Maps with players on them reset once they all leave.
+# Claimed settlements do not reset weekly (CLM-7)
 func reset_generated_maps(week: int = 0) -> void:
 	# Update the current week counter
 	current_week = week
@@ -387,9 +476,15 @@ func reset_generated_maps(week: int = 0) -> void:
 
 	# keys() returns a copy, so erasing inside the loop is safe
 	for map_id: String in stored_maps.keys():
+		# Claimed settlements do not reset weekly (CLM-7)
+		if is_settlement_map(map_id, stored_maps[map_id]):
+			continue
 		if not SaveReader.read_string(stored_maps[map_id], "type", "", "Map").is_empty():
 			stored_maps.erase(map_id)
 	for world in get_worlds():
+		# Claimed settlements do not reset weekly (CLM-7)
+		if is_settlement_map(world.map_id):
+			continue
 		if not world.map_type.is_empty():
 			world.reset_due = true
 
@@ -403,14 +498,19 @@ func save() -> Dictionary:
 	var map_data: Dictionary = stored_maps.duplicate()
 	for world in get_worlds():
 		map_data[world.map_id] = world.save(false)
-	return {"maps": map_data, "current_week": current_week}
+	return {
+		"maps": map_data,
+		"current_week": current_week,
+		"home_settlement_id": home_settlement_id,
+	}
 
 
 # Replaces every map with the ones in a save. Maps load again as players enter them
 func load_data(data: Dictionary) -> void:
 	clear()
-	# Restore the tracked week number
+	# Restore the tracked week number and home settlement (HOM-1, CLM-8)
 	current_week = SaveReader.read_int(data, "current_week", 0, "Maps")
+	home_settlement_id = SaveReader.read_string(data, "home_settlement_id", HOME_MAP_ID, "Maps")
 	var map_data: Dictionary = SaveReader.read_dict(data, "maps", "Save")
 	for map_id: Variant in map_data:
 		# Each map must be a Dictionary under its ID

@@ -7,6 +7,8 @@ signal hp_changed(hp: int, max_hp: int)
 signal team_changed(team: Team)
 # Emitted whenever the character's reputation changes (SQS-18)
 signal reputation_changed(new_reputation: int)
+# Emitted whenever the character's resident status changes (AFL-2)
+signal resident_status_changed(new_status: String)
 
 enum Team {
 	PLAYER = 1,
@@ -22,6 +24,11 @@ const ENERGY_PER_TURN: int = 10000
 const SAVED_ENERGY_SCALE: float = 100.0
 # Reputation awarded per completed town quest (SQS-17)
 const TOWN_QUEST_REPUTATION_REWARD: int = 10
+
+# Resident status options (AFL-2)
+const RESIDENT_STATUS_NONE: String = "none"
+const RESIDENT_STATUS_RESIDENT: String = "resident"
+const RESIDENT_STATUS_LIVESTOCK: String = "livestock"
 
 # The kind characters are saved and sent as
 const KIND: String = "character"
@@ -46,6 +53,8 @@ var is_player: bool:
 		return slot > 0
 # Accumulated player reputation (SQS-18)
 var reputation: int = 0
+# The affiliation resident status of this NPC (AFL-2)
+var resident_status: String = RESIDENT_STATUS_NONE
 
 # Stats after species, class, and equipment modifiers are applied
 var current_stats: Dictionary = {}
@@ -392,6 +401,32 @@ func complete_town_quest() -> void:
 	add_reputation(TOWN_QUEST_REPUTATION_REWARD)
 
 
+# Updates the resident status of this NPC (AFL-2)
+func set_resident_status(new_status: String) -> void:
+	# Validate that the status is one of the recognized statuses
+	if new_status not in [RESIDENT_STATUS_NONE, RESIDENT_STATUS_RESIDENT, RESIDENT_STATUS_LIVESTOCK]:
+		push_warning("[Character] Unknown resident status: %s" % new_status)
+		return
+
+	# If unchanged, do nothing
+	if resident_status == new_status:
+		return
+
+	# Update status and notify listeners
+	resident_status = new_status
+	resident_status_changed.emit(resident_status)
+
+
+# Returns true if this character is a settlement resident (AFL-2)
+func is_resident() -> bool:
+	return resident_status == RESIDENT_STATUS_RESIDENT
+
+
+# Returns true if this character is livestock (AFL-2, ROL-28)
+func is_livestock() -> bool:
+	return resident_status == RESIDENT_STATUS_LIVESTOCK
+
+
 # ==============================================================================
 # Save & Load
 # ==============================================================================
@@ -424,6 +459,7 @@ func save() -> Dictionary:
 		"equipment": equipment.save(),
 		"progression": progression.save(),
 		"reputation": reputation,
+		"resident_status": resident_status,
 	})
 	return data
 
@@ -476,3 +512,11 @@ func load_data(data: Dictionary) -> void:
 
 	# Accumulated reputation (SQS-18)
 	reputation = SaveReader.read_int(data, "reputation", 0, "Character")
+
+	# Resident status for NPC affiliation (AFL-2)
+	var loaded_resident_status: String = SaveReader.read_string(data, "resident_status", RESIDENT_STATUS_NONE, "Character")
+	if loaded_resident_status in [RESIDENT_STATUS_NONE, RESIDENT_STATUS_RESIDENT, RESIDENT_STATUS_LIVESTOCK]:
+		resident_status = loaded_resident_status
+	else:
+		push_warning("[Save] Character: unknown resident status %s, using none" % loaded_resident_status)
+		resident_status = RESIDENT_STATUS_NONE

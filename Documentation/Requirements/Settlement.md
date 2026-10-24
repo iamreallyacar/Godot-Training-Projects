@@ -1,61 +1,77 @@
 # Terminology
 
-- `TRM-1` A Map is any explorable area (see [[Requirements/World#Maps]]) - [Medium]
-- `TRM-2` A Settlement is any map claimed by a faction or player - [Medium]
-- `TRM-3` Base Building is building and modifying structures in a settlement - [Medium]
+| ID    | Requirements                                                                | Priority |
+| ----- | --------------------------------------------------------------------------- | -------- |
+| TRM-1 | A Map is any explorable area (see [[Requirements/World#Maps]])              | Medium   |
+| TRM-2 | A Settlement is any map claimed by a faction or player                      | Medium   |
+| TRM-3 | Base Building is building and modifying structures in a settlement          | Medium   |
 
 # Claiming a Settlement
 
-- `CLM-1` Every playthrough starts with one fixed starting settlement owned by the player - [High]
-- `CLM-2` Claiming a map requires a Land Deed item - [Medium]
-- `CLM-3` A map is claimed by going to its tile on the world map, entering the map, and claiming it - [Medium]
-- `CLM-4` Players can own multiple settlements - [Medium]
-- `CLM-5` Claiming a settlement lets the player assign residents to jobs and housing - [Medium]
-- `CLM-6` Claiming a settlement enables automated production at crafting stations - [Medium]
-- `CLM-7` Claimed settlements do not reset weekly (see `WKC-2`) - [Medium]
-- `CLM-8` The player can designate one settlement as their Home Settlement - [Medium]
+| ID    | Requirements                                                                                | Priority    |
+| ----- | ------------------------------------------------------------------------------------------- | ----------- |
+| CLM-1 | Every playthrough starts with one fixed starting settlement owned by the player             | Implemented |
+| CLM-2 | Claiming a map requires a Land Deed item                                                    | Medium      |
+| CLM-3 | A map is claimed by going to its tile on the world map, entering the map, and claiming it   | Medium      |
+| CLM-4 | Players can own multiple settlements                                                        | Medium      |
+| CLM-5 | Claiming a settlement lets the player assign residents to jobs and housing                 | Medium      |
+| CLM-6 | Claiming a settlement enables automated production at crafting stations                    | Medium      |
+| CLM-7 | Claimed settlements do not reset weekly (see `WKC-2`)                                        | Implemented |
+| CLM-8 | The player can designate one settlement as their Home Settlement                            | Implemented |
 
 # Home Settlement
 
-- `HOM-1` The starting settlement is the default Home Settlement - [High]
-- `HOM-2` Party members, slaves, and pets count towards Home Settlement population - [Medium]
-- `HOM-3` New games spawn the player at the center of their Home Settlement - [High]
-
 Defeated players wake up at their Home Settlement (see `DTH-1`).
+
+| ID    | Requirements                                                                  | Priority    |
+| ----- | ----------------------------------------------------------------------------- | ----------- |
+| HOM-1 | The starting settlement is the default Home Settlement                        | Implemented |
+| HOM-2 | NPCs with resident status count towards Home Settlement population (see `AFL-2`); livestock do not | Implemented |
+| HOM-3 | New games spawn the player at the center of their Home Settlement                                  | Implemented |
 
 # Settlement Attributes
 
-- `SAT-1` Settlements track owning Faction - [Medium]
-- `SAT-2` Settlements track current and max Fertility, deciding crop growth capacity - [Medium]
-- `SAT-3` Settlements track current and max Population (slaves as residents: `ROL-20`; party members from residents: `ROL-6`) - [Medium]
+| ID    | Requirements                                                                                                   | Priority    |
+| ----- | -------------------------------------------------------------------------------------------------------------- | ----------- |
+| SAT-1 | Settlements track owning Faction                                                                               | Implemented |
+| SAT-2 | Settlements track current and max Fertility, deciding crop growth capacity                                    | Implemented |
+| SAT-3 | Settlements track current and max Population (NPCs with resident status: `AFL-2`; livestock excluded: `ROL-28`) | Implemented |
 
 # Building
 
 Building parts are in [[Requirements/Objects#Building Parts]].
 
-- `BLD-1` Building can be done on any map (maps that are not settlements reset weekly, see `WKC-2`) - [High]
-- `BLD-2` Permanent facilities, stations, and houses require claimed land to avoid being reset - [High]
-- `BLD-3` Construction permissions apply everywhere on player-owned land - [Medium]
+| ID    | Requirements                                                                                  | Priority |
+| ----- | --------------------------------------------------------------------------------------------- | -------- |
+| BLD-1 | Building can be done on any map (maps that are not settlements reset weekly, see `WKC-2`)     | High     |
+| BLD-2 | Permanent facilities, stations, and houses require claimed land to avoid being reset          | High     |
+| BLD-3 | Construction permissions apply everywhere on player-owned land                               | Medium   |
 
 # Ladders
 
-- `LAD-1` Ladders can be bought or crafted - [Low]
-- `LAD-2` Placing a ladder against an inside wall creates an upper floor - [Low]
-- `LAD-3` Walls of a room with a ladder cannot be mined or dismantled - [Low]
-- `LAD-4` A ladder cannot be removed until the upper floor is completely empty - [Low]
+| ID    | Requirements                                                                  | Priority |
+| ----- | ----------------------------------------------------------------------------- | -------- |
+| LAD-1 | Ladders can be bought or crafted                                              | Low      |
+| LAD-2 | Placing a ladder against an inside wall creates an upper floor                | Low      |
+| LAD-3 | Walls of a room with a ladder cannot be mined or dismantled                   | Low      |
+| LAD-4 | A ladder cannot be removed until the upper floor is completely empty          | Low      |
 
 # Production Queue
 
-- `PQU-1` Crafting orders can be queued at production stations in a claimed settlement - [Medium]
-- `PQU-2` Residents are assigned to production stations through the Settlement Management Board - [Medium]
-- `PQU-3` Queued production progresses at the end of each day (see `WRK-1`) - [Medium]
-- `PQU-4` Finished items are sent to settlement storage - [Medium]
+| ID    | Requirements                                                                                 | Priority |
+| ----- | -------------------------------------------------------------------------------------------- | -------- |
+| PQU-1 | Crafting orders can be queued at production stations in a claimed settlement                 | Medium   |
+| PQU-2 | Residents assigned to Crafting jobs are assigned to production stations through the Settlement Management Board (see `ROL-19`) | Medium   |
+| PQU-3 | Queued production progresses at the end of each day (see `WRK-1`)                             | Medium   |
+| PQU-4 | Finished items are sent to settlement storage                                                | Medium   |
 
 # Storage
 
-- `SST-1` Storage containers have a Share toggle allowing residents to deposit or take items - [Low]
-- `SST-2` Storage containers can filter allowed item types - [Low]
-- `SST-3` Storage containers have a Priority setting to decide deposit order - [Low]
+| ID    | Requirements                                                                          | Priority |
+| ----- | ------------------------------------------------------------------------------------- | -------- |
+| SST-1 | Storage containers have a Share toggle allowing residents to deposit or take items   | Low      |
+| SST-2 | Storage containers can filter allowed item types                                      | Low      |
+| SST-3 | Storage containers have a Priority setting to decide deposit order                    | Low      |
 
 # Residents and Livestock
 

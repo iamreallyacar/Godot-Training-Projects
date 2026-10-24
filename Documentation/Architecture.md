@@ -12,6 +12,7 @@ How the code is organised, for adding features to `godot-final-project`. The tur
 - **Starting entities and generated tiles** for a map: `MapGenerator`
 - **Save field**: write it in the object's `save()` and read it in `load_data()` with `SaveReader`, which falls back to a default for older saves. Renaming or removing a field means bumping `SaveManager.SAVE_VERSION` and adding one upgrade step to `SaveUpgrades`
 - **Setting**: `Settings` (read and written by hand per key, until there is a second setting)
+- **Math and balance values**: tuning parameters, equation multipliers, and threshold constants must be declared as named `const` variables at the top of the script rather than inline magic numbers, allowing balance adjustments to be made quickly in one place
 
 ## Reporting Problems
 
@@ -37,4 +38,4 @@ How the code is organised, for adding features to `godot-final-project`. The tur
 
 ## Waiting for a Feature
 
-Known limits left until the feature that needs them are listed in `Code Review.md`.
+Known limits left until the feature that needs them are listed in `Questions.md`.

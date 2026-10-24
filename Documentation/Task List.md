@@ -2,10 +2,10 @@
 
 ## Current Tasks
 
-1. Home settlement and claimed land (Phase 4):
-	- Starting player settlement and home designation (`CLM-1`, `HOM-1`, `CLM-7`, `CLM-8`)
-	- Spawn player at center of Home Settlement (`HOM-3`)
-	- Settlement tracking of owning faction and population/fertility state (`SAT-1`, `SAT-2`, `SAT-3`)
+1. Building and tools (Phase 5):
+	- Building parts: Walls (`BLP-1`) and Doors (`BLP-2`)
+	- Construction on maps and claimed land (`BLD-1`, `BLD-2`)
+	- Tools: Axes for trees (`TLS-1`) and Pickaxes for rocks (`TLS-2`)
 
 ## Long Term Plan
 
@@ -32,6 +32,35 @@
 5. Draw tree and wood
 6. Adjust UI
 7. Figure out how cultivation fits into the game
+8. Additional local map / biome tiles 48 x 48 (currently using placeholder files in `res://assets/tiles/`):
+	1. Mountain Tile (`MountainPlaceholderTile.png`)
+	2. Cave Tile (`CavePlaceholderTile.png`)
+	3. Beach Tile (`BeachPlaceholderTile.png`)
+	4. Ocean / Water Tile (`OceanPlaceholderTile.png`)
+	5. Settlement floor / structure foundation tile (`Placeholder Tile.png` in `home_settlement.tscn`)
+9. Additional world map tiles 48 x 48:
+	1. Mountain
+	2. Cave / Dungeon entrance
+	3. Beach
+	4. Ocean
+10. Character & creature sprites (currently all sharing `Character Sprite Testing.png`):
+	1. Player character sprite / sprite sheet (directional idle / walk)
+	2. Hostile enemy sprites
+	3. NPC / Townsfolk sprites
+	4. Livestock / Pet sprites (Chicken, Cow, Pets)
+11. Draw item & equipment icons 32 x 32 (currently missing icons in `res://data/items/` or upcoming):
+	1. Weapons & shields: Mace, Spear, Bow, Shield
+	2. Tools: Axe (`TLS-1`), Pickaxe (`TLS-2`), Shovel (`TLS-3`)
+	3. Armour: Helmet, Chestplate, Leggings, Boots (`EQP-2`)
+	4. Accessories: Necklace, Ring, Cape (`EQP-3`)
+	5. Materials & products: Stone / Ore, Milk (`ROL-21`), Egg (`ROL-21`), Land Deed (`CLM-2`)
+12. World object & building part sprites:
+	1. Harvestable Rock / Ore deposit (for pickaxe mining)
+	2. Walls (blocks movement & vision, `BLP-1`)
+	3. Doors (open & closed states, `BLP-2`)
+	4. Ladders (`BLP-3`, `LAD-1`)
+	5. Storage Chest (`STG-1`, `SST-1`)
+	6. Settlement Management Board (`SMB-1`)
 
 ## Development
 

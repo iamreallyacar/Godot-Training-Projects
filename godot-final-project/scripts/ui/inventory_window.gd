@@ -167,7 +167,7 @@ func _refresh() -> void:
 	if not slot_grid:
 		return
 
-	var slot_count: int = inventory.slots.size() if inventory else 0
+	var slot_count: int = inventory.get_capacity() if inventory else 0
 	_build_slots(slot_count)
 
 	# Fill each slot button from its inventory slot
@@ -376,7 +376,7 @@ func get_held_count() -> int:
 
 # Handles clicking on an inventory slot: picks up, places, swaps, or merges (GSC-20, GSC-21)
 func _on_inventory_slot_clicked(index: int) -> void:
-	if not inventory or index < 0 or index >= inventory.slots.size():
+	if not inventory or index < 0 or index >= inventory.get_capacity():
 		return
 
 	# 1. Cursor is empty: pick up the slot's stack onto cursor (GSC-20)
@@ -396,38 +396,31 @@ func _on_inventory_slot_clicked(index: int) -> void:
 
 	# 2. Cursor is holding an item (GSC-21)
 	var target_item: String = inventory.get_slot_item(index)
-	var target_count: int = inventory.get_slot_count(index)
 
 	# 2A. Target slot is empty: place entire held stack into slot
-	if target_item.is_empty() or target_count <= 0:
-		inventory.slots[index] = {"item": _held_item_id, "count": _held_count}
+	if inventory.is_slot_empty(index):
+		inventory.set_slot(index, _held_item_id, _held_count)
 		_clear_held_item()
-		inventory.changed.emit()
 		return
 
 	# 2B. Target slot has the same item: merge stacks up to max stack
 	if target_item == _held_item_id:
-		var max_stack: int = inventory._get_max_stack(_held_item_id)
-		var available_space: int = max_stack - target_count
-		if available_space > 0:
-			var transfer_amount: int = mini(_held_count, available_space)
-			inventory.slots[index]["count"] += transfer_amount
-			_held_count -= transfer_amount
+		var leftover: int = inventory.merge_into_slot(index, _held_item_id, _held_count)
+		if leftover < _held_count:
+			_held_count = leftover
 			if _held_count <= 0:
 				_clear_held_item()
 			else:
 				_update_held_item_display()
-			inventory.changed.emit()
 			return
 
 	# 2C. Target slot has a different item or is at max stack: swap them
-	inventory.slots[index] = {"item": _held_item_id, "count": _held_count}
-	_held_item_id = target_item
-	_held_count = target_count
+	var old_slot: Dictionary = inventory.swap_slot(index, _held_item_id, _held_count)
+	_held_item_id = old_slot.get("item", "")
+	_held_count = old_slot.get("count", 0)
 	_update_held_item_display()
 	_update_drop_buttons()
 	_update_slot_interactivity()
-	inventory.changed.emit()
 
 
 # Handles clicking on an equipment slot cell: picks up or equips/swaps (GSC-22)

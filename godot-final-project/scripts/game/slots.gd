@@ -21,8 +21,6 @@ const NEW_PLAYER_CHARACTER: Dictionary = {
 	"species": "placeholder",
 	"class": "placeholder",
 	"team": Character.Team.PLAYER,
-	"grid_x": 0,
-	"grid_y": 0,
 	"inventory": [
 		{"slot": 0, "item": "wood", "count": 10},
 		{"slot": 1, "item": "sword", "count": 1},
