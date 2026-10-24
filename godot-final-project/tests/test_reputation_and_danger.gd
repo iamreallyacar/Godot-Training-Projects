@@ -220,3 +220,86 @@ func test_map_generator_fills_all_biomes() -> void:
 		assert_int(tile_map.get_cell_source_id(Vector2i(49, 49))).is_equal(expected_source)
 
 
+# Spawned enemy level is bounded by +-3 of danger rating and never below 1 (MAP-16, MAP-17)
+func test_calculate_enemy_level_bounds() -> void:
+	# Danger 1: offsets -3, -2, -1 should clamp to 1 (MAP-17)
+	assert_int(MapGenerator.calculate_enemy_level(1, -3)).is_equal(1)
+	assert_int(MapGenerator.calculate_enemy_level(1, -1)).is_equal(1)
+	assert_int(MapGenerator.calculate_enemy_level(1, 0)).is_equal(1)
+	assert_int(MapGenerator.calculate_enemy_level(1, 3)).is_equal(4)
+
+	# Danger 5: level must be between 2 and 8 (MAP-16)
+	assert_int(MapGenerator.calculate_enemy_level(5, -3)).is_equal(2)
+	assert_int(MapGenerator.calculate_enemy_level(5, 0)).is_equal(5)
+	assert_int(MapGenerator.calculate_enemy_level(5, 3)).is_equal(8)
+
+
+# Wild map spawns at most 20 enemies with levels based on danger rating (MAP-16, MAP-17, MAP-18)
+func test_wild_map_enemy_spawning() -> void:
+	# Generate starting entities for a wild map with danger 4
+	var entities: Array[Dictionary] = MapGenerator.get_starting_entities("forest_2_3", 4)
+
+	# Must spawn at most 20 enemies (MAP-18)
+	assert_int(entities.size()).is_less_equal(MapGenerator.MAX_WILD_ENEMIES)
+	assert_int(entities.size()).is_greater(0)
+
+	var positions: Dictionary = {}
+	for ent in entities:
+		# Check kind and team
+		assert_str(ent.get("kind", "")).is_equal(Character.KIND)
+		assert_int(ent.get("team", -1)).is_equal(Character.Team.HOSTILE)
+
+		# Check coordinates are within map bounds
+		var gx: int = ent.get("grid_x", -1)
+		var gy: int = ent.get("grid_y", -1)
+		assert_int(gx).is_greater_equal(0)
+		assert_int(gx).is_less(MapGenerator.GENERATED_MAP_SIZE)
+		assert_int(gy).is_greater_equal(0)
+		assert_int(gy).is_less(MapGenerator.GENERATED_MAP_SIZE)
+
+		# Ensure no overlapping enemy positions
+		var pos := Vector2i(gx, gy)
+		assert_bool(positions.has(pos)).is_false()
+		positions[pos] = true
+
+		# Check level bounds: danger 4 with +-3 variance means 1 to 7
+		var prog: Dictionary = ent.get("progression", {})
+		var lvl: int = prog.get("character_level", 0)
+		assert_int(lvl).is_greater_equal(1)
+		assert_int(lvl).is_less_equal(7)
+
+
+# Enemies regenerate on weekly reset for wild maps (WKC-4)
+func test_weekly_reset_regenerates_wild_map_enemies() -> void:
+	var maps: Maps = auto_free(Maps.new())
+	add_child(maps)
+	var map_id: String = "forest_10_10"
+	var map_info: Dictionary = {
+		"type": "forest",
+		"world_tile_x": 10,
+		"world_tile_y": 10,
+		"danger_rating": 3,
+	}
+
+	# Load map first time
+	var world: World = maps.load_map(map_id, map_info)
+	var initial_entities_count: int = world.entities.size()
+	assert_int(initial_entities_count).is_greater(0)
+
+	# Despawn an entity
+	var first_id: int = world.entities.keys()[0]
+	world.despawn_entity(first_id)
+	assert_int(world.entities.size()).is_equal(initial_entities_count - 1)
+
+	# Unload map (no players on it)
+	maps.unload_map(world)
+
+	# Trigger weekly reset
+	maps.reset_generated_maps(1)
+
+	# Re-enter map: it should regenerate fresh entities (WKC-4)
+	var regenerated_world: World = maps.load_map(map_id, map_info)
+	assert_int(regenerated_world.entities.size()).is_equal(initial_entities_count)
+
+
+

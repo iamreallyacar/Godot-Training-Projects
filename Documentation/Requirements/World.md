@@ -42,7 +42,7 @@ Also occurring on the weekly cycle: exploration teams return (`ROL-16`) and humi
 | WKC-1 | Dead NPCs with fixed roles in NPC settlements (like towns) are replaced by new NPCs (see `NPT-3`)                     | Medium      |
 | WKC-2 | Maps reset completely at the start of each week, regenerating terrain (settlements do not reset, see `CLM-7`)         | Implemented |
 | WKC-3 | A map due for reset that has a player on it delays resetting until all players leave                                 | Implemented |
-| WKC-4 | Maps regenerate enemies on weekly reset                                                                               | High        |
+| WKC-4 | Maps regenerate enemies on weekly reset                                                                               | Implemented |
 | WKC-5 | Maps regenerate items on weekly reset                                                                                 | Medium      |
 
 # Maps
@@ -63,9 +63,9 @@ Danger scales with player Reputation (10 per town quest). Overall danger level i
 | MAP-13 | Wild map Danger rating fluctuates between -5 and +5 of the overall danger level             | Implemented |
 | MAP-14 | Wild map Danger rating cannot fall below 1                                                  | Implemented |
 | MAP-15 | Settlement tiles have a Danger rating of 0                                                  | Implemented |
-| MAP-16 | Enemy levels on a map spawn between -3 and +3 of the map's Danger rating                    | High        |
-| MAP-17 | Spawned enemy level cannot fall below 1                                                     | High        |
-| MAP-18 | Wild maps spawn at most 20 enemies                                                          | High        |
+| MAP-16 | Enemy levels on a map spawn between -3 and +3 of the map's Danger rating                    | Implemented |
+| MAP-17 | Spawned enemy level cannot fall below 1                                                     | Implemented |
+| MAP-18 | Wild maps spawn at most 20 enemies                                                          | Implemented |
 | MAP-19 | Biomes use placeholder tile art until dedicated art is provided                             | Implemented |
 
 ## Map Sizes

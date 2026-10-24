@@ -102,7 +102,7 @@ func load_map(map_id: String, new_map_info: Dictionary = {}) -> World:
 		var map_type: String = SaveReader.read_string(info, "type", "", "Map")
 		info["danger_rating"] = get_tile_danger_rating(tile, map_type)
 	world = _add_world(map_id, info)
-	world.spawn_starting_entities(MapGenerator.get_starting_entities(map_id))
+	world.spawn_starting_entities(MapGenerator.get_starting_entities(map_id, world.danger_rating))
 	return world
 
 
@@ -382,7 +382,7 @@ func reset_generated_maps(week: int = 0) -> void:
 	current_week = week
 
 	# Non-server peers do not perform map reset logic
-	if not multiplayer.is_server():
+	if is_inside_tree() and multiplayer and not multiplayer.is_server():
 		return
 
 	# keys() returns a copy, so erasing inside the loop is safe
