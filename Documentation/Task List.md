@@ -2,8 +2,10 @@
 
 ## Current Tasks
 
-1. Map danger ratings and biome variety (Phase 3):
-	- Update World Map Info Hub to display standing tile Danger rating and suppress entity hover (`WLM-26`, `WMS-6`, `WMS-7`)
+1. Home settlement and claimed land (Phase 4):
+	- Starting player settlement and home designation (`CLM-1`, `HOM-1`, `CLM-7`, `CLM-8`)
+	- Spawn player at center of Home Settlement (`HOM-3`)
+	- Settlement tracking of owning faction and population/fertility state (`SAT-1`, `SAT-2`, `SAT-3`)
 
 ## Long Term Plan
 
