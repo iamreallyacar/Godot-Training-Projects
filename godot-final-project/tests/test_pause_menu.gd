@@ -83,3 +83,21 @@ func test_setting_visible_false_closes_modal() -> void:
 	_menu.visible = false
 	assert_bool(_menu.is_open()).is_false()
 	assert_bool(_menu.pause_button.visible).is_true()
+
+
+# Button signals are connected to their corresponding handler methods in the scene
+func test_signals_are_connected() -> void:
+	# Verify HUD pause button is connected
+	assert_bool(_menu.pause_button.pressed.is_connected(_menu._on_pause_button_pressed)).is_true()
+
+	# Verify menu control buttons in CenterContainer are connected
+	var resume_button: Button = _menu.get_node("CenterContainer/VBoxContainer/Resume") as Button
+	assert_bool(resume_button.pressed.is_connected(_menu._on_resume_pressed)).is_true()
+	assert_bool(_menu.save_button.pressed.is_connected(_menu._on_save_button_pressed)).is_true()
+	assert_bool(_menu.load_button.pressed.is_connected(_menu._on_load_button_pressed)).is_true()
+
+	# Verify title and quit buttons are connected
+	var title_button: Button = _menu.get_node("CenterContainer/VBoxContainer/TitleButton") as Button
+	var quit_button: Button = _menu.get_node("CenterContainer/VBoxContainer/QuitButton") as Button
+	assert_bool(title_button.pressed.is_connected(_menu._on_title_button_pressed)).is_true()
+	assert_bool(quit_button.pressed.is_connected(_menu._on_quit_button_pressed)).is_true()

@@ -1,6 +1,6 @@
 extends GdUnitTestSuite
 
-# The turn cycle, one step at a time (TR-6 to TR-8, TR-11 to TR-13, TR-15, TR-16, TR-18, TR-20, TR-21)
+# The turn cycle, one step at a time (TR-6 to TR-8, TR-11 to TR-13, TR-15 to TR-17, TR-18, TR-20, TR-21)
 
 var _system: ActionSystem
 var _maps: FakeMaps
@@ -130,6 +130,21 @@ func test_stuck_action_is_cancelled_for_free() -> void:
 	# Stops at once with nothing spent and no time passed
 	assert_int(_system.run_step()).is_equal(ActionSystem.Step.STOP)
 	assert_bool(_system.pending_actions.has(1)).is_false()
+	assert_int(_system.turn_manager.ticks_passed).is_equal(0)
+
+
+# TR-17: a player action that cannot make progress costs nothing and the player keeps their full turn
+func test_tr17_action_doing_nothing_spends_no_energy() -> void:
+	# Add ready player with full energy
+	var player: Character = _add_player(1)
+	var action: ScriptedAction = ScriptedAction.new(1, 5)
+	_system.submit_action(1, action)
+	action.can_go = false
+
+	# Action is cancelled without spending energy or passing time
+	assert_int(_system.run_step()).is_equal(ActionSystem.Step.STOP)
+	assert_bool(_system.pending_actions.has(1)).is_false()
+	assert_int(player.current_energy).is_equal(Character.ENERGY_PER_TURN)
 	assert_int(_system.turn_manager.ticks_passed).is_equal(0)
 
 

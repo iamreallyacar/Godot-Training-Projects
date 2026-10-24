@@ -76,3 +76,19 @@ Building parts are in [[Requirements/Objects#Building Parts]].
 # Residents and Livestock
 
 Resident and livestock roles are in [[Requirements/NPC AI#Roles]].
+
+# NPC Settlements
+
+NPC settlement map sizes are in [[Requirements/World#Map Sizes|MAP-6]]. Weekly replacement of deceased fixed-role NPCs is in [[Requirements/World#Weekly Cycle|WKC-1]].
+
+## NPC Roles
+
+| ID    | Requirements                                                                                      | Priority |
+| ----- | ------------------------------------------------------------------------------------------------- | -------- |
+| NST-1 | NPC settlements contain Healer NPCs that revive defeated companions (see `DTH-12`)                | Medium   |
+| NST-2 | NPC settlements contain Merchant NPCs that trade items using Moni (see `CUR-2`)                   | Medium   |
+| NST-3 | NPC settlements contain Slave Merchant NPCs that sell slaves (see `COM-3`)                        | Low      |
+| NST-4 | NPC settlements contain Adventurer NPCs available for duels (see `DUL-4`)                         | Medium   |
+| NST-5 | NPC settlements contain Townsfolk NPCs with fixed roles that refill weekly on reset (see `WKC-1`) | Medium   |
+| NST-6 | NPC settlements contain Pet Merchant NPCs that sell pets (see `COM-7`)                            | Low      |
+| NST-7 | NPC settlements contain Therapist NPCs that treat Humiliation (see [[Requirements/Relationships#Therapy|HUM-4]]) | Low      |

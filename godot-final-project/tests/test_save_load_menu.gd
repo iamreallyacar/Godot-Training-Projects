@@ -22,21 +22,38 @@ func before_test() -> void:
 
 # Cleans up test files and frees the menu
 func after_test() -> void:
+	# Clean up instantiated menu
 	if is_instance_valid(_menu):
 		_menu.free()
+
+	# Remove created test files
 	DirAccess.remove_absolute(SaveManager.SAVE_DIR + TEST_FILE_A)
 	DirAccess.remove_absolute(SaveManager.SAVE_DIR + TEST_FILE_B)
+
+	# Restore any stashed files in case a test was interrupted
+	for file_name: String in DirAccess.get_files_at(SaveManager.SAVE_DIR):
+		if file_name.ends_with(".stashed"):
+			var original_name: String = file_name.trim_suffix(".stashed")
+			DirAccess.rename_absolute(SaveManager.SAVE_DIR + file_name, SaveManager.SAVE_DIR + original_name)
 
 
 # Shows notice label when no saves exist
 func test_empty_saves_shows_label() -> void:
-	# Refresh save list
+	# Stash all existing save files temporarily to guarantee an empty save directory
+	var existing_files: Array[String] = SaveManager.get_save_files()
+	for file_name: String in existing_files:
+		DirAccess.rename_absolute(SaveManager.SAVE_DIR + file_name, SaveManager.SAVE_DIR + file_name + ".stashed")
+
+	# Refresh save list with no saves present
 	_menu.refresh_save_list()
 
-	# If no saves exist at all, label is visible and list is hidden
-	if SaveManager.get_save_files().is_empty():
-		assert_bool(_menu.save_item_list.visible).is_false()
-		assert_bool(_menu.no_saves_label.visible).is_true()
+	# Notice label is visible and item list is hidden
+	assert_bool(_menu.save_item_list.visible).is_false()
+	assert_bool(_menu.no_saves_label.visible).is_true()
+
+	# Restore stashed save files
+	for file_name: String in existing_files:
+		DirAccess.rename_absolute(SaveManager.SAVE_DIR + file_name + ".stashed", SaveManager.SAVE_DIR + file_name)
 
 
 # Save list displays filename alongside formatted timestamp (SLS-6)
@@ -125,3 +142,12 @@ func test_save_files_sorted_newest_first() -> void:
 
 	# File B should be listed before File A
 	assert_bool(index_b < index_a).is_true()
+
+
+# Button and list signals are connected to their handler methods in the scene
+func test_signals_are_connected() -> void:
+	# Verify button and list signals are hooked to expected methods
+	assert_bool(_menu.confirm_load_button.pressed.is_connected(_menu._on_confirm_load_button_pressed)).is_true()
+	assert_bool(_menu.back_button.pressed.is_connected(_menu._on_back_button_pressed)).is_true()
+	assert_bool(_menu.save_item_list.item_activated.is_connected(_menu._on_save_item_list_item_activated)).is_true()
+	assert_bool(_menu.save_item_list.item_selected.is_connected(_menu._on_save_item_list_item_selected)).is_true()

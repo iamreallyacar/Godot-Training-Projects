@@ -159,7 +159,5 @@ Damage Taken = Raw Damage x (100/max(100 + Def, 1))
 Attribute Exp = Raw Attribute Exp x (Potential/(100 + Attribute Level x 25))
 For now, let potential be 100 across all attributes
 
-Settlement NPC types
-
 ---
 

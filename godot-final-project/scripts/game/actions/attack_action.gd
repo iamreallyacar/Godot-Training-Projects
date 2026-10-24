@@ -58,49 +58,11 @@ func perform(world: World, actor: Character) -> bool:
 
 	# Next to the target: melee attack
 	if _is_adjacent(actor, target):
-		# Attacking a Neutral turns it Hostile immediately, even on a miss (TEM-12)
-		if target.team == Character.Team.NEUTRAL:
-			world.set_character_team(target, Character.Team.HOSTILE)
-			world.log_message("%s became hostile!" % MessageLog.escape_bbcode(target.get_display_name()))
-
-		# Roll to hit and apply damage on success, or log a miss
-		var attacker_name: String = MessageLog.escape_bbcode(actor.get_display_name())
-		var target_name: String = MessageLog.escape_bbcode(target.get_display_name())
-		var attack_result: Dictionary = Combat.resolve_attack(actor, target, -1, false)
-		if attack_result["hit"]:
-			var damage: int = attack_result["damage"]
-			target.take_damage(damage)
-			world.log_message("%s hits %s for %d damage" % [attacker_name, target_name, damage])
-			if target.is_defeated():
-				world.log_message("%s was defeated" % target_name)
-				world.defeat_character(target)
-				return true
-		else:
-			world.log_message("%s misses %s" % [attacker_name, target_name])
-		return not auto
+		return _execute_attack(world, actor, target, false)
 
 	# Farther than 1 tile away and within ranged weapon range: shoot ranged attack using ranged slot weapon (EQP-11)
 	if _can_shoot(actor, target):
-		# Attacking a Neutral turns it Hostile immediately, even on a miss (TEM-12)
-		if target.team == Character.Team.NEUTRAL:
-			world.set_character_team(target, Character.Team.HOSTILE)
-			world.log_message("%s became hostile!" % MessageLog.escape_bbcode(target.get_display_name()))
-
-		# Roll to hit with ranged weapon and apply damage on success, or log a miss
-		var attacker_name: String = MessageLog.escape_bbcode(actor.get_display_name())
-		var target_name: String = MessageLog.escape_bbcode(target.get_display_name())
-		var attack_result: Dictionary = Combat.resolve_attack(actor, target, -1, true)
-		if attack_result["hit"]:
-			var damage: int = attack_result["damage"]
-			target.take_damage(damage)
-			world.log_message("%s shoots %s for %d damage" % [attacker_name, target_name, damage])
-			if target.is_defeated():
-				world.log_message("%s was defeated" % target_name)
-				world.defeat_character(target)
-				return true
-		else:
-			world.log_message("%s shoots at %s and misses" % [attacker_name, target_name])
-		return not auto
+		return _execute_attack(world, actor, target, true)
 
 	# Too far away (auto attack only): take one step towards it. The target may have moved, so the path is found again every turn
 	# The path starts with the tile the actor already stands on. A path with nowhere to go ends the chase,
@@ -110,6 +72,32 @@ func perform(world: World, actor: Character) -> bool:
 		return true
 	world.step_to(actor, path[1])
 	return false
+
+
+# Executes a melee or ranged attack against target, logging results and handling damage, hostility, and defeat
+func _execute_attack(world: World, actor: Character, target: Character, is_ranged: bool) -> bool:
+	# Attacking a Neutral turns it Hostile immediately, even on a miss (TEM-12)
+	if target.team == Character.Team.NEUTRAL:
+		world.set_character_team(target, Character.Team.HOSTILE)
+		world.log_message("%s became hostile!" % MessageLog.escape_bbcode(target.get_display_name()))
+
+	# Roll to hit and apply damage on success, or log a miss
+	var attacker_name: String = MessageLog.escape_bbcode(actor.get_display_name())
+	var target_name: String = MessageLog.escape_bbcode(target.get_display_name())
+	var attack_result: Dictionary = Combat.resolve_attack(actor, target, -1, is_ranged)
+	if attack_result["hit"]:
+		var damage: int = attack_result["damage"]
+		target.take_damage(damage)
+		var hit_msg: String = "%s shoots %s for %d damage" if is_ranged else "%s hits %s for %d damage"
+		world.log_message(hit_msg % [attacker_name, target_name, damage])
+		if target.is_defeated():
+			world.log_message("%s was defeated" % target_name)
+			world.defeat_character(target)
+			return true
+	else:
+		var miss_msg: String = "%s shoots at %s and misses" if is_ranged else "%s misses %s"
+		world.log_message(miss_msg % [attacker_name, target_name])
+	return not auto
 
 
 # Returns the character being attacked, or null if it's not on this map

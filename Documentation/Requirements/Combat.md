@@ -48,5 +48,5 @@ Challenge duels are not deaths, see [[Requirements/Relationships#Challenge Duels
 | ID     | Requirements                                                                                       | Priority |
 | ------ | -------------------------------------------------------------------------------------------------- | -------- |
 | DTH-11 | Defeated party members, slaves, and pets respawn 7 days after death, independent of the weekly reset (see [[Requirements/NPC AI#NPC Types|NPT-2]]) | Medium   |
-| DTH-12 | Visiting a healer in a town respawns them immediately (see [[Requirements/NPC AI#NPC Types]])      | Medium   |
+| DTH-12 | Visiting a healer in a town respawns them immediately (see [[Requirements/Settlement#NPC Roles|NST-1]]) | Medium   |
 | DTH-13 | NPCs suffer no penalty for dying                                                                   | Medium   |

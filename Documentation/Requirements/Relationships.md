@@ -23,6 +23,15 @@ Standard combat deaths also add humiliation (see `DTH-7`, `DTH-8`).
 | HUM-2 | Humiliation drops by 1 at the start of each week        | Low      |
 | HUM-3 | Defeat in a challenge duel adds +20 Humiliation         | Low      |
 
+## Therapy
+
+| ID    | Requirements                                                                                         | Priority |
+| ----- | ---------------------------------------------------------------------------------------------------- | -------- |
+| HUM-4 | Left-clicking a Therapist NPC opens dialogue with an option to receive treatment (see `NST-7`)       | Low      |
+| HUM-5 | Treatment cost is calculated as `round(100 × Humiliation × Random(1.0 to 2.5))` Moni                | Low      |
+| HUM-6 | If the player has sufficient Moni in inventory, the fee is deducted and Humiliation is set to 0      | Low      |
+| HUM-7 | If the player has insufficient Moni in inventory, no Moni is deducted and Humiliation is set to 100 | Low      |
+
 # Challenge Duels
 
 Challenge duels take place against friendly NPCs, such as town adventurers, in a controlled match.
@@ -64,7 +73,7 @@ Pets, slaves and master NPCs belong to the Friendly team (see `TEM-9`) and resid
 | ------ | ------------------------------------------------------------------------------------------------------------------------------------- | -------- |
 | COM-1  | Slaves and pets can be recruited as party members                                                                                     | Low      |
 | COM-2  | Changing a pet's equipment requires reaching the Trusted (+2) Affinity tier or higher (see `AFF-4`)                                   | Low      |
-| COM-7  | Players can buy pets from pet shop owners in NPC towns                                                                                | Low      |
+| COM-7  | Players can buy pets from pet merchants in NPC towns (see [[Requirements/Settlement#NPC Roles|NST-6]])                                | Low      |
 | COM-8  | Pets and slaves are NPCs with a species, a class, and equipment slots                                                                 | Low      |
 | COM-9  | Pets and slaves count towards the party companion limit when in the party (see `ROL-1`)                                              | Low      |
 | COM-10 | Removing a pet or slave from a settlement removes their affiliation with the player                                                   | Low      |

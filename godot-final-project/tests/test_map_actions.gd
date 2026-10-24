@@ -496,3 +496,76 @@ func test_ranged_attack_beyond_range_chases_until_in_range() -> void:
 	assert_bool(auto_attack.perform(_world, player)).is_false()
 	assert_vector(player.grid_pos).is_equal(Vector2i(2, 0))
 	assert_bool(hostile.hp < hp_before).is_true()
+
+
+# Ranged attack miss logs shoots-at-and-misses message (EQP-11)
+func test_ranged_attack_miss_logs_message() -> void:
+	# Add player with bow and high-evasion hostile at distance 3
+	var player: Character = _add_character(Character.Team.PLAYER, Vector2i(2, 2), 1)
+	player.character_name = "Archer"
+	player.equipment.equip(Equipment.SLOT_RANGED, "bow")
+	var hostile: Character = _add_character(Character.Team.HOSTILE, Vector2i(5, 2))
+	hostile.character_name = "Goblin"
+	hostile.current_stats[Stats.EVA] = 100
+	var logged_messages: Array[String] = []
+	_world.message_logged.connect(func(msg: String) -> void: logged_messages.append(msg))
+
+	# Single ranged attack shoots and misses
+	var attack: AttackAction = AttackAction.new(hostile.entity_id, false)
+	assert_bool(attack.perform(_world, player)).is_true()
+
+	# Log contains ranged miss announcement
+	assert_int(logged_messages.size()).is_equal(1)
+	assert_str(logged_messages[0]).is_equal("Archer shoots at Goblin and misses")
+
+
+# Shooting a neutral character turns it hostile even from afar (TEM-12, EQP-11)
+func test_ranged_attack_neutral_turns_it_hostile() -> void:
+	# Add player with bow and neutral character at distance 3
+	var player: Character = _add_character(Character.Team.PLAYER, Vector2i(2, 2), 1)
+	player.character_name = "Archer"
+	player.equipment.equip(Equipment.SLOT_RANGED, "bow")
+	var neutral: Character = _add_character(Character.Team.NEUTRAL, Vector2i(5, 2))
+	neutral.character_name = "Villager"
+	var logged_messages: Array[String] = []
+	_world.message_logged.connect(func(msg: String) -> void: logged_messages.append(msg))
+
+	# Player shoots neutral
+	var attack: AttackAction = AttackAction.new(neutral.entity_id, false)
+	assert_bool(attack.perform(_world, player)).is_true()
+
+	# Neutral became hostile immediately
+	assert_int(neutral.team).is_equal(Character.Team.HOSTILE)
+	assert_bool(neutral.is_hostile_to(player)).is_true()
+	assert_bool(player.is_hostile_to(neutral)).is_true()
+
+	# Log contains hostile announcement and shoot damage message
+	assert_int(logged_messages.size()).is_equal(2)
+	assert_str(logged_messages[0]).is_equal("Villager became hostile!")
+	assert_bool(logged_messages[1].begins_with("Archer shoots Villager for ")).is_true()
+
+
+# Ranged attack defeating an enemy logs defeat and removes it from the world (EQP-11)
+func test_ranged_attack_defeats_enemy_logs_message() -> void:
+	# Add player with bow and weak hostile with 1 HP at distance 3
+	var player: Character = _add_character(Character.Team.PLAYER, Vector2i(2, 2), 1)
+	player.character_name = "Archer"
+	player.equipment.equip(Equipment.SLOT_RANGED, "bow")
+	var hostile: Character = _add_character(Character.Team.HOSTILE, Vector2i(5, 2))
+	hostile.character_name = "Goblin"
+	hostile.hp = 1
+	var logged_messages: Array[String] = []
+	_world.message_logged.connect(func(msg: String) -> void: logged_messages.append(msg))
+
+	# Auto attack shoots and defeats target in one hit
+	var attack: AttackAction = AttackAction.new(hostile.entity_id, true)
+	assert_bool(attack.perform(_world, player)).is_true()
+
+	# Target is defeated and removed from world
+	assert_bool(hostile.is_defeated()).is_true()
+	assert_bool(_world.entities.has(hostile.entity_id)).is_false()
+
+	# Log contains shoot damage and defeat message
+	assert_int(logged_messages.size()).is_equal(2)
+	assert_bool(logged_messages[0].begins_with("Archer shoots Goblin for ")).is_true()
+	assert_str(logged_messages[1]).is_equal("Goblin was defeated")

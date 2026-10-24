@@ -4,9 +4,12 @@ How the code is organised, for adding features to `godot-final-project`. The tur
 
 ## Where to Add Things
 
-- **Action**: a subclass of `Action` in `scripts/game/actions/` with its own `TYPE`, rules (`is_valid`, `can_progress`, `get_step_cost`) and `perform`. Add it to `Actions.types`, and to `PlayerController` if a click starts it. Actions never spend energy themselves; the turn cycle does
+- **Action**: a subclass of `Action` in `scripts/game/actions/` with its own `TYPE`, rules (`is_valid`, `can_progress`, `get_step_cost`), `perform`, and network serialization (`to_dict`, `load_data`). Add it to `Actions.types`, and to `PlayerController` if a click starts it (or dispatch via `ActionSystem.request_local_action` if started by UI). Actions never spend energy themselves; the turn cycle does
 - **NPC behaviour**: a `CharacterController` subclass, added to `NPCBehaviours.controllers` under a name. A character's `behaviour` (saved with it) picks it; the default is `"wander"`
-- **Stat**: a constant in `Stats` (and a default in `Stats.DEFAULTS`), then the species and class `.tres` files. Read it with `Character.get_stat(Stats.X)`. Bonuses (equipment, buffs) go through `Character.recalculate_stats()`
+- **Stat**: a constant in `Stats` (and a default in `Stats.DEFAULTS`), then the species and class `.tres` files. Read it with `Character.get_stat(Stats.X)` (or specialized getters like `get_atk(is_ranged)`). Bonuses (equipment, attribute progression, buffs) go through `Character.recalculate_stats()`
+- **Skill**: a constant in `Skills` (`scripts/characters/skills.gd`), mapped to its governing attribute in `Skills.ASSOCIATED_ATTRIBUTES`, registered in `Skills.is_known()`, and given a display name in `Skills.get_skill_display_name()`
+- **Attribute & Progression**: managed in `Progression` (`scripts/characters/progression.gd`), which tracks character, skill, and attribute levels. Stat bonuses from leveled attributes feed into `Character.recalculate_stats()`
+- **Equipment slot**: a slot constant in `Equipment` (`scripts/items/equipment.gd`) and added to `Equipment.VALID_SLOTS`. Slots categorize hand weapons (melee), ranged weapons, and armor/accessories
 - **Species, class or item**: a `.tres` file in `data/species/`, `data/classes/` or `data/items/` with a unique `id`. `GameData` finds it by scanning the folder; saves and network messages store the id, never the file path
 - **Entity kind**: a script extending `Entity` with a `KIND` constant, `get_kind()` and `get_container_name()`, plus its scene in `World.ENTITY_SCENES`
 - **Starting entities and generated tiles** for a map: `MapGenerator`
@@ -17,7 +20,7 @@ How the code is organised, for adding features to `godot-final-project`. The tur
 ## Reporting Problems
 
 - **Bad outside input** (client messages, save files, settings file): `push_warning` naming the source and the bad value, then refuse it. The game keeps running
-- **Should be impossible** (a broken turn rule, host and client out of step): `push_error`. No `assert`, so a known problem never halts play. Turn rules are checked with `TurnLog.check`, which also stops the turn cycle in release builds
+- **Should be impossible** (a broken turn rule, host and client out of step): `push_error`. No `assert`, so a known problem never halts play. Turn rules are checked with `TurnLog.check`, returning a boolean so callers stop the turn cycle if broken. Full-collection invariant scans are skipped in release builds for performance
 - **Refused player clicks** (a blocked tile, nothing to pick up): a turn log line only, since they are normal play
 - **Something the player must know** (hosting, joining or loading failed): a message box on the title screen or Pause Menu
 - **Doing nothing on purpose** (no world yet, not the host): silent, with a comment saying why
@@ -25,7 +28,7 @@ How the code is organised, for adding features to `godot-final-project`. The tur
 ## Host and Client
 
 - Only the host runs turns and changes the world. Clients send their actions to the host (`ActionSystem._host_receive_action`) and keep no turn order, queued actions or turn log
-- When a player enters a map, the host sends them a full copy of it (`Maps._client_enter_map`). After that, each change is one message to the players on that map (`World._send_to_map_peers`): spawn, despawn, move, HP, ground item count, and the player's own inventory. The clock is sent after every step
+- When a player enters a map, the host sends them a full copy of it (`Maps._client_enter_map`). After that, shared changes are broadcast to the players on that map (`World._send_to_map_peers`): spawn, despawn, move, HP, ground item count, team alignment, and message logs. Private player state (inventory, equipment) is sent directly to the owner via targeted RPCs (`World._client_receive_inventory`, `World._client_receive_equipment`). The clock is sent after every step (`WorldClock.send_to_clients`)
 - Messages from clients are checked for type before use; anything wrong is refused with a warning
 - A client frees its old map at once when it enters a new one. Godot keeps sending a node's messages to the old object until it is freed, so a map that is only queued for freeing would keep receiving the host's updates
 - Energy on clients is only as fresh as the last map copy, which is fine while energy isn't shown to players
