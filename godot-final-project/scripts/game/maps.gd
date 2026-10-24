@@ -32,6 +32,11 @@ const GENERATED_MAP_SCENE: String = "res://scenes/maps/generated_map.tscn"
 # How many turns one step on the world map takes
 const WORLD_MAP_TURNS_PER_STEP: int = 25
 
+# Base world danger level when reputation is 0 (MAP-12)
+const BASE_DANGER_LEVEL: int = 1
+# Amount of reputation required per increase in danger level (MAP-12)
+const REPUTATION_PER_DANGER_LEVEL: int = 100
+
 # Saved data of maps that aren't loaded, by map ID (host only)
 var stored_maps: Dictionary[String, Dictionary] = {}
 
@@ -182,6 +187,29 @@ func get_player(slot: int) -> Character:
 		if world.players.has(slot):
 			return world.players[slot]
 	return null
+
+
+# Calculates the overall world danger level based on the lowest player reputation (MAP-12)
+func get_overall_danger_level() -> int:
+	# Fetch all players currently loaded across maps
+	var players: Dictionary[int, Character] = get_players()
+	if players.is_empty():
+		return BASE_DANGER_LEVEL
+
+	# Find the lowest reputation among all active players
+	var min_reputation: int = -1
+	for p: Character in players.values():
+		if min_reputation == -1 or p.reputation < min_reputation:
+			min_reputation = p.reputation
+
+	# Compute overall danger level from the lowest reputation
+	return calculate_danger_level_from_reputation(maxi(0, min_reputation))
+
+
+# Computes danger level from a given reputation value (MAP-12)
+static func calculate_danger_level_from_reputation(rep: int) -> int:
+	# Calculate base danger plus 1 per 100 reputation
+	return BASE_DANGER_LEVEL + (rep / REPUTATION_PER_DANGER_LEVEL)
 
 
 # Host: puts a player character on the map named in its data, sending that map to the player first

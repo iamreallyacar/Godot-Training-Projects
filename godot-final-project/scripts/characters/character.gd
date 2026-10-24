@@ -5,6 +5,8 @@ class_name Character
 signal hp_changed(hp: int, max_hp: int)
 # Emitted whenever the character's team changes
 signal team_changed(team: Team)
+# Emitted whenever the character's reputation changes (SQS-18)
+signal reputation_changed(new_reputation: int)
 
 enum Team {
 	PLAYER = 1,
@@ -18,6 +20,8 @@ enum Team {
 const ENERGY_PER_TURN: int = 10000
 # Saves store energy with a turn worth 100, as before energy became a whole number, so older saves still load
 const SAVED_ENERGY_SCALE: float = 100.0
+# Reputation awarded per completed town quest (SQS-17)
+const TOWN_QUEST_REPUTATION_REWARD: int = 10
 
 # The kind characters are saved and sent as
 const KIND: String = "character"
@@ -40,6 +44,8 @@ var slot: int = 0
 var is_player: bool:
 	get:
 		return slot > 0
+# Accumulated player reputation (SQS-18)
+var reputation: int = 0
 
 # Stats after species, class, and equipment modifiers are applied
 var current_stats: Dictionary = {}
@@ -366,6 +372,27 @@ static func can_teams_share_tile(a: Team, b: Team) -> bool:
 
 
 # ==============================================================================
+# Reputation & Quests
+# ==============================================================================
+
+# Increases the player's accumulated reputation (SQS-18)
+func add_reputation(amount: int) -> void:
+	# Ignore non-positive increments
+	if amount <= 0:
+		return
+
+	# Add to total reputation and emit change signal
+	reputation += amount
+	reputation_changed.emit(reputation)
+
+
+# Awards reputation for completing a town quest (SQS-17)
+func complete_town_quest() -> void:
+	# Add standard town quest reputation reward
+	add_reputation(TOWN_QUEST_REPUTATION_REWARD)
+
+
+# ==============================================================================
 # Save & Load
 # ==============================================================================
 
@@ -396,6 +423,7 @@ func save() -> Dictionary:
 		"inventory": inventory.save(),
 		"equipment": equipment.save(),
 		"progression": progression.save(),
+		"reputation": reputation,
 	})
 	return data
 
@@ -445,3 +473,6 @@ func load_data(data: Dictionary) -> void:
 
 	# How experienced it is (CHR-5)
 	progression.load_data(SaveReader.read_dict(data, "progression", "Character"))
+
+	# Accumulated reputation (SQS-18)
+	reputation = SaveReader.read_int(data, "reputation", 0, "Character")
