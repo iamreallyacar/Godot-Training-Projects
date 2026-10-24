@@ -24,6 +24,9 @@ const PLAYER_CONTROLLER_SCENE: PackedScene = preload("res://scenes/characters/co
 
 # Called when the node enters the scene tree for the first time, after all of its children
 func _ready() -> void:
+	# Provide world clock reference to maps
+	maps.world_clock = world_clock
+
 	# Characters joining the world get their controls or NPC AI
 	maps.character_spawned.connect(_on_world_character_spawned)
 

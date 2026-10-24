@@ -36,9 +36,19 @@ const WORLD_MAP_TURNS_PER_STEP: int = 25
 const BASE_DANGER_LEVEL: int = 1
 # Amount of reputation required per increase in danger level (MAP-12)
 const REPUTATION_PER_DANGER_LEVEL: int = 100
+# Minimum danger rating for wild maps (MAP-14)
+const MIN_WILD_DANGER: int = 1
+# Maximum fluctuation above or below overall danger level for wild maps (MAP-13)
+const WILD_DANGER_FLUCTUATION: int = 5
+# Danger rating for settlement maps and tiles (MAP-15)
+const SETTLEMENT_DANGER: int = 0
 
 # Saved data of maps that aren't loaded, by map ID (host only)
 var stored_maps: Dictionary[String, Dictionary] = {}
+# Current week tracked for weekly danger recalculations and resets
+var current_week: int = 0
+# Reference to world clock if available
+var world_clock: WorldClock
 
 
 # ==============================================================================
@@ -86,7 +96,11 @@ func load_map(map_id: String, new_map_info: Dictionary = {}) -> World:
 	var info: Dictionary = new_map_info.duplicate()
 	if map_id == HOME_MAP_ID:
 		var home_tile: Vector2i = _find_world_tile(HOME_MAP_ID)
-		info.merge({"world_tile_x": home_tile.x, "world_tile_y": home_tile.y})
+		info.merge({"world_tile_x": home_tile.x, "world_tile_y": home_tile.y, "danger_rating": SETTLEMENT_DANGER})
+	elif not info.has("danger_rating"):
+		var tile := Vector2i(SaveReader.read_int(info, "world_tile_x", 0, "Map"), SaveReader.read_int(info, "world_tile_y", 0, "Map"))
+		var map_type: String = SaveReader.read_string(info, "type", "", "Map")
+		info["danger_rating"] = get_tile_danger_rating(tile, map_type)
 	world = _add_world(map_id, info)
 	world.spawn_starting_entities(MapGenerator.get_starting_entities(map_id))
 	return world
@@ -111,7 +125,9 @@ func _add_world(map_id: String, info: Dictionary) -> World:
 
 	# Build the world from the info, falling back to the map scene known for this id
 	var world: World = WORLD_SCENE.instantiate()
-	world.setup(map_id, SaveReader.read_string(info, "scene", default_scene, "Map"), map_type, world_tile)
+	var default_danger: int = SETTLEMENT_DANGER if is_settlement(map_id) else MIN_WILD_DANGER
+	var danger_rating: int = SaveReader.read_int(info, "danger_rating", default_danger, "Map")
+	world.setup(map_id, SaveReader.read_string(info, "scene", default_scene, "Map"), map_type, world_tile, danger_rating)
 	world.reset_due = SaveReader.read_bool(info, "reset_due", false, "Map")
 	if map_id == WORLD_MAP_ID:
 		world.is_world_map = true
@@ -212,6 +228,40 @@ static func calculate_danger_level_from_reputation(rep: int) -> int:
 	return BASE_DANGER_LEVEL + (rep / REPUTATION_PER_DANGER_LEVEL)
 
 
+# Returns the current week from the clock or the stored week count
+func get_current_week() -> int:
+	# Query world clock if available
+	if world_clock:
+		return world_clock.get_week()
+	return current_week
+
+
+# Returns true if the map type or ID represents a settlement (MAP-15)
+static func is_settlement(type_or_id: String) -> bool:
+	# Check whether the identifier corresponds to a settlement
+	return type_or_id == HOME_MAP_ID or type_or_id == "settlement" or type_or_id.begins_with("settlement_")
+
+
+# Computes the wild tile danger fluctuation for a given tile coordinate and week (MAP-13)
+static func get_wild_danger_offset(tile: Vector2i, week: int) -> int:
+	# Combine coordinates and week into a deterministic pseudo-random offset between -5 and 5
+	var hash_input: int = hash(Vector3i(tile.x, tile.y, week))
+	return (absi(hash_input) % (WILD_DANGER_FLUCTUATION * 2 + 1)) - WILD_DANGER_FLUCTUATION
+
+
+# Returns the danger rating of a tile on the world map for the current week (MAP-3, MAP-13, MAP-14, MAP-15)
+func get_tile_danger_rating(tile: Vector2i, map_type: String) -> int:
+	# Settlements always have Danger 0 (MAP-15)
+	if is_settlement(map_type):
+		return SETTLEMENT_DANGER
+
+	# Wild maps fluctuate between -5 and +5 of the overall danger level, with minimum 1 (MAP-13, MAP-14)
+	var overall: int = get_overall_danger_level()
+	var week: int = get_current_week()
+	var offset: int = get_wild_danger_offset(tile, week)
+	return maxi(MIN_WILD_DANGER, overall + offset)
+
+
 # Host: puts a player character on the map named in its data, sending that map to the player first
 func spawn_player(data: Dictionary) -> Character:
 	var world: World = load_map(SaveReader.read_string(data, "map", HOME_MAP_ID, "Player"))
@@ -303,7 +353,8 @@ func _on_world_enter_requested(character: Character, world_map: World) -> void:
 	var new_map_info: Dictionary = {}
 	if not MAP_SCENES.has(map_type):
 		map_id = "%s_%d_%d" % [map_type, tile.x, tile.y]
-		new_map_info = {"type": map_type, "world_tile_x": tile.x, "world_tile_y": tile.y}
+		var danger: int = get_tile_danger_rating(tile, map_type)
+		new_map_info = {"type": map_type, "world_tile_x": tile.x, "world_tile_y": tile.y, "danger_rating": danger}
 
 	# Load the map and place the player on the side they came in from
 	var world: World = load_map(map_id, new_map_info)
@@ -326,7 +377,11 @@ func _on_world_player_defeated(character: Character) -> void:
 # ==============================================================================
 
 # Host: at the start of a week, every generated map resets completely. Maps with players on them reset once they all leave
-func reset_generated_maps(_week: int = 0) -> void:
+func reset_generated_maps(week: int = 0) -> void:
+	# Update the current week counter
+	current_week = week
+
+	# Non-server peers do not perform map reset logic
 	if not multiplayer.is_server():
 		return
 
@@ -348,12 +403,14 @@ func save() -> Dictionary:
 	var map_data: Dictionary = stored_maps.duplicate()
 	for world in get_worlds():
 		map_data[world.map_id] = world.save(false)
-	return {"maps": map_data}
+	return {"maps": map_data, "current_week": current_week}
 
 
 # Replaces every map with the ones in a save. Maps load again as players enter them
 func load_data(data: Dictionary) -> void:
 	clear()
+	# Restore the tracked week number
+	current_week = SaveReader.read_int(data, "current_week", 0, "Maps")
 	var map_data: Dictionary = SaveReader.read_dict(data, "maps", "Save")
 	for map_id: Variant in map_data:
 		# Each map must be a Dictionary under its ID

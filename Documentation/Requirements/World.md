@@ -57,12 +57,12 @@ Danger scales with player Reputation (10 per town quest). Overall danger level i
 | ------ | ------------------------------------------------------------------------------------------- | ----------- |
 | MAP-1  | Maps use a square tile grid (not isometric)                                                 | Implemented |
 | MAP-2  | Maps are square, with equal width and height                                                | Implemented |
-| MAP-3  | Each map has a Danger rating that decides the level and difficulty of enemies               | High        |
+| MAP-3  | Each map has a Danger rating that decides the level and difficulty of enemies               | Implemented |
 | MAP-4  | Each map has a biome type (field, forest, mountain, cave, beach, ocean)                      | High        |
 | MAP-12 | Overall danger level equals 1 plus the lowest player's reputation divided by 100            | Implemented |
-| MAP-13 | Wild map Danger rating fluctuates between -5 and +5 of the overall danger level             | High        |
-| MAP-14 | Wild map Danger rating cannot fall below 1                                                  | High        |
-| MAP-15 | Settlement tiles have a Danger rating of 0                                                  | High        |
+| MAP-13 | Wild map Danger rating fluctuates between -5 and +5 of the overall danger level             | Implemented |
+| MAP-14 | Wild map Danger rating cannot fall below 1                                                  | Implemented |
+| MAP-15 | Settlement tiles have a Danger rating of 0                                                  | Implemented |
 | MAP-16 | Enemy levels on a map spawn between -3 and +3 of the map's Danger rating                    | High        |
 | MAP-17 | Spawned enemy level cannot fall below 1                                                     | High        |
 | MAP-18 | Wild maps spawn at most 20 enemies                                                          | High        |

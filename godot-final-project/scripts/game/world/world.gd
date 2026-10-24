@@ -48,6 +48,8 @@ var is_world_map: bool = false
 var turns_per_step: int = 1
 # True when the weekly reset came while players were on this generated map, so it resets once they all leave
 var reset_due: bool = false
+# Danger rating of this map that decides enemy difficulty (MAP-3, MAP-13, MAP-15)
+var danger_rating: int = 0
 # The map's tiles, from the map scene
 var tile_map: TileMapLayer
 
@@ -61,12 +63,13 @@ var _suppress_host_sync: bool = false
 
 
 # Builds the map's tiles. Called by Maps before the World enters the scene tree
-func setup(new_map_id: String, scene_path: String, new_map_type: String, new_world_tile: Vector2i) -> void:
+func setup(new_map_id: String, scene_path: String, new_map_type: String, new_world_tile: Vector2i, new_danger_rating: int = 0) -> void:
 	map_id = new_map_id
 	name = new_map_id
 	map_scene_path = scene_path
 	map_type = new_map_type
 	world_tile = new_world_tile
+	danger_rating = new_danger_rating
 
 	# The tiles go first, so they draw under ground items and characters
 	# The scene path comes from the save, so a missing or wrong scene falls back to an empty map
@@ -435,6 +438,7 @@ func save(include_players: bool = true) -> Dictionary:
 		"world_tile_x": world_tile.x,
 		"world_tile_y": world_tile.y,
 		"reset_due": reset_due,
+		"danger_rating": danger_rating,
 		"next_entity_id": next_entity_id,
 		"entities": entity_data,
 	}
@@ -460,6 +464,9 @@ func load_data(data: Dictionary) -> void:
 
 	# Never reuse an id the saved map had already handed out
 	next_entity_id = maxi(next_entity_id, SaveReader.read_int(data, "next_entity_id", 1, "Map " + map_id))
+
+	# Restore map danger rating (MAP-3)
+	danger_rating = SaveReader.read_int(data, "danger_rating", danger_rating, "Map " + map_id)
 
 
 # ==============================================================================

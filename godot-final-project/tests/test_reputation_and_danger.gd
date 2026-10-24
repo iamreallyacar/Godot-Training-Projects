@@ -112,3 +112,87 @@ func test_world_danger_level_multiplayer() -> void:
 
 	# Now lowest is 110, so danger level should be 2
 	assert_int(maps.get_overall_danger_level()).is_equal(2)
+
+
+# Settlements always have a danger rating of 0 (MAP-15)
+func test_settlement_danger_is_zero() -> void:
+	var maps: Maps = auto_free(Maps.new())
+
+	# Home settlement map type has danger 0
+	assert_int(maps.get_tile_danger_rating(Vector2i(5, 5), Maps.HOME_MAP_ID)).is_equal(0)
+	assert_int(maps.get_tile_danger_rating(Vector2i(10, 20), "settlement")).is_equal(0)
+	assert_int(maps.get_tile_danger_rating(Vector2i(0, 0), "settlement_town")).is_equal(0)
+
+
+# Wild map danger rating fluctuates between -5 and +5 and cannot fall below 1 (MAP-13, MAP-14)
+func test_wild_map_danger_rating_bounds() -> void:
+	var maps: Maps = auto_free(Maps.new())
+	var world: World = auto_free(World.new())
+	world.map_id = "test_map"
+	maps.add_child(world)
+
+	# Base danger level is 1 when player has 0 reputation
+	var p: Character = auto_free(TestHelpers.make_character(100, 1, 10))
+	p.reputation = 0
+	world.players[1] = p
+	var overall: int = maps.get_overall_danger_level()
+	assert_int(overall).is_equal(1)
+
+	# Over a grid of coordinates, danger rating must never fall below 1 (MAP-14)
+	for x in range(10):
+		for y in range(10):
+			var danger: int = maps.get_tile_danger_rating(Vector2i(x, y), "forest")
+			assert_int(danger).is_greater_equal(1)
+			assert_int(danger).is_less_equal(overall + 5)
+
+	# When player has 800 reputation, overall danger level is 9
+	p.reputation = 800
+	overall = maps.get_overall_danger_level()
+	assert_int(overall).is_equal(9)
+
+	# Danger ratings must be within [overall - 5, overall + 5], i.e., [4, 14]
+	for x in range(10):
+		for y in range(10):
+			var danger: int = maps.get_tile_danger_rating(Vector2i(x, y), "plains")
+			assert_int(danger).is_greater_equal(overall - 5)
+			assert_int(danger).is_less_equal(overall + 5)
+
+
+# Wild map danger ratings reset each week (WKC-4)
+func test_wild_map_danger_resets_weekly() -> void:
+	var maps: Maps = auto_free(Maps.new())
+	var tile := Vector2i(17, 23)
+
+	# Get danger rating for week 0
+	maps.current_week = 0
+	var danger_week_0: int = maps.get_tile_danger_rating(tile, "forest")
+
+	# Find a week where the danger rating differs to verify weekly variation
+	var changed: bool = false
+	for week in range(1, 10):
+		maps.current_week = week
+		var danger_next: int = maps.get_tile_danger_rating(tile, "forest")
+		if danger_next != danger_week_0:
+			changed = true
+			break
+	assert_bool(changed).is_true()
+
+
+# A generated world has its danger rating set and saved/loaded (MAP-3)
+func test_world_danger_rating_save_and_load() -> void:
+	var world: World = auto_free(World.new())
+	world.setup("test_forest", Maps.GENERATED_MAP_SCENE, "forest", Vector2i(5, 5), 4)
+
+	# Verify setup sets danger rating
+	assert_int(world.danger_rating).is_equal(4)
+
+	# Save world and load into a new world instance
+	var saved_data: Dictionary = world.save()
+	assert_int(saved_data.get("danger_rating", -1)).is_equal(4)
+
+	var loaded: World = auto_free(World.new())
+	loaded.setup("test_forest", Maps.GENERATED_MAP_SCENE, "forest", Vector2i(5, 5))
+	loaded.load_data(saved_data)
+
+	assert_int(loaded.danger_rating).is_equal(4)
+

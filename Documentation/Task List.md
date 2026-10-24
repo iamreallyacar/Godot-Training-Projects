@@ -3,7 +3,6 @@
 ## Current Tasks
 
 1. Map danger ratings and biome variety (Phase 3):
-	- Assign Danger ratings to wild map generation with ±5 fluctuation, minimum Danger 1, and Danger 0 for settlements (`MAP-3`, `MAP-13`, `MAP-14`, `MAP-15`)
 	- Setup placeholder assets and tile generation for all 6 biomes (`MAP-4`, `MAP-19`)
 	- Spawn enemies on generated maps based on Danger rating with ±3 level variance and 20 enemy cap (`MAP-16`, `MAP-17`, `MAP-18`)
 	- Regenerate enemies on weekly reset for wild maps (`WKC-4`)
