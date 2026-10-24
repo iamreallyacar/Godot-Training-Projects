@@ -2,6 +2,10 @@
 
 [ext_resource type="Texture2D" uid="uid://bc3ittsfsiktd" path="res://assets/tiles/ForestPlaceholderTile.png" id="1_01ynl"]
 [ext_resource type="Texture2D" uid="uid://c20jtyi64u66" path="res://assets/tiles/PlainsPlaceholderTile.png" id="2_lsknr"]
+[ext_resource type="Texture2D" uid="uid://b4y7esfquwonn" path="res://assets/tiles/MountainPlaceholderTile.png" id="3_mount"]
+[ext_resource type="Texture2D" uid="uid://cufx40mattv5m" path="res://assets/tiles/CavePlaceholderTile.png" id="4_cave"]
+[ext_resource type="Texture2D" uid="uid://dra78b6sdje68" path="res://assets/tiles/BeachPlaceholderTile.png" id="5_beach"]
+[ext_resource type="Texture2D" uid="uid://bwv1k6as254b1" path="res://assets/tiles/OceanPlaceholderTile.png" id="6_ocean"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_s2jwp"]
 texture = ExtResource("1_01ynl")
@@ -13,10 +17,34 @@ texture = ExtResource("2_lsknr")
 texture_region_size = Vector2i(48, 48)
 0:0/0 = 0
 
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_mount"]
+texture = ExtResource("3_mount")
+texture_region_size = Vector2i(48, 48)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_cave"]
+texture = ExtResource("4_cave")
+texture_region_size = Vector2i(48, 48)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_beach"]
+texture = ExtResource("5_beach")
+texture_region_size = Vector2i(48, 48)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ocean"]
+texture = ExtResource("6_ocean")
+texture_region_size = Vector2i(48, 48)
+0:0/0 = 0
+
 [sub_resource type="TileSet" id="TileSet_3dw0h"]
 tile_size = Vector2i(48, 48)
 sources/4 = SubResource("TileSetAtlasSource_s2jwp")
 sources/5 = SubResource("TileSetAtlasSource_v0sv5")
+sources/6 = SubResource("TileSetAtlasSource_mount")
+sources/7 = SubResource("TileSetAtlasSource_cave")
+sources/8 = SubResource("TileSetAtlasSource_beach")
+sources/9 = SubResource("TileSetAtlasSource_ocean")
 
 [node name="GeneratedMap" type="TileMapLayer" unique_id=710600726]
 tile_set = SubResource("TileSet_3dw0h")

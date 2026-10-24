@@ -3,7 +3,6 @@
 ## Current Tasks
 
 1. Map danger ratings and biome variety (Phase 3):
-	- Setup placeholder assets and tile generation for all 6 biomes (`MAP-4`, `MAP-19`)
 	- Spawn enemies on generated maps based on Danger rating with ±3 level variance and 20 enemy cap (`MAP-16`, `MAP-17`, `MAP-18`)
 	- Regenerate enemies on weekly reset for wild maps (`WKC-4`)
 	- Update World Map Info Hub to display standing tile Danger rating and suppress entity hover (`WLM-26`, `WMS-6`, `WMS-7`)

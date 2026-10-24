@@ -196,3 +196,27 @@ func test_world_danger_rating_save_and_load() -> void:
 
 	assert_int(loaded.danger_rating).is_equal(4)
 
+
+# All 6 biomes are recognized and have generated tile sources (MAP-4, MAP-19)
+func test_all_six_biomes_supported() -> void:
+	# Verify all 6 biomes in MapGenerator.ALL_BIOMES
+	var expected_biomes: Array[String] = ["field", "forest", "mountain", "cave", "beach", "ocean"]
+	for biome: String in expected_biomes:
+		assert_bool(MapGenerator.has_type(biome)).is_true()
+
+	# Verify plains alias is also supported
+	assert_bool(MapGenerator.has_type("plains")).is_true()
+
+
+# MapGenerator fills tile map with the corresponding placeholder tile for all biomes (MAP-19)
+func test_map_generator_fills_all_biomes() -> void:
+	# Test filling each biome on a generated map instance
+	var scene: PackedScene = load(Maps.GENERATED_MAP_SCENE)
+	for biome: String in MapGenerator.ALL_BIOMES:
+		var tile_map: TileMapLayer = auto_free(scene.instantiate())
+		MapGenerator.fill_tiles(tile_map, biome)
+		var expected_source: int = MapGenerator.GENERATED_TILE_SOURCES[biome]
+		assert_int(tile_map.get_cell_source_id(Vector2i(0, 0))).is_equal(expected_source)
+		assert_int(tile_map.get_cell_source_id(Vector2i(49, 49))).is_equal(expected_source)
+
+

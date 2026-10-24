@@ -7,10 +7,36 @@ class_name MapGenerator
 # Generated maps are this many tiles across
 const GENERATED_MAP_SIZE: int = 50
 
-# The tile each generated map type is filled with: its source ID in generated_map.tscn's TileSet
+# Biome types (MAP-4)
+const BIOME_FIELD: String = "field"
+const BIOME_FOREST: String = "forest"
+const BIOME_MOUNTAIN: String = "mountain"
+const BIOME_CAVE: String = "cave"
+const BIOME_BEACH: String = "beach"
+const BIOME_OCEAN: String = "ocean"
+
+# Plains is an alias for field
+const BIOME_PLAINS: String = "plains"
+
+# All recognized biome types (MAP-4)
+const ALL_BIOMES: Array[String] = [
+	BIOME_FIELD,
+	BIOME_FOREST,
+	BIOME_MOUNTAIN,
+	BIOME_CAVE,
+	BIOME_BEACH,
+	BIOME_OCEAN,
+]
+
+# The tile each generated map type is filled with: its source ID in generated_map.tscn's TileSet (MAP-19)
 const GENERATED_TILE_SOURCES: Dictionary[String, int] = {
-	"forest": 4,
-	"plains": 5,
+	BIOME_FOREST: 4,
+	BIOME_PLAINS: 5,
+	BIOME_FIELD: 5,
+	BIOME_MOUNTAIN: 6,
+	BIOME_CAVE: 7,
+	BIOME_BEACH: 8,
+	BIOME_OCEAN: 9,
 }
 
 # The entities the home settlement starts with in a new world, written like saved entity data
