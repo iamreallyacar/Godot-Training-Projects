@@ -7,6 +7,7 @@ const WORLD_SCENE: PackedScene = preload("res://scenes/game/world.tscn")
 
 var _hub: InfoHub
 var _world: World
+var _maps: Maps
 
 
 # Sets up an InfoHub instance and a mock World before each test
@@ -27,6 +28,8 @@ func after_test() -> void:
 		_hub.free()
 	if is_instance_valid(_world):
 		_world.free()
+	if is_instance_valid(_maps):
+		_maps.free()
 
 
 # Helper to spawn a character on the world at a given position and team
@@ -147,3 +150,99 @@ func test_empty_tile_hides_panel() -> void:
 	# Move hover to empty tile
 	_hub.update_tile(Vector2i(99, 99))
 	assert_bool(_hub.panel.visible).is_false()
+
+
+# On the world map, entity hover is suppressed and standing tile danger is shown (WLM-26, WMS-6, WMS-7)
+func test_world_map_suppresses_entity_hover_and_shows_standing_danger() -> void:
+	# Configure world as world map and set up maps manager
+	_world.is_world_map = true
+	_maps = Maps.new()
+	add_child(_maps)
+	_hub.maps = _maps
+
+	# Spawn player and enemy on the world map
+	var _player: Character = _add_char("Hero", Character.Team.PLAYER, Vector2i(1, 1), 1)
+	var _enemy: Character = _add_char("Goblin", Character.Team.HOSTILE, Vector2i(5, 5))
+
+	# Hovering over enemy tile (5, 5) does not display enemy info (WMS-7)
+	_hub.update_tile(Vector2i(5, 5))
+
+	# Standing tile (1, 1) danger rating is displayed instead (WLM-26, WMS-6)
+	var expected_danger: int = _maps.get_tile_danger_rating(Vector2i(1, 1), "")
+	assert_bool(_hub.panel.visible).is_true()
+	assert_str(_hub.name_label.text).is_equal("Danger: %d" % expected_danger)
+	assert_bool(_hub.team_label.visible).is_false()
+	assert_bool(_hub.hp_label.visible).is_false()
+
+
+# On the world map, standing on a settlement tile displays Danger: 0 (MAP-15, WMS-6)
+func test_world_map_settlement_tile_shows_danger_zero() -> void:
+	# Set up world map using real world map scene which has home settlement tile
+	_world.free()
+	_maps = Maps.new()
+	add_child(_maps)
+	_world = _maps.load_map(Maps.WORLD_MAP_ID)
+	_hub.set_world(_world, _maps)
+
+	# Find home settlement tile from the world map
+	var home_tile: Vector2i = Vector2i.ZERO
+	for cell: Vector2i in _world.tile_map.get_used_cells():
+		if _world.get_map_type_at(cell) == Maps.HOME_MAP_ID:
+			home_tile = cell
+			break
+
+	# Spawn player on the settlement tile and update hub
+	var _player: Character = _add_char("Hero", Character.Team.PLAYER, home_tile, 1)
+	_hub.update_tile(home_tile)
+
+	# Displays Danger: 0 for settlement (MAP-15, WMS-6)
+	assert_bool(_hub.panel.visible).is_true()
+	assert_str(_hub.name_label.text).is_equal("Danger: 0")
+	assert_bool(_hub.team_label.visible).is_false()
+	assert_bool(_hub.hp_label.visible).is_false()
+
+
+# Moving to a new tile on the world map updates the danger rating display (WMS-6)
+func test_world_map_player_movement_updates_danger() -> void:
+	# Configure world map and maps manager
+	_world.is_world_map = true
+	_maps = Maps.new()
+	add_child(_maps)
+	_hub.maps = _maps
+
+	# Spawn player at tile (1, 1)
+	var player: Character = _add_char("Hero", Character.Team.PLAYER, Vector2i(1, 1), 1)
+	_hub.update_tile(Vector2i(1, 1))
+	var initial_danger: int = _maps.get_tile_danger_rating(Vector2i(1, 1), "")
+	assert_str(_hub.name_label.text).is_equal("Danger: %d" % initial_danger)
+
+	# Player moves to tile (10, 10)
+	player.grid_pos = Vector2i(10, 10)
+	_hub.update_tile(Vector2i(99, 99))
+	var new_danger: int = _maps.get_tile_danger_rating(Vector2i(10, 10), "")
+	assert_str(_hub.name_label.text).is_equal("Danger: %d" % new_danger)
+
+
+# Transitioning from world map back to normal map restores character hover display
+func test_transition_from_world_map_restores_character_hover() -> void:
+	# Configure world map first
+	_world.is_world_map = true
+	_maps = Maps.new()
+	add_child(_maps)
+	_hub.maps = _maps
+
+	# Spawn player and enemy
+	var _player: Character = _add_char("Hero", Character.Team.PLAYER, Vector2i(1, 1), 1)
+	var _enemy: Character = _add_char("Goblin", Character.Team.HOSTILE, Vector2i(2, 2))
+	_hub.update_tile(Vector2i(2, 2))
+	assert_str(_hub.name_label.text).starts_with("Danger:")
+
+	# Switch world map off (entering a regular map)
+	_world.is_world_map = false
+	_hub.update_tile(Vector2i(2, 2))
+
+	# Normal character info should be restored with team and HP labels visible
+	assert_str(_hub.name_label.text).is_equal("Goblin")
+	assert_str(_hub.team_label.text).is_equal("Hostile")
+	assert_bool(_hub.team_label.visible).is_true()
+	assert_bool(_hub.hp_label.visible).is_true()

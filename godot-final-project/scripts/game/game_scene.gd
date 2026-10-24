@@ -27,6 +27,9 @@ func _ready() -> void:
 	# Provide world clock reference to maps
 	maps.world_clock = world_clock
 
+	# Provide maps reference to info hub
+	info_hub.maps = maps
+
 	# Characters joining the world get their controls or NPC AI
 	maps.character_spawned.connect(_on_world_character_spawned)
 
@@ -76,7 +79,8 @@ func _add_local_player_controls(character: Character) -> void:
 	health_bar.set_character(character)
 
 	# The info hub shows characters hovered on this character's map
-	info_hub.set_world(world)
+	info_hub.set_world(world, maps)
+	info_hub.player = character
 	# Only the host knows every character's energy and action, so only it can show the debug view
 	if multiplayer.is_server():
 		info_hub.debug_source = action_system.get_debug_text

@@ -30,6 +30,10 @@ const TEAM_PRIORITY: Dictionary[Character.Team, int] = {
 
 # The world whose characters can be hovered
 var world: World
+# The maps manager used to query world map danger ratings
+var maps: Maps
+# The local player character whose standing tile is tracked on the world map
+var player: Character
 # The tile map used to turn the mouse position into a tile
 var tile_map: TileMapLayer
 # The character currently shown
@@ -44,6 +48,10 @@ var hovered_tile: Vector2i = NO_TILE
 var _last_character_count: int = 0
 # Additional characters count on the current tile
 var _current_extra_count: int = 0
+# Last world map tile displayed, so the danger rating only recalculates when changed
+var _last_world_map_tile: Vector2i = NO_TILE
+# Last danger rating displayed on the world map
+var _last_danger_rating: int = -1
 
 
 # Starts hidden until the mouse is over a character
@@ -58,9 +66,11 @@ func _ready() -> void:
 
 
 # Follows a world, so its characters can be hovered
-func set_world(new_world: World) -> void:
-	# Update world reference and tile map
+func set_world(new_world: World, new_maps: Maps = null) -> void:
+	# Update world reference, maps manager, and tile map
 	world = new_world
+	if is_instance_valid(new_maps):
+		maps = new_maps
 	tile_map = world.tile_map
 	_hide()
 
@@ -70,6 +80,11 @@ func _process(_delta: float) -> void:
 	# Nothing to hover without a world. A map being unloaded leaves the scene tree before it is freed
 	if not is_instance_valid(world) or not is_instance_valid(tile_map) or not tile_map.is_inside_tree():
 		_hide()
+		return
+
+	# On the world map, entity hover is suppressed and standing tile danger is shown (WLM-26, WMS-6, WMS-7)
+	if world.is_world_map:
+		_update_world_map_display()
 		return
 
 	# The shown character may have been defeated or despawned
@@ -90,6 +105,11 @@ func update_tile(tile: Vector2i) -> void:
 	# Cannot check without a valid world reference
 	if not is_instance_valid(world):
 		_hide()
+		return
+
+	# On the world map, entity hover is suppressed and standing tile danger is shown (WLM-26, WMS-6, WMS-7)
+	if world.is_world_map:
+		_update_world_map_display()
 		return
 
 	# Check characters standing on the requested tile
@@ -134,6 +154,10 @@ func _get_character_priority(target: Character) -> int:
 func _show_character(new_character: Character, extra_count: int = 0) -> void:
 	# Update extra count for display
 	_current_extra_count = extra_count
+
+	# Restore team and HP label visibility when displaying characters
+	team_label.visible = true
+	hp_label.visible = true
 
 	# If the character is already shown, refresh the name label and ensure visible
 	if new_character == character:
@@ -190,10 +214,93 @@ func _hide() -> void:
 	_last_character_count = 0
 	_current_extra_count = 0
 	hovered_tile = NO_TILE
+	_last_world_map_tile = NO_TILE
+	_last_danger_rating = -1
+
+	# Reset label visibility for character displays
+	if is_instance_valid(team_label):
+		team_label.visible = true
+	if is_instance_valid(hp_label):
+		hp_label.visible = true
 
 	# Hide panel if valid
 	if is_instance_valid(panel):
 		panel.visible = false
+
+
+# Updates the Info Hub display for the world map, showing the danger rating of the standing tile (WLM-26, WMS-6, WMS-7)
+func _update_world_map_display() -> void:
+	# Disconnect any previously hovered character
+	_disconnect_character()
+	character = null
+
+	# Suppress debug label on world map
+	if is_instance_valid(_debug_label):
+		_debug_label.visible = false
+
+	# Cannot display danger rating without a valid maps manager
+	if not is_instance_valid(maps):
+		_hide()
+		return
+
+	# Retrieve the active player character
+	var current_player: Character = _get_player()
+	if not is_instance_valid(current_player):
+		_hide()
+		return
+
+	# Query danger rating for the player's current standing tile
+	var standing_tile: Vector2i = current_player.grid_pos
+	var map_type: String = world.get_map_type_at(standing_tile)
+	var danger: int = maps.get_tile_danger_rating(standing_tile, map_type)
+
+	# Avoid unnecessary redraws if tile and danger have not changed
+	if standing_tile == _last_world_map_tile and danger == _last_danger_rating and panel.visible:
+		return
+
+	# Record tile and danger state
+	_last_world_map_tile = standing_tile
+	_last_danger_rating = danger
+
+	# Update name label to show danger rating
+	name_label.text = "Danger: %d" % danger
+	name_label.add_theme_color_override("font_color", COLOR_NEUTRAL)
+
+	# Hide team and HP labels on the world map
+	team_label.text = ""
+	team_label.visible = false
+	hp_label.text = ""
+	hp_label.visible = false
+
+	# Show panel container
+	panel.visible = true
+
+
+# Returns the active player character on the current world
+func _get_player() -> Character:
+	# Return explicitly assigned player if valid
+	if is_instance_valid(player):
+		return player
+
+	# Without a valid world, no player can be found
+	if not is_instance_valid(world):
+		return null
+
+	# Look up player by local slot
+	if world.players.has(Network.local_slot):
+		return world.players[Network.local_slot]
+
+	# Check any registered player on this world
+	if not world.players.is_empty():
+		return world.players.values()[0]
+
+	# Search world entities for a player character
+	for entity: Entity in world.entities.values():
+		var character_entity := entity as Character
+		if is_instance_valid(character_entity) and character_entity.is_player:
+			return character_entity
+
+	return null
 
 
 # Stops following the shown character's HP and team, if it still exists

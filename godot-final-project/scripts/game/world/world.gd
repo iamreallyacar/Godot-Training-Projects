@@ -340,9 +340,12 @@ func find_free_tile_near(tile: Vector2i, team: Character.Team) -> Vector2i:
 
 # Returns the type of map a world-map tile leads to, or "" if it has none
 func get_map_type_at(tile: Vector2i) -> String:
+	# Tile data must exist and the TileSet must define the custom map_type layer
 	var tile_data: TileData = tile_map.get_cell_tile_data(tile)
-	if tile_data == null:
+	if tile_data == null or tile_map.tile_set == null or tile_map.tile_set.get_custom_data_layer_by_name("map_type") == -1:
 		return ""
+
+	# Query map type custom data
 	return str(tile_data.get_custom_data("map_type"))
 
 

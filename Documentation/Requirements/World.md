@@ -118,7 +118,7 @@ Travel between maps happens on the world map (see [[Requirements/User Interface#
 | WLM-23 | Entering an unvisited tile generates a new map for that biome                                                             | Implemented |
 | WLM-24 | Party members stay close to the player while travelling on the world map                                                  | Medium      |
 | WLM-25 | Entering a map brings the player's active party inside, placed beside the player                                          | Medium      |
-| WLM-26 | World map tiles show their Danger rating (see `MAP-3`)                                                                    | Medium      |
+| WLM-26 | World map tiles show their Danger rating (see `MAP-3`)                                                                    | Implemented |
 
 # Dungeons
 
