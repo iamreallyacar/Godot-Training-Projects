@@ -300,6 +300,7 @@ func _get_player() -> Character:
 		if is_instance_valid(character_entity) and character_entity.is_player:
 			return character_entity
 
+	# Return null if no active player character is found
 	return null
 
 

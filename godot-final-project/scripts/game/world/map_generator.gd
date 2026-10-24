@@ -139,4 +139,5 @@ static func _generate_wild_enemies(danger_rating: int) -> Array[Dictionary]:
 			},
 		})
 
+	# Return the generated list of enemies
 	return result
