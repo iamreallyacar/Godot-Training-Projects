@@ -96,6 +96,11 @@ Ideas, undecided items and future possibilities. Not requirements yet: once the 
 - Jars have a level stat
 - Throwing a jar at a neutral NPC that is lower level than the jar captures the NPC in the jar
 
+## Tools & Harvesting
+
+- Auto-chop and auto-mine: Right-clicking a natural resource with an active tool initiates auto-harvesting (automatically chops/mines the target and follows up with nearby matching resources, similar to auto-combat).
+- Hammer dismantling table: Dismantling crafted items using a hammer refunds component materials based on an item-to-material dismantling table (distinguishing tool yields, e.g. pickaxe vs. axe vs. hammer). Material yields could scale with crafting/production skills, and recipes could accept flexible ingredient categories (such as any wood type).
+
 # Quests
 
 ## Main Quests
@@ -160,4 +165,19 @@ Attribute Exp = Raw Attribute Exp x (Potential/(100 + Attribute Level x 25))
 For now, let potential be 100 across all attributes
 
 ---
+
+# Skills
+
+Objectives:
+- No two skill should do the same thing
+
+Problem:
+- Mace, sword, spear are the same skills but applied to different weapons
+- Need to investigate how its done differently in Elin
+
+Idea:
+- Make every weapon skill linked to different ratio of multiple stats, maybe:
+	- Sword - 1x atk, 1x Max HP
+	- Mace - 1x atk, 1x def
+	- Spear - 2x atk
 

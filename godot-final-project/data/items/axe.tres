@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ItemResource" format=3 uid="uid://bqe4axe001a"]
+
+[ext_resource type="Script" uid="uid://cmhvo3jovqrut" path="res://resources/item_resource.gd" id="1_item"]
+[ext_resource type="Texture2D" path="res://assets/axe.png" id="2_axe"]
+
+[resource]
+script = ExtResource("1_item")
+id = "axe"
+display_name = "Axe"
+icon = ExtResource("2_axe")
+max_stack = 1
+equipment_type = 0
+tool_type = "axe"
+metadata/_custom_type_script = "uid://cmhvo3jovqrut"

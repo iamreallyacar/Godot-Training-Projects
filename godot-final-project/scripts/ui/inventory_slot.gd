@@ -1,8 +1,18 @@
 extends Button
 class_name InventorySlot
 
+# Emitted when the slot button is clicked with the right mouse button
+signal right_clicked
+
 @onready var icon_rect: TextureRect = $Icon
 @onready var count_label: Label = $CountLabel
+
+
+# Handles right-click input events on the slot
+func _gui_input(event: InputEvent) -> void:
+	var mouse_event := event as InputEventMouseButton
+	if mouse_event and mouse_event.pressed and mouse_event.button_index == MOUSE_BUTTON_RIGHT:
+		right_clicked.emit()
 
 
 # Shows an item and its count, or nothing if item_id is empty

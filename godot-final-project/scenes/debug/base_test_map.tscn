@@ -9,6 +9,7 @@
 [ext_resource type="Script" path="res://scripts/game/turn_manager.gd" id="7_turn_mgr"]
 [ext_resource type="Script" path="res://scripts/game/action_system.gd" id="8_act_sys"]
 [ext_resource type="Script" path="res://scripts/game/world_clock.gd" id="9_clock"]
+[ext_resource type="PackedScene" path="res://scenes/ui/tool_belt.tscn" id="10_toolbelt"]
 
 [node name="BaseTestMap" type="Node2D"]
 script = ExtResource("1_test_base")
@@ -17,6 +18,8 @@ script = ExtResource("1_test_base")
 script = ExtResource("2_maps")
 
 [node name="MessageLog" parent="." instance=ExtResource("3_msg_log")]
+
+[node name="ToolBelt" parent="." instance=ExtResource("10_toolbelt")]
 
 [node name="InventoryWindow" parent="." instance=ExtResource("4_inv_win")]
 

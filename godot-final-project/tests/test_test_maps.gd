@@ -47,6 +47,7 @@ func test_get_test_scene_files_discovers_scenarios() -> void:
 	assert_bool(files.has("res://scenes/debug/test_pathfinding_and_movement.tscn")).is_true()
 	assert_bool(files.has("res://scenes/debug/test_settlement_and_claiming.tscn")).is_true()
 	assert_bool(files.has("res://scenes/debug/test_world_map_travel.tscn")).is_true()
+	assert_bool(files.has("res://scenes/debug/test_turn_pacing.tscn")).is_true()
 
 	# Ensure base_test_map.tscn is excluded
 	assert_bool(files.has("res://scenes/debug/base_test_map.tscn")).is_false()

@@ -1,20 +1,3 @@
-This file is made for the user to write copy and paste texts. Kindly ignore this file
-
-### Interactive Structures: Walls & Doors (Phase 5)
-
-Movement and tile blocking exist, but dynamic structures with line-of-sight and stateful blocking do not.
-
-- **Fundamental Requirements:**
-    - `BLP-1` `[High]` – Walls block movement and vision.
-    - `BLP-2` `[High]` – Doors can be open (passable) or closed (blocks movement and vision).
-- **What They Enable:**
-    - **Building System** (`BLD-1`, `BLD-2`): Constructing houses and rooms.
-    - **Ladders & Multi-floor Buildings** (`LAD-2`–`LAD-4`): Placing ladders against walls to create upper floors.
-    - **Room Validation for Residents**: Enclosing rooms to satisfy resident housing requirements.
-    - **Tactical Vision & Combat Line of Sight**: Blocking ranged attacks and auto-combat targeting through obstacles.
-
----
-
 ### Gathering Tools & Resource Harvesting (Phase 5)
 
 Tile interaction currently only covers walking, picking up, and dropping items.

@@ -81,6 +81,7 @@ Used by production skills and the [[Requirements/Settlement#Production Queue|pro
 | TLS-6 | Natural resources (trees, rocks, ore deposits) cannot be picked up by hand and require the appropriate tool to harvest   | High     |
 | TLS-7 | Chopping a tree or mining a rock removes the obstacle and converts the tile into an empty walkable tile                  | High     |
 | TLS-8 | Resources collected from tools automatically enter the player's inventory, with excess dropping onto the player's tile (see `GRD-4`) | High |
+| TLS-9 | Natural resources require 3 turns of harvesting to collect                                                                | High     |
 
 # Equipment
 

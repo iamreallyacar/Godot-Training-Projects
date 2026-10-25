@@ -33,17 +33,21 @@ const DEFAULT_MAX_POPULATION: int = 10
 # Scenes used to build entities at runtime
 const CHARACTER_SCENE: PackedScene = preload("res://scenes/characters/character.tscn")
 const GROUND_ITEM_SCENE: PackedScene = preload("res://scenes/items/ground_item.tscn")
+const NATURAL_RESOURCE_SCENE: PackedScene = preload("res://scenes/entities/natural_resource.tscn")
 
 # The scene to build for each kind of entity. A new kind of entity adds its script's KIND here
 const ENTITY_SCENES: Dictionary[String, PackedScene] = {
 	Character.KIND: CHARACTER_SCENE,
 	GroundItem.KIND: GROUND_ITEM_SCENE,
+	NaturalResource.KIND: NATURAL_RESOURCE_SCENE,
 }
 
 # Every entity in the world
 var entities: Dictionary[int, Entity] = {}
 # Player characters in the world, by slot
 var players: Dictionary[int, Character] = {}
+# Natural resources in the world, by entity id (TLS-6)
+var natural_resources: Dictionary[int, NaturalResource] = {}
 # ID for new entities
 var next_entity_id: int = 1
 
@@ -148,7 +152,7 @@ func spawn_entity(data: Dictionary, entity_id: int = -1) -> Entity:
 	var character := entity as Character
 	if character:
 		# Send inventory and equipment changes to the player who owns it
-		if multiplayer.is_server():
+		if multiplayer and multiplayer.is_server():
 			character.inventory.changed.connect(_on_character_inventory_changed.bind(character))
 			character.equipment.changed.connect(_on_character_equipment_changed.bind(character))
 			# Send HP changes to the players on this map
@@ -162,7 +166,7 @@ func spawn_entity(data: Dictionary, entity_id: int = -1) -> Entity:
 			population_changed.emit(get_current_population(), max_population)
 
 	# Tell the players on this map to create the same entity
-	if multiplayer.is_server():
+	if multiplayer and multiplayer.is_server():
 		_send_to_map_peers(_client_spawn_entity, [entity.save(), entity.entity_id])
 	return entity
 
@@ -180,6 +184,7 @@ func despawn_entity(entity_id: int) -> void:
 
 	# Forget it everywhere before freeing it, so nothing holds a broken reference
 	entities.erase(entity_id)
+	natural_resources.erase(entity_id)
 	var character := entity as Character
 	var was_resident: bool = false
 	if character:
@@ -196,7 +201,7 @@ func despawn_entity(entity_id: int) -> void:
 	entity.queue_free()
 
 	# Tell the players on this map to remove it too
-	if multiplayer.is_server():
+	if multiplayer and multiplayer.is_server():
 		_send_to_map_peers(_client_despawn_entity, [entity_id])
 
 
@@ -251,6 +256,32 @@ func _register_entity(entity: Entity) -> void:
 	if character and character.is_player:
 		players[character.slot] = character
 
+	# Natural resources are kept by entity id (TLS-6)
+	var resource := entity as NaturalResource
+	if resource:
+		natural_resources[resource.entity_id] = resource
+
+
+# Returns the natural resource with this ID, or null if it isn't on this map
+func get_natural_resource(entity_id: int) -> NaturalResource:
+	return natural_resources.get(entity_id)
+
+
+# Returns the natural resource occupying a specific tile, or null
+func get_natural_resource_at(tile: Vector2i) -> NaturalResource:
+	for resource: NaturalResource in natural_resources.values():
+		if resource.grid_pos == tile:
+			return resource
+	return null
+
+
+# Returns every natural resource in the world (TLS-6)
+func get_natural_resources() -> Array[NaturalResource]:
+	var list: Array[NaturalResource] = []
+	for resource: NaturalResource in natural_resources.values():
+		list.append(resource)
+	return list
+
 
 # Returns every character in the world, in spawn order
 func get_characters() -> Array[Character]:
@@ -276,17 +307,24 @@ func get_characters_at(tile: Vector2i) -> Array[Character]:
 
 
 # Returns the path from the actor towards the destination, ending as close as it can get.
-# Characters the actor can't share a tile with are in the way
+# Characters the actor can't share a tile with and natural resources are in the way
 func find_path(actor: Character, destination: Vector2i) -> Array[Vector2i]:
 	var blocked_tiles: Array[Vector2i] = []
 	for other in get_characters():
 		if other != actor and not actor.can_share_tile_with(other):
 			blocked_tiles.append(other.grid_pos)
+	# Natural resources block movement across tiles (TLS-6, TLS-7)
+	for resource in get_natural_resources():
+		blocked_tiles.append(resource.grid_pos)
 	return pathfinder.find_path(actor.grid_pos, destination, blocked_tiles)
 
 
-# Checks if a tile is blocked by any character that actor cannot share a tile with
+# Checks if a tile is blocked by any character that actor cannot share a tile with, or a natural resource
 func is_tile_blocked_for(actor: Character, tile: Vector2i) -> bool:
+	# Natural resources are impassable obstacle entities (TLS-6, TLS-7)
+	if get_natural_resource_at(tile) != null:
+		return true
+
 	for other in get_characters():
 		if other != actor and other.grid_pos == tile and not actor.can_share_tile_with(other):
 			return true
@@ -611,6 +649,8 @@ func load_data(data: Dictionary) -> void:
 # Host: calls a client RPC on every other computer whose player is on this map.
 # Takes the method itself rather than its name, so a typo is caught by the editor
 func _send_to_map_peers(method: Callable, args: Array) -> void:
+	if not (is_inside_tree() and multiplayer):
+		return
 	for slot in players:
 		var peer_id: int = Network.get_peer_id(slot)
 		if peer_id != 0 and peer_id != multiplayer.get_unique_id():

@@ -63,6 +63,25 @@ func test_spent_characters_are_not_ready() -> void:
 
 	# Nobody is ready
 	assert_array(_manager.get_ready_characters(_never_idle)).is_empty()
+	assert_bool(_manager.has_ready_characters(_never_idle)).is_false()
+
+
+# Checks whether any non-idle character has enough energy to act
+func test_has_ready_characters() -> void:
+	var player: Character = TestHelpers.make_character(100, 1)
+	var npc: Character = TestHelpers.make_character(100, 0, 1)
+	_register([player, npc])
+
+	# Both characters are ready
+	assert_bool(_manager.has_ready_characters(_never_idle)).is_true()
+
+	# Idle characters are ignored
+	player.consume_energy()
+	assert_bool(_manager.has_ready_characters(func(c: Character) -> bool: return not c.is_player)).is_false()
+
+	# When all ready characters spend energy, none remain ready
+	npc.consume_energy()
+	assert_bool(_manager.has_ready_characters(_never_idle)).is_false()
 
 
 # The ticks until the next character is ready come from the fastest one

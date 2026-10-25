@@ -139,6 +139,13 @@ How Acc, Eva and Res apply to attacks is in [[Requirements/Combat#Hit Rules]].
 | ------ | ---------------------------------------------- | -------- |
 | STA-14 | Five elements: Fire, Water, Earth, Metal, Wood | Medium   |
 
+### General Stats
+
+| ID     | Requirements  | Priority |
+| ------ | ------------- | -------- |
+| STA-15 | Luk: luck     | Medium   |
+| STA-16 | Cha: charisma | Medium   |
+
 ## Traits
 
 | ID    | Requirements                        | Priority |

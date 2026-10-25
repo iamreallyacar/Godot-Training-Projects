@@ -36,6 +36,15 @@ func unregister_character(character: Character) -> void:
 # Readiness
 # ==============================================================================
 
+# Returns true if at least one non-idle character has enough energy to act
+func has_ready_characters(is_idle: Callable) -> bool:
+	# Check whether any character can act without waiting for more energy
+	for character in characters:
+		if character.can_act() and not is_idle.call(character):
+			return true
+	return false
+
+
 # Returns the characters ready to act, in the order they act (TR-11). Characters for which is_idle returns true
 # (players with no action) are left out, so their full energy never blocks anyone else (TR-12)
 func get_ready_characters(is_idle: Callable) -> Array[Character]:

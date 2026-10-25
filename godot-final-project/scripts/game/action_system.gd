@@ -117,7 +117,7 @@ func _host_receive_action(action_data: Dictionary) -> void:
 # Turn Cycle
 # ==============================================================================
 
-# Starts and maintains the single synchronized turn cycle: runs steps until one says stop, pausing after each turn
+# Starts and maintains the single synchronized turn cycle: runs steps until one says stop, pausing after each turn batch
 func _start_turn_cycle() -> void:
 	# If a turn cycle is already running, exit immediately
 	if is_processing_turn:
@@ -134,8 +134,13 @@ func _start_turn_cycle() -> void:
 			break
 		world_changed.emit()
 
-		# Pause after each turn so it can be followed by eye (TR-10)
+		# Pause once all characters ready on this tick have acted (TR-10)
 		if step == Step.ACT:
+			# If another character is still ready on this tick, let them act immediately
+			if turn_manager.has_ready_characters(_is_idle):
+				continue
+
+			# All characters ready on this tick have acted; pause once so their animations finish together
 			step_timer.start()
 			await step_timer.timeout
 			# The world was rebuilt during the pause, so this cycle belongs to a world that's gone

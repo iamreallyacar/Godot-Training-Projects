@@ -2,10 +2,25 @@
 
 ## Current Tasks
 
-1. Building and tools (Phase 5):
-	- Building parts: Walls (`BLP-1`) and Doors (`BLP-2`)
-	- Construction on maps and claimed land (`BLD-1`, `BLD-2`)
-	- Tools: Axes for trees (`TLS-1`) and Pickaxes for rocks (`TLS-2`)
+1. Tools, Tool Belt, and Natural Resource Harvesting (Phase 5 - Step 1):
+	- Tool items & properties: Axes (`TLS-1`), Pickaxes (`TLS-2`), infinite durability (`TLS-5`), holding tools in hand without occupying weapon slots (`TLS-4`)
+	- Natural resource obstacles: Harvestable Trees and Rocks occupying tiles (`TLS-6`, `TLS-7`)
+	- Tool Belt UI: 10-slot bar (`GSC-3`), assigning tools with left-click (`GSC-36`), right-click toggles holding/holstering (`GSC-37`, `GSC-38`, `GSC-39`), right-clicking in inventory directly holds tool (`GSC-40`)
+	- Harvesting mechanics: Left-clicking resource from afar pathfinds adjacent; adjacent left-clicking harvests over 3 turns (`MOV-16`, `TLS-9`), converts tile to walkable (`TLS-7`), and deposits drops into inventory or tile if full (`TLS-8`)
+
+2. Edge-Based Boundary Structures, Movement, and Doors (Phase 5 - Step 2):
+	- Edge data structure on maps representing boundary edges between adjacent tiles (`BLP-4`, `BLP-5`)
+	- Pathfinder update to support edge-based directional barriers between adjacent tiles (`BLP-1`, `BLP-5`, `BLP-6`)
+	- Front-facing (48x54 px) and side-facing (6x96 px) wall and door layout dimensions (`BLP-8`, `BLP-9`)
+	- Doors with automatic opening visuals when occupied/adjacent and pass-through without turn penalty (`BLP-2`, `BLP-7`)
+
+3. Carried Furniture and Construction Interactions (Phase 5 - Step 3):
+	- Grabbing building parts/furniture from inventory as carried furniture displayed above character head (`BLD-5`, `GSC-31`)
+	- Placement silhouette preview hovering over tile boundary edges (`BLD-6`), middle-click rotates horizontal/vertical (`BLD-7`)
+	- Right-clicking map pathfinds and places structure (`BLD-8`), left-click moves without placing (`BLD-9`), left-clicking player character cancels placement (`BLD-10`)
+	- Construction permissions on maps and claimed land (`BLD-1`, `BLD-2`, `BLD-3`, `BLD-4`)
+	- Placed structure retrieval: empty hands right-click picks up structure (`BLD-11`); active pickaxe right-click mines and returns item whole (`BLD-12`)
+	- Unclaimed map weekly reset structure wipe (`WKC-6`)
 
 ## Long Term Plan
 

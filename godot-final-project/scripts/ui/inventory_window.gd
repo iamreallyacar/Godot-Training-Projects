@@ -231,6 +231,7 @@ func _build_slots(slot_count: int) -> void:
 		var slot_button: InventorySlot = SLOT_SCENE.instantiate()
 		slot_button.toggle_mode = false
 		slot_button.pressed.connect(func() -> void: _on_inventory_slot_clicked(slot_button.get_index()))
+		slot_button.right_clicked.connect(func() -> void: _on_inventory_slot_right_clicked(slot_button.get_index()))
 		slot_grid.add_child(slot_button)
 
 
@@ -335,6 +336,13 @@ func _clear_held_item() -> void:
 	_update_slot_interactivity()
 
 
+# Clears and returns the held item on the cursor (for tool belt assignment, GSC-36)
+func take_held_item() -> Dictionary:
+	var result: Dictionary = {"item": _held_item_id, "count": _held_count}
+	_clear_held_item()
+	return result
+
+
 # Returns held items back into inventory; drops any remainder on tile (GSC-23)
 func _return_held_item_to_inventory() -> void:
 	if not has_held_item():
@@ -421,6 +429,25 @@ func _on_inventory_slot_clicked(index: int) -> void:
 	_update_held_item_display()
 	_update_drop_buttons()
 	_update_slot_interactivity()
+
+
+# Handles right-clicking an inventory slot: directly holds or holsters a tool (GSC-40)
+func _on_inventory_slot_right_clicked(index: int) -> void:
+	if not inventory or not character or index < 0 or index >= inventory.get_capacity():
+		return
+
+	# Retrieve item from the right-clicked inventory slot
+	var item_id: String = inventory.get_slot_item(index)
+	if item_id.is_empty():
+		return
+
+	# If the item is a tool, hold it directly in hand or holster if active (GSC-40)
+	var item: ItemResource = GameData.get_item(item_id)
+	if item and item.is_tool():
+		if character.get_active_tool_id() == item_id:
+			character.holster_tool()
+		else:
+			character.hold_tool(item_id)
 
 
 # Handles clicking on an equipment slot cell: picks up or equips/swaps (GSC-22)

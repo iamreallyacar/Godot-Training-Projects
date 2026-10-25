@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ItemResource" format=3 uid="uid://cme4pick002b"]
+
+[ext_resource type="Script" uid="uid://cmhvo3jovqrut" path="res://resources/item_resource.gd" id="1_item"]
+[ext_resource type="Texture2D" path="res://assets/pickaxe.png" id="2_pickaxe"]
+
+[resource]
+script = ExtResource("1_item")
+id = "pickaxe"
+display_name = "Pickaxe"
+icon = ExtResource("2_pickaxe")
+max_stack = 1
+equipment_type = 0
+tool_type = "pickaxe"
+metadata/_custom_type_script = "uid://cmhvo3jovqrut"

@@ -14,6 +14,7 @@ Purpose: To ensure that requirements have thorough coverage over the scope of th
 	- Combat Stats
 	- Survival Stats
 	- Element Affinity
+	- General Stats
 	- Social
 	- Progression Flow
 	- Trait Points
@@ -35,6 +36,7 @@ Purpose: To ensure that requirements have thorough coverage over the scope of th
 	- Combat Stats
 	- Survival Stats
 	- Element Affinity
+	- General Stats
 	- Traits
 	- Progression
 - Combat

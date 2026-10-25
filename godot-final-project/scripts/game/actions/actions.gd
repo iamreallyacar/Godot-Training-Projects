@@ -10,6 +10,7 @@ static var types: Dictionary[String, GDScript] = {
 	WaitAction.TYPE: WaitAction,
 	EnterAction.TYPE: EnterAction,
 	AttackAction.TYPE: AttackAction,
+	HarvestAction.TYPE: HarvestAction,
 }
 
 

@@ -97,6 +97,10 @@ static func get_starting_entities(map_id: String, danger_rating: int = 0) -> Arr
 	if map_id == Maps.HOME_MAP_ID:
 		return HOME_STARTING_ENTITIES
 
+	# World map does not spawn wild enemies or NPCs (WLM-28)
+	if map_id == Maps.WORLD_MAP_ID:
+		return []
+
 	# Settlements do not spawn wild enemies
 	if Maps.is_settlement(map_id):
 		return []

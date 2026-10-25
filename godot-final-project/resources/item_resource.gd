@@ -28,6 +28,8 @@ enum EquipmentType {
 @export var weapon_type: String = ""
 # Stat bonuses granted to the wearer when this item is equipped (e.g. atk, def)
 @export var stat_modifiers: Dictionary = {}
+# Tool type for gathering and harvesting (e.g. "axe", "pickaxe", "shovel", TLS-1, TLS-2, TLS-3)
+@export var tool_type: String = ""
 
 
 # Returns the item's icon, or MISSING_ICON if it has none yet
@@ -73,6 +75,30 @@ func is_armor() -> bool:
 		or equipment_type == EquipmentType.BODY \
 		or equipment_type == EquipmentType.LEGS \
 		or equipment_type == EquipmentType.FEET
+
+
+# Returns true if this item is a gathering tool (TLS-4)
+func is_tool() -> bool:
+	# Checks if this item has a defined tool type
+	return not tool_type.is_empty()
+
+
+# Returns true if this item is an axe (TLS-1)
+func is_axe() -> bool:
+	# Matches axe tool type
+	return tool_type == "axe"
+
+
+# Returns true if this item is a pickaxe (TLS-2)
+func is_pickaxe() -> bool:
+	# Matches pickaxe tool type
+	return tool_type == "pickaxe"
+
+
+# Returns true if this item is a shovel (TLS-3)
+func is_shovel() -> bool:
+	# Matches shovel tool type
+	return tool_type == "shovel"
 
 
 # Returns the weapon subtype for skill progression (SKL-11, SKL-12, SKL-13)
@@ -144,6 +170,10 @@ func get_tooltip_text() -> String:
 		var type_name: String = get_equipment_type_name()
 		if not type_name.is_empty():
 			lines.append("Type: %s" % type_name)
+
+	# Add tool type line if tool
+	if is_tool():
+		lines.append("Type: Tool (%s)" % tool_type.capitalize())
 
 	# Add stat bonus lines
 	for stat_key: String in stat_modifiers:

@@ -9,6 +9,10 @@ signal team_changed(team: Team)
 signal reputation_changed(new_reputation: int)
 # Emitted whenever the character's resident status changes (AFL-2)
 signal resident_status_changed(new_status: String)
+# Emitted whenever the tool belt slot assignments change (GSC-36)
+signal tool_belt_changed
+# Emitted whenever the active held tool changes (GSC-37, GSC-38, GSC-40)
+signal active_tool_changed(new_tool_id: String)
 
 enum Team {
 	PLAYER = 1,
@@ -29,6 +33,9 @@ const TOWN_QUEST_REPUTATION_REWARD: int = 10
 const RESIDENT_STATUS_NONE: String = "none"
 const RESIDENT_STATUS_RESIDENT: String = "resident"
 const RESIDENT_STATUS_LIVESTOCK: String = "livestock"
+
+# Number of dedicated tool belt slots (GSC-3)
+const TOOL_BELT_SLOT_COUNT: int = 10
 
 # The kind characters are saved and sent as
 const KIND: String = "character"
@@ -77,6 +84,10 @@ var inventory: Inventory = Inventory.new()
 var equipment: Equipment = Equipment.new()
 # Progression and skill tracking shared by players and NPCs (CHR-5)
 var progression: Progression = Progression.new()
+# Dedicated tool belt slots storing assigned tool item ids (GSC-3)
+var tool_belt: Array[String] = []
+# Currently active tool held in hand, or empty if hands are empty (TLS-4)
+var active_tool_id: String = ""
 
 # The edge of a map this character enters on next: the side it came from on the world map,
 # or the edge it left by. Zero means the centre
@@ -97,6 +108,10 @@ var controller: CharacterController
 func _init() -> void:
 	equipment.changed.connect(recalculate_stats)
 	progression.attribute_leveled_up.connect(_on_attribute_leveled_up)
+
+	# Initialize empty tool belt slots (GSC-3)
+	for _i in TOOL_BELT_SLOT_COUNT:
+		tool_belt.append("")
 
 
 # Recalculates stats when an attribute levels up (PRG-15)
@@ -428,6 +443,74 @@ func is_livestock() -> bool:
 
 
 # ==============================================================================
+# Tool Belt & Held Tool (TLS-4, GSC-3, GSC-36 - GSC-40)
+# ==============================================================================
+
+# Assigns a tool item to a specific Tool Belt slot (GSC-36)
+func set_tool_belt_slot(slot_index: int, item_id: String) -> void:
+	if slot_index < 0 or slot_index >= TOOL_BELT_SLOT_COUNT:
+		return
+
+	# Only tools or empty strings can be assigned to Tool Belt slots (GSC-3)
+	if not item_id.is_empty():
+		var item := GameData.get_item(item_id)
+		if item == null or not item.is_tool():
+			return
+
+	tool_belt[slot_index] = item_id
+	tool_belt_changed.emit()
+
+
+# Returns the tool item ID assigned to a Tool Belt slot
+func get_tool_belt_slot(slot_index: int) -> String:
+	if slot_index < 0 or slot_index >= tool_belt.size():
+		return ""
+	return tool_belt[slot_index]
+
+
+# Returns a copy of all Tool Belt slot assignments
+func get_tool_belt_slots() -> Array[String]:
+	return tool_belt.duplicate()
+
+
+# Holds a tool in hand from the Tool Belt or inventory (TLS-4, GSC-37, GSC-40)
+func hold_tool(tool_id: String) -> void:
+	# Ignore if already holding this tool
+	if tool_id == active_tool_id:
+		return
+
+	active_tool_id = tool_id
+	active_tool_changed.emit(active_tool_id)
+
+
+# Holsters the active tool, returning to empty hands (GSC-38)
+func holster_tool() -> void:
+	# Ignore if hands are already empty
+	if active_tool_id.is_empty():
+		return
+
+	active_tool_id = ""
+	active_tool_changed.emit(active_tool_id)
+
+
+# Returns true if currently holding an active tool in hand (TLS-4)
+func is_holding_tool() -> bool:
+	return not active_tool_id.is_empty()
+
+
+# Returns the active tool item resource currently held in hand, or null if none
+func get_active_tool() -> ItemResource:
+	if active_tool_id.is_empty():
+		return null
+	return GameData.get_item(active_tool_id)
+
+
+# Returns the ID of the active tool currently held in hand
+func get_active_tool_id() -> String:
+	return active_tool_id
+
+
+# ==============================================================================
 # Save & Load
 # ==============================================================================
 
@@ -460,6 +543,8 @@ func save() -> Dictionary:
 		"progression": progression.save(),
 		"reputation": reputation,
 		"resident_status": resident_status,
+		"tool_belt": tool_belt.duplicate(),
+		"active_tool_id": active_tool_id,
 	})
 	return data
 
@@ -520,3 +605,11 @@ func load_data(data: Dictionary) -> void:
 	else:
 		push_warning("[Save] Character: unknown resident status %s, using none" % loaded_resident_status)
 		resident_status = RESIDENT_STATUS_NONE
+
+	# Tool belt and active held tool (TLS-4, GSC-3)
+	var loaded_belt: Array = SaveReader.read_array(data, "tool_belt", "Character")
+	tool_belt.clear()
+	for i in TOOL_BELT_SLOT_COUNT:
+		var tool_item: String = loaded_belt[i] if i < loaded_belt.size() and loaded_belt[i] is String else ""
+		tool_belt.append(tool_item)
+	active_tool_id = SaveReader.read_string(data, "active_tool_id", "", "Character")

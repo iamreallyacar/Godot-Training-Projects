@@ -17,6 +17,7 @@ const PLAYER_CONTROLLER_SCENE: PackedScene = preload("res://scenes/characters/co
 @onready var health_bar: HealthBar = $HealthBar
 @onready var info_hub: InfoHub = $InfoHub
 @onready var message_log: MessageLog = $MessageLog
+@onready var tool_belt: ToolBelt = get_node_or_null("ToolBelt")
 
 # ==============================================================================
 # Lifecycle & Initialization
@@ -74,6 +75,11 @@ func _add_local_player_controls(character: Character) -> void:
 
 	# The inventory window shows this character's inventory and equipment
 	inventory_window.set_character(character)
+
+	# The tool belt shows this character's tool belt slots and active tool (GSC-3)
+	if tool_belt:
+		tool_belt.inventory_window = inventory_window
+		tool_belt.set_character(character)
 
 	# The health bar shows this character's HP
 	health_bar.set_character(character)

@@ -18,7 +18,7 @@ The code and tests cite these ids. `TurnLog.check` reports a broken rule as `Rul
 - `TR-7` Once no player needs time, it stops straight away, but NPCs who are already ready still take their turns first (`TRN-8`)
 - `TR-8` Before any time passes, player actions that can't make progress are cancelled (`CLK-4`)
 - `TR-9` Only one turn cycle runs at a time. Loading a save or returning to title stops it
-- `TR-10` Each step lets one character act, followed by a 0.1s pause if someone acted (`TRN-5`)
+- `TR-10` Ready characters act sequentially in logic; a 0.1s pause occurs once all ready characters on the current tick have acted, allowing concurrent animation (`TRN-5`)
 
 ## Who Acts
 

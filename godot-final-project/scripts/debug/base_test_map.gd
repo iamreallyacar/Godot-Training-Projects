@@ -40,6 +40,7 @@ const TITLE_SCREEN_PATH: String = "res://scenes/ui/title_screen.tscn"
 @onready var health_bar: HealthBar = $HealthBar
 @onready var info_hub: InfoHub = $InfoHub
 @onready var message_log: MessageLog = $MessageLog
+@onready var tool_belt: ToolBelt = get_node_or_null("ToolBelt")
 
 @onready var test_title_label: Label = %TestTitleLabel
 @onready var test_description_label: Label = %TestDescriptionLabel
@@ -180,6 +181,9 @@ func _add_local_player_controls(character: Character) -> void:
 
 	# Connect HUD panels to the player
 	inventory_window.set_character(character)
+	if tool_belt:
+		tool_belt.inventory_window = inventory_window
+		tool_belt.set_character(character)
 	health_bar.set_character(character)
 	info_hub.set_world(world, maps)
 	info_hub.player = character

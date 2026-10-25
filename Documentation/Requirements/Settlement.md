@@ -58,8 +58,8 @@ Building parts are in [[Requirements/Objects#Building Parts]].
 | BLD-9 | Left-clicking the map while carrying furniture moves the character to that tile without placing or canceling the carried furniture | Medium |
 | BLD-10 | Left-clicking the player character while carrying furniture cancels placement and returns the item to inventory | Medium |
 | BLD-11 | Placed furniture, walls, and doors can be picked up by hand with right-click when hands are empty, returning them to carried furniture | High |
-| BLD-12 | Placed furniture, walls, and doors can be dismantled by right-clicking with an active tool                   | High     |
-| BLD-13 | Dismantling placed furniture, walls, or doors with a tool refunds 50% of the crafting materials (see `BLD-12`) | Medium |
+| BLD-12 | Placed furniture, walls, and doors can be mined with an active pickaxe, returning the item whole to the player's inventory | High |
+| BLD-13 | Dismantling placed furniture, walls, or doors into component materials requires a hammer (see [[Ideas#Dismantling Table]]) | Low |
 
 # Ladders
 

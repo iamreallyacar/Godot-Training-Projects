@@ -302,4 +302,18 @@ func test_weekly_reset_regenerates_wild_map_enemies() -> void:
 	assert_int(regenerated_world.entities.size()).is_equal(initial_entities_count)
 
 
+# NPCs and wild enemies do not spawn on the world map (WLM-28)
+func test_world_map_has_no_starting_npcs() -> void:
+	# MapGenerator returns an empty entity array for the world map
+	var starting_entities: Array[Dictionary] = MapGenerator.get_starting_entities(Maps.WORLD_MAP_ID, 5)
+	assert_bool(starting_entities.is_empty()).is_true()
+
+	# Loading the world map via Maps does not spawn any characters
+	var maps: Maps = auto_free(Maps.new())
+	add_child(maps)
+	var world_map: World = maps.load_map(Maps.WORLD_MAP_ID)
+	assert_bool(world_map.is_world_map).is_true()
+	assert_bool(world_map.get_characters().is_empty()).is_true()
+
+
 

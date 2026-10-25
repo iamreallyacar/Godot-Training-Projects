@@ -22,18 +22,26 @@ func _unhandled_input(event: InputEvent) -> void:
 	# Get the tile map location clicked, even if it's outside the map
 	var tile_coord: Vector2i = tile_map.local_to_map(tile_map.get_local_mouse_position())
 	var target: Character = _find_attackable_at(tile_coord)
+	var resource: NaturalResource = world.get_natural_resource_at(tile_coord)
 
 	# Right clicking an attackable character chases it and keeps attacking until it is defeated
 	if click.button_index == MOUSE_BUTTON_RIGHT:
 		if target:
 			action_requested.emit(AttackAction.new(target.entity_id, true))
+		# Right click on natural resources is reserved for future auto-harvesting
 		return
 
-	# Left clicking attacks, enters, picks up or moves, depending on the tile
+	# Left clicking attacks, enters, picks up, harvests or moves, depending on the tile
 	if click.button_index == MOUSE_BUTTON_LEFT:
 		# Left clicking an attackable character beside you hits it once; one further away is walked to like any other tile
 		if target and World.are_adjacent(character.grid_pos, target.grid_pos):
 			action_requested.emit(AttackAction.new(target.entity_id))
+		# Left clicking a natural resource with active tool pathfinds adjacent and harvests it (MOV-16)
+		elif resource and character.is_holding_tool():
+			action_requested.emit(HarvestAction.new(resource.entity_id))
+		# Left clicking a natural resource without matching tool warns the player if adjacent
+		elif resource and World.are_adjacent(character.grid_pos, resource.grid_pos):
+			world.log_message("[Player] Requires a %s to harvest" % resource.required_tool.capitalize())
 		# Your own tile enters its map on the world map, and picks up (or waits) anywhere else; any other tile is a move
 		elif tile_coord == character.grid_pos and world.is_world_map:
 			action_requested.emit(EnterAction.new())

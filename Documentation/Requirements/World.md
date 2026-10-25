@@ -6,7 +6,7 @@
 | TRN-2  | Characters with higher Speed act more often: energy gained per tick scales with Speed (see `STA-9`)                   | Implemented |
 | TRN-3  | When multiple characters reach full energy on the same tick, players act before NPCs                                  | Implemented |
 | TRN-4  | A player with no active action stays at full energy while other players act, and acts on the next step once given an action | Implemented |
-| TRN-5  | Each action step has a brief pause (0.1 seconds) to show animations and results                                       | Implemented |
+| TRN-5  | Each action tick has a brief pause (0.1 seconds) once ready characters act, allowing simultaneous animations and results | Implemented |
 | TRN-6  | Multi-character time sharing ensures each character gets their full turn quota per day based on Speed                 | Implemented |
 | TRN-7  | Newly created or loaded characters start with full energy (10,000 units) to act immediately                           | Implemented |
 | TRN-8  | NPCs that reach full energy during a player's step act before time stops                                              | Implemented |
@@ -127,6 +127,7 @@ Travel between maps happens on the world map (see [[Requirements/User Interface#
 | WLM-25 | Entering a map brings the player's active party inside, placed beside the player                                          | Medium      |
 | WLM-26 | World map tiles show their Danger rating (see `MAP-3`)                                                                    | Implemented |
 | WLM-27 | If the middle tile of an arrival edge is blocked, entering characters are placed on the closest walkable tile along that edge | Medium |
+| WLM-28 | NPCs do not spawn on the world map                                                                                        | Implemented |
 
 # Dungeons
 
