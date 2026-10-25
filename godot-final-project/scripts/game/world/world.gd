@@ -34,12 +34,14 @@ const DEFAULT_MAX_POPULATION: int = 10
 const CHARACTER_SCENE: PackedScene = preload("res://scenes/characters/character.tscn")
 const GROUND_ITEM_SCENE: PackedScene = preload("res://scenes/items/ground_item.tscn")
 const NATURAL_RESOURCE_SCENE: PackedScene = preload("res://scenes/entities/natural_resource.tscn")
+const BOUNDARY_STRUCTURE_SCENE: PackedScene = preload("res://scenes/entities/boundary_structure.tscn")
 
 # The scene to build for each kind of entity. A new kind of entity adds its script's KIND here
 const ENTITY_SCENES: Dictionary[String, PackedScene] = {
 	Character.KIND: CHARACTER_SCENE,
 	GroundItem.KIND: GROUND_ITEM_SCENE,
 	NaturalResource.KIND: NATURAL_RESOURCE_SCENE,
+	BoundaryStructure.KIND: BOUNDARY_STRUCTURE_SCENE,
 }
 
 # Every entity in the world
@@ -48,6 +50,10 @@ var entities: Dictionary[int, Entity] = {}
 var players: Dictionary[int, Character] = {}
 # Natural resources in the world, by entity id (TLS-6)
 var natural_resources: Dictionary[int, NaturalResource] = {}
+# Boundary structures in the world, by entity id (BLP-4, BLP-5)
+var boundary_structures: Dictionary[int, BoundaryStructure] = {}
+# Boundary structures indexed by canonical edge key (BLP-4)
+var boundary_structures_by_edge: Dictionary[String, BoundaryStructure] = {}
 # ID for new entities
 var next_entity_id: int = 1
 
@@ -112,6 +118,10 @@ func setup(new_map_id: String, scene_path: String, new_map_type: String, new_wor
 	elif not map_type.is_empty():
 		push_warning("[Save] Map %s: unknown map type %s, so it has no tiles" % [map_id, map_type])
 	pathfinder = Pathfinder.new(tile_map)
+	# Re-apply any existing boundary barriers (BLP-1, BLP-5)
+	for structure: BoundaryStructure in boundary_structures.values():
+		if structure.blocks_movement():
+			pathfinder.add_edge_barrier(structure.tile_a, structure.tile_b)
 
 	# Settlement initialization (CLM-1, HOM-1, SAT-1, SAT-2, SAT-3)
 	if new_map_id == Maps.HOME_MAP_ID or Maps.is_settlement(new_map_id):
@@ -185,6 +195,13 @@ func despawn_entity(entity_id: int) -> void:
 	# Forget it everywhere before freeing it, so nothing holds a broken reference
 	entities.erase(entity_id)
 	natural_resources.erase(entity_id)
+	if boundary_structures.has(entity_id):
+		var boundary_structure: BoundaryStructure = boundary_structures[entity_id]
+		var key: String = get_edge_key(boundary_structure.tile_a, boundary_structure.tile_b)
+		boundary_structures_by_edge.erase(key)
+		if boundary_structure.blocks_movement() and pathfinder:
+			pathfinder.remove_edge_barrier(boundary_structure.tile_a, boundary_structure.tile_b)
+		boundary_structures.erase(entity_id)
 	var character := entity as Character
 	var was_resident: bool = false
 	if character:
@@ -260,6 +277,60 @@ func _register_entity(entity: Entity) -> void:
 	var resource := entity as NaturalResource
 	if resource:
 		natural_resources[resource.entity_id] = resource
+
+	# Boundary structures are kept by entity id and by edge key (BLP-4, BLP-5)
+	var boundary_structure := entity as BoundaryStructure
+	if boundary_structure:
+		boundary_structures[boundary_structure.entity_id] = boundary_structure
+		var key: String = get_edge_key(boundary_structure.tile_a, boundary_structure.tile_b)
+		boundary_structures_by_edge[key] = boundary_structure
+		if boundary_structure.blocks_movement() and pathfinder:
+			pathfinder.add_edge_barrier(boundary_structure.tile_a, boundary_structure.tile_b)
+		boundary_structure.update_door_state(self)
+
+
+# Returns canonical edge key representing boundary between two adjacent tiles (BLP-4, BLP-5)
+static func get_edge_key(tile_a: Vector2i, tile_b: Vector2i) -> String:
+	return Pathfinder.get_edge_key(tile_a, tile_b)
+
+
+# Returns the boundary structure on the edge between two tiles, or null if none
+func get_boundary_structure_at(tile_a: Vector2i, tile_b: Vector2i) -> BoundaryStructure:
+	var key: String = get_edge_key(tile_a, tile_b)
+	return boundary_structures_by_edge.get(key, null)
+
+
+# Returns every boundary structure in the world
+func get_boundary_structures() -> Array[BoundaryStructure]:
+	var list: Array[BoundaryStructure] = []
+	for structure: BoundaryStructure in boundary_structures.values():
+		list.append(structure)
+	return list
+
+
+# Returns true if an edge barrier (such as a wall) blocks traversal between two adjacent tiles (BLP-1, BLP-5)
+func has_boundary_barrier(tile_a: Vector2i, tile_b: Vector2i) -> bool:
+	var structure: BoundaryStructure = get_boundary_structure_at(tile_a, tile_b)
+	if structure != null and structure.blocks_movement():
+		return true
+	return false
+
+
+# Returns true if a character currently occupies the given tile
+func has_character_at(tile: Vector2i) -> bool:
+	for character: Character in get_characters():
+		if character.grid_pos == tile:
+			return true
+	return false
+
+
+# Updates the open/closed state of doors adjacent to a tile (BLP-7)
+func _update_doors_near(tile: Vector2i) -> void:
+	for offset: Vector2i in Pathfinder.NEIGHBOUR_OFFSETS:
+		var neighbour: Vector2i = tile + offset
+		var structure: BoundaryStructure = get_boundary_structure_at(tile, neighbour)
+		if structure and structure.structure_type == BoundaryStructure.TYPE_DOOR:
+			structure.update_door_state(self)
 
 
 # Returns the natural resource with this ID, or null if it isn't on this map
@@ -339,6 +410,10 @@ func step_to(actor: Character, tile: Vector2i, duration: float = -1.0) -> void:
 	if is_world_map:
 		actor.entry_side = from_tile - actor.grid_pos
 	_send_to_map_peers(_client_move_character, [actor.entity_id, actor.grid_pos, duration])
+
+	# Update doors near the source and destination tiles (BLP-7)
+	_update_doors_near(from_tile)
+	_update_doors_near(tile)
 
 
 # Returns the side of the map the actor would step off by walking towards the destination, or zero if it wouldn't.

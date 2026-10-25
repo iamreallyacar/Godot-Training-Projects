@@ -124,7 +124,7 @@ These are the 10 open questions from the latest code review to be addressed next
 - *Does a shield gain exp on misses (`SKL-27`, `SKL-28`)?*
   - **Answered:** Settled in `combat.gd`. Only attacks that land grant shield exp; misses grant 0 exp.
 - *Is the world clock global or per-map (`CLK-5`)?*
-  - **Answered:** Settled in `Turn Rules.md` (`TR-5`, `TR-24`). All loaded maps share one unified global clock and turn order.
+  - **Answered:** Settled in `Requirements/Turn Rules.md` (`TR-5`, `TR-24`). All loaded maps share one unified global clock and turn order.
 - *Do maps persist within a week?*
   - **Answered:** Settled in `World.md` (`WLM-23`, `WKC-2`). Generated maps persist and reset completely on Sunday 00:00.
 - *Does danger scale with player level or reputation?*
@@ -134,7 +134,7 @@ These are the 10 open questions from the latest code review to be addressed next
 - *With only left-click, how do context interactions work?*
   - **Answered:** Settled in `Controls.md` (`MOV-1`, `MOV-14`). Controls support Left, Right, and Middle click (context menu), plus mouse hover tooltips (`MOV-13`).
 - *Can players interrupt auto-combat at any time?*
-  - **Answered:** Settled in `Turn Rules.md` (`TR-21`) and `Combat.md` (`ACB-3`, `ACB-4`). Clicking a new destination or enemy replaces the current action on the next turn.
+  - **Answered:** Settled in `Requirements/Turn Rules.md` (`TR-21`) and `Combat.md` (`ACB-3`, `ACB-4`). Clicking a new destination or enemy replaces the current action on the next turn.
 - *Can party members and residents switch roles?*
   - **Answered:** Confirmed by design rules in `NPC AI.md`. Residents can be reassigned between jobs and active party, or demoted to livestock.
 - *How are relationships tracked in multiplayer?*

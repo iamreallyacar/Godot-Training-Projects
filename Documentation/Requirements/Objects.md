@@ -57,17 +57,17 @@ Used by production skills and the [[Requirements/Settlement#Production Queue|pro
 
 # Building Parts
 
-| ID    | Requirements                                                                                                    | Priority |
-| ----- | --------------------------------------------------------------------------------------------------------------- | -------- |
-| BLP-1 | Walls block movement and vision across their tile boundary edge (see `BLP-4`)                                   | High     |
-| BLP-2 | Doors block vision and automatically open when walked through, allowing movement without costing an extra turn  | High     |
-| BLP-3 | Ladders connect map layers (see [[Requirements/Settlement#Ladders]])                                            | Medium   |
-| BLP-4 | Walls and doors are placed on the boundary edge between two adjacent tiles rather than occupying a full tile    | High     |
-| BLP-5 | Walls block movement and vision strictly across their shared tile edge, allowing movement along adjacent tiles  | High     |
-| BLP-6 | Wall corners join seamlessly with horizontal walls rendering over vertical walls, blocking passage through the corner | High |
-| BLP-7 | Doors display an open visual when a character occupies an adjacent tile, and display a closed visual when unoccupied | High |
-| BLP-8 | Front-facing wall and door sprites are 48 px wide and 54 px tall                                                | Medium   |
-| BLP-9 | Side-facing wall and door sprites are 6 px wide and 96 px tall                                                  | Medium   |
+| ID    | Requirements                                                                                                    | Priority    |
+| ----- | --------------------------------------------------------------------------------------------------------------- | ----------- |
+| BLP-1 | Walls block movement and vision across their tile boundary edge (see `BLP-4`)                                   | Implemented |
+| BLP-2 | Doors block vision and automatically open when walked through, allowing movement without costing an extra turn  | Implemented |
+| BLP-3 | Ladders connect map layers (see [[Requirements/Settlement#Ladders]])                                            | Medium      |
+| BLP-4 | Walls and doors are placed on the boundary edge between two adjacent tiles rather than occupying a full tile    | Implemented |
+| BLP-5 | Walls block movement and vision strictly across their shared tile edge, allowing movement along adjacent tiles  | Implemented |
+| BLP-6 | Wall corners join seamlessly with horizontal walls rendering over vertical walls, blocking passage through the corner | Implemented |
+| BLP-7 | Doors display an open visual when a character occupies an adjacent tile, and display a closed visual when unoccupied | Implemented |
+| BLP-8 | Front-facing wall and door sprites are 48 px wide and 54 px tall                                                | Implemented |
+| BLP-9 | Side-facing wall and door sprites are 6 px wide and 96 px tall                                                  | Implemented |
 
 # Tools
 

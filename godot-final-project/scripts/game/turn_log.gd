@@ -1,7 +1,7 @@
 extends RefCounted
 class_name TurnLog
 
-# Records every decision the turn cycle makes, and reports broken turn rules (see Documentation/Turn Rules.md).
+# Records every decision the turn cycle makes, and reports broken turn rules (see Documentation/Requirements/Turn Rules.md).
 # The last lines are always kept, even when printing is off, so a broken rule is reported with the turns that led to it
 
 # How many recent lines are kept for reports

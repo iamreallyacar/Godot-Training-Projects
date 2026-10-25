@@ -32,7 +32,7 @@ func is_valid(world: World, actor: Character) -> bool:
 	var target: Character = _get_target(world)
 	if actor.is_defeated() or not _is_valid_target(world, actor, target):
 		return false
-	return auto or _is_adjacent(actor, target) or _can_shoot(actor, target)
+	return auto or _is_adjacent(actor, target, world) or _can_shoot(actor, target)
 
 
 # An auto attack can go on while it can hit the target or take a step closer to it. Once it can't get any closer,
@@ -41,13 +41,13 @@ func can_progress(world: World, actor: Character) -> bool:
 	if not is_valid(world, actor):
 		return false
 	var target: Character = _get_target(world)
-	return _is_adjacent(actor, target) or _can_shoot(actor, target) or world.find_path(actor, target.grid_pos).size() >= 2
+	return _is_adjacent(actor, target, world) or _can_shoot(actor, target) or world.find_path(actor, target.grid_pos).size() >= 2
 
 
 # A hit takes one turn, and a chasing step takes a step's worth of turns (several on the world map)
 func get_step_cost(world: World, actor: Character) -> int:
 	var target: Character = _get_target(world)
-	if target == null or _is_adjacent(actor, target) or _can_shoot(actor, target):
+	if target == null or _is_adjacent(actor, target, world) or _can_shoot(actor, target):
 		return 1
 	return world.turns_per_step
 
@@ -57,7 +57,7 @@ func perform(world: World, actor: Character) -> bool:
 	var target: Character = _get_target(world)
 
 	# Next to the target: melee attack
-	if _is_adjacent(actor, target):
+	if _is_adjacent(actor, target, world):
 		return _execute_attack(world, actor, target, false)
 
 	# Farther than 1 tile away and within ranged weapon range: shoot ranged attack using ranged slot weapon (EQP-11)
@@ -122,9 +122,13 @@ func _is_valid_target(world: World, actor: Character, target: Character) -> bool
 	return target.team == Character.Team.NEUTRAL and actor.is_player_side()
 
 
-# Returns true if the two characters stand on neighbouring tiles (no diagonals, like movement)
-func _is_adjacent(a: Character, b: Character) -> bool:
-	return World.are_adjacent(a.grid_pos, b.grid_pos)
+# Returns true if the two characters stand on neighbouring tiles without a wall barrier between them (BLP-1)
+func _is_adjacent(a: Character, b: Character, world: World = null) -> bool:
+	if not World.are_adjacent(a.grid_pos, b.grid_pos):
+		return false
+	if world and world.has_boundary_barrier(a.grid_pos, b.grid_pos):
+		return false
+	return true
 
 
 # Returns true if the actor can shoot the target at range with a ranged weapon (EQP-11)

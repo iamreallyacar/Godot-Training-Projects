@@ -50,6 +50,7 @@ Purpose: To ensure that requirements have thorough coverage over the scope of th
 - Requirements
 - Save and Load
 - Settlement
+- Turn Rules
 - User Interface
 - World
 

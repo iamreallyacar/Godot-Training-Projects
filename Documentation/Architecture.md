@@ -1,6 +1,6 @@
 # Architecture
 
-How the code is organised, for adding features to `godot-final-project`. The turn system's rules are in `Turn Rules.md`.
+How the code is organised, for adding features to `godot-final-project`. The turn system's rules are in `Requirements/Turn Rules.md`.
 
 ## Where to Add Things
 

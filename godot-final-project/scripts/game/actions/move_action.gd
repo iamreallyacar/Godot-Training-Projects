@@ -32,7 +32,7 @@ func is_valid(world: World, actor: Character) -> bool:
 # Returns true if the actor can take another step: along its path, or along a new one
 func can_progress(world: World, actor: Character) -> bool:
 	# The current path is still usable
-	if not _path.is_empty() and not world.is_tile_blocked_for(actor, _path[0]):
+	if not _path.is_empty() and not world.is_tile_blocked_for(actor, _path[0]) and not world.has_boundary_barrier(actor.grid_pos, _path[0]):
 		return true
 
 	# Otherwise, check whether a new path could take at least one step
@@ -52,8 +52,8 @@ func perform(world: World, actor: Character) -> bool:
 		world.exit_by_edge(actor, exit_side)
 		return true
 
-	# Calculate a path if there is none yet, or if the next tile has become blocked
-	if _path.is_empty() or world.is_tile_blocked_for(actor, _path[0]):
+	# Calculate a path if there is none yet, or if the next tile or edge barrier has become blocked
+	if _path.is_empty() or world.is_tile_blocked_for(actor, _path[0]) or world.has_boundary_barrier(actor.grid_pos, _path[0]):
 		_path = world.find_path(actor, destination)
 		# The path starts with the tile the actor already stands on
 		if not _path.is_empty():

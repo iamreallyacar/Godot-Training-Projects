@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://dmw8bndstruct01"]
+
+[ext_resource type="Script" path="res://scripts/entities/boundary_structure.gd" id="1_bndstruct"]
+
+[node name="BoundaryStructure" type="Node2D" unique_id=91283741]
+script = ExtResource("1_bndstruct")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=91283742]

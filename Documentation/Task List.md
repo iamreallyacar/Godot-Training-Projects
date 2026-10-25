@@ -2,13 +2,7 @@
 
 ## Current Tasks
 
-1. Edge-Based Boundary Structures, Movement, and Doors (Phase 5 - Step 2):
-	- Edge data structure on maps representing boundary edges between adjacent tiles (`BLP-4`, `BLP-5`)
-	- Pathfinder update to support edge-based directional barriers between adjacent tiles (`BLP-1`, `BLP-5`, `BLP-6`)
-	- Front-facing (48x54 px) and side-facing (6x96 px) wall and door layout dimensions (`BLP-8`, `BLP-9`)
-	- Doors with automatic opening visuals when occupied/adjacent and pass-through without turn penalty (`BLP-2`, `BLP-7`)
-
-2. Carried Furniture and Construction Interactions (Phase 5 - Step 3):
+1. Carried Furniture and Construction Interactions (Phase 5 - Step 3):
 	- Grabbing building parts/furniture from inventory as carried furniture displayed above character head (`BLD-5`, `GSC-31`)
 	- Placement silhouette preview hovering over tile boundary edges (`BLD-6`), middle-click rotates horizontal/vertical (`BLD-7`)
 	- Right-clicking map pathfinds and places structure (`BLD-8`), left-click moves without placing (`BLD-9`), left-clicking player character cancels placement (`BLD-10`)
