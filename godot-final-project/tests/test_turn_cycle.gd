@@ -50,7 +50,7 @@ func test_ready_npcs_act_before_stopping() -> void:
 
 	# The NPC spends its turn, then the cycle stops
 	assert_int(_system.run_step()).is_equal(ActionSystem.Step.ACT)
-	assert_int(npc.current_energy).is_equal(0)
+	assert_int(npc.current_energy).is_equal(-Character.ENERGY_PER_TURN)
 	assert_int(_system.run_step()).is_equal(ActionSystem.Step.STOP)
 
 
@@ -62,8 +62,8 @@ func test_ready_player_acts_before_npc() -> void:
 
 	# Only the player spent energy
 	assert_int(_system.run_step()).is_equal(ActionSystem.Step.ACT)
-	assert_int(player.current_energy).is_equal(0)
-	assert_int(npc.current_energy).is_equal(Character.ENERGY_PER_TURN)
+	assert_int(player.current_energy).is_equal(-Character.ENERGY_PER_TURN)
+	assert_int(npc.current_energy).is_equal(0)
 
 
 # TR-6, TR-20: a long action passes time between its steps until it finishes, then the cycle stops
@@ -80,23 +80,23 @@ func test_long_action_runs_over_several_turns() -> void:
 		if step == ActionSystem.Step.STOP:
 			break
 
-	# Three steps with time passing between them, one turn each
+	# Three steps with time passing between and after them to pay off each turn's debt
 	var act: ActionSystem.Step = ActionSystem.Step.ACT
 	var pass_time: ActionSystem.Step = ActionSystem.Step.PASS_TIME
-	assert_array(steps).contains_exactly([act, pass_time, act, pass_time, act, ActionSystem.Step.STOP])
+	assert_array(steps).contains_exactly([act, pass_time, act, pass_time, act, pass_time, ActionSystem.Step.STOP])
 	assert_int(action.steps_done).is_equal(3)
-	assert_int(_system.turn_manager.ticks_passed).is_equal(200)
+	assert_int(_system.turn_manager.ticks_passed).is_equal(300)
 
 
 # TR-16, TR-6: a multi-turn step is paid up front, and time keeps passing until the debt is paid off
 func test_multi_turn_debt_is_paid_off_after_action() -> void:
 	var player: Character = _add_player(1)
-	_system.submit_action(1, ScriptedAction.new(25, 1))
+	_system.submit_action(1, ScriptedAction.new(5, 1))
 
-	# The whole 25-turn cost is spent at once and the action is done
+	# The whole 5-turn cost is spent at once and the action is done
 	assert_int(_system.run_step()).is_equal(ActionSystem.Step.ACT)
 	assert_bool(_system.pending_actions.has(1)).is_false()
-	assert_int(player.current_energy).is_equal(-24 * Character.ENERGY_PER_TURN)
+	assert_int(player.current_energy).is_equal(-5 * Character.ENERGY_PER_TURN)
 
 	# Time passes until the debt is gone, then the cycle stops
 	assert_int(_system.run_step()).is_equal(ActionSystem.Step.PASS_TIME)
@@ -122,7 +122,6 @@ func test_idle_player_does_not_block_others() -> void:
 # TR-8: an action that can't make progress is cancelled before any time passes, for free
 func test_stuck_action_is_cancelled_for_free() -> void:
 	var player: Character = _add_player(1)
-	player.consume_energy()
 	var action: ScriptedAction = ScriptedAction.new(1, 5)
 	_system.submit_action(1, action)
 	action.can_go = false
@@ -144,7 +143,7 @@ func test_tr17_action_doing_nothing_spends_no_energy() -> void:
 	# Action is cancelled without spending energy or passing time
 	assert_int(_system.run_step()).is_equal(ActionSystem.Step.STOP)
 	assert_bool(_system.pending_actions.has(1)).is_false()
-	assert_int(player.current_energy).is_equal(Character.ENERGY_PER_TURN)
+	assert_int(player.current_energy).is_equal(0)
 	assert_int(_system.turn_manager.ticks_passed).is_equal(0)
 
 
@@ -184,4 +183,21 @@ func test_npc_invalid_choice_becomes_wait() -> void:
 	# The NPC waits instead of its blocked action
 	assert_int(_system.run_step()).is_equal(ActionSystem.Step.ACT)
 	assert_int(blocked.steps_done).is_equal(0)
-	assert_int(npc.current_energy).is_equal(0)
+	assert_int(npc.current_energy).is_equal(-Character.ENERGY_PER_TURN)
+
+
+# Normal actions use base turn pacing
+func test_turn_pace_returns_base_pace_by_default() -> void:
+	_add_player(1)
+	var action: ScriptedAction = ScriptedAction.new()
+	_system.submit_action(1, action)
+
+	# Action pacing is base pace
+	assert_float(_system.get_turn_pace()).is_equal(ActionSystem.BASE_TURN_PACE)
+
+
+# Mean player speed scales actor step duration
+func test_mean_player_speed_scales_actor_duration() -> void:
+	var player: Character = _add_player(1)
+	assert_float(_system.get_mean_player_speed()).is_equal(100.0)
+	assert_float(_system.get_actor_step_duration(player)).is_equal(ActionSystem.BASE_TURN_PACE)

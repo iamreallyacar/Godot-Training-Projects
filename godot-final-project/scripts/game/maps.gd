@@ -33,8 +33,8 @@ const MAP_SCENES: Dictionary[String, String] = {
 # The scene generated maps are built on; World fills its tiles
 const GENERATED_MAP_SCENE: String = "res://scenes/maps/generated_map.tscn"
 
-# How many turns one step on the world map takes
-const WORLD_MAP_TURNS_PER_STEP: int = 25
+# How many turns one step on the world map takes (WLM-3 test)
+const WORLD_MAP_TURNS_PER_STEP: int = 5
 
 # Base world danger level when reputation is 0 (MAP-12)
 const BASE_DANGER_LEVEL: int = 1
@@ -454,7 +454,7 @@ func _on_world_enter_requested(character: Character, world_map: World) -> void:
 func _on_world_player_defeated(character: Character) -> void:
 	# They wake up rested: full HP, and able to act straight away (DTH-4)
 	character.set_hp(character.get_max_hp())
-	character.current_energy = Character.ENERGY_PER_TURN
+	character.current_energy = 0
 	character.entry_side = Vector2i.ZERO
 	var home: World = load_map(home_settlement_id)
 	move_player(character, home_settlement_id, home.get_entry_tile(Vector2i.ZERO))

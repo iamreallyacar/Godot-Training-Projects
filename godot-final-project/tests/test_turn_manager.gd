@@ -102,7 +102,7 @@ func test_ticks_until_energy_rounds_up() -> void:
 	character.consume_energy()
 
 	# 1000 / 3 rounds up, and the character can act after that many ticks
-	var ticks: int = _manager.ticks_until_energy(character, Character.ENERGY_PER_TURN)
+	var ticks: int = _manager.ticks_until_energy(character, 0)
 	assert_int(ticks).is_equal(334)
 	_manager.advance_ticks(ticks)
 	assert_bool(character.can_act()).is_true()
@@ -124,11 +124,11 @@ func test_advance_ticks_emits_every_tick() -> void:
 	var tick_count: Array[int] = [0]
 	_manager.tick_advanced.connect(func() -> void: tick_count[0] += 1)
 
-	# 40 ticks: 40 signals, 40 counted, 40 x 100 energy gained
+	# 40 ticks: 40 signals, 40 counted, 40 x 100 energy gained from -10000 debt
 	_manager.advance_ticks(40)
 	assert_int(tick_count[0]).is_equal(40)
 	assert_int(_manager.ticks_passed).is_equal(40)
-	assert_int(character.current_energy).is_equal(4000)
+	assert_int(character.current_energy).is_equal(-6000)
 
 
 # Unregistered characters no longer take turns

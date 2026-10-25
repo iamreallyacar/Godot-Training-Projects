@@ -144,4 +144,4 @@ These are the 10 open questions from the latest code review to be addressed next
 - *How do challenge duels initiate and conclude?*
   - **Answered:** Settled in `Relationships.md` (`DUL-4`–`DUL-8`). Left-click Adventurer to talk and challenge, opponent is temporary hostile on duel map, and reverts to friendly without affinity changes.
 - *What happens to master NPCs during enslavement?*
-  - **Answered:** Settled in `Relationships.md` (`COM-5`–`COM-19`) and `NPC AI.md` (`RCT-4`–`RCT-7`). Master forces party slot until Tier 5 Submission makes them a resident; freedom can be bought for 1,000,000 Moni.
+  - **Answered:** Settled in `Relationships.md` (`COM-5`–`COM-19`) and `NPC AI.md` (`RCT-4`–`RCT-6`). Master forces party slot until reaching Devoted (+4) Affinity makes them a resident; freedom can be bought for 1,000,000 Moni.

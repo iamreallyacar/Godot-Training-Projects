@@ -17,7 +17,13 @@ func test_check_returns_condition() -> void:
 	assert_bool(TurnLog.new().check(true, "TR-0", "fine")).is_true()
 
 
-# Energy is shown with a full turn as 100
+# Energy is shown with a full turn as 100, zero when ready, and negative during debt
 func test_energy_text() -> void:
-	assert_str(TurnLog.energy_text(Character.ENERGY_PER_TURN)).is_equal("100")
-	assert_str(TurnLog.energy_text(-24 * Character.ENERGY_PER_TURN)).is_equal("-2400")
+	# Ready energy displays as 0
+	assert_str(TurnLog.energy_text(0)).is_equal("0")
+
+	# Single-turn debt displays as -100
+	assert_str(TurnLog.energy_text(-Character.ENERGY_PER_TURN)).is_equal("-100")
+
+	# Five-turn world map step debt displays as -500
+	assert_str(TurnLog.energy_text(-5 * Character.ENERGY_PER_TURN)).is_equal("-500")

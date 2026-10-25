@@ -84,14 +84,14 @@ func ticks_until_next_ready(is_idle: Callable) -> int:
 	for character in characters:
 		if is_idle.call(character):
 			continue
-		var ticks: int = ticks_until_energy(character, Character.ENERGY_PER_TURN)
+		var ticks: int = ticks_until_energy(character, 0)
 		if ticks >= 0 and (fewest_ticks < 0 or ticks < fewest_ticks):
 			fewest_ticks = ticks
 	return fewest_ticks
 
 
-# Returns how many ticks until a character has at least the given energy, or -1 if it never will (Speed 0)
-func ticks_until_energy(character: Character, energy: int) -> int:
+# Returns how many ticks until a character has at least the given energy (default 0), or -1 if it never will (Speed 0)
+func ticks_until_energy(character: Character, energy: int = 0) -> int:
 	var missing: int = energy - character.current_energy
 	if missing <= 0:
 		return 0

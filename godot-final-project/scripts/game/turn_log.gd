@@ -40,7 +40,7 @@ func check(condition: bool, rule: String, message: String) -> bool:
 	return false
 
 
-# Returns energy as shown in log lines, where a full turn is 100, e.g. "100" or "-2400"
+# Returns energy debt as shown in log lines, where ready is 0 and 1 turn debt is -100, e.g. "0" or "-500"
 static func energy_text(energy: int) -> String:
 	return "%d" % roundi(energy / Character.SAVED_ENERGY_SCALE)
 

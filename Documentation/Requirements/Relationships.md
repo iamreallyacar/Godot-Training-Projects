@@ -88,17 +88,17 @@ Pets, slaves and master NPCs belong to the Friendly team (see `TEM-9`) and resid
 
 ## Player Slave, NPC Master
 
-Master party and resident progression is in `RCT-4` through `RCT-7`.
+Master party and resident progression is in `RCT-4` through `RCT-6`.
 
 | ID     | Requirements                                                                                                                                                | Priority |
 | ------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------- | -------- |
-| COM-5  | An NPC master automatically confiscates unequipped items from player inventory in exchange for Submission and Affinity gains based on item value (`ITM-5`)      | Low      |
+| COM-5  | An NPC master automatically confiscates unequipped items from player inventory in exchange for Affinity gains based on item value (see `INV-10`, `ITM-5`) | Low      |
 | COM-13 | An NPC master automatically equips better equipment found in the player's inventory, which the player cannot unequip                                        | Low      |
 | COM-14 | Confiscated equipment is chosen by superior stats, and replaced old gear is returned to the player's inventory                                              | Low      |
 | COM-15 | An NPC master confiscates unequipped food from the player's inventory when hungry based on food stats                                                       | Low      |
-| COM-16 | Daily Moni confiscation at midday scales by Submission tier: Tier 1 takes 500, Tier 2 takes 375, Tier 3 takes 250, Tier 4 takes 125, Tier 5 takes 0 | Low |
+| COM-16 | Daily Moni confiscation at midday scales down by Affinity tier: Neutral (0) or below takes 500, Friendly (+1) takes 375, Trusted (+2) takes 250, Loved (+3) takes 125, Devoted (+4) takes 0 | Low |
 | COM-18 | An NPC master uses Selfish AI in combat, fighting only when directly approached or targeting low-health enemies to take kill blows                         | Low      |
-| COM-19 | If an NPC master is knocked out in combat, the player loses 50 points of Submission (cannot drop below 0)                                                  | Low      |
+| COM-19 | If an NPC master is knocked out in combat, the NPC master loses 50 points of Affinity towards the player                                                     | Low      |
 | COM-6  | After the master becomes a resident, the player can pay a standard 1,000,000 Moni compensation sum to remove the master and end enslavement (`CUR-1`)        | Low      |
 | COM-17 | An unaffiliated former master returns to their home NPC town                                                                                                | Low      |
 

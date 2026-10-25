@@ -37,6 +37,9 @@ var turn_log: TurnLog = TurnLog.new()
 # Return to Title and a waiting cycle never resumes on a freed scene
 @onready var step_timer: Timer = $StepTimer
 
+# Base turn pacing in seconds
+const BASE_TURN_PACE: float = 0.20
+
 
 # Called when the node enters the scene tree for the first time
 func _ready() -> void:
@@ -54,9 +57,9 @@ func _ready() -> void:
 # Debug
 # ==============================================================================
 
-# Returns a character's energy, Speed and queued action as text for the debug view, e.g. "Energy 85 / 100, Speed 100\nAction: move"
+# Returns a character's energy debt, Speed and queued action as text for the debug view, e.g. "Debt 0 / 0, Speed 100\nAction: move"
 func get_debug_text(character: Character) -> String:
-	var text: String = "Energy %s / 100, Speed %d" % [TurnLog.energy_text(character.current_energy), character.get_energy_per_tick()]
+	var text: String = "Debt %s / 0, Speed %d" % [TurnLog.energy_text(character.current_energy), character.get_energy_per_tick()]
 
 	# Players keep their action between turns; NPCs choose theirs when their turn comes
 	if not character.is_player:
@@ -141,6 +144,7 @@ func _start_turn_cycle() -> void:
 				continue
 
 			# All characters ready on this tick have acted; pause once so their animations finish together
+			step_timer.wait_time = get_turn_pace()
 			step_timer.start()
 			await step_timer.timeout
 			# The world was rebuilt during the pause, so this cycle belongs to a world that's gone
@@ -149,6 +153,32 @@ func _start_turn_cycle() -> void:
 
 	# Release the lock once no one has anything left to do
 	is_processing_turn = false
+
+
+# Returns the turn pace duration to wait after ready characters act
+func get_turn_pace() -> float:
+	return BASE_TURN_PACE
+
+
+# Returns the average speed of all active players, or 100.0 if none
+func get_mean_player_speed() -> float:
+	var total_speed: float = 0.0
+	var player_count: int = 0
+	if maps:
+		for player: Character in maps.get_players().values():
+			if is_instance_valid(player) and not player.is_defeated():
+				total_speed += player.get_energy_per_tick()
+				player_count += 1
+	if player_count == 0:
+		return 100.0
+	return total_speed / player_count
+
+
+# Returns the step duration for an actor scaled by the mean player speed ratio
+func get_actor_step_duration(actor: Character) -> float:
+	var mean_speed: float = get_mean_player_speed()
+	var actor_speed: float = maxf(10.0, float(actor.get_energy_per_tick()))
+	return clampf(BASE_TURN_PACE * (mean_speed / actor_speed), 0.08, 0.60)
 
 
 # Decides what happens next and does it: a ready character acts, time passes, or the cycle stops.
@@ -290,12 +320,12 @@ func _perform_turn(action: Action, world: World, actor: Character) -> bool:
 # Rule Checks
 # ==============================================================================
 
-# TR-2: no character's energy is ever above a full turn
+# TR-2: no character's energy is ever above zero (deficit model)
 func _check_energy_limits() -> void:
 	if not OS.is_debug_build():
 		return
 	for character in turn_manager.characters:
-		turn_log.check(character.current_energy <= Character.ENERGY_PER_TURN, "TR-2",
+		turn_log.check(character.current_energy <= 0, "TR-2",
 			"%s has %s energy" % [TurnLog.describe(character), TurnLog.energy_text(character.current_energy)])
 
 

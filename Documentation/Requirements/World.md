@@ -6,9 +6,9 @@
 | TRN-2  | Characters with higher Speed act more often: energy gained per tick scales with Speed (see `STA-9`)                   | Implemented |
 | TRN-3  | When multiple characters reach full energy on the same tick, players act before NPCs                                  | Implemented |
 | TRN-4  | A player with no active action stays at full energy while other players act, and acts on the next step once given an action | Implemented |
-| TRN-5  | Each action tick has a brief pause (0.1 seconds) once ready characters act, allowing simultaneous animations and results | Implemented |
+| TRN-5  | Action ticks are paced at a simulation rate (0.2s base, governed by mean player speed) once ready characters act, allowing simultaneous animations and results | Implemented |
 | TRN-6  | Multi-character time sharing ensures each character gets their full turn quota per day based on Speed                 | Implemented |
-| TRN-7  | Newly created or loaded characters start with full energy (10,000 units) to act immediately                           | Implemented |
+| TRN-7  | Newly created or loaded characters start with zero debt (0 energy) to act immediately                           | Implemented |
 | TRN-8  | NPCs that reach full energy during a player's step act before time stops                                              | Implemented |
 | TRN-9  | When multiple players are ready, actions run in slot order (Slot 1, then 2, 3, 4)                                     | Implemented |
 | TRN-10 | When multiple NPCs are ready, actions run in fixed order by map and entity ID                                         | Implemented |
@@ -102,7 +102,7 @@ Travel between maps happens on the world map (see [[Requirements/User Interface#
 | ------ | ------------------------------------------------------------------------------------------------------------------------- | ----------- |
 | WLM-1  | The world map is a single fixed, hand-crafted map                                                                         | Implemented |
 | WLM-2  | Walking off the edge of a map puts the character on the world map at that map's coordinate (see `WMS-1`)                 | Implemented |
-| WLM-3  | Moving 1 tile on the world map costs 25 turns (see `TR-15`)                                                               | Implemented |
+| WLM-3  | Moving 1 tile on the world map costs 5 turns (see `TR-15`)                                                                | Implemented |
 | WLM-4  | Interacting with the current world map tile enters that map                                                               | Implemented |
 | WLM-5  | Moving to the world map places party members on tiles around the player                                                   | Medium      |
 | WLM-6  | Each player in multiplayer commands only their own party (see `CHR-7`)                                                    | Medium      |

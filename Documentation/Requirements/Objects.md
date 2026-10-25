@@ -22,7 +22,7 @@
 | INV-7  | Selecting Grab from the middle-click context menu makes the player character hold the item                     | High        |
 | INV-8  | Right-clicking a Friendly NPC while holding an item gives that item to the NPC as a gift or tribute (see `COM-5`) | High     |
 | INV-9  | Gifting or offering tribute to an NPC is capped at once per in-game day per NPC (see `RCT-5`)                  | Medium      |
-| INV-10 | Each 100 Moni of calculated item value from tribute or confiscation grants 1 point of Submission (`ITM-5`) | Medium |
+| INV-10 | Each 100 Moni of calculated item value from tribute or confiscation grants 1 point of Affinity (`ITM-5`) | Medium |
 
 # Ground Items
 

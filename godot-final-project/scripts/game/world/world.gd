@@ -332,13 +332,13 @@ func is_tile_blocked_for(actor: Character, tile: Vector2i) -> bool:
 
 
 # Moves the actor one step onto a neighbouring tile, on every computer
-func step_to(actor: Character, tile: Vector2i) -> void:
+func step_to(actor: Character, tile: Vector2i, duration: float = -1.0) -> void:
 	# On the world map, remember the side the actor came from, since it enters the next map on that edge
 	var from_tile: Vector2i = actor.grid_pos
-	actor.move_to_tile(tile)
+	actor.move_to_tile(tile, duration)
 	if is_world_map:
 		actor.entry_side = from_tile - actor.grid_pos
-	_send_to_map_peers(_client_move_character, [actor.entity_id, actor.grid_pos])
+	_send_to_map_peers(_client_move_character, [actor.entity_id, actor.grid_pos, duration])
 
 
 # Returns the side of the map the actor would step off by walking towards the destination, or zero if it wouldn't.
@@ -710,12 +710,12 @@ func _client_despawn_entity(entity_id: int) -> void:
 
 # Client: animates a character the host moved
 @rpc("authority", "call_remote", "reliable")
-func _client_move_character(entity_id: int, tile: Vector2i) -> void:
+func _client_move_character(entity_id: int, tile: Vector2i, duration: float = -1.0) -> void:
 	var character := _get_entity(entity_id) as Character
 	if character == null:
 		_report_desync(entity_id, "move")
 		return
-	character.move_to_tile(tile)
+	character.move_to_tile(tile, duration)
 
 
 # Client: shows a pile's new count after part of it was picked up

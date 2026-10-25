@@ -6,4 +6,4 @@
 [node name="TestTurnPacing" instance=ExtResource("1_base")]
 script = ExtResource("2_script")
 test_title = "Turn Pacing & Simultaneous Movement"
-test_description = "20 wandering NPCs. Move with left click to verify instantaneous 0.1s turn pacing with simultaneous animations."
+test_description = "20 wandering NPCs. Move with left click or hold WASD / Arrow keys (hold Shift for Turbo) to verify fluid continuous movement and simultaneous NPC animations."

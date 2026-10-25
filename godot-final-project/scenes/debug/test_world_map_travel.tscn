@@ -6,5 +6,5 @@
 [node name="TestWorldMapTravel" instance=ExtResource("1_base")]
 script = ExtResource("2_script")
 test_title = "World Map Travel"
-test_description = "Step 1 tile East to walk off the edge and enter the World Map. On the World Map, each step takes 25 turns. Press Enter on any tile to enter that biome."
+test_description = "Step 1 tile East to walk off the edge and enter the World Map. On the World Map, each step takes 5 turns. Press Enter on any tile to enter that biome."
 player_spawn_tile = Vector2i(48, 25)

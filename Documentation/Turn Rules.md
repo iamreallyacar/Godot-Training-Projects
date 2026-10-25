@@ -6,10 +6,10 @@ The code and tests cite these ids. `TurnLog.check` reports a broken rule as `Rul
 
 ## Energy and Time
 
-- `TR-1` A character acts when its energy reaches a full turn (100, stored as `Character.ENERGY_PER_TURN`). Acting spends energy, and each tick every acting character gains Speed / 100 of a turn (`TRN-2`)
-- `TR-2` Energy never goes above a full turn, so turns can't be saved up while idle
+- `TR-1` A character acts when its energy reaches zero debt (stored as `current_energy >= 0`). Acting spends energy (10,000 per turn, stored as `Character.ENERGY_PER_TURN`), and each tick every acting character gains Speed in energy towards 0 (`TRN-2`)
+- `TR-2` Energy never goes above zero, so turns can't be saved up while idle
 - `TR-3` Every 100 ticks is one clock turn, so the clock moves like a Speed 100 character (`CLK-1` to `CLK-3`)
-- `TR-4` New characters start with full energy and can act at once (`TRN-7`). Energy is kept through saving, loading and changing maps (`SDT-3`), except after defeat (see `TR-25`)
+- `TR-4` New characters start with zero debt (energy = 0) and can act at once (`TRN-7`). Energy is kept through saving, loading and changing maps (`SDT-3`), except after defeat (see `TR-25`)
 - `TR-5` Only characters on loaded maps (maps with a player on them) gain energy and act (`CLK-5`). All loaded maps share one clock and one turn order
 
 ## When Time Moves
@@ -18,19 +18,19 @@ The code and tests cite these ids. `TurnLog.check` reports a broken rule as `Rul
 - `TR-7` Once no player needs time, it stops straight away, but NPCs who are already ready still take their turns first (`TRN-8`)
 - `TR-8` Before any time passes, player actions that can't make progress are cancelled (`CLK-4`)
 - `TR-9` Only one turn cycle runs at a time. Loading a save or returning to title stops it
-- `TR-10` Ready characters act sequentially in logic; a 0.1s pause occurs once all ready characters on the current tick have acted, allowing concurrent animation (`TRN-5`)
+- `TR-10` Ready characters act sequentially in logic; turns are paced at a simulation rate (0.2s base, governed by mean player speed) once all ready characters on the current tick have acted, allowing concurrent animation (`TRN-5`)
 
 ## Who Acts
 
 - `TR-11` When several characters are ready on the same tick, players go before NPCs (`TRN-3`). Players go in slot order (1, 2, 3, 4). NPCs go in a fixed order: by map, then by entity id
-- `TR-12` A player with no action is left out of the turn order. Their energy fills up to a full turn and stays there, so a ready NPC can never use up their turn, and time can still pass for everyone else
-- `TR-13` A player who clicks after being idle is already ready, so they act on the very next step (`TRN-4`). They gain no extra turns, since energy can't go above a full turn
+- `TR-12` A player with no action is left out of the turn order. Their energy recovers to zero and stays there, so a ready NPC can never use up their turn, and time can still pass for everyone else
+- `TR-13` A player who clicks after being idle is already ready, so they act on the very next step (`TRN-4`). They gain no extra turns, since energy can't go above zero
 - `TR-14` Removed: idle players no longer wait out the last turn of a cycle, since `TR-12` leaves them out entirely
 
 ## What a Turn Costs
 
-- `TR-15` An action that does something costs one turn. A step on the world map costs 25 turns (`WLM-3`), and so does an auto attack's chasing step on the world map. Only the turn cycle spends energy, always before the action runs
-- `TR-16` Multi-turn costs are paid up front. The world-map step happens at once and the player then waits 25 turns, rather than waiting first and stepping at the end
+- `TR-15` An action that does something costs one turn. A step on the world map costs 5 turns (`WLM-3`), and so does an auto attack's chasing step on the world map. Only the turn cycle spends energy, always before the action runs
+- `TR-16` Multi-turn costs are paid up front. The world-map step happens at once and the player then waits 5 turns, rather than waiting first and stepping at the end
 - `TR-17` A player action that ends up doing nothing costs nothing and the player keeps their turn (blocked move `MOV-11`; a drop whose items are already gone). Waiting is not doing nothing: clicking your own tile waits one turn and costs one turn (`MOV-4`)
 - `TR-18` An NPC's turn always costs at least one turn, even if its action did nothing. An NPC action that can't happen becomes a wait
 - `TR-19` Walking onto items picks them up as part of the step, at no extra cost (`GRD-2`)

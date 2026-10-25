@@ -34,9 +34,11 @@ Friendly companion fighting rules are in `TEM-10`.
 | RCT-2 | Regular NPCs can be recruited when Affinity reaches the recruitment threshold (see [[Requirements/Relationships#Affinity]])        | Medium   |
 | RCT-3 | An NPC master cannot be recruited through Affinity (see [[Requirements/Relationships#Player Slave, NPC Master]])              | Medium   |
 | RCT-4 | A newly made master permanently occupies 1 party slot and does not occupy a resident slot                                    | Medium   |
-| RCT-5 | Offering tribute to an NPC master (maximum once per day) increases the Submission meter                                      | Medium   |
-| RCT-6 | Reaching Tier 5 Submission (401–500 points) officially makes the master a settlement resident and frees their forced party slot | Medium   |
-| RCT-7 | The Submission meter ranges from 0 to 500 across 5 tiers: Tier 1 (0–100, Equal), Tier 2 (101–200), Tier 3 (201–300), Tier 4 (301–400), and Tier 5 (401–500) | Medium |
+| RCT-5 | Offering tribute to an NPC master (maximum once per day) increases Affinity towards the player (see `INV-8`, `INV-9`)       | Medium   |
+| RCT-6 | Reaching the Devoted (+4) Affinity tier officially makes the master a settlement resident and frees their forced party slot  | Medium   |
+
+Removed:
+- `RCT-7` The Submission meter ranges from 0 to 500 across 5 tiers - [Medium] (unified into Affinity tiers)
 
 # Affiliation
 
@@ -46,7 +48,7 @@ Friendly companion fighting rules are in `TEM-10`.
 | AFL-2 | NPCs track a Resident Status attribute: resident, livestock, or none (unaffiliated)                                    | Implemented |
 | AFL-3 | NPCs track an Assignment attribute: active party, settlement job, exploration team, or none                           | Medium   |
 | AFL-4 | Acquired pets and slaves are set to resident status by default, except hatched offspring pets which start as livestock | Medium   |
-| AFL-5 | An acquired master NPC has resident status none until the Submission/Devotion meter is filled (see `RCT-6`)           | Medium   |
+| AFL-5 | An acquired master NPC has resident status none until reaching the Devoted (+4) Affinity tier (see `RCT-6`)           | Medium   |
 | AFL-6 | Removing an NPC from a settlement sets their role and resident status to none                                         | Medium   |
 | AFL-7 | When a non-unique unaffiliated NPC is removed from a settlement, they become Neutral and disappear from the map        | Medium   |
 

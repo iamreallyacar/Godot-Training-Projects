@@ -7,6 +7,72 @@ signal action_requested(action: Action)
 # The map layer that mouse positions are turned into tiles on
 @export var tile_map: TileMapLayer
 
+# Delay before retrying a blocked move when holding a direction against an obstacle
+var _blocked_cooldown: float = 0.0
+
+
+# Handles continuous directional movement
+func _process(delta: float) -> void:
+	# Tick down blocked cooldown when waiting to retry against an obstacle
+	if _blocked_cooldown > 0.0:
+		_blocked_cooldown -= delta
+
+	# Ensure character and world are valid and character is alive
+	if not (character and world and is_instance_valid(character) and not character.is_defeated()):
+		return
+
+	# Only the local player slot should be driven by local keyboard input
+	if character.slot != Network.local_slot:
+		return
+
+	# Read directional keyboard input
+	var dir: Vector2i = _get_movement_direction()
+	if dir == Vector2i.ZERO:
+		return
+
+	# Wait if the character is currently animating its step
+	if character.is_animating_movement():
+		return
+
+	# Target tile adjacent in the pressed direction
+	var target_tile: Vector2i = character.grid_pos + dir
+
+	# If adjacent to an attackable enemy, attack it
+	var target: Character = _find_attackable_at(target_tile)
+	if target and World.are_adjacent(character.grid_pos, target.grid_pos):
+		action_requested.emit(AttackAction.new(target.entity_id))
+		return
+
+	# If adjacent to a natural resource with active tool, harvest it
+	var resource: NaturalResource = world.get_natural_resource_at(target_tile)
+	if resource and character.is_holding_tool():
+		action_requested.emit(HarvestAction.new(resource.entity_id))
+		return
+
+	# Build step action and check validity
+	var move := MoveAction.new(target_tile)
+	if not move.is_valid(world, character):
+		# Avoid spamming invalid moves every frame against an obstacle
+		if _blocked_cooldown <= 0.0:
+			_blocked_cooldown = 0.2
+		return
+
+	# Emit action request for the next step
+	action_requested.emit(move)
+
+
+# Returns the movement direction from currently pressed keyboard inputs (cardinal directions only)
+func _get_movement_direction() -> Vector2i:
+	if Input.is_key_pressed(KEY_W) or Input.is_action_pressed("ui_up"):
+		return Vector2i.UP
+	if Input.is_key_pressed(KEY_S) or Input.is_action_pressed("ui_down"):
+		return Vector2i.DOWN
+	if Input.is_key_pressed(KEY_A) or Input.is_action_pressed("ui_left"):
+		return Vector2i.LEFT
+	if Input.is_key_pressed(KEY_D) or Input.is_action_pressed("ui_right"):
+		return Vector2i.RIGHT
+	return Vector2i.ZERO
+
 
 # Turns mouse clicks into action requests
 func _unhandled_input(event: InputEvent) -> void:

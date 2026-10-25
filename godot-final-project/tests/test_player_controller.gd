@@ -119,3 +119,28 @@ func test_find_attackable_skips_defeated_enemies() -> void:
 # Empty tiles return null
 func test_find_attackable_on_empty_tile_returns_null() -> void:
 	assert_object(_controller._find_attackable_at(Vector2i(10, 10))).is_null()
+
+
+# Idle input produces a zero movement vector
+func test_movement_direction_returns_zero_when_idle() -> void:
+	assert_vector(_controller._get_movement_direction()).is_equal(Vector2i.ZERO)
+
+
+# When character is animating movement, new steps are blocked
+func test_animating_movement_blocks_new_step() -> void:
+	# Add tile map and player to scene tree so tweens can run
+	var tile_map: TileMapLayer = auto_free(TileMapLayer.new())
+	_player.tile_map = tile_map
+	add_child(_player)
+
+	# Start a movement animation on player
+	_player.move_to_tile(Vector2i(2, 3))
+	assert_bool(_player.is_animating_movement()).is_true()
+
+	# Process input with controller while animating
+	var requested_actions: Array[Action] = []
+	_controller.action_requested.connect(func(action: Action) -> void: requested_actions.append(action))
+	_controller._process(0.1)
+
+	# No action is emitted while animating
+	assert_array(requested_actions).is_empty()

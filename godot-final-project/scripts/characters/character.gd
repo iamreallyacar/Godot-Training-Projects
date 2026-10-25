@@ -40,8 +40,12 @@ const TOOL_BELT_SLOT_COUNT: int = 10
 # The kind characters are saved and sent as
 const KIND: String = "character"
 
-# How long the step animation takes, in seconds
-const STEP_ANIMATION_TIME: float = 0.1
+# Base step animation duration in seconds
+const BASE_STEP_ANIMATION_TIME: float = 0.20
+# Default step animation duration in seconds
+const STEP_ANIMATION_TIME: float = BASE_STEP_ANIMATION_TIME
+# Step hop bounce height in pixels
+const STEP_HOP_HEIGHT: float = 3.0
 
 @export var species: SpeciesResource:
 	set(value):
@@ -71,8 +75,8 @@ var _general_stats: Dictionary = {}
 var _melee_weapon_stats: Dictionary = {}
 # Ranged weapon stat modifiers from the dedicated ranged slot
 var _ranged_weapon_stats: Dictionary = {}
-# Energy saved up towards the next action. The character can act at ENERGY_PER_TURN
-var current_energy: int = ENERGY_PER_TURN
+# Energy debt towards the next action. Capped at 0 (debt-free, ready to act).
+var current_energy: int = 0
 # How this character acts when no player controls it: a name from NPCBehaviours
 var behaviour: String = NPCBehaviours.DEFAULT
 # Current HP. -1 means not set yet, so the character starts at full HP
@@ -299,9 +303,9 @@ func set_hp(new_hp: int) -> void:
 	hp_changed.emit(hp, get_max_hp())
 
 
-# Checks if character has enough energy to act
+# Checks if character has enough energy to act (debt-free)
 func can_act() -> bool:
-	return current_energy >= ENERGY_PER_TURN
+	return current_energy >= 0
 
 
 # Returns the energy the character gains each tick: its Speed. A character with Speed 0 never gains any
@@ -309,13 +313,13 @@ func get_energy_per_tick() -> int:
 	return maxi(0, roundi(get_speed()))
 
 
-# Gives the character a number of ticks' worth of energy, never more than one turn (TR-2)
+# Gives the character a number of ticks' worth of energy, recovering towards zero debt (TR-2)
 func gain_energy(ticks: int) -> void:
-	current_energy = mini(ENERGY_PER_TURN, current_energy + get_energy_per_tick() * ticks)
+	current_energy = mini(0, current_energy + get_energy_per_tick() * ticks)
 
 
-# Consumes energy for performing an action. Actions worth several turns, like a world-map step,
-# leave the energy below zero, so the character waits until it has gained it back
+# Consumes energy for performing an action, placing energy into debt (negative).
+# The character waits until ticks have recovered its energy back to zero (TR-1, TR-15)
 func consume_energy(amount: int = ENERGY_PER_TURN) -> void:
 	current_energy -= amount
 
@@ -328,20 +332,48 @@ func consume_energy(amount: int = ENERGY_PER_TURN) -> void:
 func snap_to_tile(new_pos: Vector2i) -> void:
 	if move_tween:
 		move_tween.kill()
+
+	# Reset any vertical hop offset on the sprite
+	var sprite: Node2D = get_node_or_null("Sprite2D") as Node2D
+	if sprite:
+		sprite.position.y = 0.0
+
 	super(new_pos)
 
 
 # Moves the character to a tile. The position changes now; the animation only follows
-func move_to_tile(tile: Vector2i) -> void:
+func move_to_tile(tile: Vector2i, duration: float = -1.0) -> void:
 	grid_pos = tile
+
+	# Use default step animation time if not specified
+	if duration <= 0.0:
+		duration = STEP_ANIMATION_TIME
 
 	# Stop the previous animation so two never fight over the position
 	if move_tween:
 		move_tween.kill()
 
-	# Slide the sprite to the new tile
-	move_tween = create_tween()
-	move_tween.tween_property(self, "position", tile_map.map_to_local(tile), STEP_ANIMATION_TIME)
+	# Slide the sprite to the new tile with smooth easing if tile map is available
+	var target_pos: Vector2 = tile_map.map_to_local(tile) if tile_map else Vector2(tile * 16)
+	if is_inside_tree():
+		move_tween = create_tween()
+		move_tween.set_parallel(true)
+		move_tween.tween_property(self, "position", target_pos, duration).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+
+		# Hop bounce curve on the visual sprite
+		var sprite: Node2D = get_node_or_null("Sprite2D") as Node2D
+		if sprite:
+			var half_time: float = duration * 0.5
+			var hop_tween: Tween = create_tween()
+			hop_tween.tween_property(sprite, "position:y", -STEP_HOP_HEIGHT, half_time).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+			hop_tween.chain().tween_property(sprite, "position:y", 0.0, half_time).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
+	else:
+		position = target_pos
+
+
+# Returns true if the character is currently animating a step
+func is_animating_movement() -> bool:
+	return move_tween != null and move_tween.is_valid() and move_tween.is_running()
 
 
 # ==============================================================================
@@ -577,9 +609,10 @@ func load_data(data: Dictionary) -> void:
 		push_warning("[Save] Character: unknown team %d, using neutral" % team_number)
 		team = Team.NEUTRAL
 
-	# How ready it is to act (new characters start with full energy)
-	var saved_energy: float = SaveReader.read_float(data, "current_energy", ENERGY_PER_TURN / SAVED_ENERGY_SCALE, "Character")
-	current_energy = roundi(saved_energy * SAVED_ENERGY_SCALE)
+	# How ready it is to act (debt <= 0; older saves stored positive energy up to 100)
+	var saved_energy: float = SaveReader.read_float(data, "current_energy", 0.0, "Character")
+	var scaled: int = roundi(saved_energy * SAVED_ENERGY_SCALE)
+	current_energy = mini(0, scaled)
 
 	# How hurt it is (older saves have no HP, so the character starts at full HP)
 	hp = SaveReader.read_int(data, "hp", -1, "Character")
