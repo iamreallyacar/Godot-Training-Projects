@@ -126,6 +126,7 @@ Travel between maps happens on the world map (see [[Requirements/User Interface#
 | WLM-24 | Party members stay close to the player while travelling on the world map                                                  | Medium      |
 | WLM-25 | Entering a map brings the player's active party inside, placed beside the player                                          | Medium      |
 | WLM-26 | World map tiles show their Danger rating (see `MAP-3`)                                                                    | Implemented |
+| WLM-27 | If the middle tile of an arrival edge is blocked, entering characters are placed on the closest walkable tile along that edge | Medium |
 
 # Dungeons
 

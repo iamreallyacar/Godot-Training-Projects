@@ -9,7 +9,7 @@ Undecided design questions.
 
 # Immediate Review Questions (High-Priority Items)
 
-These are the 12 open questions from the latest code review to be addressed next:
+These are the 10 open questions from the latest code review to be addressed next:
 
 ### Progression & Skills
 1. **Associated Attributes for Non-Combat Skills (`SKL-2`):**
@@ -47,24 +47,15 @@ These are the 12 open questions from the latest code review to be addressed next
     - Where does the player configure character and companion combat preferences (Character Sheet, HUD popup, or Settings)?
     - What are the default combat preferences for newly created characters and companions?
 
-### World & Settlements
-11. **Blocked Edge Entry Tiles (`WLM-7`):**
-    - If the middle tile of an arrival edge is blocked by a solid obstacle (rock, tree, or character), should the game place the character on the closest walkable tile along that same edge?
-
-### Objects & Tools
-12. **Tool Mechanics (`TLS-1`–`TLS-3`):**
-    - How are axes, pickaxes, and shovels used (equipped in the main hand and clicked on an adjacent target, or used from inventory)?
-    - What resources are yielded (e.g. Wood from trees, Stone from rocks), and does harvesting replace the tile with an empty/stump tile?
-
 ---
 
 # Backlog Questions Sorted by Priority
 
 ## Critical Priority (Blocks Immediate Phases & Core Loops)
 
-- **Building Construction Mechanics (`BLD-1`, `BLD-2` - Phase 5):** How does the player build structures: place a blueprint and builders do the work, or place it instantly using inventory materials? Are materials refunded when dismantled?
-- **Resource Depletion & Regrowth (`TLS-1`, `TLS-2` - Phase 5):** When trees and rocks are chopped/mined, do they disappear, leave stumps/depleted tiles, and do they regenerate over time or only on weekly reset?
-- **Object Interaction Commands (`MOV-1`, `MOV-13`):** How does a player initiate interactions with stationary objects (chests `STG-1`, crafting stations `PST-1`, settlement management board `SMB-1`) — adjacent left-click, right-click, or middle-click context menu?
+*(None — all critical priority questions resolved)*
+
+---
 
 ---
 
@@ -101,7 +92,6 @@ These are the 12 open questions from the latest code review to be addressed next
 - **Karma Effects (`KRM-1`):** What actions raise or lower Karma (e.g. stealing, attacking neutrals, completing quests), and what does Karma influence (shop prices, NPC reactions)?
 - **Settlement Factions & Territory (`SAT-1`, `CLM-4`):** Can players conquer other settlements, and can NPC factions ever attack player-owned settlements?
 - **Settlement Fertility (`SAT-2`):** How does current/max fertility change (farming crops, applying fertilizer, weather)?
-- **Multi-floor Building Ladders (`LAD-2`):** How many vertical floors can a building have, and how does the player switch viewing layers?
 - **Memory of Defeat Removal (`MOD-1`):** Can Memory of Defeat stacks ever decay or be removed (revenge victory, time, special items)?
 
 ---

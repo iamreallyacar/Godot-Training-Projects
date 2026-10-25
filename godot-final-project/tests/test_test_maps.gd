@@ -37,8 +37,16 @@ func test_get_test_scene_files_discovers_scenarios() -> void:
 	# Scan debug directory
 	var files: Array[String] = TestMapMenu.get_test_scene_files()
 
-	# Ensure test_playground.tscn is discovered
+	# Ensure all planned scenarios are discovered
 	assert_bool(files.has("res://scenes/debug/test_playground.tscn")).is_true()
+	assert_bool(files.has("res://scenes/debug/test_combat.tscn")).is_true()
+	assert_bool(files.has("res://scenes/debug/test_ranged_combat.tscn")).is_true()
+	assert_bool(files.has("res://scenes/debug/test_dual_wield_and_equipment.tscn")).is_true()
+	assert_bool(files.has("res://scenes/debug/test_inventory_and_ground_items.tscn")).is_true()
+	assert_bool(files.has("res://scenes/debug/test_progression_and_skills.tscn")).is_true()
+	assert_bool(files.has("res://scenes/debug/test_pathfinding_and_movement.tscn")).is_true()
+	assert_bool(files.has("res://scenes/debug/test_settlement_and_claiming.tscn")).is_true()
+	assert_bool(files.has("res://scenes/debug/test_world_map_travel.tscn")).is_true()
 
 	# Ensure base_test_map.tscn is excluded
 	assert_bool(files.has("res://scenes/debug/base_test_map.tscn")).is_false()
@@ -54,7 +62,7 @@ func test_menu_populates_items_and_handles_selection() -> void:
 	# Verify items are populated
 	assert_bool(_menu.map_item_list.visible).is_true()
 	assert_bool(_menu.no_maps_label.visible).is_false()
-	assert_int(_menu.map_item_list.item_count).is_greater_equal(1)
+	assert_int(_menu.map_item_list.item_count).is_greater_equal(9)
 
 	# Before selection, launch button should be disabled
 	assert_bool(_menu.launch_button.disabled).is_true()
@@ -101,3 +109,26 @@ func test_playground_initialization_and_entities() -> void:
 	assert_bool(goblin_found).is_true()
 	assert_bool(villager_found).is_true()
 	assert_bool(item_found).is_true()
+
+
+# Verifies that every discovered test scenario scene can instantiate and initialize cleanly
+func test_all_scenarios_instantiate_cleanly() -> void:
+	# Retrieve all test scenario scene files
+	var files: Array[String] = TestMapMenu.get_test_scene_files()
+
+	# Test each scenario scene
+	for file_path: String in files:
+		var scene: PackedScene = load(file_path) as PackedScene
+		assert_object(scene).is_not_null()
+
+		# Instantiate scenario
+		var scenario: BaseTestMap = scene.instantiate() as BaseTestMap
+		assert_object(scenario).is_not_null()
+
+		# Add to tree and verify world and player setup
+		add_child(scenario)
+		assert_object(scenario.get_world()).is_not_null()
+		assert_object(scenario.get_player()).is_not_null()
+
+		# Clean up scenario instance
+		scenario.free()

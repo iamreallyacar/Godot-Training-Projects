@@ -74,7 +74,7 @@
 
 | ID     | Requirements                                                                              | Priority    |
 | ------ | ----------------------------------------------------------------------------------------- | ----------- |
-| GSC-3  | A Hotbar with 10 slots for items and abilities                                            | Medium      |
+| GSC-3  | A Tool Belt with 10 slots dedicated exclusively to tools                                  | Medium      |
 | GSC-5  | Equipment slots match the character's species (see [[Characters-Old#Species|Species]])    | Implemented |
 | GSC-6  | Hovering over an item shows a tooltip with its name, type, and stats                      | Implemented |
 | GSC-25 | Hovering over an item shows its description in the tooltip                                | Medium      |
@@ -111,6 +111,24 @@ The info hub displays info about the character on the hovered tile.
 | GSC-22 | Left-clicking an equipment slot with an item equips it; clicking an equipped slot un-equips it to the cursor                 | Implemented |
 | GSC-23 | Closing the inventory puts held items back into inventory                                                                   | Implemented |
 | GSC-24 | Clicking outside the inventory window or clicking Drop drops the held item onto the player's tile, taking one turn (see `GRD-5`) | Implemented |
+| GSC-28 | Right-clicking an item in the inventory triggers that item's primary function                                               | Medium      |
+| GSC-29 | Right-clicking weapons, shields, or armour equips the item and swaps with existing equipment                                | Medium      |
+| GSC-30 | Right-clicking food consumes the item                                                                                        | Medium      |
+| GSC-31 | Right-clicking building parts or furniture causes the character to grab it as carried furniture (see `BLD-5`)                | High        |
+| GSC-32 | Middle-clicking an item in the inventory opens a context menu with secondary actions                                        | Medium      |
+| GSC-33 | Middle-clicking food in the inventory provides an option to grab it as a carried item for gifting (see `MOV-14`)            | Medium      |
+| GSC-34 | Middle-clicking building parts or furniture in the inventory provides an option to grab it as a carried item                | Medium      |
+| GSC-35 | Grabbing an item or furniture does not close the inventory window                                                           | Medium      |
+
+## Tool Belt
+
+| ID     | Requirements                                                                                                   | Priority |
+| ------ | -------------------------------------------------------------------------------------------------------------- | -------- |
+| GSC-36 | Left-clicking a tool onto a Tool Belt slot assigns it to that slot                                             | Medium   |
+| GSC-37 | Right-clicking an inactive tool slot in the Tool Belt holds that tool in hand (see `TLS-4`)                     | High     |
+| GSC-38 | Right-clicking the active tool slot in the Tool Belt holsters the held tool, returning to empty hands          | High     |
+| GSC-39 | Right-clicking a different tool slot in the Tool Belt switches directly to holding that tool                   | High     |
+| GSC-40 | Right-clicking a tool inside the inventory window directly holds that tool                                    | High     |
 
 # World Map Screen
 

@@ -12,6 +12,7 @@ Everything can be done with the mouse alone.
 | MOV-4  | Clicking your own tile waits one turn, unless there is an item to pick up (see `GRD-3`)                                                          | Implemented |
 | MOV-13 | Hovering over tiles, objects, and characters displays a tooltip showing the action performed by left-click and right-click                      | Medium      |
 | MOV-14 | While holding an item, right-clicking a Friendly or Neutral NPC gifts the item; right-clicking a Hostile enemy auto-attacks                       | Medium      |
+| MOV-15 | Left-clicking an interactive object (crafting stations, quest boards, chests, settlement management boards) pathfinds adjacent and opens its interface | High |
 
 ## Pathfinding and Movement
 

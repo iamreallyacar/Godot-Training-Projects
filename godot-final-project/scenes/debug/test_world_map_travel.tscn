@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://w1o2r3l4d5m6a"]
+
+[ext_resource type="PackedScene" path="res://scenes/debug/base_test_map.tscn" id="1_base"]
+[ext_resource type="Script" path="res://scripts/debug/test_world_map_travel.gd" id="2_script"]
+
+[node name="TestWorldMapTravel" instance=ExtResource("1_base")]
+script = ExtResource("2_script")
+test_title = "World Map Travel"
+test_description = "Step 1 tile East to walk off the edge and enter the World Map. On the World Map, each step takes 25 turns. Press Enter on any tile to enter that biome."
+player_spawn_tile = Vector2i(48, 25)

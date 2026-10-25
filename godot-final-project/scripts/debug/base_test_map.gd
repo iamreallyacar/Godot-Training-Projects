@@ -25,6 +25,12 @@ const TITLE_SCREEN_PATH: String = "res://scenes/ui/title_screen.tscn"
 	{"slot": 0, "item": "wood", "count": 10},
 	{"slot": 1, "item": "sword", "count": 1},
 ]
+# Initial player equipment items by slot name
+@export var player_starting_equipment: Dictionary = {}
+# Initial player progression data (character level, skill levels and exp)
+@export var player_starting_progression: Dictionary = {}
+# Initial player reputation
+@export var player_starting_reputation: int = 0
 
 @onready var maps: Maps = $Maps
 @onready var turn_manager: TurnManager = $TurnManager
@@ -123,6 +129,9 @@ func _setup_player() -> void:
 		"grid_y": player_spawn_tile.y,
 		"map": "test_map",
 		"inventory": player_starting_inventory,
+		"equipment": player_starting_equipment,
+		"progression": player_starting_progression,
+		"reputation": player_starting_reputation,
 	}
 
 	# Spawn the player through Maps
@@ -177,9 +186,12 @@ func _add_local_player_controls(character: Character) -> void:
 	info_hub.debug_source = action_system.get_debug_text
 	message_log.set_world(world)
 
-	# Attach camera to follow the player
-	var camera: Camera2D = Camera2D.new()
-	character.add_child(camera)
+	# Attach camera to follow the player if one is not already present
+	var camera: Camera2D = character.get_node_or_null("Camera2D") as Camera2D
+	if not camera:
+		camera = Camera2D.new()
+		camera.name = "Camera2D"
+		character.add_child(camera)
 	camera.make_current()
 
 
@@ -187,22 +199,27 @@ func _add_local_player_controls(character: Character) -> void:
 # Helper Methods for Test Scenarios
 # ==============================================================================
 
-# Spawns an NPC into the test map
-func spawn_npc(grid_pos: Vector2i, team: Character.Team = Character.Team.HOSTILE, behaviour: String = "wander", hp: int = 100, npc_name: String = "NPC") -> Character:
+# Spawns an NPC into the test map with optional customization
+func spawn_npc(grid_pos: Vector2i, team: Character.Team = Character.Team.HOSTILE, behaviour: String = "wander", hp: int = 100, npc_name: String = "NPC", extra_data: Dictionary = {}) -> Character:
 	var world: World = get_world()
 	if not world:
 		return null
 
-	# Create entity dictionary
+	# Create entity dictionary with default species and class
 	var data: Dictionary = {
 		"kind": Character.KIND,
 		"name": npc_name,
+		"species": "placeholder",
+		"class": "placeholder",
 		"team": team,
 		"behaviour": behaviour,
 		"hp": hp,
 		"grid_x": grid_pos.x,
 		"grid_y": grid_pos.y,
 	}
+
+	# Merge any extra custom attributes such as resident status or equipment
+	data.merge(extra_data, true)
 
 	# Spawn and return character instance
 	return world.spawn_entity(data) as Character

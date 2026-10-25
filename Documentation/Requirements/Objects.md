@@ -57,19 +57,30 @@ Used by production skills and the [[Requirements/Settlement#Production Queue|pro
 
 # Building Parts
 
-| ID    | Requirements                                                                                               | Priority |
-| ----- | ---------------------------------------------------------------------------------------------------------- | -------- |
-| BLP-1 | Walls block movement and vision                                                                            | High     |
-| BLP-2 | Doors block vision and automatically open when walked through, allowing movement without costing an extra turn | High     |
-| BLP-3 | Ladders connect map layers (see [[Requirements/Settlement#Ladders]])                                       | Medium   |
+| ID    | Requirements                                                                                                    | Priority |
+| ----- | --------------------------------------------------------------------------------------------------------------- | -------- |
+| BLP-1 | Walls block movement and vision across their tile boundary edge (see `BLP-4`)                                   | High     |
+| BLP-2 | Doors block vision and automatically open when walked through, allowing movement without costing an extra turn  | High     |
+| BLP-3 | Ladders connect map layers (see [[Requirements/Settlement#Ladders]])                                            | Medium   |
+| BLP-4 | Walls and doors are placed on the boundary edge between two adjacent tiles rather than occupying a full tile    | High     |
+| BLP-5 | Walls block movement and vision strictly across their shared tile edge, allowing movement along adjacent tiles  | High     |
+| BLP-6 | Wall corners join seamlessly with horizontal walls rendering over vertical walls, blocking passage through the corner | High |
+| BLP-7 | Doors display an open visual when a character occupies an adjacent tile, and display a closed visual when unoccupied | High |
+| BLP-8 | Front-facing wall and door sprites are 48 px wide and 54 px tall                                                | Medium   |
+| BLP-9 | Side-facing wall and door sprites are 6 px wide and 96 px tall                                                  | Medium   |
 
 # Tools
 
-| ID    | Requirements            | Priority |
-| ----- | ----------------------- | -------- |
-| TLS-1 | Axes chop trees         | High     |
-| TLS-2 | Pickaxes mine rocks     | High     |
-| TLS-3 | Shovels dig ground      | Medium   |
+| ID    | Requirements                                                                                                              | Priority |
+| ----- | ------------------------------------------------------------------------------------------------------------------------- | -------- |
+| TLS-1 | Axes chop trees                                                                                                           | High     |
+| TLS-2 | Pickaxes mine rocks                                                                                                       | High     |
+| TLS-3 | Shovels dig ground                                                                                                        | Medium   |
+| TLS-4 | Tools are held in hand from the Tool Belt or inventory without occupying equipment weapon slots (see `GSC-37`, `GSC-40`) | High     |
+| TLS-5 | Tools have infinite durability and do not break or degrade from use                                                       | Medium   |
+| TLS-6 | Natural resources (trees, rocks, ore deposits) cannot be picked up by hand and require the appropriate tool to harvest   | High     |
+| TLS-7 | Chopping a tree or mining a rock removes the obstacle and converts the tile into an empty walkable tile                  | High     |
+| TLS-8 | Resources collected from tools automatically enter the player's inventory, with excess dropping onto the player's tile (see `GRD-4`) | High |
 
 # Equipment
 

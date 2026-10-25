@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://i1n2v3e4n5t6o"]
+
+[ext_resource type="PackedScene" path="res://scenes/debug/base_test_map.tscn" id="1_base"]
+[ext_resource type="Script" path="res://scripts/debug/test_inventory_and_ground_items.gd" id="2_script"]
+
+[node name="TestInventoryAndGroundItems" instance=ExtResource("1_base")]
+script = ExtResource("2_script")
+test_title = "Inventory & Ground Items"
+test_description = "Walk onto items to auto-pickup (GRD-2). Press G to pick up own tile (GRD-3). Open inventory (I) to drag, swap, or drop items."
+player_starting_inventory = [{
+"count": 10,
+"item": "wood",
+"slot": 0
+}]

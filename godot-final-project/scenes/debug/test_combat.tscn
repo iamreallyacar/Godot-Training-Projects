@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://b1c2m3b4a5t6s"]
+
+[ext_resource type="PackedScene" path="res://scenes/debug/base_test_map.tscn" id="1_base"]
+[ext_resource type="Script" path="res://scripts/debug/test_combat.gd" id="2_script"]
+
+[node name="TestCombat" instance=ExtResource("1_base")]
+script = ExtResource("2_script")
+test_title = "Combat & Targeting"
+test_description = "L-click enemy to attack once. R-click to auto-fight/chase. Attack neutral to trigger hostility. Fight orc to test defeat/respawn."

@@ -31,6 +31,7 @@ Defeated players wake up at their Home Settlement (see `DTH-1`).
 | HOM-3 | New games spawn the player at the center of their Home Settlement                                  | Implemented |
 | HOM-4 | In multiplayer, all players start bound to the initial starting settlement                         | Medium      |
 | HOM-5 | Players can change their individual Home Settlement to any player-owned settlement                | Medium      |
+| HOM-6 | Each day at 00:00, empty tiles in the Home Settlement have a random chance to spawn a natural resource | Low         |
 
 # Settlement Attributes
 
@@ -50,15 +51,34 @@ Building parts are in [[Requirements/Objects#Building Parts]].
 | BLD-2 | Permanent facilities, stations, and houses require claimed land to avoid being reset (see `WKC-6`) | High     |
 | BLD-3 | Construction permissions apply everywhere on player-owned land                               | Medium   |
 | BLD-4 | All players have permission to construct on player-owned settlements                          | Medium   |
+| BLD-5 | Grabbing a building part or furniture as carried furniture displays it held above the character's head | High |
+| BLD-6 | While carrying furniture, hovering the mouse cursor over the map displays a placement silhouette on tile boundary edges | High |
+| BLD-7 | Middle-clicking while carrying furniture rotates the placement silhouette between horizontal and vertical orientations | High |
+| BLD-8 | Right-clicking the map while carrying furniture pathfinds to the placement edge and places the structure down | High |
+| BLD-9 | Left-clicking the map while carrying furniture moves the character to that tile without placing or canceling the carried furniture | Medium |
+| BLD-10 | Left-clicking the player character while carrying furniture cancels placement and returns the item to inventory | Medium |
+| BLD-11 | Placed furniture, walls, and doors can be picked up by hand with right-click when hands are empty, returning them to carried furniture | High |
+| BLD-12 | Placed furniture, walls, and doors can be dismantled by right-clicking with an active tool                   | High     |
+| BLD-13 | Dismantling placed furniture, walls, or doors with a tool refunds 50% of the crafting materials (see `BLD-12`) | Medium |
 
 # Ladders
 
-| ID    | Requirements                                                                  | Priority |
-| ----- | ----------------------------------------------------------------------------- | -------- |
-| LAD-1 | Ladders can be bought or crafted                                              | Low      |
-| LAD-2 | Placing a ladder against an inside wall creates an upper floor                | Low      |
-| LAD-3 | Walls of a room with a ladder cannot be mined or dismantled                   | Low      |
-| LAD-4 | A ladder cannot be removed until the upper floor is completely empty          | Low      |
+| ID     | Requirements                                                                                                   | Priority |
+| ------ | -------------------------------------------------------------------------------------------------------------- | -------- |
+| LAD-1  | Ladders can be bought or crafted                                                                               | Low      |
+| LAD-2  | Buildings support up to 2 vertical floors: the Ground Floor and the First Floor                                | Low      |
+| LAD-3  | Walls of a room with a ladder cannot be mined or dismantled                                                    | Low      |
+| LAD-4  | A ladder cannot be removed until the upper floor is completely empty                                           | Low      |
+| LAD-5  | Enclosing a ground-floor room with walls and doors generates a flat roof platform that acts as the First Floor foundation | Medium |
+| LAD-6  | Ladders can only be placed against the visible side of a horizontal inside wall                                | Low      |
+| LAD-7  | Stepping onto a ladder tile transitions the character to the matching ladder tile on the other floor          | Medium   |
+| LAD-8  | Clicking a ladder tile while standing on it toggles between the Ground Floor and First Floor                   | Low      |
+| LAD-9  | First Floor elements share the same grid coordinates as the Ground Floor, rendered dynamically above Ground Floor elements | Medium |
+| LAD-10 | Entering an enclosed ground-floor room hides that room's roof to reveal interior entities and furniture        | Medium   |
+| LAD-11 | The perimeter edges of a roof platform are impassable; characters cannot walk off the edge                     | Low      |
+| LAD-12 | Pathfinding between floors routes characters through the ladder                                                | Medium   |
+| LAD-13 | Enclosed ground-floor rooms generate roof platforms using the map biome's base floor tile                      | Low      |
+| LAD-14 | An enclosed room can have at most one ladder                                                                   | Low      |
 
 # Production Queue
 

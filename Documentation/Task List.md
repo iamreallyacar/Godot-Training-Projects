@@ -56,8 +56,8 @@
 	5. Materials & products: Stone / Ore, Milk (`ROL-21`), Egg (`ROL-21`), Land Deed (`CLM-2`)
 12. World object & building part sprites:
 	1. Harvestable Rock / Ore deposit (for pickaxe mining)
-	2. Walls (blocks movement & vision, `BLP-1`)
-	3. Doors (blocks vision, automatic opening, `BLP-2`)
+	2. Walls (blocks movement & vision, front 48x54, side 6x96, `BLP-1`, `BLP-8`, `BLP-9`)
+	3. Doors (blocks vision, automatic opening, front 48x54, side 6x96, `BLP-2`, `BLP-8`, `BLP-9`)
 	4. Ladders (`BLP-3`, `LAD-1`)
 	5. Storage Chest (`STG-1`, `SST-1`)
 	6. Settlement Management Board (`SMB-1`)
