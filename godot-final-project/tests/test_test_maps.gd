@@ -1,0 +1,103 @@
+extends GdUnitTestSuite
+
+# Tests for TestMapMenu and BaseTestMap test scenario infrastructure
+
+const TEST_MAP_MENU_SCENE: PackedScene = preload("res://scenes/ui/test_map_menu.tscn")
+const TEST_PLAYGROUND_SCENE: PackedScene = preload("res://scenes/debug/test_playground.tscn")
+
+var _menu: TestMapMenu
+var _playground: BaseTestMap
+
+
+# Cleans up test nodes after each test
+func after_test() -> void:
+	# Free menu if allocated
+	if is_instance_valid(_menu):
+		_menu.free()
+
+	# Free playground if allocated
+	if is_instance_valid(_playground):
+		_playground.free()
+
+
+# Formats scene filenames into human-readable titles
+func test_format_scene_title() -> void:
+	# Single word title
+	assert_str(TestMapMenu.format_scene_title("test_playground.tscn")).is_equal("Playground")
+
+	# Multi word title
+	assert_str(TestMapMenu.format_scene_title("test_combat_arena.tscn")).is_equal("Combat Arena")
+
+	# Long multi word title
+	assert_str(TestMapMenu.format_scene_title("test_inventory_weight_limit.tscn")).is_equal("Inventory Weight Limit")
+
+
+# Retrieves test scenario files while excluding base_test_map.tscn
+func test_get_test_scene_files_discovers_scenarios() -> void:
+	# Scan debug directory
+	var files: Array[String] = TestMapMenu.get_test_scene_files()
+
+	# Ensure test_playground.tscn is discovered
+	assert_bool(files.has("res://scenes/debug/test_playground.tscn")).is_true()
+
+	# Ensure base_test_map.tscn is excluded
+	assert_bool(files.has("res://scenes/debug/base_test_map.tscn")).is_false()
+
+
+# Populates the item list in TestMapMenu and handles selection
+func test_menu_populates_items_and_handles_selection() -> void:
+	# Instantiate menu
+	_menu = TEST_MAP_MENU_SCENE.instantiate() as TestMapMenu
+	add_child(_menu)
+	_menu.open()
+
+	# Verify items are populated
+	assert_bool(_menu.map_item_list.visible).is_true()
+	assert_bool(_menu.no_maps_label.visible).is_false()
+	assert_int(_menu.map_item_list.item_count).is_greater_equal(1)
+
+	# Before selection, launch button should be disabled
+	assert_bool(_menu.launch_button.disabled).is_true()
+
+	# Select the first item
+	_menu.map_item_list.select(0)
+	_menu._on_map_item_list_item_selected(0)
+	assert_bool(_menu.launch_button.disabled).is_false()
+
+
+# BaseTestMap initializes world, player, controls, and scenario entities
+func test_playground_initialization_and_entities() -> void:
+	# Instantiate test playground
+	_playground = TEST_PLAYGROUND_SCENE.instantiate() as BaseTestMap
+	add_child(_playground)
+
+	# Verify world is loaded
+	var world: World = _playground.get_world()
+	assert_object(world).is_not_null()
+
+	# Verify player is spawned and placed
+	var player: Character = _playground.get_player()
+	assert_object(player).is_not_null()
+	assert_bool(player.is_player).is_true()
+	assert_vector(player.grid_pos).is_equal(_playground.player_spawn_tile)
+
+	# Verify spawned scenario entities: Goblin, Villager, and ground items
+	var goblin_found: bool = false
+	var villager_found: bool = false
+	var item_found: bool = false
+
+	# Iterate over all world entities
+	for entity: Entity in world.entities.values():
+		var character: Character = entity as Character
+		if character:
+			if character.character_name == "Goblin":
+				goblin_found = true
+			elif character.character_name == "Villager":
+				villager_found = true
+		elif entity is GroundItem:
+			item_found = true
+
+	# Assert that all scenario elements were successfully spawned
+	assert_bool(goblin_found).is_true()
+	assert_bool(villager_found).is_true()
+	assert_bool(item_found).is_true()

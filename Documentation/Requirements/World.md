@@ -44,6 +44,8 @@ Also occurring on the weekly cycle: exploration teams return (`ROL-16`) and humi
 | WKC-3 | A map due for reset that has a player on it delays resetting until all players leave                                 | Implemented |
 | WKC-4 | Maps regenerate enemies on weekly reset                                                                               | Implemented |
 | WKC-5 | Maps regenerate items on weekly reset                                                                                 | Medium      |
+| WKC-6 | Weekly reset on unclaimed maps deletes all player-built structures and player-dropped items                           | Medium      |
+| WKC-7 | Weekly reset on unclaimed maps resets fog of war back to unexplored (see `MAP-24`)                                   | Medium      |
 
 # Maps
 
@@ -79,11 +81,16 @@ Danger scales with player Reputation (10 per town quest). Overall danger level i
 
 ## Fog of War
 
-| ID     | Requirements                                              | Priority |
-| ------ | --------------------------------------------------------- | -------- |
-| MAP-9  | Newly generated maps start covered in fog of war          | Medium   |
-| MAP-10 | Fog of war clears as players explore tiles                | Medium   |
-| MAP-11 | Cleared fog of war is shared across all players           | Medium   |
+| ID     | Requirements                                                                                                   | Priority |
+| ------ | -------------------------------------------------------------------------------------------------------------- | -------- |
+| MAP-9  | Newly generated maps start covered in fog of war                                                               | Medium   |
+| MAP-10 | Fog of war clears as players explore tiles                                                                     | Medium   |
+| MAP-11 | Cleared fog of war is shared across all players                                                                | Medium   |
+| MAP-20 | Tile vision is categorized into three states: Visible, Explored but not visible, and Not explored and not visible | Medium   |
+| MAP-21 | Visible tiles are bright and display real-time updates                                                         | Medium   |
+| MAP-22 | Explored but not visible tiles are dimmer and display their last-seen state without real-time updates until re-entering vision | Medium   |
+| MAP-23 | Not explored and not visible tiles are covered in grey mist fog of war                                         | Medium   |
+| MAP-24 | Weekly reset on unclaimed maps resets fog of war back to unexplored (see `WKC-7`)                              | Medium   |
 
 # World Map
 

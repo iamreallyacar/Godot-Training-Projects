@@ -46,6 +46,10 @@
 - Create test cases
 - Code
 - Test
+- If the implementation introduces or modifies player-facing gameplay (not strictly a backend change):
+  - Create or update a dedicated test scenario scene in `scenes/debug/` named descriptively (e.g., `test_<feature_name>.tscn`)
+  - Configure the test scenario with the exact conditions needed to test and experience the feature immediately, skipping character/world creation
+  - Provide instructions to the user on how to test it (via the title screen "Test Maps" menu or Godot F6)
 - Repeat code and test until the task is complete
 - When using placeholder assets, create dedicated and properly named files in their target asset directories and wire them directly into scenes/resources so they can be replaced later simply by dropping in new files with matching names
 - Acquire verification from user that the task is completed

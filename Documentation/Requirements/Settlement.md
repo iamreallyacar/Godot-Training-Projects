@@ -18,6 +18,7 @@
 | CLM-6 | Claiming a settlement enables automated production at crafting stations                    | Medium      |
 | CLM-7 | Claimed settlements do not reset weekly (see `WKC-2`)                                        | Implemented |
 | CLM-8 | The player can designate one settlement as their Home Settlement                            | Implemented |
+| CLM-9 | Settlements claimed or acquired by any player are owned jointly by all players              | Medium      |
 
 # Home Settlement
 
@@ -28,6 +29,8 @@ Defeated players wake up at their Home Settlement (see `DTH-1`).
 | HOM-1 | The starting settlement is the default Home Settlement                        | Implemented |
 | HOM-2 | NPCs with resident status count towards Home Settlement population (see `AFL-2`); livestock do not | Implemented |
 | HOM-3 | New games spawn the player at the center of their Home Settlement                                  | Implemented |
+| HOM-4 | In multiplayer, all players start bound to the initial starting settlement                         | Medium      |
+| HOM-5 | Players can change their individual Home Settlement to any player-owned settlement                | Medium      |
 
 # Settlement Attributes
 
@@ -44,8 +47,9 @@ Building parts are in [[Requirements/Objects#Building Parts]].
 | ID    | Requirements                                                                                  | Priority |
 | ----- | --------------------------------------------------------------------------------------------- | -------- |
 | BLD-1 | Building can be done on any map (maps that are not settlements reset weekly, see `WKC-2`)     | High     |
-| BLD-2 | Permanent facilities, stations, and houses require claimed land to avoid being reset          | High     |
+| BLD-2 | Permanent facilities, stations, and houses require claimed land to avoid being reset (see `WKC-6`) | High     |
 | BLD-3 | Construction permissions apply everywhere on player-owned land                               | Medium   |
+| BLD-4 | All players have permission to construct on player-owned settlements                          | Medium   |
 
 # Ladders
 

@@ -11,6 +11,8 @@ const GAME_SCENE_PATH: String = "res://scenes/game/game_scene.tscn"
 @onready var address_input: LineEdit = %AddressInput
 @onready var character_creation: CharacterCreation = $CharacterCreation
 @onready var message_dialog: AcceptDialog = $MessageDialog
+@onready var test_maps_button: Button = %TestMapsButton
+@onready var test_map_menu: TestMapMenu = %TestMapMenu
 
 # ==============================================================================
 # Lifecycle & Initialization
@@ -19,7 +21,13 @@ const GAME_SCENE_PATH: String = "res://scenes/game/game_scene.tscn"
 # Called when the node enters the scene tree for the first time
 func _ready() -> void:
 	_update_resume_button()
+	_update_test_maps_button()
 	_show_disconnect_message()
+
+
+# Shows or hides the Test Maps button depending on whether this is a debug build
+func _update_test_maps_button() -> void:
+	test_maps_button.visible = OS.is_debug_build()
 
 
 # Disables the Resume button when there are no saves to resume
@@ -152,3 +160,15 @@ func _on_save_load_menu_back_requested() -> void:
 	save_load_menu.close()
 	center_container.visible = true
 	_update_resume_button()
+
+
+# Opens the Test Maps Menu to pick a test scenario
+func _on_test_maps_button_pressed() -> void:
+	center_container.visible = false
+	test_map_menu.open()
+
+
+# Returns to the title buttons from the Test Maps Menu
+func _on_test_map_menu_back_requested() -> void:
+	test_map_menu.close()
+	center_container.visible = true

@@ -9,7 +9,7 @@ Undecided design questions.
 
 # Immediate Review Questions (High-Priority Items)
 
-These are the 16 open questions from the latest code review to be addressed next:
+These are the 12 open questions from the latest code review to be addressed next:
 
 ### Progression & Skills
 1. **Associated Attributes for Non-Combat Skills (`SKL-2`):**
@@ -48,21 +48,11 @@ These are the 16 open questions from the latest code review to be addressed next
     - What are the default combat preferences for newly created characters and companions?
 
 ### World & Settlements
-11. **Weekly Reset on Unclaimed Wild Maps (`WKC-2`, `BLD-2`):**
-    - When an unclaimed wild map resets at the end of the week, are player-dropped items and player-built walls/structures completely deleted?
-12. **Blocked Edge Entry Tiles (`WLM-7`):**
+11. **Blocked Edge Entry Tiles (`WLM-7`):**
     - If the middle tile of an arrival edge is blocked by a solid obstacle (rock, tree, or character), should the game place the character on the closest walkable tile along that same edge?
-13. **Starting Settlement Ownership in Multiplayer (`CLM-1`, `CLM-8`):**
-    - In multiplayer, is the starting Home Settlement owned jointly by all players, or owned exclusively by the host?
-    - When defeated, do all players wake up at the host's designated Home Settlement, or can each player bind to a different home settlement?
-14. **Construction Permissions (`BLD-3`):**
-    - How do construction permissions work in multiplayer: can all connected players build freely on player-owned land, or does the host configure permissions?
 
-### Objects, Tools & Building Parts
-15. **Walls and Doors Interaction (`BLP-1`, `BLP-2`):**
-    - How does a player open and close a door (left-click adjacent door, walk directly into it, or middle-click context menu)?
-    - Does "walls and doors block vision" mean they cast line-of-sight shadows in the fog of war?
-16. **Tool Mechanics (`TLS-1`–`TLS-3`):**
+### Objects & Tools
+12. **Tool Mechanics (`TLS-1`–`TLS-3`):**
     - How are axes, pickaxes, and shovels used (equipped in the main hand and clicked on an adjacent target, or used from inventory)?
     - What resources are yielded (e.g. Wood from trees, Stone from rocks), and does harvesting replace the tile with an empty/stump tile?
 

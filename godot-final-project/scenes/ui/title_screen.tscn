@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://qeiu4tfacssx" path="res://scripts/ui/title_screen.gd" id="1_v6p8y"]
 [ext_resource type="PackedScene" uid="uid://ct5s672kh5qsv" path="res://scenes/ui/save_load_menu.tscn" id="2_sa3yf"]
 [ext_resource type="PackedScene" uid="uid://cwp7xojgxf4g3" path="res://scenes/ui/character_creation.tscn" id="2_w8uqo"]
+[ext_resource type="PackedScene" path="res://scenes/ui/test_map_menu.tscn" id="3_testm"]
 
 [node name="TitleScreen" type="Control" unique_id=407755350]
 layout_mode = 3
@@ -44,6 +45,12 @@ custom_minimum_size = Vector2(300, 50)
 layout_mode = 2
 text = "Load Game"
 
+[node name="TestMapsButton" type="Button" parent="CenterContainer/ButtonGroup"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(300, 50)
+layout_mode = 2
+text = "Test Maps"
+
 [node name="HostCheckBox" type="CheckBox" parent="CenterContainer/ButtonGroup" unique_id=1511138873]
 unique_name_in_owner = true
 layout_mode = 2
@@ -83,12 +90,18 @@ layout_mode = 1
 visible = false
 layout_mode = 1
 
+[node name="TestMapMenu" parent="." instance=ExtResource("3_testm")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+
 [node name="MessageDialog" type="AcceptDialog" parent="." unique_id=1204206849]
 oversampling_override = 1.0
 title = "Disconnected"
 
 [connection signal="pressed" from="CenterContainer/ButtonGroup/NewGameButton" to="." method="_on_new_game_button_pressed"]
 [connection signal="pressed" from="CenterContainer/ButtonGroup/LoadGameButton" to="." method="_on_load_game_button_pressed"]
+[connection signal="pressed" from="CenterContainer/ButtonGroup/TestMapsButton" to="." method="_on_test_maps_button_pressed"]
 [connection signal="pressed" from="CenterContainer/ButtonGroup/JoinGameButton" to="." method="_on_join_game_button_pressed"]
 [connection signal="pressed" from="CenterContainer/ButtonGroup/ResumeButton" to="." method="_on_resume_button_pressed"]
 [connection signal="pressed" from="CenterContainer/ButtonGroup/QuitButton" to="." method="_on_quit_button_pressed"]
@@ -96,3 +109,4 @@ title = "Disconnected"
 [connection signal="save_file_selected" from="SaveLoadMenu" to="." method="_on_save_load_menu_save_file_selected"]
 [connection signal="back_requested" from="CharacterCreation" to="." method="_on_character_creation_back_requested"]
 [connection signal="character_created" from="CharacterCreation" to="." method="_on_character_creation_character_created"]
+[connection signal="back_requested" from="TestMapMenu" to="." method="_on_test_map_menu_back_requested"]

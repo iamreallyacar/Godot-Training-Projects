@@ -57,11 +57,11 @@ Used by production skills and the [[Requirements/Settlement#Production Queue|pro
 
 # Building Parts
 
-| ID    | Requirements                                                           | Priority |
-| ----- | ---------------------------------------------------------------------- | -------- |
-| BLP-1 | Walls block movement and vision                                        | High     |
-| BLP-2 | Doors can be open (passable) or closed (blocks movement and vision)     | High     |
-| BLP-3 | Ladders connect map layers (see [[Requirements/Settlement#Ladders]])   | Medium   |
+| ID    | Requirements                                                                                               | Priority |
+| ----- | ---------------------------------------------------------------------------------------------------------- | -------- |
+| BLP-1 | Walls block movement and vision                                                                            | High     |
+| BLP-2 | Doors block vision and automatically open when walked through, allowing movement without costing an extra turn | High     |
+| BLP-3 | Ladders connect map layers (see [[Requirements/Settlement#Ladders]])                                       | Medium   |
 
 # Tools
 
