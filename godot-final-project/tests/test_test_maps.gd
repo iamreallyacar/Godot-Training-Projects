@@ -48,6 +48,8 @@ func test_get_test_scene_files_discovers_scenarios() -> void:
 	assert_bool(files.has("res://scenes/debug/test_settlement_and_claiming.tscn")).is_true()
 	assert_bool(files.has("res://scenes/debug/test_world_map_travel.tscn")).is_true()
 	assert_bool(files.has("res://scenes/debug/test_turn_pacing.tscn")).is_true()
+	assert_bool(files.has("res://scenes/debug/test_edge_structures_and_doors.tscn")).is_true()
+	assert_bool(files.has("res://scenes/debug/test_tools_and_harvesting.tscn")).is_true()
 
 	# Ensure base_test_map.tscn is excluded
 	assert_bool(files.has("res://scenes/debug/base_test_map.tscn")).is_false()
@@ -63,7 +65,7 @@ func test_menu_populates_items_and_handles_selection() -> void:
 	# Verify items are populated
 	assert_bool(_menu.map_item_list.visible).is_true()
 	assert_bool(_menu.no_maps_label.visible).is_false()
-	assert_int(_menu.map_item_list.item_count).is_greater_equal(9)
+	assert_int(_menu.map_item_list.item_count).is_greater_equal(12)
 
 	# Before selection, launch button should be disabled
 	assert_bool(_menu.launch_button.disabled).is_true()
@@ -133,3 +135,20 @@ func test_all_scenarios_instantiate_cleanly() -> void:
 
 		# Clean up scenario instance
 		scenario.free()
+
+
+# StandController produces WaitAction to keep test dummy entities stationary
+func test_stand_controller_waits() -> void:
+	# Create controller using NPCBehaviours
+	var controller: CharacterController = NPCBehaviours.create(NPCBehaviours.STAND)
+	assert_object(controller).is_not_null()
+	assert_bool(controller is StandController).is_true()
+
+	# Choose action and verify it is a WaitAction
+	var action: Action = controller.choose_action()
+	assert_object(action).is_not_null()
+	assert_bool(action is WaitAction).is_true()
+
+	# Clean up controller
+	controller.free()
+

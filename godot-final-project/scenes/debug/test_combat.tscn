@@ -6,4 +6,3 @@
 [node name="TestCombat" instance=ExtResource("1_base")]
 script = ExtResource("2_script")
 test_title = "Combat & Targeting"
-test_description = "L-click enemy to attack once. R-click to auto-fight/chase. Attack neutral to trigger hostility. Fight orc to test defeat/respawn."

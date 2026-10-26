@@ -13,6 +13,8 @@ signal resident_status_changed(new_status: String)
 signal tool_belt_changed
 # Emitted whenever the active held tool changes (GSC-37, GSC-38, GSC-40)
 signal active_tool_changed(new_tool_id: String)
+# Emitted whenever the carried furniture overhead changes (BLD-5, GSC-31)
+signal carried_furniture_changed(furniture_id: String)
 
 enum Team {
 	PLAYER = 1,
@@ -92,6 +94,8 @@ var progression: Progression = Progression.new()
 var tool_belt: Array[String] = []
 # Currently active tool held in hand, or empty if hands are empty (TLS-4)
 var active_tool_id: String = ""
+# Currently carried building part or furniture displayed above head (BLD-5, GSC-31)
+var carried_furniture_id: String = ""
 
 # The edge of a map this character enters on next: the side it came from on the world map,
 # or the edge it left by. Zero means the centre
@@ -133,6 +137,7 @@ func _ready() -> void:
 	else:
 		hp = mini(hp, get_max_hp())
 	super()
+	_update_carried_furniture_visual()
 
 
 # Updates equipment slots based on the character's species
@@ -542,6 +547,63 @@ func get_active_tool_id() -> String:
 	return active_tool_id
 
 
+# Holds a building part or furniture as carried furniture displayed above the head (BLD-5, GSC-31)
+func carry_furniture(item_id: String) -> void:
+	# Carried furniture occupies hands; holster any active tool (BLD-5)
+	if is_holding_tool():
+		holster_tool()
+
+	carried_furniture_id = item_id
+	_update_carried_furniture_visual()
+	carried_furniture_changed.emit(carried_furniture_id)
+
+
+# Clears carried furniture, returning hands to normal (BLD-10)
+func clear_carried_furniture() -> void:
+	if carried_furniture_id.is_empty():
+		return
+
+	carried_furniture_id = ""
+	_update_carried_furniture_visual()
+	carried_furniture_changed.emit(carried_furniture_id)
+
+
+# Returns true if the character is currently carrying building parts or furniture overhead (BLD-5)
+func has_carried_furniture() -> bool:
+	return not carried_furniture_id.is_empty()
+
+
+# Returns the ID of the carried furniture or building part
+func get_carried_furniture_id() -> String:
+	return carried_furniture_id
+
+
+# Returns the ItemResource of the carried furniture, or null
+func get_carried_furniture_item() -> ItemResource:
+	if carried_furniture_id.is_empty():
+		return null
+	return GameData.get_item(carried_furniture_id)
+
+
+# Updates the overhead sprite visual for carried furniture (BLD-5)
+func _update_carried_furniture_visual() -> void:
+	var sprite: Sprite2D = get_node_or_null("CarriedFurnitureSprite") as Sprite2D
+	if not sprite:
+		return
+
+	if carried_furniture_id.is_empty():
+		sprite.visible = false
+		sprite.texture = null
+		return
+
+	var item: ItemResource = get_carried_furniture_item()
+	if item:
+		sprite.texture = item.get_display_icon()
+		sprite.visible = true
+	else:
+		sprite.visible = false
+
+
 # ==============================================================================
 # Save & Load
 # ==============================================================================
@@ -577,6 +639,7 @@ func save() -> Dictionary:
 		"resident_status": resident_status,
 		"tool_belt": tool_belt.duplicate(),
 		"active_tool_id": active_tool_id,
+		"carried_furniture_id": carried_furniture_id,
 	})
 	return data
 
@@ -646,3 +709,5 @@ func load_data(data: Dictionary) -> void:
 		var tool_item: String = loaded_belt[i] if i < loaded_belt.size() and loaded_belt[i] is String else ""
 		tool_belt.append(tool_item)
 	active_tool_id = SaveReader.read_string(data, "active_tool_id", "", "Character")
+	carried_furniture_id = SaveReader.read_string(data, "carried_furniture_id", "", "Character")
+	_update_carried_furniture_visual()

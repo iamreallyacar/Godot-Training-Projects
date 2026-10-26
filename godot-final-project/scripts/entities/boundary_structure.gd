@@ -34,6 +34,10 @@ const TEXTURE_DOOR_SIDE_OPEN: Texture2D = preload("res://assets/door_side_open.p
 @export var tile_b: Vector2i = Vector2i.ZERO
 # Open status for doors (BLP-7)
 @export var is_open: bool = false
+# Item ID of the placed building part (e.g. "wall", "door", BLD-11, BLD-12)
+@export var item_id: String = ""
+# True if placed by a player; unclaimed maps wipe player-built structures on weekly reset (WKC-6)
+@export var is_player_built: bool = false
 
 @onready var sprite: Sprite2D = $Sprite2D
 
@@ -44,6 +48,34 @@ func _ready() -> void:
 		snap_to_edge(tile_a, tile_b)
 	else:
 		_update_visuals()
+
+
+# Computes world position for a boundary structure given two adjacent tiles (BLP-4, BLP-5)
+static func get_structure_position(tile_map: TileMapLayer, first_tile: Vector2i, second_tile: Vector2i) -> Vector2:
+	# Horizontal edge: same column, different rows
+	if first_tile.x == second_tile.x:
+		var center_x: float = tile_map.map_to_local(first_tile).x
+		var edge_y: float = (tile_map.map_to_local(first_tile).y + tile_map.map_to_local(second_tile).y) / 2.0
+		return Vector2(center_x, edge_y + 3.0)
+
+	# Vertical edge: same row, different columns
+	var edge_x: float = (tile_map.map_to_local(first_tile).x + tile_map.map_to_local(second_tile).x) / 2.0
+	var tile_bottom_y: float = tile_map.map_to_local(first_tile).y + 24.0
+	return Vector2(edge_x, tile_bottom_y + 2.0)
+
+
+# Returns true if local map position falls within this structure's clickable bounding box (BLD-11, BLD-12)
+func contains_local_point(local_pos: Vector2) -> bool:
+	# Ensure sprite and texture exist
+	if not is_instance_valid(sprite):
+		sprite = get_node_or_null("Sprite2D")
+	if not is_instance_valid(sprite) or sprite.texture == null:
+		return false
+
+	# Grow bounds slightly so thin edges can be reliably clicked with the mouse
+	var tex_size: Vector2 = sprite.texture.get_size()
+	var bounds: Rect2 = Rect2(position + sprite.offset - tex_size / 2.0, tex_size).grow(4.0)
+	return bounds.has_point(local_pos)
 
 
 # Positions this structure along the shared boundary edge between two adjacent tiles (BLP-4, BLP-5)
@@ -157,6 +189,8 @@ func save() -> Dictionary:
 		"tile_b_x": tile_b.x,
 		"tile_b_y": tile_b.y,
 		"is_open": is_open,
+		"item_id": item_id,
+		"is_player_built": is_player_built,
 	}
 
 
@@ -165,6 +199,8 @@ func load_data(data: Dictionary) -> void:
 	structure_type = SaveReader.read_string(data, "structure_type", TYPE_WALL, "BoundaryStructure")
 	orientation = SaveReader.read_string(data, "orientation", ORIENTATION_HORIZONTAL, "BoundaryStructure")
 	is_open = SaveReader.read_bool(data, "is_open", false, "BoundaryStructure")
+	item_id = SaveReader.read_string(data, "item_id", "", "BoundaryStructure")
+	is_player_built = SaveReader.read_bool(data, "is_player_built", false, "BoundaryStructure")
 
 	var a_x: int = SaveReader.read_int(data, "tile_a_x", 0, "BoundaryStructure")
 	var a_y: int = SaveReader.read_int(data, "tile_a_y", 0, "BoundaryStructure")

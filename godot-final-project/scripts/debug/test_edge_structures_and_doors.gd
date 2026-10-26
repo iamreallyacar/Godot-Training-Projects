@@ -100,3 +100,10 @@ func _setup_scenario() -> void:
 
 	# Spawn a friendly guide NPC inside the room at (28, 24)
 	spawn_npc(Vector2i(28, 24), Character.Team.FRIENDLY, "wander", 100, "Room Guide")
+
+	# Grant player walls, doors, and a pickaxe for construction testing (BLD-1 - BLD-12, GSC-31)
+	var player: Character = get_player()
+	if player:
+		player.inventory.add_item("wall", 10)
+		player.inventory.add_item("door", 5)
+		player.inventory.add_item("pickaxe", 1)

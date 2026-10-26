@@ -26,8 +26,8 @@ func _setup_scenario() -> void:
 		player.equipment.equip("main_hand", "sword")
 		player.equipment.equip("off_hand", "shield")
 
-	# Spawn a punchbag dummy (high HP) for landing attacks to trigger sword skill level up
-	spawn_npc(Vector2i(26, 25), Character.Team.NEUTRAL, "wander", 5000, "Punchbag Dummy")
+	# Spawn a stationary punchbag dummy (high HP) directly east of player
+	spawn_npc(Vector2i(26, 25), Character.Team.NEUTRAL, "stand", 5000, "Punchbag Dummy")
 
-	# Spawn a weak hostile goblin nearby that attacks the player to trigger shield skill exp
-	spawn_npc(Vector2i(25, 27), Character.Team.HOSTILE, "wander", 100, "Sparring Goblin")
+	# Spawn a weak hostile sparring goblin directly south of player to test shield exp
+	spawn_npc(Vector2i(25, 26), Character.Team.HOSTILE, "stand", 100, "Sparring Goblin")

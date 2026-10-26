@@ -487,6 +487,7 @@ func reset_generated_maps(week: int = 0) -> void:
 			continue
 		if not world.map_type.is_empty():
 			world.reset_due = true
+			world.wipe_unclaimed_player_structures()
 
 
 # ==============================================================================

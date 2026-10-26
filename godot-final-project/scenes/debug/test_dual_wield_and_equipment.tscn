@@ -6,7 +6,6 @@
 [node name="TestDualWieldAndEquipment" instance=ExtResource("1_base")]
 script = ExtResource("2_script")
 test_title = "Dual Wield & Equipment"
-test_description = "Open inventory (I). Equip 2 swords to dual-wield, or spear to two-hand. Equip shield/helmet to observe Def increase."
 player_starting_inventory = [{
 "count": 1,
 "item": "sword",

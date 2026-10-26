@@ -6,6 +6,5 @@
 [node name="TestSettlementAndClaiming" instance=ExtResource("1_base")]
 script = ExtResource("2_script")
 test_title = "Settlement & Claiming"
-test_description = "Home settlement arena. Notice Danger=0, Livestock (Cow/Chicken). Press C to toggle faction claim. Press H to set as home."
 player_spawn_tile = Vector2i(7, 7)
 custom_map_scene_path = "res://scenes/maps/home_settlement.tscn"

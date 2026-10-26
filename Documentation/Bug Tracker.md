@@ -10,3 +10,9 @@
 	- Repro: Have an existing save file on disk, launch any test scenario from the Test Maps menu (or F6), and press Resume
 	- Cause: Test maps run standalone in an isolated environment without a standard Session instance; pressing Resume falls back to `TTL-6` / `SaveManager.get_latest_save_file()` logic, loading the previous save file into `GameScene` rather than resuming the active test map context
 	- Status: Open
+
+- `BUG-9` `INTEGER_DIVISION` warning in `maps.gd:235` when starting a new game - Low
+	- Symptoms: Engine outputs `W 0:00:09:287 GDScript::reload: Integer division. Decimal part will be discarded.` (<GDScript Error>INTEGER_DIVISION) at `maps.gd:235 @ GDScript::reload()` upon starting a new game or script reload
+	- Repro: Start a new game from the title screen
+	- Cause: `Maps.calculate_danger_level_from_reputation` performs `(rep / REPUTATION_PER_DANGER_LEVEL)` where both operands are integers (`int / int`), triggering GDScript's integer division warning
+	- Status: Open

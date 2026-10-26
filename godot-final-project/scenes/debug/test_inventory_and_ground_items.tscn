@@ -6,7 +6,6 @@
 [node name="TestInventoryAndGroundItems" instance=ExtResource("1_base")]
 script = ExtResource("2_script")
 test_title = "Inventory & Ground Items"
-test_description = "Walk onto items to auto-pickup (GRD-2). Press G to pick up own tile (GRD-3). Open inventory (I) to drag, swap, or drop items."
 player_starting_inventory = [{
 "count": 10,
 "item": "wood",

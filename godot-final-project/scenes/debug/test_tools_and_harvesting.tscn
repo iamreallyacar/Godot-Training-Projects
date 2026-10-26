@@ -6,7 +6,6 @@
 [node name="TestToolsAndHarvesting" instance=ExtResource("1_base")]
 script = ExtResource("2_script")
 test_title = "Tools & Harvesting"
-test_description = "Right-click Axe/Pickaxe in Tool Belt to hold tool. Left-click Tree/Rock: from afar pathfinds adjacent; adjacent harvests over 3 turns."
 player_starting_inventory = [{
 "count": 1,
 "item": "axe",

@@ -9,3 +9,7 @@ script = ExtResource("1_agfs1")
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1527045410]
 texture = ExtResource("2_rkhd4")
 offset = Vector2(0.5, -12)
+
+[node name="CarriedFurnitureSprite" type="Sprite2D" parent="." unique_id=1527045411]
+visible = false
+position = Vector2(0, -32)

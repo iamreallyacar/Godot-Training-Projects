@@ -431,7 +431,7 @@ func _on_inventory_slot_clicked(index: int) -> void:
 	_update_slot_interactivity()
 
 
-# Handles right-clicking an inventory slot: directly holds or holsters a tool (GSC-40)
+# Handles right-clicking an inventory slot: holds a tool or carries furniture (GSC-40, GSC-31, BLD-5)
 func _on_inventory_slot_right_clicked(index: int) -> void:
 	if not inventory or not character or index < 0 or index >= inventory.get_capacity():
 		return
@@ -448,6 +448,21 @@ func _on_inventory_slot_right_clicked(index: int) -> void:
 			character.holster_tool()
 		else:
 			character.hold_tool(item_id)
+		return
+
+	# If the item is a building part or furniture, grab it as carried furniture overhead (GSC-31, BLD-5)
+	if item and item.is_building_part():
+		# Return any currently carried furniture back into inventory
+		if character.has_carried_furniture():
+			var old_carried: String = character.get_carried_furniture_id()
+			character.clear_carried_furniture()
+			inventory.add_item(old_carried, 1)
+
+		# Remove one item from the slot and carry it overhead
+		inventory.remove_from_slot(index, 1)
+		character.carry_furniture(item_id)
+		_refresh()
+		return
 
 
 # Handles clicking on an equipment slot cell: picks up or equips/swaps (GSC-22)

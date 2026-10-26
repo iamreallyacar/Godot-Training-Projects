@@ -6,4 +6,3 @@
 [node name="TestEdgeStructuresAndDoors" instance=ExtResource("1_base")]
 script = ExtResource("2_script")
 test_title = "Edge Structures & Doors"
-test_description = "Enclosed room built with horizontal walls (48x54 px), vertical walls (6x96 px), front and side doors. Walls block pathfinding; doors automatically open when adjacent and pass through in 1 turn."

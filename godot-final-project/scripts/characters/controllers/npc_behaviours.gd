@@ -6,10 +6,13 @@ class_name NPCBehaviours
 
 # The behaviour NPCs have when their data names none
 const DEFAULT: String = "wander"
+# The stationary behaviour: waits in place every turn
+const STAND: String = "stand"
 
 # The controller script for each behaviour. A static var, like Actions.types, so scripts can refer back to this one
 static var controllers: Dictionary[String, GDScript] = {
 	"wander": NPCController,
+	"stand": StandController,
 }
 
 

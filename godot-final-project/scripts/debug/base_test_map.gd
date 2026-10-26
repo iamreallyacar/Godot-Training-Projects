@@ -12,8 +12,6 @@ const TITLE_SCREEN_PATH: String = "res://scenes/ui/title_screen.tscn"
 
 # Display title of this test scenario
 @export var test_title: String = "Test Scenario"
-# Brief description or instructions for the tester
-@export var test_description: String = "Press Esc or click Exit to return to title screen."
 # Initial tile coordinates where the player spawns
 @export var player_spawn_tile: Vector2i = Vector2i(25, 25)
 # Initial player display name
@@ -43,7 +41,6 @@ const TITLE_SCREEN_PATH: String = "res://scenes/ui/title_screen.tscn"
 @onready var tool_belt: ToolBelt = get_node_or_null("ToolBelt")
 
 @onready var test_title_label: Label = %TestTitleLabel
-@onready var test_description_label: Label = %TestDescriptionLabel
 @onready var restart_button: Button = %RestartButton
 @onready var exit_button: Button = %ExitButton
 
@@ -139,11 +136,10 @@ func _setup_player() -> void:
 	_local_player = maps.spawn_player(player_data)
 
 
-# Populates the scenario header overlay with title and description text
+# Populates the scenario header overlay with the scenario title
 func _update_overlay() -> void:
-	# Set header labels
+	# Set header title
 	test_title_label.text = test_title
-	test_description_label.text = test_description
 
 
 # Virtual hook overridden by specific test scenarios to add custom entities or state

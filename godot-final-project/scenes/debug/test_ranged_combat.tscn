@@ -6,7 +6,6 @@
 [node name="TestRangedCombat" instance=ExtResource("1_base")]
 script = ExtResource("2_script")
 test_title = "Ranged Combat"
-test_description = "Bow equipped. L-click dummy at 2 or 5 tiles to shoot. Dummy at 7 tiles is out of range. R-click goblin to auto-engage."
 player_starting_inventory = [{
 "count": 1,
 "item": "bow",

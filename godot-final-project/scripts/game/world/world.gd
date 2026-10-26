@@ -308,6 +308,50 @@ func get_boundary_structures() -> Array[BoundaryStructure]:
 	return list
 
 
+# Returns true if an actor is permitted to place a structure on the edge between tile_a and tile_b (BLD-1, BLD-2, BLD-3, BLD-4)
+func can_construct_at(actor: Character, tile_a: Vector2i, tile_b: Vector2i) -> bool:
+	# Only adjacent tiles can share a boundary edge
+	if absi(tile_a.x - tile_b.x) + absi(tile_a.y - tile_b.y) != 1:
+		return false
+
+	# Must not already have a boundary structure on this edge
+	if get_boundary_structure_at(tile_a, tile_b) != null:
+		return false
+
+	# Non-settlement maps allow construction anywhere without claiming requirements (BLD-1)
+	if not is_settlement:
+		return true
+
+	# On settlement maps, players can build anywhere if the settlement belongs to the player (BLD-2, BLD-4)
+	if actor and actor.is_player:
+		return owning_faction == FACTION_PLAYER
+
+	# Settlements not owned by the player disallow player construction (BLD-3)
+	return false
+
+
+# Wipes all player-built boundary structures and ground items on this map if unclaimed (WKC-6)
+func wipe_unclaimed_player_structures() -> void:
+	# Settlement maps do not wipe structures (CLM-7)
+	if is_settlement:
+		return
+
+	# Collect all player-built boundary structures
+	var to_despawn: Array[int] = []
+	for structure: BoundaryStructure in boundary_structures.values():
+		if structure.is_player_built:
+			to_despawn.append(structure.entity_id)
+
+	# Collect all ground items
+	for entity: Entity in entities.values():
+		if entity is GroundItem:
+			to_despawn.append(entity.entity_id)
+
+	# Despawn the collected entities
+	for entity_id: int in to_despawn:
+		despawn_entity(entity_id)
+
+
 # Returns true if an edge barrier (such as a wall) blocks traversal between two adjacent tiles (BLP-1, BLP-5)
 func has_boundary_barrier(tile_a: Vector2i, tile_b: Vector2i) -> bool:
 	var structure: BoundaryStructure = get_boundary_structure_at(tile_a, tile_b)

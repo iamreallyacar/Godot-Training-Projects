@@ -9,8 +9,8 @@ extends BaseTestMap
 
 # Called during initialization to set up equipment test conditions
 func _setup_scenario() -> void:
-	# Spawn a target dummy right next to the player for immediate weapon testing
-	spawn_npc(Vector2i(26, 25), Character.Team.NEUTRAL, "wander", 2000, "Sturdy Dummy")
+	# Spawn a stationary target dummy right next to the player for immediate weapon testing
+	spawn_npc(Vector2i(26, 25), Character.Team.NEUTRAL, "stand", 2000, "Sturdy Dummy")
 
 	# Spawn ground equipment items nearby for pickup and equipping testing
 	spawn_item(Vector2i(24, 26), "shield", 1)

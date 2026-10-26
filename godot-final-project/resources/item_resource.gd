@@ -30,6 +30,8 @@ enum EquipmentType {
 @export var stat_modifiers: Dictionary = {}
 # Tool type for gathering and harvesting (e.g. "axe", "pickaxe", "shovel", TLS-1, TLS-2, TLS-3)
 @export var tool_type: String = ""
+# Structure type for building parts and furniture (e.g. "wall", "door", BLD-5, GSC-31)
+@export var structure_type: String = ""
 
 
 # Returns the item's icon, or MISSING_ICON if it has none yet
@@ -99,6 +101,21 @@ func is_pickaxe() -> bool:
 func is_shovel() -> bool:
 	# Matches shovel tool type
 	return tool_type == "shovel"
+
+
+# Returns true if this item is a building part or furniture (BLD-5, GSC-31)
+func is_building_part() -> bool:
+	return not structure_type.is_empty()
+
+
+# Returns true if this item places a wall structure (BLD-5)
+func is_wall() -> bool:
+	return structure_type == "wall"
+
+
+# Returns true if this item places a door structure (BLD-5)
+func is_door() -> bool:
+	return structure_type == "door"
 
 
 # Returns the weapon subtype for skill progression (SKL-11, SKL-12, SKL-13)

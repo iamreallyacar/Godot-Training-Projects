@@ -6,7 +6,6 @@
 [node name="TestProgressionAndSkills" instance=ExtResource("1_base")]
 script = ExtResource("2_script")
 test_title = "Progression & Skills"
-test_description = "Sword & Shield skills pre-set to 990/1000 exp. Hit dummy 2x to level up Sword. Let goblin hit shield to level up Shield."
 player_starting_inventory = [{
 "count": 1,
 "item": "sword",

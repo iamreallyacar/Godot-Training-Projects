@@ -71,6 +71,7 @@
 - Documentation/Architecture.md - where to add things, how problems are reported, host and client, checks
 - Documentation/Requirements/Turn Rules.md - the turn system's rules (TR ids cited by code and tests)
 - Documentation/Code Review.md - known limits waiting for a requirements
+- Documentation/Test Instructions.md - click by click instructions and expected outcomes for test scenarios
 
 ## Documentation
 

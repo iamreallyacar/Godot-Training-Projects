@@ -6,4 +6,3 @@
 [node name="TestPlayground" instance=ExtResource("1_base")]
 script = ExtResource("2_script")
 test_title = "Playground & Feature Testbed"
-test_description = "Walk with left click. Attack hostile goblin. Pick up items (G). Open inventory (I). Esc to exit."

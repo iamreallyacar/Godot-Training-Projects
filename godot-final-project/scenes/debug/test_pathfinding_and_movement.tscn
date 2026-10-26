@@ -6,4 +6,3 @@
 [node name="TestPathfindingAndMovement" instance=ExtResource("1_base")]
 script = ExtResource("2_script")
 test_title = "Pathfinding & Movement"
-test_description = "L-click behind the dummy wall to path through the opening. L-click own tile to wait 1 turn. Notice 4-direction cardinal pathing."
