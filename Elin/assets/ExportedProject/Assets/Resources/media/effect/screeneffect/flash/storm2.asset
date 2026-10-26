@@ -1,0 +1,49 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -613778371, guid: 7d6360ce7459a200d1e8f8d2aa23e968, type: 3}
+  m_Name: storm2
+  m_EditorClassIdentifier:
+  color: {r: 0.09803922, g: 0.09803922, b: 0.09803922, a: 1}
+  ease:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: -0.0006242478
+      value: 0.00015014806
+      inSlope: 15.309926
+      outSlope: 15.309926
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.024561875
+    - serializedVersion: 3
+      time: 0.13132945
+      value: 0.9853401
+      inSlope: 0.18519117
+      outSlope: 0.18519117
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.073325776
+    - serializedVersion: 3
+      time: 0.99586797
+      value: 0.003352791
+      inSlope: -0.30725414
+      outSlope: -0.30725414
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.058526743
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  duration: 0.5

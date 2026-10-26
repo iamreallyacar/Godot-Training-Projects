@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Meta>
+  <title>Slot</title>
+  <id>elin_minigame_slot</id>
+  <author>Lafrontier</author>
+  <builtin>true</builtin>
+  <loadPriority>-5</loadPriority>
+  <version>0.22.1</version>
+  <description>Built in minigame.
+  </description>
+</Meta>

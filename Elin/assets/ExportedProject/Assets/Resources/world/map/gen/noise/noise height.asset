@@ -1,0 +1,47 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -928094852, guid: a44db2ae373946ded69dbd888c0e23a4, type: 3}
+  m_Name: noise height
+  m_EditorClassIdentifier:
+  preview:
+    type: 3
+    textureSize: 256
+    vertical: 0
+  noiseType: 5
+  power: 7.8839946
+  scale: -25
+  frequency: 0.18091655
+  min: 0
+  max: 20
+  mod: 1.5
+  useInt: 0
+  offset: {x: 0, y: 0, z: 0}
+  previewSeed: 0
+  fractalType: 0
+  octaves: 9
+  lacunarity: -0.50736284
+  gain: 7.0410943
+  cellularDistanceFunction: 1
+  cellularReturnType: 1
+  cellularNoiseLookupType: 2
+  cellularNoiseLookupFrequency: -0.21320775
+  cellularDistanceIndex0: 0
+  cellularDistanceIndex1: 1
+  cellularJitter: 0.533
+  perturbType: 0
+  perturbAmp: -0.24883296
+  perturbFrequency: 0.26053262
+  perturbNormaliseLength: 1.2993139
+  perturbOctaves: 4
+  perturbLacunarity: 2.3370295
+  perturbGain: 1.1861974
+  filter: {fileID: 0}

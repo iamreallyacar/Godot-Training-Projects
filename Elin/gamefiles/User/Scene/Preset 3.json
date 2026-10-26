@@ -1,0 +1,12 @@
+{
+  "$id": "1",
+  "idLiquid": "Emerald",
+  "idLut": "LUT_Vice3",
+  "idOverlay": "None",
+  "idRefraction": "Gentle",
+  "gradientWater": true,
+  "lutBlend": 0.640000165,
+  "lutBrightness": 0.950526237,
+  "lutContrast": 0.8426317,
+  "lutSaturation": 1.0
+}

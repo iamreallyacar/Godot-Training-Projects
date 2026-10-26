@@ -1,0 +1,12 @@
+{
+  "$id": "1",
+  "idLiquid": "Default",
+  "idLut": "LUT_Vice11",
+  "idOverlay": "Amber",
+  "idRefraction": "Default Alt",
+  "gradientWater": true,
+  "lutBlend": 0.640000165,
+  "lutBrightness": 1.08210516,
+  "lutContrast": 0.9768423,
+  "lutSaturation": 1.0
+}

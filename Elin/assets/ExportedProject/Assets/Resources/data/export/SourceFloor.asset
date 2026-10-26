@@ -1,0 +1,8043 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -96174802, guid: 7d6360ce7459a200d1e8f8d2aa23e968, type: 3}
+  m_Name: SourceFloor
+  m_EditorClassIdentifier:
+  autoID: 0
+  isNew: 1
+  nameSheet: Floor
+  nameBook: SourceBlock.xlsx
+  rows:
+  - _index: 0
+    tiles: 06000000
+    _tiles: 06000000
+    skins:
+    colorMod: 100
+    sort: 0
+    value: 0
+    LV: 1
+    chance: 0
+    tempChance: 0
+    snowTile: 0
+    name:
+    name_JP:
+    detail:
+    detail_JP:
+    _idRenderData:
+    _tileType: None
+    defMat: oak
+    colorType:
+    category: floor
+    idSound:
+    aliasPref:
+    components:
+    - '-'
+    factory:
+    - x
+    recipeKey: []
+    tag: []
+    W: 1
+    H: 1
+    multisize: 0
+    fixedMaterial: 0
+    pref:
+      ints: 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+    id: 0
+    hp: 100
+    alias:
+    soundFoot:
+    idBiome:
+    reqHarvest:
+    - digging
+    - 1
+    anime:
+    defBlock: block_raw
+    bridgeBlock: pillar31
+    edge: 0
+    autotile: 0
+    autotilePriority: 0
+    autotileBrightness: 0
+    nonGradient: 0
+    isBeach: 0
+    snowtile: 0
+    ignoreTransition: 0
+  - _index: 1
+    tiles: c8000000d2000000d3000000d4000000
+    _tiles: 400000004a0000004b0000004c000000
+    skins:
+    colorMod: 100
+    sort: 1107
+    value: 0
+    LV: 24
+    chance: 0
+    tempChance: 0
+    snowTile: 0
+    name: solid soil floor
+    name_JP: 固い土の床
+    detail:
+    detail_JP:
+    _idRenderData:
+    _tileType: Floor
+    defMat: soil
+    colorType:
+    category: floor
+    idSound:
+    aliasPref:
+    components:
+    - chunk@soil/1
+    factory:
+    - factory_floor
+    recipeKey: []
+    tag:
+    - soil
+    W: 1
+    H: 1
+    multisize: 0
+    fixedMaterial: 0
+    pref:
+      ints: 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+    id: 1
+    hp: 100
+    alias: floor_raw
+    soundFoot: dirt
+    idBiome:
+    reqHarvest:
+    - digging
+    - 1
+    anime:
+    defBlock: block_raw
+    bridgeBlock: pillar31
+    edge: 5
+    autotile: 0
+    autotilePriority: 0
+    autotileBrightness: 0
+    nonGradient: 0
+    isBeach: 0
+    snowtile: 0
+    ignoreTransition: 0
+  - _index: 2
+    tiles: 08000000
+    _tiles: 08000000
+    skins:
+    colorMod: 100
+    sort: 3
+    value: 10
+    LV: 1
+    chance: 0
+    tempChance: 0
+    snowTile: 0
+    name: Special Floor (Interior)
+    name_JP: 特殊フロア(室内)
+    detail:
+    detail_JP:
+    _idRenderData:
+    _tileType: InvisiBlock
+    defMat: oak
+    colorType:
+    category: floor
+    idSound:
+    aliasPref:
+    components:
+    - log/1
+    factory:
+    - x
+    recipeKey: []
+    tag:
+    - editor
+    W: 1
+    H: 1
+    multisize: 0
+    fixedMaterial: 0
+    pref:
+      ints: 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+    id: 2
+    hp: 100
+    alias: floor_editor1
+    soundFoot: wood
+    idBiome:
+    reqHarvest:
+    - digging
+    - 1
+    anime:
+    defBlock: block_raw
+    bridgeBlock: pillar31
+    edge: 0
+    autotile: 0
+    autotilePriority: 0
+    autotileBrightness: 0
+    nonGradient: 0
+    isBeach: 0
+    snowtile: 0
+    ignoreTransition: 0
+  - _index: 3
+    tiles: 07000000
+    _tiles: 07000000
+    skins:
+    colorMod: 100
+    sort: 4
+    value: 10
+    LV: 1
+    chance: 0
+    tempChance: 0
+    snowTile: 0
+    name: Special Floor (Exterior)
+    name_JP: 特殊フロア(野外)
+    detail:
+    detail_JP:
+    _idRenderData:
+    _tileType: Floor
+    defMat: oak
+    colorType:
+    category: floor
+    idSound:
+    aliasPref:
+    components:
+    - log/1
+    factory:
+    - x
+    recipeKey: []
+    tag:
+    - editor
+    W: 1
+    H: 1
+    multisize: 0
+    fixedMaterial: 0
+    pref:
+      ints: 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+    id: 3
+    hp: 100
+    alias: floor_editor2
+    soundFoot: wood
+    idBiome:
+    reqHarvest:
+    - digging
+    - 1
+    anime:
+    defBlock: block_raw
+    bridgeBlock: pillar31
+    edge: 0
+    autotile: 0
+    autotilePriority: 0
+    autotileBrightness: 0
+    nonGradient: 0
+    isBeach: 0
+    snowtile: 0
+    ignoreTransition: 0
+  - _index: 4
+    tiles: bc02000044fdffff
+    _tiles: e000000020ffffff
+    skins:
+    colorMod: 100
+    sort: 1113
+    value: 10
+    LV: 24
+    chance: 0
+    tempChance: 0
+    snowTile: 0
+    name: field
+    name_JP: 畑
+    detail:
+    detail_JP:
+    _idRenderData:
+    _tileType: Floor
+    defMat: soil
+    colorType:
+    category: floor_field
+    idSound:
+    aliasPref:
+    components:
+    - chunk@soil/3
+    factory:
+    - factory_floor
+    recipeKey: []
+    tag:
+    - soil
+    - snowtile
+    - noSnow
+    W: 1
+    H: 1
+    multisize: 0
+    fixedMaterial: 0
+    pref:
+      ints: 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+    id: 4
+    hp: 100
+    alias: field
+    soundFoot: dirt
+    idBiome:
+    reqHarvest:
+    - digging
+    - 1
+    anime:
+    defBlock: block_raw
+    bridgeBlock: pillar31
+    edge: 5
+    autotile: 0
+    autotilePriority: 0
+    autotileBrightness: 0
+    nonGradient: 0
+    isBeach: 0
+    snowtile: 1
+    ignoreTransition: 0
+  - _index: 5
+    tiles: 59020000a7fdffff
+    _tiles: c10000003fffffff
+    skins:
+    colorMod: 100
+    sort: 1137
+    value: 10
+    LV: 12
+    chance: 0
+    tempChance: 0
+    snowTile: 0
+    name: plank floor
+    name_JP: 板の床
+    detail:
+    detail_JP:
+    _idRenderData:
+    _tileType: Floor
+    defMat: oak
+    colorType:
+    category: floor
+    idSound:
+    aliasPref:
+    components:
+    - plank/1
+    factory:
+    - factory_floor
+    recipeKey: []
+    tag: []
+    W: 1
+    H: 1
+    multisize: 0
+    fixedMaterial: 0
+    pref:
+      ints: 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+    id: 5
+    hp: 100
+    alias: floor_log
+    soundFoot: wood
+    idBiome:
+    reqHarvest:
+    - digging
+    - 1
+    anime:
+    defBlock: block_plank
+    bridgeBlock: pillar31
+    edge: 0
+    autotile: 0
+    autotilePriority: 0
+    autotileBrightness: 0
+    nonGradient: 0
+    isBeach: 0
+    snowtile: 0
+    ignoreTransition: 0
+  - _index: 6
+    tiles: f5010000
+    _tiles: a1000000
+    skins:
+    colorMod: 250
+    sort: 1164
+    value: 10
+    LV: 6
+    chance: 0
+    tempChance: 0
+    snowTile: 0
+    name: stone floor
+    name_JP: 石の床
+    detail:
+    detail_JP:
+    _idRenderData:
+    _tileType: Floor
+    defMat: granite
+    colorType:
+    category: floor
+    idSound:
+    aliasPref:
+    components:
+    - rock/1
+    factory:
+    - factory_floor
+    recipeKey:
+    - '*'
+    tag: []
+    W: 1
+    H: 1
+    multisize: 0
+    fixedMaterial: 0
+    pref:
+      ints: 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+    id: 6
+    hp: 100
+    alias: floor_rock
+    soundFoot: stone
+    idBiome:
+    reqHarvest:
+    - digging
+    - 1
+    anime:
+    defBlock: block_rock3
+    bridgeBlock: pillar31
+    edge: 0
+    autotile: 0
+    autotilePriority: 0
+    autotileBrightness: 0
+    nonGradient: 0
+    isBeach: 0
+    snowtile: 0
+    ignoreTransition: 0
+  - _index: 7
+    tiles: 21030000
+    _tiles: 01010000
+    skins:
+    colorMod: 100
+    sort: 1200
+    value: 10
+    LV: 15
+    chance: 0
+    tempChance: 0
+    snowTile: 0
+    name: carpet
+    name_JP: カーペット
+    detail:
+    detail_JP:
+    _idRenderData:
+    _tileType: Floor
+    defMat: rubinus
+    colorType:
+    category: floor
+    idSound:
+    aliasPref:
+    components:
+    - dye/1
+    factory:
+    - factory_floor
+    recipeKey: []
+    tag: []
+    W: 1
+    H: 1
+    multisize: 0
+    fixedMaterial: 0
+    pref:
+      ints: 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+    id: 7
+    hp: 100
+    alias: floor_carpet
+    soundFoot: carpet
+    idBiome:
+    reqHarvest:
+    - digging
+    - 1
+    anime:
+    defBlock: block_deco
+    bridgeBlock: pillar31
+    edge: 0
+    autotile: 0
+    autotilePriority: 80
+    autotileBrightness: 0
+    nonGradient: 0
+    isBeach: 0
+    snowtile: 0
+    ignoreTransition: 0
+  - _index: 8
+    tiles: 85030000
+    _tiles: 21010000
+    skins:
+    colorMod: 100
+    sort: 1210
+    value: 10
+    LV: 18
+    chance: 0
+    tempChance: 0
+    snowTile: 0
+    name: carpet
+    name_JP: カーペット
+    detail:
+    detail_JP:
+    _idRenderData:
+    _tileType: Floor
+    defMat: topaz
+    colorType:
+    category: floor
+    idSound:
+    aliasPref:
+    components:
+    - dye/1
+    factory:
+    - factory_floor
+    recipeKey: []
+    tag: []
+    W: 1
+    H: 1
+    multisize: 0
+    fixedMaterial: 0
+    pref:
+      ints: 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+    id: 8
+    hp: 100
+    alias: floor_deco
+    soundFoot: carpet
+    idBiome:
+    reqHarvest:
+    - digging
+    - 1
+    anime:
+    defBlock: block_deco
+    bridgeBlock: pillar31
+    edge: 0
+    autotile: 0
+    autotilePriority: 80
+    autotileBrightness: 0
+    nonGradient: 0
+    isBeach: 0
+    snowtile: 0
+    ignoreTransition: 0
+  - _index: 9
+    tiles: 8703000023030000
+    _tiles: 2301000003010000
+    skins:
+    colorMod: 100
+    sort: 1201
+    value: 10
+    LV: 15
+    chance: 0
+    tempChance: 0
+    snowTile: 0
+    name: carpet
+    name_JP: カーペット
+    detail:
+    detail_JP:
+    _idRenderData:
+    _tileType: Floor
+    defMat: cobalt
+    colorType:
+    category: floor
+    idSound:
+    aliasPref:
+    components:
+    - dye/1
+    factory:
+    - factory_floor
+    recipeKey: []
+    tag: []
+    W: 1
+    H: 1
+    multisize: 0
+    fixedMaterial: 0
+    pref:
+      ints: 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+    id: 9
+    hp: 100
+    alias: floor_carpet2
+    soundFoot: carpet
+    idBiome:
+    reqHarvest:
+    - digging
+    - 1
+    anime:
+    defBlock: block_deco
+    bridgeBlock: pillar31
+    edge: 0
+    autotile: 5
+    autotilePriority: 60
+    autotileBrightness: 0
+    nonGradient: 0
+    isBeach: 0
+    snowtile: 0
+    ignoreTransition: 0
+  - _index: 10
+    tiles: 8b0300008c030000
+    _tiles: 2701000028010000
+    skins:
+    colorMod: 100
+    sort: 1100
+    value: 10
+    LV: 15
+    chance: 0
+    tempChance: 0
+    snowTile: 0
+    name: support floor
+    name_JP: 足場の床
+    detail:
+    detail_JP:
+    _idRenderData:
+    _tileType: FloorScaffold
+    defMat: mahogany
+    colorType:
+    category: floor
+    idSound:
+    aliasPref:
+    components:
+    - plank/1
+    factory:
+    - factory_floor
+    recipeKey:
+    - '*'
+    tag:
+    - noFloor
+    - snowtile
+    - noSnow
+    W: 1
+    H: 1
+    multisize: 0
+    fixedMaterial: 0
+    pref:
+      ints: 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+    id: 10
+    hp: 100
+    alias: floor_scaffold
+    soundFoot: wood
+    idBiome:
+    reqHarvest:
+    - digging
+    - 1
+    anime:
+    defBlock: block_raw
+    bridgeBlock: pillar31
+    edge: 0
+    autotile: 0
+    autotilePriority: 0
+    autotileBrightness: 0
+    nonGradient: 0
+    isBeach: 0
+    snowtile: 1
+    ignoreTransition: 0
+  - _index: 11
+    tiles: 24030000
+    _tiles: 04010000
+    skins:
+    colorMod: 100
+    sort: 1219
+    value: 10
+    LV: 22
+    chance: 0
+    tempChance: 0
+    snowTile: 0
+    name: glass floor
+    name_JP: 硝子の床
+    detail:
+    detail_JP:
+    _idRenderData: floorEx
+    _tileType: Floor
+    defMat: glass
+    colorType:
+    category: floor
+    idSound:
+    aliasPref:
+    components:
+    - glass
+    factory:
+    - factory_floor
+    recipeKey: []
+    tag: []
+    W: 1
+    H: 1
+    multisize: 0
+    fixedMaterial: 0
+    pref:
+      ints: 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+    id: 11
+    hp: 100
+    alias: floor_glass
+    soundFoot: glass
+    idBiome:
+    reqHarvest:
+    - digging
+    - 1
+    anime:
+    defBlock: block_rock3
+    bridgeBlock: pillar31
+    edge: 0
+    autotile: 0
+    autotilePriority: 0
+    autotileBrightness: 0
+    nonGradient: 0
+    isBeach: 0
+    snowtile: 0
+    ignoreTransition: 0
+  - _index: 12
+    tiles: 25030000
+    _tiles: 05010000
+    skins:
+    colorMod: 100
+    sort: 1175
+    value: 10
+    LV: 23
+    chance: 0
+    tempChance: 0
+    snowTile: 0
+    name: stone floor
+    name_JP: 石の床
+    detail:
+    detail_JP:
+    _idRenderData:
+    _tileType: Floor
+    defMat: granite
+    colorType:
+    category: floor
+    idSound:
+    aliasPref:
+    components:
+    - cutstone
+    factory:
+    - factory_floor
+    recipeKey: []
+    tag: []
+    W: 1
+    H: 1
+    multisize: 0
+    fixedMaterial: 0
+    pref:
+      ints: 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+    id: 12
+    hp: 100
+    alias: pedestal_stone
+    soundFoot: stone
+    idBiome:
+    reqHarvest:
+    - digging
+    - 1
+    anime:
+    defBlock: block_rock3
+    bridgeBlock: pillar31
+    edge: 0
+    autotile: 0
+    autotilePriority: 0
+    autotileBrightness: 0
+    nonGradient: 0
+    isBeach: 0
+    snowtile: 0
+    ignoreTransition: 0
+  - _index: 13
+    tiles: 26030000
+    _tiles: 06010000
+    skins:
+    colorMod: 100
+    sort: 1220
+    value: 10
+    LV: 22
+    chance: 0
+    tempChance: 0
+    snowTile: 0
+    name: mirror floor
+    name_JP: 鏡の床
+    detail:
+    detail_JP:
+    _idRenderData: floorEx
+    _tileType: Floor
+    defMat: glass
+    colorType:
+    category: floor
+    idSound:
+    aliasPref:
+    components:
+    - glass
+    factory:
+    - factory_floor
+    recipeKey: []
+    tag: []
+    W: 1
+    H: 1
+    multisize: 0
+    fixedMaterial: 0
+    pref:
+      ints: 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+    id: 13
+    hp: 100
+    alias: floor_mirror
+    soundFoot: glass
+    idBiome:
+    reqHarvest:
+    - digging
+    - 1
+    anime:
+    defBlock: block_rock3
+    bridgeBlock: pillar31
+    edge: 0
+    autotile: 0
+    autotilePriority: 0
+    autotileBrightness: 0
+    nonGradient: 0
+    isBeach: 0
+    snowtile: 0
+    ignoreTransition: 0
+  - _index: 14
+    tiles: f6010000
+    _tiles: a2000000
+    skins:
+    colorMod: 100
+    sort: 1166
+    value: 10
+    LV: 6
+    chance: 0
+    tempChance: 0
+    snowTile: 0
+    name: stone floor
+    name_JP: 石の床
+    detail:
+    detail_JP:
+    _idRenderData:
+    _tileType: Floor
+    defMat: granite
+    colorType:
+    category: floor
+    idSound:
+    aliasPref:
+    components:
+    - rock/1
+    factory:
+    - factory_floor
+    recipeKey:
+    - '*'
+    tag: []
+    W: 1
+    H: 1
+    multisize: 0
+    fixedMaterial: 0
+    pref:
+      ints: 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+    id: 14
+    hp: 100
+    alias: floor_rock2
+    soundFoot: stone
+    idBiome:
+    reqHarvest:
+    - digging
+    - 1
+    anime:
+    defBlock: block_rock3
+    bridgeBlock: pillar31
+    edge: 0
+    autotile: 0
+    autotilePriority: 0
+    autotileBrightness: 0
+    nonGradient: 0
+    isBeach: 0
+    snowtile: 0
+    ignoreTransition: 0
+  - _index: 15
+    tiles: f7010000
+    _tiles: a3000000
+    skins:
+    colorMod: 100
+    sort: 1165
+    value: 10
+    LV: 6
+    chance: 0
+    tempChance: 0
+    snowTile: 0
+    name: stone floor
+    name_JP: 石の床
+    detail:
+    detail_JP:
+    _idRenderData:
+    _tileType: Floor
+    defMat: granite
+    colorType:
+    category: floor
+    idSound:
+    aliasPref:
+    components:
+    - rock/1
+    factory:
+    - factory_floor
+    recipeKey:
+    - '*'
+    tag: []
+    W: 1
+    H: 1
+    multisize: 0
+    fixedMaterial: 0
+    pref:
+      ints: 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+    id: 15
+    hp: 100
+    alias: floor_rock3
+    soundFoot: stone
+    idBiome:
+    reqHarvest:
+    - digging
+    - 1
+    anime:
+    defBlock: block_rock3
+    bridgeBlock: pillar31
+    edge: 0
+    autotile: 0
+    autotilePriority: 0
+    autotileBrightness: 0
+    nonGradient: 0
+    isBeach: 0
+    snowtile: 0
+    ignoreTransition: 0
+  - _index: 16
+    tiles: f8010000
+    _tiles: a4000000
+    skins:
+    colorMod: 100
+    sort: 1168
+    value: 10
+    LV: 14
+    chance: 0
+    tempChance: 0
+    snowTile: 0
+    name: stone floor
+    name_JP: 石の床
+    detail:
+    detail_JP:
+    _idRenderData:
+    _tileType: Floor
+    defMat: granite
+    colorType:
+    category: floor
+    idSound:
+    aliasPref:
+    components:
+    - cutstone
+    factory:
+    - factory_floor
+    recipeKey: []
+    tag: []
+    W: 1
+    H: 1
+    multisize: 0
+    fixedMaterial: 0
+    pref:
+      ints: 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+    id: 16
+    hp: 100
+    alias: floor_rock4
+    soundFoot: stone
+    idBiome:
+    reqHarvest:
+    - digging
+    - 1
+    anime:
+    defBlock: block_rock3
+    bridgeBlock: pillar31
+    edge: 0
+    autotile: 0
+    autotilePriority: 0
+    autotileBrightness: 0
+    nonGradient: 0
+    isBeach: 0
+    snowtile: 0
+    ignoreTransition: 0
+  - _index: 17
+    tiles: f9010000
+    _tiles: a5000000
+    skins:
+    colorMod: 250
+    sort: 1189
+    value: 10
+    LV: 11
+    chance: 0
+    tempChance: 0
+    snowTile: 0
+    name: rusty metal floor
+    name_JP: 錆びた金属の床
+    detail:
+    detail_JP:
+    _idRenderData:
+    _tileType: Floor
+    defMat: iron
+    colorType:
+    category: floor
+    idSound:
+    aliasPref:
+    components:
+    - ingot
+    factory:
+    - factory_floor
+    recipeKey: []
+    tag: []
+    W: 1
+    H: 1
+    multisize: 0
+    fixedMaterial: 0
+    pref:
+      ints: 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+    id: 17
+    hp: 100
+    alias: floor_metal
+    soundFoot: metal
+    idBiome: Factory
+    reqHarvest:
+    - digging
+    - 20
+    anime:
+    defBlock: block_rock3
+    bridgeBlock: pillar31
+    edge: 0
+    autotile: 0
+    autotilePriority: 0
+    autotileBrightness: 0
+    nonGradient: 0
+    isBeach: 0
+    snowtile: 0
+    ignoreTransition: 0
+  - _index: 18
+    tiles: fa010000
+    _tiles: a6000000
+    skins:
+    colorMod: 250
+    sort: 1190
+    value: 10
+    LV: 17
+    chance: 0
+    tempChance: 0
+    snowTile: 0
+    name: metal floor
+    name_JP: 金属の床
+    detail:
+    detail_JP:
+    _idRenderData: floorEx
+    _tileType: Floor
+    defMat: steel
+    colorType:
+    category: floor
+    idSound:
+    aliasPref:
+    components:
+    - ingot
+    factory:
+    - factory_floor
+    recipeKey: []
+    tag: []
+    W: 1
+    H: 1
+    multisize: 0
+    fixedMaterial: 0
+    pref:
+      ints: 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+    id: 18
+    hp: 100
+    alias: floor_metal2
+    soundFoot: metal
+    idBiome: Factory
+    reqHarvest:
+    - digging
+    - 20
+    anime:
+    defBlock: block_rock3
+    bridgeBlock: pillar31
+    edge: 0
+    autotile: 0
+    autotilePriority: 0
+    autotileBrightness: 0
+    nonGradient: 0
+    isBeach: 0
+    snowtile: 0
+    ignoreTransition: 0
+  - _index: 19
+    tiles: fb010000
+    _tiles: a7000000
+    skins:
+    colorMod: 100
+    sort: 1170
+    value: 10
+    LV: 14
+    chance: 0
+    tempChance: 0
+    snowTile: 0
+    name: stone floor
+    name_JP: 石の床
+    detail:
+    detail_JP:
+    _idRenderData:
+    _tileType: Floor
+    defMat: granite
+    colorType:
+    category: floor
+    idSound:
+    aliasPref:
+    components:
+    - cutstone
+    factory:
+    - factory_floor
+    recipeKey: []
+    tag: []
+    W: 1
+    H: 1
+    multisize: 0
+    fixedMaterial: 0
+    pref:
+      ints: 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+    id: 19
+    hp: 100
+    alias: floor_rock5
+    soundFoot: stone
+    idBiome:
+    reqHarvest:
+    - digging
+    - 1
+    anime:
+    defBlock: block_rock3
+    bridgeBlock: pillar31
+    edge: 0
+    autotile: 0
+    autotilePriority: 0
+    autotileBrightness: 0
+    nonGradient: 0
+    isBeach: 0
+    snowtile: 0
+    ignoreTransition: 0
+  - _index: 20
+    tiles: 98080000
+    _tiles: c0020000
+    skins:
+    colorMod: 100
+    sort: 1245
+    value: 0
+    LV: 50
+    chance: 0
+    tempChance: 0
+    snowTile: 0
+    name: magma
+    name_JP: マグマの床
+    detail:
+    detail_JP:
+    _idRenderData:
+    _tileType: Floor
+    defMat: magma
+    colorType:
+    category: floor
+    idSound:
+    aliasPref:
+    components:
+    - dye
+    factory:
+    - factory_floor
+    recipeKey: []
+    tag:
+    - noBridge
+    W: 1
+    H: 1
+    multisize: 0
+    fixedMaterial: 0
+    pref:
+      ints: 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+    id: 20
+    hp: 100
+    alias: floor_magma
+    soundFoot: magma
+    idBiome:
+    reqHarvest:
+    - digging
+    - 1
+    anime: 06000000c8000000
+    defBlock: block_test3b
+    bridgeBlock: pillar31
+    edge: 0
+    autotile: 0
+    autotilePriority: 0
+    autotileBrightness: 0
+    nonGradient: 0
+    isBeach: 0
+    snowtile: 0
+    ignoreTransition: 0
+  - _index: 21
+    tiles: 5d020000a3fdffff
+    _tiles: c50000003bffffff
+    skins:
+    colorMod: 100
+    sort: 1130
+    value: 10
+    LV: 2
+    chance: 0
+    tempChance: 0
+    snowTile: 0
+    name: log floor
+    name_JP: 丸太の床
+    detail:
+    detail_JP:
+    _idRenderData:
+    _tileType: Floor
+    defMat: oak
+    colorType:
+    category: floor
+    idSound:
+    aliasPref:
+    components:
+    - log/1
+    factory:
+    - factory_floor
+    recipeKey:
+    - '*'
+    tag: []
+    W: 1
+    H: 1
+    multisize: 0
+    fixedMaterial: 0
+    pref:
+      ints: 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+    id: 21
+    hp: 100
+    alias: floor_log3
+    soundFoot: wood
+    idBiome:
+    reqHarvest:
+    - digging
+    - 1
+    anime:
+    defBlock: block_log
+    bridgeBlock: pillar31
+    edge: 0
+    autotile: 0
+    autotilePriority: 0
+    autotileBrightness: 0
+    nonGradient: 0
+    isBeach: 0
+    snowtile: 0
+    ignoreTransition: 0
+  - _index: 22
+    tiles: be020000
+    _tiles: e2000000
+    skins:
+    colorMod: 100
+    sort: 1239
+    value: 10
+    LV: 22
+    chance: 0
+    tempChance: 0
+    snowTile: 0
+    name: crystal floor
+    name_JP: 結晶の床
+    detail:
+    detail_JP:
+    _idRenderData: floorEx
+    _tileType: Floor
+    defMat: glass
+    colorType:
+    category: floor
+    idSound:
+    aliasPref:
+    components:
+    - glass
+    factory:
+    - factory_floor
+    recipeKey: []
+    tag: []
+    W: 1
+    H: 1
+    multisize: 0
+    fixedMaterial: 0
+    pref:
+      ints: 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+    id: 22
+    hp: 100
+    alias: floor_crystal
+    soundFoot: glass
+    idBiome:
+    reqHarvest:
+    - digging
+    - 1
+    anime:
+    defBlock: block_rock3
+    bridgeBlock: pillar31
+    edge: 0
+    autotile: 0
+    autotilePriority: 0
+    autotileBrightness: 0
+    nonGradient: 0
+    isBeach: 0
+    snowtile: 0
+    ignoreTransition: 0
+  - _index: 23
+    tiles: bf020000
+    _tiles: e3000000
+    skins:
+    colorMod: 100
+    sort: 1221
+    value: 10
+    LV: 38
+    chance: 0
+    tempChance: 0
+    snowTile: 0
+    name: tile floor
+    name_JP: タイルの床
+    detail:
+    detail_JP:
+    _idRenderData:
+    _tileType: Floor
+    defMat: marble
+    colorType:
+    category: floor
+    idSound:
+    aliasPref:
+    components:
+    - gem/1
+    factory:
+    - factory_floor
+    recipeKey: []
+    tag: []
+    W: 1
+    H: 1
+    multisize: 0
+    fixedMaterial: 0
+    pref:
+      ints: 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+    id: 23
+    hp: 100
+    alias: floor_deco2
+    soundFoot: stone
+    idBiome:
+    reqHarvest:
+    - digging
+    - 30
+    anime:
+    defBlock: block_deco
+    bridgeBlock: pillar31
+    edge: 0
+    autotile: 0
+    autotilePriority: 0
+    autotileBrightness: 0
+    nonGradient: 0
+    isBeach: 0
+    snowtile: 0
+    ignoreTransition: 0
+  - _index: 24
+    tiles: 20030000
+    _tiles: 00010000
+    skins:
+    colorMod: 100
+    sort: 1202
+    value: 10
+    LV: 15
+    chance: 0
+    tempChance: 0
+    snowTile: 0
+    name: carpet
+    name_JP: カーペット
+    detail:
+    detail_JP:
+    _idRenderData:
+    _tileType: Floor
+    defMat: gold
+    colorType:
+    category: floor
+    idSound:
+    aliasPref:
+    components:
+    - dye/1
+    factory:
+    - factory_floor
+    recipeKey: []
+    tag: []
+    W: 1
+    H: 1
+    multisize: 0
+    fixedMaterial: 0
+    pref:
+      ints: 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+    id: 24
+    hp: 100
+    alias: floor_carpet3
+    soundFoot: carpet
+    idBiome:
+    reqHarvest:
+    - digging
+    - 1
+    anime:
+    defBlock: block_deco
+    bridgeBlock: pillar31
+    edge: 0
+    autotile: 0
+    autotilePriority: 80
+    autotileBrightness: 0
+    nonGradient: 0
+    isBeach: 0
+    snowtile: 0
+    ignoreTransition: 0
+  - _index: 25
+    tiles: 22030000
+    _tiles: 02010000
+    skins:
+    colorMod: 100
+    sort: 1203
+    value: 10
+    LV: 15
+    chance: 0
+    tempChance: 0
+    snowTile: 0
+    name: carpet
+    name_JP: カーペット
+    detail:
+    detail_JP:
+    _idRenderData:
+    _tileType: Floor
+    defMat: rubinus
+    colorType:
+    category: floor
+    idSound:
+    aliasPref:
+    components:
+    - dye/1
+    factory:
+    - factory_floor
+    recipeKey: []
+    tag: []
+    W: 1
+    H: 1
+    multisize: 0
+    fixedMaterial: 0
+    pref:
+      ints: 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+    id: 25
+    hp: 100
+    alias: floor_carpet4
+    soundFoot: carpet
+    idBiome:
+    reqHarvest:
+    - digging
+    - 1
+    anime:
+    defBlock: block_deco
+    bridgeBlock: pillar31
+    edge: 0
+    autotile: 5
+    autotilePriority: 90
+    autotileBrightness: 0
+    nonGradient: 0
+    isBeach: 0
+    snowtile: 0
+    ignoreTransition: 0
+  - _index: 26
+    tiles: 86030000
+    _tiles: 22010000
+    skins:
+    colorMod: 100
+    sort: 1204
+    value: 10
+    LV: 15
+    chance: 0
+    tempChance: 0
+    snowTile: 0
+    name: carpet
+    name_JP: カーペット
+    detail:
+    detail_JP:
+    _idRenderData:
+    _tileType: Floor
+    defMat: limestone
+    colorType:
+    category: floor
+    idSound:
+    aliasPref:
+    components:
+    - dye/1
+    factory:
+    - factory_floor
+    recipeKey: []
+    tag: []
+    W: 1
+    H: 1
+    multisize: 0
+    fixedMaterial: 0
+    pref:
+      ints: 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+    id: 26
+    hp: 100
+    alias: floor_carpet5
+    soundFoot: carpet
+    idBiome:
+    reqHarvest:
+    - digging
+    - 1
+    anime:
+    defBlock: block_deco
+    bridgeBlock: pillar31
+    edge: 0
+    autotile: 4
+    autotilePriority: 62
+    autotileBrightness: 0
+    nonGradient: 0
+    isBeach: 0
+    snowtile: 0
+    ignoreTransition: 0
+  - _index: 27
+    tiles: fc010000fd01000000020000
+    _tiles: a8000000a9000000ac000000
+    skins:
+    colorMod: 100
+    sort: 1158
+    value: 10
+    LV: 12
+    chance: 0
+    tempChance: 0
+    snowTile: 0
+    name: brick floor
+    name_JP: 煉瓦の床
+    detail:
+    detail_JP:
+    _idRenderData:
+    _tileType: Floor
+    defMat: soil
+    colorType:
+    category: floor
+    idSound:
+    aliasPref:
+    components:
+    - brick
+    factory:
+    - factory_floor
+    recipeKey: []
+    tag: []
+    W: 1
+    H: 1
+    multisize: 0
+    fixedMaterial: 0
+    pref:
+      ints: 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+    id: 27
+    hp: 100
+    alias: floor_brick
+    soundFoot: stone
+    idBiome:
+    reqHarvest:
+    - digging
+    - 1
+    anime:
+    defBlock: block_brick
+    bridgeBlock: pillar31
+    edge: 0
+    autotile: 0
+    autotilePriority: 0
+    autotileBrightness: 0
+    nonGradient: 0
+    isBeach: 0
+    snowtile: 0
+    ignoreTransition: 0
+  - _index: 28
+    tiles: fe010000
+    _tiles: aa000000
+    skins:
+    colorMod: 100
+    sort: 1171
+    value: 10
+    LV: 14
+    chance: 0
+    tempChance: 0
+    snowTile: 0
+    name: stone floor
+    name_JP: 石の床
+    detail:
+    detail_JP:
+    _idRenderData:
+    _tileType: Floor
+    defMat: granite
+    colorType:
+    category: floor
+    idSound:
+    aliasPref:
+    components:
+    - cutstone
+    factory:
+    - factory_floor
+    recipeKey: []
+    tag: []
+    W: 1
+    H: 1
+    multisize: 0
+    fixedMaterial: 0
+    pref:
+      ints: 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+    id: 28
+    hp: 100
+    alias: floor_rock6
+    soundFoot: stone
+    idBiome:
+    reqHarvest:
+    - digging
+    - 1
+    anime:
+    defBlock: block_rock3
+    bridgeBlock: pillar31
+    edge: 0
+    autotile: 0
+    autotilePriority: 0
+    autotileBrightness: 0
+    nonGradient: 0
+    isBeach: 0
+    snowtile: 0
+    ignoreTransition: 0
+  - _index: 29
+    tiles: bd020000
+    _tiles: e1000000
+    skins:
+    colorMod: 100
+    sort: 1167
+    value: 10
+    LV: 14
+    chance: 0
+    tempChance: 0
+    snowTile: 0
+    name: stone floor
+    name_JP: 石の床
+    detail:
+    detail_JP:
+    _idRenderData:
+    _tileType: Floor
+    defMat: granite
+    colorType:
+    category: floor
+    idSound:
+    aliasPref:
+    components:
+    - rock/1
+    factory:
+    - factory_floor
+    recipeKey: []
+    tag: []
+    W: 1
+    H: 1
+    multisize: 0
+    fixedMaterial: 0
+    pref:
+      ints: 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+    id: 29
+    hp: 100
+    alias: floor_rock7
+    soundFoot: stone
+    idBiome:
+    reqHarvest:
+    - digging
+    - 1
+    anime:
+    defBlock: block_rock3
+    bridgeBlock: pillar31
+    edge: 0
+    autotile: 0
+    autotilePriority: 0
+    autotileBrightness: 0
+    nonGradient: 0
+    isBeach: 0
+    snowtile: 0
+    ignoreTransition: 0
+  - _index: 30
+    tiles: 28030000
+    _tiles: 08010000
+    skins:
+    colorMod: 100
+    sort: 1157
+    value: 10
+    LV: 11
+    chance: 0
+    tempChance: 0
+    snowTile: 0
+    name: sand floor
+    name_JP: 砂床
+    detail:
+    detail_JP:
+    _idRenderData:
+    _tileType: Floor
+    defMat: oak
+    colorType:
+    category: floor
+    idSound:
+    aliasPref:
+    components:
+    - chunk
+    - log/1
+    factory:
+    - factory_floor
+    recipeKey: []
+    tag: []
+    W: 1
+    H: 1
+    multisize: 0
+    fixedMaterial: 0
+    pref:
+      ints: 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+    id: 30
+    hp: 100
+    alias: floor_sand2
+    soundFoot: sand
+    idBiome:
+    reqHarvest:
+    - digging
+    - 1
+    anime:
+    defBlock: block_plank
+    bridgeBlock: pillar31
+    edge: 0
+    autotile: 0
+    autotilePriority: 0
+    autotileBrightness: 0
+    nonGradient: 0
+    isBeach: 0
+    snowtile: 0
+    ignoreTransition: 0
+  - _index: 31
+    tiles: 5c020000
+    _tiles: c4000000
+    skins:
+    colorMod: 100
+    sort: 1133
+    value: 10
+    LV: 12
+    chance: 0
+    tempChance: 0
+    snowTile: 0
+    name: plank floor
+    name_JP: 板の床
+    detail:
+    detail_JP:
+    _idRenderData:
+    _tileType: Floor
+    defMat: oak
+    colorType:
+    category: floor
+    idSound:
+    aliasPref:
+    components:
+    - plank/1
+    factory:
+    - factory_floor
+    recipeKey: []
+    tag: []
+    W: 1
+    H: 1
+    multisize: 0
+    fixedMaterial: 0
+    pref:
+      ints: 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+    id: 31
+    hp: 100
+    alias: floor_log4
+    soundFoot: wood
+    idBiome:
+    reqHarvest:
+    - digging
+    - 1
+    anime:
+    defBlock: block_plank
+    bridgeBlock: pillar31
+    edge: 0
+    autotile: 0
+    autotilePriority: 0
+    autotileBrightness: 0
+    nonGradient: 0
+    isBeach: 0
+    snowtile: 0
+    ignoreTransition: 0
+  - _index: 32
+    tiles: ff010000
+    _tiles: ab000000
+    skins:
+    colorMod: 100
+    sort: 1169
+    value: 10
+    LV: 14
+    chance: 0
+    tempChance: 0
+    snowTile: 0
+    name: stone floor
+    name_JP: 石の床
+    detail:
+    detail_JP:
+    _idRenderData:
+    _tileType: Floor
+    defMat: granite
+    colorType:
+    category: floor
+    idSound:
+    aliasPref:
+    components:
+    - cutstone
+    factory:
+    - factory_floor
+    recipeKey: []
+    tag: []
+    W: 1
+    H: 1
+    multisize: 0
+    fixedMaterial: 0
+    pref:
+      ints: 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+    id: 32
+    hp: 100
+    alias: floor_rock8
+    soundFoot: stone
+    idBiome:
+    reqHarvest:
+    - digging
+    - 1
+    anime:
+    defBlock: block_rock3
+    bridgeBlock: pillar31
+    edge: 0
+    autotile: 0
+    autotilePriority: 0
+    autotileBrightness: 0
+    nonGradient: 0
+    isBeach: 0
+    snowtile: 0
+    ignoreTransition: 0
+  - _index: 33
+    tiles: 2c010000
+    _tiles: 60000000
+    skins:
+    colorMod: 100
+    sort: 1115
+    value: 0
+    LV: 19
+    chance: 0
+    tempChance: 0
+    snowTile: 0
+    name: sand floor
+    name_JP: 砂の床
+    detail:
+    detail_JP:
+    _idRenderData:
+    _tileType: Floor
+    defMat: sand
+    colorType:
+    category: floor
+    idSound:
+    aliasPref:
+    components:
+    - chunk@soil/1
+    factory:
+    - factory_floor
+    recipeKey: []
+    tag:
+    - soil
+    - beach
+    W: 1
+    H: 1
+    multisize: 0
+    fixedMaterial: 0
+    pref:
+      ints: 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+    id: 33
+    hp: 100
+    alias: floor_sand
+    soundFoot: sand
+    idBiome: Sand
+    reqHarvest:
+    - digging
+    - 1
+    anime:
+    defBlock: block_sand
+    bridgeBlock: pillar31
+    edge: 4
+    autotile: 2
+    autotilePriority: 10
+    autotileBrightness: 0
+    nonGradient: 0
+    isBeach: 1
+    snowtile: 0
+    ignoreTransition: 0
+  - _index: 34
+    tiles: 6400000065000000660000006700000068000000690000006a000000
+    _tiles: 20000000210000002200000023000000240000002500000026000000
+    skins:
+    colorMod: 100
+    sort: 1121
+    value: 0
+    LV: 4
+    chance: 0
+    tempChance: 0
+    snowTile: 0
+    name: lawn floor
+    name_JP: 芝生の床
+    detail:
+    detail_JP:
+    _idRenderData:
+    _tileType: Floor
+    defMat: grass
+    colorType:
+    category: floor
+    idSound:
+    aliasPref:
+    components:
+    - grass
+    factory:
+    - factory_floor
+    recipeKey:
+    - '*'
+    tag:
+    - grass
+    - noTransition
+    - weed
+    W: 1
+    H: 1
+    multisize: 0
+    fixedMaterial: 0
+    pref:
+      ints: 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+    id: 34
+    hp: 100
+    alias: floor_grass
+    soundFoot: grass
+    idBiome:
+    reqHarvest:
+    - digging
+    - 1
+    anime:
+    defBlock: block_raw
+    bridgeBlock: pillar31
+    edge: 3
+    autotile: -1
+    autotilePriority: 100
+    autotileBrightness: 0
+    nonGradient: 0
+    isBeach: 0
+    snowtile: 0
+    ignoreTransition: 1
+  - _index: 35
+    tiles: 90010000910100009201000093010000
+    _tiles: 80000000810000008200000083000000
+    skins:
+    colorMod: 100
+    sort: 1122
+    value: 0
+    LV: 4
+    chance: 0
+    tempChance: 0
+    snowTile: 0
+    name: thick grass floor
+    name_JP: 茂みの床
+    detail:
+    detail_JP:
+    _idRenderData:
+    _tileType: Floor
+    defMat: grass
+    colorType:
+    category: floor
+    idSound:
+    aliasPref:
+    components:
+    - grass
+    factory:
+    - factory_floor
+    recipeKey:
+    - '*'
+    tag:
+    - grass
+    - noTransition
+    - weed
+    W: 1
+    H: 1
+    multisize: 0
+    fixedMaterial: 0
+    pref:
+      ints: 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+    id: 35
+    hp: 100
+    alias: floor_grassForest
+    soundFoot: grass
+    idBiome:
+    reqHarvest:
+    - digging
+    - 1
+    anime:
+    defBlock: block_raw
+    bridgeBlock: pillar31
+    edge: 3
+    autotile: -1
+    autotilePriority: 100
+    autotileBrightness: 0
+    nonGradient: 0
+    isBeach: 0
+    snowtile: 0
+    ignoreTransition: 1
+  - _index: 36
+    tiles: c2020000
+    _tiles: e6000000
+    skins:
+    colorMod: 100
+    sort: 1124
+    value: 10
+    LV: 1
+    chance: 0
+    tempChance: 0
+    snowTile: 0
+    name: straw floor
+    name_JP: 藁の床
+    detail:
+    detail_JP:
+    _idRenderData:
+    _tileType: Floor
+    defMat: straw
+    colorType:
+    category: floor
+    idSound:
+    aliasPref:
+    components:
+    - grass
+    factory:
+    - factory_floor
+    recipeKey:
+    - '*'
+    tag: []
+    W: 1
+    H: 1
+    multisize: 0
+    fixedMaterial: 0
+    pref:
+      ints: 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+    id: 36
+    hp: 100
+    alias: floor_straw
+    soundFoot: dirt
+    idBiome:
+    reqHarvest:
+    - digging
+    - 1
+    anime:
+    defBlock: block_straw
+    bridgeBlock: pillar31
+    edge: 0
+    autotile: 0
+    autotilePriority: 0
+    autotileBrightness: 0
+    nonGradient: 0
+    isBeach: 0
+    snowtile: 0
+    ignoreTransition: 0
+  - _index: 37
+    tiles: 2e010000
+    _tiles: 62000000
+    skins:
+    colorMod: 100
+    sort: 1112
+    value: 0
+    LV: 24
+    chance: 0
+    tempChance: 0
+    snowTile: 0
+    name: smooth soil floor
+    name_JP: 滑らかな土の床
+    detail:
+    detail_JP:
+    _idRenderData:
+    _tileType: Floor
+    defMat: soil
+    colorType:
+    category: floor
+    idSound:
+    aliasPref:
+    components:
+    - chunk@soil/1
+    factory:
+    - factory_floor
+    recipeKey: []
+    tag:
+    - soil
+    W: 1
+    H: 1
+    multisize: 0
+    fixedMaterial: 0
+    pref:
+      ints: 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+    id: 37
+    hp: 100
+    alias: floor_mud
+    soundFoot: dirt
+    idBiome:
+    reqHarvest:
+    - digging
+    - 1
+    anime:
+    defBlock: block_raw
+    bridgeBlock: pillar31
+    edge: 5
+    autotile: 0
+    autotilePriority: 0
+    autotileBrightness: 0
+    nonGradient: 0
+    isBeach: 0
+    snowtile: 0
+    ignoreTransition: 0
+  - _index: 38
+    tiles: 27030000
+    _tiles: 07010000
+    skins:
+    colorMod: 100
+    sort: 1129
+    value: 0
+    LV: 21
+    chance: 0
+    tempChance: 0
+    snowTile: 0
+    name: ice floor
+    name_JP: 氷の床
+    detail:
+    detail_JP:
+    _idRenderData: floorEx
+    _tileType: Floor
+    defMat: ice
+    colorType:
+    category: floor
+    idSound:
+    aliasPref:
+    components:
+    - rock@ice/1
+    factory:
+    - factory_floor
+    recipeKey: []
+    tag:
+    - nonGradient
+    - noSnow
+    W: 1
+    H: 1
+    multisize: 0
+    fixedMaterial: 0
+    pref:
+      ints: 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+    id: 38
+    hp: 100
+    alias: floor_ice
+    soundFoot: glass
+    idBiome: Ice
+    reqHarvest:
+    - digging
+    - 1
+    anime:
+    defBlock: block_ice
+    bridgeBlock: pillar31
+    edge: 0
+    autotile: 0
+    autotilePriority: 0
+    autotileBrightness: 0
+    nonGradient: 1
+    isBeach: 0
+    snowtile: 0
+    ignoreTransition: 0
+  - _index: 39
+    tiles: c6020000
+    _tiles: ea000000
+    skins:
+    colorMod: 100
+    sort: 1127
+    value: 0
+    LV: 21
+    chance: 0
+    tempChance: 0
+    snowTile: 0
+    name: snow floor
+    name_JP: 雪の床
+    detail:
+    detail_JP:
+    _idRenderData:
+    _tileType: Floor
+    defMat: snow
+    colorType:
+    category: floor
+    idSound:
+    aliasPref:
+    components:
+    - chunk@snow/1
+    factory:
+    - factory_floor
+    recipeKey: []
+    tag:
+    - nonGradient
+    W: 1
+    H: 1
+    multisize: 0
+    fixedMaterial: 0
+    pref:
+      ints: 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+    id: 39
+    hp: 100
+    alias: floor_snow
+    soundFoot: snow
+    idBiome: Snow
+    reqHarvest:
+    - digging
+    - 1
+    anime:
+    defBlock: block_snow
+    bridgeBlock: pillar31
+    edge: 0
+    autotile: 0
+    autotilePriority: 0
+    autotileBrightness: 0
+    nonGradient: 1
+    isBeach: 0
+    snowtile: 0
+    ignoreTransition: 0
+  - _index: 40
+    tiles: 2d010000cc000000cd000000ce000000cf000000d0000000d1000000
+    _tiles: 61000000440000004500000046000000470000004800000049000000
+    skins:
+    colorMod: 100
+    sort: 1108
+    value: 0
+    LV: 3
+    chance: 0
+    tempChance: 0
+    snowTile: 0
+    name: soil floor
+    name_JP: 土の床
+    detail:
+    detail_JP:
+    _idRenderData:
+    _tileType: Floor
+    defMat: soil
+    colorType:
+    category: floor
+    idSound:
+    aliasPref:
+    components:
+    - chunk@soil/1
+    factory:
+    - factory_floor
+    recipeKey:
+    - '*'
+    tag:
+    - soil
+    W: 1
+    H: 1
+    multisize: 0
+    fixedMaterial: 0
+    pref:
+      ints: 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+    id: 40
+    hp: 100
+    alias: floor_raw3
+    soundFoot: dirt
+    idBiome:
+    reqHarvest:
+    - digging
+    - 1
+    anime:
+    defBlock: block_raw
+    bridgeBlock: pillar31
+    edge: 5
+    autotile: 0
+    autotilePriority: 0
+    autotileBrightness: 0
+    nonGradient: 0
+    isBeach: 0
+    snowtile: 0
+    ignoreTransition: 0
+  - _index: 41
+    tiles: 5e020000
+    _tiles: c6000000
+    skins:
+    colorMod: 100
+    sort: 1131
+    value: 10
+    LV: 2
+    chance: 0
+    tempChance: 0
+    snowTile: 0
+    name: wooden floor
+    name_JP: 大木の床
+    detail:
+    detail_JP:
+    _idRenderData:
+    _tileType: Floor
+    defMat: oak
+    colorType:
+    category: floor
+    idSound:
+    aliasPref:
+    components:
+    - log/1
+    factory:
+    - factory_floor
+    recipeKey:
+    - '*'
+    tag: []
+    W: 1
+    H: 1
+    multisize: 0
+    fixedMaterial: 0
+    pref:
+      ints: 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+    id: 41
+    hp: 100
+    alias: floor_tree
+    soundFoot: wood
+    idBiome:
+    reqHarvest:
+    - digging
+    - 1
+    anime:
+    defBlock: block_tree
+    bridgeBlock: pillar31
+    edge: 0
+    autotile: 0
+    autotilePriority: 0
+    autotileBrightness: 0
+    nonGradient: 0
+    isBeach: 0
+    snowtile: 0
+    ignoreTransition: 0
+  - _index: 42
+    tiles: 94010000950100009601000097010000
+    _tiles: 84000000850000008600000087000000
+    skins:
+    colorMod: 100
+    sort: 1123
+    value: 0
+    LV: 4
+    chance: 0
+    tempChance: 0
+    snowTile: 0
+    name: deep grass floor
+    name_JP: 深い茂みの床
+    detail:
+    detail_JP:
+    _idRenderData:
+    _tileType: Floor
+    defMat: grass
+    colorType:
+    category: floor
+    idSound:
+    aliasPref:
+    components:
+    - grass
+    factory:
+    - factory_floor
+    recipeKey: []
+    tag:
+    - grass
+    - noTransition
+    - weed
+    W: 1
+    H: 1
+    multisize: 0
+    fixedMaterial: 0
+    pref:
+      ints: 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+    id: 42
+    hp: 100
+    alias: floor_grassDeep
+    soundFoot: grass
+    idBiome:
+    reqHarvest:
+    - digging
+    - 1
+    anime:
+    defBlock: block_raw
+    bridgeBlock: pillar31
+    edge: 3
+    autotile: -1
+    autotilePriority: 100
+    autotileBrightness: 0
+    nonGradient: 0
+    isBeach: 0
+    snowtile: 0
+    ignoreTransition: 1
+  - _index: 43
+    tiles: 33010000
+    _tiles: 67000000
+    skins:
+    colorMod: 100
+    sort: 1243
+    value: 0
+    LV: 27
+    chance: 0
+    tempChance: 0
+    snowTile: 0
+    name: water
+    name_JP: 水
+    detail:
+    detail_JP:
+    _idRenderData: floorWater
+    _tileType: FloorWater
+    defMat: water
+    colorType:
+    category: floor
+    idSound:
+    aliasPref:
+    components:
+    - dye
+    factory:
+    - factory_floor
+    recipeKey: []
+    tag:
+    - nonGradient
+    - noBridge
+    W: 1
+    H: 1
+    multisize: 0
+    fixedMaterial: 0
+    pref:
+      ints: 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+    id: 43
+    hp: 100
+    alias: floor_water
+    soundFoot: water
+    idBiome: Water
+    reqHarvest:
+    - digging
+    - 1
+    anime:
+    defBlock: block_water
+    bridgeBlock: pillar31
+    edge: 0
+    autotile: 7
+    autotilePriority: 42
+    autotileBrightness: 0
+    nonGradient: 1
+    isBeach: 0
+    snowtile: 0
+    ignoreTransition: 0
+  - _index: 44
+    tiles: 34010000
+    _tiles: 68000000
+    skins:
+    colorMod: 100
+    sort: 1242
+    value: 0
+    LV: 26
+    chance: 0
+    tempChance: 0
+    snowTile: 0
+    name: shallow water
+    name_JP: 浅い水
+    detail:
+    detail_JP:
+    _idRenderData: floorWater
+    _tileType: FloorWaterShallow
+    defMat: water
+    colorType:
+    category: floor
+    idSound:
+    aliasPref:
+    components:
+    - dye
+    factory:
+    - factory_floor
+    recipeKey: []
+    tag:
+    - nonGradient
+    - noBridge
+    W: 1
+    H: 1
+    multisize: 0
+    fixedMaterial: 0
+    pref:
+      ints: 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+    id: 44
+    hp: 100
+    alias: floor_water_shallow
+    soundFoot: water
+    idBiome: Water
+    reqHarvest:
+    - digging
+    - 1
+    anime:
+    defBlock: block_water
+    bridgeBlock: pillar31
+    edge: 0
+    autotile: 7
+    autotilePriority: 41
+    autotileBrightness: 0
+    nonGradient: 1
+    isBeach: 0
+    snowtile: 0
+    ignoreTransition: 0
+  - _index: 45
+    tiles: 5f020000a1fdffff
+    _tiles: c700000039ffffff
+    skins:
+    colorMod: 100
+    sort: 1132
+    value: 10
+    LV: 8
+    chance: 0
+    tempChance: 0
+    snowTile: 0
+    name: wooden floor
+    name_JP: いかだの床
+    detail:
+    detail_JP:
+    _idRenderData:
+    _tileType: Floor
+    defMat: oak
+    colorType:
+    category: floor
+    idSound:
+    aliasPref:
+    components:
+    - log/1
+    factory:
+    - factory_floor
+    recipeKey: []
+    tag: []
+    W: 1
+    H: 1
+    multisize: 0
+    fixedMaterial: 0
+    pref:
+      ints: 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+    id: 45
+    hp: 100
+    alias: floor_tree
+    soundFoot: wood
+    idBiome:
+    reqHarvest:
+    - digging
+    - 1
+    anime:
+    defBlock: block_tree
+    bridgeBlock: pillar31
+    edge: 0
+    autotile: 0
+    autotilePriority: 0
+    autotileBrightness: 0
+    nonGradient: 0
+    isBeach: 0
+    snowtile: 0
+    ignoreTransition: 0
+  - _index: 46
+    tiles: 5a020000a6fdffff
+    _tiles: c20000003effffff
+    skins:
+    colorMod: 100
+    sort: 1134
+    value: 10
+    LV: 12
+    chance: 0
+    tempChance: 0
+    snowTile: 0
+    name: plank floor
+    name_JP: 板の床
+    detail:
+    detail_JP:
+    _idRenderData:
+    _tileType: Floor
+    defMat: oak
+    colorType:
+    category: floor
+    idSound:
+    aliasPref:
+    components:
+    - plank/1
+    factory:
+    - factory_floor
+    recipeKey: []
+    tag: []
+    W: 1
+    H: 1
+    multisize: 0
+    fixedMaterial: 0
+    pref:
+      ints: 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+    id: 46
+    hp: 100
+    alias: floor_log2
+    soundFoot: wood
+    idBiome:
+    reqHarvest:
+    - digging
+    - 1
+    anime:
+    defBlock: block_plank
+    bridgeBlock: pillar31
+    edge: 0
+    autotile: 0
+    autotilePriority: 0
+    autotileBrightness: 0
+    nonGradient: 0
+    isBeach: 0
+    snowtile: 0
+    ignoreTransition: 0
+  - _index: 47
+    tiles: 5b020000a5fdffff
+    _tiles: c30000003dffffff
+    skins:
+    colorMod: 100
+    sort: 1135
+    value: 10
+    LV: 12
+    chance: 0
+    tempChance: 0
+    snowTile: 0
+    name: plank floor
+    name_JP: 板の床
+    detail:
+    detail_JP:
+    _idRenderData:
+    _tileType: Floor
+    defMat: oak
+    colorType:
+    category: floor
+    idSound:
+    aliasPref:
+    components:
+    - plank/1
+    factory:
+    - factory_floor
+    recipeKey: []
+    tag: []
+    W: 1
+    H: 1
+    multisize: 0
+    fixedMaterial: 0
+    pref:
+      ints: 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+    id: 47
+    hp: 100
+    alias: floor_log3
+    soundFoot: wood
+    idBiome:
+    reqHarvest:
+    - digging
+    - 1
+    anime:
+    defBlock: block_plank
+    bridgeBlock: pillar31
+    edge: 0
+    autotile: 0
+    autotilePriority: 0
+    autotileBrightness: 0
+    nonGradient: 0
+    isBeach: 0
+    snowtile: 0
+    ignoreTransition: 0
+  - _index: 48
+    tiles: 6002000061020000620200006302000064020000
+    _tiles: c8000000c9000000ca000000cb000000cc000000
+    skins:
+    colorMod: 100
+    sort: 1159
+    value: 10
+    LV: 12
+    chance: 0
+    tempChance: 0
+    snowTile: 0
+    name: brick floor
+    name_JP: 煉瓦の床
+    detail:
+    detail_JP:
+    _idRenderData:
+    _tileType: Floor
+    defMat: soil
+    colorType:
+    category: floor
+    idSound:
+    aliasPref:
+    components:
+    - brick
+    factory:
+    - factory_floor
+    recipeKey: []
+    tag: []
+    W: 1
+    H: 1
+    multisize: 0
+    fixedMaterial: 0
+    pref:
+      ints: 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+    id: 48
+    hp: 100
+    alias: floor_brick2
+    soundFoot: stone
+    idBiome:
+    reqHarvest:
+    - digging
+    - 1
+    anime:
+    defBlock: block_rock3
+    bridgeBlock: pillar31
+    edge: 0
+    autotile: 0
+    autotilePriority: 0
+    autotileBrightness: 0
+    nonGradient: 0
+    isBeach: 0
+    snowtile: 0
+    ignoreTransition: 0
+  - _index: 49
+    tiles: c5020000
+    _tiles: e9000000
+    skins:
+    colorMod: 0
+    sort: 1240
+    value: 0
+    LV: 10
+    chance: 0
+    tempChance: 0
+    snowTile: 0
+    name: ash floor
+    name_JP: 焼け焦げた床
+    detail:
+    detail_JP:
+    _idRenderData:
+    _tileType: Floor
+    defMat: gold
+    colorType:
+    category: floor
+    idSound:
+    aliasPref:
+    components:
+    - chunk
+    factory: []
+    recipeKey: []
+    tag: []
+    W: 1
+    H: 1
+    multisize: 0
+    fixedMaterial: 0
+    pref:
+      ints: 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+    id: 49
+    hp: 100
+    alias: floor_ash
+    soundFoot: dirt
+    idBiome:
+    reqHarvest:
+    - digging
+    - 30
+    anime:
+    defBlock: block_raw
+    bridgeBlock: pillar31
+    edge: 0
+    autotile: 0
+    autotilePriority: 0
+    autotileBrightness: 0
+    nonGradient: 0
+    isBeach: 0
+    snowtile: 0
+    ignoreTransition: 0
+  - _index: 50
+    tiles: 290300002b0300002d030000
+    _tiles: 090100000b0100000d010000
+    skins:
+    colorMod: 100
+    sort: 1237
+    value: 10
+    LV: 32
+    chance: 0
+    tempChance: 0
+    snowTile: 0
+    name: modern floor
+    name_JP: モダンな床
+    detail:
+    detail_JP:
+    _idRenderData:
+    _tileType: Floor
+    defMat: steel
+    colorType:
+    category: floor
+    idSound:
+    aliasPref:
+    components:
+    - ingot
+    factory:
+    - factory_floor
+    recipeKey: []
+    tag: []
+    W: 1
+    H: 1
+    multisize: 0
+    fixedMaterial: 0
+    pref:
+      ints: 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+    id: 50
+    hp: 100
+    alias: floor_aquli1
+    soundFoot: metal
+    idBiome: Factory
+    reqHarvest:
+    - digging
+    - 20
+    anime:
+    defBlock: block_deco
+    bridgeBlock: pillar31
+    edge: 0
+    autotile: 0
+    autotilePriority: 0
+    autotileBrightness: 0
+    nonGradient: 0
+    isBeach: 0
+    snowtile: 0
+    ignoreTransition: 0
+  - _index: 51
+    tiles: 2a0300002c0300002e030000
+    _tiles: 0a0100000c0100000e010000
+    skins:
+    colorMod: 100
+    sort: 1238
+    value: 10
+    LV: 32
+    chance: 0
+    tempChance: 0
+    snowTile: 0
+    name: modern floor
+    name_JP: モダンな床
+    detail:
+    detail_JP:
+    _idRenderData:
+    _tileType: Floor
+    defMat: steel
+    colorType:
+    category: floor
+    idSound:
+    aliasPref:
+    components:
+    - ingot
+    factory:
+    - factory_floor
+    recipeKey: []
+    tag: []
+    W: 1
+    H: 1
+    multisize: 0
+    fixedMaterial: 0
+    pref:
+      ints: 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+    id: 51
+    hp: 100
+    alias: floor_aquli2
+    soundFoot: metal
+    idBiome: Factory
+    reqHarvest:
+    - digging
+    - 20
+    anime:
+    defBlock: block_deco
+    bridgeBlock: pillar31
+    edge: 0
+    autotile: 0
+    autotilePriority: 0
+    autotileBrightness: 0
+    nonGradient: 0
+    isBeach: 0
+    snowtile: 0
+    ignoreTransition: 0
+  - _index: 52
+    tiles: 89030000
+    _tiles: 25010000
+    skins:
+    colorMod: 100
+    sort: 1176
+    value: 10
+    LV: 23
+    chance: 0
+    tempChance: 0
+    snowTile: 0
+    name: stone floor
+    name_JP: 石の床
+    detail:
+    detail_JP:
+    _idRenderData: floorEx
+    _tileType: Floor
+    defMat: granite
+    colorType:
+    category: floor
+    idSound:
+    aliasPref:
+    components:
+    - cutstone
+    factory:
+    - factory_floor
+    recipeKey: []
+    tag: []
+    W: 1
+    H: 1
+    multisize: 0
+    fixedMaterial: 0
+    pref:
+      ints: 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+    id: 52
+    hp: 100
+    alias: floor_stone1
+    soundFoot: stone
+    idBiome:
+    reqHarvest:
+    - digging
+    - 1
+    anime:
+    defBlock: block_rock3
+    bridgeBlock: pillar31
+    edge: 0
+    autotile: 0
+    autotilePriority: 0
+    autotileBrightness: 0
+    nonGradient: 0
+    isBeach: 0
+    snowtile: 0
+    ignoreTransition: 0
+  - _index: 53
+    tiles: 8a030000
+    _tiles: 26010000
+    skins:
+    colorMod: 100
+    sort: 1177
+    value: 10
+    LV: 23
+    chance: 0
+    tempChance: 0
+    snowTile: 0
+    name: stone floor
+    name_JP: 石の床
+    detail:
+    detail_JP:
+    _idRenderData:
+    _tileType: Floor
+    defMat: granite
+    colorType:
+    category: floor
+    idSound:
+    aliasPref:
+    components:
+    - cutstone
+    factory:
+    - factory_floor
+    recipeKey: []
+    tag: []
+    W: 1
+    H: 1
+    multisize: 0
+    fixedMaterial: 0
+    pref:
+      ints: 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+    id: 53
+    hp: 100
+    alias: floor_stone2
+    soundFoot: stone
+    idBiome:
+    reqHarvest:
+    - digging
+    - 1
+    anime:
+    defBlock: block_rock3
+    bridgeBlock: pillar31
+    edge: 0
+    autotile: 0
+    autotilePriority: 0
+    autotileBrightness: 0
+    nonGradient: 0
+    isBeach: 0
+    snowtile: 0
+    ignoreTransition: 0
+  - _index: 54
+    tiles: e40c0000e50c0000e60c0000e70c0000
+    _tiles: 40080000410800004208000043080000
+    skins:
+    colorMod: 100
+    sort: 1104
+    value: 0
+    LV: 24
+    chance: 0
+    tempChance: 0
+    snowTile: 0
+    name: pedestal
+    name_JP: ペデスタル
+    detail:
+    detail_JP:
+    _idRenderData: obj_S platform
+    _tileType: BridgeDeco
+    defMat: granite
+    colorType:
+    category: floor
+    idSound:
+    aliasPref:
+    components:
+    - rock/1
+    factory:
+    - factory_floor
+    recipeKey: []
+    tag:
+    - noFloor
+    W: 1
+    H: 1
+    multisize: 0
+    fixedMaterial: 0
+    pref:
+      ints: 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+    id: 54
+    hp: 100
+    alias: pedestal_deco
+    soundFoot: stone
+    idBiome:
+    reqHarvest:
+    - digging
+    - 1
+    anime:
+    defBlock: block_rock3
+    bridgeBlock: pillar31
+    edge: 0
+    autotile: 0
+    autotilePriority: 0
+    autotileBrightness: 0
+    nonGradient: 0
+    isBeach: 0
+    snowtile: 0
+    ignoreTransition: 0
+  - _index: 55
+    tiles: 840300007cfcffff
+    _tiles: 20010000e0feffff
+    skins:
+    colorMod: 100
+    sort: 1136
+    value: 10
+    LV: 12
+    chance: 0
+    tempChance: 0
+    snowTile: 0
+    name: plank floor
+    name_JP: 板の床
+    detail:
+    detail_JP:
+    _idRenderData:
+    _tileType: Floor
+    defMat: oak
+    colorType:
+    category: floor
+    idSound:
+    aliasPref:
+    components:
+    - plank/1
+    factory:
+    - factory_floor
+    recipeKey: []
+    tag: []
+    W: 1
+    H: 1
+    multisize: 0
+    fixedMaterial: 0
+    pref:
+      ints: 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+    id: 55
+    hp: 100
+    alias: floor_log4
+    soundFoot: wood
+    idBiome:
+    reqHarvest:
+    - digging
+    - 1
+    anime:
+    defBlock: block_plank
+    bridgeBlock: pillar31
+    edge: 0
+    autotile: 0
+    autotilePriority: 0
+    autotileBrightness: 0
+    nonGradient: 0
+    isBeach: 0
+    snowtile: 0
+    ignoreTransition: 0
+  - _index: 56
+    tiles: c6020000c7020000c8020000c9020000ca020000cb0200006602000067020000
+    _tiles: ea000000eb000000ec000000ed000000ee000000ef000000ce000000cf000000
+    skins:
+    colorMod: 100
+    sort: 1128
+    value: 0
+    LV: 21
+    chance: 0
+    tempChance: 0
+    snowTile: 0
+    name: snow floor
+    name_JP: 雪の床
+    detail:
+    detail_JP:
+    _idRenderData:
+    _tileType: Floor
+    defMat: snow
+    colorType:
+    category: floor
+    idSound:
+    aliasPref:
+    components:
+    - chunk@snow/1
+    factory:
+    - factory_floor
+    recipeKey: []
+    tag:
+    - nonGradient
+    W: 1
+    H: 1
+    multisize: 0
+    fixedMaterial: 0
+    pref:
+      ints: 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+    id: 56
+    hp: 100
+    alias: floor_snow2
+    soundFoot: snow
+    idBiome: Snow
+    reqHarvest:
+    - digging
+    - 1
+    anime:
+    defBlock: block_snow
+    bridgeBlock: pillar31
+    edge: 0
+    autotile: 0
+    autotilePriority: 0
+    autotileBrightness: 0
+    nonGradient: 1
+    isBeach: 0
+    snowtile: 0
+    ignoreTransition: 0
+  - _index: 57
+    tiles: 58020000a8fdffff
+    _tiles: c000000040ffffff
+    skins:
+    colorMod: 100
+    sort: 1138
+    value: 10
+    LV: 2
+    chance: 0
+    tempChance: 0
+    snowTile: 0
+    name: plank floor
+    name_JP: 板の床
+    detail:
+    detail_JP:
+    _idRenderData:
+    _tileType: Floor
+    defMat: oak
+    colorType:
+    category: floor
+    idSound:
+    aliasPref:
+    components:
+    - plank/1
+    factory:
+    - factory_floor
+    recipeKey:
+    - '*'
+    tag: []
+    W: 1
+    H: 1
+    multisize: 0
+    fixedMaterial: 0
+    pref:
+      ints: 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+    id: 57
+    hp: 100
+    alias: floor_log4
+    soundFoot: wood
+    idBiome:
+    reqHarvest:
+    - digging
+    - 1
+    anime:
+    defBlock: block_plank
+    bridgeBlock: pillar31
+    edge: 0
+    autotile: 0
+    autotilePriority: 0
+    autotileBrightness: 0
+    nonGradient: 0
+    isBeach: 0
+    snowtile: 0
+    ignoreTransition: 0
+  - _index: 58
+    tiles: 01020000
+    _tiles: ad000000
+    skins:
+    colorMod: 100
+    sort: 1160
+    value: 10
+    LV: 12
+    chance: 0
+    tempChance: 0
+    snowTile: 0
+    name: brick floor
+    name_JP: 煉瓦の床
+    detail:
+    detail_JP:
+    _idRenderData:
+    _tileType: Floor
+    defMat: soil
+    colorType:
+    category: floor
+    idSound:
+    aliasPref:
+    components:
+    - brick
+    factory:
+    - factory_floor
+    recipeKey: []
+    tag: []
+    W: 1
+    H: 1
+    multisize: 0
+    fixedMaterial: 0
+    pref:
+      ints: 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+    id: 58
+    hp: 100
+    alias: floor_brick3
+    soundFoot: stone
+    idBiome:
+    reqHarvest:
+    - digging
+    - 1
+    anime:
+    defBlock: block_rock3
+    bridgeBlock: pillar31
+    edge: 0
+    autotile: 4
+    autotilePriority: 50
+    autotileBrightness: 0
+    nonGradient: 0
+    isBeach: 0
+    snowtile: 0
+    ignoreTransition: 0
+  - _index: 59
+    tiles: 02020000
+    _tiles: ae000000
+    skins:
+    colorMod: 100
+    sort: 1172
+    value: 10
+    LV: 23
+    chance: 0
+    tempChance: 0
+    snowTile: 0
+    name: stone floor
+    name_JP: 石の床
+    detail:
+    detail_JP:
+    _idRenderData:
+    _tileType: Floor
+    defMat: granite
+    colorType:
+    category: floor
+    idSound:
+    aliasPref:
+    components:
+    - cutstone
+    factory:
+    - factory_floor
+    recipeKey: []
+    tag: []
+    W: 1
+    H: 1
+    multisize: 0
+    fixedMaterial: 0
+    pref:
+      ints: 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+    id: 59
+    hp: 100
+    alias: floor_rock7
+    soundFoot: stone
+    idBiome:
+    reqHarvest:
+    - digging
+    - 1
+    anime:
+    defBlock: block_rock3
+    bridgeBlock: pillar31
+    edge: 0
+    autotile: 0
+    autotilePriority: 0
+    autotileBrightness: 0
+    nonGradient: 0
+    isBeach: 0
+    snowtile: 0
+    ignoreTransition: 0
+  - _index: 60
+    tiles: 03020000
+    _tiles: af000000
+    skins:
+    colorMod: 100
+    sort: 1205
+    value: 10
+    LV: 18
+    chance: 0
+    tempChance: 0
+    snowTile: 0
+    name: carpet
+    name_JP: カーペット
+    detail:
+    detail_JP:
+    _idRenderData:
+    _tileType: Floor
+    defMat: copper
+    colorType:
+    category: floor
+    idSound:
+    aliasPref:
+    components:
+    - dye/1
+    factory:
+    - factory_floor
+    recipeKey: []
+    tag: []
+    W: 1
+    H: 1
+    multisize: 0
+    fixedMaterial: 0
+    pref:
+      ints: 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+    id: 60
+    hp: 100
+    alias: floor_carpet6
+    soundFoot: carpet
+    idBiome:
+    reqHarvest:
+    - digging
+    - 1
+    anime:
+    defBlock: block_deco
+    bridgeBlock: pillar31
+    edge: 0
+    autotile: 4
+    autotilePriority: 63
+    autotileBrightness: -0.05
+    nonGradient: 0
+    isBeach: 0
+    snowtile: 0
+    ignoreTransition: 0
+  - _index: 61
+    tiles: 9e010000
+    _tiles: 8e000000
+    skins:
+    colorMod: 100
+    sort: 1174
+    value: 10
+    LV: 23
+    chance: 0
+    tempChance: 0
+    snowTile: 0
+    name: stone floor
+    name_JP: 石の床
+    detail:
+    detail_JP:
+    _idRenderData:
+    _tileType: Floor
+    defMat: granite
+    colorType:
+    category: floor
+    idSound:
+    aliasPref:
+    components:
+    - cutstone
+    factory:
+    - factory_floor
+    recipeKey: []
+    tag: []
+    W: 1
+    H: 1
+    multisize: 0
+    fixedMaterial: 0
+    pref:
+      ints: 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+    id: 61
+    hp: 100
+    alias: floor_rock8
+    soundFoot: stone
+    idBiome:
+    reqHarvest:
+    - digging
+    - 1
+    anime:
+    defBlock: block_rock3
+    bridgeBlock: pillar31
+    edge: 0
+    autotile: 4
+    autotilePriority: 50
+    autotileBrightness: 0
+    nonGradient: 0
+    isBeach: 0
+    snowtile: 0
+    ignoreTransition: 0
+  - _index: 62
+    tiles: 9f010000
+    _tiles: 8f000000
+    skins:
+    colorMod: 100
+    sort: 1207
+    value: 10
+    LV: 18
+    chance: 0
+    tempChance: 0
+    snowTile: 0
+    name: carpet
+    name_JP: カーペット
+    detail:
+    detail_JP:
+    _idRenderData:
+    _tileType: Floor
+    defMat: meteorite
+    colorType:
+    category: floor
+    idSound:
+    aliasPref:
+    components:
+    - dye/1
+    factory:
+    - factory_floor
+    recipeKey: []
+    tag: []
+    W: 1
+    H: 1
+    multisize: 0
+    fixedMaterial: 0
+    pref:
+      ints: 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+    id: 62
+    hp: 100
+    alias: floor_carpet7
+    soundFoot: carpet
+    idBiome:
+    reqHarvest:
+    - digging
+    - 1
+    anime:
+    defBlock: block_deco
+    bridgeBlock: pillar31
+    edge: 0
+    autotile: 4
+    autotilePriority: 65
+    autotileBrightness: 0
+    nonGradient: 0
+    isBeach: 0
+    snowtile: 0
+    ignoreTransition: 0
+  - _index: 63
+    tiles: 9d010000
+    _tiles: 8d000000
+    skins:
+    colorMod: 100
+    sort: 1208
+    value: 10
+    LV: 18
+    chance: 0
+    tempChance: 0
+    snowTile: 0
+    name: carpet
+    name_JP: カーペット
+    detail:
+    detail_JP:
+    _idRenderData:
+    _tileType: Floor
+    defMat: meteorite
+    colorType:
+    category: floor
+    idSound:
+    aliasPref:
+    components:
+    - dye/1
+    factory:
+    - factory_floor
+    recipeKey: []
+    tag: []
+    W: 1
+    H: 1
+    multisize: 0
+    fixedMaterial: 0
+    pref:
+      ints: 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+    id: 63
+    hp: 100
+    alias: floor_carpet8
+    soundFoot: carpet
+    idBiome:
+    reqHarvest:
+    - digging
+    - 1
+    anime:
+    defBlock: block_deco
+    bridgeBlock: pillar31
+    edge: 0
+    autotile: 0
+    autotilePriority: 80
+    autotileBrightness: 0
+    nonGradient: 0
+    isBeach: 0
+    snowtile: 0
+    ignoreTransition: 0
+  - _index: 64
+    tiles: 07020000
+    _tiles: b3000000
+    skins:
+    colorMod: 100
+    sort: 1173
+    value: 10
+    LV: 23
+    chance: 0
+    tempChance: 0
+    snowTile: 0
+    name: stone floor
+    name_JP: 石の床
+    detail:
+    detail_JP:
+    _idRenderData:
+    _tileType: Floor
+    defMat: granite
+    colorType:
+    category: floor
+    idSound:
+    aliasPref:
+    components:
+    - cutstone
+    factory:
+    - factory_floor
+    recipeKey: []
+    tag: []
+    W: 1
+    H: 1
+    multisize: 0
+    fixedMaterial: 0
+    pref:
+      ints: 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+    id: 64
+    hp: 100
+    alias: floor_rock9
+    soundFoot: stone
+    idBiome:
+    reqHarvest:
+    - digging
+    - 1
+    anime:
+    defBlock: block_rock3
+    bridgeBlock: pillar31
+    edge: 0
+    autotile: 0
+    autotilePriority: 0
+    autotileBrightness: 0
+    nonGradient: 0
+    isBeach: 0
+    snowtile: 0
+    ignoreTransition: 0
+  - _index: 65
+    tiles: 04020000
+    _tiles: b0000000
+    skins:
+    colorMod: 100
+    sort: 1206
+    value: 10
+    LV: 18
+    chance: 0
+    tempChance: 0
+    snowTile: 0
+    name: carpet
+    name_JP: カーペット
+    detail:
+    detail_JP:
+    _idRenderData:
+    _tileType: Floor
+    defMat: copper
+    colorType:
+    category: floor
+    idSound:
+    aliasPref:
+    components:
+    - dye/1
+    factory:
+    - factory_floor
+    recipeKey: []
+    tag: []
+    W: 1
+    H: 1
+    multisize: 0
+    fixedMaterial: 0
+    pref:
+      ints: 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+    id: 65
+    hp: 100
+    alias: floor_carpet9
+    soundFoot: carpet
+    idBiome:
+    reqHarvest:
+    - digging
+    - 1
+    anime:
+    defBlock: block_deco
+    bridgeBlock: pillar31
+    edge: 0
+    autotile: 4
+    autotilePriority: 64
+    autotileBrightness: -0.05
+    nonGradient: 0
+    isBeach: 0
+    snowtile: 0
+    ignoreTransition: 0
+  - _index: 66
+    tiles: c8040000c9040000ca040000cb040000
+    _tiles: 98010000990100009a0100009b010000
+    skins:
+    colorMod: 100
+    sort: 1222
+    value: 10
+    LV: 38
+    chance: 0
+    tempChance: 0
+    snowTile: 0
+    name: tile floor
+    name_JP: タイルの床
+    detail:
+    detail_JP:
+    _idRenderData: floorEx
+    _tileType: Floor
+    defMat: marble
+    colorType:
+    category: floor
+    idSound:
+    aliasPref:
+    components:
+    - dye
+    factory:
+    - factory_floor
+    recipeKey: []
+    tag: []
+    W: 1
+    H: 1
+    multisize: 0
+    fixedMaterial: 0
+    pref:
+      ints: 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+    id: 66
+    hp: 100
+    alias: floor_deco3
+    soundFoot: stone
+    idBiome:
+    reqHarvest:
+    - digging
+    - 1
+    anime:
+    defBlock: block_deco
+    bridgeBlock: pillar31
+    edge: 0
+    autotile: 0
+    autotilePriority: 0
+    autotileBrightness: 0
+    nonGradient: 0
+    isBeach: 0
+    snowtile: 0
+    ignoreTransition: 0
+  - _index: 67
+    tiles: b0040000b1040000b2040000b3040000
+    _tiles: 80010000810100008201000083010000
+    skins:
+    colorMod: 100
+    sort: 1224
+    value: 10
+    LV: 38
+    chance: 0
+    tempChance: 0
+    snowTile: 0
+    name: tile floor
+    name_JP: タイルの床
+    detail:
+    detail_JP:
+    _idRenderData:
+    _tileType: Floor
+    defMat: silt
+    colorType:
+    category: floor
+    idSound:
+    aliasPref:
+    components:
+    - dye
+    factory:
+    - factory_floor
+    recipeKey: []
+    tag: []
+    W: 1
+    H: 1
+    multisize: 0
+    fixedMaterial: 0
+    pref:
+      ints: 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+    id: 67
+    hp: 100
+    alias: floor_deco4
+    soundFoot: stone
+    idBiome:
+    reqHarvest:
+    - digging
+    - 1
+    anime:
+    defBlock: block_deco
+    bridgeBlock: pillar31
+    edge: 0
+    autotile: 0
+    autotilePriority: 0
+    autotileBrightness: 0
+    nonGradient: 0
+    isBeach: 0
+    snowtile: 0
+    ignoreTransition: 0
+  - _index: 68
+    tiles: b8040000b9040000ba040000bb040000
+    _tiles: 88010000890100008a0100008b010000
+    skins:
+    colorMod: 100
+    sort: 1226
+    value: 10
+    LV: 38
+    chance: 0
+    tempChance: 0
+    snowTile: 0
+    name: tile floor
+    name_JP: タイルの床
+    detail:
+    detail_JP:
+    _idRenderData:
+    _tileType: Floor
+    defMat: silt
+    colorType:
+    category: floor
+    idSound:
+    aliasPref:
+    components:
+    - dye
+    factory:
+    - factory_floor
+    recipeKey: []
+    tag: []
+    W: 1
+    H: 1
+    multisize: 0
+    fixedMaterial: 0
+    pref:
+      ints: 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+    id: 68
+    hp: 100
+    alias: floor_deco5
+    soundFoot: stone
+    idBiome:
+    reqHarvest:
+    - digging
+    - 1
+    anime:
+    defBlock: block_deco
+    bridgeBlock: pillar31
+    edge: 0
+    autotile: 0
+    autotilePriority: 0
+    autotileBrightness: 0
+    nonGradient: 0
+    isBeach: 0
+    snowtile: 0
+    ignoreTransition: 0
+  - _index: 69
+    tiles: c0040000c1040000c2040000c3040000
+    _tiles: 90010000910100009201000093010000
+    skins:
+    colorMod: 100
+    sort: 1223
+    value: 10
+    LV: 38
+    chance: 0
+    tempChance: 0
+    snowTile: 0
+    name: tile floor
+    name_JP: タイルの床
+    detail:
+    detail_JP:
+    _idRenderData:
+    _tileType: Floor
+    defMat: silt
+    colorType:
+    category: floor
+    idSound:
+    aliasPref:
+    components:
+    - dye
+    factory:
+    - factory_floor
+    recipeKey: []
+    tag: []
+    W: 1
+    H: 1
+    multisize: 0
+    fixedMaterial: 0
+    pref:
+      ints: 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+    id: 69
+    hp: 100
+    alias: floor_deco6
+    soundFoot: stone
+    idBiome:
+    reqHarvest:
+    - digging
+    - 1
+    anime:
+    defBlock: block_deco
+    bridgeBlock: pillar31
+    edge: 0
+    autotile: 0
+    autotilePriority: 0
+    autotileBrightness: 0
+    nonGradient: 0
+    isBeach: 0
+    snowtile: 0
+    ignoreTransition: 0
+  - _index: 70
+    tiles: 14050000150500001605000017050000
+    _tiles: a0010000a1010000a2010000a3010000
+    skins:
+    colorMod: 100
+    sort: 1225
+    value: 10
+    LV: 38
+    chance: 0
+    tempChance: 0
+    snowTile: 0
+    name: tile floor
+    name_JP: タイルの床
+    detail:
+    detail_JP:
+    _idRenderData:
+    _tileType: Floor
+    defMat: silt
+    colorType:
+    category: floor
+    idSound:
+    aliasPref:
+    components:
+    - dye
+    factory:
+    - factory_floor
+    recipeKey: []
+    tag: []
+    W: 1
+    H: 1
+    multisize: 0
+    fixedMaterial: 0
+    pref:
+      ints: 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+    id: 70
+    hp: 100
+    alias: floor_deco7
+    soundFoot: stone
+    idBiome:
+    reqHarvest:
+    - digging
+    - 1
+    anime:
+    defBlock: block_deco
+    bridgeBlock: pillar31
+    edge: 0
+    autotile: 0
+    autotilePriority: 0
+    autotileBrightness: 0
+    nonGradient: 0
+    isBeach: 0
+    snowtile: 0
+    ignoreTransition: 0
+  - _index: 71
+    tiles: 1c0500001d0500001e0500001f0500001b050000
+    _tiles: a8010000a9010000aa010000ab010000a7010000
+    skins:
+    colorMod: 100
+    sort: 1228
+    value: 10
+    LV: 39
+    chance: 0
+    tempChance: 0
+    snowTile: 0
+    name: cute floor
+    name_JP: かわいい床
+    detail:
+    detail_JP:
+    _idRenderData:
+    _tileType: Floor
+    defMat: silt
+    colorType:
+    category: floor
+    idSound:
+    aliasPref:
+    components:
+    - dye
+    factory:
+    - factory_floor
+    recipeKey: []
+    tag: []
+    W: 1
+    H: 1
+    multisize: 0
+    fixedMaterial: 0
+    pref:
+      ints: 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+    id: 71
+    hp: 100
+    alias: floor_cute
+    soundFoot: stone
+    idBiome:
+    reqHarvest:
+    - digging
+    - 1
+    anime:
+    defBlock: block_deco
+    bridgeBlock: pillar31
+    edge: 0
+    autotile: 0
+    autotilePriority: 0
+    autotileBrightness: 0
+    nonGradient: 0
+    isBeach: 0
+    snowtile: 0
+    ignoreTransition: 0
+  - _index: 72
+    tiles: 32010000
+    _tiles: 66000000
+    skins:
+    colorMod: 100
+    sort: 1244
+    value: 0
+    LV: 27
+    chance: 0
+    tempChance: 0
+    snowTile: 0
+    name: deep water
+    name_JP: 深い水
+    detail:
+    detail_JP:
+    _idRenderData: floorWater
+    _tileType: FloorWaterDeep
+    defMat: water
+    colorType:
+    category: floor
+    idSound:
+    aliasPref:
+    components:
+    - dye
+    factory:
+    - factory_floor
+    recipeKey: []
+    tag:
+    - nonGradient
+    - noBridge
+    W: 1
+    H: 1
+    multisize: 0
+    fixedMaterial: 0
+    pref:
+      ints: 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+    id: 72
+    hp: 100
+    alias: floor_water_deep
+    soundFoot: water
+    idBiome: Water
+    reqHarvest:
+    - digging
+    - 1
+    anime:
+    defBlock: block_water
+    bridgeBlock: pillar31
+    edge: 0
+    autotile: 7
+    autotilePriority: 43
+    autotileBrightness: 0
+    nonGradient: 1
+    isBeach: 0
+    snowtile: 0
+    ignoreTransition: 0
+  - _index: 73
+    tiles: 35010000
+    _tiles: 69000000
+    skins:
+    colorMod: 100
+    sort: 1241
+    value: 0
+    LV: 26
+    chance: 0
+    tempChance: 0
+    snowTile: 0
+    name: very shallow water
+    name_JP: とても浅い水
+    detail:
+    detail_JP:
+    _idRenderData: floorWater
+    _tileType: FloorWaterShallow
+    defMat: water
+    colorType:
+    category: floor
+    idSound:
+    aliasPref:
+    components:
+    - dye
+    factory:
+    - factory_floor
+    recipeKey: []
+    tag:
+    - nonGradient
+    - noBridge
+    W: 1
+    H: 1
+    multisize: 0
+    fixedMaterial: 0
+    pref:
+      ints: 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+    id: 73
+    hp: 100
+    alias: floor_water_shallow2
+    soundFoot: water
+    idBiome: Water
+    reqHarvest:
+    - digging
+    - 1
+    anime:
+    defBlock: block_water
+    bridgeBlock: pillar31
+    edge: 0
+    autotile: 7
+    autotilePriority: 44
+    autotileBrightness: 0
+    nonGradient: 1
+    isBeach: 0
+    snowtile: 0
+    ignoreTransition: 0
+  - _index: 74
+    tiles: 2f010000
+    _tiles: 63000000
+    skins:
+    colorMod: 100
+    sort: 1117
+    value: 0
+    LV: 19
+    chance: 0
+    tempChance: 0
+    snowTile: 0
+    name: sand floor
+    name_JP: 砂の床
+    detail:
+    detail_JP:
+    _idRenderData:
+    _tileType: Floor
+    defMat: sand
+    colorType:
+    category: floor
+    idSound:
+    aliasPref:
+    components:
+    - chunk@soil/1
+    factory:
+    - factory_floor
+    recipeKey: []
+    tag:
+    - soil
+    - beach
+    W: 1
+    H: 1
+    multisize: 0
+    fixedMaterial: 0
+    pref:
+      ints: 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+    id: 74
+    hp: 100
+    alias: floor_sand2
+    soundFoot: sand
+    idBiome: Sand
+    reqHarvest:
+    - digging
+    - 1
+    anime:
+    defBlock: block_sand
+    bridgeBlock: pillar31
+    edge: 4
+    autotile: 2
+    autotilePriority: 11
+    autotileBrightness: 0
+    nonGradient: 0
+    isBeach: 1
+    snowtile: 0
+    ignoreTransition: 0
+  - _index: 75
+    tiles: c3020000
+    _tiles: e7000000
+    skins:
+    colorMod: 100
+    sort: 1125
+    value: 10
+    LV: 1
+    chance: 0
+    tempChance: 0
+    snowTile: 0
+    name: grass floor
+    name_JP: 草の床
+    detail:
+    detail_JP:
+    _idRenderData:
+    _tileType: Floor
+    defMat: grass
+    colorType:
+    category: floor
+    idSound:
+    aliasPref:
+    components:
+    - grass
+    factory:
+    - workbench
+    recipeKey:
+    - '*'
+    tag: []
+    W: 1
+    H: 1
+    multisize: 0
+    fixedMaterial: 0
+    pref:
+      ints: 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+    id: 75
+    hp: 100
+    alias: floor_natural
+    soundFoot: dirt
+    idBiome:
+    reqHarvest:
+    - digging
+    - 1
+    anime:
+    defBlock: block_straw
+    bridgeBlock: pillar31
+    edge: 0
+    autotile: 0
+    autotilePriority: 0
+    autotileBrightness: 0
+    nonGradient: 0
+    isBeach: 0
+    snowtile: 0
+    ignoreTransition: 0
+  - _index: 76
+    tiles: 8803000078fcffffc002000040fdffff
+    _tiles: 24010000dcfeffffe40000001cffffff
+    skins:
+    colorMod: 100
+    sort: 1140
+    value: 10
+    LV: 31
+    chance: 0
+    tempChance: 0
+    snowTile: 0
+    name: quality plank floor
+    name_JP: 上質板の床
+    detail:
+    detail_JP:
+    _idRenderData: floorEx
+    _tileType: Floor
+    defMat: oak
+    colorType:
+    category: floor
+    idSound:
+    aliasPref:
+    components:
+    - plank/1
+    factory:
+    - factory_floor
+    recipeKey: []
+    tag: []
+    W: 1
+    H: 1
+    multisize: 0
+    fixedMaterial: 0
+    pref:
+      ints: 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+    id: 76
+    hp: 100
+    alias: floor_log5
+    soundFoot: wood
+    idBiome:
+    reqHarvest:
+    - digging
+    - 1
+    anime:
+    defBlock: block_plank
+    bridgeBlock: pillar31
+    edge: 0
+    autotile: 0
+    autotilePriority: 0
+    autotileBrightness: 0
+    nonGradient: 0
+    isBeach: 0
+    snowtile: 0
+    ignoreTransition: 0
+  - _index: 77
+    tiles: 09000000
+    _tiles: 09000000
+    skins:
+    colorMod: 100
+    sort: 2
+    value: 10
+    LV: 1
+    chance: 0
+    tempChance: 0
+    snowTile: 0
+    name: Special Floor (Transparent)
+    name_JP: 特殊フロア(透明)
+    detail:
+    detail_JP:
+    _idRenderData:
+    _tileType: InvisiBlock
+    defMat: oak
+    colorType:
+    category: floor
+    idSound:
+    aliasPref:
+    components:
+    - log/1
+    factory:
+    - x
+    recipeKey: []
+    tag:
+    - editor
+    W: 1
+    H: 1
+    multisize: 0
+    fixedMaterial: 0
+    pref:
+      ints: 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+    id: 77
+    hp: 100
+    alias: floor_editor3
+    soundFoot: wood
+    idBiome:
+    reqHarvest:
+    - digging
+    - 1
+    anime:
+    defBlock: block_raw
+    bridgeBlock: pillar31
+    edge: 0
+    autotile: 0
+    autotilePriority: 0
+    autotileBrightness: 0
+    nonGradient: 0
+    isBeach: 0
+    snowtile: 0
+    ignoreTransition: 0
+  - _index: 78
+    tiles: 2f030000
+    _tiles: 0f010000
+    skins:
+    colorMod: 100
+    sort: 1212
+    value: 10
+    LV: 42
+    chance: 0
+    tempChance: 0
+    snowTile: 0
+    name: modern carpet
+    name_JP: モダンなカーペット
+    detail:
+    detail_JP:
+    _idRenderData:
+    _tileType: Floor
+    defMat: silver
+    colorType:
+    category: floor
+    idSound:
+    aliasPref:
+    components:
+    - dye/1
+    factory:
+    - factory_floor
+    recipeKey: []
+    tag: []
+    W: 1
+    H: 1
+    multisize: 0
+    fixedMaterial: 0
+    pref:
+      ints: 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+    id: 78
+    hp: 100
+    alias: floor_carpet10
+    soundFoot: carpet
+    idBiome:
+    reqHarvest:
+    - digging
+    - 1
+    anime:
+    defBlock: block_deco
+    bridgeBlock: pillar31
+    edge: 0
+    autotile: 0
+    autotilePriority: 80
+    autotileBrightness: 0
+    nonGradient: 0
+    isBeach: 0
+    snowtile: 0
+    ignoreTransition: 0
+  - _index: 79
+    tiles: 30030000
+    _tiles: 10010000
+    skins:
+    colorMod: 100
+    sort: 1213
+    value: 10
+    LV: 42
+    chance: 0
+    tempChance: 0
+    snowTile: 0
+    name: modern carpet
+    name_JP: モダンなカーペット
+    detail:
+    detail_JP:
+    _idRenderData:
+    _tileType: Floor
+    defMat: obsidian
+    colorType:
+    category: floor
+    idSound:
+    aliasPref:
+    components:
+    - dye/1
+    factory:
+    - factory_floor
+    recipeKey: []
+    tag: []
+    W: 1
+    H: 1
+    multisize: 0
+    fixedMaterial: 0
+    pref:
+      ints: 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+    id: 79
+    hp: 100
+    alias: floor_carpet11
+    soundFoot: carpet
+    idBiome:
+    reqHarvest:
+    - digging
+    - 1
+    anime:
+    defBlock: block_deco
+    bridgeBlock: pillar31
+    edge: 0
+    autotile: 0
+    autotilePriority: 80
+    autotileBrightness: 0
+    nonGradient: 0
+    isBeach: 0
+    snowtile: 0
+    ignoreTransition: 0
+  - _index: 80
+    tiles: 31030000
+    _tiles: 11010000
+    skins:
+    colorMod: 100
+    sort: 1214
+    value: 10
+    LV: 42
+    chance: 0
+    tempChance: 0
+    snowTile: 0
+    name: modern carpet
+    name_JP: モダンなカーペット
+    detail:
+    detail_JP:
+    _idRenderData:
+    _tileType: Floor
+    defMat: obsidian
+    colorType:
+    category: floor
+    idSound:
+    aliasPref:
+    components:
+    - dye/1
+    factory:
+    - factory_floor
+    recipeKey: []
+    tag: []
+    W: 1
+    H: 1
+    multisize: 0
+    fixedMaterial: 0
+    pref:
+      ints: 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+    id: 80
+    hp: 100
+    alias: floor_carpet12
+    soundFoot: carpet
+    idBiome:
+    reqHarvest:
+    - digging
+    - 1
+    anime:
+    defBlock: block_deco
+    bridgeBlock: pillar31
+    edge: 0
+    autotile: 0
+    autotilePriority: 80
+    autotileBrightness: 0
+    nonGradient: 0
+    isBeach: 0
+    snowtile: 0
+    ignoreTransition: 0
+  - _index: 81
+    tiles: 32030000
+    _tiles: 12010000
+    skins:
+    colorMod: 100
+    sort: 1215
+    value: 10
+    LV: 42
+    chance: 0
+    tempChance: 0
+    snowTile: 0
+    name: modern carpet
+    name_JP: モダンなカーペット
+    detail:
+    detail_JP:
+    _idRenderData:
+    _tileType: Floor
+    defMat: obsidian
+    colorType:
+    category: floor
+    idSound:
+    aliasPref:
+    components:
+    - dye/1
+    factory:
+    - factory_floor
+    recipeKey: []
+    tag: []
+    W: 1
+    H: 1
+    multisize: 0
+    fixedMaterial: 0
+    pref:
+      ints: 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+    id: 81
+    hp: 100
+    alias: floor_carpet13
+    soundFoot: carpet
+    idBiome:
+    reqHarvest:
+    - digging
+    - 1
+    anime:
+    defBlock: block_deco
+    bridgeBlock: pillar31
+    edge: 0
+    autotile: 0
+    autotilePriority: 80
+    autotileBrightness: 0
+    nonGradient: 0
+    isBeach: 0
+    snowtile: 0
+    ignoreTransition: 0
+  - _index: 82
+    tiles: a001000060feffff
+    _tiles: 9000000070ffffff
+    skins:
+    colorMod: 100
+    sort: 1141
+    value: 10
+    LV: 16
+    chance: 0
+    tempChance: 0
+    snowTile: 0
+    name: plank pattern floor
+    name_JP: 木模様の床
+    detail:
+    detail_JP:
+    _idRenderData:
+    _tileType: Floor
+    defMat: oak
+    colorType:
+    category: floor
+    idSound:
+    aliasPref:
+    components:
+    - plank/1
+    factory:
+    - factory_floor
+    recipeKey: []
+    tag: []
+    W: 1
+    H: 1
+    multisize: 0
+    fixedMaterial: 0
+    pref:
+      ints: 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+    id: 82
+    hp: 100
+    alias: floor_log6
+    soundFoot: wood
+    idBiome:
+    reqHarvest:
+    - digging
+    - 1
+    anime:
+    defBlock: block_plank
+    bridgeBlock: pillar31
+    edge: 0
+    autotile: 0
+    autotilePriority: 0
+    autotileBrightness: 0
+    nonGradient: 0
+    isBeach: 0
+    snowtile: 0
+    ignoreTransition: 0
+  - _index: 83
+    tiles: a1010000
+    _tiles: 91000000
+    skins:
+    colorMod: 100
+    sort: 1150
+    value: 10
+    LV: 16
+    chance: 0
+    tempChance: 0
+    snowTile: 0
+    name: plank pattern floor
+    name_JP: 木模様の床
+    detail:
+    detail_JP:
+    _idRenderData:
+    _tileType: Floor
+    defMat: oak
+    colorType:
+    category: floor
+    idSound:
+    aliasPref:
+    components:
+    - plank/1
+    factory:
+    - factory_floor
+    recipeKey: []
+    tag: []
+    W: 1
+    H: 1
+    multisize: 0
+    fixedMaterial: 0
+    pref:
+      ints: 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+    id: 83
+    hp: 100
+    alias: floor_log7
+    soundFoot: wood
+    idBiome:
+    reqHarvest:
+    - digging
+    - 1
+    anime:
+    defBlock: block_plank
+    bridgeBlock: pillar31
+    edge: 0
+    autotile: 0
+    autotilePriority: 0
+    autotileBrightness: 0
+    nonGradient: 0
+    isBeach: 0
+    snowtile: 0
+    ignoreTransition: 0
+  - _index: 84
+    tiles: a2010000a3010000
+    _tiles: 9200000093000000
+    skins:
+    colorMod: 100
+    sort: 1151
+    value: 10
+    LV: 16
+    chance: 0
+    tempChance: 0
+    snowTile: 0
+    name: plank pattern floor
+    name_JP: 木模様の床
+    detail:
+    detail_JP:
+    _idRenderData:
+    _tileType: Floor
+    defMat: oak
+    colorType:
+    category: floor
+    idSound:
+    aliasPref:
+    components:
+    - plank/1
+    factory:
+    - factory_floor
+    recipeKey: []
+    tag: []
+    W: 1
+    H: 1
+    multisize: 0
+    fixedMaterial: 0
+    pref:
+      ints: 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+    id: 84
+    hp: 100
+    alias: floor_log8
+    soundFoot: wood
+    idBiome:
+    reqHarvest:
+    - digging
+    - 1
+    anime:
+    defBlock: block_plank
+    bridgeBlock: pillar31
+    edge: 0
+    autotile: 0
+    autotilePriority: 0
+    autotileBrightness: 0
+    nonGradient: 0
+    isBeach: 0
+    snowtile: 0
+    ignoreTransition: 0
+  - _index: 85
+    tiles: a40100005cfeffff
+    _tiles: 940000006cffffff
+    skins:
+    colorMod: 100
+    sort: 1152
+    value: 10
+    LV: 16
+    chance: 0
+    tempChance: 0
+    snowTile: 0
+    name: plank pattern floor
+    name_JP: 木模様の床
+    detail:
+    detail_JP:
+    _idRenderData:
+    _tileType: Floor
+    defMat: oak
+    colorType:
+    category: floor
+    idSound:
+    aliasPref:
+    components:
+    - plank/1
+    factory:
+    - factory_floor
+    recipeKey: []
+    tag: []
+    W: 1
+    H: 1
+    multisize: 0
+    fixedMaterial: 0
+    pref:
+      ints: 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+    id: 85
+    hp: 100
+    alias: floor_log9
+    soundFoot: wood
+    idBiome:
+    reqHarvest:
+    - digging
+    - 1
+    anime:
+    defBlock: block_plank
+    bridgeBlock: pillar31
+    edge: 0
+    autotile: 0
+    autotilePriority: 0
+    autotileBrightness: 0
+    nonGradient: 0
+    isBeach: 0
+    snowtile: 0
+    ignoreTransition: 0
+  - _index: 86
+    tiles: a6010000a5010000
+    _tiles: 9600000095000000
+    skins:
+    colorMod: 100
+    sort: 1153
+    value: 10
+    LV: 16
+    chance: 0
+    tempChance: 0
+    snowTile: 0
+    name: plank pattern floor
+    name_JP: 木模様の床
+    detail:
+    detail_JP:
+    _idRenderData:
+    _tileType: Floor
+    defMat: oak
+    colorType:
+    category: floor
+    idSound:
+    aliasPref:
+    components:
+    - plank/1
+    factory:
+    - factory_floor
+    recipeKey: []
+    tag: []
+    W: 1
+    H: 1
+    multisize: 0
+    fixedMaterial: 0
+    pref:
+      ints: 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+    id: 86
+    hp: 100
+    alias: floor_log10
+    soundFoot: wood
+    idBiome:
+    reqHarvest:
+    - digging
+    - 1
+    anime:
+    defBlock: block_plank
+    bridgeBlock: pillar31
+    edge: 0
+    autotile: 0
+    autotilePriority: 0
+    autotileBrightness: 0
+    nonGradient: 0
+    isBeach: 0
+    snowtile: 0
+    ignoreTransition: 0
+  - _index: 87
+    tiles: a8010000a7010000
+    _tiles: 9800000097000000
+    skins:
+    colorMod: 100
+    sort: 1154
+    value: 10
+    LV: 16
+    chance: 0
+    tempChance: 0
+    snowTile: 0
+    name: plank pattern floor
+    name_JP: 木模様の床
+    detail:
+    detail_JP:
+    _idRenderData:
+    _tileType: Floor
+    defMat: oak
+    colorType:
+    category: floor
+    idSound:
+    aliasPref:
+    components:
+    - plank/1
+    factory:
+    - factory_floor
+    recipeKey: []
+    tag: []
+    W: 1
+    H: 1
+    multisize: 0
+    fixedMaterial: 0
+    pref:
+      ints: 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+    id: 87
+    hp: 100
+    alias: floor_log11
+    soundFoot: wood
+    idBiome:
+    reqHarvest:
+    - digging
+    - 1
+    anime:
+    defBlock: block_plank
+    bridgeBlock: pillar31
+    edge: 0
+    autotile: 0
+    autotilePriority: 0
+    autotileBrightness: 0
+    nonGradient: 0
+    isBeach: 0
+    snowtile: 0
+    ignoreTransition: 0
+  - _index: 88
+    tiles: aa010000
+    _tiles: 9a000000
+    skins:
+    colorMod: 100
+    sort: 1155
+    value: 10
+    LV: 16
+    chance: 0
+    tempChance: 0
+    snowTile: 0
+    name: plank pattern floor
+    name_JP: 木模様の床
+    detail:
+    detail_JP:
+    _idRenderData:
+    _tileType: Floor
+    defMat: oak
+    colorType:
+    category: floor
+    idSound:
+    aliasPref:
+    components:
+    - plank/1
+    factory:
+    - factory_floor
+    recipeKey: []
+    tag: []
+    W: 1
+    H: 1
+    multisize: 0
+    fixedMaterial: 0
+    pref:
+      ints: 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+    id: 88
+    hp: 100
+    alias: floor_log12
+    soundFoot: wood
+    idBiome:
+    reqHarvest:
+    - digging
+    - 1
+    anime:
+    defBlock: block_plank
+    bridgeBlock: pillar31
+    edge: 0
+    autotile: 0
+    autotilePriority: 0
+    autotileBrightness: 0
+    nonGradient: 0
+    isBeach: 0
+    snowtile: 0
+    ignoreTransition: 0
+  - _index: 89
+    tiles: ab010000ac01000055feffff54feffff
+    _tiles: 9b0000009c00000065ffffff64ffffff
+    skins:
+    colorMod: 100
+    sort: 1156
+    value: 10
+    LV: 16
+    chance: 0
+    tempChance: 0
+    snowTile: 0
+    name: plank pattern floor
+    name_JP: 木模様の床
+    detail:
+    detail_JP:
+    _idRenderData:
+    _tileType: Floor
+    defMat: oak
+    colorType:
+    category: floor
+    idSound:
+    aliasPref:
+    components:
+    - plank/1
+    factory:
+    - factory_floor
+    recipeKey: []
+    tag: []
+    W: 1
+    H: 1
+    multisize: 0
+    fixedMaterial: 0
+    pref:
+      ints: 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+    id: 89
+    hp: 100
+    alias: floor_log13
+    soundFoot: wood
+    idBiome:
+    reqHarvest:
+    - digging
+    - 1
+    anime:
+    defBlock: block_plank
+    bridgeBlock: pillar31
+    edge: 0
+    autotile: 0
+    autotilePriority: 0
+    autotileBrightness: 0
+    nonGradient: 0
+    isBeach: 0
+    snowtile: 0
+    ignoreTransition: 0
+  - _index: 90
+    tiles: 0b000000
+    _tiles: 0b000000
+    skins:
+    colorMod: 100
+    sort: 1
+    value: 10
+    LV: 1
+    chance: 0
+    tempChance: 0
+    snowTile: 0
+    name: Special Floor (Sky)
+    name_JP: 特殊フロア(空)
+    detail:
+    detail_JP:
+    _idRenderData:
+    _tileType: Sky
+    defMat: oak
+    colorType:
+    category: floor
+    idSound:
+    aliasPref:
+    components:
+    - log/1
+    factory:
+    - x
+    recipeKey: []
+    tag:
+    - editor
+    - noSnow
+    W: 1
+    H: 1
+    multisize: 0
+    fixedMaterial: 0
+    pref:
+      ints: 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+    id: 90
+    hp: 100
+    alias: floor_sky
+    soundFoot: wood
+    idBiome:
+    reqHarvest:
+    - digging
+    - 1
+    anime:
+    defBlock: block_raw
+    bridgeBlock: pillar31
+    edge: 0
+    autotile: 0
+    autotilePriority: 0
+    autotileBrightness: 0
+    nonGradient: 0
+    isBeach: 0
+    snowtile: 0
+    ignoreTransition: 0
+  - _index: 91
+    tiles: bc040000bd040000be040000bf040000
+    _tiles: 8c0100008d0100008e0100008f010000
+    skins:
+    colorMod: 100
+    sort: 1227
+    value: 10
+    LV: 38
+    chance: 0
+    tempChance: 0
+    snowTile: 0
+    name: tile floor
+    name_JP: タイルの床
+    detail:
+    detail_JP:
+    _idRenderData: floorEx
+    _tileType: Floor
+    defMat: silt
+    colorType:
+    category: floor
+    idSound:
+    aliasPref:
+    components:
+    - dye
+    factory:
+    - factory_floor
+    recipeKey: []
+    tag: []
+    W: 1
+    H: 1
+    multisize: 0
+    fixedMaterial: 0
+    pref:
+      ints: 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+    id: 91
+    hp: 100
+    alias: floor_deco9
+    soundFoot: stone
+    idBiome:
+    reqHarvest:
+    - digging
+    - 1
+    anime:
+    defBlock: block_deco
+    bridgeBlock: pillar31
+    edge: 0
+    autotile: 0
+    autotilePriority: 0
+    autotileBrightness: 0
+    nonGradient: 0
+    isBeach: 0
+    snowtile: 0
+    ignoreTransition: 0
+  - _index: 92
+    tiles: 330300003403000035030000
+    _tiles: 130100001401000015010000
+    skins:
+    colorMod: 100
+    sort: 1216
+    value: 10
+    LV: 42
+    chance: 0
+    tempChance: 0
+    snowTile: 0
+    name: modern carpet
+    name_JP: モダンなカーペット
+    detail:
+    detail_JP:
+    _idRenderData:
+    _tileType: Floor
+    defMat: slate
+    colorType:
+    category: floor
+    idSound:
+    aliasPref:
+    components:
+    - dye/1
+    factory:
+    - factory_floor
+    recipeKey: []
+    tag: []
+    W: 1
+    H: 1
+    multisize: 0
+    fixedMaterial: 0
+    pref:
+      ints: 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+    id: 92
+    hp: 100
+    alias: floor_carpet14
+    soundFoot: carpet
+    idBiome:
+    reqHarvest:
+    - digging
+    - 1
+    anime:
+    defBlock: block_deco
+    bridgeBlock: pillar31
+    edge: 0
+    autotile: 0
+    autotilePriority: 80
+    autotileBrightness: 0
+    nonGradient: 0
+    isBeach: 0
+    snowtile: 0
+    ignoreTransition: 0
+  - _index: 93
+    tiles: 360300003703000038030000
+    _tiles: 160100001701000018010000
+    skins:
+    colorMod: 100
+    sort: 1217
+    value: 10
+    LV: 17
+    chance: 0
+    tempChance: 0
+    snowTile: 0
+    name: Tatami
+    name_JP: 畳
+    detail:
+    detail_JP:
+    _idRenderData:
+    _tileType: Floor
+    defMat: grass
+    colorType:
+    category: floor
+    idSound:
+    aliasPref:
+    components:
+    - grass
+    factory:
+    - factory_floor
+    recipeKey: []
+    tag: []
+    W: 1
+    H: 1
+    multisize: 0
+    fixedMaterial: 0
+    pref:
+      ints: 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+    id: 93
+    hp: 100
+    alias: floor_tatami
+    soundFoot: carpet
+    idBiome:
+    reqHarvest:
+    - digging
+    - 1
+    anime:
+    defBlock: block_plank
+    bridgeBlock: pillar31
+    edge: 0
+    autotile: 0
+    autotilePriority: 0
+    autotileBrightness: 0
+    nonGradient: 0
+    isBeach: 0
+    snowtile: 0
+    ignoreTransition: 0
+  - _index: 94
+    tiles: 69020000
+    _tiles: d1000000
+    skins:
+    colorMod: 100
+    sort: 1142
+    value: 10
+    LV: 13
+    chance: 0
+    tempChance: 0
+    snowTile: 0
+    name: wooden grille floor
+    name_JP: 格子板の床
+    detail:
+    detail_JP:
+    _idRenderData:
+    _tileType: Floor
+    defMat: oak
+    colorType:
+    category: floor
+    idSound:
+    aliasPref:
+    components:
+    - plank/1
+    factory:
+    - factory_floor
+    recipeKey: []
+    tag: []
+    W: 1
+    H: 1
+    multisize: 0
+    fixedMaterial: 0
+    pref:
+      ints: 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+    id: 94
+    hp: 100
+    alias: floor_log14
+    soundFoot: wood
+    idBiome:
+    reqHarvest:
+    - digging
+    - 1
+    anime:
+    defBlock: block_plank
+    bridgeBlock: pillar31
+    edge: 0
+    autotile: 0
+    autotilePriority: 0
+    autotileBrightness: 0
+    nonGradient: 0
+    isBeach: 0
+    snowtile: 0
+    ignoreTransition: 0
+  - _index: 95
+    tiles: 6a0200006b020000
+    _tiles: d2000000d3000000
+    skins:
+    colorMod: 100
+    sort: 1143
+    value: 10
+    LV: 13
+    chance: 0
+    tempChance: 0
+    snowTile: 0
+    name: wooden grille floor
+    name_JP: 格子板の床
+    detail:
+    detail_JP:
+    _idRenderData:
+    _tileType: Floor
+    defMat: oak
+    colorType:
+    category: floor
+    idSound:
+    aliasPref:
+    components:
+    - plank/1
+    factory:
+    - factory_floor
+    recipeKey: []
+    tag: []
+    W: 1
+    H: 1
+    multisize: 0
+    fixedMaterial: 0
+    pref:
+      ints: 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+    id: 95
+    hp: 100
+    alias: floor_log15
+    soundFoot: wood
+    idBiome:
+    reqHarvest:
+    - digging
+    - 1
+    anime:
+    defBlock: block_plank
+    bridgeBlock: pillar31
+    edge: 0
+    autotile: 0
+    autotilePriority: 0
+    autotileBrightness: 0
+    nonGradient: 0
+    isBeach: 0
+    snowtile: 0
+    ignoreTransition: 0
+  - _index: 96
+    tiles: 6c020000
+    _tiles: d4000000
+    skins:
+    colorMod: 100
+    sort: 1198
+    value: 10
+    LV: 28
+    chance: 0
+    tempChance: 0
+    snowTile: 0
+    name: metal grille floor
+    name_JP: 金属格子の床
+    detail:
+    detail_JP:
+    _idRenderData: floorEx
+    _tileType: Floor
+    defMat: iron
+    colorType:
+    category: floor
+    idSound:
+    aliasPref:
+    components:
+    - ingot
+    factory:
+    - factory_floor
+    recipeKey: []
+    tag: []
+    W: 1
+    H: 1
+    multisize: 0
+    fixedMaterial: 0
+    pref:
+      ints: 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+    id: 96
+    hp: 100
+    alias: floor_metal3
+    soundFoot: metal
+    idBiome: Factory
+    reqHarvest:
+    - digging
+    - 20
+    anime:
+    defBlock: block_rock3
+    bridgeBlock: pillar31
+    edge: 0
+    autotile: 0
+    autotilePriority: 0
+    autotileBrightness: 0
+    nonGradient: 0
+    isBeach: 0
+    snowtile: 0
+    ignoreTransition: 0
+  - _index: 97
+    tiles: 6d0200006e020000
+    _tiles: d5000000d6000000
+    skins:
+    colorMod: 100
+    sort: 1199
+    value: 10
+    LV: 28
+    chance: 0
+    tempChance: 0
+    snowTile: 0
+    name: metal grille floor
+    name_JP: 金属格子の床
+    detail:
+    detail_JP:
+    _idRenderData: floorEx
+    _tileType: Floor
+    defMat: iron
+    colorType:
+    category: floor
+    idSound:
+    aliasPref:
+    components:
+    - ingot
+    factory:
+    - factory_floor
+    recipeKey: []
+    tag: []
+    W: 1
+    H: 1
+    multisize: 0
+    fixedMaterial: 0
+    pref:
+      ints: 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+    id: 97
+    hp: 100
+    alias: floor_metal4
+    soundFoot: metal
+    idBiome: Factory
+    reqHarvest:
+    - digging
+    - 20
+    anime:
+    defBlock: block_rock3
+    bridgeBlock: pillar31
+    edge: 0
+    autotile: 0
+    autotilePriority: 0
+    autotileBrightness: 0
+    nonGradient: 0
+    isBeach: 0
+    snowtile: 0
+    ignoreTransition: 0
+  - _index: 98
+    tiles: 390300003a0300003b0300003c030000
+    _tiles: 190100001a0100001b0100001c010000
+    skins:
+    colorMod: 100
+    sort: 1218
+    value: 10
+    LV: 17
+    chance: 0
+    tempChance: 0
+    snowTile: 0
+    name: Tatami
+    name_JP: 畳
+    detail:
+    detail_JP:
+    _idRenderData:
+    _tileType: Floor
+    defMat: grass
+    colorType:
+    category: floor
+    idSound:
+    aliasPref:
+    components:
+    - grass
+    factory:
+    - factory_floor
+    recipeKey: []
+    tag: []
+    W: 1
+    H: 1
+    multisize: 0
+    fixedMaterial: 0
+    pref:
+      ints: 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+    id: 98
+    hp: 100
+    alias: floor_tatami2
+    soundFoot: carpet
+    idBiome:
+    reqHarvest:
+    - digging
+    - 1
+    anime:
+    defBlock: block_plank
+    bridgeBlock: pillar31
+    edge: 0
+    autotile: 0
+    autotilePriority: 0
+    autotileBrightness: 0
+    nonGradient: 0
+    isBeach: 0
+    snowtile: 0
+    ignoreTransition: 0
+  - _index: 99
+    tiles: ca000000
+    _tiles: 42000000
+    skins:
+    colorMod: 100
+    sort: 1109
+    value: 0
+    LV: 7
+    chance: 0
+    tempChance: 0
+    snowTile: 0
+    name: cave floor
+    name_JP: 洞窟の床
+    detail:
+    detail_JP:
+    _idRenderData:
+    _tileType: Floor
+    defMat: soil
+    colorType:
+    category: floor
+    idSound:
+    aliasPref:
+    components:
+    - chunk@soil/1
+    factory:
+    - factory_floor
+    recipeKey: []
+    tag:
+    - soil
+    W: 1
+    H: 1
+    multisize: 0
+    fixedMaterial: 0
+    pref:
+      ints: 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+    id: 99
+    hp: 100
+    alias: floor_raw4
+    soundFoot: dirt
+    idBiome:
+    reqHarvest:
+    - digging
+    - 1
+    anime:
+    defBlock: block_raw
+    bridgeBlock: pillar31
+    edge: 5
+    autotile: 0
+    autotilePriority: 0
+    autotileBrightness: 0
+    nonGradient: 0
+    isBeach: 0
+    snowtile: 0
+    ignoreTransition: 0
+  - _index: 100
+    tiles: cb000000
+    _tiles: 43000000
+    skins:
+    colorMod: 100
+    sort: 1110
+    value: 0
+    LV: 7
+    chance: 0
+    tempChance: 0
+    snowTile: 0
+    name: barren soil floor
+    name_JP: 荒地の床
+    detail:
+    detail_JP:
+    _idRenderData:
+    _tileType: Floor
+    defMat: soil
+    colorType:
+    category: floor
+    idSound:
+    aliasPref:
+    components:
+    - chunk@soil/1
+    factory:
+    - factory_floor
+    recipeKey: []
+    tag:
+    - soil
+    W: 1
+    H: 1
+    multisize: 0
+    fixedMaterial: 0
+    pref:
+      ints: 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+    id: 100
+    hp: 100
+    alias: floor_raw5
+    soundFoot: dirt
+    idBiome:
+    reqHarvest:
+    - digging
+    - 1
+    anime:
+    defBlock: block_raw
+    bridgeBlock: pillar31
+    edge: 5
+    autotile: 0
+    autotilePriority: 0
+    autotileBrightness: 0
+    nonGradient: 0
+    isBeach: 0
+    snowtile: 0
+    ignoreTransition: 0
+  - _index: 101
+    tiles: c9000000
+    _tiles: 41000000
+    skins:
+    colorMod: 100
+    sort: 1126
+    value: 10
+    LV: 7
+    chance: 0
+    tempChance: 0
+    snowTile: 0
+    name: grass floor
+    name_JP: 草の床
+    detail:
+    detail_JP:
+    _idRenderData:
+    _tileType: Floor
+    defMat: grass
+    colorType:
+    category: floor
+    idSound:
+    aliasPref:
+    components:
+    - grass
+    factory:
+    - workbench
+    recipeKey: []
+    tag: []
+    W: 1
+    H: 1
+    multisize: 0
+    fixedMaterial: 0
+    pref:
+      ints: 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+    id: 101
+    hp: 100
+    alias: floor_natural2
+    soundFoot: dirt
+    idBiome:
+    reqHarvest:
+    - digging
+    - 1
+    anime:
+    defBlock: block_straw
+    bridgeBlock: pillar31
+    edge: 0
+    autotile: 0
+    autotilePriority: 0
+    autotileBrightness: 0
+    nonGradient: 0
+    isBeach: 0
+    snowtile: 0
+    ignoreTransition: 0
+  - _index: 102
+    tiles: 65020000
+    _tiles: cd000000
+    skins:
+    colorMod: 100
+    sort: 1161
+    value: 10
+    LV: 12
+    chance: 0
+    tempChance: 0
+    snowTile: 0
+    name: brick floor
+    name_JP: 煉瓦の床
+    detail:
+    detail_JP:
+    _idRenderData:
+    _tileType: Floor
+    defMat: soil
+    colorType:
+    category: floor
+    idSound:
+    aliasPref:
+    components:
+    - brick
+    factory:
+    - factory_floor
+    recipeKey: []
+    tag: []
+    W: 1
+    H: 1
+    multisize: 0
+    fixedMaterial: 0
+    pref:
+      ints: 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+    id: 102
+    hp: 100
+    alias: floor_brick4
+    soundFoot: stone
+    idBiome:
+    reqHarvest:
+    - digging
+    - 1
+    anime:
+    defBlock: block_rock3
+    bridgeBlock: pillar31
+    edge: 0
+    autotile: 4
+    autotilePriority: 50
+    autotileBrightness: 0
+    nonGradient: 0
+    isBeach: 0
+    snowtile: 0
+    ignoreTransition: 0
+  - _index: 103
+    tiles: 05020000
+    _tiles: b1000000
+    skins:
+    colorMod: 100
+    sort: 1162
+    value: 10
+    LV: 12
+    chance: 0
+    tempChance: 0
+    snowTile: 0
+    name: brick floor
+    name_JP: 煉瓦の床
+    detail:
+    detail_JP:
+    _idRenderData:
+    _tileType: Floor
+    defMat: soil
+    colorType:
+    category: floor
+    idSound:
+    aliasPref:
+    components:
+    - brick
+    factory:
+    - factory_floor
+    recipeKey: []
+    tag: []
+    W: 1
+    H: 1
+    multisize: 0
+    fixedMaterial: 0
+    pref:
+      ints: 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+    id: 103
+    hp: 100
+    alias: floor_brick5
+    soundFoot: stone
+    idBiome:
+    reqHarvest:
+    - digging
+    - 1
+    anime:
+    defBlock: block_rock3
+    bridgeBlock: pillar31
+    edge: 0
+    autotile: 4
+    autotilePriority: 50
+    autotileBrightness: 0
+    nonGradient: 0
+    isBeach: 0
+    snowtile: 0
+    ignoreTransition: 0
+  - _index: 104
+    tiles: 8d030000
+    _tiles: 29010000
+    skins:
+    colorMod: 100
+    sort: 1105
+    value: 0
+    LV: 24
+    chance: 0
+    tempChance: 0
+    snowTile: 0
+    name: pedestal
+    name_JP: ペデスタル
+    detail:
+    detail_JP:
+    _idRenderData:
+    _tileType: BridgeDeco
+    defMat: granite
+    colorType:
+    category: floor
+    idSound:
+    aliasPref:
+    components:
+    - rock/1
+    factory:
+    - factory_floor
+    recipeKey: []
+    tag:
+    - noFloor
+    W: 1
+    H: 1
+    multisize: 0
+    fixedMaterial: 0
+    pref:
+      ints: 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+    id: 104
+    hp: 100
+    alias: pedestal_deco2
+    soundFoot: stone
+    idBiome:
+    reqHarvest:
+    - digging
+    - 1
+    anime:
+    defBlock: block_rock3
+    bridgeBlock: pillar31
+    edge: 0
+    autotile: 0
+    autotilePriority: 0
+    autotileBrightness: 0
+    nonGradient: 0
+    isBeach: 0
+    snowtile: 0
+    ignoreTransition: 0
+  - _index: 105
+    tiles: 3d030000
+    _tiles: 1d010000
+    skins:
+    colorMod: 100
+    sort: 1211
+    value: 10
+    LV: 18
+    chance: 0
+    tempChance: 0
+    snowTile: 0
+    name: carpet
+    name_JP: カーペット
+    detail:
+    detail_JP:
+    _idRenderData:
+    _tileType: Floor
+    defMat: mica
+    colorType:
+    category: floor
+    idSound:
+    aliasPref:
+    components:
+    - dye/1
+    factory:
+    - factory_floor
+    recipeKey: []
+    tag: []
+    W: 1
+    H: 1
+    multisize: 0
+    fixedMaterial: 0
+    pref:
+      ints: 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+    id: 105
+    hp: 100
+    alias: floor_deco3
+    soundFoot: carpet
+    idBiome:
+    reqHarvest:
+    - digging
+    - 1
+    anime:
+    defBlock: block_deco
+    bridgeBlock: pillar31
+    edge: 0
+    autotile: 0
+    autotilePriority: 80
+    autotileBrightness: 0
+    nonGradient: 0
+    isBeach: 0
+    snowtile: 0
+    ignoreTransition: 0
+  - _index: 106
+    tiles: 06020000
+    _tiles: b2000000
+    skins:
+    colorMod: 100
+    sort: 1178
+    value: 10
+    LV: 23
+    chance: 0
+    tempChance: 0
+    snowTile: 0
+    name: stone floor
+    name_JP: 石の床
+    detail:
+    detail_JP:
+    _idRenderData:
+    _tileType: Floor
+    defMat: granite
+    colorType:
+    category: floor
+    idSound:
+    aliasPref:
+    components:
+    - cutstone
+    factory:
+    - factory_floor
+    recipeKey: []
+    tag: []
+    W: 1
+    H: 1
+    multisize: 0
+    fixedMaterial: 0
+    pref:
+      ints: 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+    id: 106
+    hp: 100
+    alias: floor_stone3
+    soundFoot: stone
+    idBiome:
+    reqHarvest:
+    - digging
+    - 1
+    anime:
+    defBlock: block_rock3
+    bridgeBlock: pillar31
+    edge: 0
+    autotile: 0
+    autotilePriority: 0
+    autotileBrightness: 0
+    nonGradient: 0
+    isBeach: 0
+    snowtile: 0
+    ignoreTransition: 0
+  - _index: 107
+    tiles: 08020000
+    _tiles: b4000000
+    skins:
+    colorMod: 100
+    sort: 1232
+    value: 10
+    LV: 38
+    chance: 0
+    tempChance: 0
+    snowTile: 0
+    name: tile floor
+    name_JP: タイルの床
+    detail:
+    detail_JP:
+    _idRenderData:
+    _tileType: Floor
+    defMat: silt
+    colorType:
+    category: floor
+    idSound:
+    aliasPref:
+    components:
+    - dye
+    factory:
+    - factory_floor
+    recipeKey: []
+    tag: []
+    W: 1
+    H: 1
+    multisize: 0
+    fixedMaterial: 0
+    pref:
+      ints: 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+    id: 107
+    hp: 100
+    alias: floor_deco9
+    soundFoot: stone
+    idBiome:
+    reqHarvest:
+    - digging
+    - 1
+    anime:
+    defBlock: block_deco
+    bridgeBlock: pillar31
+    edge: 0
+    autotile: 0
+    autotilePriority: 0
+    autotileBrightness: 0
+    nonGradient: 0
+    isBeach: 0
+    snowtile: 0
+    ignoreTransition: 0
+  - _index: 108
+    tiles: 09020000
+    _tiles: b5000000
+    skins:
+    colorMod: 100
+    sort: 1179
+    value: 10
+    LV: 23
+    chance: 0
+    tempChance: 0
+    snowTile: 0
+    name: stone floor
+    name_JP: 石の床
+    detail:
+    detail_JP:
+    _idRenderData:
+    _tileType: Floor
+    defMat: granite
+    colorType:
+    category: floor
+    idSound:
+    aliasPref:
+    components:
+    - cutstone
+    factory:
+    - factory_floor
+    recipeKey: []
+    tag: []
+    W: 1
+    H: 1
+    multisize: 0
+    fixedMaterial: 0
+    pref:
+      ints: 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+    id: 108
+    hp: 100
+    alias: floor_stone4
+    soundFoot: stone
+    idBiome:
+    reqHarvest:
+    - digging
+    - 1
+    anime:
+    defBlock: block_rock3
+    bridgeBlock: pillar31
+    edge: 0
+    autotile: 0
+    autotilePriority: 0
+    autotileBrightness: 0
+    nonGradient: 0
+    isBeach: 0
+    snowtile: 0
+    ignoreTransition: 0
+  - _index: 109
+    tiles: 0a020000
+    _tiles: b6000000
+    skins:
+    colorMod: 100
+    sort: 1180
+    value: 10
+    LV: 23
+    chance: 0
+    tempChance: 0
+    snowTile: 0
+    name: stone floor
+    name_JP: 石の床
+    detail:
+    detail_JP:
+    _idRenderData:
+    _tileType: Floor
+    defMat: granite
+    colorType:
+    category: floor
+    idSound:
+    aliasPref:
+    components:
+    - cutstone
+    factory:
+    - factory_floor
+    recipeKey: []
+    tag: []
+    W: 1
+    H: 1
+    multisize: 0
+    fixedMaterial: 0
+    pref:
+      ints: 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+    id: 109
+    hp: 100
+    alias: floor_stone5
+    soundFoot: stone
+    idBiome:
+    reqHarvest:
+    - digging
+    - 1
+    anime:
+    defBlock: block_rock3
+    bridgeBlock: pillar31
+    edge: 0
+    autotile: 0
+    autotilePriority: 0
+    autotileBrightness: 0
+    nonGradient: 0
+    isBeach: 0
+    snowtile: 0
+    ignoreTransition: 0
+  - _index: 110
+    tiles: 3e030000
+    _tiles: 1e010000
+    skins:
+    colorMod: 100
+    sort: 1233
+    value: 10
+    LV: 38
+    chance: 0
+    tempChance: 0
+    snowTile: 0
+    name: tile floor
+    name_JP: タイルの床
+    detail:
+    detail_JP:
+    _idRenderData:
+    _tileType: Floor
+    defMat: silt
+    colorType:
+    category: floor
+    idSound:
+    aliasPref:
+    components:
+    - dye
+    factory:
+    - factory_floor
+    recipeKey: []
+    tag: []
+    W: 1
+    H: 1
+    multisize: 0
+    fixedMaterial: 0
+    pref:
+      ints: 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+    id: 110
+    hp: 100
+    alias: floor_deco10
+    soundFoot: stone
+    idBiome:
+    reqHarvest:
+    - digging
+    - 1
+    anime:
+    defBlock: block_deco
+    bridgeBlock: pillar31
+    edge: 0
+    autotile: 0
+    autotilePriority: 0
+    autotileBrightness: 0
+    nonGradient: 0
+    isBeach: 0
+    snowtile: 0
+    ignoreTransition: 0
+  - _index: 111
+    tiles: 3f030000
+    _tiles: 1f010000
+    skins:
+    colorMod: 100
+    sort: 1234
+    value: 10
+    LV: 38
+    chance: 0
+    tempChance: 0
+    snowTile: 0
+    name: tile floor
+    name_JP: タイルの床
+    detail:
+    detail_JP:
+    _idRenderData:
+    _tileType: Floor
+    defMat: phyllite
+    colorType:
+    category: floor
+    idSound:
+    aliasPref:
+    components:
+    - dye
+    factory:
+    - factory_floor
+    recipeKey: []
+    tag: []
+    W: 1
+    H: 1
+    multisize: 0
+    fixedMaterial: 0
+    pref:
+      ints: 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+    id: 111
+    hp: 100
+    alias: floor_deco11
+    soundFoot: stone
+    idBiome:
+    reqHarvest:
+    - digging
+    - 1
+    anime:
+    defBlock: block_deco
+    bridgeBlock: pillar31
+    edge: 0
+    autotile: 0
+    autotilePriority: 0
+    autotileBrightness: 0
+    nonGradient: 0
+    isBeach: 0
+    snowtile: 0
+    ignoreTransition: 0
+  - _index: 112
+    tiles: 8e03000072fcffff
+    _tiles: 2a010000d6feffff
+    skins:
+    colorMod: 100
+    sort: 1106
+    value: 10
+    LV: 15
+    chance: 0
+    tempChance: 0
+    snowTile: 0
+    name: bridge
+    name_JP: 橋
+    detail:
+    detail_JP:
+    _idRenderData:
+    _tileType: Floor
+    defMat: oak
+    colorType:
+    category: floor
+    idSound:
+    aliasPref:
+    components:
+    - plank/1
+    factory:
+    - factory_floor
+    recipeKey: []
+    tag:
+    - noFloor
+    W: 1
+    H: 1
+    multisize: 0
+    fixedMaterial: 0
+    pref:
+      ints: 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+    id: 112
+    hp: 100
+    alias: bridge1
+    soundFoot: wood
+    idBiome:
+    reqHarvest:
+    - digging
+    - 1
+    anime:
+    defBlock: block_raw
+    bridgeBlock: pillar31
+    edge: 0
+    autotile: 0
+    autotilePriority: 0
+    autotileBrightness: 0
+    nonGradient: 0
+    isBeach: 0
+    snowtile: 0
+    ignoreTransition: 0
+  - _index: 113
+    tiles: 74000000
+    _tiles: 30000000
+    skins:
+    colorMod: 100
+    sort: 1119
+    value: 0
+    LV: 4
+    chance: 0
+    tempChance: 0
+    snowTile: 0
+    name: bush floor
+    name_JP: 草むらの床
+    detail:
+    detail_JP:
+    _idRenderData:
+    _tileType: Floor
+    defMat: grass
+    colorType:
+    category: floor
+    idSound:
+    aliasPref:
+    components:
+    - grass
+    factory:
+    - factory_floor
+    recipeKey:
+    - '*'
+    tag:
+    - grass
+    - noTransition
+    - weed
+    W: 1
+    H: 1
+    multisize: 0
+    fixedMaterial: 0
+    pref:
+      ints: 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+    id: 113
+    hp: 100
+    alias: floor_bush
+    soundFoot: grass
+    idBiome:
+    reqHarvest:
+    - digging
+    - 1
+    anime:
+    defBlock: block_raw
+    bridgeBlock: pillar31
+    edge: 3
+    autotile: -1
+    autotilePriority: 100
+    autotileBrightness: 0
+    nonGradient: 0
+    isBeach: 0
+    snowtile: 0
+    ignoreTransition: 1
+  - _index: 114
+    tiles: 72000000
+    _tiles: 2e000000
+    skins:
+    colorMod: 100
+    sort: 1120
+    value: 0
+    LV: 4
+    chance: 0
+    tempChance: 0
+    snowTile: 0
+    name: bush floor
+    name_JP: 草むらの床
+    detail:
+    detail_JP:
+    _idRenderData:
+    _tileType: Floor
+    defMat: grass
+    colorType:
+    category: floor
+    idSound:
+    aliasPref:
+    components:
+    - grass
+    factory:
+    - factory_floor
+    recipeKey: []
+    tag:
+    - grass
+    - noTransition
+    - weed
+    W: 1
+    H: 1
+    multisize: 0
+    fixedMaterial: 0
+    pref:
+      ints: 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+    id: 114
+    hp: 100
+    alias: floor_bush2
+    soundFoot: grass
+    idBiome:
+    reqHarvest:
+    - digging
+    - 1
+    anime:
+    defBlock: block_raw
+    bridgeBlock: pillar31
+    edge: 3
+    autotile: -1
+    autotilePriority: 100
+    autotileBrightness: 0
+    nonGradient: 0
+    isBeach: 0
+    snowtile: 0
+    ignoreTransition: 1
+  - _index: 115
+    tiles: 6f020000
+    _tiles: d7000000
+    skins:
+    colorMod: 250
+    sort: 1191
+    value: 10
+    LV: 17
+    chance: 0
+    tempChance: 0
+    snowTile: 0
+    name: metal floor
+    name_JP: 金属の床
+    detail:
+    detail_JP:
+    _idRenderData: floorEx
+    _tileType: Floor
+    defMat: copper
+    colorType:
+    category: floor
+    idSound:
+    aliasPref:
+    components:
+    - scrap
+    factory:
+    - factory_floor
+    recipeKey: []
+    tag: []
+    W: 1
+    H: 1
+    multisize: 0
+    fixedMaterial: 0
+    pref:
+      ints: 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+    id: 115
+    hp: 100
+    alias: floor_metal5
+    soundFoot: metal
+    idBiome: Factory
+    reqHarvest:
+    - digging
+    - 20
+    anime:
+    defBlock: block_rock3
+    bridgeBlock: pillar31
+    edge: 0
+    autotile: 0
+    autotilePriority: 0
+    autotileBrightness: 0
+    nonGradient: 0
+    isBeach: 0
+    snowtile: 0
+    ignoreTransition: 0
+  - _index: 116
+    tiles: 70020000
+    _tiles: d8000000
+    skins:
+    colorMod: 250
+    sort: 1192
+    value: 10
+    LV: 17
+    chance: 0
+    tempChance: 0
+    snowTile: 0
+    name: metal floor
+    name_JP: 金属の床
+    detail:
+    detail_JP:
+    _idRenderData: floorEx
+    _tileType: Floor
+    defMat: copper
+    colorType:
+    category: floor
+    idSound:
+    aliasPref:
+    components:
+    - scrap
+    factory:
+    - factory_floor
+    recipeKey: []
+    tag: []
+    W: 1
+    H: 1
+    multisize: 0
+    fixedMaterial: 0
+    pref:
+      ints: 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+    id: 116
+    hp: 100
+    alias: floor_metal6
+    soundFoot: metal
+    idBiome: Factory
+    reqHarvest:
+    - digging
+    - 20
+    anime:
+    defBlock: block_rock3
+    bridgeBlock: pillar31
+    edge: 0
+    autotile: 0
+    autotilePriority: 0
+    autotileBrightness: 0
+    nonGradient: 0
+    isBeach: 0
+    snowtile: 0
+    ignoreTransition: 0
+  - _index: 117
+    tiles: 0b0200000c020000
+    _tiles: b7000000b8000000
+    skins:
+    colorMod: 20
+    sort: 1181
+    value: 10
+    LV: 14
+    chance: 0
+    tempChance: 0
+    snowTile: 0
+    name: stone floor
+    name_JP: 石の床
+    detail:
+    detail_JP:
+    _idRenderData:
+    _tileType: Floor
+    defMat: granite
+    colorType:
+    category: floor
+    idSound:
+    aliasPref:
+    components:
+    - rock
+    factory:
+    - factory_floor
+    recipeKey: []
+    tag: []
+    W: 1
+    H: 1
+    multisize: 0
+    fixedMaterial: 0
+    pref:
+      ints: 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+    id: 117
+    hp: 100
+    alias: floor_stone6
+    soundFoot: stone
+    idBiome:
+    reqHarvest:
+    - digging
+    - 1
+    anime:
+    defBlock: block_rock3
+    bridgeBlock: pillar31
+    edge: 0
+    autotile: 0
+    autotilePriority: 0
+    autotileBrightness: 0
+    nonGradient: 0
+    isBeach: 0
+    snowtile: 0
+    ignoreTransition: 0
+  - _index: 118
+    tiles: 71020000
+    _tiles: d9000000
+    skins:
+    colorMod: 100
+    sort: 1193
+    value: 10
+    LV: 17
+    chance: 0
+    tempChance: 0
+    snowTile: 0
+    name: metal floor
+    name_JP: 金属の床
+    detail:
+    detail_JP:
+    _idRenderData: floorEx
+    _tileType: Floor
+    defMat: iron
+    colorType:
+    category: floor
+    idSound:
+    aliasPref:
+    components:
+    - ingot
+    factory:
+    - factory_floor
+    recipeKey: []
+    tag: []
+    W: 1
+    H: 1
+    multisize: 0
+    fixedMaterial: 0
+    pref:
+      ints: 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+    id: 118
+    hp: 100
+    alias: floor_metal7
+    soundFoot: metal
+    idBiome: Factory
+    reqHarvest:
+    - digging
+    - 20
+    anime:
+    defBlock: block_rock3
+    bridgeBlock: pillar31
+    edge: 0
+    autotile: 0
+    autotilePriority: 0
+    autotileBrightness: 0
+    nonGradient: 0
+    isBeach: 0
+    snowtile: 0
+    ignoreTransition: 0
+  - _index: 119
+    tiles: 72020000
+    _tiles: da000000
+    skins:
+    colorMod: 100
+    sort: 1194
+    value: 10
+    LV: 17
+    chance: 0
+    tempChance: 0
+    snowTile: 0
+    name: metal floor
+    name_JP: 金属の床
+    detail:
+    detail_JP:
+    _idRenderData: floorEx
+    _tileType: Floor
+    defMat: iron
+    colorType:
+    category: floor
+    idSound:
+    aliasPref:
+    components:
+    - ingot
+    factory:
+    - factory_floor
+    recipeKey: []
+    tag: []
+    W: 1
+    H: 1
+    multisize: 0
+    fixedMaterial: 0
+    pref:
+      ints: 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+    id: 119
+    hp: 100
+    alias: floor_metal8
+    soundFoot: metal
+    idBiome: Factory
+    reqHarvest:
+    - digging
+    - 20
+    anime:
+    defBlock: block_rock3
+    bridgeBlock: pillar31
+    edge: 0
+    autotile: 0
+    autotilePriority: 0
+    autotileBrightness: 0
+    nonGradient: 0
+    isBeach: 0
+    snowtile: 0
+    ignoreTransition: 0
+  - _index: 120
+    tiles: 7302000074020000
+    _tiles: db000000dc000000
+    skins:
+    colorMod: 100
+    sort: 1195
+    value: 10
+    LV: 17
+    chance: 0
+    tempChance: 0
+    snowTile: 0
+    name: metal floor
+    name_JP: 金属の床
+    detail:
+    detail_JP:
+    _idRenderData: floorEx
+    _tileType: Floor
+    defMat: iron
+    colorType:
+    category: floor
+    idSound:
+    aliasPref:
+    components:
+    - ingot
+    factory:
+    - factory_floor
+    recipeKey: []
+    tag: []
+    W: 1
+    H: 1
+    multisize: 0
+    fixedMaterial: 0
+    pref:
+      ints: 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+    id: 120
+    hp: 100
+    alias: floor_metal9
+    soundFoot: metal
+    idBiome: Factory
+    reqHarvest:
+    - digging
+    - 20
+    anime:
+    defBlock: block_rock3
+    bridgeBlock: pillar31
+    edge: 0
+    autotile: 0
+    autotilePriority: 0
+    autotileBrightness: 0
+    nonGradient: 0
+    isBeach: 0
+    snowtile: 0
+    ignoreTransition: 0
+  - _index: 121
+    tiles: 36010000370100003801000039010000
+    _tiles: 6a0000006b0000006c0000006d000000
+    skins:
+    colorMod: 100
+    sort: 1118
+    value: 0
+    LV: 19
+    chance: 0
+    tempChance: 0
+    snowTile: 0
+    name: red algae floor
+    name_JP: 紅藻の床
+    detail:
+    detail_JP:
+    _idRenderData:
+    _tileType: Floor
+    defMat: sand
+    colorType:
+    category: floor
+    idSound:
+    aliasPref:
+    components:
+    - chunk@soil/1
+    factory:
+    - factory_floor
+    recipeKey: []
+    tag:
+    - soil
+    - beach
+    W: 1
+    H: 1
+    multisize: 0
+    fixedMaterial: 0
+    pref:
+      ints: 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+    id: 121
+    hp: 100
+    alias: floor_sand3
+    soundFoot: sand
+    idBiome: Sand
+    reqHarvest:
+    - digging
+    - 1
+    anime:
+    defBlock: block_sand
+    bridgeBlock: pillar31
+    edge: 4
+    autotile: 2
+    autotilePriority: 10
+    autotileBrightness: 0
+    nonGradient: 0
+    isBeach: 1
+    snowtile: 0
+    ignoreTransition: 0
+  - _index: 122
+    tiles: 2c010000
+    _tiles: 60000000
+    skins:
+    colorMod: 100
+    sort: 1116
+    value: 0
+    LV: 19
+    chance: 0
+    tempChance: 0
+    snowTile: 0
+    name: seabed floor
+    name_JP: 海底の床
+    detail:
+    detail_JP:
+    _idRenderData:
+    _tileType: Floor
+    defMat: sand
+    colorType:
+    category: floor
+    idSound:
+    aliasPref:
+    components:
+    - chunk@soil/1
+    factory: []
+    recipeKey: []
+    tag:
+    - soil
+    - beach
+    W: 1
+    H: 1
+    multisize: 0
+    fixedMaterial: 0
+    pref:
+      ints: 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+    id: 122
+    hp: 100
+    alias: floor_undersea
+    soundFoot: sand
+    idBiome: Undersea
+    reqHarvest:
+    - digging
+    - 1
+    anime:
+    defBlock: block_sand
+    bridgeBlock: pillar31
+    edge: 4
+    autotile: 2
+    autotilePriority: 10
+    autotileBrightness: 0
+    nonGradient: 0
+    isBeach: 1
+    snowtile: 0
+    ignoreTransition: 0
+  - _index: 123
+    tiles: cd020000
+    _tiles: f1000000
+    skins:
+    colorMod: 100
+    sort: 1144
+    value: 10
+    LV: 58
+    chance: 0
+    tempChance: 0
+    snowTile: 0
+    name: chocolate floor
+    name_JP: チョコレートの床
+    detail:
+    detail_JP:
+    _idRenderData:
+    _tileType: Floor
+    defMat: mud
+    colorType:
+    category: floor
+    idSound:
+    aliasPref:
+    components:
+    - dye
+    factory:
+    - factory_floor
+    recipeKey: []
+    tag: []
+    W: 1
+    H: 1
+    multisize: 0
+    fixedMaterial: 0
+    pref:
+      ints: 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+    id: 123
+    hp: 100
+    alias: floor_choco
+    soundFoot: wood
+    idBiome:
+    reqHarvest:
+    - digging
+    - 1
+    anime:
+    defBlock: block_plank
+    bridgeBlock: pillar31
+    edge: 0
+    autotile: 0
+    autotilePriority: 0
+    autotileBrightness: 0
+    nonGradient: 0
+    isBeach: 0
+    snowtile: 0
+    ignoreTransition: 0
+  - _index: 124
+    tiles: ce020000
+    _tiles: f2000000
+    skins:
+    colorMod: 100
+    sort: 1145
+    value: 10
+    LV: 54
+    chance: 0
+    tempChance: 0
+    snowTile: 0
+    name: biscuit floor
+    name_JP: ビスケットの床
+    detail:
+    detail_JP:
+    _idRenderData:
+    _tileType: Floor
+    defMat: pine
+    colorType:
+    category: floor
+    idSound:
+    aliasPref:
+    components:
+    - dye
+    factory:
+    - factory_floor
+    recipeKey: []
+    tag: []
+    W: 1
+    H: 1
+    multisize: 0
+    fixedMaterial: 0
+    pref:
+      ints: 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+    id: 124
+    hp: 100
+    alias: floor_biscuit
+    soundFoot: wood
+    idBiome:
+    reqHarvest:
+    - digging
+    - 1
+    anime:
+    defBlock: block_plank
+    bridgeBlock: pillar31
+    edge: 0
+    autotile: 0
+    autotilePriority: 0
+    autotileBrightness: 0
+    nonGradient: 0
+    isBeach: 0
+    snowtile: 0
+    ignoreTransition: 0
+  - _index: 125
+    tiles: 8f03000090030000
+    _tiles: 2b0100002c010000
+    skins:
+    colorMod: 100
+    sort: 1101
+    value: 10
+    LV: 15
+    chance: 0
+    tempChance: 0
+    snowTile: 0
+    name: mushroom floor
+    name_JP: キノコの床
+    detail:
+    detail_JP:
+    _idRenderData:
+    _tileType: Floor
+    defMat: cedar
+    colorType:
+    category: floor
+    idSound:
+    aliasPref:
+    components:
+    - plank/1
+    factory:
+    - factory_floor
+    recipeKey:
+    - '*'
+    tag: []
+    W: 1
+    H: 1
+    multisize: 0
+    fixedMaterial: 0
+    pref:
+      ints: 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+    id: 125
+    hp: 100
+    alias: floor_kinoko
+    soundFoot: carpet
+    idBiome:
+    reqHarvest:
+    - digging
+    - 1
+    anime:
+    defBlock: block_raw
+    bridgeBlock: pillar31
+    edge: 0
+    autotile: 0
+    autotilePriority: 0
+    autotileBrightness: 0
+    nonGradient: 0
+    isBeach: 0
+    snowtile: 0
+    ignoreTransition: 0
+  - _index: 126
+    tiles: 91030000
+    _tiles: 2d010000
+    skins:
+    colorMod: 100
+    sort: 1102
+    value: 10
+    LV: 15
+    chance: 0
+    tempChance: 0
+    snowTile: 0
+    name: mushroom floor
+    name_JP: キノコの床
+    detail:
+    detail_JP:
+    _idRenderData:
+    _tileType: Floor
+    defMat: cedar
+    colorType:
+    category: floor
+    idSound:
+    aliasPref:
+    components:
+    - plank/1
+    factory:
+    - factory_floor
+    recipeKey:
+    - '*'
+    tag: []
+    W: 1
+    H: 1
+    multisize: 0
+    fixedMaterial: 0
+    pref:
+      ints: 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+    id: 126
+    hp: 100
+    alias: floor_kinoko2
+    soundFoot: carpet
+    idBiome:
+    reqHarvest:
+    - digging
+    - 1
+    anime:
+    defBlock: block_raw
+    bridgeBlock: pillar31
+    edge: 0
+    autotile: 0
+    autotilePriority: 0
+    autotileBrightness: 0
+    nonGradient: 0
+    isBeach: 0
+    snowtile: 0
+    ignoreTransition: 0
+  - _index: 127
+    tiles: 0d020000
+    _tiles: b9000000
+    skins:
+    colorMod: 20
+    sort: 1182
+    value: 10
+    LV: 14
+    chance: 0
+    tempChance: 0
+    snowTile: 0
+    name: stone floor
+    name_JP: 石の床
+    detail:
+    detail_JP:
+    _idRenderData:
+    _tileType: Floor
+    defMat: granite
+    colorType:
+    category: floor
+    idSound:
+    aliasPref:
+    components:
+    - rock
+    factory:
+    - factory_floor
+    recipeKey: []
+    tag: []
+    W: 1
+    H: 1
+    multisize: 0
+    fixedMaterial: 0
+    pref:
+      ints: 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+    id: 127
+    hp: 100
+    alias: floor_stone7
+    soundFoot: stone
+    idBiome:
+    reqHarvest:
+    - digging
+    - 1
+    anime:
+    defBlock: block_rock3
+    bridgeBlock: pillar31
+    edge: 0
+    autotile: 0
+    autotilePriority: 0
+    autotileBrightness: 0
+    nonGradient: 0
+    isBeach: 0
+    snowtile: 0
+    ignoreTransition: 0
+  - _index: 128
+    tiles: a9010000
+    _tiles: 99000000
+    skins:
+    colorMod: 20
+    sort: 1183
+    value: 10
+    LV: 14
+    chance: 0
+    tempChance: 0
+    snowTile: 0
+    name: stone floor
+    name_JP: 石の床
+    detail:
+    detail_JP:
+    _idRenderData:
+    _tileType: Floor
+    defMat: granite
+    colorType:
+    category: floor
+    idSound:
+    aliasPref:
+    components:
+    - rock
+    factory:
+    - factory_floor
+    recipeKey: []
+    tag: []
+    W: 1
+    H: 1
+    multisize: 0
+    fixedMaterial: 0
+    pref:
+      ints: 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+    id: 128
+    hp: 100
+    alias: floor_stone8
+    soundFoot: stone
+    idBiome:
+    reqHarvest:
+    - digging
+    - 1
+    anime:
+    defBlock: block_rock3
+    bridgeBlock: pillar31
+    edge: 0
+    autotile: 0
+    autotilePriority: 0
+    autotileBrightness: 0
+    nonGradient: 0
+    isBeach: 0
+    snowtile: 0
+    ignoreTransition: 0
+  - _index: 129
+    tiles: 0e0200000f020000
+    _tiles: ba000000bb000000
+    skins:
+    colorMod: 20
+    sort: 1184
+    value: 10
+    LV: 14
+    chance: 0
+    tempChance: 0
+    snowTile: 0
+    name: stone floor
+    name_JP: 石の床
+    detail:
+    detail_JP:
+    _idRenderData:
+    _tileType: Floor
+    defMat: granite
+    colorType:
+    category: floor
+    idSound:
+    aliasPref:
+    components:
+    - rock
+    factory:
+    - factory_floor
+    recipeKey: []
+    tag: []
+    W: 1
+    H: 1
+    multisize: 0
+    fixedMaterial: 0
+    pref:
+      ints: 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+    id: 129
+    hp: 100
+    alias: floor_stone9
+    soundFoot: stone
+    idBiome:
+    reqHarvest:
+    - digging
+    - 1
+    anime:
+    defBlock: block_rock3
+    bridgeBlock: pillar31
+    edge: 0
+    autotile: 0
+    autotilePriority: 0
+    autotileBrightness: 0
+    nonGradient: 0
+    isBeach: 0
+    snowtile: 0
+    ignoreTransition: 0
+  - _index: 130
+    tiles: 57040000
+    _tiles: 6b010000
+    skins:
+    colorMod: 100
+    sort: 1103
+    value: 10
+    LV: 36
+    chance: 0
+    tempChance: 0
+    snowTile: 0
+    name: cloud floor
+    name_JP: 雲の床
+    detail:
+    detail_JP:
+    _idRenderData:
+    _tileType: Floor
+    defMat: cloud
+    colorType:
+    category: floor
+    idSound:
+    aliasPref:
+    components:
+    - texture
+    factory:
+    - factory_floor
+    recipeKey: []
+    tag: []
+    W: 1
+    H: 1
+    multisize: 0
+    fixedMaterial: 0
+    pref:
+      ints: 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+    id: 130
+    hp: 100
+    alias: floor_cloud
+    soundFoot: carpet
+    idBiome:
+    reqHarvest:
+    - digging
+    - 1
+    anime:
+    defBlock: block_cloud
+    bridgeBlock: pillar31
+    edge: 0
+    autotile: 0
+    autotilePriority: 0
+    autotileBrightness: 0
+    nonGradient: 0
+    isBeach: 0
+    snowtile: 0
+    ignoreTransition: 0
+  - _index: 131
+    tiles: cf020000
+    _tiles: f3000000
+    skins:
+    colorMod: 100
+    sort: 1146
+    value: 10
+    LV: 65
+    chance: 0
+    tempChance: 0
+    snowTile: 0
+    name: alien floor
+    name_JP: エイリアンの床
+    detail:
+    detail_JP:
+    _idRenderData:
+    _tileType: Floor
+    defMat: diorite
+    colorType:
+    category: floor
+    idSound:
+    aliasPref:
+    components:
+    - rock/1
+    factory:
+    - factory_floor
+    recipeKey: []
+    tag: []
+    W: 1
+    H: 1
+    multisize: 0
+    fixedMaterial: 0
+    pref:
+      ints: 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+    id: 131
+    hp: 100
+    alias: floor_alien
+    soundFoot: stone
+    idBiome:
+    reqHarvest:
+    - digging
+    - 1
+    anime:
+    defBlock: block_plank
+    bridgeBlock: pillar31
+    edge: 0
+    autotile: 0
+    autotilePriority: 0
+    autotileBrightness: 0
+    nonGradient: 0
+    isBeach: 0
+    snowtile: 0
+    ignoreTransition: 0
+  - _index: 132
+    tiles: 7502000076020000
+    _tiles: dd000000de000000
+    skins:
+    colorMod: 100
+    sort: 1196
+    value: 10
+    LV: 34
+    chance: 0
+    tempChance: 0
+    snowTile: 0
+    name: stage floor
+    name_JP: ステージの床
+    detail:
+    detail_JP:
+    _idRenderData: floorEx
+    _tileType: Floor
+    defMat: emerald
+    colorType:
+    category: floor
+    idSound:
+    aliasPref:
+    components:
+    - ingot
+    factory:
+    - factory_floor
+    recipeKey: []
+    tag: []
+    W: 1
+    H: 1
+    multisize: 0
+    fixedMaterial: 0
+    pref:
+      ints: 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+    id: 132
+    hp: 100
+    alias: floor_stage
+    soundFoot: metal
+    idBiome: Factory
+    reqHarvest:
+    - digging
+    - 20
+    anime:
+    defBlock: block_rock3
+    bridgeBlock: pillar31
+    edge: 0
+    autotile: 0
+    autotilePriority: 0
+    autotileBrightness: 0
+    nonGradient: 0
+    isBeach: 0
+    snowtile: 0
+    ignoreTransition: 0
+  - _index: 133
+    tiles: d9020000da020000db020000
+    _tiles: fd000000fe000000ff000000
+    skins:
+    colorMod: 100
+    sort: 1197
+    value: 10
+    LV: 34
+    chance: 0
+    tempChance: 0
+    snowTile: 0
+    name: stage floor
+    name_JP: ステージの床
+    detail:
+    detail_JP:
+    _idRenderData: floorEx
+    _tileType: Floor
+    defMat: emerald
+    colorType:
+    category: floor
+    idSound:
+    aliasPref:
+    components:
+    - ingot
+    factory:
+    - factory_floor
+    recipeKey: []
+    tag: []
+    W: 1
+    H: 1
+    multisize: 0
+    fixedMaterial: 0
+    pref:
+      ints: 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+    id: 133
+    hp: 100
+    alias: floor_stage2
+    soundFoot: metal
+    idBiome: Factory
+    reqHarvest:
+    - digging
+    - 20
+    anime:
+    defBlock: block_rock3
+    bridgeBlock: pillar31
+    edge: 0
+    autotile: 0
+    autotilePriority: 0
+    autotileBrightness: 0
+    nonGradient: 0
+    isBeach: 0
+    snowtile: 0
+    ignoreTransition: 0
+  - _index: 134
+    tiles: d0020000
+    _tiles: f4000000
+    skins:
+    colorMod: 100
+    sort: 1147
+    value: 10
+    LV: 65
+    chance: 0
+    tempChance: 0
+    snowTile: 0
+    name: alien floor
+    name_JP: エイリアンの床
+    detail:
+    detail_JP:
+    _idRenderData:
+    _tileType: Floor
+    defMat: diorite
+    colorType:
+    category: floor
+    idSound:
+    aliasPref:
+    components:
+    - rock/1
+    factory:
+    - factory_floor
+    recipeKey: []
+    tag: []
+    W: 1
+    H: 1
+    multisize: 0
+    fixedMaterial: 0
+    pref:
+      ints: 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+    id: 134
+    hp: 100
+    alias: floor_alien2
+    soundFoot: stone
+    idBiome:
+    reqHarvest:
+    - digging
+    - 1
+    anime:
+    defBlock: block_plank
+    bridgeBlock: pillar31
+    edge: 0
+    autotile: 0
+    autotilePriority: 0
+    autotileBrightness: 0
+    nonGradient: 0
+    isBeach: 0
+    snowtile: 0
+    ignoreTransition: 0
+  - _index: 135
+    tiles: d1020000
+    _tiles: f5000000
+    skins:
+    colorMod: 100
+    sort: 1148
+    value: 10
+    LV: 65
+    chance: 0
+    tempChance: 0
+    snowTile: 0
+    name: alien floor
+    name_JP: エイリアンの床
+    detail:
+    detail_JP:
+    _idRenderData:
+    _tileType: Floor
+    defMat: soil_deep
+    colorType:
+    category: floor
+    idSound:
+    aliasPref:
+    components:
+    - chunk
+    factory:
+    - factory_floor
+    recipeKey: []
+    tag: []
+    W: 1
+    H: 1
+    multisize: 0
+    fixedMaterial: 0
+    pref:
+      ints: 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+    id: 135
+    hp: 100
+    alias: floor_alien3
+    soundFoot: meat
+    idBiome:
+    reqHarvest:
+    - digging
+    - 1
+    anime:
+    defBlock: block_plank
+    bridgeBlock: pillar31
+    edge: 0
+    autotile: 0
+    autotilePriority: 0
+    autotileBrightness: 0
+    nonGradient: 0
+    isBeach: 0
+    snowtile: 0
+    ignoreTransition: 0
+  - _index: 136
+    tiles: d2020000
+    _tiles: f6000000
+    skins:
+    colorMod: 100
+    sort: 1149
+    value: 10
+    LV: 65
+    chance: 0
+    tempChance: 0
+    snowTile: 0
+    name: alien floor
+    name_JP: エイリアンの床
+    detail:
+    detail_JP:
+    _idRenderData:
+    _tileType: Floor
+    defMat: soil_deep
+    colorType:
+    category: floor
+    idSound:
+    aliasPref:
+    components:
+    - chunk
+    factory:
+    - factory_floor
+    recipeKey: []
+    tag: []
+    W: 1
+    H: 1
+    multisize: 0
+    fixedMaterial: 0
+    pref:
+      ints: 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+    id: 136
+    hp: 100
+    alias: floor_alien4
+    soundFoot: meat
+    idBiome:
+    reqHarvest:
+    - digging
+    - 1
+    anime:
+    defBlock: block_plank
+    bridgeBlock: pillar31
+    edge: 0
+    autotile: 0
+    autotilePriority: 0
+    autotileBrightness: 0
+    nonGradient: 0
+    isBeach: 0
+    snowtile: 0
+    ignoreTransition: 0
+  - _index: 137
+    tiles: 200500002105000022050000230500002405000025050000
+    _tiles: ac010000ad010000ae010000af010000b0010000b1010000
+    skins:
+    colorMod: 100
+    sort: 1229
+    value: 10
+    LV: 39
+    chance: 0
+    tempChance: 0
+    snowTile: 0
+    name: cute floor
+    name_JP: かわいい床
+    detail:
+    detail_JP:
+    _idRenderData:
+    _tileType: Floor
+    defMat: silt
+    colorType:
+    category: floor
+    idSound:
+    aliasPref:
+    components:
+    - dye
+    factory:
+    - factory_floor
+    recipeKey: []
+    tag: []
+    W: 1
+    H: 1
+    multisize: 0
+    fixedMaterial: 0
+    pref:
+      ints: 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+    id: 137
+    hp: 100
+    alias: floor_cute1
+    soundFoot: stone
+    idBiome:
+    reqHarvest:
+    - digging
+    - 1
+    anime:
+    defBlock: block_deco
+    bridgeBlock: pillar31
+    edge: 0
+    autotile: 0
+    autotilePriority: 0
+    autotileBrightness: 0
+    nonGradient: 0
+    isBeach: 0
+    snowtile: 0
+    ignoreTransition: 0
+  - _index: 138
+    tiles: b7040000
+    _tiles: 87010000
+    skins:
+    colorMod: 100
+    sort: 1230
+    value: 10
+    LV: 9
+    chance: 0
+    tempChance: 0
+    snowTile: 0
+    name: plain floor
+    name_JP: 無地の床
+    detail:
+    detail_JP:
+    _idRenderData:
+    _tileType: Floor
+    defMat: silt
+    colorType:
+    category: floor
+    idSound:
+    aliasPref:
+    components:
+    - dye
+    factory:
+    - factory_floor
+    recipeKey:
+    - '*'
+    tag: []
+    W: 1
+    H: 1
+    multisize: 0
+    fixedMaterial: 0
+    pref:
+      ints: 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+    id: 138
+    hp: 100
+    alias: floor_plain
+    soundFoot: stone
+    idBiome:
+    reqHarvest:
+    - digging
+    - 1
+    anime:
+    defBlock: block_deco
+    bridgeBlock: pillar31
+    edge: 0
+    autotile: 0
+    autotilePriority: 0
+    autotileBrightness: 0
+    nonGradient: 0
+    isBeach: 0
+    snowtile: 0
+    ignoreTransition: 0
+  - _index: 139
+    tiles: 19050000
+    _tiles: a5010000
+    skins:
+    colorMod: 100
+    sort: 1209
+    value: 10
+    LV: 18
+    chance: 0
+    tempChance: 0
+    snowTile: 0
+    name: carpet
+    name_JP: カーペット
+    detail:
+    detail_JP:
+    _idRenderData:
+    _tileType: Floor
+    defMat: rubinus
+    colorType:
+    category: floor
+    idSound:
+    aliasPref:
+    components:
+    - dye/1
+    factory:
+    - factory_floor
+    recipeKey: []
+    tag: []
+    W: 1
+    H: 1
+    multisize: 0
+    fixedMaterial: 0
+    pref:
+      ints: 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+    id: 139
+    hp: 100
+    alias: floor_carpet9
+    soundFoot: carpet
+    idBiome:
+    reqHarvest:
+    - digging
+    - 1
+    anime:
+    defBlock: block_deco
+    bridgeBlock: pillar31
+    edge: 0
+    autotile: 0
+    autotilePriority: 80
+    autotileBrightness: 0
+    nonGradient: 0
+    isBeach: 0
+    snowtile: 0
+    ignoreTransition: 0
+  - _index: 140
+    tiles: 1a050000
+    _tiles: a6010000
+    skins:
+    colorMod: 100
+    sort: 1231
+    value: 10
+    LV: 47
+    chance: 0
+    tempChance: 0
+    snowTile: 0
+    name: tricky floor
+    name_JP: トリッキーな床
+    detail:
+    detail_JP:
+    _idRenderData:
+    _tileType: Floor
+    defMat: silt
+    colorType:
+    category: floor
+    idSound:
+    aliasPref:
+    components:
+    - dye
+    factory:
+    - factory_floor
+    recipeKey: []
+    tag: []
+    W: 1
+    H: 1
+    multisize: 0
+    fixedMaterial: 0
+    pref:
+      ints: 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+    id: 140
+    hp: 100
+    alias: floor_tricky
+    soundFoot: stone
+    idBiome:
+    reqHarvest:
+    - digging
+    - 1
+    anime:
+    defBlock: block_deco
+    bridgeBlock: pillar31
+    edge: 0
+    autotile: 0
+    autotilePriority: 0
+    autotileBrightness: 0
+    nonGradient: 0
+    isBeach: 0
+    snowtile: 0
+    ignoreTransition: 0
+  - _index: 141
+    tiles: c1020000
+    _tiles: e5000000
+    skins:
+    colorMod: 100
+    sort: 1114
+    value: 10
+    LV: 24
+    chance: 0
+    tempChance: 0
+    snowTile: 0
+    name: field
+    name_JP: 畑
+    detail:
+    detail_JP:
+    _idRenderData:
+    _tileType: Floor
+    defMat: soil
+    colorType:
+    category: floor_field
+    idSound:
+    aliasPref:
+    components:
+    - chunk@soil/3
+    factory:
+    - factory_floor
+    recipeKey: []
+    tag:
+    - soil
+    - snowtile
+    - noSnow
+    W: 1
+    H: 1
+    multisize: 0
+    fixedMaterial: 0
+    pref:
+      ints: 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+    id: 141
+    hp: 100
+    alias: field2
+    soundFoot: dirt
+    idBiome:
+    reqHarvest:
+    - digging
+    - 1
+    anime:
+    defBlock: block_raw
+    bridgeBlock: pillar31
+    edge: 0
+    autotile: 0
+    autotilePriority: 0
+    autotileBrightness: 0
+    nonGradient: 0
+    isBeach: 0
+    snowtile: 1
+    ignoreTransition: 0
+  - _index: 142
+    tiles: d5020000
+    _tiles: f9000000
+    skins:
+    colorMod: 100
+    sort: 1235
+    value: 10
+    LV: 37
+    chance: 0
+    tempChance: 0
+    snowTile: 0
+    name: tile floor
+    name_JP: タイルの床
+    detail:
+    detail_JP:
+    _idRenderData:
+    _tileType: Floor
+    defMat: glass
+    colorType:
+    category: floor
+    idSound:
+    aliasPref:
+    components:
+    - dye
+    factory:
+    - factory_floor
+    recipeKey: []
+    tag: []
+    W: 1
+    H: 1
+    multisize: 0
+    fixedMaterial: 0
+    pref:
+      ints: 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+    id: 142
+    hp: 100
+    alias: floor_deco12
+    soundFoot: stone
+    idBiome:
+    reqHarvest:
+    - digging
+    - 1
+    anime:
+    defBlock: block_deco
+    bridgeBlock: pillar31
+    edge: 0
+    autotile: 0
+    autotilePriority: 0
+    autotileBrightness: 0
+    nonGradient: 0
+    isBeach: 0
+    snowtile: 0
+    ignoreTransition: 0
+  - _index: 143
+    tiles: d6020000d7020000
+    _tiles: fa000000fb000000
+    skins:
+    colorMod: 100
+    sort: 1236
+    value: 10
+    LV: 37
+    chance: 0
+    tempChance: 0
+    snowTile: 0
+    name: tile floor
+    name_JP: タイルの床
+    detail:
+    detail_JP:
+    _idRenderData:
+    _tileType: Floor
+    defMat: glass
+    colorType:
+    category: floor
+    idSound:
+    aliasPref:
+    components:
+    - dye
+    factory:
+    - factory_floor
+    recipeKey: []
+    tag: []
+    W: 1
+    H: 1
+    multisize: 0
+    fixedMaterial: 0
+    pref:
+      ints: 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+    id: 143
+    hp: 100
+    alias: floor_deco13
+    soundFoot: stone
+    idBiome:
+    reqHarvest:
+    - digging
+    - 1
+    anime:
+    defBlock: block_deco
+    bridgeBlock: pillar31
+    edge: 0
+    autotile: 0
+    autotilePriority: 0
+    autotileBrightness: 0
+    nonGradient: 0
+    isBeach: 0
+    snowtile: 0
+    ignoreTransition: 0
+  - _index: 144
+    tiles: 92030000
+    _tiles: 2e010000
+    skins:
+    colorMod: 100
+    sort: 1185
+    value: 10
+    LV: 23
+    chance: 0
+    tempChance: 0
+    snowTile: 0
+    name: stone floor
+    name_JP: 石の床
+    detail:
+    detail_JP:
+    _idRenderData: floorEx
+    _tileType: Floor
+    defMat: granite
+    colorType:
+    category: floor
+    idSound:
+    aliasPref:
+    components:
+    - cutstone
+    factory:
+    - factory_floor
+    recipeKey: []
+    tag: []
+    W: 1
+    H: 1
+    multisize: 0
+    fixedMaterial: 0
+    pref:
+      ints: 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+    id: 144
+    hp: 100
+    alias: floor_stone10
+    soundFoot: stone
+    idBiome:
+    reqHarvest:
+    - digging
+    - 1
+    anime:
+    defBlock: block_rock3
+    bridgeBlock: pillar31
+    edge: 0
+    autotile: 0
+    autotilePriority: 0
+    autotileBrightness: 0
+    nonGradient: 0
+    isBeach: 0
+    snowtile: 0
+    ignoreTransition: 0
+  - _index: 145
+    tiles: 93030000
+    _tiles: 2f010000
+    skins:
+    colorMod: 100
+    sort: 1186
+    value: 10
+    LV: 23
+    chance: 0
+    tempChance: 0
+    snowTile: 0
+    name: stone floor
+    name_JP: 石の床
+    detail:
+    detail_JP:
+    _idRenderData: floorEx
+    _tileType: Floor
+    defMat: marble
+    colorType:
+    category: floor
+    idSound:
+    aliasPref:
+    components:
+    - cutstone
+    factory:
+    - factory_floor
+    recipeKey: []
+    tag: []
+    W: 1
+    H: 1
+    multisize: 0
+    fixedMaterial: 0
+    pref:
+      ints: 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+    id: 145
+    hp: 100
+    alias: floor_stone11
+    soundFoot: stone
+    idBiome:
+    reqHarvest:
+    - digging
+    - 1
+    anime:
+    defBlock: block_rock3
+    bridgeBlock: pillar31
+    edge: 0
+    autotile: 0
+    autotilePriority: 0
+    autotileBrightness: 0
+    nonGradient: 0
+    isBeach: 0
+    snowtile: 0
+    ignoreTransition: 0
+  - _index: 146
+    tiles: 30010000
+    _tiles: 64000000
+    skins:
+    colorMod: 100
+    sort: 1111
+    value: 0
+    LV: 7
+    chance: 0
+    tempChance: 0
+    snowTile: 0
+    name: dried soil floor
+    name_JP: 乾いた土の床
+    detail:
+    detail_JP:
+    _idRenderData:
+    _tileType: Floor
+    defMat: soil
+    colorType:
+    category: floor
+    idSound:
+    aliasPref:
+    components:
+    - chunk@soil/1
+    factory:
+    - factory_floor
+    recipeKey: []
+    tag:
+    - soil
+    W: 1
+    H: 1
+    multisize: 0
+    fixedMaterial: 0
+    pref:
+      ints: 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+    id: 146
+    hp: 100
+    alias: floor_raw6
+    soundFoot: dirt
+    idBiome:
+    reqHarvest:
+    - digging
+    - 1
+    anime:
+    defBlock: block_raw
+    bridgeBlock: pillar31
+    edge: 5
+    autotile: 0
+    autotilePriority: 0
+    autotileBrightness: 0
+    nonGradient: 0
+    isBeach: 0
+    snowtile: 0
+    ignoreTransition: 0
+  - _index: 147
+    tiles: 10020000
+    _tiles: bc000000
+    skins:
+    colorMod: 20
+    sort: 1188
+    value: 10
+    LV: 14
+    chance: 0
+    tempChance: 0
+    snowTile: 0
+    name: ruin floor
+    name_JP: 遺跡の床
+    detail:
+    detail_JP:
+    _idRenderData:
+    _tileType: Floor
+    defMat: granite
+    colorType:
+    category: floor
+    idSound:
+    aliasPref:
+    components:
+    - rock
+    factory:
+    - factory_floor
+    recipeKey: []
+    tag: []
+    W: 1
+    H: 1
+    multisize: 0
+    fixedMaterial: 0
+    pref:
+      ints: 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+    id: 147
+    hp: 100
+    alias: floor_stone12
+    soundFoot: stone
+    idBiome:
+    reqHarvest:
+    - digging
+    - 1
+    anime:
+    defBlock: block_rock3
+    bridgeBlock: pillar31
+    edge: 0
+    autotile: 0
+    autotilePriority: 0
+    autotileBrightness: 0
+    nonGradient: 0
+    isBeach: 0
+    snowtile: 0
+    ignoreTransition: 0
+  - _index: 148
+    tiles: 94030000
+    _tiles: 30010000
+    skins:
+    colorMod: 100
+    sort: 1187
+    value: 10
+    LV: 23
+    chance: 0
+    tempChance: 0
+    snowTile: 0
+    name: stone floor
+    name_JP: 石の床
+    detail:
+    detail_JP:
+    _idRenderData:
+    _tileType: Floor
+    defMat: marble
+    colorType:
+    category: floor
+    idSound:
+    aliasPref:
+    components:
+    - cutstone
+    factory:
+    - factory_floor
+    recipeKey: []
+    tag: []
+    W: 1
+    H: 1
+    multisize: 0
+    fixedMaterial: 0
+    pref:
+      ints: 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+    id: 148
+    hp: 100
+    alias: floor_stone13
+    soundFoot: stone
+    idBiome:
+    reqHarvest:
+    - digging
+    - 1
+    anime:
+    defBlock: block_rock3
+    bridgeBlock: pillar31
+    edge: 0
+    autotile: 0
+    autotilePriority: 0
+    autotileBrightness: 0
+    nonGradient: 0
+    isBeach: 0
+    snowtile: 0
+    ignoreTransition: 0
+  - _index: 149
+    tiles: f40100000cfeffff
+    _tiles: a000000060ffffff
+    skins:
+    colorMod: 100
+    sort: 1139
+    value: 10
+    LV: 31
+    chance: 0
+    tempChance: 0
+    snowTile: 0
+    name: quality plank floor
+    name_JP: 上質板の床
+    detail:
+    detail_JP:
+    _idRenderData:
+    _tileType: Floor
+    defMat: oak
+    colorType:
+    category: floor
+    idSound:
+    aliasPref:
+    components:
+    - plank/1
+    factory:
+    - factory_floor
+    recipeKey: []
+    tag: []
+    W: 1
+    H: 1
+    multisize: 0
+    fixedMaterial: 0
+    pref:
+      ints: 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+    id: 149
+    hp: 100
+    alias: floor_log16
+    soundFoot: wood
+    idBiome:
+    reqHarvest:
+    - digging
+    - 1
+    anime:
+    defBlock: block_plank
+    bridgeBlock: pillar31
+    edge: 0
+    autotile: 0
+    autotilePriority: 0
+    autotileBrightness: 0
+    nonGradient: 0
+    isBeach: 0
+    snowtile: 0
+    ignoreTransition: 0

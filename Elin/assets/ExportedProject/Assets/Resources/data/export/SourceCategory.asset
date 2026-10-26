@@ -1,0 +1,3576 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -1221835651, guid: 7d6360ce7459a200d1e8f8d2aa23e968, type: 3}
+  m_Name: SourceCategory
+  m_EditorClassIdentifier:
+  autoID: 0
+  isNew: 1
+  nameSheet: Category
+  nameBook: SourceCard.xlsx
+  rows:
+  - _index: 0
+    id: new
+    uid: 0
+    name_JP: 新しい物資
+    name: New Items
+    _parent:
+    recipeCat: goods
+    slot: 0
+    skill: 0
+    maxStack: 999
+    tileDummy: 0
+    installOne: 0
+    ignoreBless: 0
+    tag: []
+    idThing:
+    recycle:
+    - material
+    - 10
+    costSP: 3
+    gift: 0
+    deliver: 0
+    offer: 100
+    ticket: 1
+    sortVal: 0
+    flag: 0
+  - _index: 1
+    id: none
+    uid: 1
+    name_JP: なし
+    name: None
+    _parent:
+    recipeCat: goods
+    slot: 0
+    skill: 0
+    maxStack: 999
+    tileDummy: 0
+    installOne: 0
+    ignoreBless: 0
+    tag: []
+    idThing:
+    recycle:
+    - material
+    - 10
+    costSP: 3
+    gift: 0
+    deliver: 0
+    offer: 100
+    ticket: 1
+    sortVal: 2000
+    flag: 0
+  - _index: 2
+    id: resource
+    uid: 2
+    name_JP: 資源
+    name: Resource
+    _parent:
+    recipeCat: goods
+    slot: 0
+    skill: 0
+    maxStack: 999
+    tileDummy: 0
+    installOne: 0
+    ignoreBless: 1
+    tag:
+    - dye
+    idThing: log
+    recycle:
+    - material
+    - 10
+    costSP: 2
+    gift: 0
+    deliver: 0
+    offer: 100
+    ticket: 1
+    sortVal: 50
+    flag: 1
+  - _index: 3
+    id: _resource
+    uid: 121
+    name_JP: 資源
+    name: Resource
+    _parent: resource
+    recipeCat: goods
+    slot: 0
+    skill: 0
+    maxStack: 999
+    tileDummy: 0
+    installOne: 0
+    ignoreBless: 1
+    tag: []
+    idThing:
+    recycle:
+    - material
+    - 10
+    costSP: 2
+    gift: 0
+    deliver: 0
+    offer: 100
+    ticket: 1
+    sortVal: 51
+    flag: 0
+  - _index: 4
+    id: seed
+    uid: 3
+    name_JP: 種
+    name: Seed
+    _parent: resource
+    recipeCat: goods
+    slot: 0
+    skill: 0
+    maxStack: 999
+    tileDummy: 0
+    installOne: 1
+    ignoreBless: 1
+    tag: []
+    idThing:
+    recycle:
+    - food
+    - 10
+    costSP: 2
+    gift: 0
+    deliver: 0
+    offer: 100
+    ticket: 1
+    sortVal: 52
+    flag: 0
+  - _index: 5
+    id: wood
+    uid: 4
+    name_JP: 木材
+    name: Wood
+    _parent: resource
+    recipeCat: goods
+    slot: 0
+    skill: 0
+    maxStack: 999
+    tileDummy: 0
+    installOne: 0
+    ignoreBless: 1
+    tag: []
+    idThing:
+    recycle:
+    - material
+    - 10
+    costSP: 2
+    gift: 0
+    deliver: 0
+    offer: 100
+    ticket: 1
+    sortVal: 53
+    flag: 0
+  - _index: 6
+    id: stone
+    uid: 5
+    name_JP: 石材
+    name: Stone
+    _parent: resource
+    recipeCat: goods
+    slot: 0
+    skill: 0
+    maxStack: 999
+    tileDummy: 0
+    installOne: 0
+    ignoreBless: 1
+    tag: []
+    idThing:
+    recycle:
+    - material
+    - 10
+    costSP: 2
+    gift: 0
+    deliver: 0
+    offer: 100
+    ticket: 1
+    sortVal: 54
+    flag: 0
+  - _index: 7
+    id: ore
+    uid: 6
+    name_JP: 鉱石
+    name: Ore
+    _parent: resource
+    recipeCat: goods
+    slot: 0
+    skill: 0
+    maxStack: 999
+    tileDummy: 0
+    installOne: 0
+    ignoreBless: 1
+    tag: []
+    idThing:
+    recycle:
+    - material
+    - 10
+    costSP: 2
+    gift: 100
+    deliver: 0
+    offer: 100
+    ticket: 1
+    sortVal: 55
+    flag: 0
+  - _index: 8
+    id: textile
+    uid: 7
+    name_JP: 繊維
+    name: Textile
+    _parent: resource
+    recipeCat: goods
+    slot: 0
+    skill: 0
+    maxStack: 999
+    tileDummy: 0
+    installOne: 0
+    ignoreBless: 1
+    tag: []
+    idThing: fiber
+    recycle:
+    - material
+    - 10
+    costSP: 2
+    gift: 0
+    deliver: 0
+    offer: 100
+    ticket: 1
+    sortVal: 56
+    flag: 0
+  - _index: 9
+    id: flora
+    uid: 8
+    name_JP: 花
+    name: Flora
+    _parent: resource
+    recipeCat: goods
+    slot: 0
+    skill: 0
+    maxStack: 999
+    tileDummy: 0
+    installOne: 0
+    ignoreBless: 1
+    tag: []
+    idThing:
+    recycle:
+    - material
+    - 10
+    costSP: 2
+    gift: 100
+    deliver: 100
+    offer: 100
+    ticket: 1
+    sortVal: 57
+    flag: 0
+  - _index: 10
+    id: bodyparts
+    uid: 9
+    name_JP: 体のパーツ
+    name: Body Parts
+    _parent: resource
+    recipeCat: goods
+    slot: 0
+    skill: 0
+    maxStack: 999
+    tileDummy: 0
+    installOne: 0
+    ignoreBless: 1
+    tag: []
+    idThing: offal
+    recycle:
+    - material
+    - 10
+    costSP: 2
+    gift: 100
+    deliver: 100
+    offer: 100
+    ticket: 1
+    sortVal: 58
+    flag: 0
+  - _index: 11
+    id: dna
+    uid: 131
+    name_JP: DNA
+    name: DNA
+    _parent: resource
+    recipeCat: goods
+    slot: 0
+    skill: 0
+    maxStack: 999
+    tileDummy: 0
+    installOne: 0
+    ignoreBless: 1
+    tag: []
+    idThing: dna
+    recycle:
+    - material
+    - 10
+    costSP: 1
+    gift: 0
+    deliver: 0
+    offer: 100
+    ticket: 1
+    sortVal: 59
+    flag: 0
+  - _index: 12
+    id: fertilizer
+    uid: 10
+    name_JP: 肥料
+    name: Fertilizer
+    _parent: resource
+    recipeCat: goods
+    slot: 0
+    skill: 0
+    maxStack: 999
+    tileDummy: 0
+    installOne: 1
+    ignoreBless: 0
+    tag: []
+    idThing:
+    recycle:
+    - material
+    - 10
+    costSP: 1
+    gift: 0
+    deliver: 0
+    offer: 100
+    ticket: 1
+    sortVal: 59
+    flag: 0
+  - _index: 13
+    id: block
+    uid: 11
+    name_JP: ブロック
+    name: Block
+    _parent:
+    recipeCat: wall
+    slot: 0
+    skill: 0
+    maxStack: 999
+    tileDummy: 0
+    installOne: 1
+    ignoreBless: 1
+    tag: []
+    idThing:
+    recycle:
+    - material
+    - 10
+    costSP: 0
+    gift: 0
+    deliver: 0
+    offer: 100
+    ticket: 1
+    sortVal: 70
+    flag: 0
+  - _index: 14
+    id: _block
+    uid: 122
+    name_JP: ブロック
+    name: Block
+    _parent: block
+    recipeCat: wall
+    slot: 0
+    skill: 0
+    maxStack: 999
+    tileDummy: 0
+    installOne: 1
+    ignoreBless: 1
+    tag: []
+    idThing:
+    recycle:
+    - material
+    - 10
+    costSP: 0
+    gift: 0
+    deliver: 0
+    offer: 100
+    ticket: 1
+    sortVal: 71
+    flag: 0
+  - _index: 15
+    id: wall
+    uid: 12
+    name_JP: 壁
+    name: Wall
+    _parent: block
+    recipeCat: wall
+    slot: 0
+    skill: 0
+    maxStack: 999
+    tileDummy: 0
+    installOne: 1
+    ignoreBless: 1
+    tag: []
+    idThing:
+    recycle:
+    - material
+    - 10
+    costSP: 0
+    gift: 0
+    deliver: 0
+    offer: 100
+    ticket: 1
+    sortVal: 72
+    flag: 0
+  - _index: 16
+    id: fence
+    uid: 13
+    name_JP: フェンス
+    name: Fence
+    _parent: block
+    recipeCat: wall
+    slot: 0
+    skill: 0
+    maxStack: 999
+    tileDummy: 0
+    installOne: 1
+    ignoreBless: 1
+    tag: []
+    idThing:
+    recycle:
+    - material
+    - 10
+    costSP: 0
+    gift: 0
+    deliver: 0
+    offer: 100
+    ticket: 1
+    sortVal: 73
+    flag: 0
+  - _index: 17
+    id: floor
+    uid: 14
+    name_JP: 床
+    name: Floor
+    _parent: block
+    recipeCat: floor
+    slot: 0
+    skill: 0
+    maxStack: 999
+    tileDummy: 0
+    installOne: 1
+    ignoreBless: 1
+    tag: []
+    idThing:
+    recycle:
+    - material
+    - 10
+    costSP: 0
+    gift: 0
+    deliver: 0
+    offer: 100
+    ticket: 1
+    sortVal: 74
+    flag: 0
+  - _index: 18
+    id: floor_field
+    uid: 137
+    name_JP: 畑
+    name: Field
+    _parent: block
+    recipeCat: floor
+    slot: 0
+    skill: 0
+    maxStack: 999
+    tileDummy: 0
+    installOne: 1
+    ignoreBless: 1
+    tag: []
+    idThing:
+    recycle:
+    - material
+    - 10
+    costSP: 0
+    gift: 0
+    deliver: 0
+    offer: 100
+    ticket: 1
+    sortVal: 75
+    flag: 0
+  - _index: 19
+    id: floor_deco
+    uid: 138
+    name_JP: 床装飾
+    name: Floor Decoration
+    _parent: block
+    recipeCat: floor
+    slot: 0
+    skill: 0
+    maxStack: 999
+    tileDummy: 0
+    installOne: 1
+    ignoreBless: 1
+    tag: []
+    idThing:
+    recycle:
+    - material
+    - 10
+    costSP: 0
+    gift: 0
+    deliver: 0
+    offer: 100
+    ticket: 1
+    sortVal: 76
+    flag: 0
+  - _index: 20
+    id: foundation
+    uid: 15
+    name_JP: 基礎
+    name: Foundation
+    _parent: block
+    recipeCat: foundation
+    slot: 0
+    skill: 0
+    maxStack: 999
+    tileDummy: 0
+    installOne: 1
+    ignoreBless: 1
+    tag: []
+    idThing:
+    recycle:
+    - material
+    - 10
+    costSP: 0
+    gift: 0
+    deliver: 0
+    offer: 100
+    ticket: 1
+    sortVal: 77
+    flag: 0
+  - _index: 21
+    id: obj
+    uid: 16
+    name_JP: 小道具
+    name: Prop
+    _parent: block
+    recipeCat: obj
+    slot: 0
+    skill: 0
+    maxStack: 999
+    tileDummy: 0
+    installOne: 1
+    ignoreBless: 1
+    tag: []
+    idThing:
+    recycle:
+    - material
+    - 10
+    costSP: 0
+    gift: 0
+    deliver: 0
+    offer: 100
+    ticket: 1
+    sortVal: 78
+    flag: 0
+  - _index: 22
+    id: food
+    uid: 17
+    name_JP: 食料
+    name: Food
+    _parent:
+    recipeCat: food
+    slot: 0
+    skill: 0
+    maxStack: 999
+    tileDummy: 0
+    installOne: 0
+    ignoreBless: 2
+    tag: []
+    idThing: _dish_lunch
+    recycle:
+    - food
+    - 10
+    costSP: 2
+    gift: 100
+    deliver: 100
+    offer: 100
+    ticket: 1
+    sortVal: 100
+    flag: 2
+  - _index: 23
+    id: meal
+    uid: 18
+    name_JP: 料理
+    name: Meal
+    _parent: food
+    recipeCat: food
+    slot: 0
+    skill: 0
+    maxStack: 999
+    tileDummy: 0
+    installOne: 0
+    ignoreBless: 2
+    tag: []
+    idThing:
+    recycle:
+    - food
+    - 10
+    costSP: 2
+    gift: 0
+    deliver: 0
+    offer: 100
+    ticket: 1
+    sortVal: 120
+    flag: 0
+  - _index: 24
+    id: meal_meat
+    uid: 19
+    name_JP: 肉料理
+    name: Meat Meal
+    _parent: meal
+    recipeCat: food
+    slot: 0
+    skill: 0
+    maxStack: 999
+    tileDummy: 0
+    installOne: 0
+    ignoreBless: 2
+    tag: []
+    idThing:
+    recycle:
+    - food
+    - 10
+    costSP: 2
+    gift: 0
+    deliver: 0
+    offer: 100
+    ticket: 1
+    sortVal: 121
+    flag: 0
+  - _index: 25
+    id: meal_fish
+    uid: 20
+    name_JP: 魚料理
+    name: Fish Meal
+    _parent: meal
+    recipeCat: food
+    slot: 0
+    skill: 0
+    maxStack: 999
+    tileDummy: 0
+    installOne: 0
+    ignoreBless: 2
+    tag: []
+    idThing:
+    recycle:
+    - food
+    - 10
+    costSP: 2
+    gift: 0
+    deliver: 0
+    offer: 100
+    ticket: 1
+    sortVal: 122
+    flag: 0
+  - _index: 26
+    id: meal_vegi
+    uid: 21
+    name_JP: 野菜料理
+    name: Vegetable Meal
+    _parent: meal
+    recipeCat: food
+    slot: 0
+    skill: 0
+    maxStack: 999
+    tileDummy: 0
+    installOne: 0
+    ignoreBless: 2
+    tag: []
+    idThing:
+    recycle:
+    - food
+    - 10
+    costSP: 2
+    gift: 0
+    deliver: 0
+    offer: 100
+    ticket: 1
+    sortVal: 123
+    flag: 0
+  - _index: 27
+    id: meal_fruit
+    uid: 22
+    name_JP: 果物料理
+    name: Fruit Meal
+    _parent: meal
+    recipeCat: food
+    slot: 0
+    skill: 0
+    maxStack: 999
+    tileDummy: 0
+    installOne: 0
+    ignoreBless: 2
+    tag: []
+    idThing:
+    recycle:
+    - food
+    - 10
+    costSP: 2
+    gift: 0
+    deliver: 0
+    offer: 100
+    ticket: 1
+    sortVal: 124
+    flag: 0
+  - _index: 28
+    id: meal_cake
+    uid: 23
+    name_JP: ケーキ
+    name: Cake
+    _parent: meal
+    recipeCat: food
+    slot: 0
+    skill: 0
+    maxStack: 999
+    tileDummy: 0
+    installOne: 0
+    ignoreBless: 2
+    tag: []
+    idThing:
+    recycle:
+    - food
+    - 10
+    costSP: 2
+    gift: 0
+    deliver: 0
+    offer: 100
+    ticket: 1
+    sortVal: 125
+    flag: 0
+  - _index: 29
+    id: meal_bread
+    uid: 24
+    name_JP: パン
+    name: Bread
+    _parent: meal
+    recipeCat: food
+    slot: 0
+    skill: 0
+    maxStack: 999
+    tileDummy: 0
+    installOne: 0
+    ignoreBless: 2
+    tag: []
+    idThing:
+    recycle:
+    - food
+    - 10
+    costSP: 2
+    gift: 0
+    deliver: 0
+    offer: 100
+    ticket: 1
+    sortVal: 126
+    flag: 0
+  - _index: 30
+    id: meal_cookie
+    uid: 25
+    name_JP: クッキー
+    name: Cookie
+    _parent: meal
+    recipeCat: food
+    slot: 0
+    skill: 0
+    maxStack: 999
+    tileDummy: 0
+    installOne: 0
+    ignoreBless: 2
+    tag: []
+    idThing:
+    recycle:
+    - food
+    - 10
+    costSP: 2
+    gift: 0
+    deliver: 0
+    offer: 100
+    ticket: 1
+    sortVal: 127
+    flag: 0
+  - _index: 31
+    id: meal_noodle
+    uid: 26
+    name_JP: ヌードル
+    name: Noodle
+    _parent: meal
+    recipeCat: food
+    slot: 0
+    skill: 0
+    maxStack: 999
+    tileDummy: 0
+    installOne: 0
+    ignoreBless: 2
+    tag: []
+    idThing:
+    recycle:
+    - food
+    - 10
+    costSP: 2
+    gift: 0
+    deliver: 0
+    offer: 100
+    ticket: 1
+    sortVal: 128
+    flag: 0
+  - _index: 32
+    id: meal_egg
+    uid: 27
+    name_JP: 卵料理
+    name: Egg Meal
+    _parent: meal
+    recipeCat: food
+    slot: 0
+    skill: 0
+    maxStack: 999
+    tileDummy: 0
+    installOne: 0
+    ignoreBless: 2
+    tag: []
+    idThing:
+    recycle:
+    - food
+    - 10
+    costSP: 2
+    gift: 0
+    deliver: 0
+    offer: 100
+    ticket: 1
+    sortVal: 129
+    flag: 0
+  - _index: 33
+    id: meal_rice
+    uid: 28
+    name_JP: ご飯物
+    name: Rice Meal
+    _parent: meal
+    recipeCat: food
+    slot: 0
+    skill: 0
+    maxStack: 999
+    tileDummy: 0
+    installOne: 0
+    ignoreBless: 2
+    tag: []
+    idThing:
+    recycle:
+    - food
+    - 10
+    costSP: 2
+    gift: 0
+    deliver: 0
+    offer: 100
+    ticket: 1
+    sortVal: 130
+    flag: 0
+  - _index: 34
+    id: meal_soup
+    uid: 29
+    name_JP: スープ
+    name: Soup
+    _parent: meal
+    recipeCat: food
+    slot: 0
+    skill: 0
+    maxStack: 999
+    tileDummy: 0
+    installOne: 0
+    ignoreBless: 2
+    tag: []
+    idThing:
+    recycle:
+    - food
+    - 10
+    costSP: 2
+    gift: 0
+    deliver: 0
+    offer: 100
+    ticket: 1
+    sortVal: 131
+    flag: 0
+  - _index: 35
+    id: meal_lunch
+    uid: 136
+    name_JP: ランチ
+    name: Lunch
+    _parent: meal
+    recipeCat: food
+    slot: 0
+    skill: 0
+    maxStack: 999
+    tileDummy: 0
+    installOne: 0
+    ignoreBless: 2
+    tag: []
+    idThing:
+    recycle:
+    - food
+    - 10
+    costSP: 2
+    gift: 0
+    deliver: 0
+    offer: 100
+    ticket: 1
+    sortVal: 132
+    flag: 0
+  - _index: 36
+    id: foodstuff
+    uid: 30
+    name_JP: 食材
+    name: Foodstuff
+    _parent: food
+    recipeCat: food
+    slot: 0
+    skill: 0
+    maxStack: 999
+    tileDummy: 0
+    installOne: 0
+    ignoreBless: 2
+    tag: []
+    idThing: honey
+    recycle:
+    - food
+    - 10
+    costSP: 2
+    gift: 0
+    deliver: 0
+    offer: 100
+    ticket: 1
+    sortVal: 140
+    flag: 0
+  - _index: 37
+    id: grain
+    uid: 129
+    name_JP: 穀物
+    name: Grain
+    _parent: foodstuff
+    recipeCat: food
+    slot: 0
+    skill: 0
+    maxStack: 999
+    tileDummy: 0
+    installOne: 0
+    ignoreBless: 2
+    tag: []
+    idThing: rice
+    recycle:
+    - food
+    - 10
+    costSP: 2
+    gift: 0
+    deliver: 0
+    offer: 100
+    ticket: 1
+    sortVal: 141
+    flag: 0
+  - _index: 38
+    id: dough
+    uid: 128
+    name_JP: 練り粉
+    name: Dough
+    _parent: foodstuff
+    recipeCat: food
+    slot: 0
+    skill: 0
+    maxStack: 999
+    tileDummy: 0
+    installOne: 0
+    ignoreBless: 2
+    tag: []
+    idThing: dough_bread
+    recycle:
+    - food
+    - 10
+    costSP: 2
+    gift: 0
+    deliver: 0
+    offer: 100
+    ticket: 1
+    sortVal: 142
+    flag: 0
+  - _index: 39
+    id: meat
+    uid: 31
+    name_JP: 肉
+    name: Meat
+    _parent: foodstuff
+    recipeCat: food
+    slot: 0
+    skill: 0
+    maxStack: 999
+    tileDummy: 0
+    installOne: 0
+    ignoreBless: 2
+    tag: []
+    idThing: meat
+    recycle:
+    - food
+    - 10
+    costSP: 2
+    gift: 0
+    deliver: 0
+    offer: 100
+    ticket: 1
+    sortVal: 143
+    flag: 0
+  - _index: 40
+    id: vegi
+    uid: 32
+    name_JP: 野菜
+    name: Vegetable
+    _parent: foodstuff
+    recipeCat: food
+    slot: 0
+    skill: 0
+    maxStack: 999
+    tileDummy: 0
+    installOne: 0
+    ignoreBless: 2
+    tag: []
+    idThing: carrot
+    recycle:
+    - food
+    - 10
+    costSP: 2
+    gift: 0
+    deliver: 0
+    offer: 100
+    ticket: 1
+    sortVal: 144
+    flag: 0
+  - _index: 41
+    id: fruit
+    uid: 33
+    name_JP: 果物
+    name: Fruit
+    _parent: foodstuff
+    recipeCat: food
+    slot: 0
+    skill: 0
+    maxStack: 999
+    tileDummy: 0
+    installOne: 0
+    ignoreBless: 2
+    tag: []
+    idThing: apple
+    recycle:
+    - food
+    - 10
+    costSP: 2
+    gift: 0
+    deliver: 0
+    offer: 100
+    ticket: 1
+    sortVal: 145
+    flag: 0
+  - _index: 42
+    id: mushroom
+    uid: 34
+    name_JP: きのこ
+    name: Mushroom
+    _parent: foodstuff
+    recipeCat: food
+    slot: 0
+    skill: 0
+    maxStack: 999
+    tileDummy: 0
+    installOne: 0
+    ignoreBless: 2
+    tag: []
+    idThing: mushroom
+    recycle:
+    - food
+    - 10
+    costSP: 2
+    gift: 0
+    deliver: 0
+    offer: 100
+    ticket: 1
+    sortVal: 146
+    flag: 0
+  - _index: 43
+    id: egg
+    uid: 35
+    name_JP: 卵
+    name: Egg
+    _parent: foodstuff
+    recipeCat: food
+    slot: 0
+    skill: 0
+    maxStack: 999
+    tileDummy: 0
+    installOne: 0
+    ignoreBless: 2
+    tag: []
+    idThing: egg
+    recycle:
+    - food
+    - 10
+    costSP: 2
+    gift: 0
+    deliver: 0
+    offer: 100
+    ticket: 1
+    sortVal: 147
+    flag: 0
+  - _index: 44
+    id: fish
+    uid: 36
+    name_JP: 魚
+    name: Fish
+    _parent: foodstuff
+    recipeCat: food
+    slot: 0
+    skill: 0
+    maxStack: 999
+    tileDummy: 0
+    installOne: 0
+    ignoreBless: 2
+    tag: []
+    idThing: 75
+    recycle:
+    - food
+    - 10
+    costSP: 2
+    gift: 0
+    deliver: 0
+    offer: 100
+    ticket: 1
+    sortVal: 148
+    flag: 0
+  - _index: 45
+    id: nuts
+    uid: 37
+    name_JP: 実
+    name: Nuts
+    _parent: foodstuff
+    recipeCat: food
+    slot: 0
+    skill: 0
+    maxStack: 999
+    tileDummy: 0
+    installOne: 0
+    ignoreBless: 2
+    tag: []
+    idThing: 696
+    recycle:
+    - food
+    - 10
+    costSP: 2
+    gift: 0
+    deliver: 0
+    offer: 100
+    ticket: 1
+    sortVal: 149
+    flag: 0
+  - _index: 46
+    id: filling
+    uid: 139
+    name_JP: フィリング
+    name: Filling
+    _parent: foodstuff
+    recipeCat: food
+    slot: 0
+    skill: 0
+    maxStack: 999
+    tileDummy: 0
+    installOne: 0
+    ignoreBless: 2
+    tag: []
+    idThing: filling
+    recycle:
+    - food
+    - 10
+    costSP: 2
+    gift: 0
+    deliver: 0
+    offer: 100
+    ticket: 1
+    sortVal: 150
+    flag: 0
+  - _index: 47
+    id: seasoning
+    uid: 38
+    name_JP: 調味料
+    name: Seasoning
+    _parent: food
+    recipeCat: food
+    slot: 0
+    skill: 0
+    maxStack: 999
+    tileDummy: 0
+    installOne: 0
+    ignoreBless: 2
+    tag: []
+    idThing: salt
+    recycle:
+    - food
+    - 10
+    costSP: 2
+    gift: 0
+    deliver: 0
+    offer: 100
+    ticket: 1
+    sortVal: 160
+    flag: 0
+  - _index: 48
+    id: _seasoning
+    uid: 130
+    name_JP: 調味料
+    name: Seasoning
+    _parent: seasoning
+    recipeCat: food
+    slot: 0
+    skill: 0
+    maxStack: 999
+    tileDummy: 0
+    installOne: 0
+    ignoreBless: 2
+    tag: []
+    idThing:
+    recycle:
+    - food
+    - 10
+    costSP: 2
+    gift: 0
+    deliver: 0
+    offer: 100
+    ticket: 1
+    sortVal: 161
+    flag: 0
+  - _index: 49
+    id: herb
+    uid: 132
+    name_JP: ハーブ
+    name: Herb
+    _parent: seasoning
+    recipeCat: food
+    slot: 0
+    skill: 0
+    maxStack: 999
+    tileDummy: 0
+    installOne: 0
+    ignoreBless: 2
+    tag: []
+    idThing: herb_blue
+    recycle:
+    - food
+    - 10
+    costSP: 2
+    gift: 0
+    deliver: 0
+    offer: 100
+    ticket: 1
+    sortVal: 162
+    flag: 0
+  - _index: 50
+    id: sauce
+    uid: 39
+    name_JP: ソース
+    name: Sauce
+    _parent: seasoning
+    recipeCat: food
+    slot: 0
+    skill: 0
+    maxStack: 999
+    tileDummy: 0
+    installOne: 0
+    ignoreBless: 2
+    tag: []
+    idThing: sauce
+    recycle:
+    - food
+    - 10
+    costSP: 2
+    gift: 0
+    deliver: 0
+    offer: 100
+    ticket: 1
+    sortVal: 163
+    flag: 0
+  - _index: 51
+    id: spice
+    uid: 40
+    name_JP: スパイス
+    name: Spice
+    _parent: seasoning
+    recipeCat: food
+    slot: 0
+    skill: 0
+    maxStack: 999
+    tileDummy: 0
+    installOne: 0
+    ignoreBless: 2
+    tag: []
+    idThing: spice
+    recycle:
+    - food
+    - 10
+    costSP: 2
+    gift: 0
+    deliver: 0
+    offer: 100
+    ticket: 1
+    sortVal: 164
+    flag: 0
+  - _index: 52
+    id: preserved
+    uid: 41
+    name_JP: 保存食
+    name: Preserved Food
+    _parent: food
+    recipeCat: food
+    slot: 0
+    skill: 0
+    maxStack: 999
+    tileDummy: 0
+    installOne: 0
+    ignoreBless: 2
+    tag: []
+    idThing:
+    recycle:
+    - food
+    - 10
+    costSP: 2
+    gift: 0
+    deliver: 0
+    offer: 100
+    ticket: 1
+    sortVal: 165
+    flag: 0
+  - _index: 53
+    id: foodstuff_raw
+    uid: 42
+    name_JP: 未加工食材
+    name: Raw Foodstuff
+    _parent: food
+    recipeCat: food
+    slot: 0
+    skill: 0
+    maxStack: 999
+    tileDummy: 0
+    installOne: 0
+    ignoreBless: 2
+    tag: []
+    idThing:
+    recycle:
+    - food
+    - 10
+    costSP: 2
+    gift: 0
+    deliver: 0
+    offer: 100
+    ticket: 1
+    sortVal: 166
+    flag: 0
+  - _index: 54
+    id: drink
+    uid: 43
+    name_JP: 飲料
+    name: Drink
+    _parent:
+    recipeCat: food
+    slot: 0
+    skill: 0
+    maxStack: 999
+    tileDummy: 0
+    installOne: 0
+    ignoreBless: 0
+    tag: []
+    idThing: potion
+    recycle:
+    - food
+    - 10
+    costSP: 2
+    gift: 100
+    deliver: 100
+    offer: 100
+    ticket: 1
+    sortVal: 200
+    flag: 4
+  - _index: 55
+    id: _drink
+    uid: 127
+    name_JP: ポーション
+    name: Potion
+    _parent: drink
+    recipeCat: food
+    slot: 0
+    skill: 0
+    maxStack: 999
+    tileDummy: 0
+    installOne: 0
+    ignoreBless: 0
+    tag: []
+    idThing: potion
+    recycle:
+    - food
+    - 10
+    costSP: 2
+    gift: 100
+    deliver: 100
+    offer: 100
+    ticket: 1
+    sortVal: 201
+    flag: 0
+  - _index: 56
+    id: booze
+    uid: 44
+    name_JP: 酒
+    name: Booze
+    _parent: drink
+    recipeCat: food
+    slot: 0
+    skill: 0
+    maxStack: 999
+    tileDummy: 0
+    installOne: 0
+    ignoreBless: 0
+    tag: []
+    idThing: crimAle
+    recycle:
+    - food
+    - 10
+    costSP: 2
+    gift: 100
+    deliver: 100
+    offer: 100
+    ticket: 1
+    sortVal: 202
+    flag: 0
+  - _index: 57
+    id: milk
+    uid: 45
+    name_JP: ミルク
+    name: Dairy
+    _parent: drink
+    recipeCat: food
+    slot: 0
+    skill: 0
+    maxStack: 999
+    tileDummy: 0
+    installOne: 0
+    ignoreBless: 0
+    tag: []
+    idThing: milk
+    recycle:
+    - food
+    - 10
+    costSP: 2
+    gift: 100
+    deliver: 100
+    offer: 100
+    ticket: 1
+    sortVal: 203
+    flag: 0
+  - _index: 58
+    id: drug
+    uid: 46
+    name_JP: 薬
+    name: Drug
+    _parent: drink
+    recipeCat: food
+    slot: 0
+    skill: 0
+    maxStack: 999
+    tileDummy: 0
+    installOne: 0
+    ignoreBless: 0
+    tag: []
+    idThing: drug
+    recycle:
+    - food
+    - 10
+    costSP: 2
+    gift: 100
+    deliver: 100
+    offer: 100
+    ticket: 1
+    sortVal: 204
+    flag: 0
+  - _index: 59
+    id: weapon
+    uid: 47
+    name_JP: 武器
+    name: Weapon
+    _parent:
+    recipeCat: goods
+    slot: 0
+    skill: 0
+    maxStack: 1
+    tileDummy: 0
+    installOne: 0
+    ignoreBless: 0
+    tag: []
+    idThing: sword
+    recycle:
+    - material
+    - 10
+    costSP: 3
+    gift: 0
+    deliver: 0
+    offer: 100
+    ticket: 1
+    sortVal: 300
+    flag: 8
+  - _index: 60
+    id: melee
+    uid: 48
+    name_JP: 近接武器
+    name: Melee Weapon
+    _parent: weapon
+    recipeCat: goods
+    slot: 35
+    skill: 0
+    maxStack: 1
+    tileDummy: 0
+    installOne: 0
+    ignoreBless: 0
+    tag: []
+    idThing: sword
+    recycle:
+    - material
+    - 10
+    costSP: 3
+    gift: 100
+    deliver: 100
+    offer: 100
+    ticket: 1
+    sortVal: 310
+    flag: 0
+  - _index: 61
+    id: sword
+    uid: 49
+    name_JP: 長剣
+    name: Long Sword
+    _parent: melee
+    recipeCat: goods
+    slot: 35
+    skill: 101
+    maxStack: 1
+    tileDummy: 0
+    installOne: 0
+    ignoreBless: 0
+    tag: []
+    idThing:
+    recycle:
+    - material
+    - 10
+    costSP: 3
+    gift: 0
+    deliver: 0
+    offer: 100
+    ticket: 1
+    sortVal: 320
+    flag: 0
+  - _index: 62
+    id: dagger
+    uid: 50
+    name_JP: 短剣
+    name: Short Sword
+    _parent: melee
+    recipeCat: goods
+    slot: 35
+    skill: 107
+    maxStack: 1
+    tileDummy: 0
+    installOne: 0
+    ignoreBless: 0
+    tag: []
+    idThing: dagger
+    recycle:
+    - material
+    - 10
+    costSP: 3
+    gift: 0
+    deliver: 0
+    offer: 100
+    ticket: 1
+    sortVal: 325
+    flag: 0
+  - _index: 63
+    id: blunt
+    uid: 51
+    name_JP: 鈍器
+    name: Blunt Weapon
+    _parent: melee
+    recipeCat: goods
+    slot: 35
+    skill: 111
+    maxStack: 1
+    tileDummy: 0
+    installOne: 0
+    ignoreBless: 0
+    tag: []
+    idThing:
+    recycle:
+    - material
+    - 10
+    costSP: 3
+    gift: 0
+    deliver: 0
+    offer: 100
+    ticket: 1
+    sortVal: 330
+    flag: 0
+  - _index: 64
+    id: staff
+    uid: 52
+    name_JP: 杖
+    name: Staff
+    _parent: melee
+    recipeCat: goods
+    slot: 35
+    skill: 103
+    maxStack: 1
+    tileDummy: 0
+    installOne: 0
+    ignoreBless: 0
+    tag: []
+    idThing:
+    recycle:
+    - material
+    - 10
+    costSP: 3
+    gift: 0
+    deliver: 0
+    offer: 100
+    ticket: 1
+    sortVal: 335
+    flag: 0
+  - _index: 65
+    id: axe
+    uid: 53
+    name_JP: 斧
+    name: Axe
+    _parent: melee
+    recipeCat: goods
+    slot: 35
+    skill: 102
+    maxStack: 1
+    tileDummy: 0
+    installOne: 0
+    ignoreBless: 0
+    tag: []
+    idThing:
+    recycle:
+    - material
+    - 10
+    costSP: 3
+    gift: 0
+    deliver: 0
+    offer: 100
+    ticket: 1
+    sortVal: 340
+    flag: 0
+  - _index: 66
+    id: polearm
+    uid: 54
+    name_JP: 棒
+    name: Polearm
+    _parent: melee
+    recipeCat: goods
+    slot: 35
+    skill: 106
+    maxStack: 1
+    tileDummy: 0
+    installOne: 0
+    ignoreBless: 0
+    tag: []
+    idThing:
+    recycle:
+    - material
+    - 10
+    costSP: 3
+    gift: 0
+    deliver: 0
+    offer: 100
+    ticket: 1
+    sortVal: 350
+    flag: 0
+  - _index: 67
+    id: scythe
+    uid: 55
+    name_JP: 鎌
+    name: Scythe
+    _parent: melee
+    recipeCat: goods
+    slot: 35
+    skill: 110
+    maxStack: 1
+    tileDummy: 0
+    installOne: 0
+    ignoreBless: 0
+    tag: []
+    idThing:
+    recycle:
+    - material
+    - 10
+    costSP: 3
+    gift: 0
+    deliver: 0
+    offer: 100
+    ticket: 1
+    sortVal: 355
+    flag: 0
+  - _index: 68
+    id: martial
+    uid: 133
+    name_JP: 暗器
+    name: Martial Weapon
+    _parent: melee
+    recipeCat: goods
+    slot: 35
+    skill: 100
+    maxStack: 1
+    tileDummy: 0
+    installOne: 0
+    ignoreBless: 0
+    tag: []
+    idThing:
+    recycle:
+    - material
+    - 10
+    costSP: 3
+    gift: 0
+    deliver: 0
+    offer: 100
+    ticket: 1
+    sortVal: 360
+    flag: 0
+  - _index: 69
+    id: ranged
+    uid: 56
+    name_JP: 射撃武器
+    name: Ranged Weapon
+    _parent: weapon
+    recipeCat: goods
+    slot: 0
+    skill: 0
+    maxStack: 1
+    tileDummy: 0
+    installOne: 0
+    ignoreBless: 0
+    tag: []
+    idThing: bow
+    recycle:
+    - material
+    - 10
+    costSP: 3
+    gift: 0
+    deliver: 0
+    offer: 100
+    ticket: 1
+    sortVal: 500
+    flag: 0
+  - _index: 70
+    id: ammo
+    uid: 57
+    name_JP: 矢弾
+    name: Ammo
+    _parent: ranged
+    recipeCat: goods
+    slot: 0
+    skill: 0
+    maxStack: 999
+    tileDummy: 0
+    installOne: 0
+    ignoreBless: 1
+    tag:
+    - fixedRarity
+    idThing:
+    recycle:
+    - material
+    - 10
+    costSP: 3
+    gift: 0
+    deliver: 0
+    offer: 100
+    ticket: 1
+    sortVal: 2000
+    flag: 0
+  - _index: 71
+    id: bow
+    uid: 58
+    name_JP: 弓
+    name: Bow
+    _parent: ranged
+    recipeCat: goods
+    slot: 0
+    skill: 104
+    maxStack: 1
+    tileDummy: 0
+    installOne: 0
+    ignoreBless: 0
+    tag:
+    - randomRarity
+    idThing:
+    recycle:
+    - material
+    - 10
+    costSP: 3
+    gift: 100
+    deliver: 100
+    offer: 100
+    ticket: 1
+    sortVal: 510
+    flag: 0
+  - _index: 72
+    id: crossbow
+    uid: 59
+    name_JP: クロスボウ
+    name: Crossbow
+    _parent: ranged
+    recipeCat: goods
+    slot: 0
+    skill: 109
+    maxStack: 1
+    tileDummy: 0
+    installOne: 0
+    ignoreBless: 0
+    tag:
+    - randomRarity
+    idThing:
+    recycle:
+    - material
+    - 10
+    costSP: 3
+    gift: 100
+    deliver: 100
+    offer: 100
+    ticket: 1
+    sortVal: 515
+    flag: 0
+  - _index: 73
+    id: gun
+    uid: 60
+    name_JP: 銃
+    name: Gun
+    _parent: ranged
+    recipeCat: goods
+    slot: 0
+    skill: 105
+    maxStack: 1
+    tileDummy: 0
+    installOne: 0
+    ignoreBless: 0
+    tag:
+    - randomRarity
+    idThing:
+    recycle:
+    - material
+    - 10
+    costSP: 3
+    gift: 100
+    deliver: 100
+    offer: 100
+    ticket: 1
+    sortVal: 520
+    flag: 0
+  - _index: 74
+    id: cane
+    uid: 61
+    name_JP: ワンド
+    name: Cane
+    _parent: ranged
+    recipeCat: goods
+    slot: 0
+    skill: 305
+    maxStack: 1
+    tileDummy: 0
+    installOne: 0
+    ignoreBless: 0
+    tag:
+    - randomRarity
+    idThing:
+    recycle:
+    - material
+    - 10
+    costSP: 3
+    gift: 100
+    deliver: 100
+    offer: 100
+    ticket: 1
+    sortVal: 525
+    flag: 0
+  - _index: 75
+    id: throw
+    uid: 62
+    name_JP: 投擲武器
+    name: Throwing Weapon
+    _parent: ranged
+    recipeCat: goods
+    slot: 0
+    skill: 108
+    maxStack: 999
+    tileDummy: 0
+    installOne: 0
+    ignoreBless: 0
+    tag:
+    - randomRarity
+    idThing:
+    recycle:
+    - material
+    - 10
+    costSP: 3
+    gift: 0
+    deliver: 0
+    offer: 100
+    ticket: 1
+    sortVal: 530
+    flag: 0
+  - _index: 76
+    id: armor
+    uid: 63
+    name_JP: 防具
+    name: Armor
+    _parent:
+    recipeCat: goods
+    slot: 0
+    skill: 0
+    maxStack: 1
+    tileDummy: 0
+    installOne: 0
+    ignoreBless: 0
+    tag: []
+    idThing: armor_light
+    recycle:
+    - material
+    - 10
+    costSP: 3
+    gift: 100
+    deliver: 100
+    offer: 100
+    ticket: 1
+    sortVal: 600
+    flag: 16
+  - _index: 77
+    id: torso
+    uid: 64
+    name_JP: 胴装備
+    name: Torso Gear
+    _parent: armor
+    recipeCat: goods
+    slot: 32
+    skill: 0
+    maxStack: 1
+    tileDummy: 0
+    installOne: 0
+    ignoreBless: 0
+    tag: []
+    idThing: shirt
+    recycle:
+    - material
+    - 10
+    costSP: 3
+    gift: 0
+    deliver: 0
+    offer: 100
+    ticket: 1
+    sortVal: 610
+    flag: 0
+  - _index: 78
+    id: head
+    uid: 65
+    name_JP: 頭装備
+    name: Head Gear
+    _parent: armor
+    recipeCat: goods
+    slot: 30
+    skill: 0
+    maxStack: 1
+    tileDummy: 0
+    installOne: 0
+    ignoreBless: 0
+    tag: []
+    idThing: helm
+    recycle:
+    - material
+    - 10
+    costSP: 3
+    gift: 0
+    deliver: 0
+    offer: 100
+    ticket: 1
+    sortVal: 605
+    flag: 0
+  - _index: 79
+    id: back
+    uid: 66
+    name_JP: 背中装備
+    name: Back Gear
+    _parent: armor
+    recipeCat: goods
+    slot: 33
+    skill: 0
+    maxStack: 1
+    tileDummy: 0
+    installOne: 0
+    ignoreBless: 0
+    tag: []
+    idThing:
+    recycle:
+    - material
+    - 10
+    costSP: 3
+    gift: 0
+    deliver: 0
+    offer: 100
+    ticket: 1
+    sortVal: 606
+    flag: 0
+  - _index: 80
+    id: waist
+    uid: 67
+    name_JP: 腰装備
+    name: Waist Gear
+    _parent: armor
+    recipeCat: goods
+    slot: 37
+    skill: 0
+    maxStack: 1
+    tileDummy: 0
+    installOne: 0
+    ignoreBless: 0
+    tag: []
+    idThing:
+    recycle:
+    - material
+    - 10
+    costSP: 3
+    gift: 0
+    deliver: 0
+    offer: 100
+    ticket: 1
+    sortVal: 615
+    flag: 0
+  - _index: 81
+    id: arm
+    uid: 68
+    name_JP: 腕装備
+    name: Arm Gear
+    _parent: armor
+    recipeCat: goods
+    slot: 34
+    skill: 0
+    maxStack: 1
+    tileDummy: 0
+    installOne: 0
+    ignoreBless: 0
+    tag: []
+    idThing:
+    recycle:
+    - material
+    - 10
+    costSP: 3
+    gift: 0
+    deliver: 0
+    offer: 100
+    ticket: 1
+    sortVal: 620
+    flag: 0
+  - _index: 82
+    id: foot
+    uid: 69
+    name_JP: 足装備
+    name: Foot Gear
+    _parent: armor
+    recipeCat: goods
+    slot: 39
+    skill: 0
+    maxStack: 1
+    tileDummy: 0
+    installOne: 0
+    ignoreBless: 0
+    tag: []
+    idThing:
+    recycle:
+    - material
+    - 10
+    costSP: 3
+    gift: 0
+    deliver: 0
+    offer: 100
+    ticket: 1
+    sortVal: 625
+    flag: 0
+  - _index: 83
+    id: finger
+    uid: 70
+    name_JP: 指装備
+    name: Finger Gear
+    _parent: armor
+    recipeCat: goods
+    slot: 36
+    skill: 0
+    maxStack: 1
+    tileDummy: 0
+    installOne: 0
+    ignoreBless: 0
+    tag: []
+    idThing:
+    recycle:
+    - material
+    - 10
+    costSP: 3
+    gift: 0
+    deliver: 0
+    offer: 100
+    ticket: 1
+    sortVal: 630
+    flag: 0
+  - _index: 84
+    id: ring
+    uid: 71
+    name_JP: 指輪
+    name: Ring
+    _parent: finger
+    recipeCat: goods
+    slot: 36
+    skill: 0
+    maxStack: 1
+    tileDummy: 0
+    installOne: 0
+    ignoreBless: 0
+    tag: []
+    idThing:
+    recycle:
+    - material
+    - 10
+    costSP: 3
+    gift: 0
+    deliver: 0
+    offer: 100
+    ticket: 1
+    sortVal: 631
+    flag: 0
+  - _index: 85
+    id: neck
+    uid: 72
+    name_JP: 首装備
+    name: Neck Gear
+    _parent: armor
+    recipeCat: goods
+    slot: 31
+    skill: 0
+    maxStack: 1
+    tileDummy: 0
+    installOne: 0
+    ignoreBless: 0
+    tag: []
+    idThing:
+    recycle:
+    - material
+    - 10
+    costSP: 3
+    gift: 0
+    deliver: 0
+    offer: 100
+    ticket: 1
+    sortVal: 635
+    flag: 0
+  - _index: 86
+    id: amulet
+    uid: 73
+    name_JP: 首輪
+    name: Amulet
+    _parent: neck
+    recipeCat: goods
+    slot: 31
+    skill: 0
+    maxStack: 1
+    tileDummy: 0
+    installOne: 0
+    ignoreBless: 0
+    tag: []
+    idThing:
+    recycle:
+    - material
+    - 10
+    costSP: 3
+    gift: 0
+    deliver: 0
+    offer: 100
+    ticket: 1
+    sortVal: 636
+    flag: 0
+  - _index: 87
+    id: shield
+    uid: 74
+    name_JP: 盾
+    name: Shield
+    _parent: armor
+    recipeCat: goods
+    slot: 35
+    skill: 123
+    maxStack: 1
+    tileDummy: 0
+    installOne: 0
+    ignoreBless: 0
+    tag: []
+    idThing:
+    recycle:
+    - material
+    - 10
+    costSP: 3
+    gift: 0
+    deliver: 0
+    offer: 100
+    ticket: 1
+    sortVal: 640
+    flag: 0
+  - _index: 88
+    id: toolbelt
+    uid: 75
+    name_JP: ツールベルト
+    name: Toolbelt
+    _parent: armor
+    recipeCat: goods
+    slot: 44
+    skill: 0
+    maxStack: 1
+    tileDummy: 0
+    installOne: 0
+    ignoreBless: 0
+    tag:
+    - fixedRarity
+    idThing:
+    recycle:
+    - material
+    - 10
+    costSP: 3
+    gift: 0
+    deliver: 0
+    offer: 100
+    ticket: 1
+    sortVal: 680
+    flag: 0
+  - _index: 89
+    id: lightsource
+    uid: 76
+    name_JP: 光源
+    name: Light Source
+    _parent: armor
+    recipeCat: light
+    slot: 45
+    skill: 0
+    maxStack: 1
+    tileDummy: 0
+    installOne: 0
+    ignoreBless: 0
+    tag:
+    - fixedRarity
+    idThing:
+    recycle:
+    - material
+    - 10
+    costSP: 3
+    gift: 0
+    deliver: 0
+    offer: 100
+    ticket: 1
+    sortVal: 681
+    flag: 0
+  - _index: 90
+    id: relic
+    uid: 140
+    name_JP: 遺物
+    name: Relic
+    _parent: armor
+    recipeCat: goods
+    slot: 46
+    skill: 0
+    maxStack: 1
+    tileDummy: 0
+    installOne: 0
+    ignoreBless: 0
+    tag: []
+    idThing:
+    recycle:
+    - material
+    - 10
+    costSP: 3
+    gift: 0
+    deliver: 0
+    offer: 100
+    ticket: 1
+    sortVal: 682
+    flag: 0
+  - _index: 91
+    id: furniture
+    uid: 77
+    name_JP: 家具
+    name: Furniture
+    _parent:
+    recipeCat: furniture
+    slot: 0
+    skill: 0
+    maxStack: 999
+    tileDummy: 1
+    installOne: 1
+    ignoreBless: 1
+    tag: []
+    idThing: bed
+    recycle:
+    - material
+    - 10
+    costSP: 4
+    gift: 100
+    deliver: 0
+    offer: 100
+    ticket: 1
+    sortVal: 800
+    flag: 32
+  - _index: 92
+    id: _furniture
+    uid: 126
+    name_JP: 家具
+    name: Furniture
+    _parent: furniture
+    recipeCat: furniture
+    slot: 0
+    skill: 0
+    maxStack: 999
+    tileDummy: 1
+    installOne: 1
+    ignoreBless: 1
+    tag: []
+    idThing:
+    recycle:
+    - material
+    - 10
+    costSP: 4
+    gift: 0
+    deliver: 100
+    offer: 100
+    ticket: 1
+    sortVal: 801
+    flag: 0
+  - _index: 93
+    id: container
+    uid: 78
+    name_JP: コンテナ
+    name: Container
+    _parent: furniture
+    recipeCat: storage
+    slot: 0
+    skill: 0
+    maxStack: 1
+    tileDummy: 1
+    installOne: 1
+    ignoreBless: 1
+    tag:
+    - enc
+    idThing:
+    recycle:
+    - material
+    - 10
+    costSP: 4
+    gift: 0
+    deliver: 0
+    offer: 100
+    ticket: 1
+    sortVal: 1
+    flag: 0
+  - _index: 94
+    id: window
+    uid: 79
+    name_JP: 窓
+    name: Window
+    _parent: furniture
+    recipeCat: door
+    slot: 0
+    skill: 0
+    maxStack: 999
+    tileDummy: 1
+    installOne: 1
+    ignoreBless: 1
+    tag:
+    - enc
+    idThing:
+    recycle:
+    - material
+    - 10
+    costSP: 2
+    gift: 0
+    deliver: 0
+    offer: 100
+    ticket: 1
+    sortVal: 701
+    flag: 0
+  - _index: 95
+    id: light
+    uid: 80
+    name_JP: 照明
+    name: Lighting
+    _parent: furniture
+    recipeCat: light
+    slot: 0
+    skill: 0
+    maxStack: 999
+    tileDummy: 1
+    installOne: 1
+    ignoreBless: 1
+    tag:
+    - enc
+    idThing: candle6
+    recycle:
+    - material
+    - 10
+    costSP: 2
+    gift: 0
+    deliver: 0
+    offer: 100
+    ticket: 1
+    sortVal: 702
+    flag: 0
+  - _index: 96
+    id: deco
+    uid: 81
+    name_JP: 装飾
+    name: Decoration
+    _parent: furniture
+    recipeCat: deco
+    slot: 0
+    skill: 0
+    maxStack: 999
+    tileDummy: 1
+    installOne: 1
+    ignoreBless: 1
+    tag:
+    - enc
+    idThing:
+    recycle:
+    - material
+    - 10
+    costSP: 4
+    gift: 0
+    deliver: 100
+    offer: 100
+    ticket: 1
+    sortVal: 703
+    flag: 0
+  - _index: 97
+    id: plantpot
+    uid: 82
+    name_JP: 鉢植え
+    name: Plant Pot
+    _parent: furniture
+    recipeCat: deco
+    slot: 0
+    skill: 0
+    maxStack: 999
+    tileDummy: 1
+    installOne: 1
+    ignoreBless: 1
+    tag:
+    - enc
+    idThing:
+    recycle:
+    - material
+    - 10
+    costSP: 2
+    gift: 0
+    deliver: 100
+    offer: 100
+    ticket: 1
+    sortVal: 704
+    flag: 0
+  - _index: 98
+    id: facility
+    uid: 83
+    name_JP: 設備
+    name: Facility
+    _parent: furniture
+    recipeCat: facility
+    slot: 0
+    skill: 0
+    maxStack: 999
+    tileDummy: 1
+    installOne: 1
+    ignoreBless: 1
+    tag:
+    - enc
+    idThing:
+    recycle:
+    - material
+    - 10
+    costSP: 5
+    gift: 0
+    deliver: 0
+    offer: 100
+    ticket: 5
+    sortVal: 705
+    flag: 0
+  - _index: 99
+    id: crafter
+    uid: 84
+    name_JP: 製作設備
+    name: Crafter
+    _parent: furniture
+    recipeCat: facility
+    slot: 0
+    skill: 0
+    maxStack: 999
+    tileDummy: 1
+    installOne: 1
+    ignoreBless: 1
+    tag:
+    - enc
+    idThing:
+    recycle:
+    - material
+    - 10
+    costSP: 5
+    gift: 0
+    deliver: 0
+    offer: 100
+    ticket: 20
+    sortVal: 706
+    flag: 0
+  - _index: 100
+    id: processor
+    uid: 85
+    name_JP: 加工設備
+    name: Processor
+    _parent: furniture
+    recipeCat: facility
+    slot: 0
+    skill: 0
+    maxStack: 999
+    tileDummy: 1
+    installOne: 1
+    ignoreBless: 1
+    tag:
+    - enc
+    idThing:
+    recycle:
+    - material
+    - 10
+    costSP: 5
+    gift: 0
+    deliver: 0
+    offer: 100
+    ticket: 20
+    sortVal: 707
+    flag: 0
+  - _index: 101
+    id: generator
+    uid: 86
+    name_JP: 発電機
+    name: Generator
+    _parent: furniture
+    recipeCat: facility
+    slot: 0
+    skill: 0
+    maxStack: 999
+    tileDummy: 1
+    installOne: 1
+    ignoreBless: 1
+    tag:
+    - enc
+    idThing:
+    recycle:
+    - material
+    - 10
+    costSP: 5
+    gift: 0
+    deliver: 0
+    offer: 100
+    ticket: 20
+    sortVal: 708
+    flag: 0
+  - _index: 102
+    id: mount
+    uid: 87
+    name_JP: マウント
+    name: Hanging
+    _parent: furniture
+    recipeCat: mount
+    slot: 0
+    skill: 0
+    maxStack: 999
+    tileDummy: 1
+    installOne: 1
+    ignoreBless: 1
+    tag:
+    - enc
+    idThing:
+    recycle:
+    - material
+    - 10
+    costSP: 3
+    gift: 0
+    deliver: 0
+    offer: 100
+    ticket: 1
+    sortVal: 709
+    flag: 0
+  - _index: 103
+    id: ext
+    uid: 88
+    name_JP: 屋外用品
+    name: Exterior
+    _parent: furniture
+    recipeCat: ext
+    slot: 0
+    skill: 0
+    maxStack: 999
+    tileDummy: 1
+    installOne: 1
+    ignoreBless: 1
+    tag:
+    - enc
+    idThing:
+    recycle:
+    - material
+    - 10
+    costSP: 4
+    gift: 0
+    deliver: 0
+    offer: 100
+    ticket: 1
+    sortVal: 710
+    flag: 0
+  - _index: 104
+    id: mech
+    uid: 89
+    name_JP: 機工
+    name: Mech
+    _parent: furniture
+    recipeCat: mech
+    slot: 0
+    skill: 0
+    maxStack: 999
+    tileDummy: 1
+    installOne: 1
+    ignoreBless: 1
+    tag:
+    - enc
+    idThing:
+    recycle:
+    - material
+    - 10
+    costSP: 4
+    gift: 0
+    deliver: 0
+    offer: 100
+    ticket: 1
+    sortVal: 711
+    flag: 0
+  - _index: 105
+    id: util
+    uid: 90
+    name_JP: 特殊
+    name: Utility
+    _parent: furniture
+    recipeCat: spot
+    slot: 0
+    skill: 0
+    maxStack: 999
+    tileDummy: 1
+    installOne: 1
+    ignoreBless: 1
+    tag:
+    - enc
+    idThing:
+    recycle:
+    - material
+    - 10
+    costSP: 4
+    gift: 0
+    deliver: 0
+    offer: 100
+    ticket: 1
+    sortVal: 712
+    flag: 0
+  - _index: 106
+    id: bed
+    uid: 91
+    name_JP: ベッド
+    name: Bed
+    _parent: furniture
+    recipeCat: furniture
+    slot: 0
+    skill: 0
+    maxStack: 999
+    tileDummy: 1
+    installOne: 1
+    ignoreBless: 1
+    tag:
+    - enc
+    idThing:
+    recycle:
+    - material
+    - 10
+    costSP: 4
+    gift: 0
+    deliver: 100
+    offer: 100
+    ticket: 1
+    sortVal: 713
+    flag: 0
+  - _index: 107
+    id: chair
+    uid: 92
+    name_JP: 椅子
+    name: Chair
+    _parent: furniture
+    recipeCat: furniture
+    slot: 0
+    skill: 0
+    maxStack: 999
+    tileDummy: 1
+    installOne: 1
+    ignoreBless: 1
+    tag:
+    - enc
+    idThing: chair
+    recycle:
+    - material
+    - 10
+    costSP: 3
+    gift: 0
+    deliver: 100
+    offer: 100
+    ticket: 1
+    sortVal: 714
+    flag: 0
+  - _index: 108
+    id: table
+    uid: 93
+    name_JP: 机
+    name: Table
+    _parent: furniture
+    recipeCat: furniture
+    slot: 0
+    skill: 0
+    maxStack: 999
+    tileDummy: 1
+    installOne: 1
+    ignoreBless: 1
+    tag:
+    - enc
+    idThing: table
+    recycle:
+    - material
+    - 10
+    costSP: 3
+    gift: 0
+    deliver: 100
+    offer: 100
+    ticket: 1
+    sortVal: 715
+    flag: 0
+  - _index: 109
+    id: door
+    uid: 94
+    name_JP: 扉
+    name: Door
+    _parent: furniture
+    recipeCat: door
+    slot: 0
+    skill: 0
+    maxStack: 999
+    tileDummy: 1
+    installOne: 1
+    ignoreBless: 1
+    tag:
+    - enc
+    idThing:
+    recycle:
+    - material
+    - 10
+    costSP: 2
+    gift: 0
+    deliver: 0
+    offer: 100
+    ticket: 1
+    sortVal: 716
+    flag: 0
+  - _index: 110
+    id: card
+    uid: 95
+    name_JP: カード
+    name: Card
+    _parent: furniture
+    recipeCat: ext
+    slot: 0
+    skill: 0
+    maxStack: 999
+    tileDummy: 0
+    installOne: 1
+    ignoreBless: 1
+    tag: []
+    idThing:
+    recycle:
+    - material
+    - 10
+    costSP: 4
+    gift: 0
+    deliver: 0
+    offer: 100
+    ticket: 1
+    sortVal: 717
+    flag: 0
+  - _index: 111
+    id: figure
+    uid: 96
+    name_JP: フィギア
+    name: Figure
+    _parent: furniture
+    recipeCat: ext
+    slot: 0
+    skill: 0
+    maxStack: 999
+    tileDummy: 0
+    installOne: 1
+    ignoreBless: 1
+    tag:
+    - enc
+    idThing:
+    recycle:
+    - material
+    - 10
+    costSP: 4
+    gift: 0
+    deliver: 0
+    offer: 100
+    ticket: 1
+    sortVal: 718
+    flag: 0
+  - _index: 112
+    id: item
+    uid: 97
+    name_JP: アイテム
+    name: Item
+    _parent:
+    recipeCat: goods
+    slot: 0
+    skill: 0
+    maxStack: 999
+    tileDummy: 0
+    installOne: 0
+    ignoreBless: 1
+    tag: []
+    idThing: bait
+    recycle:
+    - material
+    - 10
+    costSP: 3
+    gift: 0
+    deliver: 0
+    offer: 100
+    ticket: 1
+    sortVal: 1400
+    flag: 128
+  - _index: 113
+    id: _item
+    uid: 123
+    name_JP: アイテム
+    name: Item
+    _parent: item
+    recipeCat: goods
+    slot: 0
+    skill: 0
+    maxStack: 999
+    tileDummy: 0
+    installOne: 0
+    ignoreBless: 1
+    tag: []
+    idThing:
+    recycle:
+    - material
+    - 10
+    costSP: 3
+    gift: 0
+    deliver: 0
+    offer: 100
+    ticket: 1
+    sortVal: 1401
+    flag: 0
+  - _index: 114
+    id: rune
+    uid: 134
+    name_JP: ルーン
+    name: Rune
+    _parent: item
+    recipeCat: goods
+    slot: 0
+    skill: 0
+    maxStack: 999
+    tileDummy: 0
+    installOne: 0
+    ignoreBless: 1
+    tag:
+    - noEnc
+    idThing:
+    recycle:
+    - material
+    - 10
+    costSP: 4
+    gift: 0
+    deliver: 0
+    offer: 100
+    ticket: 1
+    sortVal: 1410
+    flag: 0
+  - _index: 115
+    id: mod
+    uid: 135
+    name_JP: 改造道具
+    name: Mod
+    _parent: item
+    recipeCat: goods
+    slot: 0
+    skill: 0
+    maxStack: 999
+    tileDummy: 0
+    installOne: 0
+    ignoreBless: 1
+    tag: []
+    idThing:
+    recycle:
+    - material
+    - 10
+    costSP: 4
+    gift: 0
+    deliver: 0
+    offer: 100
+    ticket: 1
+    sortVal: 1411
+    flag: 0
+  - _index: 116
+    id: bait
+    uid: 98
+    name_JP: 餌
+    name: Bait
+    _parent: item
+    recipeCat: goods
+    slot: 0
+    skill: 0
+    maxStack: 999
+    tileDummy: 0
+    installOne: 0
+    ignoreBless: 1
+    tag: []
+    idThing:
+    recycle:
+    - material
+    - 10
+    costSP: 1
+    gift: 0
+    deliver: 0
+    offer: 100
+    ticket: 1
+    sortVal: 1420
+    flag: 0
+  - _index: 117
+    id: book
+    uid: 99
+    name_JP: 本
+    name: Book
+    _parent:
+    recipeCat: goods
+    slot: 0
+    skill: 0
+    maxStack: 999
+    tileDummy: 0
+    installOne: 0
+    ignoreBless: 1
+    tag: []
+    idThing: book
+    recycle:
+    - knowledge
+    - 10
+    costSP: 3
+    gift: 100
+    deliver: 0
+    offer: 100
+    ticket: 1
+    sortVal: 720
+    flag: 64
+  - _index: 118
+    id: _book
+    uid: 124
+    name_JP: 本
+    name: Book
+    _parent: book
+    recipeCat: goods
+    slot: 0
+    skill: 0
+    maxStack: 999
+    tileDummy: 0
+    installOne: 0
+    ignoreBless: 1
+    tag: []
+    idThing:
+    recycle:
+    - knowledge
+    - 10
+    costSP: 3
+    gift: 0
+    deliver: 0
+    offer: 100
+    ticket: 1
+    sortVal: 721
+    flag: 0
+  - _index: 119
+    id: scroll
+    uid: 100
+    name_JP: 巻物
+    name: Scroll
+    _parent: book
+    recipeCat: goods
+    slot: 0
+    skill: 0
+    maxStack: 999
+    tileDummy: 0
+    installOne: 0
+    ignoreBless: 0
+    tag: []
+    idThing: scroll
+    recycle:
+    - knowledge
+    - 10
+    costSP: 3
+    gift: 0
+    deliver: 0
+    offer: 100
+    ticket: 1
+    sortVal: 722
+    flag: 0
+  - _index: 120
+    id: ancientbook
+    uid: 101
+    name_JP: 古の書
+    name: Ancient Book
+    _parent: book
+    recipeCat: goods
+    slot: 0
+    skill: 0
+    maxStack: 1
+    tileDummy: 0
+    installOne: 0
+    ignoreBless: 0
+    tag: []
+    idThing: book_ancient
+    recycle:
+    - knowledge
+    - 10
+    costSP: 3
+    gift: 0
+    deliver: 0
+    offer: 500
+    ticket: 1
+    sortVal: 723
+    flag: 0
+  - _index: 121
+    id: spellbook
+    uid: 102
+    name_JP: 魔法書
+    name: Spell Book
+    _parent: book
+    recipeCat: goods
+    slot: 0
+    skill: 0
+    maxStack: 1
+    tileDummy: 0
+    installOne: 0
+    ignoreBless: 0
+    tag: []
+    idThing: spellbook
+    recycle:
+    - knowledge
+    - 10
+    costSP: 3
+    gift: 0
+    deliver: 100
+    offer: 400
+    ticket: 1
+    sortVal: 724
+    flag: 0
+  - _index: 122
+    id: skillbook
+    uid: 103
+    name_JP: 技術書
+    name: Skill Book
+    _parent: book
+    recipeCat: goods
+    slot: 0
+    skill: 0
+    maxStack: 999
+    tileDummy: 0
+    installOne: 0
+    ignoreBless: 0
+    tag: []
+    idThing:
+    recycle:
+    - knowledge
+    - 10
+    costSP: 3
+    gift: 0
+    deliver: 0
+    offer: 1000
+    ticket: 1
+    sortVal: 725
+    flag: 0
+  - _index: 123
+    id: map
+    uid: 104
+    name_JP: 地図
+    name: Map
+    _parent: book
+    recipeCat: goods
+    slot: 0
+    skill: 0
+    maxStack: 1
+    tileDummy: 0
+    installOne: 0
+    ignoreBless: 0
+    tag: []
+    idThing: map
+    recycle:
+    - knowledge
+    - 10
+    costSP: 3
+    gift: 0
+    deliver: 0
+    offer: 400
+    ticket: 1
+    sortVal: 726
+    flag: 0
+  - _index: 124
+    id: other
+    uid: 105
+    name_JP: その他
+    name: Other
+    _parent:
+    recipeCat: goods
+    slot: 0
+    skill: 0
+    maxStack: 999
+    tileDummy: 0
+    installOne: 0
+    ignoreBless: 1
+    tag: []
+    idThing: junk
+    recycle:
+    - material
+    - 10
+    costSP: 3
+    gift: 0
+    deliver: 0
+    offer: 100
+    ticket: 1
+    sortVal: 1000
+    flag: 512
+  - _index: 125
+    id: junk
+    uid: 106
+    name_JP: ジャンク
+    name: Junk
+    _parent: other
+    recipeCat: junk
+    slot: 0
+    skill: 0
+    maxStack: 999
+    tileDummy: 0
+    installOne: 0
+    ignoreBless: 1
+    tag:
+    - dye
+    idThing:
+    recycle:
+    - material
+    - 10
+    costSP: 3
+    gift: 100
+    deliver: 100
+    offer: 100
+    ticket: 1
+    sortVal: 1300
+    flag: 0
+  - _index: 126
+    id: globe
+    uid: 107
+    name_JP: 地球儀
+    name: Globe
+    _parent: other
+    recipeCat: junk
+    slot: 0
+    skill: 0
+    maxStack: 999
+    tileDummy: 0
+    installOne: 0
+    ignoreBless: 1
+    tag:
+    - enc
+    idThing: 157
+    recycle:
+    - material
+    - 10
+    costSP: 3
+    gift: 100
+    deliver: 100
+    offer: 100
+    ticket: 1
+    sortVal: 1301
+    flag: 0
+  - _index: 127
+    id: pot
+    uid: 108
+    name_JP: 鍋
+    name: Pot
+    _parent: other
+    recipeCat: junk
+    slot: 0
+    skill: 0
+    maxStack: 999
+    tileDummy: 0
+    installOne: 0
+    ignoreBless: 1
+    tag: []
+    idThing: 150
+    recycle:
+    - material
+    - 10
+    costSP: 3
+    gift: 100
+    deliver: 100
+    offer: 100
+    ticket: 1
+    sortVal: 1302
+    flag: 0
+  - _index: 128
+    id: souvenir
+    uid: 109
+    name_JP: お土産
+    name: Souvenir
+    _parent: other
+    recipeCat: junk
+    slot: 0
+    skill: 0
+    maxStack: 999
+    tileDummy: 0
+    installOne: 0
+    ignoreBless: 1
+    tag: []
+    idThing: 815
+    recycle:
+    - material
+    - 10
+    costSP: 3
+    gift: 100
+    deliver: 100
+    offer: 100
+    ticket: 1
+    sortVal: 1303
+    flag: 0
+  - _index: 129
+    id: garbage
+    uid: 110
+    name_JP: ゴミ
+    name: Garbage
+    _parent: other
+    recipeCat: junk
+    slot: 0
+    skill: 0
+    maxStack: 999
+    tileDummy: 0
+    installOne: 0
+    ignoreBless: 1
+    tag:
+    - dye
+    idThing: trash2
+    recycle:
+    - material
+    - 10
+    costSP: 3
+    gift: 0
+    deliver: 100
+    offer: 100
+    ticket: 1
+    sortVal: 1304
+    flag: 0
+  - _index: 130
+    id: chara
+    uid: 111
+    name_JP: キャラ
+    name: Chara
+    _parent: other
+    recipeCat: other
+    slot: 0
+    skill: 0
+    maxStack: 999
+    tileDummy: 0
+    installOne: 0
+    ignoreBless: 1
+    tag: []
+    idThing:
+    recycle:
+    - material
+    - 10
+    costSP: 3
+    gift: 0
+    deliver: 0
+    offer: 100
+    ticket: 1
+    sortVal: 1305
+    flag: 0
+  - _index: 131
+    id: bill
+    uid: 112
+    name_JP: 請求書
+    name: Bill
+    _parent: other
+    recipeCat: goods
+    slot: 0
+    skill: 0
+    maxStack: 1
+    tileDummy: 0
+    installOne: 0
+    ignoreBless: 1
+    tag: []
+    idThing:
+    recycle:
+    - knowledge
+    - 10
+    costSP: 3
+    gift: 0
+    deliver: 0
+    offer: 100
+    ticket: 1
+    sortVal: 1306
+    flag: 0
+  - _index: 132
+    id: valuable
+    uid: 113
+    name_JP: 貴重品
+    name: Valuable
+    _parent: other
+    recipeCat: goods
+    slot: 0
+    skill: 0
+    maxStack: 999
+    tileDummy: 0
+    installOne: 0
+    ignoreBless: 1
+    tag: []
+    idThing:
+    recycle:
+    - material
+    - 10
+    costSP: 3
+    gift: 0
+    deliver: 0
+    offer: 100
+    ticket: 1
+    sortVal: 900
+    flag: 0
+  - _index: 133
+    id: ability
+    uid: 114
+    name_JP: アビリティー
+    name: Ability
+    _parent: other
+    recipeCat: goods
+    slot: 0
+    skill: 0
+    maxStack: 999
+    tileDummy: 0
+    installOne: 0
+    ignoreBless: 1
+    tag: []
+    idThing:
+    recycle:
+    - material
+    - 10
+    costSP: 3
+    gift: 0
+    deliver: 0
+    offer: 100
+    ticket: 1
+    sortVal: 1307
+    flag: 0
+  - _index: 134
+    id: trap
+    uid: 120
+    name_JP: 罠
+    name: Trap
+    _parent: other
+    recipeCat: mech
+    slot: 0
+    skill: 0
+    maxStack: 999
+    tileDummy: 1
+    installOne: 1
+    ignoreBless: 1
+    tag: []
+    idThing: trap
+    recycle:
+    - material
+    - 10
+    costSP: 4
+    gift: 0
+    deliver: 0
+    offer: 100
+    ticket: 1
+    sortVal: 1700
+    flag: 0
+  - _index: 135
+    id: tool
+    uid: 115
+    name_JP: ツール
+    name: Tool
+    _parent:
+    recipeCat: tool
+    slot: 0
+    skill: 0
+    maxStack: 999
+    tileDummy: 0
+    installOne: 0
+    ignoreBless: 0
+    tag: []
+    idThing: lute
+    recycle:
+    - material
+    - 10
+    costSP: 3
+    gift: 0
+    deliver: 0
+    offer: 100
+    ticket: 10
+    sortVal: 1400
+    flag: 1024
+  - _index: 136
+    id: _tool
+    uid: 125
+    name_JP: ツール
+    name: Tool
+    _parent: tool
+    recipeCat: tool
+    slot: 0
+    skill: 0
+    maxStack: 999
+    tileDummy: 0
+    installOne: 0
+    ignoreBless: 0
+    tag: []
+    idThing:
+    recycle:
+    - material
+    - 10
+    costSP: 3
+    gift: 0
+    deliver: 0
+    offer: 100
+    ticket: 10
+    sortVal: 1401
+    flag: 0
+  - _index: 137
+    id: instrument
+    uid: 116
+    name_JP: 楽器
+    name: Instrument
+    _parent: tool
+    recipeCat: tool
+    slot: 0
+    skill: 0
+    maxStack: 1
+    tileDummy: 0
+    installOne: 0
+    ignoreBless: 0
+    tag:
+    - enc
+    idThing: lute
+    recycle:
+    - material
+    - 10
+    costSP: 3
+    gift: 100
+    deliver: 100
+    offer: 500
+    ticket: 1
+    sortVal: 1402
+    flag: 0
+  - _index: 138
+    id: rod
+    uid: 117
+    name_JP: 魔法杖
+    name: Rod
+    _parent: tool
+    recipeCat: goods
+    slot: 0
+    skill: 0
+    maxStack: 1
+    tileDummy: 0
+    installOne: 0
+    ignoreBless: 0
+    tag: []
+    idThing:
+    recycle:
+    - material
+    - 10
+    costSP: 3
+    gift: 0
+    deliver: 0
+    offer: 300
+    ticket: 1
+    sortVal: 1403
+    flag: 0
+  - _index: 139
+    id: catalyst
+    uid: 118
+    name_JP: 触媒
+    name: Catalyst
+    _parent: tool
+    recipeCat: goods
+    slot: 0
+    skill: 0
+    maxStack: 1
+    tileDummy: 0
+    installOne: 0
+    ignoreBless: 0
+    tag: []
+    idThing:
+    recycle:
+    - material
+    - 10
+    costSP: 3
+    gift: 0
+    deliver: 0
+    offer: 300
+    ticket: 1
+    sortVal: 1404
+    flag: 0
+  - _index: 140
+    id: currency
+    uid: 119
+    name_JP: 通貨
+    name: Currency
+    _parent:
+    recipeCat: goods
+    slot: 0
+    skill: 0
+    maxStack: 999
+    tileDummy: 0
+    installOne: 0
+    ignoreBless: 1
+    tag: []
+    idThing: money
+    recycle:
+    - material
+    - 10
+    costSP: 3
+    gift: 0
+    deliver: 0
+    offer: 100
+    ticket: 1
+    sortVal: 1800
+    flag: 256

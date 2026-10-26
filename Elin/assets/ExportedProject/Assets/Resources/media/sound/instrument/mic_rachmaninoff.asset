@@ -1,0 +1,81 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -1929731715, guid: 1d758684e0027e4ae5167e6993b2901d, type: 3}
+  m_Name: mic_rachmaninoff
+  m_EditorClassIdentifier:
+  clip: {fileID: 8300000, guid: a419b64d3647acc488a8abb60ae77ccc, type: 3}
+  output: {fileID: 0}
+  loop: 0
+  allowMultiple: 1
+  skipIfPlaying: 0
+  important: 1
+  alwaysPlay: 1
+  fadeAtStart: 0
+  delay: 0
+  startAt: 0
+  fadeLength: 0
+  type: 0
+  volume: 0.5
+  spatial: 1
+  pitch: 1.25
+  randomPitch: 0
+  chance: 1
+  reverbMix: 1
+  minInterval: 0
+  variationPlayMethod: 0
+  noSameSound: 0
+  volumeAsMTP: 0
+  variations: []
+  extraData: {fileID: 0}
+  id: 0
+  night: 0
+  day: 0
+  _name: JV-300
+  song:
+    fadeIn: 1
+    fadeOut: 0.5
+    failPitch: 0.3
+    pitchDuration: 0.5
+    failDuration: 0.5
+    parts:
+    - start: 2.2
+      duration: 4.2
+    - start: 7.6
+      duration: 4.7
+    - start: 13.5
+      duration: 4.3
+    - start: 18.4
+      duration: 4.8
+    - start: 23.8
+      duration: 5
+    - start: 30.2
+      duration: 5.5
+    - start: 36.5
+      duration: 5.5
+    - start: 42.8
+      duration: 5
+    - start: 48.5
+      duration: 5
+    - start: 54.5
+      duration: 5
+    - start: 60.8
+      duration: 6.5
+    - start: 68
+      duration: 6
+    - start: 75
+      duration: 5.5
+    - start: 81.8
+      duration: 4.2
+    - start: 87
+      duration: 4.3
+    - start: 92
+      duration: 5

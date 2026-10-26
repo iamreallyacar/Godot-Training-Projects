@@ -1,0 +1,1387 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 777989145, guid: 7d6360ce7459a200d1e8f8d2aa23e968, type: 3}
+  m_Name: SourceCollectible
+  m_EditorClassIdentifier:
+  autoID: 0
+  isNew: 1
+  nameSheet: Collectible
+  nameBook: SourceCard.xlsx
+  rows:
+  - _index: 0
+    id: leaf
+    name_JP: 葉っぱ
+    name: Leaf
+    rarity: 1
+    prefab: leaf_super
+    num: 30
+    filter: junk
+    tag: []
+    sound:
+    detail_JP:
+    detail:
+  - _index: 0
+    id: fish
+    name_JP: 魚の死骸
+    name: Dead Fish
+    rarity: 1
+    prefab:
+    num: 0
+    filter: junk
+    tag:
+    - junk
+    sound: drop_bone
+    detail_JP:
+    detail:
+  - _index: 0
+    id: apple
+    name_JP: リンゴ
+    name: Apple
+    rarity: 1
+    prefab: coin
+    num: 0
+    filter: junk
+    tag:
+    - junk
+    sound: drop_ballLight
+    detail_JP:
+    detail:
+  - _index: 0
+    id: web
+    name_JP: 蜘蛛の巣
+    name: Web
+    rarity: 1
+    prefab: leaf
+    num: 0
+    filter: junk
+    tag:
+    - junk
+    sound:
+    detail_JP:
+    detail:
+  - _index: 0
+    id: bronze
+    name_JP: 銅貨
+    name: Bronze Coin
+    rarity: 1
+    prefab: coin
+    num: 20
+    filter: junk
+    tag:
+    - junk
+    sound: drop_coin
+    detail_JP:
+    detail:
+  - _index: 0
+    id: stone
+    name_JP: クズ石
+    name: Junk Stone
+    rarity: 1
+    prefab:
+    num: 30
+    filter: junk
+    tag:
+    - junk
+    sound: rock
+    detail_JP:
+    detail:
+  - _index: 0
+    id: bone
+    name_JP: 骨
+    name: Bone
+    rarity: 1
+    prefab:
+    num: 40
+    filter: junk
+    tag:
+    - junk
+    sound: drop_bone
+    detail_JP:
+    detail:
+  - _index: 0
+    id: wood
+    name_JP: 木の束
+    name: Wood Bundle
+    rarity: 1
+    prefab:
+    num: 0
+    filter: junk
+    tag:
+    - junk
+    sound: drop_wood
+    detail_JP:
+    detail:
+  - _index: 0
+    id: broom
+    name_JP: ほうき
+    name: Broom
+    rarity: 1
+    prefab:
+    num: 0
+    filter: junk
+    tag:
+    - junk
+    sound: drop_wood
+    detail_JP:
+    detail:
+  - _index: 0
+    id: bill2
+    name_JP: 請求書
+    name: Bill
+    rarity: 1
+    prefab: leaf_paper
+    num: 20
+    filter: junk
+    tag:
+    - junk
+    sound:
+    detail_JP:
+    detail:
+  - _index: 0
+    id: shit
+    name_JP: クソ
+    name: Shit
+    rarity: 1
+    prefab:
+    num: 0
+    filter: junk
+    tag:
+    - junk
+    sound: drop_ball
+    detail_JP:
+    detail:
+  - _index: 0
+    id: gero
+    name_JP: ゲロゲロ
+    name: Vomit
+    rarity: 1
+    prefab:
+    num: 0
+    filter: junk
+    tag:
+    - junk
+    sound: drop_ballLight
+    detail_JP:
+    detail:
+  - _index: 0
+    id: paper
+    name_JP: チラシ
+    name: Flyer
+    rarity: 1
+    prefab: leaf_paper
+    num: 0
+    filter: junk
+    tag:
+    - junk
+    sound:
+    detail_JP:
+    detail:
+  - _index: 0
+    id: rotten
+    name_JP: 腐った料理
+    name: Rotten Dish
+    rarity: 1
+    prefab:
+    num: 3
+    filter: junk
+    tag:
+    - junk
+    sound: drop_ballLight
+    detail_JP:
+    detail:
+  - _index: 0
+    id: suika
+    name_JP: スイカ
+    name: Watermelon
+    rarity: 1
+    prefab: coin
+    num: 2
+    filter: junk
+    tag: []
+    sound: drop_ball
+    detail_JP:
+    detail:
+  - _index: 0
+    id: chicken
+    name_JP: チキン
+    name: Chicken
+    rarity: 1
+    prefab: leaf
+    num: 2
+    filter: junk
+    tag:
+    - chara
+    sound: Animal/Chicken/chicken
+    detail_JP:
+    detail:
+  - _index: 0
+    id: float
+    name_JP: 浮き輪
+    name: Float
+    rarity: 1
+    prefab: coin
+    num: 0
+    filter: junk
+    tag: []
+    sound: drop_ball
+    detail_JP:
+    detail:
+  - _index: 0
+    id: stick
+    name_JP: 長棒
+    name: Long Stick
+    rarity: 1
+    prefab:
+    num: 0
+    filter: junk
+    tag: []
+    sound: drop_wood
+    detail_JP:
+    detail:
+  - _index: 0
+    id: ale
+    name_JP: クリムエール
+    name: Crimale
+    rarity: 1
+    prefab:
+    num: 0
+    filter: junk
+    tag: []
+    sound: drop_glass
+    detail_JP:
+    detail:
+  - _index: 0
+    id: eye
+    name_JP: 目
+    name: Eye
+    rarity: 1
+    prefab: ball
+    num: 2
+    filter: junk
+    tag:
+    - junk
+    sound: drop_ball
+    detail_JP:
+    detail:
+  - _index: 0
+    id: yeek
+    name_JP: イーク
+    name: Yeek
+    rarity: 1
+    prefab:
+    num: 0
+    filter: junk
+    tag:
+    - junk
+    - chara
+    sound:
+    detail_JP:
+    detail:
+  - _index: 0
+    id: laundry
+    name_JP: 洗濯物
+    name: Laundry
+    rarity: 1
+    prefab:
+    num: 0
+    filter: junk
+    tag:
+    - junk
+    sound: drop_wood
+    detail_JP:
+    detail:
+  - _index: 0
+    id: fluid
+    name_JP: 体液
+    name: Body Fluid
+    rarity: 1
+    prefab:
+    num: 0
+    filter: junk
+    tag:
+    - junk
+    sound: drop_glass
+    detail_JP:
+    detail:
+  - _index: 0
+    id: frog
+    name_JP: 飛び蛙
+    name: Flying Frog
+    rarity: 1
+    prefab: leaf_super
+    num: 0
+    filter: junk
+    tag:
+    - junk
+    sound:
+    detail_JP:
+    detail:
+  - _index: 0
+    id: bat
+    name_JP: コウモリ
+    name: Bat
+    rarity: 1
+    prefab: float
+    num: 0
+    filter: junk
+    tag:
+    - junk
+    sound:
+    detail_JP:
+    detail:
+  - _index: 0
+    id: ero
+    name_JP: エロ本
+    name: Erotic Magazine
+    rarity: 2
+    prefab: light
+    num: 4
+    filter:
+    tag: []
+    sound:
+    detail_JP:
+    detail:
+  - _index: 0
+    id: bill
+    name_JP: 黄金の請求書
+    name: Golden Bill
+    rarity: 2
+    prefab: leaf_paper
+    num: 25
+    filter: lux
+    tag: []
+    sound:
+    detail_JP:
+    detail:
+  - _index: 0
+    id: coin
+    name_JP: 金貨
+    name: Gold Coin
+    rarity: 2
+    prefab: coin
+    num: 150
+    filter: lux
+    tag: []
+    sound: drop_coin
+    detail_JP:
+    detail:
+  - _index: 0
+    id: crystal
+    name_JP: 大地の結晶
+    name: Earth Crystal
+    rarity: 2
+    prefab:
+    num: 0
+    filter: lux
+    tag: []
+    sound: drop_ring
+    detail_JP:
+    detail:
+  - _index: 0
+    id: emerald
+    name_JP: エメラルド
+    name: Emerald
+    rarity: 2
+    prefab:
+    num: 0
+    filter: lux
+    tag: []
+    sound: drop_ring
+    detail_JP:
+    detail:
+  - _index: 0
+    id: gold
+    name_JP: 黄金
+    name: Gold
+    rarity: 2
+    prefab:
+    num: 20
+    filter: lux
+    tag: []
+    sound: drop_vaseLight
+    detail_JP:
+    detail:
+  - _index: 0
+    id: ruby
+    name_JP: ルビナス
+    name: Rubinus
+    rarity: 2
+    prefab:
+    num: 0
+    filter: lux
+    tag: []
+    sound: drop_ring
+    detail_JP:
+    detail:
+  - _index: 0
+    id: bell
+    name_JP: ベル
+    name: Bell
+    rarity: 2
+    prefab:
+    num: 2
+    filter: junk
+    tag: []
+    sound: drop_vaseLight
+    detail_JP:
+    detail:
+  - _index: 0
+    id: cube
+    name_JP: 黄金のキューブ
+    name: Golden Cube
+    rarity: 2
+    prefab: float
+    num: 5
+    filter: lux
+    tag: []
+    sound: drop_vase
+    detail_JP:
+    detail:
+  - _index: 0
+    id: horse
+    name_JP: 黄金の馬
+    name: Golden Horse
+    rarity: 2
+    prefab:
+    num: 5
+    filter: lux
+    tag: []
+    sound: drop_vase
+    detail_JP:
+    detail:
+  - _index: 0
+    id: kinoko
+    name_JP: 黄金の混沌きのこ
+    name: Golden Chaos Mushroom
+    rarity: 2
+    prefab: ball_super
+    num: 5
+    filter: lux
+    tag: []
+    sound: drop_vaseLight
+    detail_JP:
+    detail:
+  - _index: 0
+    id: puti
+    name_JP: 黄金のプチ
+    name: Golden Putty
+    rarity: 2
+    prefab:
+    num: 0
+    filter: lux
+    tag: []
+    sound: drop_vaseLight
+    detail_JP:
+    detail:
+  - _index: 0
+    id: puti2
+    name_JP: 金メッキのプチ
+    name: Goldplate Putty
+    rarity: 6
+    prefab:
+    num: 0
+    filter: lux
+    tag:
+    - noSpawn
+    sound: drop_vaseLight
+    detail_JP:
+    detail:
+  - _index: 0
+    id: sis
+    name_JP: 黄金の妹
+    name: Golden Little Sister
+    rarity: 2
+    prefab:
+    num: 0
+    filter: lux
+    tag: []
+    sound: drop_sis
+    detail_JP:
+    detail:
+  - _index: 0
+    id: todo
+    name_JP: 黄金の大食いトド
+    name: Golden Todo
+    rarity: 2
+    prefab: ball_super
+    num: 3
+    filter: lux
+    tag: []
+    sound: drop_vase
+    detail_JP:
+    detail:
+  - _index: 0
+    id: mia
+    name_JP: ミーア
+    name: Mia
+    rarity: 2
+    prefab:
+    num: 1
+    filter:
+    tag:
+    - chara
+    - fem
+    sound:
+    detail_JP:
+    detail:
+  - _index: 0
+    id: mica
+    name_JP: ミカ
+    name: Mica
+    rarity: 2
+    prefab:
+    num: 5
+    filter: lux
+    tag: []
+    sound: drop_ring
+    detail_JP:
+    detail:
+  - _index: 0
+    id: bear
+    name_JP: クマのぬいぐるみ
+    name: Stuffed Bear
+    rarity: 2
+    prefab:
+    num: 3
+    filter: junk
+    tag:
+    - chara
+    sound: drop_ball
+    detail_JP:
+    detail:
+  - _index: 0
+    id: medal
+    name_JP: メダル
+    name: Medal
+    rarity: 2
+    prefab: coin
+    num: 0
+    filter: lux
+    tag:
+    - gold
+    sound: drop_coin
+    detail_JP:
+    detail:
+  - _index: 0
+    id: longsword
+    name_JP: ロングソード
+    name: Long Sword
+    rarity: 2
+    prefab:
+    num: 2
+    filter: junk
+    tag: []
+    sound: rock
+    detail_JP:
+    detail:
+  - _index: 0
+    id: bigsword
+    name_JP: 大剣
+    name: Giant Sword
+    rarity: 2
+    prefab:
+    num: 2
+    filter: junk
+    tag: []
+    sound: drop_heavy
+    detail_JP:
+    detail:
+  - _index: 0
+    id: map
+    name_JP: 地図
+    name: Map
+    rarity: 2
+    prefab: leaf_paper
+    num: 0
+    filter: junk
+    tag:
+    - junk
+    sound:
+    detail_JP:
+    detail:
+  - _index: 0
+    id: hat_feather
+    name_JP: 羽根付き帽子
+    name: Feather Hat
+    rarity: 2
+    prefab: leaf_super
+    num: 0
+    filter: junk
+    tag:
+    - junk
+    sound:
+    detail_JP:
+    detail:
+  - _index: 0
+    id: hat_magic
+    name_JP: ウィザードハット
+    name: Wizard Hat
+    rarity: 2
+    prefab: leaf
+    num: 0
+    filter: junk
+    tag:
+    - junk
+    sound:
+    detail_JP:
+    detail:
+  - _index: 0
+    id: scroll
+    name_JP: 巻物
+    name: Scroll
+    rarity: 2
+    prefab: light
+    num: 0
+    filter: junk
+    tag:
+    - junk
+    sound:
+    detail_JP:
+    detail:
+  - _index: 0
+    id: mine
+    name_JP: 地雷
+    name: Mine
+    rarity: 2
+    prefab: heavy
+    num: 2
+    filter: junk
+    tag:
+    - junk
+    sound: rock
+    detail_JP:
+    detail:
+  - _index: 0
+    id: ring
+    name_JP: パルミアプライド
+    name: Palmia Pride
+    rarity: 3
+    prefab:
+    num: 0
+    filter: lux
+    tag: []
+    sound: drop_ring
+    detail_JP:
+    detail:
+  - _index: 0
+    id: bow
+    name_JP: ウィンドボウ
+    name: Wind Bow
+    rarity: 3
+    prefab:
+    num: 3
+    filter: lux
+    tag: []
+    sound: drop_wood
+    detail_JP:
+    detail:
+  - _index: 0
+    id: dagger
+    name_JP: ラッキーダガー
+    name: Lucky Dagger
+    rarity: 3
+    prefab:
+    num: 0
+    filter: lux
+    tag: []
+    sound: drop_ring
+    detail_JP:
+    detail:
+  - _index: 0
+    id: dagger2
+    name_JP: エーテルダガー
+    name: Ether Dagger
+    rarity: 3
+    prefab:
+    num: 0
+    filter: lux
+    tag: []
+    sound: drop_ring
+    detail_JP:
+    detail:
+  - _index: 0
+    id: gwen
+    name_JP: グウェン
+    name: Gwen
+    rarity: 3
+    prefab:
+    num: 2
+    filter: lux
+    tag:
+    - chara
+    - fem
+    sound:
+    detail_JP:
+    detail:
+  - _index: 0
+    id: koku
+    name_JP: 黄金のヴェセル
+    name: Golden Vesel
+    rarity: 3
+    prefab:
+    num: 5
+    filter: lux
+    tag: []
+    sound: drop_vaseLight
+    detail_JP:
+    detail:
+  - _index: 0
+    id: renton
+    name_JP: レントン
+    name: Renton
+    rarity: 3
+    prefab:
+    num: 1
+    filter:
+    tag:
+    - chara
+    sound:
+    detail_JP:
+    detail:
+  - _index: 0
+    id: lar
+    name_JP: ラーネイレ
+    name: Larnneire
+    rarity: 3
+    prefab:
+    num: 1
+    filter: lux
+    tag:
+    - chara
+    - fem
+    sound:
+    detail_JP:
+    detail:
+  - _index: 0
+    id: lomi
+    name_JP: ロミアス
+    name: Lomias
+    rarity: 3
+    prefab:
+    num: 1
+    filter: lux
+    tag:
+    - chara
+    sound:
+    detail_JP:
+    detail:
+  - _index: 0
+    id: boe
+    name_JP: 黄金の防衛者
+    name: Golden Defender
+    rarity: 3
+    prefab: heavy
+    num: 4
+    filter: lux
+    tag: []
+    sound: drop_vase
+    detail_JP:
+    detail:
+  - _index: 0
+    id: pet_ehe
+    name_JP: 黒猫
+    name: Black Cat
+    rarity: 3
+    prefab:
+    num: 2
+    filter:
+    tag:
+    - chara
+    sound:
+    detail_JP:
+    detail:
+  - _index: 0
+    id: pet_itz
+    name_JP: 追放者
+    name: Exile
+    rarity: 3
+    prefab: leaf_super
+    num: 1
+    filter:
+    tag:
+    - chara
+    sound:
+    detail_JP:
+    detail:
+  - _index: 0
+    id: pet_kumi
+    name_JP: 妖精
+    name: Fairy
+    rarity: 3
+    prefab: leaf_paper
+    num: 2
+    filter:
+    tag:
+    - chara
+    sound:
+    detail_JP:
+    detail:
+  - _index: 0
+    id: pet_lulu
+    name_JP: 黒天使
+    name: Black Angel
+    rarity: 3
+    prefab: float
+    num: 1
+    filter: lux
+    tag:
+    - chara
+    - fem
+    sound:
+    detail_JP:
+    detail:
+  - _index: 0
+    id: pet_mani
+    name_JP: アンドロイド
+    name: Android
+    rarity: 3
+    prefab:
+    num: 2
+    filter:
+    tag:
+    - chara
+    sound: drop_vaseLight
+    detail_JP:
+    detail:
+  - _index: 0
+    id: pet_opa
+    name_JP: 黄金の騎士
+    name: Golden Knight
+    rarity: 3
+    prefab: heavy_super
+    num: 2
+    filter: lux
+    tag:
+    - chara
+    - fem
+    sound: drop_vase
+    detail_JP:
+    detail:
+  - _index: 0
+    id: violin
+    name_JP: 黄金のストラディバリウス
+    name: Golden Stradivarius
+    rarity: 3
+    prefab:
+    num: 4
+    filter: lux
+    tag: []
+    sound: drop_vaseLight
+    detail_JP:
+    detail:
+  - _index: 0
+    id: diamond
+    name_JP: ダイアモンド
+    name: Diamond
+    rarity: 3
+    prefab:
+    num: 0
+    filter: lux
+    tag: []
+    sound: drop_ring
+    detail_JP:
+    detail:
+  - _index: 0
+    id: magic
+    name_JP: 魔力の結晶
+    name: Magic Fragment
+    rarity: 3
+    prefab:
+    num: 2
+    filter:
+    tag: []
+    sound: drop_ring
+    detail_JP:
+    detail:
+  - _index: 0
+    id: flystone
+    name_JP: 浮遊石
+    name: Floating Stone
+    rarity: 3
+    prefab:
+    num: 2
+    filter: lux
+    tag: []
+    sound: drop_vaseLight
+    detail_JP:
+    detail:
+  - _index: 0
+    id: pumpkin
+    name_JP: 黄金のカボチャ
+    name: Golden Pumpkin
+    rarity: 3
+    prefab:
+    num: 2
+    filter: lux
+    tag: []
+    sound: drop_vase
+    detail_JP:
+    detail:
+  - _index: 0
+    id: mine_dog
+    name_JP: 地雷犬
+    name: Mine Dog
+    rarity: 3
+    prefab:
+    num: 1
+    filter:
+    tag: []
+    sound: rock
+    detail_JP:
+    detail:
+  - _index: 0
+    id: mine_rock
+    name_JP: 爆弾岩
+    name: Bomb Rock
+    rarity: 3
+    prefab: heavy
+    num: 2
+    filter: junk
+    tag:
+    - junk
+    sound: drop_heavy
+    detail_JP:
+    detail:
+  - _index: 0
+    id: dragon
+    name_JP: コルゴン
+    name: Korgon
+    rarity: 4
+    prefab: heavy_super
+    num: 1
+    filter: lux
+    tag:
+    - god
+    - chara
+    - unique
+    sound: drop_heavy
+    detail_JP:
+    detail:
+  - _index: 0
+    id: paint
+    name_JP: 肖像画
+    name: Portrait Painting
+    rarity: 4
+    prefab:
+    num: 2
+    filter: lux
+    tag: []
+    sound: drop_wood
+    detail_JP:
+    detail:
+  - _index: 0
+    id: paint2
+    name_JP: 風景画
+    name: Landscape Painting
+    rarity: 4
+    prefab:
+    num: 2
+    filter: lux
+    tag: []
+    sound: drop_wood
+    detail_JP:
+    detail:
+  - _index: 0
+    id: ehe
+    name_JP: エヘカトル
+    name: Ehekatl
+    rarity: 4
+    prefab: u_ehe
+    num: 1
+    filter: lux
+    tag:
+    - god
+    - pair
+    - chara
+    - unique
+    - fem
+    sound: drop_ball
+    detail_JP:
+    detail:
+  - _index: 0
+    id: itz
+    name_JP: イツパロトル
+    name: Itzpart
+    rarity: 4
+    prefab: u_itz
+    num: 1
+    filter: lux
+    tag:
+    - god
+    - chara
+    - unique
+    sound:
+    detail_JP:
+    detail:
+  - _index: 0
+    id: jure
+    name_JP: ジュア
+    name: Jure
+    rarity: 4
+    prefab: leaf_super
+    num: 1
+    filter: lux
+    tag:
+    - god
+    - chara
+    - unique
+    - fem
+    sound:
+    detail_JP:
+    detail:
+  - _index: 0
+    id: kumi
+    name_JP: クミロミ
+    name: Kumiromi
+    rarity: 4
+    prefab: u_kumi
+    num: 1
+    filter: lux
+    tag:
+    - god
+    - pair
+    - chara
+    - unique
+    sound:
+    detail_JP:
+    detail:
+  - _index: 0
+    id: lulu
+    name_JP: ルルウィ
+    name: Lulwy
+    rarity: 4
+    prefab: u_lulu
+    num: 1
+    filter: lux
+    tag:
+    - god
+    - pair
+    - chara
+    - unique
+    - fem
+    sound:
+    detail_JP:
+    detail:
+  - _index: 0
+    id: mani
+    name_JP: マニ
+    name: Mani
+    rarity: 4
+    prefab: u_mani
+    num: 1
+    filter: lux
+    tag:
+    - god
+    - chara
+    - unique
+    sound:
+    detail_JP:
+    detail:
+  - _index: 0
+    id: opa
+    name_JP: オパートス
+    name: Opatos
+    rarity: 4
+    prefab: u_opa
+    num: 1
+    filter: lux
+    tag:
+    - god
+    - chara
+    - unique
+    sound: drop_heavy
+    detail_JP:
+    detail:
+  - _index: 0
+    id: elin
+    name_JP: エリン
+    name: Elin
+    rarity: 4
+    prefab: u_elin
+    num: 1
+    filter: lux
+    tag:
+    - god
+    - chara
+    - unique
+    - fem
+    sound:
+    detail_JP:
+    detail:
+  - _index: 0
+    id: rasen
+    name_JP: 螺旋の王
+    name: Spiral King
+    rarity: 4
+    prefab: u_rasen
+    num: 1
+    filter: lux
+    tag:
+    - god
+    - chara
+    - unique
+    - fem
+    sound:
+    detail_JP:
+    detail:
+  - _index: 0
+    id: wynan
+    name_JP: 黄金のワイナン
+    name: Golden Wynan
+    rarity: 4
+    prefab: heavy_super
+    num: 1
+    filter: lux
+    tag: []
+    sound: drop_vase
+    detail_JP:
+    detail:
+  - _index: 0
+    id: vesda
+    name_JP: ヴェスダ
+    name: Vesda
+    rarity: 4
+    prefab: u_vesda
+    num: 1
+    filter: lux
+    tag:
+    - god
+    - chara
+    - unique
+    sound:
+    detail_JP:
+    detail:
+  - _index: 0
+    id: qulu
+    name_JP: クルイツゥア
+    name: Quruiza
+    rarity: 4
+    prefab: heavy_super
+    num: 1
+    filter: lux
+    tag:
+    - god
+    - chara
+    - unique
+    - fem
+    sound:
+    detail_JP:
+    detail:
+  - _index: 0
+    id: harp
+    name_JP: ハープ
+    name: Harp
+    rarity: 4
+    prefab:
+    num: 2
+    filter: lux
+    tag: []
+    sound: drop_harp
+    detail_JP:
+    detail:
+  - _index: 0
+    id: lightsabre
+    name_JP: ライトサーベル
+    name: Lightsabre
+    rarity: 4
+    prefab:
+    num: 2
+    filter: lux
+    tag: []
+    sound: rock
+    detail_JP:
+    detail:
+  - _index: 0
+    id: pantie
+    name_JP: パンティー
+    name: Pantie
+    rarity: 4
+    prefab: leaf_super
+    num: 2
+    filter: lux
+    tag:
+    - chara
+    sound:
+    detail_JP:
+    detail:
+  - _index: 0
+    id: bra
+    name_JP: ブラ
+    name: Bra
+    rarity: 4
+    prefab: light
+    num: 2
+    filter: lux
+    tag: []
+    sound:
+    detail_JP:
+    detail:
+  - _index: 0
+    id: tentacle
+    name_JP: 触手
+    name: Tentacle
+    rarity: 3
+    prefab: u_tentacle
+    num: 1
+    filter:
+    tag:
+    - fem
+    sound: drop_ball
+    detail_JP:
+    detail:
+  - _index: 0
+    id: tentacle2
+    name_JP: 太い触手
+    name: Big Tentacle
+    rarity: 4
+    prefab: u_tentacle2
+    num: 1
+    filter:
+    tag:
+    - god
+    - chara
+    - fem
+    sound: drop_ball
+    detail_JP:
+    detail:
+  - _index: 0
+    id: tentacle3
+    name_JP: 巨大な触手
+    name: Huge Tentacle
+    rarity: 5
+    prefab: u_tentacle3
+    num: 1
+    filter:
+    tag:
+    - god
+    - chara
+    - fem
+    sound: drop_ball
+    detail_JP:
+    detail:
+  - _index: 0
+    id: boss
+    name_JP: ラスボス
+    name: Last Boss
+    rarity: 5
+    prefab: heavy_super
+    num: 1
+    filter: lux
+    tag:
+    - god
+    - chara
+    - unique
+    sound:
+    detail_JP:
+    detail:
+  - _index: 0
+    id: odina
+    name_JP: オディナ
+    name: Odina
+    rarity: 5
+    prefab: heavy
+    num: 1
+    filter: lux
+    tag:
+    - god
+    - chara
+    - unique
+    - fem
+    sound:
+    detail_JP:
+    detail:
+  - _index: 0
+    id: lulu2
+    name_JP: ルルウィ
+    name: Lulwy
+    rarity: 6
+    prefab: u_lulu
+    num: 1
+    filter: lux
+    tag:
+    - god
+    - pair
+    - chara
+    - unique
+    - fem
+    - noSpawn
+    sound:
+    detail_JP:
+    detail:
+  - _index: 0
+    id: opa2
+    name_JP: オパートス
+    name: Opatos
+    rarity: 6
+    prefab: u_opa
+    num: 1
+    filter: lux
+    tag:
+    - god
+    - chara
+    - unique
+    - noSpawn
+    sound: drop_heavy
+    detail_JP:
+    detail:
+  - _index: 0
+    id: tentacle4
+    name_JP: 乱れた触手
+    name: Mad Tentacle
+    rarity: 6
+    prefab: u_tentacle4
+    num: 1
+    filter:
+    tag:
+    - god
+    - chara
+    - fem
+    - noSpawn
+    sound: drop_ball
+    detail_JP:
+    detail:
+  - _index: 0
+    id: kinoko2
+    name_JP: 混沌きのこ
+    name: Chaos Mushroom
+    rarity: 2
+    prefab: ball_super
+    num: 5
+    filter: junk
+    tag: []
+    sound: drop_bounce
+    detail_JP:
+    detail:
+  - _index: 0
+    id: todo2
+    name_JP: 大食いトド
+    name: Todo
+    rarity: 2
+    prefab: ball_super
+    num: 3
+    filter: junk
+    tag: []
+    sound: drop_bounceHeavy
+    detail_JP:
+    detail:
+  - _index: 0
+    id: chicken2
+    name_JP: もっふりチキン
+    name: Mofu Chicken
+    rarity: 2
+    prefab: ball_super2
+    num: 3
+    filter: junk
+    tag: []
+    sound: drop_chicken
+    detail_JP:
+    detail:

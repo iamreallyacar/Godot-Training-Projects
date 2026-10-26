@@ -1,0 +1,120 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 1827082345, guid: 7d6360ce7459a200d1e8f8d2aa23e968, type: 3}
+  m_Name: Quake
+  m_EditorClassIdentifier:
+  frames: 30
+  count: 1
+  interval: 0.01
+  mtp: 0.1
+  randomMtp: 0
+  randomDelay: 0.1
+  loop: 0
+  generate: 1
+  directional: 0
+  realtimeGenerate: 1
+  randomFlipX: 0
+  offset: {x: 0, y: 0, z: 0}
+  vectors:
+  - {x: 0, y: 9.608113E-05, z: 0}
+  - {x: 0, y: 0.017815752, z: 0}
+  - {x: 0, y: 0.05630715, z: 0}
+  - {x: 0, y: 0.10737037, z: 0}
+  - {x: 0, y: 0.16280548, z: 0}
+  - {x: 0, y: 0.2144126, z: 0}
+  - {x: 0, y: 0.25399175, z: 0}
+  - {x: 0, y: 0.27334315, z: 0}
+  - {x: 0, y: 0.26841927, z: 0}
+  - {x: 0, y: 0.24679576, z: 0}
+  - {x: 0, y: 0.21330409, z: 0}
+  - {x: 0, y: 0.17256884, z: 0}
+  - {x: 0, y: 0.12921463, z: 0}
+  - {x: 0, y: 0.08786608, z: 0}
+  - {x: 0, y: 0.053147744, z: 0}
+  - {x: 0, y: 0.029684259, z: 0}
+  - {x: 0, y: 0.02214732, z: 0}
+  - {x: 0, y: 0.038773496, z: 0}
+  - {x: 0, y: 0.07591718, z: 0}
+  - {x: 0, y: 0.1231996, z: 0}
+  - {x: 0, y: 0.17024231, z: 0}
+  - {x: 0, y: 0.20666651, z: 0}
+  - {x: 0, y: 0.22235613, z: 0}
+  - {x: 0, y: 0.21970616, z: 0}
+  - {x: 0, y: 0.20572563, z: 0}
+  - {x: 0, y: 0.18427418, z: 0}
+  - {x: 0, y: 0.1592114, z: 0}
+  - {x: 0, y: 0.13439701, z: 0}
+  - {x: 0, y: 0.11369058, z: 0}
+  - {x: 0, y: 0.10095184, z: 0}
+  curveX:
+    serializedVersion: 2
+    m_Curve: []
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  curveY:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: -0.0006242478
+      value: 0.00015014806
+      inSlope: 1.2169518
+      outSlope: 1.2169518
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 0.24042979
+      value: 2.7407036
+      inSlope: 0.07987138
+      outSlope: 0.07987138
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 0.5302918
+      value: 0.22011915
+      inSlope: 0.01366699
+      outSlope: 0.01366699
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 0.7269641
+      value: 2.2125235
+      inSlope: 2.1824486
+      outSlope: 2.1824486
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 1.000403
+      inSlope: 1.8866086
+      outSlope: 1.8866086
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  curveZ:
+    serializedVersion: 2
+    m_Curve: []
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4

@@ -1,0 +1,31 @@
+fileFormatVersion: 2
+guid: ce7a6d2b97022ad4da2da9f44b2a6c5c
+timeCreated: 1792238514
+licenseType: Free
+TrueTypeFontImporter:
+  serializedVersion: 4
+  externalObjects: {}
+  fontSize: 16
+  forceTextureCase: -2
+  characterSpacing: 0
+  characterPadding: 1
+  includeFontData: 1
+  fontNames:
+  - Nchifont+
+  - uzura_font
+  - BokutachinoGothic2Bold
+  - Arial
+  - arial
+  fallbackFontReferences:
+  - {fileID: 12800000, guid: 786dc36630ae999488e446063e650acf, type: 3}
+  - {fileID: 12800000, guid: c9ac23ae57b5c184a9f808f9dc0df227, type: 3}
+  customCharacters:
+  fontRenderingMode: 0
+  output:
+    hasEmptyFontData: 0
+  ascentCalculationMode: 1
+  useLegacyBoundsCalculation: 0
+  shouldRoundAdvanceValue: 1
+  userData:
+  assetBundleName:
+  assetBundleVariant:

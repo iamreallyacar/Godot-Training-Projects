@@ -1,0 +1,163 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 41469413, guid: 7d6360ce7459a200d1e8f8d2aa23e968, type: 3}
+  m_Name: SourceHomeResource
+  m_EditorClassIdentifier:
+  autoID: 0
+  isNew: 1
+  nameSheet: HomeResource
+  nameBook: SourceGame.xlsx
+  rows:
+  - _index: 0
+    id: food
+    name_JP: 燈火
+    name: Hearth
+    expMod: 0
+    maxLv: 0
+    reward: []
+    detail_JP: 物資を貯蔵する場所
+    detail:
+  - _index: 1
+    id: money
+    name_JP: 金塊
+    name: Gold
+    expMod: 0
+    maxLv: 0
+    reward: []
+    detail_JP: 住人が生活する空間
+    detail:
+  - _index: 2
+    id: knowledge
+    name_JP: 知識
+    name: Knowledge
+    expMod: 0
+    maxLv: 0
+    reward: []
+    detail_JP: (未実装)
+    detail:
+  - _index: 3
+    id: culture
+    name_JP: 文化
+    name: Culture
+    expMod: 0
+    maxLv: 0
+    reward: []
+    detail_JP: (未実装)
+    detail:
+  - _index: 4
+    id: faith
+    name_JP: 信仰
+    name: Faith
+    expMod: 0
+    maxLv: 0
+    reward: []
+    detail_JP: 作物を育て収穫する場所
+    detail:
+  - _index: 5
+    id: fun
+    name_JP: 娯楽
+    name: Entertainment
+    expMod: 0
+    maxLv: 0
+    reward: []
+    detail_JP: (未実装)
+    detail:
+  - _index: 6
+    id: medicine
+    name_JP: 医療
+    name: Medicine
+    expMod: 0
+    maxLv: 0
+    reward: []
+    detail_JP: (未実装)
+    detail:
+  - _index: 7
+    id: industry
+    name_JP: 工業
+    name: Industry
+    expMod: 0
+    maxLv: 0
+    reward: []
+    detail_JP:
+    detail:
+  - _index: 8
+    id: safety
+    name_JP: 治安
+    name: Safety
+    expMod: 0
+    maxLv: 0
+    reward: []
+    detail_JP:
+    detail:
+  - _index: 9
+    id: karma
+    name_JP: カルマ
+    name: Karma
+    expMod: 0
+    maxLv: 0
+    reward: []
+    detail_JP:
+    detail:
+  - _index: 10
+    id: reknown
+    name_JP: 知名度
+    name: Reknown
+    expMod: 0
+    maxLv: 0
+    reward: []
+    detail_JP:
+    detail:
+  - _index: 11
+    id: nature
+    name_JP: 自然
+    name: Nature
+    expMod: 0
+    maxLv: 0
+    reward: []
+    detail_JP:
+    detail:
+  - _index: 12
+    id: education
+    name_JP: 教育
+    name: Education
+    expMod: 0
+    maxLv: 0
+    reward: []
+    detail_JP:
+    detail:
+  - _index: 13
+    id: influence
+    name_JP: 影響力
+    name: Influence
+    expMod: 0
+    maxLv: 0
+    reward: []
+    detail_JP:
+    detail:
+  - _index: 14
+    id: material
+    name_JP: 原料
+    name: Material
+    expMod: 0
+    maxLv: 0
+    reward: []
+    detail_JP:
+    detail:
+  - _index: 15
+    id: worth
+    name_JP: 価値
+    name: Worth
+    expMod: 0
+    maxLv: 0
+    reward: []
+    detail_JP:
+    detail:

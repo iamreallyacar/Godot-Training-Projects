@@ -1,0 +1,47 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -928094852, guid: a44db2ae373946ded69dbd888c0e23a4, type: 3}
+  m_Name: noise stratum
+  m_EditorClassIdentifier:
+  preview:
+    type: 1
+    textureSize: 128
+    vertical: 0
+  noiseType: 9
+  power: -52.042965
+  scale: 0.11999771
+  frequency: 0.9129676
+  min: 0
+  max: 5
+  mod: 4.1345787
+  useInt: 1
+  offset: {x: 0, y: 0.31125712, z: 2.029816}
+  previewSeed: 1
+  fractalType: 2
+  octaves: 3
+  lacunarity: 0
+  gain: 0.5
+  cellularDistanceFunction: 0
+  cellularReturnType: 0
+  cellularNoiseLookupType: 4
+  cellularNoiseLookupFrequency: 0.2
+  cellularDistanceIndex0: 0
+  cellularDistanceIndex1: 1
+  cellularJitter: 0.45
+  perturbType: 1
+  perturbAmp: 1
+  perturbFrequency: 0.5
+  perturbNormaliseLength: 1
+  perturbOctaves: 3
+  perturbLacunarity: 2
+  perturbGain: 0.5
+  filter: {fileID: 0}

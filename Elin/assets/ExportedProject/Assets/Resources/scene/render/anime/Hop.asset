@@ -1,0 +1,84 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 1827082345, guid: 7d6360ce7459a200d1e8f8d2aa23e968, type: 3}
+  m_Name: Hop
+  m_EditorClassIdentifier:
+  frames: 12
+  count: 1
+  interval: 0.02
+  mtp: 0.1
+  randomMtp: 0
+  randomDelay: 0
+  loop: 0
+  generate: 0
+  directional: 0
+  realtimeGenerate: 0
+  randomFlipX: 0
+  offset: {x: 0, y: 0, z: 0}
+  vectors:
+  - {x: 0, y: 9.1042755E-05, z: 0}
+  - {x: 0, y: 0.011149029, z: 0}
+  - {x: 0, y: 0.023344627, z: 0}
+  - {x: 0, y: 0.035682127, z: 0}
+  - {x: 0, y: 0.047165826, z: 0}
+  - {x: 0, y: 0.056800008, z: 0}
+  - {x: 0, y: 0.06358897, z: 0}
+  - {x: 0, y: 0.06653698, z: 0}
+  - {x: 0, y: 0.06412282, z: 0}
+  - {x: 0, y: 0.055018395, z: 0}
+  - {x: 0, y: 0.040420257, z: 0}
+  - {x: 0, y: 0.021642683, z: 0}
+  curveX:
+    serializedVersion: 2
+    m_Curve: []
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  curveY:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: -0.0006242478
+      value: 0.00015014806
+      inSlope: 1.2169518
+      outSlope: 1.2169518
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 0.6073197
+      value: 0.665329
+      inSlope: -0.08853172
+      outSlope: -0.08853172
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.4797445
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: -2.716459
+      outSlope: -2.716459
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.0955571
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  curveZ:
+    serializedVersion: 2
+    m_Curve: []
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4

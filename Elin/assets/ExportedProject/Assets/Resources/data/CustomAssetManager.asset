@@ -1,0 +1,367 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 398212021, guid: 3ddbb79b692cadbb91ed61c6decb0d1c, type: 3}
+  m_Name: CustomAssetManager
+  m_EditorClassIdentifier:
+  pathEditor: Assets/Plugins/BaseCore/Editor/
+  exportPath: Assets/Resources/Data/
+  assembly: Plugins.BaseCore
+  pathRawImport:
+  - Resources/Media/Drama
+  - Resources/Data/Raw
+  books:
+  - name: Lang
+    exportPath: Assets/Plugins/BaseCore/DB/
+    _prefix: Lang
+    sheets:
+    - name: General
+      _baseClass: SourceLang
+      _rowClass: LangRow
+      _templateFile:
+      intID: 0
+      autoID: 0
+      template: 0
+    - name: List
+      _baseClass:
+      _rowClass:
+      _templateFile:
+      intID: 0
+      autoID: 0
+      template: 0
+    - name: Game
+      _baseClass: SourceLang
+      _rowClass: LangRow
+      _templateFile:
+      intID: 0
+      autoID: 0
+      template: 0
+    - name: Word
+      _baseClass:
+      _rowClass:
+      _templateFile:
+      intID: 1
+      autoID: 0
+      template: 0
+    - name: Talk
+      _baseClass:
+      _rowClass:
+      _templateFile:
+      intID: 0
+      autoID: 0
+      template: 0
+    - name: Note
+      _baseClass:
+      _rowClass:
+      _templateFile:
+      intID: 0
+      autoID: 0
+      template: 0
+  - name: SourceBlock
+    exportPath:
+    _prefix:
+    sheets:
+    - name: Block
+      _baseClass:
+      _rowClass: TileRow
+      _templateFile:
+      intID: 1
+      autoID: 0
+      template: 0
+    - name: Floor
+      _baseClass:
+      _rowClass: TileRow
+      _templateFile:
+      intID: 1
+      autoID: 0
+      template: 0
+    - name: Obj
+      _baseClass:
+      _rowClass: TileRow
+      _templateFile:
+      intID: 1
+      autoID: 0
+      template: 0
+    - name: Material
+      _baseClass:
+      _rowClass:
+      _templateFile:
+      intID: 1
+      autoID: 0
+      template: 0
+    - name: GlobalTile
+      _baseClass:
+      _rowClass:
+      _templateFile:
+      intID: 1
+      autoID: 0
+      template: 0
+    - name: CellEffect
+      _baseClass:
+      _rowClass: TileRow
+      _templateFile:
+      intID: 1
+      autoID: 0
+      template: 0
+    - name: Deco
+      _baseClass:
+      _rowClass: TileRow
+      _templateFile:
+      intID: 1
+      autoID: 0
+      template: 0
+  - name: SourceGame
+    exportPath:
+    _prefix:
+    sheets:
+    - name: Element
+      _baseClass:
+      _rowClass:
+      _templateFile:
+      intID: 1
+      autoID: 0
+      template: 0
+    - name: Calc
+      _baseClass:
+      _rowClass:
+      _templateFile:
+      intID: 0
+      autoID: 0
+      template: 0
+    - name: Check
+      _baseClass:
+      _rowClass:
+      _templateFile:
+      intID: 0
+      autoID: 0
+      template: 0
+    - name: Stat
+      _baseClass:
+      _rowClass:
+      _templateFile:
+      intID: 1
+      autoID: 0
+      template: 0
+    - name: Faction
+      _baseClass:
+      _rowClass:
+      _templateFile:
+      intID: 0
+      autoID: 0
+      template: 0
+    - name: Religion
+      _baseClass:
+      _rowClass:
+      _templateFile:
+      intID: 0
+      autoID: 0
+      template: 0
+    - name: Zone
+      _baseClass:
+      _rowClass:
+      _templateFile:
+      intID: 0
+      autoID: 0
+      template: 0
+    - name: ZoneAffix
+      _baseClass:
+      _rowClass:
+      _templateFile:
+      intID: 1
+      autoID: 0
+      template: 0
+    - name: Area
+      _baseClass:
+      _rowClass:
+      _templateFile:
+      intID: 0
+      autoID: 0
+      template: 0
+    - name: Spot
+      _baseClass:
+      _rowClass:
+      _templateFile:
+      intID: 0
+      autoID: 0
+      template: 0
+    - name: Quest
+      _baseClass:
+      _rowClass:
+      _templateFile:
+      intID: 0
+      autoID: 0
+      template: 0
+    - name: Interaction
+      _baseClass:
+      _rowClass:
+      _templateFile:
+      intID: 0
+      autoID: 0
+      template: 0
+    - name: HomeResource
+      _baseClass:
+      _rowClass:
+      _templateFile:
+      intID: 0
+      autoID: 0
+      template: 0
+    - name: Research
+      _baseClass:
+      _rowClass:
+      _templateFile:
+      intID: 0
+      autoID: 0
+      template: 0
+    - name: Policy
+      _baseClass:
+      _rowClass:
+      _templateFile:
+      intID: 0
+      autoID: 0
+      template: 0
+    - name: Person
+      _baseClass:
+      _rowClass:
+      _templateFile:
+      intID: 0
+      autoID: 0
+      template: 0
+  - name: SourceCard
+    exportPath:
+    _prefix:
+    sheets:
+    - name: Thing
+      _baseClass:
+      _rowClass: CardRow
+      _templateFile:
+      intID: 0
+      autoID: 0
+      template: 0
+    - name: SpawnList
+      _baseClass:
+      _rowClass:
+      _templateFile:
+      intID: 0
+      autoID: 0
+      template: 0
+    - name: Category
+      _baseClass:
+      _rowClass:
+      _templateFile:
+      intID: 0
+      autoID: 0
+      template: 0
+    - name: Person
+      _baseClass:
+      _rowClass:
+      _templateFile:
+      intID: 0
+      autoID: 0
+      template: 0
+    - name: Collectible
+      _baseClass:
+      _rowClass:
+      _templateFile:
+      intID: 0
+      autoID: 0
+      template: 0
+    - name: ThingV
+      _baseClass:
+      _rowClass: SourceThing.Row
+      _templateFile:
+      intID: 0
+      autoID: 0
+      template: 0
+    - name: Recipe
+      _baseClass:
+      _rowClass:
+      _templateFile:
+      intID: 1
+      autoID: 0
+      template: 0
+    - name: Food
+      _baseClass: SourceThingV
+      _rowClass: SourceThingV.Row
+      _templateFile:
+      intID: 0
+      autoID: 0
+      template: 1
+    - name: KeyItem
+      _baseClass:
+      _rowClass:
+      _templateFile:
+      intID: 1
+      autoID: 0
+      template: 0
+  - name: SourceChara
+    exportPath:
+    _prefix:
+    sheets:
+    - name: Chara
+      _baseClass:
+      _rowClass: CardRow
+      _templateFile:
+      intID: 0
+      autoID: 0
+      template: 0
+    - name: Race
+      _baseClass:
+      _rowClass:
+      _templateFile:
+      intID: 0
+      autoID: 0
+      template: 0
+    - name: Job
+      _baseClass:
+      _rowClass:
+      _templateFile:
+      intID: 0
+      autoID: 0
+      template: 0
+    - name: Hobby
+      _baseClass:
+      _rowClass:
+      _templateFile:
+      intID: 1
+      autoID: 0
+      template: 0
+    - name: CharaV
+      _baseClass:
+      _rowClass: VariationRow
+      _templateFile:
+      intID: 0
+      autoID: 0
+      template: 0
+    - name: CharaText
+      _baseClass:
+      _rowClass:
+      _templateFile:
+      intID: 0
+      autoID: 0
+      template: 0
+    - name: Tactics
+      _baseClass:
+      _rowClass:
+      _templateFile:
+      intID: 0
+      autoID: 0
+      template: 0
+  - name: SourceBacker
+    exportPath:
+    _prefix:
+    sheets:
+    - name: Backer
+      _baseClass:
+      _rowClass:
+      _templateFile:
+      intID: 1
+      autoID: 0
+      template: 0

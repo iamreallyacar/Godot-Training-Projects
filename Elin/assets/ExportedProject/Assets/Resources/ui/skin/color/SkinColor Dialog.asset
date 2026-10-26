@@ -1,0 +1,181 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 619357212, guid: 9c39b9ab0af0ea590a17c4c3e9ec03f3, type: 3}
+  m_Name: SkinColor Dialog
+  m_EditorClassIdentifier:
+  highlight: {r: 0.9485294, g: 0.9054319, b: 0.8508867, a: 1}
+  textDefault: {r: 0.3773585, g: 0.3272576, b: 0.3008188, a: 1}
+  textTopic: {r: 0.48235294, g: 0.32377025, b: 0.22352943, a: 1}
+  textTopic2: {r: 0, g: 0, b: 0, a: 0}
+  textHeader: {r: 0.38679248, g: 0.28340456, b: 0.23171058, a: 1}
+  textHeaderDark: {r: 0, g: 0, b: 0, a: 0}
+  textHeaderMenu: {r: 0, g: 0, b: 0, a: 0}
+  textPassive: {r: 0.4433962, g: 0.43419364, b: 0.4203898, a: 1}
+  textTopMenu: {r: 0.9490197, g: 0.9058824, b: 0.85098046, a: 1}
+  textChat: {r: 0.9490197, g: 0.9058824, b: 0.85098046, a: 1}
+  textGood: {r: 0.6226415, g: 0.8301887, b: 0.7065869, a: 1}
+  textGreat: {r: 0, g: 0, b: 0, a: 0}
+  textUtil: {r: 0, g: 0, b: 0, a: 0}
+  textBad: {r: 1, g: 0.3820755, b: 0.40041447, a: 1}
+  textWarning: {r: 0.9490197, g: 0.9058824, b: 0.85098046, a: 1}
+  textFlavor: {r: 0, g: 0, b: 0, a: 0}
+  textItemName: {r: 0, g: 0, b: 0, a: 0}
+  textInteraction: {r: 0, g: 0, b: 0, a: 0}
+  textTitle: {r: 0.3584906, g: 0.26551116, b: 0.25533998, a: 1}
+  textNews: {r: 0, g: 0, b: 0, a: 0}
+  textTag: {r: 0, g: 0, b: 0, a: 0}
+  textCharge: {r: 0, g: 0, b: 0, a: 0}
+  textGray: {r: 0, g: 0, b: 0, a: 0}
+  textMyth: {r: 0, g: 0, b: 0, a: 0}
+  textFoodQuality: {r: 0, g: 0, b: 0, a: 0}
+  textFoodMisc: {r: 0, g: 0, b: 0, a: 0}
+  textMsgDefault: {r: 0.8862745, g: 0.8092929, b: 0.7647059, a: 1}
+  textQuestObjective: {r: 0, g: 0, b: 0, a: 0}
+  textBlue: {r: 0, g: 0, b: 0, a: 0}
+  textEther: {r: 0, g: 0, b: 0, a: 0}
+  buttonGeneral: {r: 0.3450961, g: 0.36187905, b: 0.4433962, a: 1}
+  buttonSelectable: {r: 0, g: 0, b: 0, a: 0}
+  buttonBig: {r: 0, g: 0, b: 0, a: 0}
+  buttonBottom: {r: 0, g: 0, b: 0, a: 0}
+  buttonGrid: {r: 0, g: 0, b: 0, a: 0}
+  buttonGrid2: {r: 0, g: 0, b: 0, a: 0}
+  buttonGrid3: {r: 0, g: 0, b: 0, a: 0}
+  buttonSide: {r: 0, g: 0, b: 0, a: 0}
+  dropdown: {r: 0, g: 0, b: 0, a: 0}
+  tab: {r: 0, g: 0, b: 0, a: 0}
+  colorLine: {r: 0, g: 0, b: 0, a: 0}
+  textUnidentified: {r: 0, g: 0, b: 0, a: 0}
+  textIdentified: {r: 0, g: 0, b: 0, a: 0}
+  textBlessed: {r: 0, g: 0, b: 0, a: 0}
+  textCursed: {r: 0, g: 0, b: 0, a: 0}
+  textDoomed: {r: 0, g: 0, b: 0, a: 0}
+  gradientHP:
+    serializedVersion: 2
+    key0: {r: 1, g: 1, b: 1, a: 1}
+    key1: {r: 1, g: 1, b: 1, a: 1}
+    key2: {r: 0, g: 0, b: 0, a: 0}
+    key3: {r: 0, g: 0, b: 0, a: 0}
+    key4: {r: 0, g: 0, b: 0, a: 0}
+    key5: {r: 0, g: 0, b: 0, a: 0}
+    key6: {r: 0, g: 0, b: 0, a: 0}
+    key7: {r: 0, g: 0, b: 0, a: 0}
+    ctime0: 0
+    ctime1: 65535
+    ctime2: 0
+    ctime3: 0
+    ctime4: 0
+    ctime5: 0
+    ctime6: 0
+    ctime7: 0
+    atime0: 0
+    atime1: 65535
+    atime2: 0
+    atime3: 0
+    atime4: 0
+    atime5: 0
+    atime6: 0
+    atime7: 0
+    m_Mode: 0
+    m_NumColorKeys: 2
+    m_NumAlphaKeys: 2
+  gradientMP:
+    serializedVersion: 2
+    key0: {r: 1, g: 1, b: 1, a: 1}
+    key1: {r: 1, g: 1, b: 1, a: 1}
+    key2: {r: 0, g: 0, b: 0, a: 0}
+    key3: {r: 0, g: 0, b: 0, a: 0}
+    key4: {r: 0, g: 0, b: 0, a: 0}
+    key5: {r: 0, g: 0, b: 0, a: 0}
+    key6: {r: 0, g: 0, b: 0, a: 0}
+    key7: {r: 0, g: 0, b: 0, a: 0}
+    ctime0: 0
+    ctime1: 65535
+    ctime2: 0
+    ctime3: 0
+    ctime4: 0
+    ctime5: 0
+    ctime6: 0
+    ctime7: 0
+    atime0: 0
+    atime1: 65535
+    atime2: 0
+    atime3: 0
+    atime4: 0
+    atime5: 0
+    atime6: 0
+    atime7: 0
+    m_Mode: 0
+    m_NumColorKeys: 2
+    m_NumAlphaKeys: 2
+  gradientSP:
+    serializedVersion: 2
+    key0: {r: 1, g: 1, b: 1, a: 1}
+    key1: {r: 1, g: 1, b: 1, a: 1}
+    key2: {r: 0, g: 0, b: 0, a: 0}
+    key3: {r: 0, g: 0, b: 0, a: 0}
+    key4: {r: 0, g: 0, b: 0, a: 0}
+    key5: {r: 0, g: 0, b: 0, a: 0}
+    key6: {r: 0, g: 0, b: 0, a: 0}
+    key7: {r: 0, g: 0, b: 0, a: 0}
+    ctime0: 0
+    ctime1: 65535
+    ctime2: 0
+    ctime3: 0
+    ctime4: 0
+    ctime5: 0
+    ctime6: 0
+    ctime7: 0
+    atime0: 0
+    atime1: 65535
+    atime2: 0
+    atime3: 0
+    atime4: 0
+    atime5: 0
+    atime6: 0
+    atime7: 0
+    m_Mode: 0
+    m_NumColorKeys: 2
+    m_NumAlphaKeys: 2
+  gradientTool:
+    serializedVersion: 2
+    key0: {r: 1, g: 1, b: 1, a: 1}
+    key1: {r: 1, g: 1, b: 1, a: 1}
+    key2: {r: 0, g: 0, b: 0, a: 0}
+    key3: {r: 0, g: 0, b: 0, a: 0}
+    key4: {r: 0, g: 0, b: 0, a: 0}
+    key5: {r: 0, g: 0, b: 0, a: 0}
+    key6: {r: 0, g: 0, b: 0, a: 0}
+    key7: {r: 0, g: 0, b: 0, a: 0}
+    ctime0: 0
+    ctime1: 65535
+    ctime2: 0
+    ctime3: 0
+    ctime4: 0
+    ctime5: 0
+    ctime6: 0
+    ctime7: 0
+    atime0: 0
+    atime1: 65535
+    atime2: 0
+    atime3: 0
+    atime4: 0
+    atime5: 0
+    atime6: 0
+    atime7: 0
+    m_Mode: 0
+    m_NumColorKeys: 2
+    m_NumAlphaKeys: 2
+  gradients:
+    keys: []
+    values: []
+  contrast: 0
+  strength: 0

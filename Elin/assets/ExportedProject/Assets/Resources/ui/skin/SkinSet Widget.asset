@@ -1,0 +1,137 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -1989305327, guid: 9c39b9ab0af0ea590a17c4c3e9ec03f3, type: 3}
+  m_Name: SkinSet Widget
+  m_EditorClassIdentifier:
+  bgGrid:
+  - color: {r: 1, g: 1, b: 1, a: 0}
+    sprite: {fileID: 21300000, guid: e18516882953cac4695d4465afde8828, type: 2}
+    size: {x: 0, y: 0}
+    colors: {fileID: 0}
+    textShadowColor: {r: 0, g: 0, b: 0, a: 0}
+    textShadow: 0
+  - color: {r: 0, g: 0, b: 0, a: 0.105882354}
+    sprite: {fileID: 21300000, guid: e18516882953cac4695d4465afde8828, type: 2}
+    size: {x: 0, y: 0}
+    colors: {fileID: 0}
+    textShadowColor: {r: 0, g: 0, b: 0, a: 0}
+    textShadow: 0
+  - color: {r: 0, g: 0, b: 0, a: 0.2}
+    sprite: {fileID: 21300000, guid: 3b1e02331ff00404c9f051864a56fc17, type: 2}
+    size: {x: 0, y: 0}
+    colors: {fileID: 0}
+    textShadowColor: {r: 0, g: 0, b: 0, a: 0}
+    textShadow: 0
+  - color: {r: 0, g: 0, b: 0, a: 0.19215687}
+    sprite: {fileID: 21300000, guid: cccf03185f8d7554a9a2c598b88ab525, type: 2}
+    size: {x: 0, y: 0}
+    colors: {fileID: 0}
+    textShadowColor: {r: 0, g: 0, b: 0, a: 0}
+    textShadow: 0
+  - color: {r: 0.41509432, g: 0.35048327, b: 0.31523672, a: 1}
+    sprite: {fileID: 21300000, guid: e18516882953cac4695d4465afde8828, type: 2}
+    size: {x: 0, y: 0}
+    colors: {fileID: 0}
+    textShadowColor: {r: 0, g: 0, b: 0, a: 0}
+    textShadow: 0
+  - color: {r: 0.46226418, g: 0.39763442, b: 0.377225, a: 1}
+    sprite: {fileID: 21300000, guid: a3e2af0fea9a80e4ba1a6dc3f49c6903, type: 2}
+    size: {x: 0, y: 0}
+    colors: {fileID: 0}
+    textShadowColor: {r: 0, g: 0, b: 0, a: 0}
+    textShadow: 0
+  - color: {r: 1, g: 1, b: 1, a: 1}
+    sprite: {fileID: 21300000, guid: aa57df94d5e21c4448480cf0b8cb70a2, type: 2}
+    size: {x: 0, y: 0}
+    colors: {fileID: 0}
+    textShadowColor: {r: 0, g: 0, b: 0, a: 0}
+    textShadow: 0
+  - color: {r: 1, g: 1, b: 1, a: 1}
+    sprite: {fileID: 21300000, guid: a9db20c530d5bbe4d9168762709a3fd9, type: 2}
+    size: {x: 0, y: 0}
+    colors: {fileID: 0}
+    textShadowColor: {r: 0, g: 0, b: 0, a: 0}
+    textShadow: 0
+  - color: {r: 0.5471698, g: 0.4377347, b: 0.3742435, a: 1}
+    sprite: {fileID: 21300000, guid: 024c5cc0f03b69a4b9cf51531dd3f49a, type: 2}
+    size: {x: 0, y: 0}
+    colors: {fileID: 0}
+    textShadowColor: {r: 0, g: 0, b: 0, a: 0}
+    textShadow: 0
+  - color: {r: 1, g: 1, b: 1, a: 1}
+    sprite: {fileID: 21300000, guid: ebc388b3a1f764c44b26a2aff203a8c1, type: 2}
+    size: {x: 0, y: 0}
+    colors: {fileID: 0}
+    textShadowColor: {r: 0, g: 0, b: 0, a: 0}
+    textShadow: 0
+  - color: {r: 0.5566038, g: 0.3377591, b: 0.21791562, a: 1}
+    sprite: {fileID: 21300000, guid: d2e7b6d3e6c99eb4382e1bc1aba583ed, type: 2}
+    size: {x: 0, y: 0}
+    colors: {fileID: 0}
+    textShadowColor: {r: 0, g: 0, b: 0, a: 0}
+    textShadow: 0
+  - color: {r: 1, g: 1, b: 1, a: 1}
+    sprite: {fileID: 21300000, guid: 52a21ed5315c9394c94d0713355aa891, type: 2}
+    size: {x: 0, y: 0}
+    colors: {fileID: 0}
+    textShadowColor: {r: 0, g: 0, b: 0, a: 0}
+    textShadow: 0
+  - color: {r: 1, g: 1, b: 1, a: 0.39607844}
+    sprite: {fileID: 21300000, guid: 400fae34b4294ec42b45f99d72697d4c, type: 2}
+    size: {x: 0, y: 0}
+    colors: {fileID: 0}
+    textShadowColor: {r: 1, g: 1, b: 1, a: 1}
+    textShadow: 0
+  bgs:
+  - {fileID: 11400000, guid: baef0e12f53c6a846a43313a1d4fed4b, type: 2}
+  - {fileID: 11400000, guid: 68fcec7e933db20418d68a8eb633d284, type: 2}
+  - {fileID: 11400000, guid: f55dd470389893e43a49f13ed03d23fa, type: 2}
+  - {fileID: 11400000, guid: 82d7fdb8dbe324d4c8c6ab29ad6acd49, type: 2}
+  - {fileID: 11400000, guid: a354e8a83bf522a46b23f9bb45e660c4, type: 2}
+  - {fileID: 11400000, guid: e58954a7050adf54db082b76771acfcb, type: 2}
+  - {fileID: 11400000, guid: 48e49a98309b1734988ef2fb22c4c872, type: 2}
+  - {fileID: 11400000, guid: 48265e3de33c53941a1f403f1fc0c8af, type: 2}
+  - {fileID: 11400000, guid: 4f5961d619de7434a894fc3354396d3e, type: 2}
+  - {fileID: 11400000, guid: f409a43da15f5f241bd47788ff393986, type: 2}
+  - {fileID: 11400000, guid: 16ce873d20637ee4aa95c33add095b06, type: 2}
+  - {fileID: 11400000, guid: f2f8e1430a53bde469cfbd21738ae456, type: 2}
+  - {fileID: 11400000, guid: 93e3501900551f641a2480203e8def83, type: 2}
+  - {fileID: 11400000, guid: b8b10a5c2f5e41c4c88f4b2c928aa651, type: 2}
+  - {fileID: 11400000, guid: b8d0ea55031f9b04d9515847df0136a6, type: 2}
+  - {fileID: 11400000, guid: b3bd67bf35276804f97d6aedad202ba1, type: 2}
+  - {fileID: 11400000, guid: 6469152024fad564982e3ab2b32ae6d7, type: 2}
+  - {fileID: 11400000, guid: 0eb5fb815ced657488e6e18931b5c4e7, type: 2}
+  - {fileID: 11400000, guid: 7853b5edc807dbe498df7b738c5e5594, type: 2}
+  - {fileID: 11400000, guid: 06566e3be1d44624cbfdeb483876223b, type: 2}
+  - {fileID: 11400000, guid: 2c3c56508eab21e4e881afbc71df572c, type: 2}
+  - {fileID: 11400000, guid: df9cb67174277754ab7f38b6f2a60d9f, type: 2}
+  - {fileID: 11400000, guid: 303d1240944b8154693b60b23a30e45f, type: 2}
+  buttons:
+  - {fileID: 11400000, guid: 4374b063adabeb34faaf9dda779cc77e, type: 2}
+  - {fileID: 11400000, guid: 154ca03826624154ca03ec20d459435a, type: 2}
+  - {fileID: 11400000, guid: 8f2f49828c90cdb4aad7673b23f0c789, type: 2}
+  - {fileID: 11400000, guid: 81592b4870272db449457730ef4c168b, type: 2}
+  - {fileID: 11400000, guid: 840ce28120c345c4996a5d4e483ca052, type: 2}
+  - {fileID: 11400000, guid: fc44141cb583f924b8f4c1069ca8262b, type: 2}
+  - {fileID: 11400000, guid: 95217a56bec163642b82a155f8981ee1, type: 2}
+  - {fileID: 11400000, guid: efe37919d4ec09c4faf10d788040e516, type: 2}
+  - {fileID: 11400000, guid: 0d165465a66bc3a4190ad2e65508219e, type: 2}
+  - {fileID: 11400000, guid: c6f8de5f4055eea4081dfe916158d7be, type: 2}
+  - {fileID: 11400000, guid: 876079b486db02f48826c044b3a05ca9, type: 2}
+  - {fileID: 11400000, guid: eadeed9cfc9199746b3be079e11e99d3, type: 2}
+  - {fileID: 11400000, guid: 395945c6b3b0dc442b508024b796af74, type: 2}
+  - {fileID: 11400000, guid: cc2643a07f36fc24db5840ac0fa76214, type: 2}
+  - {fileID: 11400000, guid: 05a8206ea37840044be3b0a5b4a17f51, type: 2}
+  - {fileID: 11400000, guid: 726207202a05bab4b9f12e3ee143593b, type: 2}
+  - {fileID: 11400000, guid: cd0dc8d7866a1d64d9e437353b54b801, type: 2}
+  - {fileID: 11400000, guid: e09f6918bd546ca459f0b04ced10b198, type: 2}
+  - {fileID: 11400000, guid: 8985bd15a7633d84795df92d13d6d7cc, type: 2}

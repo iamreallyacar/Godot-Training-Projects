@@ -1,0 +1,54 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -1212556685, guid: 63391196e69234f19e3d5adfd5eba6bc, type: 3}
+  m_Name: Dim Light permafrost
+  m_EditorClassIdentifier:
+  gradient:
+    serializedVersion: 2
+    key0: {r: 0.07058824, g: 0.08422604, b: 0.09019608, a: 1}
+    key1: {r: 0, g: 0, b: 0, a: 0}
+    key2: {r: 0, g: 0, b: 0, a: 0}
+    key3: {r: 0, g: 0, b: 0, a: 0}
+    key4: {r: 0, g: 0, b: 0, a: 0}
+    key5: {r: 0, g: 0, b: 0, a: 0}
+    key6: {r: 0, g: 0, b: 0, a: 0}
+    key7: {r: 0, g: 0, b: 0, a: 0}
+    ctime0: 16384
+    ctime1: 20971
+    ctime2: 22282
+    ctime3: 0
+    ctime4: 0
+    ctime5: 0
+    ctime6: 0
+    ctime7: 0
+    atime0: 16384
+    atime1: 20971
+    atime2: 22282
+    atime3: 0
+    atime4: 0
+    atime5: 0
+    atime6: 0
+    atime7: 0
+    m_Mode: 0
+    m_NumColorKeys: 2
+    m_NumAlphaKeys: 2
+  Brightness: 0
+  Contrast: 0
+  ContrastSnow: 0
+  Saturation: 0
+  constantBrightness: -0.1
+  constantContrast: 0.5
+  constantContrastSnow: 0
+  constantSaturation: 0
+  tex: {fileID: 2800000, guid: f1abb0ccc102b7640a277aa1262a8ef8, type: 3}
+  color: {r: 0.17163582, g: 0.17301936, b: 0.1792453, a: 0}
+  dynamic: 0

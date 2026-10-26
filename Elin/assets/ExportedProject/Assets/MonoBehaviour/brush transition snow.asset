@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 146794686, guid: 6a0938bb91b3dc6020d44f3ea6b44507, type: 3}
+  m_Name: brush transition snow
+  m_EditorClassIdentifier:
+  Tileset: {fileID: 11400000, guid: b0db12f6fdf97404a8e6da6d3aa95d7e, type: 2}
+  Params:
+    m_paramList: []
+  m_group: 5
+  m_autotilingMode: 21
+  m_showInPalette: 1
+  TileIds: bd000000bd000000bd000000d0000000bd000000bd000000ce000000c6000000bd000000cf000000bd000000c7000000cd000000c5000000c8000000bd000000
+  InteriorCornerTileIds: cc000000cb000000ca000000c9000000

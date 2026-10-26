@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 957408196, guid: ae4c1366b1d887edea2b5d923b08a853, type: 3}
+  m_Name: Generator_DungeonMine
+  m_EditorClassIdentifier:
+  size: {x: 41, y: 41}
+  randomSize: {x: 0, y: 0}
+  reversePassage: 0
+  isBigRoom: 0
+  converter: {fileID: 11400000, guid: 60ac45c04e2abdf4daa8f6d553d47d94, type: 2}
+  room_Min_X: 5
+  room_Max_X: 15
+  room_Min_Y: 5
+  room_Max_Y: 15
+  room_Freq: 100
+  room_Retry: 60
+  doorsPerRoom: 5
+  repeat: 12

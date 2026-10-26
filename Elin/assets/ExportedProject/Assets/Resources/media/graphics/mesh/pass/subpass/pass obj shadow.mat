@@ -1,0 +1,83 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: pass obj shadow
+  m_Shader: {fileID: 4800000, guid: 80325b94aa08bb74fb09d6c4f3862dc0, type: 3}
+  m_ValidKeywords: []
+  m_InvalidKeywords:
+  - COLORLIZE_ON
+  - LIQUID_ON
+  - _ALPHABLEND_ON
+  - _GLOSSYREFLECTIONS_OFF
+  - _SPECULARHIGHLIGHTS_OFF
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 1
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: 2000
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+      _MainTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: {}
+    m_Floats:
+      Colorlize: 1
+      Liquid: 1
+      Lowtile: 0
+      ObjStencil: 0
+      PixelSnap: 0
+      ThingStencil: 0
+      _BumpScale: 1
+      _Color: 1300.8
+      _ColorMask: 15
+      _Cutoff: 0.5
+      _DetailNormalMapScale: 1
+      _DstBlend: 10
+      _EnableExternalAlpha: 0
+      _GlossMapScale: 1
+      _Glossiness: 0
+      _GlossyReflections: 0
+      _Metallic: 0
+      _Mode: 2
+      _OcclusionStrength: 1
+      _Parallax: 0.02
+      _RotationDegrees: 0
+      _SmoothnessTextureChannel: 0
+      _SpecularHighlights: 0
+      _SrcBlend: 5
+      _Stencil: 0
+      _StencilComp: 8
+      _StencilOp: 0
+      _StencilReadMask: 255
+      _StencilWriteMask: 255
+      _Tiles: 13
+      _Tiling: 0
+      _UVSec: 0
+      _ZWrite: 0
+      _uvFix: 0
+    m_Colors:
+      _Color: {r: 0, g: 0, b: 0, a: 1}
+      _ColorBehind: {r: 0, g: 0, b: 0, a: 0.441}
+      _Custom1: {r: 1, g: 1, b: 1, a: 1}
+      _Custom2: {r: 1, g: 1, b: 1, a: 1}
+      _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
+      _Flip: {r: 1, g: 1, b: 1, a: 1}
+      _FogColor: {r: 0.46631703, g: 0.5021402, b: 0.5514706, a: 1}
+      _FrontColor: {r: 1, g: 1, b: 1, a: 1}
+      _Offset: {r: 10, g: 10, b: 0, a: 0}
+      _RendererColor: {r: 1, g: 1, b: 1, a: 1}
+      _SideColor: {r: 1, g: 1, b: 1, a: 1}
+      _Tiles: {r: 8, g: 8, b: 0.125, a: 0.125}
+      _Tiling: {r: 32, g: 32, b: 0.16, a: 0}
+      _TopColor: {r: 1, g: 1, b: 1, a: 1}
+  m_BuildTextureStacks: []

@@ -1,0 +1,175 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -1762911276, guid: 7d6360ce7459a200d1e8f8d2aa23e968, type: 3}
+  m_Name: SourceFaction
+  m_EditorClassIdentifier:
+  autoID: 0
+  isNew: 1
+  nameSheet: Faction
+  nameBook: SourceGame.xlsx
+  rows:
+  - _index: 0
+    id: home
+    name_JP: ホーム
+    name: Home
+    type: Faction
+    faith:
+    domain:
+    relation: 10000
+    textType_JP:
+    textType:
+    textAvatar:
+    detail_JP:
+    detail:
+  - _index: 1
+    id: wilds
+    name_JP: 野生
+    name: Wilderness
+    type: Faction
+    faith:
+    domain:
+    relation: 50
+    textType_JP:
+    textType:
+    textAvatar:
+    detail_JP:
+    detail:
+  - _index: 2
+    id: guild_fighter
+    name_JP: 戦士ギルド
+    name: Fighters Guild
+    type: GuildFighter
+    faith:
+    domain:
+    relation: 50
+    textType_JP:
+    textType:
+    textAvatar:
+    detail_JP:
+    detail:
+  - _index: 3
+    id: guild_thief
+    name_JP: 盗賊ギルド
+    name: Thieves Guild
+    type: GuildThief
+    faith:
+    domain:
+    relation: 50
+    textType_JP:
+    textType:
+    textAvatar:
+    detail_JP:
+    detail:
+  - _index: 4
+    id: guild_mage
+    name_JP: 魔術師ギルド
+    name: Mages Guild
+    type: GuildMage
+    faith:
+    domain:
+    relation: 50
+    textType_JP:
+    textType:
+    textAvatar:
+    detail_JP:
+    detail:
+  - _index: 5
+    id: guild_merchant
+    name_JP: 商人ギルド
+    name: Merchants Guild
+    type: GuildMerchant
+    faith:
+    domain:
+    relation: 50
+    textType_JP:
+    textType:
+    textAvatar:
+    detail_JP:
+    detail:
+  - _index: 6
+    id: yerl
+    name_JP: イエル
+    name: Yerl
+    type: Faction
+    faith:
+    domain:
+    relation: 50
+    textType_JP:
+    textType:
+    textAvatar:
+    detail_JP:
+    detail:
+  - _index: 7
+    id: eulderna
+    name_JP: エウダーナ
+    name: Eulderna
+    type: Faction
+    faith:
+    domain:
+    relation: 50
+    textType_JP:
+    textType:
+    textAvatar:
+    detail_JP:
+    detail:
+  - _index: 8
+    id: vindale
+    name_JP: ヴィンデール
+    name: Vindale
+    type: Faction
+    faith:
+    domain:
+    relation: 50
+    textType_JP:
+    textType:
+    textAvatar:
+    detail_JP:
+    detail:
+  - _index: 9
+    id: council
+    name_JP: ティリス議会
+    name: The Council
+    type: Faction
+    faith:
+    domain:
+    relation: 50
+    textType_JP:
+    textType:
+    textAvatar:
+    detail_JP:
+    detail:
+  - _index: 10
+    id: palmia
+    name_JP: パルミア
+    name: Palmia
+    type: Faction
+    faith:
+    domain:
+    relation: 50
+    textType_JP:
+    textType:
+    textAvatar:
+    detail_JP:
+    detail:
+  - _index: 11
+    id: mysilia
+    name_JP: ミシリア
+    name: Mysilia
+    type: Faction
+    faith:
+    domain:
+    relation: 50
+    textType_JP:
+    textType:
+    textAvatar:
+    detail_JP:
+    detail:

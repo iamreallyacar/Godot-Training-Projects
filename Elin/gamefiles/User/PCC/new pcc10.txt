@@ -1,0 +1,36 @@
+{
+  "$id": "1",
+  "map": {
+    "$id": "2",
+    "body": [
+      "female",
+      "1",
+      "92847B"
+    ],
+    "undie": [
+      "female",
+      "6",
+      "4F5356"
+    ],
+    "hair": [
+      "female",
+      "3",
+      "1B151A"
+    ],
+    "eye": [
+      "female",
+      "4",
+      null
+    ],
+    "cloth": [
+      "female",
+      "5",
+      null
+    ],
+    "subhair": [
+      "female",
+      "17",
+      "1B151A"
+    ]
+  }
+}

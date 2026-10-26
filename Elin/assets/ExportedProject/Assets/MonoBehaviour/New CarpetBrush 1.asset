@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 146794686, guid: 6a0938bb91b3dc6020d44f3ea6b44507, type: 3}
+  m_Name: New CarpetBrush 1
+  m_EditorClassIdentifier:
+  Tileset: {fileID: 11400000, guid: bc8d690a9b17c0748b7479160b93a9ab, type: 2}
+  Params:
+    m_paramList: []
+  m_group: 0
+  m_autotilingMode: 1
+  m_showInPalette: 1
+  TileIds: 0000000000000000000000000c0000a000000000000000000c000040070000a0000000000c00002000000000070000c00c000000070000200700000000000000
+  InteriorCornerTileIds: 01000040010000a001000060010000e0

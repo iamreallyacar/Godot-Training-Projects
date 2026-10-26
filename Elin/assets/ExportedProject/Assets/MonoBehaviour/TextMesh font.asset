@@ -1,0 +1,135 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -667331979, guid: 67dfb1fdfb2b407222eda8e23ac8b724, type: 3}
+  m_Name: TextMesh font
+  m_EditorClassIdentifier:
+  hashCode: 973176253
+  material: {fileID: 2100000, guid: b054be492e8907a4f9f1626228cbb1ce, type: 2}
+  materialHashCode: 593743485
+  m_Version: 1.1.0
+  m_SourceFontFileGUID: 607a7418c1cfcca45a26178626e986d7
+  m_SourceFontFile: {fileID: 12800000, guid: 786dc36630ae999488e446063e650acf, type: 3}
+  m_AtlasPopulationMode: 1
+  m_FaceInfo:
+    m_FaceIndex: 0
+    m_FamilyName: BokutachinoGothic2Bold
+    m_StyleName: Regular
+    m_PointSize: 40
+    m_Scale: 1
+    m_UnitsPerEM: 0
+    m_LineHeight: 60
+    m_AscentLine: 35.2
+    m_CapLine: 30
+    m_MeanLine: 22
+    m_Baseline: 0
+    m_DescentLine: -4.8
+    m_SuperscriptOffset: 35.2
+    m_SuperscriptSize: 0.5
+    m_SubscriptOffset: -4.8
+    m_SubscriptSize: 0.5
+    m_UnderlineOffset: -4
+    m_UnderlineThickness: 2
+    m_StrikethroughOffset: 8.8
+    m_StrikethroughThickness: 2
+    m_TabWidth: 0
+  m_GlyphTable: []
+  m_CharacterTable: []
+  m_AtlasTextures:
+  - {fileID: 2800000, guid: 64a01eee676c4a64d8b4fbef2fb7b43e, type: 3}
+  m_AtlasTextureIndex: 0
+  m_IsMultiAtlasTexturesEnabled: 1
+  m_ClearDynamicDataOnBuild: 1
+  m_UsedGlyphRects: []
+  m_FreeGlyphRects:
+  - m_X: 0
+    m_Y: 0
+    m_Width: 2047
+    m_Height: 2047
+  m_fontInfo:
+    Name:
+    PointSize: 0
+    Scale: 0
+    CharacterCount: 0
+    LineHeight: 0
+    Baseline: 0
+    Ascender: 0
+    CapHeight: 0
+    Descender: 0
+    CenterLine: 0
+    SuperscriptOffset: 0
+    SubscriptOffset: 0
+    SubSize: 0
+    Underline: 0
+    UnderlineThickness: 0
+    strikethrough: 0
+    strikethroughThickness: 0
+    TabWidth: 0
+    Padding: 0
+    AtlasWidth: 0
+    AtlasHeight: 0
+  atlas: {fileID: 0}
+  m_AtlasWidth: 2048
+  m_AtlasHeight: 2048
+  m_AtlasPadding: 5
+  m_AtlasRenderMode: 4165
+  m_glyphInfoList: []
+  m_KerningTable:
+    kerningPairs: []
+  m_FontFeatureTable:
+    m_GlyphPairAdjustmentRecords: []
+  fallbackFontAssets: []
+  m_FallbackFontAssetTable: []
+  m_CreationSettings:
+    sourceFontFileName:
+    sourceFontFileGUID: 607a7418c1cfcca45a26178626e986d7
+    pointSizeSamplingMode: 1
+    pointSize: 40
+    padding: 5
+    packingMode: 0
+    atlasWidth: 2048
+    atlasHeight: 2048
+    characterSetSelectionMode: 6
+    characterSequence: 20,25,2A,2D,2F-3A,41-43,46-49,4D-4F,53-57,5F,61,63-69,6B-6C,6E-70,72-7A,2026,3044,304A-304B,304D-304E,3052-3053,3057,3059,3061,3063-3064,3069-306A,306E-306F,3071-3072,3079,3082-3083,3089-308C,30A3-30A4,30A7,30AA,30AF,30B7,30B9,30BB,30C6,30C8,30D0,30D6,30D9,30DB,30DD,30E7,30E9-30EC,30EF,30F3-30F4,30FC,4E0A,4E38,4E71,4EBA,4F10,4F9B,50B7,5229,524D,52B4,52D5,592A,5B50,5BF8,5C04,5F85,6016,6050,624B,6295,6301,6307,6398,63A1,6483,65A7,65E5,660E,6697,66F8,670D,6728,672C,677E,6A29,6A5F,6B7B,6BD2,6C17,6DF7,6E80,6FE1,708E,731B,732B,75C5,75FA,76EE,76F2,76FE,7720,7761,7802,79FB,7A7A,7AFF,7BED,7D76,7F6E,8179,8449,84C4,8996,8A2D,8A71,8A9E,8E74,8F2A,904E,91E3,9244,9280
+    referencedFontAssetGUID: a3ef23fbdb29d6b4f87969dd6d958eec
+    referencedTextAssetGUID:
+    fontStyle: 0
+    fontStyleModifier: 0
+    renderMode: 4165
+    includeFontFeatures: 0
+  m_FontWeightTable:
+  - regularTypeface: {fileID: 0}
+    italicTypeface: {fileID: 0}
+  - regularTypeface: {fileID: 0}
+    italicTypeface: {fileID: 0}
+  - regularTypeface: {fileID: 0}
+    italicTypeface: {fileID: 0}
+  - regularTypeface: {fileID: 0}
+    italicTypeface: {fileID: 0}
+  - regularTypeface: {fileID: 0}
+    italicTypeface: {fileID: 0}
+  - regularTypeface: {fileID: 0}
+    italicTypeface: {fileID: 0}
+  - regularTypeface: {fileID: 0}
+    italicTypeface: {fileID: 0}
+  - regularTypeface: {fileID: 0}
+    italicTypeface: {fileID: 0}
+  - regularTypeface: {fileID: 0}
+    italicTypeface: {fileID: 0}
+  - regularTypeface: {fileID: 0}
+    italicTypeface: {fileID: 0}
+  fontWeights: []
+  normalStyle: 0
+  normalSpacingOffset: 0
+  boldStyle: 0.75
+  boldSpacing: 7
+  italicStyle: 35
+  tabSize: 10

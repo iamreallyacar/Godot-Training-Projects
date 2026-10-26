@@ -1,0 +1,219 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 424874576, guid: 7d6360ce7459a200d1e8f8d2aa23e968, type: 3}
+  m_Name: SourceCalc
+  m_EditorClassIdentifier:
+  autoID: 0
+  isNew: 1
+  nameSheet: Calc
+  nameBook: SourceGame.xlsx
+  rows:
+  - _index: 0
+    id: SpHolyVeil
+    num:
+    sides:
+    bonus:
+  - _index: 1
+    id: SpHero
+    num:
+    sides:
+    bonus:
+  - _index: 2
+    id: SpCatsEye
+    num:
+    sides:
+    bonus:
+  - _index: 3
+    id: ActLulwyTrick
+    num:
+    sides:
+    bonus:
+  - _index: 4
+    id: DrainBlood
+    num: 2+p/100+e/10
+    sides: 3+p/30
+    bonus:
+  - _index: 5
+    id: DrainMana
+    num: 2+p/200+e/100
+    sides: 3+p/100
+    bonus:
+  - _index: 6
+    id: breathe_
+    num: 1+p/80+e/20
+    sides: 6+p/100
+    bonus: e/4
+  - _index: 7
+    id: ball_
+    num: 1+p/70+e/20
+    sides: 2+p/35
+    bonus:
+  - _index: 8
+    id: flare_
+    num: 1+p/70+e/20
+    sides: 2+p/35
+    bonus:
+  - _index: 9
+    id: comet_
+    num: 1+p/150
+    sides: 4+e*2
+    bonus:
+  - _index: 10
+    id: bolt_
+    num: 1+p/120+e/20
+    sides: 4+p/20
+    bonus:
+  - _index: 11
+    id: hand_
+    num: 1+p/100+e/10
+    sides: 3+p/50
+    bonus:
+  - _index: 12
+    id: arrow_
+    num: 1+p/160+e/30
+    sides: 8+p/12
+    bonus: p/25
+  - _index: 13
+    id: missile_
+    num: 1+p/1600+e/300
+    sides: 6+p/12
+    bonus:
+  - _index: 14
+    id: miasma_
+    num: 2+p/150
+    sides: 5+p/80
+    bonus:
+  - _index: 15
+    id: sword_
+    num: 2+p/200+e/50
+    sides: 5+p/5
+    bonus:
+  - _index: 16
+    id: SpTelekinesis
+    num: 1+p/200+e/50
+    sides: 8+p/100
+    bonus:
+  - _index: 17
+    id: SpMoonArrow
+    num: 1+e/140+e/20
+    sides: 8+e/10
+    bonus: p/25
+  - _index: 18
+    id: SpMoonSpear
+    num: 1+e/80+e/10
+    sides: 6+e/8
+    bonus: p/25
+  - _index: 19
+    id: SpMeteor
+    num: 1+p/150
+    sides: 4+e*3
+    bonus:
+  - _index: 20
+    id: SpEarthquake
+    num: 1+p/30
+    sides: 2+e/3
+    bonus:
+  - _index: 21
+    id: SpShutterHex
+    num: 1+p/160+e/30
+    sides: 8+p/12
+    bonus: p/25
+  - _index: 22
+    id: SpSilence
+    num:
+    sides:
+    bonus:
+  - _index: 23
+    id: SpHealLight
+    num: 2
+    sides: 6+p/45+e/40
+    bonus: p/30
+  - _index: 24
+    id: SpHealHeavy
+    num: 4
+    sides: 8+p/40+e/35
+    bonus: p/25
+  - _index: 25
+    id: SpHealCritical
+    num: 6
+    sides: 12+p/35+e/30
+    bonus: p/20
+  - _index: 26
+    id: SpHeal
+    num: 8
+    sides: 18+p/25+e/25
+    bonus: p/15
+  - _index: 27
+    id: SpHealTouch
+    num: 8
+    sides: 18+p/25+e/25
+    bonus: p/15
+  - _index: 28
+    id: SpHealEris
+    num: 10
+    sides: 50+p/10+e/10
+    bonus: p/5
+  - _index: 29
+    id: SpHealOdina
+    num: 10
+    sides: 100+p/2+e
+    bonus: p
+  - _index: 30
+    id: SpHealJure
+    num: 1
+    sides: 1
+    bonus: 99999999
+  - _index: 31
+    id: SpHOT
+    num: 1+p/125
+    sides: 4+p/75
+    bonus: 1+p/100
+  - _index: 32
+    id: ActManaAbsorb
+    num: 1+p/10
+    sides: 2+e/3
+    bonus:
+  - _index: 33
+    id: ActJureHeal
+    num: 2+p/20+e/10
+    sides: 8+e/4
+    bonus: e
+  - _index: 34
+    id: funnel_
+    num:
+    sides:
+    bonus:
+  - _index: 35
+    id: ActSummonGodPet
+    num:
+    sides:
+    bonus:
+  - _index: 36
+    id: ActSummonUndeadSister
+    num:
+    sides:
+    bonus:
+  - _index: 37
+    id: SpTeleport
+    num:
+    sides:
+    bonus:
+  - _index: 38
+    id: SpReturn
+    num:
+    sides:
+    bonus:
+  - _index: 39
+    id: SpEvac
+    num:
+    sides:
+    bonus:

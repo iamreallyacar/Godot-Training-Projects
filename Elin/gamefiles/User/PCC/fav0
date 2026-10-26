@@ -1,0 +1,54 @@
+{
+  "$id": "1",
+  "data": {
+    "$id": "2",
+    "map": {
+      "$id": "3",
+      "body": [
+        "female",
+        "2",
+        "6F6E64"
+      ],
+      "undie": [
+        "female",
+        "5",
+        "5E626C"
+      ],
+      "hair": [
+        "female",
+        "3",
+        "7C8FAE"
+      ],
+      "subhair": [
+        "female",
+        "8",
+        "7C8FAE"
+      ],
+      "eye": [
+        "female",
+        "4",
+        "5E4C60"
+      ],
+      "face": [
+        "female",
+        "23",
+        "6A7C6E"
+      ],
+      "cloth": [
+        "female",
+        "21",
+        "54534E"
+      ],
+      "pants": [
+        "female",
+        "7",
+        "626770"
+      ],
+      "boots": [
+        "female",
+        "7",
+        "9E824D"
+      ]
+    }
+  }
+}

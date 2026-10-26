@@ -1,0 +1,11018 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 987422429, guid: 7d6360ce7459a200d1e8f8d2aa23e968, type: 3}
+  m_Name: SourceBacker
+  m_EditorClassIdentifier:
+  autoID: 0
+  isNew: 1
+  nameSheet: Backer
+  nameBook: SourceBacker.xlsx
+  rows:
+  - _index: 0
+    id: 1962
+    valid: 0
+    lang:
+    name:
+    text:
+    type: 0
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 1
+    id: 4982
+    valid: 0
+    lang:
+    name:
+    text:
+    type: 0
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 2
+    id: 5532
+    valid: 1
+    lang:
+    name: Lmm
+    text:
+    type: 1
+    skin: 4
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot: fail_drink
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 3
+    id: 5637
+    valid: 0
+    lang: JP
+    name:
+    text:
+    type: 0
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 4
+    id: 5604
+    valid: 1
+    lang: JP
+    name: 黒いネコ「DOSDOSDOS」
+    text:
+    type: 4
+    skin: 0
+    gender: 2
+    tree:
+    deity:
+    chara: cat
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 5
+    id: 2942
+    valid: 1
+    lang:
+    name: 1ettuce
+    text:
+    type: 6
+    skin: 0
+    gender: 1
+    tree:
+    deity: Healing
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 6
+    id: 725
+    valid: 0
+    lang: JP
+    name:
+    text:
+    type: 0
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 7
+    id: 5539
+    valid: 0
+    lang: JP
+    name:
+    text:
+    type: 0
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 8
+    id: 3196
+    valid: 1
+    lang: JP
+    name: 図書館からの来訪者「電源なの」
+    text:
+    type: 6
+    skin: 0
+    gender: 1
+    tree:
+    deity: Oblivion
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 9
+    id: 3273
+    valid: 0
+    lang:
+    name:
+    text:
+    type: 0
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 10
+    id: 4048
+    valid: 1
+    lang:
+    name: oats
+    text:
+    type: 4
+    skin: 0
+    gender: 1
+    tree:
+    deity:
+    chara: cat
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 11
+    id: 5697
+    valid: 0
+    lang: JP
+    name:
+    text:
+    type: 0
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 12
+    id: 5205
+    valid: 1
+    lang: JP
+    name: 水晶の刃「ニヴィ」
+    text:
+    type: 3
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 1
+    done: 1
+    loc: mifu
+    original:
+  - _index: 13
+    id: 1994
+    valid: 0
+    lang:
+    name:
+    text:
+    type: 0
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 14
+    id: 3552
+    valid: 0
+    lang: JP
+    name:
+    text:
+    type: 0
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 15
+    id: 5318
+    valid: 1
+    lang: JP
+    name: 終われえぬ死人「削られていて読めない」
+    text: 「時間が来たら起こしてくれ」
+    type: 2
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 1
+    done: 1
+    loc: cursed manor
+    original:
+  - _index: 16
+    id: 874
+    valid: 1
+    lang: JP
+    name: 折り重なる祈り「neigee」
+    text:
+    type: 6
+    skin: 0
+    gender: 0
+    tree:
+    deity: Healing
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 17
+    id: 5723
+    valid: 0
+    lang: JP
+    name: 灰色のスクエア「コンニャク」
+    text:
+    type: 0
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 18
+    id: 547
+    valid: 1
+    lang:
+    name: 子羊「部位」
+    text:
+    type: 6
+    skin: 0
+    gender: 2
+    tree:
+    deity: Harvest
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 19
+    id: 10000
+    valid: 1
+    lang:
+    name: '"Talgron" The Slothful Founder'
+    text: '"He did very little, but pick wise advisors to administer his nation, before abdicating the throne to a more worthy ruler"'
+    type: 1
+    skin: 4
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot: bed
+    isStatic: 1
+    done: 1
+    loc: fox town
+    original:
+  - _index: 20
+    id: 4321
+    valid: 1
+    lang: JP
+    name: 噛まずに言える？「おにょにょいみょこ」
+    text:
+    type: 5
+    skin: 5
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 1
+    done: 1
+    loc: cursed manor
+    original:
+  - _index: 21
+    id: 4659
+    valid: 1
+    lang: JP
+    name: Happeach
+    text: 「かわいい雑貨屋さん」
+    type: 2
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 22
+    id: 4810
+    valid: 0
+    lang:
+    name:
+    text:
+    type: 0
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 23
+    id: 2872
+    valid: 1
+    lang: JP
+    name: 笑い兎「ピョンジル」
+    text:
+    type: 4
+    skin: 0
+    gender: 2
+    tree:
+    deity:
+    chara: rabbit
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original: 兎
+  - _index: 24
+    id: 862
+    valid: 1
+    lang: JP
+    name: あえぐメイジ「タマ」
+    text:
+    type: 6
+    skin: 0
+    gender: 1
+    tree:
+    deity: Luck
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 25
+    id: 1228
+    valid: 1
+    lang: JP
+    name: 音と光クラブ
+    text: 「いあ！いあ！よぐ・そとおす！」
+    type: 2
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 26
+    id: 3551
+    valid: 1
+    lang: JP
+    name: かつて人だったランタン「took」
+    text: 「眩しすぎる…」
+    type: 2
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 27
+    id: 3587
+    valid: 0
+    lang:
+    name:
+    text:
+    type: 1
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 28
+    id: 4148
+    valid: 1
+    lang: JP
+    name: 久遠なる剣帝「メタマス」
+    text:
+    type: 2
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 29
+    id: 4302
+    valid: 1
+    lang: JP
+    name: ワンダフル駄犬「キャロレン」
+    text:
+    type: 4
+    skin: 0
+    gender: 1
+    tree:
+    deity:
+    chara: dog
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original: 犬
+  - _index: 30
+    id: 4662
+    valid: 1
+    lang: JP
+    name: 召喚された鮭「ドマ」
+    text: 「み、水......」
+    type: 1
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot: 75
+    isStatic: 0
+    done: 0
+    loc:
+    original: 鮎,魚
+  - _index: 31
+    id: 4956
+    valid: 1
+    lang: JP
+    name: 狂いし者「mg」
+    text:
+    type: 7
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 1
+    done: 1
+    loc: casino
+    original:
+  - _index: 32
+    id: 5448
+    valid: 1
+    lang: JP
+    name: 不滅の犬「シャルパン」
+    text:
+    type: 4
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara: dog
+    loot:
+    isStatic: 1
+    done: 1
+    loc: yowyn
+    original:
+  - _index: 33
+    id: 5481
+    valid: 1
+    lang: JP
+    name: 崇拝者「ヨルクモ」
+    text:
+    type: 6
+    skin: 0
+    gender: 1
+    tree:
+    deity: Earth
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 34
+    id: 5521
+    valid: 1
+    lang: JP
+    name: 酒菜
+    text:
+    type: 6
+    skin: 0
+    gender: 1
+    tree:
+    deity: Earth
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 35
+    id: 5636
+    valid: 1
+    lang:
+    name: '"Mist" Felheim'
+    text:
+    type: 5
+    skin: 2
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 1
+    done: 1
+    loc: cursed manor
+    original:
+  - _index: 36
+    id: 5650
+    valid: 1
+    lang: JP
+    name: さなべえ
+    text:
+    type: 6
+    skin: 0
+    gender: 2
+    tree:
+    deity: Oblivion
+    chara:
+    loot:
+    isStatic: 1
+    done: 1
+    loc: noyel
+    original:
+  - _index: 37
+    id: 5869
+    valid: 1
+    lang: JP
+    name: 名無しの「ナイスガイ」
+    text: 「犯人はヤツ」
+    type: 1
+    skin: 2
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot: dagger
+    isStatic: 0
+    done: 0
+    loc:
+    original: ナイフ
+  - _index: 38
+    id: 5876
+    valid: 1
+    lang:
+    name: '"Zingot" The Sneaky'
+    text: '"I used to be Zingot the Sneaky until I was made a little leaky, now I''m just Zingot the Corpse."'
+    type: 1
+    skin: 3
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot: dagger
+    isStatic: 0
+    done: 0
+    loc:
+    original: Dagger
+  - _index: 39
+    id: 5997
+    valid: 1
+    lang: JP
+    name: イツキ
+    text:
+    type: 6
+    skin: 0
+    gender: 0
+    tree:
+    deity: Harvest
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 40
+    id: 47
+    valid: 1
+    lang: JP
+    name: エギー
+    text:
+    type: 7
+    skin: 5
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 41
+    id: 105
+    valid: 1
+    lang: JP
+    name: 酒仙の錬金術師「マサミツ」
+    text: 「夢心地 浮き世の日陰隠れいて 浮かびし影に見ゆ真理」
+    type: 1
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot: crimAle
+    isStatic: 0
+    done: 0
+    loc:
+    original: 酒
+  - _index: 42
+    id: 269
+    valid: 0
+    lang:
+    name:
+    text:
+    type: 0
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 43
+    id: 285
+    valid: 1
+    lang: JP
+    name: 猫のようなうめき「ユキ」
+    text: 次はもっと上手に・・・」
+    type: 1
+    skin: 3
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot: lute
+    isStatic: 0
+    done: 0
+    loc:
+    original: 軽い楽器
+  - _index: 44
+    id: 295
+    valid: 1
+    lang: JP
+    name: 永遠なる妹「クレマ・ティオーナ」
+    text:
+    type: 5
+    skin: 3
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 45
+    id: 570
+    valid: 1
+    lang: JP
+    name: エセル
+    text:
+    type: 7
+    skin: 5
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 46
+    id: 615
+    valid: 1
+    lang: JP
+    name: 寄生された兄狐「ゴン」
+    text:
+    type: 4
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara: twintail
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original: 狐
+  - _index: 47
+    id: 715
+    valid: 1
+    lang:
+    name: Aekx
+    text: '"I thought it was going to be a knife fight..."'
+    type: 1
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot: gun
+    isStatic: 1
+    done: 1
+    loc: derphy
+    original: Gun
+  - _index: 48
+    id: 1235
+    valid: 1
+    lang: JP
+    name: 暗黒魔獣「ケルちゃん」
+    text:
+    type: 4
+    skin: 0
+    gender: 1
+    tree:
+    deity:
+    chara: dog
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original: 犬
+  - _index: 49
+    id: 1325
+    valid: 1
+    lang: JP
+    name: 猫と戯れる者「カズキ」
+    text:
+    type: 3
+    skin: 0
+    gender: 0
+    tree: cherry
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 50
+    id: 1384
+    valid: 1
+    lang: JP
+    name: 継がれしランタン「ウイッシュ」
+    text: 「人々がその冒険の歩みを止めるとき。その最後の一歩が幸せであることを」
+    type: 2
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 51
+    id: 1456
+    valid: 1
+    lang: JP
+    name: 伝説の勇者「ああああ」
+    text: 「おお ああああ！ しんでしまうとは なにごとだ！」
+    type: 1
+    skin: 2
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot: staff_long
+    isStatic: 0
+    done: 0
+    loc:
+    original: 武器ひのき棒
+  - _index: 52
+    id: 1612
+    valid: 1
+    lang:
+    name: '"Trinity" The Tree Hater'
+    text:
+    type: 3
+    skin: 0
+    gender: 0
+    tree: random
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 53
+    id: 1768
+    valid: 1
+    lang: JP
+    name: ツインテを愛する「はぴ」
+    text: 「ツインテール万歳！」
+    type: 2
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 54
+    id: 1888
+    valid: 1
+    lang:
+    name: '"Uika" The dold bilocation'
+    text:
+    type: 5
+    skin: 3
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 55
+    id: 2343
+    valid: 1
+    lang: JP
+    name: 言葉なき探究者「セワート」
+    text:
+    type: 2
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 56
+    id: 2357
+    valid: 1
+    lang: JP
+    name: 何も知らない「リミナ」
+    text:
+    type: 5
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 57
+    id: 2821
+    valid: 1
+    lang: JP
+    name: 愛を追い求める狂人「ヒィロ」
+    text: 「君がボクを拒んだのが悪いんだよ・・・」
+    type: 1
+    skin: 3
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot: meatbag
+    isStatic: 0
+    done: 0
+    loc:
+    original: 包丁と人肉
+  - _index: 58
+    id: 2986
+    valid: 1
+    lang: JP
+    name: 嘲り踊る「ラビュリンス」
+    text:
+    type: 5
+    skin: 4
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 1
+    done: 1
+    loc: cursed manor
+    original:
+  - _index: 59
+    id: 3256
+    valid: 1
+    lang: JP
+    name: 絶対的な失墜「薫葉」
+    text: 「進めば二つ、逃げれば一つ、決断は突然やってくる」
+    type: 2
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 60
+    id: 3320
+    valid: 1
+    lang: JP
+    name: 終わらない仮面「ＱＹ」
+    text: 「本当に…？」
+    type: 1
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot: 671
+    isStatic: 0
+    done: 0
+    loc:
+    original: ふかふかパン,食品
+  - _index: 61
+    id: 3482
+    valid: 1
+    lang:
+    name: “Flint” The Stout
+    text:
+    type: 3
+    skin: 0
+    gender: 0
+    tree: oak
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 62
+    id: 3567
+    valid: 1
+    lang: JP
+    name: 氷河の狙撃手「シヴァ」
+    text: 「あなたの生は輝いていますよ。いつか等しく終わりが来るもの。精一杯楽しみましょう」
+    type: 2
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 63
+    id: 3850
+    valid: 0
+    lang: JP
+    name: 少女を追う者「キャロル」
+    text: 「アリスはどこだ？」
+    type: 1
+    skin: 2
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot: 274
+    isStatic: 0
+    done: 0
+    loc:
+    original: 絵画「貴婦人」,女性の書かれた写真
+  - _index: 64
+    id: 4063
+    valid: 1
+    lang: JP
+    name: 音に願う旅人「ジュラ」
+    text: 「このひと時に」
+    type: 2
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 65
+    id: 4282
+    valid: 1
+    lang: JP
+    name: パラサイト
+    text:
+    type: 7
+    skin: 1
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 66
+    id: 4416
+    valid: 1
+    lang: JP
+    name: 水屋の精霊「buun」
+    text: 「この先、苦難があるぞ。だから音楽が必要だ。」
+    type: 1
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot: cello
+    isStatic: 1
+    done: 1
+    loc: windrest
+    original: 楽器(コントラバス)
+  - _index: 67
+    id: 4436
+    valid: 1
+    lang: CN
+    name: 柚寧
+    text:
+    type: 5
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 68
+    id: 4472
+    valid: 1
+    lang:
+    name: '"Rudeman" The Unyielding Pig'
+    text:
+    type: 4
+    skin: 0
+    gender: 2
+    tree:
+    deity:
+    chara: pig
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original: Pig
+  - _index: 69
+    id: 4552
+    valid: 0
+    lang: JP
+    name:
+    text:
+    type: 0
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 1
+    done: 0
+    loc:
+    original:
+  - _index: 70
+    id: 4690
+    valid: 1
+    lang: JP
+    name: アンデッドの至宝「エステル」
+    text: 「…っ、どこをまさぐってるのよ！ 魔力が戻ったら覚えてなさいよ……！ 後悔させてやるんだから！」
+    type: 1
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot: panty
+    isStatic: 0
+    done: 0
+    loc:
+    original: パンティー
+  - _index: 71
+    id: 4971
+    valid: 1
+    lang: JP
+    name: ミス・ユースケ
+    text: 「酒はだいたい全部うまい」
+    type: 2
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 1
+    done: 1
+    loc: kapul
+    original:
+  - _index: 72
+    id: 5089
+    valid: 1
+    lang: JP
+    name: ひねくれもの「ウェジー」
+    text:
+    type: 4
+    skin: 0
+    gender: 1
+    tree:
+    deity:
+    chara: dog
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original: 狐（犬）
+  - _index: 73
+    id: 5140
+    valid: 1
+    lang: JP
+    name: ハロウィンの夜「ルミナ」
+    text: 「とりっくおあとりっく！」
+    type: 2
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 74
+    id: 5237
+    valid: 1
+    lang: JP
+    name: ふぇざーちゃま
+    text:
+    type: 7
+    skin: 4
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 75
+    id: 5370
+    valid: 1
+    lang: CN
+    name: 幻想时间
+    text: 「好想变成美少女啊......」
+    type: 1
+    skin: 3
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot: 336
+    isStatic: 0
+    done: 0
+    loc:
+    original: ホルモン薬,Potion
+  - _index: 76
+    id: 5506
+    valid: 1
+    lang:
+    name: uokun
+    text:
+    type: 4
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara: chicken
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original: 蛙（チキン）
+  - _index: 77
+    id: 5530
+    valid: 1
+    lang: JP
+    name: ホクホクの「ポテイト」
+    text:
+    type: 4
+    skin: 0
+    gender: 1
+    tree:
+    deity:
+    chara: sister
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original: 妹（少女、馬）
+  - _index: 78
+    id: 5664
+    valid: 1
+    lang: JP
+    name: 願いのひとかけら「クリムローゼ」
+    text: 「負けられないのっ！」
+    type: 2
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 1
+    done: 1
+    loc: kapul
+    original:
+  - _index: 79
+    id: 5750
+    valid: 1
+    lang: JP
+    name: 賢者の星屑「しむら」
+    text: 「この灯りがあなたの旅路を照らしますように」
+    type: 2
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 80
+    id: 5768
+    valid: 1
+    lang:
+    name: '"Lucien" The Guardian'
+    text: '"I can''t seem to escape this place, but at least I''m not lonely. I have a friend with me."'
+    type: 1
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot: helm
+    isStatic: 1
+    done: 1
+    loc: cursed manor
+    original:
+  - _index: 81
+    id: 5774
+    valid: 1
+    lang:
+    name: '"Eidolon" The Ether-Cursed'
+    text:
+    type: 7
+    skin: 4
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 82
+    id: 5780
+    valid: 1
+    lang: JP
+    name: 「生ける屍おじさん（36さい）」
+    text: 「死にたい。死にたい。殺してくれ。死ねたら異世界美少女転生して私TUEEEするんだ・・・」
+    type: 1
+    skin: 3
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot: staff
+    isStatic: 1
+    done: 1
+    loc: manor
+    original: 穢れた魔法少女のステッキ
+  - _index: 83
+    id: 5904
+    valid: 1
+    lang: JP
+    name: 致命的な災厄「ジャム」
+    text: 「この世界のエレアという種族は耳がとがっておらず、瞳や髪の色で判別されるようだ…」
+    type: 1
+    skin: 1
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot: crossbow
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 84
+    id: 91
+    valid: 1
+    lang: JP
+    name: 知者の記憶「なぎ」
+    text:
+    type: 6
+    skin: 0
+    gender: 2
+    tree:
+    deity: Harvest
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 85
+    id: 466
+    valid: 1
+    lang: JP
+    name: 忘れっぽい「けにー」
+    text:
+    type: 6
+    skin: 0
+    gender: 2
+    tree:
+    deity: Oblivion
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 86
+    id: 676
+    valid: 0
+    lang: JP
+    name: 夜明けのあばずれ「アイリース」
+    text: 「串刺しの骸を斜陽が照らす。明けぬ夜が無いように」
+    type: 1
+    skin: 2
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot: 沈まぬ陽もまた無いのである。
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 87
+    id: 788
+    valid: 1
+    lang: JP
+    name: 月を砕くダイヤモンド「エイラク」
+    text: 「もはやこれまで･･･」
+    type: 1
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot: sword
+    isStatic: 0
+    done: 0
+    loc:
+    original: 武器
+  - _index: 88
+    id: 902
+    valid: 1
+    lang: JP
+    name: 夢綴の語り部「ゆき」
+    text: 「夢見語り紡ぎ謡い、ついに私は神のゆめに辿り着いた」
+    type: 1
+    skin: 3
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot: altar
+    isStatic: 0
+    done: 0
+    loc:
+    original: 祭壇
+  - _index: 89
+    id: 986
+    valid: 0
+    lang: JP
+    name:
+    text:
+    type: 0
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 90
+    id: 1027
+    valid: 1
+    lang: JP
+    name: 呪われし竜姫「エリ」
+    text: 「穢れた魂の現身、憎むべき私の生きた証。それでも答えを探すなら血河の果てまで共に往くわ」
+    type: 1
+    skin: 3
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot: sword
+    isStatic: 1
+    done: 1
+    loc: manor
+    original: 長剣（☆付き、呪い付き、竜鱗素材固定でお願いします。もし、システム的に”呪い”状態に強弱の概念があるのであれば、この長剣には必ず強固な呪いが付与されており、簡単に解除できないようお願いします）
+  - _index: 91
+    id: 1241
+    valid: 1
+    lang: JP
+    name: おぱんちゅ大天使「モモロウ」
+    text:
+    type: 4
+    skin: 0
+    gender: 1
+    tree:
+    deity:
+    chara: pig
+    loot:
+    isStatic: 1
+    done: 1
+    loc: mysilia
+    original: 豚
+  - _index: 92
+    id: 1961
+    valid: 1
+    lang:
+    name: Sky Top
+    text: '"Burn in the everlasting ambyssion!"'
+    type: 2
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 93
+    id: 2182
+    valid: 1
+    lang: JP
+    name: 兄が先か妹が先か「セロリー」
+    text:
+    type: 5
+    skin: 2
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 94
+    id: 2458
+    valid: 1
+    lang: JP
+    name: 人生と書いて妹と読む
+    text:
+    type: 3
+    skin: 0
+    gender: 0
+    tree: random
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 95
+    id: 2961
+    valid: 1
+    lang: JP
+    name: 永遠に続く精神「とっとこ」
+    text: 「名前を刻むために木を傷つけることはしたくないし、冒険者として死ぬのはもっと嫌だ。私の最後の願いはただこれを灯すだけ」
+    type: 2
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 96
+    id: 3186
+    valid: 1
+    lang: JP
+    name: 夢見る骸「骨玉」
+    text: 「元々が最弱だったんだ。後は這い上がるだけだろ？」
+    type: 2
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 97
+    id: 3306
+    valid: 1
+    lang:
+    name: '"Nefertari" Eclipsed Sun'
+    text:
+    type: 5
+    skin: 1
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 98
+    id: 3450
+    valid: 1
+    lang: JP
+    name: 星の血痕「ユキ」
+    text:
+    type: 5
+    skin: 5
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 99
+    id: 3633
+    valid: 1
+    lang: JP
+    name: 夜の守り手「ミゼル」
+    text:
+    type: 4
+    skin: 0
+    gender: 1
+    tree:
+    deity:
+    chara: cat
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original: 仔猫
+  - _index: 100
+    id: 4554
+    valid: 1
+    lang: JP
+    name: 迷犬「ハチ」
+    text:
+    type: 4
+    skin: 0
+    gender: 2
+    tree:
+    deity:
+    chara: dog
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original: 犬
+  - _index: 101
+    id: 4565
+    valid: 1
+    lang: JP
+    name: 泣き叫ぶ妹「アテルナ」
+    text: 「黄金見つけた！」
+    type: 1
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot: spellbook
+    isStatic: 1
+    done: 1
+    loc: thives
+    original: ランダムな魔法書（可能であればさらに、杖＋オレン）
+  - _index: 102
+    id: 4731
+    valid: 1
+    lang:
+    name: '"Isabelle" Studious Egg'
+    text:
+    type: 5
+    skin: 2
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 103
+    id: 4800
+    valid: 1
+    lang: JP
+    name: 森を拓く者「ドルやま」
+    text: 「私が落とした斧は…」
+    type: 1
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot: axe_hand
+    isStatic: 0
+    done: 0
+    loc:
+    original: 斧
+  - _index: 104
+    id: 4947
+    valid: 1
+    lang: JP
+    name: 淀んだ流体の妹「トーフ」
+    text:
+    type: 5
+    skin: 2
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 105
+    id: 4965
+    valid: 1
+    lang: JP
+    name: 闇の魔女「アマフィス」
+    text:
+    type: 3
+    skin: 0
+    gender: 0
+    tree: random
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 106
+    id: 5053
+    valid: 1
+    lang:
+    name: “Lichta” Sleep in Universe
+    text:
+    type: 4
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara: cat
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original: Any weapon as a pet or Flying cat (Cat)
+  - _index: 107
+    id: 5252
+    valid: 1
+    lang: JP
+    name: ルナタの友達「トロ」
+    text:
+    type: 4
+    skin: 0
+    gender: 2
+    tree:
+    deity:
+    chara: dog
+    loot:
+    isStatic: 1
+    done: 1
+    loc: mysilia
+    original: 犬（ヨークシャー・テリア）
+  - _index: 108
+    id: 5489
+    valid: 0
+    lang:
+    name: 枢機に記録す光
+    text:
+    type: 0
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 109
+    id: 5593
+    valid: 1
+    lang: JP
+    name: 光を求める終焉「レン」
+    text:
+    type: 6
+    skin: 0
+    gender: 2
+    tree:
+    deity: Harvest
+    chara:
+    loot:
+    isStatic: 1
+    done: 1
+    loc: kapul
+    original:
+  - _index: 110
+    id: 5756
+    valid: 1
+    lang: JP
+    name: 霧をまとう螺旋「凃際」
+    text: 「小さくも重く冷ややかだ。」
+    type: 1
+    skin: 5
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot: 742
+    isStatic: 0
+    done: 0
+    loc:
+    original: ほうき,破れた傘
+  - _index: 111
+    id: 5849
+    valid: 0
+    lang: JP
+    name:
+    text:
+    type: 0
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 112
+    id: 5971
+    valid: 1
+    lang: JP
+    name: 月歩きの玉兎「バニイ」
+    text: 「光るよ！」
+    type: 2
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 113
+    id: 543
+    valid: 1
+    lang: JP
+    name: 妖精型終末警備自動人形「アカネコ」
+    text: 「ネジを巻いてください。」
+    type: 1
+    skin: 3
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot: 535
+    isStatic: 0
+    done: 0
+    loc:
+    original: 花,きれいな花
+  - _index: 114
+    id: 1105
+    valid: 1
+    lang: JP
+    name: 月明かりの機工兵「コスモス」
+    text:
+    type: 6
+    skin: 0
+    gender: 1
+    tree:
+    deity: Machine
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 115
+    id: 2170
+    valid: 1
+    lang: JP
+    name: 小さな白銀「URAL」
+    text: 「もっとLuckが欲しい...」
+    type: 2
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 116
+    id: 2871
+    valid: 1
+    lang: JP
+    name: 白の「オヌー」
+    text:
+    type: 4
+    skin: 0
+    gender: 2
+    tree:
+    deity:
+    chara: putty
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original: 銀眼の斬殺者(プチ)
+  - _index: 117
+    id: 3656
+    valid: 1
+    lang:
+    name: “cola” The silent cat
+    text:
+    type: 4
+    skin: 0
+    gender: 2
+    tree:
+    deity:
+    chara: cat
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original: cat
+  - _index: 118
+    id: 3848
+    valid: 1
+    lang:
+    name: “Pigiron” the rat king
+    text: ” Rat-a-tat-tatted and all the rats scattered”
+    type: 1
+    skin: 1
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot: 869
+    isStatic: 0
+    done: 0
+    loc:
+    original: rubber duck,“Rat tail or rabbit tail”
+  - _index: 119
+    id: 4862
+    valid: 1
+    lang: JP
+    name: ごろごろすり寄る「アス」
+    text:
+    type: 4
+    skin: 1
+    gender: 2
+    tree:
+    deity:
+    chara: cat
+    loot:
+    isStatic: 1
+    done: 1
+    loc: yowyn cat cafe
+    original: シルバーキャット(猫)
+  - _index: 120
+    id: 5292
+    valid: 1
+    lang: JP
+    name: 破壊の悦楽「石田 アマノ」
+    text:
+    type: 3
+    skin: 0
+    gender: 0
+    tree: random
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 121
+    id: 5470
+    valid: 1
+    lang: JP
+    name: 侍魂のリッジ「ヤスカ」
+    text:
+    type: 3
+    skin: 0
+    gender: 0
+    tree: cedar
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 122
+    id: 5765
+    valid: 1
+    lang: JP
+    name: 酒好き「タナカ」
+    text: 「今日も酒がうまい！」
+    type: 1
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot: 58
+    isStatic: 0
+    done: 0
+    loc:
+    original: ビア,呪われた酒
+  - _index: 123
+    id: 5993
+    valid: 1
+    lang: JP
+    name: 根の上の猫「ルートン」
+    text:
+    type: 4
+    skin: 0
+    gender: 2
+    tree:
+    deity:
+    chara: cat
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original: cat
+  - _index: 124
+    id: 182
+    valid: 1
+    lang: JP
+    name: 死霊と眠る者「ネムイ」
+    text: 「諦めないぞ！」
+    type: 1
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot: dagger
+    isStatic: 0
+    done: 0
+    loc:
+    original: 細剣
+  - _index: 125
+    id: 726
+    valid: 1
+    lang: JP
+    name: 立派な尻尾の「エルヴィス」
+    text: 「最高の猫には最高の灯りを」
+    type: 2
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 1
+    done: 1
+    loc: olvina
+    original:
+  - _index: 126
+    id: 901
+    valid: 1
+    lang:
+    name: '"Tanaka"The Red Wizard'
+    text: '"Workers of Vernis unite!"'
+    type: 1
+    skin: 2
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot: blunt_hammer
+    isStatic: 0
+    done: 0
+    loc:
+    original: Hammer and sickle
+  - _index: 127
+    id: 5076
+    valid: 0
+    lang: JP
+    name:
+    text:
+    type: 0
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 128
+    id: 5160
+    valid: 1
+    lang:
+    name: lu
+    text: '"Happy birthday to you.You can make a wish!!!"'
+    type: 1
+    skin: 3
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot: rod_wish
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 129
+    id: 1328
+    valid: 1
+    lang: JP
+    name: えいえんのはどう「みずか」
+    text: 「・・・えいえそは、あるよ」
+    type: 2
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 130
+    id: 1339
+    valid: 1
+    lang: JP
+    name: 叫べ幸運「片桐」
+    text:
+    type: 6
+    skin: 0
+    gender: 2
+    tree:
+    deity: Luck
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 131
+    id: 2110
+    valid: 1
+    lang: JP
+    name: 希望のきらめき
+    text: 「光より速く！」
+    type: 2
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 132
+    id: 2240
+    valid: 1
+    lang: JP
+    name: TweetBot「Elica」
+    text:
+    type: 4
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara: dog_mine
+    loot:
+    isStatic: 1
+    done: 1
+    loc: miral
+    original: アンドロイド
+  - _index: 133
+    id: 4124
+    valid: 1
+    lang: JP
+    name: 世界は二人のために
+    text:
+    type: 5
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 1
+    done: 1
+    loc: cursed manor
+    original:
+  - _index: 134
+    id: 4151
+    valid: 1
+    lang: JP
+    name: 寄り添う者「ルウ」
+    text:
+    type: 4
+    skin: 0
+    gender: 1
+    tree:
+    deity:
+    chara: dog
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original: 犬
+  - _index: 135
+    id: 4694
+    valid: 1
+    lang: JP
+    name: あえげ不運「片桐」
+    text: 「これを食べれば俺にも幸運の女神様が…んぐっ！」
+    type: 1
+    skin: 4
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot: kagamimochi
+    isStatic: 1
+    done: 1
+    loc: graveyard
+    original: 米、鏡もち
+  - _index: 136
+    id: 336
+    valid: 1
+    lang:
+    name: '"Zheng" The Dehydrated Snaily'
+    text:
+    type: 7
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 137
+    id: 1253
+    valid: 0
+    lang: JP
+    name:
+    text:
+    type: 2
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 1
+    done: 0
+    loc:
+    original:
+  - _index: 138
+    id: 2066
+    valid: 1
+    lang: JP
+    name: 納屋に潜むもの「ホレウム」
+    text:
+    type: 6
+    skin: 0
+    gender: 0
+    tree:
+    deity: Healing
+    chara:
+    loot:
+    isStatic: 1
+    done: 1
+    loc: kapul
+    original:
+  - _index: 139
+    id: 2968
+    valid: 1
+    lang:
+    name: '"Yuyi and Eva"'
+    text: '"Mai, if you''re reading this, don''t forget to do your homework!"'
+    type: 2
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 140
+    id: 4223
+    valid: 1
+    lang: JP
+    name: トカゲアザラゴン
+    text:
+    type: 3
+    skin: 0
+    gender: 0
+    tree: random
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 141
+    id: 4628
+    valid: 1
+    lang: JP
+    name: alcoholhigh
+    text: 「イルヴァに祝福を」
+    type: 2
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 1
+    done: 1
+    loc: noyel
+    original:
+  - _index: 142
+    id: 5181
+    valid: 1
+    lang: JP
+    name: 朝寝坊の斥候「ギノート」
+    text: 「追放者が好きなんだ…」
+    type: 2
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 143
+    id: 5551
+    valid: 0
+    lang: JP
+    name:
+    text:
+    type: 0
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 144
+    id: 5678
+    valid: 1
+    lang: JP
+    name: 光と共にある「なおたろう」
+    text: 「全ての人に光あれ！」
+    type: 2
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 145
+    id: 5772
+    valid: 1
+    lang: JP
+    name: 鬼の紫「サムス」
+    text:
+    type: 3
+    skin: 0
+    gender: 0
+    tree: random
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 146
+    id: 2320
+    valid: 1
+    lang: JP
+    name: 均衡の果て「ラグナ」
+    text:
+    type: 4
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara: rabbit
+    loot:
+    isStatic: 1
+    done: 1
+    loc: noyel
+    original: 兎
+  - _index: 147
+    id: 2590
+    valid: 1
+    lang:
+    name: Eloria was here!
+    text:
+    type: 3
+    skin: 0
+    gender: 0
+    tree: birch
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 148
+    id: 4852
+    valid: 1
+    lang: JP
+    name: '"TAKIO" The Trapper'
+    text: （全身が焼けた死体が転がっている。傍らに転がっているのは彼の仕事道具だろうか、どうやら道具の整備中に事故があったようだ。）
+    type: 1
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot: 184
+    isStatic: 0
+    done: 0
+    loc:
+    original: 骨くず、Burnt Bone Meat
+  - _index: 149
+    id: 5167
+    valid: 1
+    lang: JP
+    name: ファイアボール大好き「Radian」
+    text:
+    type: 6
+    skin: 0
+    gender: 2
+    tree:
+    deity: Element
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 150
+    id: 5550
+    valid: 1
+    lang: JP
+    name: 知恵のある兎「ふたよ」
+    text:
+    type: 4
+    skin: 0
+    gender: 2
+    tree:
+    deity:
+    chara: rabbit
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original: 兎
+  - _index: 151
+    id: 5635
+    valid: 1
+    lang: JP
+    name: 食べ歩き「ケン」
+    text: 「美味しい麻婆豆腐食べたい！あと蕎麦…かピッツァとパスタ！」
+    type: 2
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 152
+    id: 138
+    valid: 1
+    lang:
+    name: '"Grey" The Runner'
+    text: '"Are you the next Grim Reaper?"'
+    type: 1
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot: scythe
+    isStatic: 0
+    done: 0
+    loc:
+    original: Scythe
+  - _index: 153
+    id: 699
+    valid: 1
+    lang: JP
+    name: 「名もなき博徒」
+    text: 「骰の目は神のつぶやき……フリダシとアガリの狭間で」
+    type: 1
+    skin: 2
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot: map_treasure
+    isStatic: 1
+    done: 1
+    loc: manor
+    original: 宝の地図（不可能なら地図）
+  - _index: 154
+    id: 826
+    valid: 1
+    lang: JP
+    name: 季節のランタン
+    text: 「それは光と闇を作り出す」
+    type: 2
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 155
+    id: 930
+    valid: 1
+    lang: JP
+    name: こぼれおちた「メモリア」
+    text:
+    type: 5
+    skin: 2
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 156
+    id: 958
+    valid: 1
+    lang: JP
+    name: 星霜の魔女「ウィニ」
+    text: 「星の光をランタンに灯し、星屑の想いと共に…」
+    type: 2
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 157
+    id: 2758
+    valid: 1
+    lang: JP
+    name: 収穫の歌「アルフレート」
+    text: 「厳しい客だぜ」
+    type: 1
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot: lute
+    isStatic: 1
+    done: 1
+    loc: lumiest
+    original: 楽器
+  - _index: 158
+    id: 4794
+    valid: 1
+    lang: JP
+    name: 壊された死者「クルソスアンソス」
+    text: 「何度数えても12枚...あの1枚が足りない...誰かが持って行ってしまったのか。もう一度数えなくては。」
+    type: 1
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot: shield
+    isStatic: 1
+    done: 1
+    loc: graveyard
+    original: 盾
+  - _index: 159
+    id: 5000
+    valid: 0
+    lang:
+    name:
+    text:
+    type: 0
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 160
+    id: 5132
+    valid: 1
+    lang: JP
+    name: 兄を求めて彷徨う「チハヤ」
+    text:
+    type: 5
+    skin: 2
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 161
+    id: 5207
+    valid: 1
+    lang:
+    name: '"SeungKyun" The OrigamiMaster'
+    text:
+    type: 6
+    skin: 0
+    gender: 2
+    tree:
+    deity: Luck
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 162
+    id: 5261
+    valid: 1
+    lang: JP
+    name: 最後の猟犬「サーロス」
+    text: 「君達の歩みに幸運を」
+    type: 2
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 1
+    done: 1
+    loc: yowyn
+    original:
+  - _index: 163
+    id: 5299
+    valid: 1
+    lang: JP
+    name: 三角コーンを被る者「竹ダ」
+    text: 「ご安全に！」
+    type: 2
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 1
+    done: 1
+    loc: yowyn
+    original:
+  - _index: 164
+    id: 60
+    valid: 1
+    lang: JP
+    name: 蒼褪めた「メイセン」
+    text:
+    type: 6
+    skin: 0
+    gender: 2
+    tree:
+    deity: Luck
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 165
+    id: 193
+    valid: 1
+    lang: JP
+    name: 海の幸「えびとろ」
+    text: 「ぴちぴちだよ」
+    type: 2
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 166
+    id: 633
+    valid: 1
+    lang: JP
+    name: 統星の後星「マルジロウ」
+    text:
+    type: 4
+    skin: 0
+    gender: 2
+    tree:
+    deity:
+    chara: cat
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original: 猫
+  - _index: 167
+    id: 1745
+    valid: 1
+    lang: JP
+    name: 追憶の書架「リズリー」
+    text: 「この光が、貴方が忘れてしまった大切な思い出を照らし出しますように」
+    type: 2
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 1
+    done: 1
+    loc: noyel
+    original:
+  - _index: 168
+    id: 2971
+    valid: 1
+    lang: JP
+    name: 神のための下僕「遺伝子」
+    text:
+    type: 6
+    skin: 0
+    gender: 1
+    tree:
+    deity: Element
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 169
+    id: 3578
+    valid: 1
+    lang:
+    name: '"Enkidu" The Son of God'
+    text: '"The stairs in this place are killer..."'
+    type: 1
+    skin: 5
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot: 731
+    isStatic: 1
+    done: 1
+    loc: manor
+    original: vomit,shit or vomit or urine
+  - _index: 170
+    id: 3603
+    valid: 1
+    lang: JP
+    name: カタスケ
+    text:
+    type: 7
+    skin: 5
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 171
+    id: 4147
+    valid: 1
+    lang: JP
+    name: 暗号の世界「ルナタ」
+    text:
+    type: 4
+    skin: 0
+    gender: 1
+    tree:
+    deity:
+    chara: cat
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original: 猫(ソマリ)
+  - _index: 172
+    id: 4185
+    valid: 1
+    lang: JP
+    name: 災いを呼びし猫「クルツ」
+    text:
+    type: 6
+    skin: 0
+    gender: 1
+    tree:
+    deity: Luck
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 173
+    id: 4553
+    valid: 1
+    lang: JP
+    name: 羽ばたく少女「ルデア」
+    text: 「皆が笑顔になりますように♪」
+    type: 2
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 1
+    done: 1
+    loc: noyel
+    original:
+  - _index: 174
+    id: 4779
+    valid: 1
+    lang: JP
+    name: 世界で一つだけのランタン「TKTK」
+    text: 「今後の人生の中で今日が一番若い日」
+    type: 2
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 175
+    id: 5500
+    valid: 1
+    lang: JP
+    name: 笑えよ泣く(拷問中)
+    text:
+    type: 1
+    skin: 4
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot: torture_horse
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 176
+    id: 5573
+    valid: 1
+    lang: JP
+    name: 灰光る残り火「ササハ」
+    text: 「あと少しだけ燃えていたい...」
+    type: 2
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 177
+    id: 1270
+    valid: 1
+    lang: JP
+    name: コークロアの召し使い「マルティム」
+    text: 「黒く泡立つあの飲み物、お嬢様のためにはやく見つけなくては……」
+    type: 1
+    skin: 3
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot: 505
+    isStatic: 0
+    done: 0
+    loc:
+    original: 缶ジュース,飲料
+  - _index: 178
+    id: 2980
+    valid: 1
+    lang: JP
+    name: お天気屋「アヤ」
+    text:
+    type: 4
+    skin: 0
+    gender: 1
+    tree:
+    deity:
+    chara: cat
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original: 猫
+  - _index: 179
+    id: 3205
+    valid: 1
+    lang: JP
+    name: 危険な肉体「ツインテール顎鬚」
+    text:
+    type: 6
+    skin: 0
+    gender: 0
+    tree:
+    deity: Wind
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 180
+    id: 3359
+    valid: 1
+    lang: JP
+    name: 血の魔女「ブラッドベリー」
+    text: 「ブラッドベリーはプチを喉に詰まらせて死んだ」
+    type: 1
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot: spellbook
+    isStatic: 0
+    done: 0
+    loc:
+    original: 魔法書
+  - _index: 181
+    id: 4162
+    valid: 1
+    lang: JP
+    name: いつも寝ている猫「ハナ」
+    text:
+    type: 4
+    skin: 0
+    gender: 1
+    tree:
+    deity:
+    chara: cat
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original: 猫
+  - _index: 182
+    id: 4735
+    valid: 1
+    lang: JP
+    name: 罪を崩せない「hal8KURAGE」
+    text:
+    type: 4
+    skin: 0
+    gender: 1
+    tree:
+    deity:
+    chara: cat
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original: 猫
+  - _index: 183
+    id: 5164
+    valid: 1
+    lang: JP
+    name: 薄幸の「むよこぬよこ」
+    text:
+    type: 6
+    skin: 0
+    gender: 1
+    tree:
+    deity: Wind
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 184
+    id: 508
+    valid: 1
+    lang:
+    name: Snokoi
+    text:
+    type: 7
+    skin: 3
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 1
+    done: 1
+    loc: casino
+    original:
+  - _index: 185
+    id: 692
+    valid: 1
+    lang: JP
+    name: イスの偉大なる種族の狂信者「イチトゼロ」
+    text: 「こちらを睨みつける琥珀色の瞳、しなやかで器用な触手達、臓物と見紛うような肉の胴体… ああ、私は魅入られてしまったようだ！」
+    type: 1
+    skin: 2
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot: tool_art
+    isStatic: 1
+    done: 1
+    loc: manor
+    original: イーゼル
+  - _index: 186
+    id: 812
+    valid: 1
+    lang: JP
+    name: ジュアの狂信者「Onasu」
+    text:
+    type: 6
+    skin: 0
+    gender: 0
+    tree:
+    deity: Healing
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 187
+    id: 1022
+    valid: 1
+    lang: JP
+    name: 兄を忘れた「リタ」
+    text:
+    type: 5
+    skin: 2
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 188
+    id: 1163
+    valid: 1
+    lang: JP
+    name: 残忍なるお告げ「サティ」
+    text: 「こんな死に方なんて！」
+    type: 1
+    skin: 4
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot: dagger
+    isStatic: 0
+    done: 0
+    loc:
+    original: 短剣
+  - _index: 189
+    id: 1887
+    valid: 0
+    lang: JP
+    name:
+    text:
+    type: 0
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 1
+    done: 0
+    loc:
+    original:
+  - _index: 190
+    id: 1892
+    valid: 1
+    lang: JP
+    name: 「ハトムギ」
+    text:
+    type: 3
+    skin: 0
+    gender: 0
+    tree: random
+    deity:
+    chara:
+    loot:
+    isStatic: 1
+    done: 1
+    loc: specwing
+    original:
+  - _index: 191
+    id: 2181
+    valid: 1
+    lang: JP
+    name: 甘ったれな小心者「てこすけ」
+    text:
+    type: 4
+    skin: 0
+    gender: 1
+    tree:
+    deity:
+    chara: cat
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original: 猫
+  - _index: 192
+    id: 4521
+    valid: 1
+    lang:
+    name: '"Fluffy" White Toy Maltese'
+    text:
+    type: 4
+    skin: 0
+    gender: 1
+    tree:
+    deity:
+    chara: dog
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original: dog
+  - _index: 193
+    id: 4973
+    valid: 0
+    lang:
+    name:
+    text:
+    type: 0
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 194
+    id: 490
+    valid: 1
+    lang: JP
+    name: 青いナスの妖精「青井ナスコ」
+    text: 「諦めなければ…また願いは叶うはずだナス！」
+    type: 1
+    skin: 2
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot: rod_wish
+    isStatic: 0
+    done: 0
+    loc:
+    original: 願いの杖（使用済み）
+  - _index: 195
+    id: 3912
+    valid: 1
+    lang:
+    name: '"Flippy" The Shocked Frog'
+    text:
+    type: 4
+    skin: 0
+    gender: 2
+    tree:
+    deity:
+    chara: putty
+    loot:
+    isStatic: 1
+    done: 1
+    loc: yowyn
+    original: Frog (Putit)
+  - _index: 196
+    id: 4590
+    valid: 1
+    lang: JP
+    name: 子うさぎ「ロロ」
+    text:
+    type: 6
+    skin: 0
+    gender: 0
+    tree:
+    deity: Luck
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 197
+    id: 879
+    valid: 1
+    lang: JP
+    name: 狸顔の「メイ」
+    text:
+    type: 4
+    skin: 0
+    gender: 1
+    tree:
+    deity:
+    chara: dog
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original: 犬
+  - _index: 198
+    id: 2531
+    valid: 1
+    lang: JP
+    name: 魂呑み異形に恋する卵「みるっぱい」
+    text: 「痺れるような『運命の出会い』を……」
+    type: 1
+    skin: 3
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot: meat_marble
+    isStatic: 0
+    done: 0
+    loc:
+    original: ハーブ（無ければ『冷蔵庫』or『卵』or『乳』or『プチの肉』）
+  - _index: 199
+    id: 3351
+    valid: 1
+    lang: JP
+    name: 酒場の守り人「コウ」
+    text: 「飲みすぎ注意！意識があるうちにお家に帰るんだな！」
+    type: 2
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 1
+    done: 1
+    loc: yowyn
+    original:
+  - _index: 200
+    id: 4722
+    valid: 1
+    lang:
+    name: '"Wyrm" Little Brother'
+    text:
+    type: 3
+    skin: 0
+    gender: 0
+    tree: cedar
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 201
+    id: 5495
+    valid: 1
+    lang: JP
+    name: 遺墨の君「ボク」
+    text:
+    type: 4
+    skin: 2
+    gender: 2
+    tree:
+    deity:
+    chara: cat
+    loot:
+    isStatic: 1
+    done: 1
+    loc: kapul
+    original: 黒猫
+  - _index: 202
+    id: 5912
+    valid: 1
+    lang: JP
+    name: らんらん
+    text:
+    type: 4
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara: pig
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original: 豚
+  - _index: 203
+    id: 3758
+    valid: 0
+    lang: JP
+    name:
+    text:
+    type: 0
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 204
+    id: 3815
+    valid: 1
+    lang:
+    name: '"Simin Lei" Blade of the Darkmoon'
+    text: '"Now only embers remain… Prepare yourself once more and Embrace The Darkness!"(Chinese: 2,“雷斯敏”暗月之剑, "如今仅剩余火尚存……做好准备、再次拥抱黑暗!")'
+    type: 2
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 205
+    id: 5367
+    valid: 1
+    lang: JP
+    name: 「うつけと呼ばれた男」
+    text: 「是非に及ばず」
+    type: 1
+    skin: 5
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot: armor_ring
+    isStatic: 0
+    done: 0
+    loc:
+    original: 漆黒の鎧
+  - _index: 206
+    id: 2378
+    valid: 1
+    lang: JP
+    name: 無双なる伴侶「アルネコ」
+    text:
+    type: 3
+    skin: 0
+    gender: 0
+    tree: cherry
+    deity:
+    chara:
+    loot:
+    isStatic: 1
+    done: 1
+    loc: olvina
+    original:
+  - _index: 207
+    id: 4523
+    valid: 0
+    lang: JP
+    name:
+    text:
+    type: 0
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 1
+    done: 0
+    loc:
+    original:
+  - _index: 208
+    id: 4609
+    valid: 1
+    lang: JP
+    name: 腕を増やしたかった外科医
+    text: 「増えた足を切り売りして資金を‥」
+    type: 1
+    skin: 2
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot: 192
+    isStatic: 1
+    done: 1
+    loc: derphy
+    original: 工具、スカルペル
+  - _index: 209
+    id: 1460
+    valid: 1
+    lang: JP
+    name: テツオニ
+    text:
+    type: 3
+    skin: 0
+    gender: 0
+    tree: cherry
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 210
+    id: 3622
+    valid: 1
+    lang: JP
+    name: 絶対中庸「イイダ」
+    text: 「鎧を着ていなければ即死だった。。。」
+    type: 1
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot: armor_light
+    isStatic: 0
+    done: 0
+    loc:
+    original: 鎧系統の防具
+  - _index: 211
+    id: 4778
+    valid: 1
+    lang: JP
+    name: けやきの森「トモ」
+    text:
+    type: 3
+    skin: 0
+    gender: 0
+    tree: cherry
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 212
+    id: 5274
+    valid: 1
+    lang:
+    name: '"Iris"'
+    text:
+    type: 5
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 213
+    id: 5283
+    valid: 1
+    lang: JP
+    name: 炎の崇拝者「メフル」
+    text:
+    type: 6
+    skin: 0
+    gender: 1
+    tree:
+    deity: Element
+    chara:
+    loot:
+    isStatic: 1
+    done: 1
+    loc: kapul
+    original:
+  - _index: 214
+    id: 5513
+    valid: 1
+    lang: JP
+    name: ミッドナズル
+    text:
+    type: 6
+    skin: 0
+    gender: 2
+    tree:
+    deity: Harvest
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 215
+    id: 913
+    valid: 1
+    lang: JP
+    name: メイドインデス「ひえだ」
+    text:
+    type: 4
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara: putty_snow
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original: 雪プチ
+  - _index: 216
+    id: 1475
+    valid: 1
+    lang: JP
+    name: 妻を恐れる者「Yuki」
+    text: 「最高の瞬間のためにこの一本を隠しておかなくては…！」
+    type: 1
+    skin: 2
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot: crimAle
+    isStatic: 0
+    done: 0
+    loc:
+    original: クリムエール
+  - _index: 217
+    id: 2296
+    valid: 1
+    lang: JP
+    name: 一文不通の「カズヒサ」
+    text: 「勉強しておけばよかった」
+    type: 1
+    skin: 3
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot: scroll
+    isStatic: 0
+    done: 0
+    loc:
+    original: 巻物
+  - _index: 218
+    id: 2688
+    valid: 0
+    lang: JP
+    name:
+    text:
+    type: 0
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 219
+    id: 3517
+    valid: 1
+    lang: JP
+    name: お兄ちゃんは永遠に「エルリーナ」
+    text:
+    type: 5
+    skin: 1
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 1
+    done: 1
+    loc: cursed manor
+    original:
+  - _index: 220
+    id: 4410
+    valid: 1
+    lang:
+    name: '"Clear" The In-loved Warmage'
+    text: '"Lily...Pael...I''m sorry... "'
+    type: 1
+    skin: 3
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot: potion
+    isStatic: 1
+    done: 1
+    loc: noyel
+    original: Potion of Cure Corruption
+  - _index: 221
+    id: 4599
+    valid: 0
+    lang: JP
+    name:
+    text:
+    type: 0
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 222
+    id: 4826
+    valid: 1
+    lang: JP
+    name: 復讐を誓った者「ドフィ」
+    text: 「何をされても生き延びて… おまえらを一人残らず 殺しに行く」
+    type: 1
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot: 212
+    isStatic: 0
+    done: 0
+    loc:
+    original: タオル,絆創膏
+  - _index: 223
+    id: 559
+    valid: 1
+    lang: JP
+    name: 白い靴下の猫「りむ」
+    text:
+    type: 4
+    skin: 0
+    gender: 1
+    tree:
+    deity:
+    chara: cat
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original: 仔猫
+  - _index: 224
+    id: 894
+    valid: 1
+    lang: JP
+    name: 妖精追跡者「遊馬使」
+    text: 「採掘はすべてを解決する！」
+    type: 1
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot: pickaxe
+    isStatic: 0
+    done: 0
+    loc:
+    original: つるはし
+  - _index: 225
+    id: 2707
+    valid: 1
+    lang: JP
+    name: 黄金の心臓「コータ」
+    text:
+    type: 4
+    skin: 0
+    gender: 2
+    tree:
+    deity:
+    chara: cat
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original: 猫
+  - _index: 226
+    id: 5514
+    valid: 1
+    lang: JP
+    name: 鬼を狩る漆黒「シシト」
+    text: 「これを、残しておこう…後に続く者の為に」
+    type: 1
+    skin: 2
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot: scythe
+    isStatic: 1
+    done: 1
+    loc: graveyard
+    original: 大鎌
+  - _index: 227
+    id: 1085
+    valid: 1
+    lang: JP
+    name: 孤独の押し売り「mujintou」
+    text:
+    type: 3
+    skin: 0
+    gender: 0
+    tree: random
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 228
+    id: 1485
+    valid: 1
+    lang: JP
+    name: 石割り「シンクマン」
+    text:
+    type: 1
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 229
+    id: 3114
+    valid: 1
+    lang: JP
+    name: 帰還せし妹「ナーシャ」
+    text:
+    type: 5
+    skin: 4
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 230
+    id: 587
+    valid: 1
+    lang: JP
+    name: あっつぁん
+    text: 「冒険者へひと時の安らぎの灯を…」
+    type: 2
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 231
+    id: 897
+    valid: 0
+    lang: CN
+    name:
+    text:
+    type: 0
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 232
+    id: 2710
+    valid: 1
+    lang: JP
+    name: 間っ子の「ドリダクシャトラ」
+    text:
+    type: 6
+    skin: 0
+    gender: 2
+    tree:
+    deity: Earth
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 233
+    id: 2969
+    valid: 1
+    lang: JP
+    name: もつむり
+    text:
+    type: 7
+    skin: 3
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 234
+    id: 3133
+    valid: 1
+    lang: JP
+    name: 少女らしい跳躍「リア」
+    text: 「あなたを立派に育てる上げる事が私の全て、あなたの力になれた事が私の誇りでした」
+    type: 1
+    skin: 5
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot: string
+    isStatic: 1
+    done: 1
+    loc: derphy
+    original: 紐
+  - _index: 235
+    id: 4819
+    valid: 0
+    lang:
+    name: '"Breakfast" The Stray Bitch'
+    text:
+    type: 4
+    skin: 0
+    gender: 1
+    tree:
+    deity:
+    chara: dog
+    loot:
+    isStatic: 1
+    done: 0
+    loc:
+    original: Puppy (please leave this uncredited or anonymously credited)
+  - _index: 236
+    id: 5862
+    valid: 1
+    lang:
+    name: '"Reinks" Seeker of Paradise'
+    text: '"My body broken, eyes heavy, my time has come…I return to the soul stream, so she may guide me back to the promised land."'
+    type: 1
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot: spellbook
+    isStatic: 0
+    done: 0
+    loc:
+    original: Ice Magic Spellbook
+  - _index: 237
+    id: 65
+    valid: 1
+    lang: JP
+    name: 雲海を渡る旅鳥「雲猫」
+    text:
+    type: 4
+    skin: 0
+    gender: 1
+    tree:
+    deity:
+    chara: chicken
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original: 鳥(鶏)
+  - _index: 238
+    id: 447
+    valid: 1
+    lang: JP
+    name: 彼氏が別れた「ギャル」
+    text: 「っょぃ。勝てなぃ」
+    type: 1
+    skin: 3
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot: sword_katana
+    isStatic: 1
+    done: 1
+    loc: sewer
+    original: 火炎属性の刀
+  - _index: 239
+    id: 581
+    valid: 1
+    lang: JP
+    name: 罪人「ゲス」
+    text:
+    type: 6
+    skin: 0
+    gender: 2
+    tree:
+    deity: Harvest
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 240
+    id: 3031
+    valid: 1
+    lang: JP
+    name: エウダーナの射手「イルラナ」
+    text: 「ティリスではこの光景が普通なのか？」
+    type: 2
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 241
+    id: 4143
+    valid: 1
+    lang: JP
+    name: 惰眠を貪る「ミース」
+    text: 「睡眠を大切にね！」
+    type: 1
+    skin: 2
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot: 460
+    isStatic: 0
+    done: 0
+    loc:
+    original: 簡易ベッド,抱き枕（ダメそうなら寝具類でお願いします）
+  - _index: 242
+    id: 4750
+    valid: 1
+    lang: JP
+    name: 沈黙の小姫「リリィ」
+    text:
+    type: 4
+    skin: 0
+    gender: 1
+    tree:
+    deity:
+    chara: putty_snow
+    loot:
+    isStatic: 1
+    done: 1
+    loc: noyel
+    original: 雪プチ（ドラゴン）
+  - _index: 243
+    id: 5628
+    valid: 1
+    lang: JP
+    name: 縺繧もやし
+    text:
+    type: 3
+    skin: 0
+    gender: 0
+    tree: random
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 244
+    id: 594
+    valid: 1
+    lang: JP
+    name: 銀の微熱
+    text: 「まるで熱に浮かされたように、ただ星を目指して進み続けてきた」
+    type: 2
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 1
+    done: 1
+    loc: olvina
+    original:
+  - _index: 245
+    id: 4894
+    valid: 1
+    lang: JP
+    name: 絞首公「りいねあ」
+    text: 「次のそなたはいますこし上手く死ぬだろう」
+    type: 2
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 1
+    done: 1
+    loc: kapul
+    original:
+  - _index: 246
+    id: 351
+    valid: 1
+    lang: JP
+    name: プラマイ
+    text:
+    type: 7
+    skin: 3
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 1
+    done: 1
+    loc: casino
+    original:
+  - _index: 247
+    id: 3318
+    valid: 1
+    lang: JP
+    name: かわいすぎる妖精「セイレア」
+    text:
+    type: 3
+    skin: 0
+    gender: 0
+    tree: random
+    deity:
+    chara:
+    loot:
+    isStatic: 1
+    done: 1
+    loc: specwing
+    original:
+  - _index: 248
+    id: 4891
+    valid: 1
+    lang: JP
+    name: 淫乱たまたま娘
+    text:
+    type: 6
+    skin: 0
+    gender: 0
+    tree:
+    deity: Harmony
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 249
+    id: 8
+    valid: 0
+    lang: JP
+    name:
+    text:
+    type: 0
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 250
+    id: 794
+    valid: 1
+    lang: JP
+    name: 壊れた人形「フラジール」
+    text: 「わたしのからだ…これだけしか残ってないけれど、どこかの誰かの灯火になれますように」
+    type: 2
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 251
+    id: 4198
+    valid: 1
+    lang: JP
+    name: deepmoon
+    text: 「街の階段を窃盗して自宅に設置すると、その街にワープできるようになるぞ！」
+    type: 2
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 1
+    done: 1
+    loc: kapul
+    original:
+  - _index: 252
+    id: 4743
+    valid: 1
+    lang: JP
+    name: 誰かの傍にいたい「月の欠片」
+    text:
+    type: 4
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara: rabbit
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original: 兎
+  - _index: 253
+    id: 5471
+    valid: 1
+    lang: JP
+    name: 聡明な愚者「うちゅー」
+    text: 「最後に必要なのは知識ではない、食べ物だ！」
+    type: 1
+    skin: 2
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot: book
+    isStatic: 0
+    done: 0
+    loc:
+    original: 本（ランダム希望）
+  - _index: 254
+    id: 77
+    valid: 1
+    lang: JP
+    name: 御稲荷派「狐玉」
+    text:
+    type: 6
+    skin: 0
+    gender: 2
+    tree:
+    deity: Luck
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 255
+    id: 2035
+    valid: 1
+    lang: JP
+    name: 哀れな探索者「クロハコ」
+    text: 「ここに宝物が埋まってる筈なんだ！！*チョドーン*」
+    type: 1
+    skin: 5
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot: map_treasure
+    isStatic: 0
+    done: 0
+    loc:
+    original: 宝の地図
+  - _index: 256
+    id: 1060
+    valid: 1
+    lang: JP
+    name: 風の旅人「風来人1号」
+    text: 「さて今日も旅に出ようか」
+    type: 1
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot: shoes
+    isStatic: 1
+    done: 1
+    loc: god
+    original: 履物
+  - _index: 257
+    id: 4906
+    valid: 1
+    lang: JP
+    name: ウートフおじさん「yesu」
+    text: 「イルヴァの大地にこの灯りが輝く限り、私の目にも光が差し込むでしょう」
+    type: 2
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 258
+    id: 6002
+    valid: 1
+    lang: JP
+    name: 荒川を走りぬける「イニ子」
+    text:
+    type: 4
+    skin: 0
+    gender: 1
+    tree:
+    deity:
+    chara: dog
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original: 犬
+  - _index: 259
+    id: 471
+    valid: 1
+    lang: JP
+    name: うっかり冒険者「パラド」
+    text: 「どうして誰も助けてくれないんだ…」
+    type: 1
+    skin: 5
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot: crimAle
+    isStatic: 0
+    done: 0
+    loc:
+    original: 呪い酒
+  - _index: 260
+    id: 639
+    valid: 1
+    lang: JP
+    name: 帝国特異技術被検体「改良型：プロトみーちゃん」
+    text:
+    type: 5
+    skin: 2
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 261
+    id: 1882
+    valid: 1
+    lang: JP
+    name: MURAKUMO
+    text:
+    type: 7
+    skin: 3
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 262
+    id: 4774
+    valid: 1
+    lang: JP
+    name: 暗き者「ハーティ」
+    text:
+    type: 5
+    skin: 4
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 263
+    id: 5985
+    valid: 1
+    lang: JP
+    name: もちもち「おもち」
+    text:
+    type: 4
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara: putty
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original: 白いスライム（プチ）
+  - _index: 264
+    id: 5987
+    valid: 1
+    lang: JP
+    name: 言葉の崇拝者「コト」
+    text: 「我、学窓を訪う蛍火とならん」
+    type: 2
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 265
+    id: 81
+    valid: 1
+    lang: JP
+    name: 歴史の歌い手「クレイグ」
+    text: 「人から人へ、受け継がれる光」
+    type: 2
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 266
+    id: 324
+    valid: 1
+    lang: JP
+    name: ぽりー
+    text:
+    type: 4
+    skin: 0
+    gender: 1
+    tree:
+    deity:
+    chara: llama
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original: ラマ
+  - _index: 267
+    id: 536
+    valid: 1
+    lang:
+    name: '"Lulu" The Drunk Dog'
+    text:
+    type: 4
+    skin: 0
+    gender: 2
+    tree:
+    deity:
+    chara: dog
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original: Dog
+  - _index: 268
+    id: 909
+    valid: 1
+    lang: JP
+    name: 猫のような無限「モナカ」
+    text: 「祈りは必要ない。我が魂は転生し、次の生を謳歌しているだろう。遺品がまだ残っているのなら、持っていくがいい」
+    type: 1
+    skin: 1
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot: chest3
+    isStatic: 1
+    done: 1
+    loc: god
+    original: 宝石で飾られた宝箱
+  - _index: 269
+    id: 1042
+    valid: 1
+    lang: JP
+    name: 妹にされた「みよかわ」
+    text:
+    type: 5
+    skin: 3
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 1
+    done: 1
+    loc: cursed manor
+    original:
+  - _index: 270
+    id: 1523
+    valid: 1
+    lang: JP
+    name: 虹の泣き声「ミツキ」
+    text: 「空のむこうにもわたしの演奏を届けたくなりました」
+    type: 1
+    skin: 3
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot: lute
+    isStatic: 0
+    done: 0
+    loc:
+    original: 楽器
+  - _index: 271
+    id: 2927
+    valid: 1
+    lang: JP
+    name: 鉢植えの「さぼてん」
+    text: 「どこにだって行けるし、なんだってできるはず！...はず！」
+    type: 2
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 1
+    done: 1
+    loc: yowyn
+    original:
+  - _index: 272
+    id: 3120
+    valid: 1
+    lang: JP
+    name: エイスに忘れ去られし者「セイヤ」
+    text:
+    type: 3
+    skin: 0
+    gender: 0
+    tree: random
+    deity:
+    chara:
+    loot:
+    isStatic: 1
+    done: 1
+    loc: olvina
+    original:
+  - _index: 273
+    id: 3199
+    valid: 1
+    lang: JP
+    name: 研究者「ラック」
+    text:
+    type: 6
+    skin: 0
+    gender: 2
+    tree:
+    deity: Machine
+    chara:
+    loot:
+    isStatic: 1
+    done: 1
+    loc: noyel
+    original:
+  - _index: 274
+    id: 4220
+    valid: 1
+    lang:
+    name: '"Clara" The Safe'
+    text:
+    type: 6
+    skin: 0
+    gender: 1
+    tree:
+    deity: Wind
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 275
+    id: 5102
+    valid: 1
+    lang: JP
+    name: 鉄塔住まいの「シナタ」
+    text:
+    type: 4
+    skin: 0
+    gender: 2
+    tree:
+    deity:
+    chara: cancer
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original: 蟹（犬） *Elinに火蟹がいればそれでお願いします
+  - _index: 276
+    id: 5498
+    valid: 0
+    lang:
+    name:
+    text:
+    type: 0
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 277
+    id: 5631
+    valid: 1
+    lang: JP
+    name: 残骸の足元に落ちていた本「私たちのバイブル」
+    text: 「主と私たちは尊重の真心によって一体となる。あなたの存在は私たちが証明する。私たちの言葉があなたの味方になる。」
+    type: 1
+    skin: 1
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot: 204
+    isStatic: 0
+    done: 0
+    loc:
+    original: 散らかった本
+  - _index: 278
+    id: 243
+    valid: 1
+    lang: JP
+    name: FishmanHorizon
+    text: 「釣りは生活を豊かにする。釣りをしたまえ」
+    type: 1
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot: fishingRod
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 279
+    id: 2329
+    valid: 1
+    lang: JP
+    name: ろみ
+    text: 「――日常にほんの少し、狂気を」
+    type: 1
+    skin: 5
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot: 234
+    isStatic: 0
+    done: 0
+    loc:
+    original: ゲームブック
+  - _index: 280
+    id: 4624
+    valid: 1
+    lang:
+    name: '"Danikuh" Hopeless Necromantic'
+    text:
+    type: 5
+    skin: 2
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 1
+    done: 1
+    loc: cursed manor
+    original:
+  - _index: 281
+    id: 5378
+    valid: 1
+    lang: JP
+    name: 紡がれし音色の奏者「クロコ」
+    text: 「私が倒れてもきっと誰かがこの音色を紡いでいってくれるから」
+    type: 1
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot: instrument_violin
+    isStatic: 0
+    done: 0
+    loc:
+    original: 武器
+  - _index: 282
+    id: 440
+    valid: 1
+    lang: JP
+    name: マッシュ
+    text: 「吊れば無敵になれると聞いたのに」
+    type: 1
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot: 862
+    isStatic: 0
+    done: 0
+    loc:
+    original: 渓流ロープ,頑丈なロープ
+  - _index: 283
+    id: 929
+    valid: 1
+    lang: JP
+    name: 幻想の元素「イツパトラー」
+    text:
+    type: 6
+    skin: 0
+    gender: 0
+    tree:
+    deity: Element
+    chara:
+    loot:
+    isStatic: 1
+    done: 1
+    loc: kapul
+    original:
+  - _index: 284
+    id: 1373
+    valid: 1
+    lang:
+    name: Oak
+    text:
+    type: 3
+    skin: 0
+    gender: 0
+    tree: mahogany
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 285
+    id: 1705
+    valid: 1
+    lang: JP
+    name: 闇が大好き「リュウヘイ」
+    text:
+    type: 4
+    skin: 0
+    gender: 2
+    tree:
+    deity:
+    chara: mandrake
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original: ドラゴン系
+  - _index: 286
+    id: 2606
+    valid: 1
+    lang:
+    name: Stella Irae
+    text: '"Scut! What the nyou talk funny... Did my bag just kill me?"'
+    type: 1
+    skin: 5
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot: spellbook
+    isStatic: 0
+    done: 0
+    loc:
+    original: Spellbook of 4-Dimensional Pocket (if that doesn't exist in Elin, an equivalent spell or, alternatively, any random spellbook)
+  - _index: 287
+    id: 3030
+    valid: 1
+    lang: JP
+    name: 風のオーケストラ「タクロー」
+    text:
+    type: 3
+    skin: 0
+    gender: 0
+    tree: random
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 288
+    id: 3152
+    valid: 0
+    lang: JP
+    name:
+    text:
+    type: 0
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 289
+    id: 3680
+    valid: 1
+    lang: JP
+    name: ネットミーム「なんて事だ、もう助からないゾ、ハート」
+    text:
+    type: 6
+    skin: 0
+    gender: 0
+    tree:
+    deity: Machine
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 290
+    id: 5422
+    valid: 1
+    lang: JP
+    name: ace job
+    text: （死因は餓死のようだ）
+    type: 1
+    skin: 2
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot: ring
+    isStatic: 0
+    done: 0
+    loc:
+    original: 刀
+  - _index: 291
+    id: 5504
+    valid: 1
+    lang:
+    name: '"Coco" The Cocoa Bean'
+    text:
+    type: 4
+    skin: 0
+    gender: 2
+    tree:
+    deity:
+    chara: rabbit
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original: Rabbit
+  - _index: 292
+    id: 5715
+    valid: 0
+    lang: JP
+    name:
+    text:
+    type: 0
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 293
+    id: 1958
+    valid: 1
+    lang: JP
+    name: 永遠の赤「AKARI」
+    text:
+    type: 5
+    skin: 4
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 294
+    id: 2567
+    valid: 1
+    lang: JP
+    name: 哲学猫「ぽに」
+    text:
+    type: 4
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara: cat
+    loot:
+    isStatic: 1
+    done: 1
+    loc: kapul
+    original: 猫
+  - _index: 295
+    id: 3067
+    valid: 1
+    lang:
+    name: '"Pete"'
+    text:
+    type: 4
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara: dog
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 296
+    id: 3230
+    valid: 1
+    lang: JP
+    name: 仏心鬼手の治癒師「Yukkie」
+    text: 「一つでも多く...!」
+    type: 1
+    skin: 5
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot: potion
+    isStatic: 0
+    done: 0
+    loc:
+    original: 重症治癒のポーション
+  - _index: 297
+    id: 4125
+    valid: 1
+    lang:
+    name: '"Gorbage" The Filthy'
+    text:
+    type: 4
+    skin: 0
+    gender: 1
+    tree:
+    deity:
+    chara: putty
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original: Putit
+  - _index: 298
+    id: 4176
+    valid: 1
+    lang: JP
+    name: 血まみれ「ヨドラ」
+    text: 「一杯の井戸水を求めて、数多の冒険者が魂だけになった。あぁ、すばしっこい奴らめ！！」
+    type: 1
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot: water
+    isStatic: 0
+    done: 0
+    loc:
+    original: 水
+  - _index: 299
+    id: 4179
+    valid: 1
+    lang: JP
+    name: 狐の魂｢ミケ｣
+    text:
+    type: 4
+    skin: 0
+    gender: 2
+    tree:
+    deity:
+    chara: dog
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original: 狐(仔犬)
+  - _index: 300
+    id: 5064
+    valid: 0
+    lang: JP
+    name: 「星光の導きを！」
+    text:
+    type: 0
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 301
+    id: 5915
+    valid: 1
+    lang: JP
+    name: 温かなひかり「ネオンクロシバ」
+    text:
+    type: 5
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 302
+    id: 390
+    valid: 1
+    lang: JP
+    name: 歴史を見る「ヒストリオ」
+    text: 「本は明るい場所で読もう」
+    type: 2
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 303
+    id: 805
+    valid: 1
+    lang:
+    name: '"Penta" The Disloyal Dog'
+    text:
+    type: 4
+    skin: 0
+    gender: 1
+    tree:
+    deity:
+    chara: dog
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original: Dog
+  - _index: 304
+    id: 866
+    valid: 1
+    lang: JP
+    name: 腹を切るもの「ボーン伯爵」
+    text: 「腹切っても腹切ってもただの骨」
+    type: 1
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot: dagger
+    isStatic: 0
+    done: 0
+    loc:
+    original: 包丁
+  - _index: 305
+    id: 873
+    valid: 1
+    lang:
+    name: '"Zoomerman" Last Witness'
+    text: '"May we witness the moment of final victory together."'
+    type: 2
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 306
+    id: 936
+    valid: 1
+    lang:
+    name: Adria
+    text:
+    type: 5
+    skin: 3
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 307
+    id: 1589
+    valid: 1
+    lang: JP
+    name: 腐っても妹「エミリー」
+    text:
+    type: 5
+    skin: 3
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 1
+    done: 1
+    loc: cursed manor
+    original:
+  - _index: 308
+    id: 2406
+    valid: 0
+    lang:
+    name:
+    text:
+    type: 0
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 309
+    id: 3016
+    valid: 1
+    lang: JP
+    name: 太すぎた者「でぶ」
+    text: 「んぎもち」
+    type: 1
+    skin: 2
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot: 681
+    isStatic: 1
+    done: 1
+    loc: graveyard
+    original: アップルパイ
+  - _index: 310
+    id: 3022
+    valid: 0
+    lang:
+    name:
+    text:
+    type: 0
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 311
+    id: 3064
+    valid: 1
+    lang: JP
+    name: 「優美な女性」
+    text:
+    type: 3
+    skin: 0
+    gender: 0
+    tree: cherry
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 312
+    id: 3964
+    valid: 1
+    lang: JP
+    name: 愛されし奴隷「みぃ」
+    text:
+    type: 7
+    skin: 3
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 1
+    done: 1
+    loc: casino
+    original:
+  - _index: 313
+    id: 4167
+    valid: 1
+    lang: JP
+    name: よしののさと
+    text:
+    type: 5
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 314
+    id: 4545
+    valid: 1
+    lang: JP
+    name: 不快な笑顔「カザリ」
+    text: 「ボクを信じて…」
+    type: 2
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 315
+    id: 4574
+    valid: 1
+    lang: JP
+    name: Halycoma00
+    text:
+    type: 7
+    skin: 2
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 1
+    done: 1
+    loc: casino
+    original:
+  - _index: 316
+    id: 5325
+    valid: 1
+    lang:
+    name: Angelica
+    text:
+    type: 5
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 317
+    id: 5480
+    valid: 0
+    lang: JP
+    name:
+    text:
+    type: 0
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 318
+    id: 5672
+    valid: 0
+    lang:
+    name:
+    text:
+    type: 0
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 319
+    id: 5882
+    valid: 1
+    lang: JP
+    name: 夜明けを待つ者「真耶」
+    text: 「一つの時代、一つの灯火、その足跡をここに」
+    type: 2
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 320
+    id: 5917
+    valid: 1
+    lang:
+    name: '"Snowy" the Battle Scarred Cat'
+    text:
+    type: 4
+    skin: 1
+    gender: 2
+    tree:
+    deity:
+    chara: cat
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original: Silver Cat (Cat)
+  - _index: 321
+    id: 53
+    valid: 1
+    lang: JP
+    name: 料理に命をささげた「オウエ」
+    text: 「生きて、喰って、死ぬ、最高だぜ」
+    type: 1
+    skin: 2
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot: dagger
+    isStatic: 0
+    done: 0
+    loc:
+    original: 包丁
+  - _index: 322
+    id: 538
+    valid: 1
+    lang: JP
+    name: さすらいの釣り人「Lua」
+    text: 「良い一日を！」
+    type: 2
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 323
+    id: 706
+    valid: 1
+    lang: JP
+    name: 冷静沈着の男「デイ」
+    text: 「「懐に一切れのパンさえあればどこまでだって歩いていける」って、誰が言った言葉だったか……」
+    type: 1
+    skin: 1
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot: jerky
+    isStatic: 1
+    done: 1
+    loc: graveyard
+    original: 干し肉
+  - _index: 324
+    id: 1478
+    valid: 1
+    lang: JP
+    name: 異端の冒険者「ナナシノ」
+    text:
+    type: 3
+    skin: 0
+    gender: 0
+    tree: random
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 325
+    id: 1548
+    valid: 1
+    lang: JP
+    name: 井戸水を求め彷徨うプチ「鋼缶」
+    text:
+    type: 4
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara: putty
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original: 機械っぽいプチ
+  - _index: 326
+    id: 2645
+    valid: 1
+    lang: JP
+    name: 月に踊る者「ルナティリス」
+    text: 「信じて、前へ」
+    type: 2
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 327
+    id: 2979
+    valid: 1
+    lang: JP
+    name: 寵愛の祭壇「ミズ」
+    text:
+    type: 6
+    skin: 0
+    gender: 1
+    tree:
+    deity: Healing
+    chara:
+    loot:
+    isStatic: 1
+    done: 1
+    loc: kapul
+    original:
+  - _index: 328
+    id: 3002
+    valid: 1
+    lang:
+    name: A Wandering Minstrel
+    text: '"Always look toward brighter days!"'
+    type: 2
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 329
+    id: 3047
+    valid: 1
+    lang: JP
+    name: お散歩日和「さんぽどき」
+    text:
+    type: 3
+    skin: 0
+    gender: 0
+    tree: cherry
+    deity:
+    chara:
+    loot:
+    isStatic: 1
+    done: 1
+    loc: olvina
+    original:
+  - _index: 330
+    id: 3124
+    valid: 1
+    lang: CN
+    name: 「一般冒险者U」
+    text: 「啊？」
+    type: 1
+    skin: 3
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot: cloak
+    isStatic: 0
+    done: 0
+    loc:
+    original: 可以缓减以太病的披风
+  - _index: 331
+    id: 3127
+    valid: 1
+    lang: JP
+    name: 蝸牛先輩
+    text:
+    type: 5
+    skin: 5
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 1
+    done: 1
+    loc: cursed manor
+    original:
+  - _index: 332
+    id: 3169
+    valid: 1
+    lang:
+    name: '"Spencer" The Eternal Choice'
+    text:
+    type: 6
+    skin: 0
+    gender: 0
+    tree:
+    deity: Harvest
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 333
+    id: 3190
+    valid: 1
+    lang:
+    name: '"Darien" the Gastropodly'
+    text:
+    type: 7
+    skin: 3
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 334
+    id: 2
+    valid: 1
+    lang:
+    name: Senko san
+    text:
+    type: 4
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara: twintail
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original: fox
+  - _index: 335
+    id: 3634
+    valid: 1
+    lang: JP
+    name: 癒し系戦車「きうななしき」
+    text:
+    type: 6
+    skin: 0
+    gender: 2
+    tree:
+    deity: Machine
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 336
+    id: 3880
+    valid: 0
+    lang:
+    name: '"Richard" A Fool'
+    text:
+    type: 0
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 337
+    id: 4145
+    valid: 1
+    lang: JP
+    name: モグラを追う者「チャカ」
+    text: 「また騙されたな」
+    type: 1
+    skin: 4
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot: dagger_ninto
+    isStatic: 0
+    done: 0
+    loc:
+    original: 刀
+  - _index: 338
+    id: 4182
+    valid: 0
+    lang: JP
+    name:
+    text:
+    type: 0
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 339
+    id: 4380
+    valid: 0
+    lang:
+    name:
+    text:
+    type: 0
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 1
+    done: 0
+    loc:
+    original:
+  - _index: 340
+    id: 4473
+    valid: 1
+    lang: JP
+    name: 18歳JD「シイタケ」
+    text: 「シイタケお兄ちゃんだよぉ」
+    type: 1
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot: panty
+    isStatic: 1
+    done: 1
+    loc: graveyard
+    original: ギャルのパンティ
+  - _index: 341
+    id: 4508
+    valid: 0
+    lang: JP
+    name:
+    text:
+    type: 0
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 342
+    id: 4566
+    valid: 1
+    lang: JP
+    name: 「射手座の守護者」ミューズ
+    text: 「非モテだけどクッキー焼いたよ～」
+    type: 1
+    skin: 4
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot: 695
+    isStatic: 0
+    done: 0
+    loc:
+    original: クッキー
+  - _index: 343
+    id: 4869
+    valid: 0
+    lang:
+    name:
+    text:
+    type: 0
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 344
+    id: 5025
+    valid: 1
+    lang: JP
+    name: 揺蕩う者「ナンサン」
+    text: 「今日もいい天気だな」
+    type: 1
+    skin: 2
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot: blunt_club
+    isStatic: 0
+    done: 0
+    loc:
+    original: 武器
+  - _index: 345
+    id: 5177
+    valid: 1
+    lang: JP
+    name: meyan
+    text: 「今日からまた日記をつけることにしよう」
+    type: 1
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot: book
+    isStatic: 0
+    done: 0
+    loc:
+    original: 本
+  - _index: 346
+    id: 5206
+    valid: 1
+    lang: JP
+    name: 忠プチ「たた」
+    text:
+    type: 4
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara: putty
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 347
+    id: 5225
+    valid: 1
+    lang: CN
+    name: '"Rusterday" True genius'
+    text: '"3C Jian Da Lao Ba Laugh"'
+    type: 1
+    skin: 2
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot: 58
+    isStatic: 0
+    done: 0
+    loc:
+    original: beer.
+  - _index: 348
+    id: 5263
+    valid: 0
+    lang:
+    name: as long as you give it this name. If you can make it a special weapon
+    text:
+    type: 0
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 349
+    id: 5454
+    valid: 0
+    lang: JP
+    name:
+    text:
+    type: 0
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 1
+    done: 0
+    loc:
+    original:
+  - _index: 350
+    id: 5468
+    valid: 1
+    lang: JP
+    name: 放浪する機械「ジャンバー」
+    text: 「ガチャガチャ……カチｯ……ピーピーピー！エラーエラー！！」
+    type: 2
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 351
+    id: 5515
+    valid: 1
+    lang: JP
+    name: 悠久の旅人「七空」
+    text: 「蘇生中…蘇生中…」
+    type: 1
+    skin: 2
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot: boots_
+    isStatic: 0
+    done: 0
+    loc:
+    original: 足装備
+  - _index: 352
+    id: 5818
+    valid: 1
+    lang: JP
+    name: 楽天的な「ソルナレク」
+    text:
+    type: 4
+    skin: 0
+    gender: 2
+    tree:
+    deity:
+    chara: silverwolf
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original: 銀狼(狼もしくは仔犬)
+  - _index: 353
+    id: 202
+    valid: 1
+    lang: JP
+    name: 「コボルトスレイヤー」名無し
+    text: 「両手持ちには気をつけろ」
+    type: 1
+    skin: 2
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot: blunt_hammer
+    isStatic: 0
+    done: 0
+    loc:
+    original: 大槌
+  - _index: 354
+    id: 545
+    valid: 1
+    lang: JP
+    name: 破壊の天使「ウィローサ」
+    text:
+    type: 3
+    skin: 0
+    gender: 0
+    tree: random
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 355
+    id: 1201
+    valid: 1
+    lang: JP
+    name: Yoshi
+    text:
+    type: 6
+    skin: 0
+    gender: 2
+    tree:
+    deity: Healing
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 356
+    id: 1595
+    valid: 0
+    lang: JP
+    name:
+    text:
+    type: 0
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 357
+    id: 1685
+    valid: 1
+    lang:
+    name: '"Sasha" The Clueless Cat'
+    text:
+    type: 4
+    skin: 0
+    gender: 1
+    tree:
+    deity:
+    chara: cat
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original: Cat
+  - _index: 358
+    id: 2368
+    valid: 0
+    lang: JP
+    name:
+    text:
+    type: 0
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 359
+    id: 2737
+    valid: 1
+    lang:
+    name: Ruka
+    text:
+    type: 4
+    skin: 0
+    gender: 1
+    tree:
+    deity:
+    chara: dog
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original: Dog
+  - _index: 360
+    id: 2919
+    valid: 1
+    lang: JP
+    name: イッツ・マイ・カレー「トモヒロ」
+    text:
+    type: 6
+    skin: 0
+    gender: 2
+    tree:
+    deity: Oblivion
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 361
+    id: 3179
+    valid: 1
+    lang: JP
+    name: 働く鼠「ナメタケ」
+    text: 「労働はやはり身体に悪い……」
+    type: 1
+    skin: 3
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot: axe_hand
+    isStatic: 0
+    done: 0
+    loc:
+    original: 武器
+  - _index: 362
+    id: 3243
+    valid: 0
+    lang:
+    name:
+    text:
+    type: 0
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 363
+    id: 3328
+    valid: 1
+    lang: JP
+    name: たれみみの「まり」
+    text:
+    type: 4
+    skin: 0
+    gender: 1
+    tree:
+    deity:
+    chara: rabbit
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original: 青兎
+  - _index: 364
+    id: 3613
+    valid: 1
+    lang: JP
+    name: 慈悲の手「ゆき」
+    text: 「さて、行こうぜ。相棒」
+    type: 2
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 1
+    done: 1
+    loc: kapul
+    original:
+  - _index: 365
+    id: 4584
+    valid: 1
+    lang: JP
+    name: 何者かになりたかった「マナフォ」
+    text: 「失う前に、大切なんだって気づけるといいな」
+    type: 1
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot: casino_coin
+    isStatic: 0
+    done: 0
+    loc:
+    original: コイン
+  - _index: 366
+    id: 4585
+    valid: 1
+    lang: JP
+    name: 子羊「御神酒」
+    text:
+    type: 6
+    skin: 0
+    gender: 1
+    tree:
+    deity: Luck
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 367
+    id: 4795
+    valid: 1
+    lang: JP
+    name: 夢の世界に漂う者「Ryo」
+    text: 「羊が一匹、羊が二匹……」
+    type: 2
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 368
+    id: 5219
+    valid: 1
+    lang: JP
+    name: 傷付いた「イナバ」
+    text:
+    type: 4
+    skin: 0
+    gender: 1
+    tree:
+    deity:
+    chara: rabbit
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original: 兎
+  - _index: 369
+    id: 5326
+    valid: 1
+    lang:
+    name: '"Raquesis" Loving Righteousness'
+    text: '"I''ll find the cursed halberd that stops time, or die trying! After that, I''ll go home and eat a nice apple parfait..."'
+    type: 1
+    skin: 5
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot: dagger_ninto
+    isStatic: 1
+    done: 1
+    loc: graveyard
+    original: wakizashi
+  - _index: 370
+    id: 5478
+    valid: 0
+    lang: JP
+    name:
+    text:
+    type: 0
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 371
+    id: 5488
+    valid: 1
+    lang: JP
+    name: テン
+    text:
+    type: 7
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 372
+    id: 5529
+    valid: 1
+    lang: JP
+    name: 竜を求めし風「ツヅラ」
+    text: 「わたしが りゅうきしだ！！ りゅうきしと ひりゅうがぜつめつだ？ でたらめを いうな！」
+    type: 1
+    skin: 3
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot: texture
+    isStatic: 0
+    done: 0
+    loc:
+    original: 竜鱗素材のアイテム
+  - _index: 373
+    id: 43
+    valid: 1
+    lang:
+    name: mameta
+    text:
+    type: 7
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 374
+    id: 121
+    valid: 0
+    lang: JP
+    name:
+    text:
+    type: 0
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 375
+    id: 128
+    valid: 1
+    lang: JP
+    name: ガチャに勝てない「aoxola」
+    text:
+    type: 6
+    skin: 0
+    gender: 1
+    tree:
+    deity: Luck
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 376
+    id: 183
+    valid: 1
+    lang: JP
+    name: 隻腕の白狼「ガリバス」
+    text: 「イキりカボチャ撲滅活動実施中！君も一緒に害悪カボチャ共を駆除しよう！」
+    type: 2
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 377
+    id: 197
+    valid: 1
+    lang: JP
+    name: 黒猫亭の猫「ちろあこ」
+    text:
+    type: 4
+    skin: 0
+    gender: 1
+    tree:
+    deity:
+    chara: cat
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original: 猫
+  - _index: 378
+    id: 287
+    valid: 1
+    lang: JP
+    name: 明日を信じる者
+    text: 「これさえ実れば」
+    type: 1
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot: seed
+    isStatic: 1
+    done: 1
+    loc: specwing
+    original: 種
+  - _index: 379
+    id: 345
+    valid: 1
+    lang: JP
+    name: 銀をまといし微笑み「ヨル」
+    text: 「お前も目的を持って、この地を訪れたんだな。まあ、お互い頑張ろうぜ」
+    type: 2
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 380
+    id: 382
+    valid: 1
+    lang: JP
+    name: 迷走する期待のホープ「ミッタン＝カーズゥイ」
+    text: 「俺このフィールドワークが終わったら学位論文書くんだ……」
+    type: 1
+    skin: 5
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot: book_ancient
+    isStatic: 0
+    done: 0
+    loc:
+    original: 古書物
+  - _index: 381
+    id: 592
+    valid: 0
+    lang: JP
+    name:
+    text:
+    type: 0
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 382
+    id: 658
+    valid: 1
+    lang: JP
+    name: お野菜大好き「にんじんのすけ」
+    text:
+    type: 5
+    skin: 2
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 383
+    id: 800
+    valid: 1
+    lang: JP
+    name: キキエイ
+    text:
+    type: 7
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 384
+    id: 865
+    valid: 1
+    lang: JP
+    name: 旅する妖精「カヤ」
+    text: 「未だ見ぬ世界へ導いて！」
+    type: 2
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 385
+    id: 932
+    valid: 1
+    lang:
+    name: Silica Aruass
+    text:
+    type: 5
+    skin: 1
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 386
+    id: 962
+    valid: 1
+    lang: JP
+    name: とろっぴ
+    text:
+    type: 6
+    skin: 0
+    gender: 1
+    tree:
+    deity: Luck
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 387
+    id: 1074
+    valid: 1
+    lang: JP
+    name: よつばちゃん
+    text:
+    type: 4
+    skin: 0
+    gender: 1
+    tree:
+    deity:
+    chara: cow
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original: 牛
+  - _index: 388
+    id: 1227
+    valid: 1
+    lang: JP
+    name: 休暇を満喫する「トム」
+    text: 「短い休暇だったな……」
+    type: 1
+    skin: 3
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot: fail_dish
+    isStatic: 1
+    done: 1
+    loc: graveyard
+    original: ダメージを受ける料理
+  - _index: 389
+    id: 1320
+    valid: 1
+    lang: JP
+    name: 幸運な愚か者「イーロイ」
+    text: 「今日はツイてるな！！」
+    type: 1
+    skin: 5
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot: 671
+    isStatic: 1
+    done: 1
+    loc: derphy
+    original: パン
+  - _index: 390
+    id: 1509
+    valid: 1
+    lang: JP
+    name: 終わりなき雪月花「しゃっきょう」
+    text:
+    type: 6
+    skin: 0
+    gender: 1
+    tree:
+    deity: Healing
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 391
+    id: 1511
+    valid: 1
+    lang: JP
+    name: 妄想に呑まれたトナカイ「つぇる」
+    text:
+    type: 4
+    skin: 0
+    gender: 2
+    tree:
+    deity:
+    chara: reindeer
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original: トナカイ
+  - _index: 392
+    id: 1545
+    valid: 1
+    lang: JP
+    name: ペリドットを狩る吟遊詩人「ツベロサ」
+    text: 「ワンちゃんが群れている！あの中にうちの子がいるかも……」
+    type: 1
+    skin: 2
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot: amulet_jewel
+    isStatic: 0
+    done: 0
+    loc:
+    original: 首輪（犬を連想させるもの）
+  - _index: 393
+    id: 1557
+    valid: 1
+    lang: JP
+    name: 爛れを喰らう者「ジョン・レオパルド」
+    text: 「儚い光が暗く不安定で曖昧で暗い道の足元を照らしてくれる…」
+    type: 2
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 1
+    done: 1
+    loc: olvina
+    original:
+  - _index: 394
+    id: 1630
+    valid: 1
+    lang: JP
+    name: なとりさん
+    text:
+    type: 3
+    skin: 0
+    gender: 0
+    tree: cherry
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 395
+    id: 1778
+    valid: 1
+    lang: JP
+    name: 黄昏の戦士「ケルヴァン」
+    text: 「それでもあなたの道を行け」
+    type: 2
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 396
+    id: 1989
+    valid: 0
+    lang: JP
+    name:
+    text:
+    type: 0
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 397
+    id: 2032
+    valid: 1
+    lang: JP
+    name: 集める者「baron」
+    text: 「ま、まだインベントリが破裂する程のアイテムを集めてないのに…」
+    type: 1
+    skin: 5
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot: 815
+    isStatic: 1
+    done: 1
+    loc: thive guild
+    original: 木彫りの人形
+  - _index: 398
+    id: 2573
+    valid: 1
+    lang: JP
+    name: 人になりたいはじけ魚「nsBeee」
+    text:
+    type: 4
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara: test16
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original: はじけ魚(ドラゴン)
+  - _index: 399
+    id: 2580
+    valid: 1
+    lang: JP
+    name: 釣りまくる研究者「Okazu」
+    text: 「女神様…せめて最期にこの身を捧げま…しまった、まだ死体じゃないから…無念」
+    type: 1
+    skin: 2
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot: deadbody
+    isStatic: 0
+    done: 0
+    loc:
+    original: 釣りまくる研究者のOkazuの死体
+  - _index: 400
+    id: 2610
+    valid: 0
+    lang:
+    name:
+    text:
+    type: 0
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 401
+    id: 2876
+    valid: 1
+    lang: JP
+    name: ボロボロな「T2023」
+    text:
+    type: 6
+    skin: 0
+    gender: 0
+    tree:
+    deity: Machine
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 402
+    id: 2916
+    valid: 1
+    lang: JP
+    name: 人見知りな愛猫「ティガ」
+    text:
+    type: 4
+    skin: 0
+    gender: 2
+    tree:
+    deity:
+    chara: cat
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 403
+    id: 2957
+    valid: 1
+    lang: JP
+    name: ふたばの支配者「としんか」
+    text: 「あうぅ・・・限定ガチャでピックアップキャラが天井まで出なかった・・・」
+    type: 1
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot: casino_coin
+    isStatic: 0
+    done: 0
+    loc:
+    original: コイン
+  - _index: 404
+    id: 3098
+    valid: 1
+    lang: JP
+    name: 殺したいほど愛したい「オバケ」
+    text:
+    type: 5
+    skin: 5
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 405
+    id: 3370
+    valid: 1
+    lang: JP
+    name: 独身貴族「ひげ」
+    text: 「ここが私の旅の終着点、この世界は楽しかった、唯一の心残りは…」
+    type: 1
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot: ring_engagement
+    isStatic: 0
+    done: 0
+    loc:
+    original: 結婚指輪
+  - _index: 406
+    id: 3498
+    valid: 1
+    lang:
+    name: '"Yuri" The Yuricon'
+    text:
+    type: 6
+    skin: 0
+    gender: 1
+    tree:
+    deity: Harmony
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 407
+    id: 3778
+    valid: 0
+    lang: JP
+    name:
+    text:
+    type: 0
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 1
+    done: 0
+    loc:
+    original:
+  - _index: 408
+    id: 3948
+    valid: 1
+    lang: JP
+    name: 虚無主義の代表「チェルベス」
+    text: 「目的を思い出せ」
+    type: 2
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 409
+    id: 3952
+    valid: 0
+    lang:
+    name:
+    text:
+    type: 0
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 1
+    done: 0
+    loc:
+    original:
+  - _index: 410
+    id: 4109
+    valid: 0
+    lang:
+    name:
+    text:
+    type: 0
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 411
+    id: 4487
+    valid: 1
+    lang: JP
+    name: 彼方者の「エタンセル」
+    text: 「かんちゅんかんちゅんかんまんしょぉ！（訳：良い冒険の旅を！）」
+    type: 1
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot: amulet_talisman
+    isStatic: 0
+    done: 0
+    loc:
+    original: タリスマン（お守り）
+  - _index: 412
+    id: 4603
+    valid: 1
+    lang: JP
+    name: ただの妹「toroge」
+    text:
+    type: 5
+    skin: 5
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 413
+    id: 4611
+    valid: 0
+    lang: JP
+    name: 3
+    text:
+    type: 0
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 414
+    id: 4623
+    valid: 1
+    lang: JP
+    name: 美しい緋色の目「みどりむし」
+    text:
+    type: 6
+    skin: 0
+    gender: 0
+    tree:
+    deity: Harvest
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 415
+    id: 4638
+    valid: 1
+    lang: JP
+    name: 神のための瞳「スイレン」
+    text: 「あんなに祈ったのに……」
+    type: 1
+    skin: 3
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot: altar
+    isStatic: 0
+    done: 0
+    loc:
+    original: ランダムな神の祭壇
+  - _index: 416
+    id: 4721
+    valid: 0
+    lang:
+    name:
+    text:
+    type: 0
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 417
+    id: 4756
+    valid: 1
+    lang: JP
+    name: 時を溶かす灰刃「アナザー」
+    text:
+    type: 7
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 1
+    done: 1
+    loc: casino
+    original:
+  - _index: 418
+    id: 5072
+    valid: 1
+    lang: JP
+    name: 車輪の獣狩り「シオン」
+    text: 「この先、光が必要だ」
+    type: 2
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 419
+    id: 5222
+    valid: 1
+    lang: JP
+    name: ランタウロス「acht-aale」
+    text: 「今日は目出度い！乾杯だ！」
+    type: 2
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 420
+    id: 5277
+    valid: 1
+    lang:
+    name: '"Leythn" Lunatic Tactician'
+    text:
+    type: 6
+    skin: 0
+    gender: 2
+    tree:
+    deity: Healing
+    chara:
+    loot:
+    isStatic: 1
+    done: 1
+    loc: kapul
+    original:
+  - _index: 421
+    id: 5351
+    valid: 0
+    lang:
+    name:
+    text:
+    type: 0
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 422
+    id: 5414
+    valid: 1
+    lang: JP
+    name: エーテル病の末路「サノ」
+    text:
+    type: 4
+    skin: 0
+    gender: 1
+    tree:
+    deity:
+    chara: dog
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original: ケルベロス(コボルト,犬)
+  - _index: 423
+    id: 5516
+    valid: 1
+    lang: JP
+    name: 可愛すぎる腐肉「べるた」
+    text:
+    type: 5
+    skin: 3
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 424
+    id: 5520
+    valid: 1
+    lang: JP
+    name: 微笑まぬ久遠「ニポポ」
+    text:
+    type: 6
+    skin: 0
+    gender: 1
+    tree:
+    deity: Oblivion
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 425
+    id: 5581
+    valid: 1
+    lang: JP
+    name: 在る白兎「メヴィエ」
+    text:
+    type: 4
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara: rabbit
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original: 兎
+  - _index: 426
+    id: 5625
+    valid: 1
+    lang: JP
+    name: バトルスクール出身の「づえ」
+    text: 「覚えておけ、敵のゲートは「下」だ」
+    type: 1
+    skin: 2
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot: gun
+    isStatic: 0
+    done: 0
+    loc:
+    original: 銃
+  - _index: 427
+    id: 5696
+    valid: 1
+    lang:
+    name: “Straw” The Cursed One
+    text:
+    type: 4
+    skin: 0
+    gender: 2
+    tree:
+    deity:
+    chara: bearCub
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original: Penguin (Bear)
+  - _index: 428
+    id: 5820
+    valid: 1
+    lang: JP
+    name: 星の娘「あん箱」
+    text: 「各地の祭りの記憶と共に、このランタンがあなたの暖かな夜を照らします」
+    type: 2
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 429
+    id: 6027
+    valid: 1
+    lang: JP
+    name: とてもかわいい犬「チョコ」
+    text:
+    type: 4
+    skin: 0
+    gender: 1
+    tree:
+    deity:
+    chara: dog
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original: 犬
+  - _index: 430
+    id: 230
+    valid: 1
+    lang: JP
+    name: 竹輪大明神「コロロ」
+    text: 「ちくわすら持ってねぇ」
+    type: 1
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot: 93
+    isStatic: 0
+    done: 0
+    loc:
+    original: 魚(白身魚。可能ならスケトウダラまたはサメ)
+  - _index: 431
+    id: 264
+    valid: 1
+    lang: JP
+    name: どうしようもない僕「だったん」
+    text: 「旅する者の灯火に」
+    type: 2
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 432
+    id: 304
+    valid: 1
+    lang:
+    name: '"Starborn" The Mushy Putit'
+    text:
+    type: 4
+    skin: 0
+    gender: 1
+    tree:
+    deity:
+    chara: putty_snow
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original: Snow Putit
+  - _index: 433
+    id: 424
+    valid: 1
+    lang:
+    name: Sage of the Moonlight Blade "Hachimitsu"
+    text: '"It is our duty to witness the final moments of these myriad worlds."'
+    type: 1
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot: tool_talisman
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 434
+    id: 455
+    valid: 1
+    lang: JP
+    name: 長靴を履いた霊猫「リドル」
+    text:
+    type: 4
+    skin: 0
+    gender: 2
+    tree:
+    deity:
+    chara: cat
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original: 猫
+  - _index: 435
+    id: 519
+    valid: 1
+    lang: JP
+    name: 無を追いし旅人「テチ」
+    text: 「そのランタンの灯は火ではなく、ランタンに閉じ込められた冒険者の魂が蠢いている姿である」
+    type: 2
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 436
+    id: 577
+    valid: 1
+    lang: JP
+    name: 野生の餅「アンビン」
+    text:
+    type: 4
+    skin: 0
+    gender: 2
+    tree:
+    deity:
+    chara: putty
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original: プチ
+  - _index: 437
+    id: 753
+    valid: 1
+    lang: JP
+    name: ギャンブル・オブ・ホープ「レジ」
+    text: 「何が出るかな？」
+    type: 1
+    skin: 1
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot: potion
+    isStatic: 1
+    done: 1
+    loc: derphy
+    original: 突然変異のポーション
+  - _index: 438
+    id: 974
+    valid: 1
+    lang: JP
+    name: 罰に苦しむ幻影「あさのま」
+    text:
+    type: 6
+    skin: 0
+    gender: 2
+    tree:
+    deity: Harvest
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 439
+    id: 1005
+    valid: 1
+    lang: JP
+    name: 白き花一華「アネモネ」
+    text: 「こっちじゃ！」
+    type: 1
+    skin: 3
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot: 537
+    isStatic: 0
+    done: 0
+    loc:
+    original: アネモネの花
+  - _index: 440
+    id: 1153
+    valid: 1
+    lang: JP
+    name: 経穴を突くもの「つぼりん」
+    text: 「良き指圧師になりたかった……」
+    type: 1
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot: cheese
+    isStatic: 0
+    done: 0
+    loc:
+    original: 食品
+  - _index: 441
+    id: 1161
+    valid: 0
+    lang:
+    name:
+    text:
+    type: 0
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 442
+    id: 1296
+    valid: 0
+    lang:
+    name: '"Natsugu"'
+    text:
+    type: 0
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 443
+    id: 1409
+    valid: 1
+    lang:
+    name: Stardust Snail "reblank"
+    text:
+    type: 5
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 444
+    id: 1468
+    valid: 1
+    lang: JP
+    name: 嫁猫「ちひろ」
+    text:
+    type: 4
+    skin: 0
+    gender: 1
+    tree:
+    deity:
+    chara: cat
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original: 仔猫
+  - _index: 445
+    id: 1492
+    valid: 1
+    lang:
+    name: '"Shadow" Barkface Fluffybutt'
+    text:
+    type: 4
+    skin: 0
+    gender: 2
+    tree:
+    deity:
+    chara: dog
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original: Grey Wolf (Dog)
+  - _index: 446
+    id: 1828
+    valid: 1
+    lang: JP
+    name: 可能性の狩り人「トモ」
+    text: 「可能性はあった・・・」
+    type: 1
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot: blunt_club
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 447
+    id: 2502
+    valid: 1
+    lang:
+    name: '"Nelson"'
+    text:
+    type: 4
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara: cat
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 448
+    id: 3280
+    valid: 1
+    lang:
+    name: Rest here for as long as you like
+    text:
+    type: 3
+    skin: 0
+    gender: 0
+    tree: random
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 449
+    id: 3375
+    valid: 1
+    lang:
+    name: '"Rena" Yandere Doll'
+    text:
+    type: 5
+    skin: 3
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 1
+    done: 1
+    loc: cursed manor
+    original:
+  - _index: 450
+    id: 3481
+    valid: 1
+    lang: JP
+    name: 心ある放浪者「ウード」
+    text: 「ああ、自由よ。私の代わりに、これを。」
+    type: 1
+    skin: 3
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot: bow
+    isStatic: 1
+    done: 1
+    loc: derphy
+    original: 弓
+  - _index: 451
+    id: 4186
+    valid: 1
+    lang: JP
+    name: 幸せを集める旅「ハワワ」
+    text: 「ハッピーになりたい」
+    type: 2
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 452
+    id: 4437
+    valid: 1
+    lang:
+    name: '"Lyan" The Bondsmith'
+    text: '"The ancient words shall be spoken again... Life before death, strength before weakness and journey before destination."'
+    type: 1
+    skin: 3
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot: spellbook
+    isStatic: 0
+    done: 0
+    loc:
+    original: Book/Magic Book
+  - _index: 453
+    id: 4445
+    valid: 1
+    lang:
+    name: '"Idola" the Cute Wacko'
+    text: '"I''m so so SO excited for today''s concert! It''s gonna be my first time performing in front of everybody! I hope they all like it."'
+    type: 1
+    skin: 5
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot: mic
+    isStatic: 0
+    done: 0
+    loc:
+    original: Instrument (Lute preferred unless there's a Microphone or other singing-focused instrument)
+  - _index: 454
+    id: 4527
+    valid: 1
+    lang: JP
+    name: 虎の威を借る「キツネ」
+    text:
+    type: 4
+    skin: 0
+    gender: 1
+    tree:
+    deity:
+    chara: cat
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original: 猫（犬）
+  - _index: 455
+    id: 4556
+    valid: 0
+    lang: JP
+    name:
+    text:
+    type: 0
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 456
+    id: 4570
+    valid: 1
+    lang: JP
+    name: '"肉"'
+    text:
+    type: 4
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara: cat
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original: Cursed Raven (Heavenly Kitten)
+  - _index: 457
+    id: 4588
+    valid: 0
+    lang:
+    name:
+    text:
+    type: 0
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 458
+    id: 4589
+    valid: 0
+    lang: JP
+    name: イレギュラーハンター「エックス」
+    text: 「どうしてイレギュラーは発生するんだろう」
+    type: 0
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 459
+    id: 4591
+    valid: 1
+    lang: JP
+    name: 血染めの紅葉「モミジ」
+    text:
+    type: 5
+    skin: 4
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 460
+    id: 4615
+    valid: 1
+    lang: JP
+    name: 打ち揚げられた海老「reet」
+    text: 「こんな所で君に会えるなんて、嬉しいねぇ…。私を食べていくかい？とても美味しいよ…」
+    type: 1
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot: skin
+    isStatic: 0
+    done: 0
+    loc:
+    original: 海老
+  - _index: 461
+    id: 4746
+    valid: 0
+    lang:
+    name:
+    text:
+    type: 0
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 462
+    id: 4926
+    valid: 1
+    lang: JP
+    name: 緑の髪の少年「らっち」
+    text: 「穏やかに とこしえに 幸せを願う」
+    type: 2
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 463
+    id: 4961
+    valid: 1
+    lang:
+    name: '"mUiUm" The Radiant Smile'
+    text:
+    type: 4
+    skin: 0
+    gender: 1
+    tree:
+    deity:
+    chara: alpaca
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original: Alpaca
+  - _index: 464
+    id: 4977
+    valid: 1
+    lang: JP
+    name: シズク
+    text:
+    type: 5
+    skin: 5
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 465
+    id: 5030
+    valid: 1
+    lang:
+    name: Crayll
+    text:
+    type: 6
+    skin: 0
+    gender: 2
+    tree:
+    deity: Harvest
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 466
+    id: 5067
+    valid: 1
+    lang: JP
+    name: 大地に染み渡る「あーびん」
+    text:
+    type: 5
+    skin: 4
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 1
+    done: 1
+    loc: cursed manor
+    original:
+  - _index: 467
+    id: 5158
+    valid: 1
+    lang: JP
+    name: 砂糖まみれの「サキ」
+    text:
+    type: 4
+    skin: 0
+    gender: 1
+    tree:
+    deity:
+    chara: sister
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original: 妹
+  - _index: 468
+    id: 5284
+    valid: 1
+    lang: JP
+    name: 星月の欠片「九月。」
+    text:
+    type: 4
+    skin: 0
+    gender: 1
+    tree:
+    deity:
+    chara: rabbit
+    loot:
+    isStatic: 1
+    done: 1
+    loc: noyel
+    original: 兎
+  - _index: 469
+    id: 5653
+    valid: 1
+    lang:
+    name: Em Laeser
+    text: '"Let the flame burn and remember me. Dust to Ash, go forth and have fun."'
+    type: 2
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 470
+    id: 5655
+    valid: 0
+    lang: JP
+    name:
+    text:
+    type: 0
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 1
+    done: 0
+    loc:
+    original:
+  - _index: 471
+    id: 5822
+    valid: 1
+    lang:
+    name: '"Yang"'
+    text:
+    type: 4
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara: putty
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original: Black Putit
+  - _index: 472
+    id: 6042
+    valid: 1
+    lang: JP
+    name: 天城総司
+    text: 「生きたかったが、生き絶えた。」
+    type: 1
+    skin: 3
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot: sword_claymore
+    isStatic: 0
+    done: 0
+    loc:
+    original: 骸剣（大剣）
+  - _index: 473
+    id: 1
+    valid: 1
+    lang:
+    name: Asagiri Otomo
+    text:
+    type: 6
+    skin: 0
+    gender: 1
+    tree:
+    deity: Element
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 474
+    id: 14
+    valid: 1
+    lang: JP
+    name: のいあー
+    text: 「この時を長年待っていたんだ」
+    type: 2
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 475
+    id: 25
+    valid: 1
+    lang: JP
+    name: 緩やかな時間「パティシア」
+    text:
+    type: 3
+    skin: 0
+    gender: 0
+    tree: cherry
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 476
+    id: 27
+    valid: 0
+    lang:
+    name:
+    text:
+    type: 0
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 477
+    id: 33
+    valid: 1
+    lang: JP
+    name: クッキー
+    text:
+    type: 4
+    skin: 0
+    gender: 2
+    tree:
+    deity:
+    chara: dog
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original: 犬
+  - _index: 478
+    id: 41
+    valid: 1
+    lang: JP
+    name: Gazelle
+    text:
+    type: 7
+    skin: 3
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 1
+    done: 1
+    loc: casino
+    original:
+  - _index: 479
+    id: 58
+    valid: 1
+    lang:
+    name: '"Tsubasa" The Fennec Fox'
+    text: '"I will find you my love, if it is the last thing I do"'
+    type: 1
+    skin: 5
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot: axe_battle
+    isStatic: 0
+    done: 0
+    loc:
+    original: weapon
+  - _index: 480
+    id: 85
+    valid: 0
+    lang: JP
+    name:
+    text:
+    type: 0
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 481
+    id: 102
+    valid: 1
+    lang: JP
+    name: 永遠の孤独「クドコ」
+    text: 「やっと見つけた巻物なのにもう読む力も残っていないの、この巻物を読んだ人は大切に…仲良くしてあげてね…」
+    type: 1
+    skin: 3
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot: 1174
+    isStatic: 0
+    done: 0
+    loc:
+    original: ★妹の日記または援軍の巻物
+  - _index: 482
+    id: 103
+    valid: 1
+    lang: JP
+    name: 非常食
+    text:
+    type: 4
+    skin: 0
+    gender: 2
+    tree:
+    deity:
+    chara: cancer
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original: 蟹（羊）
+  - _index: 483
+    id: 141
+    valid: 1
+    lang: JP
+    name: レーシャ
+    text:
+    type: 6
+    skin: 0
+    gender: 1
+    tree:
+    deity: Luck
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 484
+    id: 164
+    valid: 1
+    lang: JP
+    name: 迷い猫「ニペ」
+    text:
+    type: 4
+    skin: 0
+    gender: 1
+    tree:
+    deity:
+    chara: cat
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original: 猫
+  - _index: 485
+    id: 179
+    valid: 1
+    lang: JP
+    name: 不吉な頭の「ハゲ」
+    text:
+    type: 6
+    skin: 0
+    gender: 2
+    tree:
+    deity: Harvest
+    chara:
+    loot:
+    isStatic: 1
+    done: 1
+    loc: kapul
+    original:
+  - _index: 486
+    id: 196
+    valid: 1
+    lang: JP
+    name: 紛い物の読書家「蓬」
+    text: 「この明りは実に読書のおともに最適だ。気に食わなかったらくべてしまえるもの」
+    type: 2
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 487
+    id: 212
+    valid: 1
+    lang: JP
+    name: 蒸留されし雲「オーリオル」
+    text:
+    type: 6
+    skin: 0
+    gender: 2
+    tree:
+    deity: Luck
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 488
+    id: 241
+    valid: 1
+    lang:
+    name: '"LifeFF" The White Rat'
+    text:
+    type: 3
+    skin: 0
+    gender: 0
+    tree: birch
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 489
+    id: 273
+    valid: 1
+    lang: JP
+    name: 竟天の妹「ベル」
+    text:
+    type: 5
+    skin: 4
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 1
+    done: 1
+    loc: cursed manor
+    original:
+  - _index: 490
+    id: 296
+    valid: 1
+    lang: JP
+    name: 深淵より覗きし双眸「クロ」
+    text:
+    type: 4
+    skin: 0
+    gender: 1
+    tree:
+    deity:
+    chara: cat
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original: 少女（猫）
+  - _index: 491
+    id: 357
+    valid: 1
+    lang: JP
+    name: やっぱり弟「kokoax」
+    text: 「お姉ちゃんっていいよね」
+    type: 1
+    skin: 1
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot: pole_trident
+    isStatic: 0
+    done: 0
+    loc:
+    original: 武器
+  - _index: 492
+    id: 373
+    valid: 1
+    lang: JP
+    name: 脳を機械に接ぐ者「エマ」
+    text: 「脳デバイスの過負荷を検知、で、デバッグしててててて…ｶﾞｯﾋﾟｯ」
+    type: 1
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot: 571
+    isStatic: 0
+    done: 0
+    loc:
+    original: テレビ,機械類
+  - _index: 493
+    id: 419
+    valid: 1
+    lang: JP
+    name: 性戦士「らみたろう」
+    text:
+    type: 6
+    skin: 0
+    gender: 2
+    tree:
+    deity: Wind
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 494
+    id: 429
+    valid: 1
+    lang: JP
+    name: なまこを煮込んだうどん「リッキー」
+    text:
+    type: 6
+    skin: 0
+    gender: 1
+    tree:
+    deity: Machine
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 495
+    id: 436
+    valid: 1
+    lang: JP
+    name: Kyo
+    text: 「………！」
+    type: 1
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot: rod
+    isStatic: 1
+    done: 1
+    loc: lumiest
+    original: 杖
+  - _index: 496
+    id: 486
+    valid: 1
+    lang: JP
+    name: 種馬「エスロック」
+    text:
+    type: 4
+    skin: 0
+    gender: 2
+    tree:
+    deity:
+    chara: horse
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original: 馬
+  - _index: 497
+    id: 499
+    valid: 1
+    lang: JP
+    name: 来世は室内飼い「たなかす」
+    text:
+    type: 4
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara: cat
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 498
+    id: 503
+    valid: 1
+    lang: JP
+    name: RHA5mm
+    text: 「ジュア様のエロ本が欲しかった……」
+    type: 1
+    skin: 4
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot: 234
+    isStatic: 1
+    done: 1
+    loc: derphy
+    original: エロ本
+  - _index: 499
+    id: 540
+    valid: 1
+    lang: JP
+    name: 路端の虹色「アコタ」
+    text: 「死ぬほど飲みたい気分だったんだ」
+    type: 1
+    skin: 5
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot: crimAle
+    isStatic: 0
+    done: 0
+    loc:
+    original: 酒系の飲み物
+  - _index: 500
+    id: 542
+    valid: 0
+    lang:
+    name: 3
+    text:
+    type: 0
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 501
+    id: 602
+    valid: 1
+    lang: JP
+    name: 翌桧の杖「テオドール」
+    text:
+    type: 3
+    skin: 0
+    gender: 0
+    tree: random
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 502
+    id: 605
+    valid: 1
+    lang: JP
+    name: SabaTea
+    text:
+    type: 5
+    skin: 2
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 503
+    id: 623
+    valid: 1
+    lang:
+    name: '"Kupfernickel" The Copper Demon'
+    text: '"Melt it, EVERYTHING!"'
+    type: 2
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 504
+    id: 644
+    valid: 0
+    lang:
+    name:
+    text:
+    type: 0
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 505
+    id: 647
+    valid: 0
+    lang:
+    name:
+    text:
+    type: 0
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 506
+    id: 655
+    valid: 1
+    lang:
+    name: '"Fresky" The Lost Popoto'
+    text:
+    type: 6
+    skin: 0
+    gender: 1
+    tree:
+    deity: Oblivion
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 507
+    id: 736
+    valid: 1
+    lang: JP
+    name: 犬を追いかける狂人「イヌオ」
+    text: 「夢でみたんだ…どこかにあるはずなんだ…犬の…犬だけの楽園…妹犬の館が…どこかに…」
+    type: 1
+    skin: 5
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot: rottenFood
+    isStatic: 0
+    done: 0
+    loc:
+    original: 腐った犬の肉
+  - _index: 508
+    id: 738
+    valid: 1
+    lang: JP
+    name: スライムマイマイ
+    text:
+    type: 7
+    skin: 3
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 509
+    id: 740
+    valid: 1
+    lang: JP
+    name: 古き星「ニルサ」
+    text: 「さあ、目覚めの時だ！」
+    type: 2
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 510
+    id: 741
+    valid: 1
+    lang: JP
+    name: Master†Z†
+    text:
+    type: 5
+    skin: 3
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 511
+    id: 774
+    valid: 1
+    lang: JP
+    name: 山の神「ふじさん」
+    text: 「山登り日和だ！」
+    type: 2
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 512
+    id: 777
+    valid: 1
+    lang: JP
+    name: 外道「カヤノ」
+    text:
+    type: 4
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara: slime
+    loot:
+    isStatic: 1
+    done: 1
+    loc: sewer
+    original: スライム
+  - _index: 513
+    id: 807
+    valid: 1
+    lang: JP
+    name: 野菜好き「海森」
+    text:
+    type: 6
+    skin: 0
+    gender: 2
+    tree:
+    deity: Harvest
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 514
+    id: 847
+    valid: 1
+    lang:
+    name: '"Clara"'
+    text: '"I''ll always be here for you."'
+    type: 2
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 515
+    id: 867
+    valid: 1
+    lang: JP
+    name: 狐好きの夢想家「フィクス」
+    text: 「どうか次はミフかネフに…」
+    type: 1
+    skin: 3
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot: rod_wish
+    isStatic: 0
+    done: 0
+    loc:
+    original: 装備可能なアクセサリーや装飾品の類(無ければ頭部の防具)
+  - _index: 516
+    id: 922
+    valid: 1
+    lang: JP
+    name: ひりつく妹「シズマ」
+    text:
+    type: 5
+    skin: 5
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 517
+    id: 937
+    valid: 1
+    lang: JP
+    name: 青緑のあいつ「プルパー」
+    text: 「’双盾で弓使い’しようとしたら盾が呪われてて外せないまま餓死。皿に頭突っ込んで食べるなど紳士のなすべきじゃなかろう！」
+    type: 1
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot: shield
+    isStatic: 0
+    done: 0
+    loc:
+    original: 盾
+  - _index: 518
+    id: 1000
+    valid: 1
+    lang:
+    name: '"Stabby" The Assassin'
+    text:
+    type: 4
+    skin: 0
+    gender: 2
+    tree:
+    deity:
+    chara: reindeer
+    loot:
+    isStatic: 1
+    done: 1
+    loc: noyel
+    original: Quickling
+  - _index: 519
+    id: 1034
+    valid: 1
+    lang: JP
+    name: 混沌の放浪者「バクルド」
+    text: 「まあ、ぼちぼちいい放浪だった」
+    type: 1
+    skin: 4
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot: gun
+    isStatic: 0
+    done: 0
+    loc:
+    original: 拳銃
+  - _index: 520
+    id: 1097
+    valid: 1
+    lang:
+    name: Roroky Lalaoky
+    text: '"Rider? I barely even know her!"'
+    type: 1
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot: blunt_mace
+    isStatic: 0
+    done: 0
+    loc:
+    original: weapon
+  - _index: 521
+    id: 1102
+    valid: 1
+    lang:
+    name: '"Putittoro" The Devoted Putit'
+    text:
+    type: 4
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara: putty
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original: Putit
+  - _index: 522
+    id: 1141
+    valid: 1
+    lang:
+    name: '"Malaath" the happy'
+    text:
+    type: 7
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 523
+    id: 1182
+    valid: 1
+    lang:
+    name: Bermuda Muda
+    text:
+    type: 7
+    skin: 3
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 524
+    id: 1217
+    valid: 1
+    lang: JP
+    name: 「プリン」怪鳥
+    text:
+    type: 4
+    skin: 0
+    gender: 1
+    tree:
+    deity:
+    chara: chicken
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original: 鶏
+  - _index: 525
+    id: 1239
+    valid: 1
+    lang: JP
+    name: 刹那「シュヴェルト」
+    text: 「鏡……ともしび……とらわれ……天使……。 ……」
+    type: 1
+    skin: 3
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 526
+    id: 1298
+    valid: 1
+    lang: JP
+    name: 煙鏡に捧ぐ短剣「シュトカルト」
+    text:
+    type: 6
+    skin: 0
+    gender: 2
+    tree:
+    deity: Luck
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 527
+    id: 1310
+    valid: 1
+    lang:
+    name: '"Martin" The Sleepy One'
+    text: '"I love to tinker at night!"'
+    type: 2
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 528
+    id: 1330
+    valid: 1
+    lang:
+    name: '"MegaNightshark" the wishing well taster'
+    text:
+    type: 3
+    skin: 0
+    gender: 0
+    tree: mahogany
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 529
+    id: 1333
+    valid: 1
+    lang:
+    name: Adams "Mesherada" Trinh
+    text:
+    type: 6
+    skin: 0
+    gender: 2
+    tree:
+    deity: Wind
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 530
+    id: 1431
+    valid: 1
+    lang:
+    name: '"Drifter" The Lord Harvester'
+    text: '"Yeeks aren''t the only risk down here..."'
+    type: 1
+    skin: 5
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot: fishingRod
+    isStatic: 0
+    done: 0
+    loc:
+    original: Fishing Rod
+  - _index: 531
+    id: 1435
+    valid: 1
+    lang:
+    name: '"Leah" The Once Beloved'
+    text:
+    type: 6
+    skin: 0
+    gender: 1
+    tree:
+    deity: Harmony
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 532
+    id: 1520
+    valid: 1
+    lang: JP
+    name: 女神の抱き枕を抱えた「赤鳥ヴィズ」
+    text:
+    type: 6
+    skin: 0
+    gender: 1
+    tree:
+    deity: Healing
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 533
+    id: 1854
+    valid: 1
+    lang: JP
+    name: 風化した足跡
+    text: 「……最後の一口」
+    type: 1
+    skin: 4
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot: 734
+    isStatic: 0
+    done: 0
+    loc:
+    original: ピザ,腐ったサンドイッチ
+  - _index: 534
+    id: 1861
+    valid: 1
+    lang: JP
+    name: 塩に素晴らしい耐性がある「おみくじ」
+    text:
+    type: 7
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 535
+    id: 1871
+    valid: 1
+    lang: JP
+    name: 悪食「ドラゴン」
+    text: 「金貨以外は口にしたくないね！」
+    type: 1
+    skin: 2
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot: money
+    isStatic: 1
+    done: 1
+    loc: thieves
+    original: 金貨
+  - _index: 536
+    id: 1901
+    valid: 0
+    lang:
+    name: 2
+    text:
+    type: 0
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 537
+    id: 1952
+    valid: 1
+    lang: JP
+    name: 漆黒「ユウギリ」
+    text: 「寝なくても明日は来る」
+    type: 1
+    skin: 5
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot: 979
+    isStatic: 0
+    done: 0
+    loc:
+    original: 置時計、時計（もしくは時間に関係するもの）
+  - _index: 538
+    id: 1975
+    valid: 1
+    lang: JP
+    name: 存在しない者「余白アマシロ」
+    text: 「narrative is now here」
+    type: 1
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot: 218
+    isStatic: 0
+    done: 0
+    loc:
+    original: 何も書かれていない本のページ
+  - _index: 539
+    id: 2057
+    valid: 1
+    lang: JP
+    name: ファントムレッド「アナスタシア」
+    text:
+    type: 6
+    skin: 0
+    gender: 1
+    tree:
+    deity: Machine
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 540
+    id: 2092
+    valid: 1
+    lang: JP
+    name: Kiridaema
+    text:
+    type: 7
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 1
+    done: 1
+    loc: casino
+    original:
+  - _index: 541
+    id: 2117
+    valid: 1
+    lang: JP
+    name: 母から受け継いだ氷河「ミシュラ」
+    text: 「お前を見ている」
+    type: 2
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 542
+    id: 2118
+    valid: 1
+    lang: JP
+    name: かみかくし「だのみん」
+    text:
+    type: 5
+    skin: 4
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 543
+    id: 2132
+    valid: 1
+    lang:
+    name: '"Apitaya" The Indecisive'
+    text:
+    type: 5
+    skin: 3
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 544
+    id: 2144
+    valid: 1
+    lang:
+    name: '"Nathaniel" The Witless'
+    text:
+    type: 6
+    skin: 0
+    gender: 2
+    tree:
+    deity: Oblivion
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 545
+    id: 2159
+    valid: 0
+    lang:
+    name:
+    text:
+    type: 0
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 1
+    done: 0
+    loc:
+    original:
+  - _index: 546
+    id: 2163
+    valid: 1
+    lang:
+    name: '"Gourdman" The Mutant Circus Performer'
+    text: '"They didn''t tell me this would happen!"'
+    type: 1
+    skin: 5
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot: gun
+    isStatic: 0
+    done: 0
+    loc:
+    original: Gun
+  - _index: 547
+    id: 2183
+    valid: 0
+    lang: JP
+    name:
+    text:
+    type: 0
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 1
+    done: 0
+    loc:
+    original:
+  - _index: 548
+    id: 2198
+    valid: 1
+    lang: JP
+    name: orn
+    text:
+    type: 6
+    skin: 0
+    gender: 2
+    tree:
+    deity: Luck
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 549
+    id: 2327
+    valid: 1
+    lang: JP
+    name: 未熟者の末路「あなた」
+    text: 「何度でも立ち上がる！」
+    type: 1
+    skin: 2
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot: blunt_club
+    isStatic: 0
+    done: 0
+    loc:
+    original: ゲーム内最弱の武器
+  - _index: 550
+    id: 2347
+    valid: 0
+    lang:
+    name: whose name is Cain de Ticano
+    text:
+    type: 0
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 551
+    id: 2379
+    valid: 1
+    lang: JP
+    name: 法の書の信徒ピタパン
+    text:
+    type: 3
+    skin: 0
+    gender: 0
+    tree: cedar
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 552
+    id: 2395
+    valid: 1
+    lang:
+    name: Alcadeias
+    text: '"EVERYBODY NEEDS SOMEBODY."'
+    type: 2
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 553
+    id: 2542
+    valid: 1
+    lang:
+    name: '"Nina" The inmortal Dog'
+    text:
+    type: 4
+    skin: 0
+    gender: 1
+    tree:
+    deity:
+    chara: dog
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original: Dog
+  - _index: 554
+    id: 2596
+    valid: 0
+    lang: JP
+    name:
+    text:
+    type: 0
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 555
+    id: 2706
+    valid: 1
+    lang:
+    name: '"Mochi" The Pancake Thief'
+    text:
+    type: 4
+    skin: 0
+    gender: 1
+    tree:
+    deity:
+    chara: dog
+    loot:
+    isStatic: 1
+    done: 1
+    loc: yowyn
+    original: shiba inu
+  - _index: 556
+    id: 2726
+    valid: 1
+    lang: JP
+    name: 猫のような風「チョコ」
+    text:
+    type: 4
+    skin: 0
+    gender: 1
+    tree:
+    deity:
+    chara: cat
+    loot:
+    isStatic: 1
+    done: 1
+    loc: yowyn cat cafe
+    original: ハーピー（仔猫）
+  - _index: 557
+    id: 2807
+    valid: 1
+    lang: JP
+    name: 星屑の虹「ハティ」
+    text:
+    type: 4
+    skin: 0
+    gender: 2
+    tree:
+    deity:
+    chara: silverwolf
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original: 銀狼（犬）
+  - _index: 558
+    id: 2828
+    valid: 1
+    lang: JP
+    name: 洞房花燭「キリエ」
+    text:
+    type: 6
+    skin: 0
+    gender: 1
+    tree:
+    deity: Luck
+    chara:
+    loot:
+    isStatic: 1
+    done: 1
+    loc: kapul
+    original:
+  - _index: 559
+    id: 2858
+    valid: 1
+    lang:
+    name: '"Justin" Lord of a Distant Kingdom'
+    text: '"I wont go down without a fight!"'
+    type: 1
+    skin: 2
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot: sword
+    isStatic: 0
+    done: 0
+    loc:
+    original: Longsword
+  - _index: 560
+    id: 2863
+    valid: 1
+    lang: JP
+    name: 奇術師「ナグ」
+    text: 「ななしの繁栄を祝して！」
+    type: 2
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 561
+    id: 2904
+    valid: 1
+    lang: JP
+    name: プリティーダークネス「ネモ」
+    text:
+    type: 6
+    skin: 0
+    gender: 1
+    tree:
+    deity: Luck
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 562
+    id: 2920
+    valid: 1
+    lang: JP
+    name: 野良猫「リリーベル」
+    text:
+    type: 4
+    skin: 0
+    gender: 1
+    tree:
+    deity:
+    chara: cat
+    loot:
+    isStatic: 1
+    done: 1
+    loc: kapul
+    original: 猫
+  - _index: 563
+    id: 2930
+    valid: 1
+    lang: JP
+    name: シャイな子犬「ふく」
+    text:
+    type: 4
+    skin: 0
+    gender: 1
+    tree:
+    deity:
+    chara: dog
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original: 犬
+  - _index: 564
+    id: 2956
+    valid: 1
+    lang: JP
+    name: 明日を信じる不滅「ホスビン」
+    text: 「違う、これじゃない！」
+    type: 1
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot: resin
+    isStatic: 0
+    done: 0
+    loc:
+    original: レジン
+  - _index: 565
+    id: 2970
+    valid: 1
+    lang: JP
+    name: 愚者の末路「インサニア」
+    text:
+    type: 3
+    skin: 0
+    gender: 0
+    tree: random
+    deity:
+    chara:
+    loot:
+    isStatic: 1
+    done: 1
+    loc: derphy
+    original:
+  - _index: 566
+    id: 2975
+    valid: 1
+    lang: JP
+    name: 「すごいさかなの中の人」
+    text: 「私の亡骸を見つけた者に頼みがある。魚が好きな神様にこれを届けてほしい。まだ新鮮なうちに！」
+    type: 1
+    skin: 4
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot: 78
+    isStatic: 0
+    done: 0
+    loc:
+    original: サバ(魚系の食品なら他でも)
+  - _index: 567
+    id: 2990
+    valid: 1
+    lang: JP
+    name: あなたを待ち侘びた者「？？？」
+    text: 「やっと見つけてくれたか。お前に渡したい物があったのだ。」
+    type: 1
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot: 731
+    isStatic: 0
+    done: 0
+    loc:
+    original: ランダムかつプレイヤーを不愉快にさせるアイテム(クズ、フン、腐った食べ物など)※実装可能であれば極めて稀に有用な貴重品(Elonaでのエーテル抗体や支配の杖に相当)を所持する仕様を希望
+  - _index: 568
+    id: 3053
+    valid: 0
+    lang:
+    name:
+    text:
+    type: 2
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 569
+    id: 3103
+    valid: 1
+    lang: JP
+    name: 悟った愚者「mojito_can」
+    text: 「（皺の寄った小さな紙片に、落ち着きのある字が書かれている。）紙が無いからって、武器で拭いちゃだめね。」
+    type: 1
+    skin: 1
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot: blunt_club
+    isStatic: 0
+    done: 0
+    loc:
+    original: 武器
+  - _index: 570
+    id: 3180
+    valid: 1
+    lang:
+    name: Rook
+    text:
+    type: 4
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara: cat
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 571
+    id: 3287
+    valid: 1
+    lang:
+    name: Fonne Walkure
+    text:
+    type: 5
+    skin: 2
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 1
+    done: 1
+    loc: cursed manor
+    original:
+  - _index: 572
+    id: 3293
+    valid: 1
+    lang:
+    name: '"Vici"'
+    text: '"I just want to lay down"'
+    type: 1
+    skin: 1
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot: glass
+    isStatic: 0
+    done: 0
+    loc:
+    original: broken glass
+  - _index: 573
+    id: 3363
+    valid: 0
+    lang: JP
+    name:
+    text:
+    type: 0
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 574
+    id: 3402
+    valid: 1
+    lang: JP
+    name: 銘探偵「バリバリバリツ」
+    text:
+    type: 5
+    skin: 5
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 575
+    id: 3414
+    valid: 0
+    lang:
+    name:
+    text:
+    type: 0
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 576
+    id: 3440
+    valid: 0
+    lang: JP
+    name:
+    text:
+    type: 0
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 577
+    id: 3467
+    valid: 1
+    lang:
+    name: '"Devon" The Newbie'
+    text: '"I''ll become a hero of legend for sure!"'
+    type: 1
+    skin: 5
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot: sword
+    isStatic: 0
+    done: 0
+    loc:
+    original: Sword
+  - _index: 578
+    id: 3630
+    valid: 1
+    lang: JP
+    name: 今日も癒されたい「レイド」
+    text:
+    type: 6
+    skin: 0
+    gender: 2
+    tree:
+    deity: Healing
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 579
+    id: 3670
+    valid: 0
+    lang: JP
+    name:
+    text:
+    type: 0
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 1
+    done: 0
+    loc:
+    original:
+  - _index: 580
+    id: 3676
+    valid: 1
+    lang:
+    name: Ebony
+    text:
+    type: 4
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara: cat
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 581
+    id: 3687
+    valid: 1
+    lang: JP
+    name: それでも逃避行「ミノト」
+    text: 「来世に期待」
+    type: 1
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot: cloak
+    isStatic: 0
+    done: 0
+    loc:
+    original: マント
+  - _index: 582
+    id: 3729
+    valid: 1
+    lang: JP
+    name: ＊
+    text: 「やぁ、よく見つけたね……さぁ、掘ってごらん……正丁」
+    type: 3
+    skin: 0
+    gender: 0
+    tree: random
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 583
+    id: 3750
+    valid: 1
+    lang:
+    name: '"Nil" The Grateful Son'
+    text: '"Mom, I finally got the medicine for you!"'
+    type: 1
+    skin: 5
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot: potion
+    isStatic: 1
+    done: 1
+    loc: derphy
+    original: Healing potions or herbs
+  - _index: 584
+    id: 3790
+    valid: 1
+    lang:
+    name: Carind Nivans
+    text: '"There''s a broken watch near the corpse, it''s stuck at 21:37"'
+    type: 1
+    skin: 1
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot: 979
+    isStatic: 0
+    done: 0
+    loc:
+    original: 置時計,Broken pocket watch
+  - _index: 585
+    id: 3804
+    valid: 0
+    lang: JP
+    name:
+    text:
+    type: 0
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 586
+    id: 3806
+    valid: 1
+    lang: JP
+    name: 妖怪「ブンブン茶釜」
+    text: 「タヌキじゃないよ！」
+    type: 1
+    skin: 1
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot: 110
+    isStatic: 0
+    done: 0
+    loc:
+    original: こんがり肉、肉類
+  - _index: 587
+    id: 3829
+    valid: 1
+    lang: JP
+    name: 目にハートマークが浮かぶ「ハルナ」
+    text:
+    type: 4
+    skin: 0
+    gender: 1
+    tree:
+    deity:
+    chara: sister
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original: 首輪のついた妹
+  - _index: 588
+    id: 3849
+    valid: 1
+    lang:
+    name: '"Lily" Flowering Nightmare'
+    text:
+    type: 5
+    skin: 3
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 589
+    id: 4092
+    valid: 1
+    lang:
+    name: '"Mika" The Sleepy Cat'
+    text:
+    type: 4
+    skin: 0
+    gender: 1
+    tree:
+    deity:
+    chara: cat
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original: Cat
+  - _index: 590
+    id: 4150
+    valid: 1
+    lang: JP
+    name: アキ
+    text:
+    type: 3
+    skin: 0
+    gender: 0
+    tree: cedar
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 591
+    id: 4156
+    valid: 1
+    lang: JP
+    name: 驚異の子「ジーク」
+    text: 「そうだろう、ーーーーーさん、見ててくれよ」
+    type: 2
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 592
+    id: 4367
+    valid: 1
+    lang:
+    name: '"First Snow" Associated Snow'
+    text:
+    type: 4
+    skin: 0
+    gender: 2
+    tree:
+    deity:
+    chara: putty_snow
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original: Snow Putit(cat)
+  - _index: 593
+    id: 4500
+    valid: 1
+    lang: JP
+    name: 「メルツ」駆け出し魔法使い
+    text: 「騙された……こんな危ないとこじゃなくて家で読めば良かった……」
+    type: 1
+    skin: 5
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot: spellbook
+    isStatic: 0
+    done: 0
+    loc:
+    original: 魔法書（古書物や古文書でも良いです）
+  - _index: 594
+    id: 4502
+    valid: 0
+    lang: JP
+    name:
+    text:
+    type: 0
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 595
+    id: 4528
+    valid: 1
+    lang:
+    name: '"Azzalin" The One Kink Shamed'
+    text:
+    type: 5
+    skin: 3
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 596
+    id: 4563
+    valid: 1
+    lang: JP
+    name: 星と翼の亡霊｢シンゴロ〜｣
+    text: ｢いつかソラへ…｣
+    type: 1
+    skin: 5
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot: 804
+    isStatic: 0
+    done: 0
+    loc:
+    original: 葉っぱ、翼
+  - _index: 597
+    id: 4579
+    valid: 1
+    lang: JP
+    name: 癒しの女神の信奉者「ANI」
+    text:
+    type: 6
+    skin: 0
+    gender: 2
+    tree:
+    deity: Healing
+    chara:
+    loot:
+    isStatic: 1
+    done: 1
+    loc: kapul
+    original:
+  - _index: 598
+    id: 4613
+    valid: 0
+    lang: JP
+    name:
+    text:
+    type: 0
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 1
+    done: 0
+    loc:
+    original:
+  - _index: 599
+    id: 4630
+    valid: 1
+    lang: JP
+    name: 兄のために這い上がり続ける「ショコラーデ」
+    text:
+    type: 5
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 600
+    id: 4755
+    valid: 1
+    lang: JP
+    name: へたれの吟遊詩人「ノキ」
+    text: 「ふかふかパンの中で圧死したい」
+    type: 2
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 601
+    id: 4776
+    valid: 1
+    lang: JP
+    name: 永遠の迷い人「ソイヤ」
+    text: 「一瞬で良い…混沌の世に一瞬の光を…」
+    type: 2
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 602
+    id: 4788
+    valid: 1
+    lang:
+    name: '"Olin" The Fighting Rebel'
+    text: '"Teehee~"'
+    type: 1
+    skin: 2
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot: sword
+    isStatic: 0
+    done: 0
+    loc:
+    original: Masterwork Longsword +1
+  - _index: 603
+    id: 4814
+    valid: 1
+    lang:
+    name: '"Bob"'
+    text:
+    type: 5
+    skin: 4
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 1
+    done: 1
+    loc: cursed manor
+    original:
+  - _index: 604
+    id: 4845
+    valid: 1
+    lang: JP
+    name: 空の捕喰者「シャチ」
+    text: 「月が照らす桜小路で出会えた君に、桜吹雪の朝日を捧げよう」
+    type: 2
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 605
+    id: 4854
+    valid: 1
+    lang: JP
+    name: 少女の「アイミ」
+    text:
+    type: 6
+    skin: 0
+    gender: 1
+    tree:
+    deity: Wind
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 606
+    id: 4859
+    valid: 1
+    lang: JP
+    name: 紅茶の香り「TEATIME」
+    text:
+    type: 6
+    skin: 0
+    gender: 2
+    tree:
+    deity: Healing
+    chara:
+    loot:
+    isStatic: 1
+    done: 1
+    loc: kapul
+    original:
+  - _index: 607
+    id: 4860
+    valid: 1
+    lang: JP
+    name: 奈落堕ちの追跡者「ラウシアン」
+    text:
+    type: 3
+    skin: 0
+    gender: 0
+    tree: random
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 608
+    id: 4861
+    valid: 1
+    lang: JP
+    name: 永遠の旅人「seeker」
+    text: 「君は楽しめてるかい？」
+    type: 2
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 609
+    id: 4876
+    valid: 1
+    lang: JP
+    name: 緑雨の燕「イツカ」
+    text: 「長く、遠く、旅をしてきて……それでも、もうすこしだけ飛んでいたかったなぁ」
+    type: 1
+    skin: 4
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot: book
+    isStatic: 0
+    done: 0
+    loc:
+    original: 文庫本
+  - _index: 610
+    id: 4899
+    valid: 0
+    lang:
+    name:
+    text:
+    type: 0
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 611
+    id: 4928
+    valid: 1
+    lang: JP
+    name: 博愛主義「マモゴロ」
+    text:
+    type: 6
+    skin: 0
+    gender: 2
+    tree:
+    deity: Oblivion
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 612
+    id: 4946
+    valid: 0
+    lang:
+    name:
+    text:
+    type: 0
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 613
+    id: 4953
+    valid: 1
+    lang:
+    name: '"sweetcakes" Solitary Mecha Cat'
+    text:
+    type: 4
+    skin: 0
+    gender: 1
+    tree:
+    deity:
+    chara: cat
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original: Mecha Cat (Cat)
+  - _index: 614
+    id: 4989
+    valid: 1
+    lang: JP
+    name: ひろ
+    text:
+    type: 4
+    skin: 0
+    gender: 1
+    tree:
+    deity:
+    chara: dog
+    loot:
+    isStatic: 1
+    done: 1
+    loc: mysilia
+    original: 犬
+  - _index: 615
+    id: 4993
+    valid: 1
+    lang: JP
+    name: グルメハンター「burnfu」
+    text: 「腹減った……」
+    type: 1
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot: water
+    isStatic: 0
+    done: 0
+    loc:
+    original: 水
+  - _index: 616
+    id: 5019
+    valid: 1
+    lang:
+    name: Leilana Auslese
+    text:
+    type: 4
+    skin: 0
+    gender: 1
+    tree:
+    deity:
+    chara: cat
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original: Cat (Kitten)
+  - _index: 617
+    id: 5023
+    valid: 1
+    lang: JP
+    name: RJ181918
+    text: 「チェリーブロッサムへようこそ！」
+    type: 1
+    skin: 2
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot: ecopo
+    isStatic: 0
+    done: 0
+    loc:
+    original: 商品券(チケット)
+  - _index: 618
+    id: 5027
+    valid: 1
+    lang:
+    name: '"Taco" Whiny Dog Begs for Beans'
+    text:
+    type: 4
+    skin: 0
+    gender: 2
+    tree:
+    deity:
+    chara: dog
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original: Dog
+  - _index: 619
+    id: 5070
+    valid: 1
+    lang:
+    name: '"kigey"'
+    text:
+    type: 5
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 620
+    id: 5071
+    valid: 1
+    lang:
+    name: '"P-nut" Johan and Cherry''s love'
+    text:
+    type: 4
+    skin: 0
+    gender: 2
+    tree:
+    deity:
+    chara: cat
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original: Cat
+  - _index: 621
+    id: 5104
+    valid: 1
+    lang: JP
+    name: 子供の「マーポン」
+    text: 「まんまるお月さまとまるいねこ～♪」
+    type: 2
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 1
+    done: 1
+    loc: olvina
+    original:
+  - _index: 622
+    id: 5124
+    valid: 0
+    lang:
+    name:
+    text:
+    type: 0
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 623
+    id: 5145
+    valid: 1
+    lang:
+    name: '"Klais" The Star Gazer'
+    text: '"Will my wish become true?"'
+    type: 1
+    skin: 3
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot: sword
+    isStatic: 0
+    done: 0
+    loc:
+    original: Rusty Sword
+  - _index: 624
+    id: 5165
+    valid: 1
+    lang:
+    name: '"Ycare" The Grand Ambassador'
+    text: '"Carried the weight of a Prophecy"'
+    type: 1
+    skin: 5
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot: bow
+    isStatic: 0
+    done: 0
+    loc:
+    original: Bow
+  - _index: 625
+    id: 5218
+    valid: 0
+    lang: JP
+    name:
+    text:
+    type: 0
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 1
+    done: 0
+    loc:
+    original:
+  - _index: 626
+    id: 5231
+    valid: 1
+    lang:
+    name: '"Andre" Serendipity Mage Recluse'
+    text:
+    type: 6
+    skin: 0
+    gender: 2
+    tree:
+    deity: Luck
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 627
+    id: 5297
+    valid: 1
+    lang: JP
+    name: よいこの「ぷゆ」
+    text:
+    type: 4
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara: putty_snow
+    loot:
+    isStatic: 1
+    done: 1
+    loc: miral
+    original: 雪プチ
+  - _index: 628
+    id: 5336
+    valid: 0
+    lang:
+    name:
+    text:
+    type: 4
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 629
+    id: 5399
+    valid: 1
+    lang: JP
+    name: イヌアザラシレンタルサービス「れみどり」
+    text: 「つかれじゃみせんバイセコー」
+    type: 1
+    skin: 3
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot: lute
+    isStatic: 0
+    done: 0
+    loc:
+    original: 三味線(弦楽器)
+  - _index: 630
+    id: 5441
+    valid: 1
+    lang: JP
+    name: 勇敢な騎士「フェリ」
+    text:
+    type: 4
+    skin: 0
+    gender: 2
+    tree:
+    deity:
+    chara: cat
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original: 仔猫
+  - _index: 631
+    id: 5493
+    valid: 1
+    lang: JP
+    name: 翠眼の宣教師「パシフローラ」
+    text: 「もっと皆さまにオパートス様の魅力を知ってほしい！」
+    type: 1
+    skin: 5
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot: 234
+    isStatic: 1
+    done: 1
+    loc: god
+    original: オパートス様の伝承が書かれた赤本（またはオパートス様のエロ本）
+  - _index: 632
+    id: 5554
+    valid: 1
+    lang: JP
+    name: 月夜の街「トルキィ」
+    text: 「空を青く塗ることくらい私にもできる」
+    type: 2
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 633
+    id: 5587
+    valid: 1
+    lang: JP
+    name: アヤ
+    text:
+    type: 4
+    skin: 0
+    gender: 2
+    tree:
+    deity:
+    chara: dog
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original: 犬
+  - _index: 634
+    id: 5601
+    valid: 1
+    lang:
+    name: Mango Putit
+    text:
+    type: 4
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara: putty
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original: Red Putit (Putit)
+  - _index: 635
+    id: 5638
+    valid: 1
+    lang:
+    name: 'Lucy '
+    text:
+    type: 4
+    skin: 0
+    gender: 2
+    tree:
+    deity:
+    chara: cat
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original: 'A Maine Coon cat '
+  - _index: 636
+    id: 5735
+    valid: 1
+    lang:
+    name: Mono
+    text:
+    type: 4
+    skin: 0
+    gender: 1
+    tree:
+    deity:
+    chara: wolf
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original: Wolf (Dog)
+  - _index: 637
+    id: 5739
+    valid: 1
+    lang:
+    name: '"Henry" The Stalwart Dogge'
+    text:
+    type: 4
+    skin: 0
+    gender: 2
+    tree:
+    deity:
+    chara: dog
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original: Dog
+  - _index: 638
+    id: 5751
+    valid: 0
+    lang:
+    name:
+    text:
+    type: 0
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 639
+    id: 5861
+    valid: 1
+    lang:
+    name: Kairi
+    text:
+    type: 4
+    skin: 0
+    gender: 1
+    tree:
+    deity:
+    chara: dog
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 640
+    id: 5903
+    valid: 1
+    lang: JP
+    name: 兄LOVE「妹」
+    text:
+    type: 5
+    skin: 2
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 641
+    id: 5926
+    valid: 1
+    lang: JP
+    name: 暗闇の天狐「ルシフェル」
+    text:
+    type: 3
+    skin: 0
+    gender: 0
+    tree: cherry
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 642
+    id: 5948
+    valid: 1
+    lang: JP
+    name: ゲーミングカタツムリちゃん
+    text:
+    type: 7
+    skin: 4
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 643
+    id: 6005
+    valid: 1
+    lang:
+    name: '"Kyouka" The Kamidere'
+    text:
+    type: 4
+    skin: 0
+    gender: 1
+    tree:
+    deity:
+    chara: cat
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original: Kitten
+  - _index: 644
+    id: 6006
+    valid: 1
+    lang: JP
+    name: ビジン
+    text:
+    type: 7
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:
+  - _index: 645
+    id: 6044
+    valid: 1
+    lang: JP
+    name: 美の巨人「トルメンコ」
+    text: 「私の死を乗り越えて、より美しい物を探しなさい」
+    type: 1
+    skin: 1
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot: 537
+    isStatic: 0
+    done: 0
+    loc:
+    original: 薔薇
+  - _index: 646
+    id: 6059
+    valid: 0
+    lang: JP
+    name:
+    text:
+    type: 0
+    skin: 0
+    gender: 0
+    tree:
+    deity:
+    chara:
+    loot:
+    isStatic: 0
+    done: 0
+    loc:
+    original:

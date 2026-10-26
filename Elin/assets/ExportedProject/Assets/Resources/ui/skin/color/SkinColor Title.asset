@@ -1,0 +1,239 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 619357212, guid: 9c39b9ab0af0ea590a17c4c3e9ec03f3, type: 3}
+  m_Name: SkinColor Title
+  m_EditorClassIdentifier:
+  highlight: {r: 0.9485294, g: 0.9054319, b: 0.8508867, a: 1}
+  textDefault: {r: 0.6981132, g: 0.61987984, b: 0.5367569, a: 1}
+  textTopic: {r: 0.6415094, g: 0.4181915, b: 0.26931292, a: 1}
+  textTopic2: {r: 0, g: 0, b: 0, a: 0}
+  textHeader: {r: 0.4056604, g: 0.2538441, b: 0.2238786, a: 1}
+  textHeaderDark: {r: 0.9056604, g: 0.85027194, b: 0.7048772, a: 1}
+  textHeaderMenu: {r: 0.92549026, g: 0.8705883, b: 0.70980394, a: 1}
+  textPassive: {r: 0.8584906, g: 0.847557, b: 0.8220452, a: 1}
+  textTopMenu: {r: 0.9490197, g: 0.9058824, b: 0.85098046, a: 1}
+  textChat: {r: 0.9490197, g: 0.9058824, b: 0.85098046, a: 1}
+  textGood: {r: 0.5479708, g: 0.8867924, b: 0.60494083, a: 1}
+  textGreat: {r: 0, g: 0, b: 0, a: 0}
+  textUtil: {r: 0, g: 0, b: 0, a: 0}
+  textBad: {r: 0.9528302, g: 0.31721106, b: 0.23820755, a: 1}
+  textWarning: {r: 0.9490197, g: 0.9058824, b: 0.85098046, a: 1}
+  textFlavor: {r: 0.9150943, g: 0.8596, b: 0.62588996, a: 1}
+  textItemName: {r: 0.9056604, g: 0.84070283, b: 0.74759704, a: 1}
+  textInteraction: {r: 0.3584906, g: 0.29487267, b: 0.21137416, a: 1}
+  textTitle: {r: 0.9245283, g: 0.85174114, b: 0.65850836, a: 1}
+  textNews: {r: 0, g: 0, b: 0, a: 0}
+  textTag: {r: 0.6949537, g: 0.80954564, b: 0.9150943, a: 1}
+  textCharge: {r: 0, g: 0, b: 0, a: 0}
+  textGray: {r: 0, g: 0, b: 0, a: 0}
+  textMyth: {r: 0, g: 0, b: 0, a: 0}
+  textFoodQuality: {r: 0, g: 0, b: 0, a: 0}
+  textFoodMisc: {r: 0, g: 0, b: 0, a: 0}
+  textMsgDefault: {r: 0.9622642, g: 0.8949115, b: 0.8578676, a: 1}
+  textQuestObjective: {r: 0, g: 0, b: 0, a: 0}
+  textBlue: {r: 0, g: 0, b: 0, a: 0}
+  textEther: {r: 0, g: 0, b: 0, a: 0}
+  buttonGeneral: {r: 0.91372555, g: 0.882353, b: 0.85098046, a: 1}
+  buttonSelectable: {r: 0.91372555, g: 0.882353, b: 0.85098046, a: 1}
+  buttonBig: {r: 0.9245283, g: 0.84335625, b: 0.7195621, a: 1}
+  buttonBottom: {r: 0.8490566, g: 0.8263617, b: 0.7809719, a: 1}
+  buttonGrid: {r: 0.9450981, g: 0.909804, b: 0.8313726, a: 1}
+  buttonGrid2: {r: 0, g: 0, b: 0, a: 0}
+  buttonGrid3: {r: 0, g: 0, b: 0, a: 0}
+  buttonSide: {r: 0.3679245, g: 0.29402858, b: 0.24470451, a: 1}
+  dropdown: {r: 0.764151, g: 0.74372554, b: 0.7028747, a: 1}
+  tab: {r: 0.9528302, g: 0.9295822, b: 0.85844606, a: 1}
+  colorLine: {r: 0.4716981, g: 0.4716981, b: 0.4716981, a: 0.5803922}
+  textUnidentified: {r: 0, g: 0, b: 0, a: 0}
+  textIdentified: {r: 0, g: 0, b: 0, a: 0}
+  textBlessed: {r: 0, g: 0, b: 0, a: 0}
+  textCursed: {r: 0, g: 0, b: 0, a: 0}
+  textDoomed: {r: 0, g: 0, b: 0, a: 0}
+  gradientHP:
+    serializedVersion: 2
+    key0: {r: 1, g: 1, b: 1, a: 1}
+    key1: {r: 1, g: 1, b: 1, a: 1}
+    key2: {r: 0, g: 0, b: 0, a: 0}
+    key3: {r: 0, g: 0, b: 0, a: 0}
+    key4: {r: 0, g: 0, b: 0, a: 0}
+    key5: {r: 0, g: 0, b: 0, a: 0}
+    key6: {r: 0, g: 0, b: 0, a: 0}
+    key7: {r: 0, g: 0, b: 0, a: 0}
+    ctime0: 0
+    ctime1: 65535
+    ctime2: 0
+    ctime3: 0
+    ctime4: 0
+    ctime5: 0
+    ctime6: 0
+    ctime7: 0
+    atime0: 0
+    atime1: 65535
+    atime2: 0
+    atime3: 0
+    atime4: 0
+    atime5: 0
+    atime6: 0
+    atime7: 0
+    m_Mode: 0
+    m_NumColorKeys: 2
+    m_NumAlphaKeys: 2
+  gradientMP:
+    serializedVersion: 2
+    key0: {r: 1, g: 1, b: 1, a: 1}
+    key1: {r: 1, g: 1, b: 1, a: 1}
+    key2: {r: 0, g: 0, b: 0, a: 0}
+    key3: {r: 0, g: 0, b: 0, a: 0}
+    key4: {r: 0, g: 0, b: 0, a: 0}
+    key5: {r: 0, g: 0, b: 0, a: 0}
+    key6: {r: 0, g: 0, b: 0, a: 0}
+    key7: {r: 0, g: 0, b: 0, a: 0}
+    ctime0: 0
+    ctime1: 65535
+    ctime2: 0
+    ctime3: 0
+    ctime4: 0
+    ctime5: 0
+    ctime6: 0
+    ctime7: 0
+    atime0: 0
+    atime1: 65535
+    atime2: 0
+    atime3: 0
+    atime4: 0
+    atime5: 0
+    atime6: 0
+    atime7: 0
+    m_Mode: 0
+    m_NumColorKeys: 2
+    m_NumAlphaKeys: 2
+  gradientSP:
+    serializedVersion: 2
+    key0: {r: 1, g: 1, b: 1, a: 1}
+    key1: {r: 1, g: 1, b: 1, a: 1}
+    key2: {r: 0, g: 0, b: 0, a: 0}
+    key3: {r: 0, g: 0, b: 0, a: 0}
+    key4: {r: 0, g: 0, b: 0, a: 0}
+    key5: {r: 0, g: 0, b: 0, a: 0}
+    key6: {r: 0, g: 0, b: 0, a: 0}
+    key7: {r: 0, g: 0, b: 0, a: 0}
+    ctime0: 0
+    ctime1: 65535
+    ctime2: 0
+    ctime3: 0
+    ctime4: 0
+    ctime5: 0
+    ctime6: 0
+    ctime7: 0
+    atime0: 0
+    atime1: 65535
+    atime2: 0
+    atime3: 0
+    atime4: 0
+    atime5: 0
+    atime6: 0
+    atime7: 0
+    m_Mode: 0
+    m_NumColorKeys: 2
+    m_NumAlphaKeys: 2
+  gradientTool:
+    serializedVersion: 2
+    key0: {r: 1, g: 1, b: 1, a: 1}
+    key1: {r: 1, g: 1, b: 1, a: 1}
+    key2: {r: 0, g: 0, b: 0, a: 0}
+    key3: {r: 0, g: 0, b: 0, a: 0}
+    key4: {r: 0, g: 0, b: 0, a: 0}
+    key5: {r: 0, g: 0, b: 0, a: 0}
+    key6: {r: 0, g: 0, b: 0, a: 0}
+    key7: {r: 0, g: 0, b: 0, a: 0}
+    ctime0: 0
+    ctime1: 65535
+    ctime2: 0
+    ctime3: 0
+    ctime4: 0
+    ctime5: 0
+    ctime6: 0
+    ctime7: 0
+    atime0: 0
+    atime1: 65535
+    atime2: 0
+    atime3: 0
+    atime4: 0
+    atime5: 0
+    atime6: 0
+    atime7: 0
+    m_Mode: 0
+    m_NumColorKeys: 2
+    m_NumAlphaKeys: 2
+  gradients:
+    keys:
+    - default
+    - mood
+    values:
+    - serializedVersion: 2
+      key0: {r: 0.9056604, g: 0.35457456, b: 0.38678068, a: 1}
+      key1: {r: 0.7830189, g: 0.47480497, b: 0.1071111, a: 1}
+      key2: {r: 0.9622642, g: 0.9229263, b: 0.9032574, a: 0}
+      key3: {r: 0.9339623, g: 0.89120317, b: 0.86788005, a: 0}
+      key4: {r: 0.20558919, g: 0.7924528, b: 0.30548087, a: 0}
+      key5: {r: 0.1514774, g: 0.65081936, b: 0.8679245, a: 0}
+      key6: {r: 0, g: 0, b: 0, a: 0}
+      key7: {r: 0, g: 0, b: 0, a: 0}
+      ctime0: 0
+      ctime1: 15873
+      ctime2: 32060
+      ctime3: 41647
+      ctime4: 53905
+      ctime5: 65535
+      ctime6: 0
+      ctime7: 0
+      atime0: 0
+      atime1: 65535
+      atime2: 0
+      atime3: 0
+      atime4: 0
+      atime5: 0
+      atime6: 0
+      atime7: 0
+      m_Mode: 0
+      m_NumColorKeys: 6
+      m_NumAlphaKeys: 2
+    - serializedVersion: 2
+      key0: {r: 0.7735849, g: 0.15690638, b: 0.1962689, a: 0.7058824}
+      key1: {r: 0.7169812, g: 0.49922425, b: 0.24012107, a: 0.7058824}
+      key2: {r: 0.22921859, g: 0.4811321, b: 0.2858991, a: 0}
+      key3: {r: 0, g: 0, b: 0, a: 0}
+      key4: {r: 0, g: 0, b: 0, a: 0}
+      key5: {r: 0, g: 0, b: 0, a: 0}
+      key6: {r: 0, g: 0, b: 0, a: 0}
+      key7: {r: 0, g: 0, b: 0, a: 0}
+      ctime0: 15559
+      ctime1: 29546
+      ctime2: 65535
+      ctime3: 0
+      ctime4: 0
+      ctime5: 0
+      ctime6: 0
+      ctime7: 0
+      atime0: 0
+      atime1: 65535
+      atime2: 0
+      atime3: 0
+      atime4: 0
+      atime5: 0
+      atime6: 0
+      atime7: 0
+      m_Mode: 0
+      m_NumColorKeys: 3
+      m_NumAlphaKeys: 2
+  contrast: 0
+  strength: 0.045

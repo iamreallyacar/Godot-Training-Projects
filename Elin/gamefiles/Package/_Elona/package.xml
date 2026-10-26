@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Meta>
+  <title>Elin Core</title>
+  <id>elin_core1</id>
+  <author>Lafrontier</author>
+  <builtin>true</builtin>	
+  <loadPriority>-100</loadPriority>
+  <version>0.22.1</version>
+  <description>Elin Core</description>
+</Meta>

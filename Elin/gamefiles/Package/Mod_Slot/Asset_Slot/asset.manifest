@@ -1,0 +1,303 @@
+ManifestFileVersion: 0
+CRC: 3089344117
+Hashes:
+  AssetFileHash:
+    serializedVersion: 2
+    Hash: e7ce6c4e6c3ad89e244c1ba53d62a668
+  TypeTreeHash:
+    serializedVersion: 2
+    Hash: f0a20b781c8d18ab26afebb51f1e8ab7
+HashAppended: 0
+ClassTypes:
+- Class: 1
+  Script: {instanceID: 0}
+- Class: 4
+  Script: {instanceID: 0}
+- Class: 20
+  Script: {instanceID: 0}
+- Class: 21
+  Script: {instanceID: 0}
+- Class: 28
+  Script: {instanceID: 0}
+- Class: 48
+  Script: {instanceID: 0}
+- Class: 49
+  Script: {instanceID: 0}
+- Class: 82
+  Script: {instanceID: 0}
+- Class: 83
+  Script: {instanceID: 0}
+- Class: 95
+  Script: {instanceID: 0}
+- Class: 114
+  Script: {fileID: 11500000, guid: 306cc8c2b49d7114eaa3623786fc2126, type: 3}
+- Class: 114
+  Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+- Class: 114
+  Script: {fileID: 11500000, guid: 5f7201a12d95ffc409449d95f23cf332, type: 3}
+- Class: 114
+  Script: {fileID: 11500000, guid: dc42784cf147c0c48a680349fa168899, type: 3}
+- Class: 114
+  Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+- Class: 114
+  Script: {fileID: 11500000, guid: cfabb0440166ab443bba8876756fdfa9, type: 3}
+- Class: 114
+  Script: {fileID: 11500000, guid: 31a19414c41e5ae4aae2af33fee712f6, type: 3}
+- Class: 114
+  Script: {fileID: 11500000, guid: 8a8695521f0d02e499659fee002a26c2, type: 3}
+- Class: 114
+  Script: {fileID: 11500000, guid: 59f8146938fff824cb5fd77236b75775, type: 3}
+- Class: 114
+  Script: {fileID: 11500000, guid: e19747de3f5aca642ab2be37e372fb86, type: 3}
+- Class: 114
+  Script: {fileID: 11500000, guid: 0cd44c1031e13a943bb63640046fad76, type: 3}
+- Class: 114
+  Script: {fileID: 11500000, guid: 3245ec927659c4140ac4f8d17403cc18, type: 3}
+- Class: 114
+  Script: {fileID: 11500000, guid: 44f99d57101f99c4a97f167c5ee1659b, type: 3}
+- Class: 114
+  Script: {fileID: 11500000, guid: d2e1edfb405375e47b13950f53d5db3d, type: 3}
+- Class: 114
+  Script: {fileID: 11500000, guid: c11f240312e85194c8b2dba1bca8da02, type: 3}
+- Class: 114
+  Script: {fileID: 11500000, guid: 76c392e42b5098c458856cdf6ecaaaa1, type: 3}
+- Class: 114
+  Script: {fileID: 11500000, guid: d564c748a5034b540b842dcfd7460d86, type: 3}
+- Class: 114
+  Script: {fileID: 11500000, guid: e4b086f74718f264a93ddd403013642c, type: 3}
+- Class: 114
+  Script: {fileID: 11500000, guid: 9b3e5ea87804f4f4ba404696ecae49fb, type: 3}
+- Class: 114
+  Script: {fileID: 11500000, guid: ec1953079e7d6a744bc870e23aa04bf7, type: 3}
+- Class: 114
+  Script: {fileID: 11500000, guid: f37357f81a281b64b9473193761a28b8, type: 3}
+- Class: 114
+  Script: {fileID: 11500000, guid: 04c5620116bb62d40a951ff696b66189, type: 3}
+- Class: 114
+  Script: {fileID: 11500000, guid: 3312d7739989d2b4e91e6319e9a96d76, type: 3}
+- Class: 114
+  Script: {fileID: 11500000, guid: cd3112ca1eb04fc4b948ff731fe4d993, type: 3}
+- Class: 114
+  Script: {fileID: 11500000, guid: 918886d5b9f99ee4aa8249d993a927d8, type: 3}
+- Class: 114
+  Script: {fileID: 11500000, guid: 46805d3a7de790547ab6b022a9acd2d8, type: 3}
+- Class: 114
+  Script: {fileID: 11500000, guid: 67db9e8f0e2ae9c40bc1e2b64352a6b4, type: 3}
+- Class: 114
+  Script: {fileID: 11500000, guid: 4620611874c818d45bf4bb747eb50506, type: 3}
+- Class: 114
+  Script: {fileID: 11500000, guid: 45d0c6f8809cf1b4ca32778ca1a4df5d, type: 3}
+- Class: 114
+  Script: {fileID: 11500000, guid: b0c91e55fa64f7741aa9ab25be5f87b2, type: 3}
+- Class: 114
+  Script: {fileID: 11500000, guid: 4f231c4fb786f3946a6b90b886c48677, type: 3}
+- Class: 114
+  Script: {fileID: 11500000, guid: 88340944ae1f61f41bd94ef0244bf9f3, type: 3}
+- Class: 114
+  Script: {fileID: 11500000, guid: eb347fdfd0c548f4fb828eb5207a6a24, type: 3}
+- Class: 114
+  Script: {fileID: 11500000, guid: 74aa02029bb3e4540abf2ee56f4b1a55, type: 3}
+- Class: 114
+  Script: {fileID: 11500000, guid: 03d712b70e6e73c4199f5184de9e709b, type: 3}
+- Class: 114
+  Script: {fileID: 11500000, guid: 08408d639fc73e64c98117cd3a205bc4, type: 3}
+- Class: 114
+  Script: {fileID: 11500000, guid: b257875e03298ab42ab8f77a1be84ef6, type: 3}
+- Class: 114
+  Script: {fileID: 11500000, guid: 3123cee081827be409152cfd3037854f, type: 3}
+- Class: 114
+  Script: {fileID: 11500000, guid: 9ab3e071da72eed4cb105a970144db8c, type: 3}
+- Class: 114
+  Script: {fileID: 11500000, guid: d936febff92e8e94c8083b1ad9050267, type: 3}
+- Class: 114
+  Script: {fileID: 11500000, guid: 512f10262402c7540a76de8b6f682cf0, type: 3}
+- Class: 114
+  Script: {fileID: 11500000, guid: 0638fe9674c732040b8f8625874981e2, type: 3}
+- Class: 115
+  Script: {instanceID: 0}
+- Class: 128
+  Script: {instanceID: 0}
+- Class: 198
+  Script: {instanceID: 0}
+- Class: 199
+  Script: {instanceID: 0}
+- Class: 213
+  Script: {instanceID: 0}
+- Class: 222
+  Script: {instanceID: 0}
+- Class: 223
+  Script: {instanceID: 0}
+- Class: 224
+  Script: {instanceID: 0}
+- Class: 225
+  Script: {instanceID: 0}
+- Class: 241
+  Script: {instanceID: 0}
+- Class: 243
+  Script: {instanceID: 0}
+- Class: 245
+  Script: {instanceID: 0}
+SerializeReferenceClassIdentifiers:
+- AssemblyName: Minigame.CustomSlots
+  ClassName: CSFramework.BalanceInfo
+- AssemblyName: Minigame.CustomSlots
+  ClassName: CSFramework.CustomSlot/Callbacks
+- AssemblyName: Minigame.CustomSlots
+  ClassName: CSFramework.Elos/ElonaSlotData
+- AssemblyName: Minigame.CustomSlots
+  ClassName: CSFramework.Elos/ElonaSlotSetting
+- AssemblyName: Minigame.CustomSlots
+  ClassName: CSFramework.ElosShop/JureTalk
+- AssemblyName: Minigame.CustomSlots
+  ClassName: CSFramework.ElosShop/ShopItemData
+- AssemblyName: Minigame.CustomSlots
+  ClassName: CSFramework.GameInfo
+- AssemblyName: Minigame.CustomSlots
+  ClassName: CSFramework.HitInfo
+- AssemblyName: Minigame.CustomSlots
+  ClassName: CSFramework.LineInfo
+- AssemblyName: Minigame.CustomSlots
+  ClassName: CSFramework.PayTableGen/Settting
+- AssemblyName: Minigame.CustomSlots
+  ClassName: CSFramework.ReelInfo
+- AssemblyName: Minigame.CustomSlots
+  ClassName: CSFramework.SlotConfig
+- AssemblyName: Minigame.CustomSlots
+  ClassName: CSFramework.SlotConfig/AdvancedConfig
+- AssemblyName: Minigame.CustomSlots
+  ClassName: CSFramework.SlotConfig/HolderSortMode
+- AssemblyName: Minigame.CustomSlots
+  ClassName: CSFramework.SlotConfig/ReelConfig
+- AssemblyName: Minigame.CustomSlots
+  ClassName: CSFramework.SlotEffectManager
+- AssemblyName: Minigame.CustomSlots
+  ClassName: CSFramework.SlotEffectManager/EffectTransition
+- AssemblyName: Minigame.CustomSlots
+  ClassName: CSFramework.SlotEffectManager/IntroEffect
+- AssemblyName: Minigame.CustomSlots
+  ClassName: CSFramework.SlotEffectManager/LineHitEffect
+- AssemblyName: Minigame.CustomSlots
+  ClassName: CSFramework.SlotEffectManager/LineSwitchEffect
+- AssemblyName: Minigame.CustomSlots
+  ClassName: CSFramework.SlotMode
+- AssemblyName: Minigame.CustomSlots
+  ClassName: CSFramework.SlotMode/SpinMode
+- AssemblyName: Minigame.CustomSlots
+  ClassName: CSFramework.SlotModeInfo
+- AssemblyName: Minigame.CustomSlots
+  ClassName: CSFramework.SlotModeManager
+- AssemblyName: Minigame.CustomSlots
+  ClassName: CSFramework.SymbolGen
+- AssemblyName: Minigame.CustomSlots
+  ClassName: CSFramework.SymbolGen/Setting
+- AssemblyName: Minigame.CustomSlots
+  ClassName: SlotDebug
+- AssemblyName: UnityEngine.CoreModule
+  ClassName: UnityEngine.Events.ArgumentCache
+- AssemblyName: UnityEngine.CoreModule
+  ClassName: UnityEngine.Events.PersistentCallGroup
+- AssemblyName: UnityEngine.CoreModule
+  ClassName: UnityEngine.Events.PersistentListenerMode
+- AssemblyName: UnityEngine.CoreModule
+  ClassName: UnityEngine.Events.UnityEvent
+- AssemblyName: UnityEngine.CoreModule
+  ClassName: UnityEngine.RectOffset
+- AssemblyName: UnityEngine.UI
+  ClassName: UnityEngine.UI.AnimationTriggers
+- AssemblyName: UnityEngine.UI
+  ClassName: UnityEngine.UI.Button/ButtonClickedEvent
+- AssemblyName: UnityEngine.UI
+  ClassName: UnityEngine.UI.ColorBlock
+- AssemblyName: UnityEngine.UI
+  ClassName: UnityEngine.UI.FontData
+- AssemblyName: UnityEngine.UI
+  ClassName: UnityEngine.UI.MaskableGraphic/CullStateChangedEvent
+- AssemblyName: UnityEngine.UI
+  ClassName: UnityEngine.UI.Navigation
+- AssemblyName: UnityEngine.UI
+  ClassName: UnityEngine.UI.Slider/SliderEvent
+- AssemblyName: UnityEngine.UI
+  ClassName: UnityEngine.UI.SpriteState
+Assets:
+- Assets/Slots/Asset/Sprite/Mascot 1.png
+- Assets/Slots/Asset/Audio/Lose (42113__wildweasel__ksmarch-chairsqueakright).wav
+- Assets/Slots/Asset/Sprite/Highlight.png
+- Assets/Slots/Asset/Sprite/Icon Level.png
+- Assets/Slots/Asset/Sprite/BG FreeSpin.png
+- Assets/Slots/Asset/Sprite/Bunny/Bunny 2.png
+- Assets/Slots/Asset/slot.psd
+- Assets/Slots/Asset/Audio/Beep (UI_Electric_01).wav
+- Assets/Slots/Asset/Font/License.txt
+- Assets/Slots/Asset/Sprite/Separator B.png
+- Assets/Slots/Asset/Font/kiloji_b.ttf
+- Assets/Slots/Asset/Sprite/Slider Deco.png
+- Assets/Slots/Asset/Audio/Bonus (Jingle_Win_00).wav
+- Assets/Slots/Asset/Sprite/BG Reel A.png
+- Assets/Slots/Asset/Sprite/Coin/Coin-03.png
+- Assets/Slots/Asset/Audio/Impact (Click_Heavy_00).wav
+- Assets/Slots/Asset/Sprite/BG Screen.png
+- Assets/Slots/Asset/Sprite/Slider BG.png
+- Assets/Slots/Asset/Sprite/Icon Flag JP.png
+- Assets/Slots/Asset/Audio/Pay (209578__zott820__cash-register-purchase).wav
+- Assets/Slots/Asset/Sprite/Button Bet-.png
+- Assets/Slots/Asset/Audio/Intro (320887__rhodesmas__win-04).wav
+- Assets/Slots/Asset/Sprite/Coin/Coin-00.png
+- Assets/Slots/Asset/Sprite/BG Cost.png
+- Assets/Slots/Asset/Audio/Bet (Collect_Point_00).wav
+- "Assets/Slots/Asset/\u540D\u79F0\u672A\u8A2D\u5B9A 1.psd"
+- Assets/Slots/Asset/Sprite/Bunny/Bunny 7.png
+- Assets/Slots/Asset/Audio/Spin (178416__motion-s__toaster-pop).ogg
+- Assets/Slots/Asset/Sprite/Icon Flag EN.png
+- Assets/Slots/Asset/Resources/Slot 1.prefab
+- Assets/Slots/Asset/Sprite/Icon Line.png
+- Assets/Slots/Asset/Sprite/Coin/Coin-02.png
+- Assets/Slots/Asset/Sprite/Material/Coin A.mat
+- Assets/Slots/Asset/Audio/BGM (Colorful_Vacation).mp3
+- Assets/Slots/Asset/bg_tavern.psd
+- Assets/Slots/Asset/Audio/Win Medium (Jingle_Win_Synth_00).wav
+- Assets/Slots/Asset/Sprite/Bunny/Bunny 9.png
+- Assets/Slots/Asset/Sprite/Coin/Coin-01.png
+- Assets/Slots/Asset/Sprite/Material/Bonus Sister.mat
+- Assets/Slots/Asset/Audio/Spin Loop (16031__hookhead__toycarwheels).wav
+- Assets/Slots/Asset/Font/GODOFWAR.TTF
+- Assets/Slots/Asset/Sprite/Icon Arrow.png
+- Assets/Slots/Asset/slot prize.psd
+- Assets/Slots/Asset/Sprite/Button Play A.png
+- Assets/Slots/Asset/Sprite/Icon Crystal.png
+- Assets/Slots/Asset/Sprite/Coin/Coin-04.png
+- Assets/Slots/Asset/Sprite/Separator C.png
+- Assets/Slots/Asset/Sprite/Coin/Coin-05.png
+- Assets/Slots/Asset/Audio/Earn Big (Coins_Pouring_10).wav
+- Assets/Slots/Asset/Sprite/BG Bet.png
+- Assets/Slots/Asset/Sprite/Coin/Coin-06.png
+- Assets/Slots/Asset/Audio/Click (Click_Standard_02).wav
+- Assets/Slots/Asset/Sprite/Button Bet+.png
+- Assets/Slots/Asset/Audio/Win Special (Jingle_Achievement_00).wav
+- Assets/Slots/Asset/Sprite/Material/Bonus Particle.mat
+- Assets/Slots/Asset/Sprite/Material/Coin B.mat
+- Assets/Slots/Asset/Sprite/Bonus Sister.png
+- Assets/Slots/Asset/Audio/Reel Stop (332629__treasuresounds__item-pickup).ogg
+- Assets/Slots/Asset/Font/ARBONNIE.TTF
+- Assets/Slots/Asset/Sprite/Balloon.png
+- Assets/Slots/Asset/Sprite/Separator A.png
+- Assets/Slots/Asset/Audio/Win Big (Jingle_Win_00).wav
+- Assets/Slots/Asset/Sprite/Button Line+.png
+- Assets/Slots/Asset/Sprite/Button Line-.png
+- Assets/Slots/Asset/Sprite/Slider Fill.png
+- Assets/Slots/Asset/Sprite/Bunny/Bunny 5.png
+- Assets/Slots/Asset/Sprite/Bunny 1.png
+- Assets/Slots/Asset/Sprite/Bunny/Bunny 3.png
+- Assets/Slots/Asset/Audio/Win small (UI_Synth_01).wav
+- Assets/Slots/Asset/Sprite/Bunny/Bunny 6.png
+- Assets/Slots/Asset/Sprite/Bunny/Bunny 4.png
+- Assets/Slots/Asset/Sprite/Bunny/Bunny 8.png
+- Assets/Slots/Asset/Sprite/Icon Balance.png
+- Assets/Slots/Asset/Audio/Spin Bonus (Climb_Rope_Loop_00).wav
+- Assets/Slots/Asset/ElosAudioMixer.mixer
+- Assets/Slots/Asset/Resources/Slot.prefab
+- Assets/Slots/Asset/Sprite/BG Reel B.png
+- Assets/Slots/Asset/test bg slot.psd
+- Assets/Slots/Asset/Sprite/BG BonusSlot.png
+- Assets/Slots/Asset/Audio/Earn Small (Coins_Several_10).wav
+- Assets/Slots/Asset/Sprite/Button Play B.png
+Dependencies: []

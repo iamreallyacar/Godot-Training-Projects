@@ -1,0 +1,1591 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -1706112063, guid: 7d6360ce7459a200d1e8f8d2aa23e968, type: 3}
+  m_Name: GameSetting
+  m_EditorClassIdentifier:
+  audio:
+    maxRange: 10
+  effect:
+    guns:
+      keys:
+      - gun
+      - gun_assault
+      - bow
+      - gun_rail
+      - cane
+      - windbow
+      - gun_mani
+      - gun_laser
+      - panzerfaust
+      - gun_laser_assault
+      - shotgun
+      - sling
+      - gun_gravity
+      - gun_gravity2
+      values:
+      - num: 1
+        delay: 0.1
+        idEffect:
+        idSound:
+        idSoundEject:
+        idSprite:
+        eject: 1
+        fireFromMuzzle: 0
+        forceLaser: 0
+        forceRail: 0
+        caneColorBlend: 0
+        sprite: {fileID: 21300000, guid: 5cfa1a9fbd8eddb44adef3300d22daf3, type: 2}
+        caneColor: {r: 0, g: 0, b: 0, a: 0}
+        firePos: {x: 0.23, y: 0.04}
+      - num: 3
+        delay: 0.1
+        idEffect:
+        idSound: attack_gun_assault
+        idSoundEject:
+        idSprite:
+        eject: 1
+        fireFromMuzzle: 0
+        forceLaser: 0
+        forceRail: 0
+        caneColorBlend: 0
+        sprite: {fileID: 21300000, guid: 5cfa1a9fbd8eddb44adef3300d22daf3, type: 2}
+        caneColor: {r: 0, g: 0, b: 0, a: 0}
+        firePos: {x: 0.48, y: 0.04}
+      - num: 1
+        delay: 0.1
+        idEffect:
+        idSound: attack_bow
+        idSoundEject:
+        idSprite:
+        eject: 0
+        fireFromMuzzle: 0
+        forceLaser: 0
+        forceRail: 0
+        caneColorBlend: 0
+        sprite: {fileID: 21300000, guid: 1d423147b246677489dd0ce3afb37256, type: 2}
+        caneColor: {r: 0, g: 0, b: 0, a: 0}
+        firePos: {x: 0, y: 0}
+      - num: 1
+        delay: 0.1
+        idEffect:
+        idSound: attack_gun_rail
+        idSoundEject:
+        idSprite:
+        eject: 0
+        fireFromMuzzle: 0
+        forceLaser: 0
+        forceRail: 0
+        caneColorBlend: 0
+        sprite: {fileID: 0}
+        caneColor: {r: 0, g: 0, b: 0, a: 0}
+        firePos: {x: 0, y: 0}
+      - num: 1
+        delay: 0.1
+        idEffect:
+        idSound: attack_cane
+        idSoundEject:
+        idSprite:
+        eject: 0
+        fireFromMuzzle: 0
+        forceLaser: 0
+        forceRail: 0
+        caneColorBlend: 0
+        sprite: {fileID: 21300000, guid: cc84c7f9a3ab28d4792ee4e819228f29, type: 2}
+        caneColor: {r: 0, g: 0, b: 0, a: 0}
+        firePos: {x: 0, y: 0}
+      - num: 1
+        delay: 0.1
+        idEffect:
+        idSound: attack_windbow
+        idSoundEject:
+        idSprite:
+        eject: 0
+        fireFromMuzzle: 0
+        forceLaser: 0
+        forceRail: 0
+        caneColorBlend: 0
+        sprite: {fileID: 21300000, guid: 4892ce19630473f46835630394574ef7, type: 2}
+        caneColor: {r: 0, g: 0, b: 0, a: 0}
+        firePos: {x: 0, y: 0}
+      - num: 1
+        delay: 0.1
+        idEffect:
+        idSound: attack_gun_shotgun
+        idSoundEject:
+        idSprite:
+        eject: 1
+        fireFromMuzzle: 0
+        forceLaser: 0
+        forceRail: 0
+        caneColorBlend: 0
+        sprite: {fileID: 21300000, guid: 5cfa1a9fbd8eddb44adef3300d22daf3, type: 2}
+        caneColor: {r: 0, g: 0, b: 0, a: 0}
+        firePos: {x: 0.23, y: 0.04}
+      - num: 1
+        delay: 0.1
+        idEffect:
+        idSound: attack_gun_laser
+        idSoundEject:
+        idSprite:
+        eject: 0
+        fireFromMuzzle: 0
+        forceLaser: 0
+        forceRail: 0
+        caneColorBlend: 0
+        sprite: {fileID: 0}
+        caneColor: {r: 0, g: 0, b: 0, a: 0}
+        firePos: {x: 0.2, y: 0.04}
+      - num: 1
+        delay: 0.01
+        idEffect:
+        idSound: attack_gun_rocket
+        idSoundEject:
+        idSprite:
+        eject: 0
+        fireFromMuzzle: 0
+        forceLaser: 0
+        forceRail: 0
+        caneColorBlend: 0
+        sprite: {fileID: 21300000, guid: 18cc49079205ce143b9c7ef3d8029995, type: 2}
+        caneColor: {r: 0, g: 0, b: 0, a: 0}
+        firePos: {x: 0, y: 0}
+      - num: 3
+        delay: 0.1
+        idEffect:
+        idSound: attack_gun_laser_assault
+        idSoundEject:
+        idSprite:
+        eject: 0
+        fireFromMuzzle: 0
+        forceLaser: 0
+        forceRail: 0
+        caneColorBlend: 0
+        sprite: {fileID: 21300000, guid: ba20fc3f25a805e448b96dde99c9f240, type: 2}
+        caneColor: {r: 0, g: 0, b: 0, a: 0}
+        firePos: {x: 0.28, y: 0.2}
+      - num: 1
+        delay: 0.1
+        idEffect:
+        idSound: attack_gun_shotgun
+        idSoundEject:
+        idSprite:
+        eject: 0
+        fireFromMuzzle: 0
+        forceLaser: 0
+        forceRail: 0
+        caneColorBlend: 0
+        sprite: {fileID: 21300000, guid: 5cfa1a9fbd8eddb44adef3300d22daf3, type: 2}
+        caneColor: {r: 0, g: 0, b: 0, a: 0}
+        firePos: {x: 0.3, y: 0.18}
+      - num: 1
+        delay: 0.1
+        idEffect:
+        idSound: throw
+        idSoundEject:
+        idSprite:
+        eject: 0
+        fireFromMuzzle: 0
+        forceLaser: 0
+        forceRail: 0
+        caneColorBlend: 0
+        sprite: {fileID: 21300000, guid: c86e5044d741eac41bbbb5e5f7eb5602, type: 2}
+        caneColor: {r: 0, g: 0, b: 0, a: 0}
+        firePos: {x: 0, y: 0}
+      - num: 1
+        delay: 0.1
+        idEffect:
+        idSound: attack_gun_gravity
+        idSoundEject:
+        idSprite:
+        eject: 0
+        fireFromMuzzle: 0
+        forceLaser: 0
+        forceRail: 0
+        caneColorBlend: 0
+        sprite: {fileID: 21300000, guid: 5cfa1a9fbd8eddb44adef3300d22daf3, type: 2}
+        caneColor: {r: 0, g: 0, b: 0, a: 0}
+        firePos: {x: 0, y: 0}
+      - num: 1
+        delay: 0.1
+        idEffect:
+        idSound: attack_gun_gravity
+        idSoundEject:
+        idSprite:
+        eject: 0
+        fireFromMuzzle: 0
+        forceLaser: 0
+        forceRail: 0
+        caneColorBlend: 0
+        sprite: {fileID: 21300000, guid: 5cfa1a9fbd8eddb44adef3300d22daf3, type: 2}
+        caneColor: {r: 0, g: 0, b: 0, a: 0}
+        firePos: {x: 0, y: 0}
+  render:
+    zSetting:
+      limit1: -1000
+      limit2: -1000
+      limitHidden: -0.2
+      thresh1: 0.7
+      max1: 999
+      max2: 0.9011456
+      mod1: -0.28
+      multiZ: -3
+    tc:
+      textPos: {x: 64, y: 22, z: 0}
+      textPosDead: {x: 0.64, y: 1, z: 0}
+      statePos: {x: 0.64, y: 0.32, z: -100}
+      censorPos: {x: 0.6498373, y: -0.1, z: -1}
+      simpleTextPos: {x: 0.64, y: 0.32, z: -500}
+    anime:
+      animeStep: 00000000020000000b0000000f0000001e000000
+      animeStepPC: 0500000007000000090000000b00000070170000
+      idleTime: 0.3
+      fixedMove: 0.96
+      animeExtraTime: 0.002
+      animeExtraTimeParty: -0.002
+      nextFrameInterval: 0.13
+      slowSpeed: 0.4
+      hopStrength: 0.1
+      fix1: 0.5
+      fix2: 1
+      fix3: 0.8
+      fix4: 1.25
+      destRadius: 0.01
+      diagonalSpeed: 0.6
+      maxProgressMod: 0
+      regionSpeed: 2.4
+      heightLimit: 100
+      hop:
+        serializedVersion: 2
+        m_Curve:
+        - serializedVersion: 3
+          time: 0.25
+          value: 0
+          inSlope: 7.1006403
+          outSlope: 7.1006403
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0.33333334
+          outWeight: 0.061293423
+        - serializedVersion: 3
+          time: 0.45510185
+          value: 0.8
+          inSlope: 0.01366699
+          outSlope: 0.01366699
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0.33333334
+          outWeight: 0.33333334
+        - serializedVersion: 3
+          time: 0.75
+          value: 0
+          inSlope: -1.5588882
+          outSlope: -1.5588882
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0.079692304
+          outWeight: 0.33333334
+        m_PreInfinity: 2
+        m_PostInfinity: 2
+        m_RotationOrder: 4
+      hopHuman:
+        serializedVersion: 2
+        m_Curve:
+        - serializedVersion: 3
+          time: 0.4
+          value: 0
+          inSlope: 5.0241375
+          outSlope: 5.0241375
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0.33333334
+          outWeight: 0.13142446
+        - serializedVersion: 3
+          time: 0.5106323
+          value: 0.47097245
+          inSlope: 0.695764
+          outSlope: 0.695764
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0.33333334
+          outWeight: 0.33333334
+        - serializedVersion: 3
+          time: 0.65
+          value: 0
+          inSlope: -4.173015
+          outSlope: -4.173015
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0.04729708
+          outWeight: 0.33333334
+        m_PreInfinity: 2
+        m_PostInfinity: 2
+        m_RotationOrder: 4
+      gradientZForward:
+        serializedVersion: 2
+        m_Curve:
+        - serializedVersion: 3
+          time: 0
+          value: 0
+          inSlope: 0.029328674
+          outSlope: 0.029328674
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0.33333334
+          outWeight: 0.33333334
+        - serializedVersion: 3
+          time: 0.12088516
+          value: 0.0035454016
+          inSlope: 0
+          outSlope: 0
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0.33333334
+          outWeight: 0.33333334
+        - serializedVersion: 3
+          time: 0.20603806
+          value: 0.99750245
+          inSlope: 0
+          outSlope: 0
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0.33333334
+          outWeight: 0.33333334
+        - serializedVersion: 3
+          time: 1
+          value: 1
+          inSlope: 0.0031456845
+          outSlope: 0.0031456845
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0.33333334
+          outWeight: 0.33333334
+        m_PreInfinity: 2
+        m_PostInfinity: 2
+        m_RotationOrder: 4
+      gradientZBack:
+        serializedVersion: 2
+        m_Curve:
+        - serializedVersion: 3
+          time: 0
+          value: 0
+          inSlope: 0.0046739248
+          outSlope: 0.0046739248
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0.33333334
+          outWeight: 0.33333334
+        - serializedVersion: 3
+          time: 0.7
+          value: 0.0032717474
+          inSlope: 0
+          outSlope: 0
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0.33333334
+          outWeight: 0.33333334
+        - serializedVersion: 3
+          time: 0.8859255
+          value: 0.99877715
+          inSlope: 0
+          outSlope: 0
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0.33333334
+          outWeight: 0.33333334
+        - serializedVersion: 3
+          time: 1
+          value: 1
+          inSlope: 0.010719737
+          outSlope: 0.010719737
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0.33333334
+          outWeight: 0.33333334
+        m_PreInfinity: 2
+        m_PostInfinity: 2
+        m_RotationOrder: 4
+    actor:
+      pccExtent: {x: 1.2, y: 1.2}
+    charaPos:
+    - {x: 0, y: 0, z: 0}
+    - {x: -0.15, y: 0, z: 0}
+    - {x: 0.15, y: 0, z: 0}
+    - {x: 0, y: -0.1, z: -0.05}
+    - {x: 0, y: 0.1, z: 0}
+    heldPos:
+    - {x: -0.01, y: 0.12, z: 0.48}
+    - {x: -0.1, y: 0.12, z: 0.48}
+    - {x: 0.1, y: 0.12, z: 0.48}
+    - {x: -0.01, y: 0.16, z: 0.52}
+    - {x: 0, y: 0.1, z: 0.48}
+    heldPosChara:
+    - {x: 0, y: 0.2, z: -0.01}
+    - {x: -0.02, y: 0.18, z: -0.01}
+    - {x: 0.02, y: 0.18, z: -0.01}
+    - {x: 0, y: 0.28, z: 0.01}
+    heldPosChara2:
+    - {x: 0, y: 0.14, z: -0.01}
+    - {x: -0.16, y: 0.16, z: 0.01}
+    - {x: 0.16, y: 0.16, z: 0.01}
+    - {x: 0, y: 0.28, z: 0.01}
+    mainHandPos:
+    - {x: -0.15, y: 0.12, z: -0.01}
+    - {x: -0.05, y: 0.11, z: 0.02}
+    - {x: 0, y: 0.17, z: -0.01}
+    - {x: 0.1, y: 0.12, z: 0.02}
+    offHandPos:
+    - {x: 0.15, y: 0.12, z: -0.01}
+    - {x: 0, y: 0.17, z: -0.01}
+    - {x: 0.05, y: 0.11, z: 0.02}
+    - {x: -0.1, y: 0.12, z: 0.02}
+    hatPos:
+    - {x: 0, y: 0.02, z: 0}
+    - {x: 0, y: 0, z: 0}
+    - {x: 0, y: 0, z: 0}
+    - {x: 0, y: 0, z: 0}
+    ridePos:
+    - {x: 0, y: 0.12, z: 0.03}
+    - {x: 0, y: 0.1, z: 0.001}
+    - {x: 0, y: 0.1, z: 0.001}
+    - {x: 0, y: 0.12, z: 0.03}
+    posShackle: {x: 0.04, y: 0.08, z: 0}
+    posGallows: {x: -0.28, y: 0.26, z: -1.3}
+    dead:
+    - scale: {x: 1, y: 1, z: 1}
+      euler: {x: 0, y: 0, z: 90}
+      pos: {x: 0.3, y: 0.06, z: 0}
+    - scale: {x: 1, y: 1, z: 1}
+      euler: {x: 0, y: 0, z: -90}
+      pos: {x: -0.3, y: 0.06, z: 0}
+    rampFix:
+    - {x: 0, y: 0.3, z: -0.3}
+    - {x: -0.16, y: 0.44, z: -0.3}
+    - {x: 0.14, y: 0.3, z: -0.3}
+    - {x: -0.1, y: 0.2, z: -0.3}
+    - {x: 0, y: 0, z: -0.3}
+    - {x: 0, y: 0, z: -0.3}
+    bigdoorFix:
+    - {x: 0.6, y: 0.3, z: 0.4}
+    - {x: -0.6, y: 0.3, z: 0.4}
+    vFix: {x: 0, y: 1, z: -1.3}
+    pccScale: {x: 1.289, y: 1.48, z: 1}
+    waterFix: {x: 0, y: -0.3, z: 0}
+    thingZ: -0.2
+    laydownZ: -0.3
+    charaZ: -0.4
+    shadowAngle: -19.21193
+    tileMarkerZ: -0.3
+    tileMarkerZFloor: -0.05
+    crateHeight: 0.18
+    hangedObjFixZ: 1
+    astralBodyFixZ: -1.65
+    shadowScale: {x: 1, y: 1, z: 1}
+    shadowOffset: {x: -0.06, y: 0.2582583, z: 0}
+    peakFix: {x: 0, y: 0.8, z: -0.7}
+    peakFixBlock: {x: 0, y: 0.6, z: -0.45}
+    roomHeightMod: 0.8
+    defCharaHeight: 0.4
+    alphaHair: 0.65
+    shadowStrength: 0.8
+    freePosFix: {x: -0.48, y: -0.48}
+    animeWalk:
+    - mainHand:
+      - {x: 0, y: 0, z: 0}
+      - {x: 0.05, y: -0.05, z: 0}
+      - {x: 0.02, y: -0.08, z: 0}
+      - {x: 0.03, y: 0, z: 0}
+      offHand:
+      - {x: 0, y: 0, z: 0}
+      - {x: -0.02, y: -0.08, z: 0}
+      - {x: -0.02, y: 0, z: 0}
+      - {x: -0.03, y: 0, z: 0}
+    - mainHand:
+      - {x: 0.03, y: -0.03, z: 0}
+      - {x: -0.05, y: 0, z: 0}
+      - {x: -0.05, y: -0.1, z: 0}
+      - {x: 0.03, y: -0.03, z: 0}
+      offHand:
+      - {x: 0, y: -0.03, z: 0}
+      - {x: 0.05, y: -0.1, z: 0}
+      - {x: 0.06, y: 0.04, z: 0}
+      - {x: 0, y: -0.04, z: 0}
+    - mainHand:
+      - {x: 0, y: 0, z: 0}
+      - {x: 0.05, y: -0.05, z: 0}
+      - {x: 0.02, y: -0.08, z: 0}
+      - {x: 0.03, y: 0, z: 0}
+      offHand:
+      - {x: 0, y: 0, z: 0}
+      - {x: -0.02, y: -0.08, z: 0}
+      - {x: -0.02, y: 0, z: 0}
+      - {x: -0.03, y: 0, z: 0}
+    - mainHand:
+      - {x: 0, y: -0.03, z: 0}
+      - {x: 0.1, y: -0.05, z: 0}
+      - {x: 0.08, y: -0.05, z: 0}
+      - {x: 0, y: -0.03, z: 0}
+      offHand:
+      - {x: -0.03, y: -0.03, z: 0}
+      - {x: -0.09, y: -0.05, z: 0}
+      - {x: -0.07, y: -0.02, z: 0}
+      - {x: 0, y: -0.03, z: 0}
+    paintPos:
+      keys:
+      - default
+      - ps_front
+      - ps_side
+      - ps_stand
+      - ps_side2
+      - ps_side3
+      - ps_side4
+      - ps_stand2
+      - ps_stand3
+      - ps_tap1
+      - ps_tap2
+      - shrine
+      values:
+      - pos: {x: 0, y: 0, z: 0}
+        flip: 1
+      - pos: {x: -0.32, y: -0.42, z: -2.1}
+        flip: 0
+      - pos: {x: 0.3, y: -0.4, z: -2.1}
+        flip: 1
+      - pos: {x: -0.04, y: 0, z: -0.1}
+        flip: 0
+      - pos: {x: 0.24, y: -0.46, z: -2.1}
+        flip: 1
+      - pos: {x: 0.2, y: -0.34, z: -2.1}
+        flip: 1
+      - pos: {x: 0.2, y: -0.34, z: -2.1}
+        flip: 1
+      - pos: {x: -0.16, y: 0.08, z: -0.1}
+        flip: 0
+      - pos: {x: -0.16, y: 0.06, z: -0.1}
+        flip: 0
+      - pos: {x: -0.36, y: -0.5, z: -2.1}
+        flip: 0
+      - pos: {x: -0.36, y: -0.46, z: -2.1}
+        flip: 0
+      - pos: {x: 0, y: 0.2, z: -0.2}
+        flip: 0
+    bgs:
+      keys: 00000000010000000200000003000000040000000500000006000000
+      values:
+      - mat: {fileID: 2100000, guid: efaac6207f8b99f46956679f82dc5a29, type: 2}
+        skyBox: 1
+        wall: 0
+        plane: 0
+      - mat: {fileID: 0}
+        skyBox: 0
+        wall: 0
+        plane: 0
+      - mat: {fileID: 2100000, guid: efaac6207f8b99f46956679f82dc5a29, type: 2}
+        skyBox: 1
+        wall: 0
+        plane: 0
+      - mat: {fileID: 2100000, guid: 372370369e252e24ba221240f8c1c49c, type: 2}
+        skyBox: 1
+        wall: 0
+        plane: 0
+      - mat: {fileID: 2100000, guid: dad2a517baf0f7043986effe526faaf2, type: 2}
+        skyBox: 1
+        wall: 0
+        plane: 0
+      - mat: {fileID: 2100000, guid: fd7c43ade5ba7f44b80216d69c1a8584, type: 2}
+        skyBox: 0
+        wall: 0
+        plane: 1
+      - mat: {fileID: 2100000, guid: 29f3e2c91d85c6247abb0fecbe7eafea, type: 2}
+        skyBox: 1
+        wall: 0
+        plane: 0
+    fogs:
+      keys: 0000000001000000020000000300000004000000
+      values:
+      - Color: {r: 1, g: 1, b: 1, a: 1}
+        Size: 1
+        HorizontalSpeed: 0
+        VerticalSpeed: 0
+        Density: 0
+        Shader: {fileID: 0}
+        _material: {fileID: 0}
+      - Color: {r: 0.6792453, g: 0.6637183, b: 0.6504094, a: 1}
+        Size: -3
+        HorizontalSpeed: -0.1
+        VerticalSpeed: -0.1
+        Density: 2
+        Shader: {fileID: 0}
+        _material: {fileID: 0}
+      - Color: {r: 0.8301887, g: 0.8301887, b: 0.8301887, a: 1}
+        Size: -2
+        HorizontalSpeed: 1.5
+        VerticalSpeed: -1
+        Density: 1
+        Shader: {fileID: 0}
+        _material: {fileID: 0}
+      - Color: {r: 0.6784314, g: 0.6536076, b: 0.6509804, a: 1}
+        Size: -3
+        HorizontalSpeed: -0.1
+        VerticalSpeed: -0.1
+        Density: 0.3
+        Shader: {fileID: 0}
+        _material: {fileID: 0}
+      - Color: {r: 0.28969383, g: 0.34705755, b: 0.3962264, a: 1}
+        Size: 3.34
+        HorizontalSpeed: -0.1
+        VerticalSpeed: -0.1
+        Density: 1.8
+        Shader: {fileID: 0}
+        _material: {fileID: 0}
+  pass:
+    subDfault:
+      offset: {x: 0, y: 0, z: 0}
+      scale: {x: 1, y: 1, z: 1}
+      rotation: {x: 0, y: 0, z: 0, w: 1}
+      enable: 0
+      shadow: 1
+    subDead:
+      offset: {x: 0.2, y: 0.82, z: 0}
+      scale: {x: 1, y: 1, z: 1}
+      rotation: {x: 0, y: 0, z: 0.70710677, w: -0.70710677}
+      enable: 1
+      shadow: 1
+    subDeadPCC:
+      offset: {x: -0.3, y: 0.06, z: 0}
+      scale: {x: 1, y: 1, z: 1}
+      rotation: {x: 0, y: 0, z: -0.70710677, w: 0.70710677}
+      enable: 1
+      shadow: 1
+    subCrate:
+      offset: {x: 0.2, y: 0.15, z: -0.5}
+      scale: {x: 0.7, y: 0.7, z: 1}
+      rotation: {x: 0, y: 0, z: 0, w: 1}
+      enable: 1
+      shadow: 1
+  start:
+    prologues:
+    - type: 0
+      idStartZone: startSite
+      startX: 54
+      startZ: 48
+      year: 485
+      month: 5
+      day: 12
+      hour: 1
+      posAsh: {x: 56, y: 50}
+      posFiama: {x: 54, y: 50}
+      posPunk: {x: 47, y: 55}
+      weather: 0
+    - type: 0
+      idStartZone: startSite
+      startX: 54
+      startZ: 48
+      year: 485
+      month: 1
+      day: 12
+      hour: 1
+      posAsh: {x: 56, y: 50}
+      posFiama: {x: 54, y: 50}
+      posPunk: {x: 47, y: 55}
+      weather: 0
+    - type: 0
+      idStartZone: cave_elona
+      startX: 40
+      startZ: 35
+      year: 485
+      month: 5
+      day: 12
+      hour: 1
+      posAsh: {x: 39, y: 35}
+      posFiama: {x: 41, y: 36}
+      posPunk: {x: 43, y: 41}
+      weather: 2
+    - type: 1
+      idStartZone: survival
+      startX: 100
+      startZ: 100
+      year: 485
+      month: 5
+      day: 12
+      hour: 1
+      posAsh: {x: 50, y: 50}
+      posFiama: {x: 50, y: 50}
+      posPunk: {x: 50, y: 50}
+      weather: 0
+    difficulties:
+    - tier: 0
+      allowManualSave: 1
+      allowRevive: 1
+      deleteGameOnDeath: 0
+    - tier: 1
+      allowManualSave: 0
+      allowRevive: 1
+      deleteGameOnDeath: 0
+    - tier: 2
+      allowManualSave: 0
+      allowRevive: 0
+      deleteGameOnDeath: 1
+    principals:
+    - id: 0
+      socre: 0
+      dropRateMtp: 1
+      petFeatExpMtp: 1
+      ignoreEvaluate: 0
+      disableDeathPenaltyProtection: 0
+      tax: 1
+      opMilk: 0
+      disableManualSave: 0
+      permadeath: 0
+      infiniteMarketFund: 0
+      disableUsermapBenefit: 0
+      scaleQuest: 0
+      realAdv: 0
+      noAging: 0
+      dropRate: 0
+      petFeatExp: 0
+      disableVoidBlessing: 0
+      enableDamageReduction: 0
+      enableGeneDupe: 0
+    - id: 1
+      socre: 0
+      dropRateMtp: 1
+      petFeatExpMtp: 1
+      ignoreEvaluate: 0
+      disableDeathPenaltyProtection: 1
+      tax: 1
+      opMilk: 0
+      disableManualSave: 1
+      permadeath: 0
+      infiniteMarketFund: 0
+      disableUsermapBenefit: 0
+      scaleQuest: 0
+      realAdv: 1
+      noAging: 0
+      dropRate: 0
+      petFeatExp: 0
+      disableVoidBlessing: 0
+      enableDamageReduction: 0
+      enableGeneDupe: 0
+    - id: -1
+      socre: 0
+      dropRateMtp: 1
+      petFeatExpMtp: 1
+      ignoreEvaluate: 0
+      disableDeathPenaltyProtection: 0
+      tax: 1
+      opMilk: 0
+      disableManualSave: 0
+      permadeath: 0
+      infiniteMarketFund: 0
+      disableUsermapBenefit: 0
+      scaleQuest: 0
+      realAdv: 0
+      noAging: 0
+      dropRate: 0
+      petFeatExp: 0
+      disableVoidBlessing: 0
+      enableDamageReduction: 0
+      enableGeneDupe: 0
+  ui:
+    widgetMetas:
+    - id: MainText
+      enabled: 1
+      locked: 1
+      debugOnly: 0
+      system: 1
+      type: 0
+      mode: 39
+    - id: CurrentTool
+      enabled: 1
+      locked: 0
+      debugOnly: 0
+      system: 1
+      type: 0
+      mode: 34
+    - id: Equip
+      enabled: 0
+      locked: 0
+      debugOnly: 0
+      system: 1
+      type: 0
+      mode: 38
+    - id: Date
+      enabled: 1
+      locked: 0
+      debugOnly: 0
+      system: 0
+      type: 0
+      mode: 46
+    - id: Mouseover
+      enabled: 1
+      locked: 1
+      debugOnly: 0
+      system: 0
+      type: 0
+      mode: 47
+    - id: Notice
+      enabled: 0
+      locked: 0
+      debugOnly: 1
+      system: 0
+      type: 0
+      mode: 47
+    - id: Stats
+      enabled: 1
+      locked: 0
+      debugOnly: 0
+      system: 0
+      type: 0
+      mode: 39
+    - id: SceneCustomizer
+      enabled: 0
+      locked: 0
+      debugOnly: 1
+      system: 0
+      type: 0
+      mode: 7
+    - id: SystemIndicator
+      enabled: 1
+      locked: 1
+      debugOnly: 0
+      system: 0
+      type: 0
+      mode: 39
+    - id: Hotbar
+      enabled: 0
+      locked: 0
+      debugOnly: 0
+      system: 0
+      type: 0
+      mode: 0
+    - id: HotbarEx1
+      enabled: 1
+      locked: 0
+      debugOnly: 0
+      system: 1
+      type: 0
+      mode: 39
+    - id: HotbarEx2
+      enabled: 1
+      locked: 0
+      debugOnly: 0
+      system: 1
+      type: 0
+      mode: 39
+    - id: HotbarEx3
+      enabled: 1
+      locked: 0
+      debugOnly: 0
+      system: 1
+      type: 0
+      mode: 45
+    - id: HotbarEx4
+      enabled: 1
+      locked: 0
+      debugOnly: 0
+      system: 1
+      type: 0
+      mode: 8
+    - id: HotbarEx5
+      enabled: 0
+      locked: 0
+      debugOnly: 0
+      system: 0
+      type: 0
+      mode: 39
+    - id: HotbarEx6
+      enabled: 0
+      locked: 0
+      debugOnly: 1
+      system: 1
+      type: 0
+      mode: 46
+    - id: HotbarEx7
+      enabled: 1
+      locked: 0
+      debugOnly: 0
+      system: 1
+      type: 0
+      mode: 45
+    - id: Debug
+      enabled: 0
+      locked: 0
+      debugOnly: 1
+      system: 0
+      type: 0
+      mode: -1
+    - id: ArtTool
+      enabled: 0
+      locked: 0
+      debugOnly: 1
+      system: 0
+      type: 0
+      mode: 47
+    - id: Popup
+      enabled: 1
+      locked: 0
+      debugOnly: 1
+      system: 0
+      type: 0
+      mode: -1
+    - id: MenuPanel
+      enabled: 0
+      locked: 0
+      debugOnly: 1
+      system: 1
+      type: 0
+      mode: 6
+    - id: Feed
+      enabled: 1
+      locked: 0
+      debugOnly: 0
+      system: 0
+      type: 0
+      mode: -1
+    - id: Sticky
+      enabled: 1
+      locked: 0
+      debugOnly: 1
+      system: 0
+      type: 0
+      mode: 38
+    - id: Minimap
+      enabled: 1
+      locked: 0
+      debugOnly: 0
+      system: 0
+      type: 0
+      mode: 38
+    - id: SideMenu
+      enabled: 1
+      locked: 0
+      debugOnly: 1
+      system: 0
+      type: 0
+      mode: 46
+    - id: Roster
+      enabled: 1
+      locked: 0
+      debugOnly: 0
+      system: 0
+      type: 0
+      mode: 34
+    - id: HP
+      enabled: 1
+      locked: 0
+      debugOnly: 0
+      system: 0
+      type: 0
+      mode: 34
+    - id: Tracker
+      enabled: 0
+      locked: 0
+      debugOnly: 0
+      system: 0
+      type: 0
+      mode: 34
+    - id: StatsBar
+      enabled: 0
+      locked: 0
+      debugOnly: 0
+      system: 0
+      type: 0
+      mode: 38
+    - id: StatsBar2
+      enabled: 0
+      locked: 0
+      debugOnly: 0
+      system: 0
+      type: 0
+      mode: 38
+    - id: BottomBar
+      enabled: 1
+      locked: 0
+      debugOnly: 0
+      system: 0
+      type: 0
+      mode: 38
+    - id: Exp
+      enabled: 1
+      locked: 0
+      debugOnly: 0
+      system: 0
+      type: 0
+      mode: 38
+    - id: PopText
+      enabled: 1
+      locked: 0
+      debugOnly: 0
+      system: 0
+      type: 0
+      mode: 46
+    - id: Codex
+      enabled: 0
+      locked: 0
+      debugOnly: 0
+      system: 0
+      type: 0
+      mode: 38
+    - id: Search
+      enabled: 0
+      locked: 0
+      debugOnly: 0
+      system: 0
+      type: 0
+      mode: 38
+    - id: StatsBar3
+      enabled: 1
+      locked: 0
+      debugOnly: 0
+      system: 0
+      type: 0
+      mode: 8
+    - id: SideScreen
+      enabled: 0
+      locked: 0
+      debugOnly: 0
+      system: 0
+      type: 0
+      mode: 38
+    - id: Memo
+      enabled: 0
+      locked: 0
+      debugOnly: 0
+      system: 0
+      type: 0
+      mode: 38
+    - id: Memo2
+      enabled: 0
+      locked: 0
+      debugOnly: 0
+      system: 0
+      type: 0
+      mode: 38
+    - id: QuestTracker
+      enabled: 0
+      locked: 0
+      debugOnly: 0
+      system: 0
+      type: 0
+      mode: 34
+    - id: ExpHome
+      enabled: 0
+      locked: 0
+      debugOnly: 1
+      system: 0
+      type: 0
+      mode: 10
+    - id: Yukkuri
+      enabled: 0
+      locked: 0
+      debugOnly: 0
+      system: 0
+      type: 0
+      mode: -9
+    - id: Nenene
+      enabled: 0
+      locked: 0
+      debugOnly: 0
+      system: 0
+      type: 0
+      mode: -9
+    - id: Nerun
+      enabled: 0
+      locked: 0
+      debugOnly: 0
+      system: 0
+      type: 0
+      mode: -9
+    - id: UnityChan
+      enabled: 1
+      locked: 0
+      debugOnly: 0
+      system: 0
+      type: 0
+      mode: 119
+    iconSizes:
+    - {x: 72, y: 64}
+    - {x: 68, y: 60}
+    - {x: 64, y: 56}
+    - {x: 60, y: 52}
+    - {x: 56, y: 48}
+    - {x: 52, y: 44}
+    - {x: 48, y: 40}
+    - {x: 42, y: 36}
+    - {x: 36, y: 32}
+    - {x: 36, y: 26}
+  balance:
+    dateRevive: 5
+    dateRegenerateZone: 30
+    dateExpireRandomMap: 7
+    numAdv: 50
+  gen:
+    defaultBlockHeight: 1.5
+  weather:
+    splashCount: 40
+    thunerInterval: 7
+  elements:
+    keys:
+    - eleAcid
+    - eleChaos
+    - eleCold
+    - eleCut
+    - eleDarkness
+    - eleEther
+    - eleFire
+    - eleHoly
+    - eleLightning
+    - eleMagic
+    - eleMind
+    - eleNerve
+    - eleNether
+    - elePoison
+    - eleSound
+    - _void
+    - eleImpact
+    - eleVoid
+    values:
+    - colorSprite: {r: 0.28235295, g: 0.45098042, b: 0, a: 1}
+      colorTrail: {r: 0.41568628, g: 0.39373264, b: 0.15686278, a: 0.05882353}
+    - colorSprite: {r: 0.91372555, g: 0.41176474, b: 0.8862746, a: 1}
+      colorTrail: {r: 1, g: 0, b: 0.8646321, a: 0.007843138}
+    - colorSprite: {r: 0.03137255, g: 0.34117648, b: 0.7058824, a: 1}
+      colorTrail: {r: 0.033018887, g: 0.3367825, b: 1, a: 0.019607844}
+    - colorSprite: {r: 0.6509804, g: 0, b: 0.08627451, a: 1}
+      colorTrail: {r: 1, g: 0, b: 0, a: 0.003921569}
+    - colorSprite: {r: 0.18039216, g: 0.18039216, b: 0.18039216, a: 1}
+      colorTrail: {r: 0.07540125, g: 0, b: 0.34901962, a: 0.007843138}
+    - colorSprite: {r: 0.41176474, g: 0.92549026, b: 1, a: 1}
+      colorTrail: {r: 0, g: 0.8480973, b: 1, a: 0.019607844}
+    - colorSprite: {r: 1, g: 0.30980393, b: 0, a: 1}
+      colorTrail: {r: 1, g: 0.514151, b: 0.514151, a: 0.011764706}
+    - colorSprite: {r: 1, g: 1, b: 1, a: 1}
+      colorTrail: {r: 1, g: 0.888671, b: 0.6556604, a: 0.011764706}
+    - colorSprite: {r: 1, g: 0.9490197, b: 0, a: 1}
+      colorTrail: {r: 1, g: 0.9808019, b: 0.8254717, a: 0.019607844}
+    - colorSprite: {r: 0.43921572, g: 0.454902, b: 1, a: 1}
+      colorTrail: {r: 0.6273585, g: 0.6450944, b: 1, a: 0.019607844}
+    - colorSprite: {r: 1, g: 0.5803922, b: 0.8705883, a: 1}
+      colorTrail: {r: 1, g: 0.5896226, b: 0.9142988, a: 0.007843138}
+    - colorSprite: {r: 0.28235295, g: 0.2392157, b: 0, a: 1}
+      colorTrail: {r: 1, g: 0.95070297, b: 0.7311321, a: 0.003921569}
+    - colorSprite: {r: 0.07058824, g: 0.058823533, b: 0.35686275, a: 1}
+      colorTrail: {r: 0.03275751, g: 0, b: 0.16862746, a: 0.078431375}
+    - colorSprite: {r: 0, g: 0.6901961, b: 0.019607844, a: 1}
+      colorTrail: {r: 0.31528127, g: 0.6132076, b: 0.4050673, a: 0.039215688}
+    - colorSprite: {r: 0.9607844, g: 0.7490196, b: 0.43137258, a: 1}
+      colorTrail: {r: 0.98769885, g: 1, b: 0.8349056, a: 0.007843138}
+    - colorSprite: {r: 1, g: 1, b: 1, a: 1}
+      colorTrail: {r: 1, g: 1, b: 1, a: 0.0627451}
+    - colorSprite: {r: 1, g: 1, b: 1, a: 1}
+      colorTrail: {r: 1, g: 1, b: 1, a: 0.015686275}
+    - colorSprite: {r: 0, g: 0, b: 0, a: 1}
+      colorTrail: {r: 0, g: 0, b: 0, a: 0}
+  minsPerRegionMove: 30
+  secsPerHour: 25
+  dayRatioMod: 0.03
+  fovPower: 1.12
+  fovPowerChara: 0
+  defaultActPace: 0.26
+  defaultTurbo: 2.2
+  maxGenHeight: 50
+  toolConsumeHP: 0
+  defaultMapSize: 14
+  config:
+    version:
+      major: 0
+      minor: 0
+      batch: 0
+      fix: 0
+      demo: 0
+      nightly: 0
+    lang: JP
+    nameReport:
+    emailReport:
+    rewardCode:
+    maxPlayedHours: 0
+    ignoreParallelsWarning: 0
+    ignoreLinuxModWarning: 0
+    cloud: 0
+    ui:
+      defaultTheme: Default
+      openLastTab: 1
+      rightClickClose: 1
+      blur: 1
+      cornerHoard: 0
+      animeWindow: 1
+      autoscale: 0
+      dynamicBrightness: 0
+      secureMinWidth: 1
+      autoFocusWindow: 1
+      showFloatButtons: 0
+      balloonBG: 1
+      closePopupOnMouseLeave: 0
+      scrollSens: 0.5
+      baseScrollSens: 400
+      blurSize: 3
+      dynamicBrightnessMod: 1.5
+      mouseDragMargin: 12
+      scale: 22
+      brightness: 100
+      contrast: 100
+      outlineAlpha: 0
+      maxInvColumn: 40
+    sound:
+      volumeMaster: 1
+      volumeBGM: 0.71
+      volumeSFX: 1
+      volumeAMB: 1
+    font:
+      fontUI:
+        size: 1
+        index: 4
+      fontChatbox:
+        size: 2
+        index: 4
+      fontBalloon:
+        size: 1
+        index: 4
+      fontDialog:
+        size: 1
+        index: 1
+      fontWidget:
+        size: 3
+        index: 4
+      fontNews:
+        size: 2
+        index: 8
+    graphic:
+      idPostProfile: NFAA
+      fullScreen: 0
+      pixelperfectUI: 1
+      alwaysClearCamera: 1
+      vsync: 1
+      kuwahara: 0
+      drawAllyLight: 1
+      hdr: 0
+      fixedResolution: 0
+      floorEx: 1
+      cloud: 1
+      firefly: 1
+      bloom: 1
+      gradientWater: 1
+      godray: 1
+      enhanceRain: 0
+      blizzard: 1
+      disableShake: 0
+      noLightning: 0
+      fps: 1
+      fireflyCount: 5
+      starCount: 200
+      sharpen: 20
+      sharpen2: 80
+      blur: 0
+      spriteFrameMode: 0
+      w: 1280
+      h: 768
+      brightness: 0
+      contrast: 0
+      saturation: 0
+      vibrance: 1
+      gradientWaterLevel: 0.2
+    game:
+      numBackup: 5
+      backupInterval: 8
+      autoBackup: 1
+      sortEach: 0
+      antiSpider: 0
+      autopause: 1
+      showQuickMenuHint: 1
+      dontRenderOutsideMap: 0
+      freePos: 1
+      showOffhand: 1
+      confirmGive: 0
+      confirmMapExit: 0
+      holdMiddleButtonToHold: 1
+      doubleClickToHold: 0
+      useAbilityOnHotkey: 1
+      runDistance: 2
+      angleMargin: 10
+      newlineCount: 20
+      showBorder: 0
+      showRide: 1
+      waiter: 4
+      altUI: 0
+      altInv: 1
+      altAbility: 1
+      altCraft: 0
+      autoSave: 0
+      alwaysUpdateRecipe: 1
+      showInvBG: 1
+      useGrid: 1
+      rightScroll: 1
+      tutorial: 1
+      advancedMenu: 0
+      warnCrime: 1
+      warnMana: 1
+      warnDisassemble: 0
+      hideWeapons: 1
+      disableAutoStairs: 0
+      smoothPick: 0
+      markStack: 0
+      waitOnRange: 1
+      waitOnDebuff: 0
+      waitOnMelee: 0
+      highlightEnemy: 0
+      showShippingResult: 1
+      shiftToUseNegativeAbilityOnSelf: 0
+      haltOnSpotEnemy: 1
+      haltOnSpotTrap: 1
+    net:
+      enable: 1
+      sendEvent: 1
+      receiveRealtime: 1
+      password: 0
+      noAdult: 0
+    backer:
+      filter: 1
+    input:
+      autorun: 1
+      autowalk: 0
+      altKeyAxis: 1
+      keepRunning: 1
+      rightClickExitBuildMode: 1
+      ignoreNPCs: 1
+      altExamine: 1
+      altChangeHeight: 0
+      middleClick: 9
+      middlePressLong: 10
+      mouse3Click: 3
+      mouse3PressLong: 6
+      mouse4Click: 2
+      mouse4PressLong: 4
+      b_middleClick: 2
+      b_middlePressLong: 5
+      b_mouse3Click: 8
+      b_mouse3PressLong: 9
+      b_mouse4Click: 3
+      b_mouse4PressLong: 4
+      keys:
+        cancel:
+          action: 39
+          key: 304
+          required: 0
+        axisUp:
+          action: 1
+          key: 119
+          required: 0
+        axisDown:
+          action: 2
+          key: 115
+          required: 0
+        axisLeft:
+          action: 3
+          key: 97
+          required: 0
+        axisRight:
+          action: 4
+          key: 100
+          required: 0
+        axisUpLeft:
+          action: 5
+          key: 0
+          required: 0
+        axisUpRight:
+          action: 6
+          key: 0
+          required: 0
+        axisDownLeft:
+          action: 7
+          key: 0
+          required: 0
+        axisDownRight:
+          action: 8
+          key: 0
+          required: 0
+        journal:
+          action: 35
+          key: 106
+          required: 0
+        chara:
+          action: 34
+          key: 118
+          required: 0
+        inventory:
+          action: 33
+          key: 105
+          required: 0
+        ability:
+          action: 36
+          key: 98
+          required: 0
+        log:
+          action: 31
+          key: 267
+          required: 0
+        fire:
+          action: 24
+          key: 102
+          required: 0
+        wait:
+          action: 20
+          key: 32
+          required: 0
+        autoCombat:
+          action: 48
+          key: 122
+          required: 0
+        emptyHand:
+          action: 49
+          key: 113
+          required: 0
+        mouseLeft:
+          action: 10
+          key: 101
+          required: 0
+        mouseRight:
+          action: 12
+          key: 116
+          required: 0
+        mouseMiddle:
+          action: 11
+          key: 114
+          required: 0
+        report:
+          action: 45
+          key: 292
+          required: 0
+        quickSave:
+          action: 46
+          key: 290
+          required: 0
+        quickLoad:
+          action: 47
+          key: 291
+          required: 0
+        switchHotbar:
+          action: 50
+          key: 306
+          required: 0
+        examine:
+          action: 51
+          key: 120
+          required: 0
+        getAll:
+          action: 52
+          key: 103
+          required: 0
+        dump:
+          action: 54
+          key: 0
+          required: 0
+        mute:
+          action: 55
+          key: 0
+          required: 0
+        meditate:
+          action: 56
+          key: 0
+          required: 0
+        search:
+          action: 22
+          key: 0
+          required: 0
+        chat:
+          action: 42
+          key: 13
+          required: 0
+        console:
+          action: 57
+          key: 0
+          required: 0
+    camera:
+      invertX: 1
+      invertY: 1
+      edgeScroll: 0
+      zoomToMouse: 0
+      extendZoomMin: 0
+      extendZoomMax: 0
+      linearZoom: 0
+      smoothFollow: 0
+      smoothMove: 0
+      senseKeyboard: 0.5
+      sensEdge: 0.3
+      sensDrag: 0.35
+      momentum: 11
+      zoomSpeed: 8
+      defaultZoom: 3
+      moveframe: 12
+      zooms:
+      - 0.25
+      - 0.5
+      - 0.75
+      - 1
+      - 1.5
+      listZoom:
+      - 0.125
+      - 0.25
+      - 0.5
+      - 0.75
+      - 1
+      - 1.5
+      - 2
+    other:
+      antiMissClick: 2
+      bgmInterval: 1
+      noCensor: 0
+      runBackground: 1
+      muteBackground: 0
+      showTestOptions: 0
+      idMainWidgetTheme: Classic
+      idSubWidgetTheme: Modern
+      syncMods: 1
+      disableMods: 0
+      exceptionPopup2: 1
+    fix:
+      divider: 0
+      snapType: 1
+    test:
+      idSkin: 0
+      animeFramePCC: 1
+      animeFrame: 0
+      extraToneMTP: 1
+      screenExtraWidth: 0
+      screenExtraHeight: 0
+      maxSimHours: 0
+      maxSleepSimHours: 168
+      maxSimBases: 3
+      showNumbers: 0
+      stackNumbers: 0
+      aaPortraitFilter: 1
+      extraTurnaround: 1
+      bloom2: 0
+      extraRace: 0
+      allRace: 0
+      unsealWidgets: 0
+      extraMoveCancel: 1
+      showNetError: 0
+      alwaysRun: 0
+      allowBlockOnItem: 0
+      dontCancelIfZeroDamage: 0
+      disableShake2: 0
+      alwaysFixCamera: 0
+      ignoreBackerDestoryFlag: 0
+      showRefIcon: 0
+      showTrait: 0
+      toolNoPick: 0
+      compressSave: 0
+      cacheEffect: 0
+      brightnessNight: 0
+    customFonts:
+    - {fileID: 0}
+    colors: ff020709ff0a8605ffca1900ff048d0eff920c0fffd21310ff45e817ff13d00c0000000000000000

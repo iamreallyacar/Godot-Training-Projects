@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 586028314, guid: 9c39b9ab0af0ea590a17c4c3e9ec03f3, type: 3}
+  m_Name: Button scroll
+  m_EditorClassIdentifier:
+  redirect: 0
+  transition: 1
+  spriteNormal: {fileID: 21300000, guid: 0b41e5a6283ff9c4c808b478c16c917d, type: 2}
+  spriteHighlight: {fileID: 0}
+  colorProf: {fileID: 11400000, guid: fa180035dc70dfc45b54e2858f8b999e, type: 2}
+  color: {r: 1, g: 1, b: 1, a: 1}
+  textColor: {r: 0.4156863, g: 0.33333334, b: 0.24313727, a: 1}
+  textShadowColor: {r: 0.1792453, g: 0.12611611, b: 0.048193306, a: 0.9411765}
+  colorHighlight: {r: 0.8679245, g: 0.8679245, b: 0.8679245, a: 1}
+  textShadow: 0
+  size: {x: 32, y: 36}
+  spacing: {x: 5, y: 2}

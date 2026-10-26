@@ -1,0 +1,1275 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -1865556650, guid: 7d6360ce7459a200d1e8f8d2aa23e968, type: 3}
+  m_Name: SourceHobby
+  m_EditorClassIdentifier:
+  autoID: 0
+  isNew: 1
+  nameSheet: Hobby
+  nameBook: SourceChara.xlsx
+  rows:
+  - _index: 0
+    id: 1
+    alias: Gardening
+    type: Both
+    name_JP: 土いじり
+    name: Gardening
+    ai: Farm
+    talk: farm
+    area:
+    destTrait: SpotFarm
+    workTag:
+    expedition:
+    resources: 000000000000000000000000
+    randomRange: 50
+    modifiers:
+    - nature
+    tax: 60
+    things: []
+    elements: 980800000a0000009f0800000a000000
+    skill: farming
+    detail_JP:
+    detail:
+  - _index: 1
+    id: 2
+    alias: Read
+    type: Hobby
+    name_JP: 読書
+    name: Reading
+    ai: Research
+    talk: read
+    area:
+    destTrait: BookShelf
+    workTag:
+    expedition:
+    resources: 000000000000000001000000
+    randomRange: 50
+    modifiers:
+    - education
+    tax: 120
+    things: []
+    elements: 4408000014000000
+    skill: reading
+    detail_JP:
+    detail:
+  - _index: 2
+    id: 3
+    alias: Hunt
+    type: Both
+    name_JP: 狩り
+    name: Hunting
+    ai: Explore
+    talk: farm
+    area:
+    destTrait:
+    workTag:
+    expedition: Hunt
+    resources: 000000000000000000000000
+    randomRange: 50
+    modifiers:
+    - nature
+    tax: 80
+    things:
+    - _meat
+    - 600
+    - meat_marble
+    - 150
+    elements: 9f0800001e000000
+    skill: weaponBow
+    detail_JP:
+    detail:
+  - _index: 3
+    id: 4
+    alias: Exercise
+    type: Hobby
+    name_JP: 運動
+    name: Exercise
+    ai:
+    talk: farm
+    area:
+    destTrait:
+    workTag:
+    expedition:
+    resources: 000000000000000000000000
+    randomRange: 50
+    modifiers:
+    - safety
+    tax: 40
+    things: []
+    elements: 9908000019000000
+    skill: weightlifting
+    detail_JP:
+    detail:
+  - _index: 4
+    id: 5
+    alias: Instrument
+    type: Both
+    name_JP: 演奏
+    name: Instrument
+    ai:
+    talk: farm
+    area:
+    destTrait: ToolMusic
+    workTag:
+    expedition:
+    resources: 000000000000000000000000
+    randomRange: 50
+    modifiers:
+    - culture
+    tax: 50
+    things: []
+    elements: 4508000014000000
+    skill: music
+    detail_JP:
+    detail:
+  - _index: 5
+    id: 6
+    alias: Cook
+    type: Both
+    name_JP: 料理
+    name: Cooking
+    ai:
+    talk: farm
+    area:
+    destTrait: Cooker
+    workTag:
+    expedition:
+    resources: 000000000000000000000000
+    randomRange: 50
+    modifiers:
+    - culture
+    tax: 60
+    things:
+    - seasoning
+    - 500
+    - dish
+    - 200
+    elements:
+    skill: cooking
+    detail_JP:
+    detail:
+  - _index: 6
+    id: 7
+    alias: Pray
+    type: Both
+    name_JP: お祈り
+    name: Praying
+    ai:
+    talk: farm
+    area:
+    destTrait:
+    workTag:
+    expedition:
+    resources: 000000000000000000000000
+    randomRange: 50
+    modifiers:
+    - education
+    tax: 40
+    things:
+    - 1085
+    - 10
+    elements: 9b0800001e0000009d08000014000000
+    skill: faith
+    detail_JP:
+    detail:
+  - _index: 7
+    id: 8
+    alias: Write
+    type: Both
+    name_JP: 執筆
+    name: Writing
+    ai:
+    talk: read
+    area:
+    destTrait: ToolWrite
+    workTag:
+    expedition:
+    resources: 000000000000000000000000
+    randomRange: 50
+    modifiers:
+    - culture
+    tax: 120
+    things: []
+    elements: 440800000f000000
+    skill: reading
+    detail_JP:
+    detail:
+  - _index: 8
+    id: 9
+    alias: Paint
+    type: Both
+    name_JP: 絵描き
+    name: Painting
+    ai:
+    talk: read
+    area:
+    destTrait: Painter
+    workTag:
+    expedition:
+    resources: 000000000000000000000000
+    randomRange: 50
+    modifiers:
+    - culture
+    tax: 60
+    things:
+    - 234
+    - 100
+    - 1084
+    - 20
+    - _milk
+    - 10
+    elements:
+    skill: sculpture
+    detail_JP:
+    detail:
+  - _index: 9
+    id: 10
+    alias: Walk
+    type: Hobby
+    name_JP: 散歩
+    name: Walking
+    ai:
+    talk: farm
+    area:
+    destTrait:
+    workTag:
+    expedition:
+    resources: 000000000000000000000000
+    randomRange: 50
+    modifiers:
+    - safety
+    tax: 30
+    things:
+    - '#mushroom'
+    - 200
+    elements:
+    skill: travel
+    detail_JP:
+    detail:
+  - _index: 10
+    id: 11
+    alias: Bath
+    type: Hobby
+    name_JP: 風呂
+    name: Bathing
+    ai:
+    talk: farm
+    area:
+    destTrait: Bath
+    workTag:
+    expedition:
+    resources: 000000000000000000000000
+    randomRange: 50
+    modifiers:
+    - medicine
+    tax: 30
+    things:
+    - water
+    - 30
+    - 869
+    - 20
+    - _egg
+    - 100
+    elements:
+    skill: swimming
+    detail_JP:
+    detail:
+  - _index: 11
+    id: 12
+    alias: Clean
+    type: Both
+    name_JP: 掃除
+    name: Cleaning
+    ai: Clean
+    talk: farm
+    area:
+    destTrait:
+    workTag:
+    expedition:
+    resources: 000000000000000000000000
+    randomRange: 50
+    modifiers:
+    - medicine
+    tax: 20
+    things: []
+    elements: 9b0800000a000000
+    skill: stealing
+    detail_JP: ホームの清掃
+    detail: Clean the home
+  - _index: 12
+    id: 13
+    alias: Sing
+    type: Both
+    name_JP: 歌唱
+    name: Singing
+    ai:
+    talk: farm
+    area:
+    destTrait: ToolMusicMic
+    workTag:
+    expedition:
+    resources: 000000000000000000000000
+    randomRange: 50
+    modifiers:
+    - culture
+    tax: 60
+    things: []
+    elements: 4508000014000000
+    skill: music
+    detail_JP:
+    detail:
+  - _index: 13
+    id: 14
+    alias: Lottery
+    type: Hobby
+    name_JP: 宝くじ
+    name: Lottery
+    ai:
+    talk: farm
+    area:
+    destTrait:
+    workTag:
+    expedition:
+    resources: 000000000000000000000000
+    randomRange: 50
+    modifiers:
+    - fun
+    tax: 140
+    things:
+    - gachaBall
+    - 100
+    elements: 9b080000f6ffffff
+    skill: investing
+    detail_JP:
+    detail:
+  - _index: 14
+    id: 15
+    alias: Gacha
+    type: Hobby
+    name_JP: ガチャ
+    name: Gacha
+    ai:
+    talk: farm
+    area:
+    destTrait: Gacha
+    workTag:
+    expedition:
+    resources: 000000000000000000000000
+    randomRange: 50
+    modifiers:
+    - fun
+    tax: 160
+    things:
+    - gachaBall
+    - 100
+    elements: 9b080000f6ffffff
+    skill: investing
+    detail_JP:
+    detail:
+  - _index: 15
+    id: 16
+    alias: Diary
+    type: Hobby
+    name_JP: 日記
+    name: Diary
+    ai:
+    talk: read
+    area:
+    destTrait:
+    workTag:
+    expedition:
+    resources: 000000000000000000000000
+    randomRange: 50
+    modifiers:
+    - education
+    tax: 100
+    things: []
+    elements: 440800000a000000
+    skill: reading
+    detail_JP:
+    detail:
+  - _index: 16
+    id: 17
+    alias: History
+    type: Both
+    name_JP: 歴史
+    name: History
+    ai:
+    talk: read
+    area:
+    destTrait: BookShelf
+    workTag:
+    expedition:
+    resources: 000000000000000000000000
+    randomRange: 50
+    modifiers:
+    - education
+    tax: 100
+    things:
+    - book_ancient
+    - 150
+    elements:
+    skill: memorization
+    detail_JP:
+    detail:
+  - _index: 17
+    id: 18
+    alias: Blog
+    type: Both
+    name_JP: ブログ
+    name: Blog
+    ai:
+    talk: read
+    area:
+    destTrait: Computer
+    workTag:
+    expedition:
+    resources: 000000000000000000000000
+    randomRange: 50
+    modifiers:
+    - education
+    tax: 120
+    things: []
+    elements: 9a08000019000000
+    skill: reading
+    detail_JP:
+    detail:
+  - _index: 18
+    id: 19
+    alias: Sleep
+    type: Hobby
+    name_JP: 昼寝
+    name: Sleeping
+    ai:
+    talk: farm
+    area:
+    destTrait: Bed
+    workTag:
+    expedition:
+    resources: 000000000000000000000000
+    randomRange: 50
+    modifiers:
+    - safety
+    tax: 80
+    things: []
+    elements: 4508000014000000
+    skill: regeneration
+    detail_JP:
+    detail:
+  - _index: 19
+    id: 20
+    alias: Cheer
+    type: Both
+    name_JP: 応援
+    name: Cheering
+    ai:
+    talk: farm
+    area:
+    destTrait:
+    workTag:
+    expedition:
+    resources: 000000000000000000000000
+    randomRange: 50
+    modifiers:
+    - fun
+    tax: 100
+    things: []
+    elements: 450800000f0000009a0800000a000000
+    skill: negotiation
+    detail_JP:
+    detail:
+  - _index: 20
+    id: 21
+    alias: Romance
+    type: Hobby
+    name_JP: 恋愛
+    name: Romance
+    ai:
+    talk: farm
+    area:
+    destTrait:
+    workTag:
+    expedition:
+    resources: 000000000000000000000000
+    randomRange: 50
+    modifiers:
+    - fun
+    tax: 80
+    things:
+    - _milk
+    - 20
+    elements: d109000014000000
+    skill: negotiation
+    detail_JP:
+    detail:
+  - _index: 21
+    id: 22
+    alias: SelfHarm
+    type: Both
+    name_JP: 自傷
+    name: Self-Harm
+    ai:
+    talk: farm
+    area:
+    destTrait:
+    workTag:
+    expedition:
+    resources: 000000000000000000000000
+    randomRange: 50
+    modifiers:
+    - medicine
+    tax: 50
+    things:
+    - amulet_engagement
+    - 50
+    - fail_drink
+    - 100
+    elements:
+    skill: anatomy
+    detail_JP:
+    detail:
+  - _index: 22
+    id: 23
+    alias: Drug
+    type: Hobby
+    name_JP: 薬
+    name: Drug
+    ai:
+    talk: farm
+    area:
+    destTrait:
+    workTag:
+    expedition:
+    resources: 000000000000000000000000
+    randomRange: 50
+    modifiers:
+    - medicine
+    tax: 120
+    things:
+    - '#drug'
+    - 300
+    elements: c90900000a0000009b080000ecffffff
+    skill: meditation
+    detail_JP:
+    detail:
+  - _index: 23
+    id: 24
+    alias: Wash
+    type: Both
+    name_JP: 洗濯
+    name: Washing
+    ai:
+    talk: farm
+    area:
+    destTrait: SpotFish
+    workTag:
+    expedition:
+    resources: 000000000000000000000000
+    randomRange: 50
+    modifiers:
+    - education
+    tax: 30
+    things: []
+    elements: 4508000014000000
+    skill: weaving
+    detail_JP:
+    detail:
+  - _index: 24
+    id: 25
+    alias: Garbology
+    type: Both
+    name_JP: ゴミ漁り
+    name: Garbology
+    ai:
+    talk: farm
+    area:
+    destTrait: SpotGarbage
+    workTag:
+    expedition:
+    resources: 000000000000000000000000
+    randomRange: 50
+    modifiers:
+    - safety
+    tax: 20
+    things:
+    - trash1
+    - 500
+    - trash2
+    - 500
+    elements:
+    skill: gathering
+    detail_JP:
+    detail:
+  - _index: 25
+    id: 26
+    alias: Dieting
+    type: Hobby
+    name_JP: ダイエット
+    name: Dieting
+    ai:
+    talk: farm
+    area:
+    destTrait:
+    workTag:
+    expedition:
+    resources: 000000000000000000000000
+    randomRange: 50
+    modifiers:
+    - medicine
+    tax: 60
+    things:
+    - catechin
+    - 500
+    - gelatin
+    - 500
+    elements:
+    skill: cooking
+    detail_JP:
+    detail:
+  - _index: 26
+    id: 27
+    alias: Handcraft
+    type: Both
+    name_JP: 手芸
+    name: Handcraft
+    ai:
+    talk: farm
+    area:
+    destTrait:
+    workTag:
+    expedition:
+    resources: 000000000000000000000000
+    randomRange: 50
+    modifiers:
+    - education
+    tax: 80
+    things:
+    - '#souvenir'
+    - 20
+    elements:
+    skill: handicraft
+    detail_JP:
+    detail:
+  - _index: 27
+    id: 28
+    alias: Shop
+    type: Both
+    name_JP: ショッピング
+    name: Shopping
+    ai:
+    talk: farm
+    area:
+    destTrait:
+    workTag:
+    expedition:
+    resources: 000000000000000000000000
+    randomRange: 50
+    modifiers:
+    - fun
+    tax: 150
+    things: []
+    elements: f00a000014000000
+    skill: negotiation
+    detail_JP:
+    detail:
+  - _index: 28
+    id: 29
+    alias: Drink
+    type: Hobby
+    name_JP: 飲酒
+    name: Drinking
+    ai:
+    talk: farm
+    area:
+    destTrait:
+    workTag:
+    expedition:
+    resources: 000000000000000000000000
+    randomRange: 50
+    modifiers:
+    - fun
+    tax: 200
+    things:
+    - '#booze'
+    - 500
+    elements: 9b080000f6ffffff9d080000f6ffffff
+    skill: cooking
+    detail_JP:
+    detail:
+  - _index: 29
+    id: 30
+    alias: Smoke
+    type: Hobby
+    name_JP: 喫煙
+    name: Smoking
+    ai:
+    talk: farm
+    area:
+    destTrait:
+    workTag:
+    expedition:
+    resources: 000000000000000000000000
+    randomRange: 50
+    modifiers:
+    - fun
+    tax: 300
+    things: []
+    elements: 99080000280000009b080000f6ffffff
+    skill: meditation
+    detail_JP: 高額納税
+    detail: High tax
+  - _index: 30
+    id: 31
+    alias: Nurse
+    type: Both
+    name_JP: 看病
+    name: Nursing
+    ai:
+    talk: farm
+    area:
+    destTrait: Bed
+    workTag:
+    expedition:
+    resources: 000000000000000000000000
+    randomRange: 50
+    modifiers:
+    - medicine
+    tax: 80
+    things:
+    - _milk
+    - 100
+    elements: 9b08000014000000
+    skill: regeneration
+    detail_JP: 住人の自動蘇生
+    detail: Automatic revival of residents
+  - _index: 31
+    id: 32
+    alias: Game
+    type: Both
+    name_JP: ゲーム
+    name: Game
+    ai:
+    talk: read
+    area:
+    destTrait: TV
+    workTag:
+    expedition:
+    resources: 000000000000000000000000
+    randomRange: 50
+    modifiers:
+    - fun
+    tax: 200
+    things: []
+    elements: cc09000014000000
+    skill: magicDevice
+    detail_JP:
+    detail:
+  - _index: 32
+    id: 33
+    alias: Fluffy
+    type: Hobby
+    name_JP: モフモフ
+    name: Fluffy Stroke
+    ai:
+    talk: farm
+    area:
+    destTrait: PetHouse
+    workTag:
+    expedition:
+    resources: 000000000000000000000000
+    randomRange: 50
+    modifiers:
+    - nature
+    tax: 180
+    things: []
+    elements: 460800000a0000009b0800000a0000009d08000014000000
+    skill: meditation
+    detail_JP:
+    detail:
+  - _index: 33
+    id: 34
+    alias: Feel
+    type: Hobby
+    name_JP: 気持ちいいこと
+    name: Personal Pleasure
+    ai:
+    talk: farm
+    area:
+    destTrait: Bed
+    workTag:
+    expedition:
+    resources: 000000000000000000000000
+    randomRange: 50
+    modifiers:
+    - nature
+    tax: 160
+    things:
+    - _egg
+    - 10
+    elements: 9908000014000000
+    skill: magicDevice
+    detail_JP:
+    detail:
+  - _index: 34
+    id: 35
+    alias: Pet
+    type: Hobby
+    name_JP: ペット
+    name: Pet
+    ai:
+    talk: farm
+    area:
+    destTrait: PetHouse
+    workTag:
+    expedition:
+    resources: 000000000000000000000000
+    randomRange: 50
+    modifiers:
+    - nature
+    tax: 120
+    things: []
+    elements: 430800000a0000009d0800000a000000
+    skill: meditation
+    detail_JP:
+    detail:
+  - _index: 35
+    id: 36
+    alias: Meditate
+    type: Both
+    name_JP: 瞑想
+    name: Meditation
+    ai:
+    talk: farm
+    area:
+    destTrait: Bed
+    workTag:
+    expedition:
+    resources: 000000000000000000000000
+    randomRange: 50
+    modifiers:
+    - nature
+    tax: 80
+    things: []
+    elements: 9908000014000000
+    skill: meditation
+    detail_JP:
+    detail:
+  - _index: 36
+    id: 37
+    alias: Antique
+    type: Hobby
+    name_JP: 骨董品
+    name: Antique
+    ai:
+    talk: farm
+    area:
+    destTrait:
+    workTag:
+    expedition:
+    resources: 000000000000000000000000
+    randomRange: 50
+    modifiers:
+    - culture
+    tax: 180
+    things:
+    - '#junk'
+    - 100
+    elements:
+    skill: appraising
+    detail_JP:
+    detail:
+  - _index: 37
+    id: 38
+    alias: Farm
+    type: Work
+    name_JP: 農作業
+    name: Farming
+    ai: Farm
+    talk: farm
+    area:
+    destTrait: SpotFarm
+    workTag:
+    expedition:
+    resources: 000000000000000000000000
+    randomRange: 50
+    modifiers:
+    - nature
+    tax: 80
+    things: []
+    elements: 980800000a0000009f0800000a000000
+    skill: farming
+    detail_JP:
+    detail:
+  - _index: 38
+    id: 50
+    alias: Pioneer
+    type: Work
+    name_JP: 開拓
+    name: Pioneer
+    ai:
+    talk: farm
+    area:
+    destTrait:
+    workTag:
+    expedition:
+    resources: 000000000000000000000000
+    randomRange: 50
+    modifiers:
+    - nature
+    tax: 80
+    things: []
+    elements: 9b08000014000000
+    skill: farming
+    detail_JP: 盟約の石の成長促進
+    detail: Faster growth of the Hearth Stone
+  - _index: 39
+    id: 39
+    alias: Research
+    type: Work
+    name_JP: 研究
+    name: Research
+    ai: Research
+    talk: read
+    area:
+    destTrait: BookShelf
+    workTag:
+    expedition:
+    resources: 000000000000000002000000
+    randomRange: 50
+    modifiers:
+    - education
+    tax: 150
+    things: []
+    elements: 4708000014000000
+    skill: reading
+    detail_JP:
+    detail:
+  - _index: 40
+    id: 40
+    alias: Fish
+    type: Both
+    name_JP: 釣り
+    name: Fishing
+    ai: Fish
+    talk: farm
+    area:
+    destTrait: SpotFish
+    workTag:
+    expedition:
+    resources: 000000000000000000000000
+    randomRange: 50
+    modifiers:
+    - nature
+    tax: 100
+    things:
+    - fish
+    - 1000
+    elements: 9f08000014000000
+    skill: fishing
+    detail_JP:
+    detail:
+  - _index: 41
+    id: 41
+    alias: Explore
+    type: Both
+    name_JP: 探検
+    name: Exploration
+    ai:
+    talk: farm
+    area:
+    destTrait:
+    workTag:
+    expedition: Explore
+    resources: 000000000000000000000000
+    randomRange: 50
+    modifiers:
+    - safety
+    tax: 30
+    things:
+    - money2
+    - 100
+    elements: 9a0800000f000000
+    skill: travel
+    detail_JP:
+    detail:
+  - _index: 42
+    id: 42
+    alias: Chore
+    type: Both
+    name_JP: 雑用
+    name: Chores
+    ai: Chore
+    talk: farm
+    area:
+    destTrait:
+    workTag:
+    expedition:
+    resources: 000000000000000000000000
+    randomRange: 50
+    modifiers:
+    - culture
+    tax: 50
+    things: []
+    elements:
+    skill: weightlifting
+    detail_JP: ホームの清掃
+    detail: Clean the home
+  - _index: 43
+    id: 43
+    alias: Smith
+    type: Work
+    name_JP: 鍛冶
+    name: Blacksmith
+    ai:
+    talk: farm
+    area:
+    destTrait: Anvil
+    workTag:
+    expedition:
+    resources: 000000000000000000000000
+    randomRange: 50
+    modifiers:
+    - industry
+    tax: 120
+    things:
+    - ore
+    - 500
+    - ore_gem
+    - 100
+    elements:
+    skill: blacksmith
+    detail_JP:
+    detail:
+  - _index: 44
+    id: 44
+    alias: Lumberjack
+    type: Work
+    name_JP: 木こり
+    name: Lumberjack
+    ai: Lumberjack
+    talk: farm
+    area:
+    destTrait: SpotLumberjack
+    workTag:
+    expedition:
+    resources: 000000000000000000000000
+    randomRange: 50
+    modifiers:
+    - industry
+    tax: 40
+    things:
+    - log
+    - 1500
+    elements:
+    skill: lumberjack
+    detail_JP:
+    detail:
+  - _index: 45
+    id: 45
+    alias: Breeding
+    type: Pet
+    name_JP: 繁殖
+    name: Breeding
+    ai:
+    talk: farm
+    area:
+    destTrait:
+    workTag:
+    expedition:
+    resources: 000000000000000000000000
+    randomRange: 50
+    modifiers:
+    - nature
+    tax: 20
+    things:
+    - _egg
+    - 66
+    - _milk
+    - 33
+    elements:
+    skill: negotiation
+    detail_JP:
+    detail:
+  - _index: 46
+    id: 46
+    alias: Supervising
+    type: Unique
+    name_JP: 監査
+    name: Supervising
+    ai:
+    talk: farm
+    area:
+    destTrait:
+    workTag:
+    expedition:
+    resources: 000000000000000000000000
+    randomRange: 50
+    modifiers:
+    - education
+    tax: 0
+    things: []
+    elements: 4308000014000000
+    skill: investing
+    detail_JP:
+    detail:
+  - _index: 47
+    id: 47
+    alias: Assassination
+    type: Unique
+    name_JP: 暗殺
+    name: Assassination
+    ai:
+    talk: farm
+    area:
+    destTrait:
+    workTag:
+    expedition:
+    resources: 000000000000000000000000
+    randomRange: 50
+    modifiers:
+    - education
+    tax: 50
+    things: []
+    elements: 9d0800001e000000
+    skill: stealth
+    detail_JP:
+    detail:
+  - _index: 48
+    id: 48
+    alias: Rich
+    type: Hobby
+    name_JP: 散財
+    name: Extravagance
+    ai:
+    talk: farm
+    area:
+    destTrait:
+    workTag:
+    expedition:
+    resources: 000000000000000000000000
+    randomRange: 50
+    modifiers:
+    - education
+    tax: 400
+    things: []
+    elements:
+    skill: appraising
+    detail_JP: 高額納税
+    detail: High tax
+  - _index: 49
+    id: 49
+    alias: Gun
+    type: Hobby
+    name_JP: ランボー
+    name: Rambo
+    ai:
+    talk: farm
+    area:
+    destTrait:
+    workTag:
+    expedition:
+    resources: 000000000000000000000000
+    randomRange: 50
+    modifiers:
+    - industry
+    tax: 30
+    things:
+    - bullet
+    - 400
+    - bullet_energy
+    - 50
+    - arrow
+    - 500
+    - quarrel
+    - 200
+    elements: 9d080000d8ffffff
+    skill: weaponGun
+    detail_JP:
+    detail:
+  - _index: 50
+    id: 51
+    alias: Rumor
+    type: Unique
+    name_JP: 噂話
+    name: Rumor
+    ai:
+    talk: farm
+    area:
+    destTrait:
+    workTag:
+    expedition:
+    resources: 000000000000000000000000
+    randomRange: 50
+    modifiers:
+    - nature
+    tax: 80
+    things: []
+    elements: 9a0800001900000099080000280000009b080000f6ffffff
+    skill: meditation
+    detail_JP:
+    detail:
+  - _index: 51
+    id: 52
+    alias: TreasureHunt
+    type: Both
+    name_JP: お宝さがし
+    name: Treasure Hunt
+    ai:
+    talk: farm
+    area:
+    destTrait:
+    workTag:
+    expedition:
+    resources: 000000000000000000000000
+    randomRange: 50
+    modifiers:
+    - fun
+    tax: 120
+    things:
+    - map_treasure
+    - 2
+    elements:
+    skill: gathering
+    detail_JP: 宝の自動取得(宝の地図が必要)
+    detail: Auto collect treasure (Requires treasure map)
+  - _index: 52
+    id: 53
+    alias: Hoard
+    type: Unique
+    name_JP: 財宝集め
+    name: Hoarding
+    ai:
+    talk: farm
+    area:
+    destTrait:
+    workTag:
+    expedition:
+    resources: 000000000000000000000000
+    randomRange: 50
+    modifiers:
+    - fun
+    tax: 80
+    things:
+    - money2
+    - 150
+    - medal
+    - 10
+    - ticket_fortune
+    - 10
+    - gene
+    - 10
+    - junk
+    - 300
+    elements:
+    skill: gathering
+    detail_JP:
+    detail:

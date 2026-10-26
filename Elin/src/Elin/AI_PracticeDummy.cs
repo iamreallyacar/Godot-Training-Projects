@@ -1,0 +1,71 @@
+using System.Collections.Generic;
+
+public class AI_PracticeDummy : AI_Practice
+{
+	public Card target;
+
+	public Thing throwItem;
+
+	public bool range;
+
+	public override IEnumerable<Status> Run()
+	{
+		isFail = () => !target.IsAliveInCurrentZone;
+		yield return DoProgress();
+	}
+
+	public override AIProgress CreateProgress()
+	{
+		return new Progress_Custom
+		{
+			canProgress = () => !isFail(),
+			onProgressBegin = () =>
+			{
+			},
+			onProgress = (Progress_Custom p) =>
+			{
+				if (p.progress % 10 == 0)
+				{
+					target.animeCounter = 0.01f;
+				}
+				if (throwItem != null)
+				{
+					if (!ActThrow.CanThrow(EClass.pc, throwItem, target))
+					{
+						p.Cancel();
+						return;
+					}
+					ActThrow.Throw(EClass.pc, target.pos, target, throwItem);
+				}
+				else if (range && owner.GetCondition<ConReload>() == null)
+				{
+					if (!ACT.Ranged.CanPerform(owner, target, target.pos))
+					{
+						p.Cancel();
+						return;
+					}
+					if (!ACT.Ranged.Perform(owner, target, target.pos))
+					{
+						p.Cancel();
+					}
+				}
+				else
+				{
+					ACT.Melee.Perform(owner, target);
+				}
+				turn++;
+				if (owner != null && EClass.rnd(5) < 2)
+				{
+					owner.stamina.Mod(-1);
+				}
+				if (owner != null && owner.stamina.value < 0)
+				{
+					p.Cancel();
+				}
+			},
+			onProgressComplete = () =>
+			{
+			}
+		}.SetDuration(10000);
+	}
+}

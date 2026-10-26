@@ -1,0 +1,51 @@
+{
+  "$id": "1",
+  "map": {
+    "$id": "2",
+    "body": [
+      "female",
+      "2.png",
+      "786F87"
+    ],
+    "hair": [
+      "female",
+      "4.png",
+      "664A48"
+    ],
+    "eye": [
+      "female",
+      "4.png",
+      "433D3F"
+    ],
+    "boots": [
+      "female",
+      "1.png",
+      "543F51"
+    ],
+    "mantle": [
+      "female",
+      "2.png",
+      "AC8396"
+    ],
+    "chest": [
+      "female",
+      "2.png",
+      "BF9B86"
+    ],
+    "etc": [
+      "female",
+      "39.png",
+      "475B40"
+    ],
+    "cloth": [
+      "female",
+      "19.png",
+      "9E91B5"
+    ],
+    "subhair": [
+      "female",
+      "8.png",
+      "664A48"
+    ]
+  }
+}

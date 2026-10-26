@@ -1,0 +1,41 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 269230038, guid: 7d6360ce7459a200d1e8f8d2aa23e968, type: 3}
+  m_Name: obj_S hangR
+  m_EditorClassIdentifier:
+  idShadow: 0
+  pass: {fileID: 11400000, guid: e93c8fddb41d76547971538bb540c774, type: 2}
+  offset: {x: 0.17, y: -0.24, z: -0.6}
+  offsetBack: {x: -0.3, y: -0.1, z: -0.3}
+  offsetShadow: {x: 0, y: -0.12, z: 0}
+  heldPos: {x: 0.05, y: 0, z: 0}
+  imagePivot: {x: 0.5, y: 0.4}
+  imageScale: {x: 1, y: 1}
+  size: {x: 0.64, y: 0.7}
+  multiSize: 0
+  animate: 1
+  useOffsetBack: 1
+  persistActor: 0
+  symmetry: 1
+  hangedFixZ: 0
+  stackZ: 0
+  subCrate:
+    offset: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    rotation: {x: 0, y: 0, z: 0, w: 1}
+    enable: 0
+    shadow: 0
+  shadowPref:
+    ints: 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+  subData: {fileID: 0}
+  liquid: 0
+  snowZ: -0.01

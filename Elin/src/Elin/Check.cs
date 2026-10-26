@@ -1,0 +1,174 @@
+using System;
+using UnityEngine;
+
+public class Check : EClass
+{
+	public enum Result
+	{
+		CriticalPass,
+		Pass,
+		Fail,
+		CriticalFail
+	}
+
+	public enum Output
+	{
+		None,
+		Default
+	}
+
+	public SourceCheck.Row _source;
+
+	public string id;
+
+	public float dcMod;
+
+	public SourceCheck.Row source => _source ?? (_source = EClass.sources.checks.map[id]);
+
+	public string mainElementName => EClass.sources.elements.map[source.element].GetName();
+
+	public int baseDC => source.baseDC;
+
+	public static Check Get(string id, float dcMod = 1f)
+	{
+		return new Check
+		{
+			id = id,
+			dcMod = dcMod
+		};
+	}
+
+	public string GetText(Chara p, Card tg, bool inDialog = false)
+	{
+		string text = "";
+		int finalDC = GetFinalDC(p, tg);
+		string text2;
+		if (finalDC > 20)
+		{
+			text2 = "絶望的";
+		}
+		else if (finalDC > 17)
+		{
+			text2 = "ほぼ絶望的";
+		}
+		else if (finalDC > 14)
+		{
+			text2 = "とても難しい";
+		}
+		else if (finalDC > 11)
+		{
+			text2 = "難しい";
+		}
+		else if (finalDC > 8)
+		{
+			text2 = "普通";
+		}
+		else if (finalDC > 5)
+		{
+			text2 = "簡単";
+		}
+		else
+		{
+			text2 = ((finalDC > 2) ? "とても簡単" : "とても余裕");
+		}
+		if (finalDC <= 20 && finalDC <= 15 && finalDC <= 10)
+		{
+			_ = 5;
+		}
+		text = text + "DC " + GetDC(tg) + " " + mainElementName + " " + text2;
+		return text + " " + source.element + "/" + EClass.sources.elements.map[source.element].alias;
+	}
+
+	public int GetDC(Card tg = null)
+	{
+		float num = (float)baseDC * dcMod;
+		if (tg == null)
+		{
+			return (int)num;
+		}
+		num += source.lvMod * (float)tg.LV;
+		if (source.targetElement != 0)
+		{
+			Element element = tg.elements.GetElement(source.element);
+			if (element != null)
+			{
+				num += (float)element.Value;
+				if (source.targetSubFactor > 0f && !element.source.aliasParent.IsEmpty())
+				{
+					Element element2 = tg.elements.GetElement(element.source.aliasParent);
+					if (element2 != null)
+					{
+						num += source.targetSubFactor * (float)element2.Value;
+					}
+				}
+			}
+		}
+		return (int)num;
+	}
+
+	public int GetFinalDC(Chara p, Card tg = null)
+	{
+		int num = GetDC(tg);
+		if (source.element != 0)
+		{
+			Element element = p.elements.GetElement(source.element);
+			if (element != null)
+			{
+				num -= element.Value;
+				if (source.subFactor > 0f && !element.source.aliasParent.IsEmpty())
+				{
+					Element element2 = p.elements.GetElement(element.source.aliasParent);
+					if (element2 != null)
+					{
+						num -= (int)(source.subFactor * (float)element2.Value);
+					}
+				}
+			}
+		}
+		if (num > 14)
+		{
+			num = 14 + (int)Mathf.Sqrt((float)(num - 14));
+		}
+		else if (num < 6)
+		{
+			num = 6 - (int)Mathf.Sqrt((float)(6 - num));
+		}
+		return num;
+	}
+
+	public Result Perform(Chara p, Card tg = null)
+	{
+		int finalDC = GetFinalDC(p, tg);
+		long num = Dice.Roll(1, 20);
+		if (EClass.debug.logDice)
+		{
+			string text = "Check:" + source.id + " dc=" + finalDC + " roll=" + num + "  ";
+			Debug.Log(num switch
+			{
+				20L => (object)(text + "CriticalPass"), 
+				1L => text + "CriticalFail", 
+				_ => (num < finalDC) ? (text + "Fail") : (text + "Pass"), 
+			});
+		}
+		switch (num)
+		{
+		case 20L:
+			return Result.CriticalPass;
+		case 1L:
+			return Result.CriticalFail;
+		default:
+			if (num >= finalDC)
+			{
+				return Result.Pass;
+			}
+			return Result.Fail;
+		}
+	}
+
+	public Result Perform(Chara p, Card tg, Action<Result> action)
+	{
+		Result result = Perform(p, tg);
+		action?.Invoke(result);
+		return result;
+	}
+}

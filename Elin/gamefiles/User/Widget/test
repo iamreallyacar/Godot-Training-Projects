@@ -1,0 +1,11 @@
+{
+  "$id": "1",
+  "idLiquid": "Classic3",
+  "idOverlay": "Dim Light",
+  "idRefraction": "Reflection",
+  "gradientWater": false,
+  "lutBlend": 1.0,
+  "lutBrightness": 1.0,
+  "lutContrast": 1.0,
+  "lutSaturation": 1.0
+}

@@ -1,0 +1,50 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 1552053367, guid: 1d758684e0027e4ae5167e6993b2901d, type: 3}
+  m_Name: storm
+  m_EditorClassIdentifier:
+  clip: {fileID: 8300000, guid: d2b69db74eb362c4ba28defac575fd12, type: 3}
+  output: {fileID: 24300008, guid: d8f083367e709ed40a3f1ef652035885, type: 2}
+  loop: 0
+  allowMultiple: 1
+  skipIfPlaying: 0
+  important: 0
+  alwaysPlay: 0
+  fadeAtStart: 0
+  delay: 0
+  startAt: 0
+  fadeLength: 0
+  type: 0
+  volume: 0.4
+  spatial: 0
+  pitch: 1
+  randomPitch: 0.1
+  chance: 1
+  reverbMix: 0
+  minInterval: 0
+  variationPlayMethod: 2
+  noSameSound: 1
+  volumeAsMTP: 1
+  variations:
+  - clip: {fileID: 8300000, guid: 48e59d034442b97469e5afd252a6dd21, type: 3}
+    volume: 1
+    pitch: 1.1
+  - clip: {fileID: 8300000, guid: 6d59ad14bcd8cfd43b606e8aa5f48ead, type: 3}
+    volume: 1
+    pitch: 1.1
+  - clip: {fileID: 8300000, guid: e8bf3b71c2b27c344952e2c0950b4c63, type: 3}
+    volume: 1
+    pitch: 1.1
+  - clip: {fileID: 8300000, guid: c6d206278956fa2439ae36f803a6803f, type: 3}
+    volume: 1
+    pitch: 1.1
+  extraData: {fileID: 0}

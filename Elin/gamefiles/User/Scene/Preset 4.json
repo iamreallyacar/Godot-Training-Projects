@@ -1,0 +1,12 @@
+{
+  "$id": "1",
+  "idLiquid": "Default",
+  "idLut": "LUT_Cine3",
+  "idOverlay": "Dim Light",
+  "idRefraction": "Default Alt",
+  "gradientWater": true,
+  "lutBlend": 0.673684239,
+  "lutBrightness": 1.0,
+  "lutContrast": 1.0,
+  "lutSaturation": 1.0
+}

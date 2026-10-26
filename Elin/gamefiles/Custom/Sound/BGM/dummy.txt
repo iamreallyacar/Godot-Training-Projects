@@ -1,0 +1,8 @@
+valid example filenames:
+
+56.ogg
+56_myfav.ogg
+056.ogg
+056_myfav2.ogg
+
+MP3 and WAV files are also accepted; OGGVORBIS is recommended for streaming loading.

@@ -1,0 +1,16 @@
+{
+  "$id": "1",
+  "idLiquid": "Default",
+  "idLut": "LUT_Hip2",
+  "idOverlay": "None",
+  "idRefraction": "Default Alt",
+  "gradientWater": true,
+  "colorLiquid": {
+    "$id": "2",
+    "_color": "a3R1cw=="
+  },
+  "lutBlend": 0.305789679,
+  "lutBrightness": 0.9999999,
+  "lutContrast": 0.9263158,
+  "lutSaturation": 1.0
+}

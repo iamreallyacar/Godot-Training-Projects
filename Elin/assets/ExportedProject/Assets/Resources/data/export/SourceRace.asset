@@ -1,0 +1,4811 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 499202626, guid: 7d6360ce7459a200d1e8f8d2aa23e968, type: 3}
+  m_Name: SourceRace
+  m_EditorClassIdentifier:
+  autoID: 0
+  isNew: 1
+  nameSheet: Race
+  nameBook: SourceChara.xlsx
+  rows:
+  - _index: 0
+    id: yerles
+    name_JP: イエルス
+    name: yerles
+    playable: 1
+    tag:
+    - human
+    life: 110
+    mana: 90
+    vigor: 100
+    DV: 0
+    PV: 0
+    PDR: 0
+    EDR: 0
+    EP: 0
+    STR: 7
+    END: 8
+    DEX: 8
+    PER: 8
+    LER: 12
+    WIL: 7
+    MAG: 7
+    CHA: 8
+    SPD: 100
+    INT: 12
+    martial: 3
+    pen: 0
+    elements: b2040000010000006900000003000000230100000300000024010000030000008500000003000000
+    skill: ●
+    figure: 頭|首|体|背|手|手|指|指|腕|腰|脚|足|
+    geneCap: 3
+    material: meat
+    corpse:
+    - _meat
+    - 20
+    loot: []
+    blood: 2
+    meleeStyle:
+    castStyle:
+    EQ:
+    - all
+    sex: 52
+    age: 0800000032000000
+    height: 165
+    breeder: 100
+    food:
+    - 100
+    fur:
+    detail_JP: シエラ・テールで急速に台頭してきた新王国イエルの民がイエルスです。彼らの祖先はエウダーナから脱走した奴隷であり、帝国と帝国の生み出した全てのものを憎んでいます。シエラ随一の機械文明を築き上げた彼らは、高い学習能力を持ち、機械武装の扱いにたけ、他の種族よりも早くフィートを獲得できます。
+    detail: The Yerles, people of the rising New Kingdom in Sierre Terre, trace their lineage back to slaves who escaped from Eulderna. Harboring deep-seated hatred towards the empire and everything it represents; they have established the pinnacle of mechanical civilizations in Sierre. Gifted with a heightened learning capacity, adept in handling mechanized armaments, they acquire feats faster than any other races.
+  - _index: 1
+    id: eulderna
+    name_JP: エウダーナ
+    name: eulderna
+    playable: 1
+    tag:
+    - human
+    life: 90
+    mana: 110
+    vigor: 100
+    DV: 0
+    PV: 0
+    PDR: 0
+    EDR: 0
+    EP: 0
+    STR: 7
+    END: 7
+    DEX: 7
+    PER: 8
+    LER: 7
+    WIL: 10
+    MAG: 12
+    CHA: 9
+    SPD: 100
+    INT: 15
+    martial: 2
+    pen: 0
+    elements: be04000001000000b1040000010000001d0100000200000030010000030000003101000004000000fc04000003000000
+    skill: ●
+    figure: 頭|首|体|背|手|手|指|指|腕|腰|脚|足|
+    geneCap: 3
+    material: meat
+    corpse:
+    - _meat
+    - 20
+    loot: []
+    blood: 2
+    meleeStyle:
+    castStyle:
+    EQ:
+    - all
+    sex: 52
+    age: 0800000032000000
+    height: 175
+    breeder: 90
+    food:
+    - 100
+    fur:
+    detail_JP: エウダーナはシエラ・テールに存在する最も古い国の一つです。強大な魔法と魔道兵器の知識を有し、砂漠の帝国として各国から恐れられています。彼らは、自分たちのみが世界を動かすに値すると考える選民意識の持ち主で、残虐な完ぺき主義者です。エウダーナ人は魔法や魔法道具の扱いにたけ、キャスターや中間的な職業に向いています。
+    detail: One of the most ancient nations in Sierre Terre, Eulderna wields vast knowledge of magic and magical weaponry. Recognized and feared as the desert empire by the world, they bear a sense of chosen destiny, believing that only they are worthy of steering the world's course. They are cruel perfectionists. Euldernains are skilled in magic and magical tools, making them apt for caster and intermediate professions.
+  - _index: 2
+    id: fairy
+    name_JP: 妖精
+    name: fairy
+    playable: 1
+    tag:
+    - fairy
+    - humanSpeak
+    life: 35
+    mana: 130
+    vigor: 100
+    DV: 25
+    PV: 0
+    PDR: 0
+    EDR: 15
+    EP: 50
+    STR: 3
+    END: 4
+    DEX: 9
+    PER: 10
+    LER: 8
+    WIL: 7
+    MAG: 13
+    CHA: 12
+    SPD: 180
+    INT: 16
+    martial: 1
+    pen: 0
+    elements: b404000001000000bc04000001000000300100000400000098000000030000001901000003000000
+    skill: ●
+    figure: 頭|首|体|背|手|手|指|指|腕|腰|脚|足|
+    geneCap: 3
+    material: meat
+    corpse:
+    - _meat
+    - 20
+    loot: []
+    blood: 5
+    meleeStyle:
+    castStyle:
+    EQ:
+    - all
+    sex: 52
+    age: 0800000096000000
+    height: 50
+    breeder: 150
+    food:
+    - 100
+    fur:
+    detail_JP: 妖精は可憐で非力で儚い生物です。彼女達は、人間族と比べて高い魔力と回避力、目にも止まらぬすばしっこさを持ち、ほぼ全ての耐性に高い抵抗力を持っています。反面、妖精は重さ1s以上の装備を身につけることができず、防御力をあげるのは困難です。その体力の低さからも、まともな物理攻撃を一度でもくらうと危機に陥るでしょう。
+    detail: Delicate, frail, and fleeting, fairies boast higher magical prowess, evasion, and unmatched speed compared to humans. They hold high resistance to nearly all elements. However, their physical fragility limits them from wearing gear heavier than 1s, making bolstering defenses a challenge. A single substantial physical attack could place them in peril.
+  - _index: 3
+    id: dwarf
+    name_JP: 丘の民
+    name: hillfolk
+    playable: 1
+    tag:
+    - human
+    life: 120
+    mana: 80
+    vigor: 100
+    DV: 0
+    PV: 0
+    PDR: 0
+    EDR: 0
+    EP: 0
+    STR: 12
+    END: 11
+    DEX: 8
+    PER: 6
+    LER: 6
+    WIL: 8
+    MAG: 6
+    CHA: 6
+    SPD: 100
+    INT: 9
+    martial: 4
+    pen: 0
+    elements: bf04000001000000ca04000002000000dc00000004000000cf000000020000007a00000003000000d204000002000000
+    skill: ●
+    figure: 頭|首|体|背|手|手|指|指|腕|腰|脚|足|
+    geneCap: 3
+    material: meat
+    corpse:
+    - _meat
+    - 20
+    loot: []
+    blood: 2
+    meleeStyle:
+    castStyle:
+    EQ:
+    - all
+    sex: 56
+    age: 0800000064000000
+    height: 100
+    breeder: 120
+    food:
+    - 100
+    fur:
+    detail_JP: 丘の民は、頑強で無骨な背が低い種族です。かつて地下深くに黄金と宝石の都を築いた彼らですが、その栄光の多くは、今や危険な魔物が住みつく遺跡として残るのみとなっています。丘の民は高い採掘技術と生産技術を持ち、ずんぐりした小さい体は強靭で、暗闇や毒の環境でも生存する能力を持っています。彼らは酒をこよなく愛し、酒を飲むことで普段以上の力を発揮することができます。
+    detail: The Hillfolk are a stout and rugged race of short stature. Once, they built grand cities of gold and gems deep beneath the earth, but much of those splendors now remains only as ruins inhabited by dangerous monsters. Possessing advanced mining and crafting skills, their compact, sturdy bodies are equipped to thrive in the darkest and most toxic of environments. They have a profound love for alcohol and can summon strength beyond their usual capabilities when they drink.
+  - _index: 4
+    id: juere
+    name_JP: ジューア
+    name: juere
+    playable: 1
+    tag:
+    - human
+    life: 100
+    mana: 100
+    vigor: 100
+    DV: 0
+    PV: 0
+    PDR: 0
+    EDR: 0
+    EP: 0
+    STR: 7
+    END: 7
+    DEX: 12
+    PER: 11
+    LER: 9
+    WIL: 6
+    MAG: 7
+    CHA: 10
+    SPD: 105
+    INT: 13
+    martial: 3
+    pen: 0
+    elements: b0040000010000009800000003000000d200000003000000f0000000040000001f010000040000007a06000001000000fc04000001000000
+    skill: ●
+    figure: 頭|首|体|背|手|手|指|指|腕|腰|脚|足|
+    geneCap: 3
+    material: meat
+    corpse:
+    - _meat
+    - 20
+    loot: []
+    blood: 2
+    meleeStyle:
+    castStyle:
+    EQ:
+    - all
+    sex: 50
+    age: 0800000028000000
+    height: 165
+    breeder: 160
+    food:
+    - 100
+    fur:
+    detail_JP: ジューアは国を持たないサウスティリスの遊牧民です。彼らは時に盗賊やならず者の集団へと転じるため、ティリスでの評判はあまり芳しくありません。彼らは束縛されることを嫌い、自分の意思を尊重し、自由に生きることを好みます。ジューアは手先が器用で、鋭い感覚と高い学習能力を持ち、多彩な技術に精通しています。彼らはパフォーマンスをすることで生計をたてることができ、少ない食事で生き抜く術を会得しています。
+    detail: Nomads of South Tyris without a homeland, the Juere often drift into banditry, making them notorious in Tyris. They cherish freedom, loathe constraints, and prioritize personal autonomy. Gifted with dexterous hands, sharp senses, and a high learning ability, they are masters of all trades. They can earn their living through performances and can survive on minimal sustenance.
+  - _index: 5
+    id: elea
+    name_JP: エレア
+    name: elea
+    playable: 1
+    tag:
+    - human
+    life: 80
+    mana: 130
+    vigor: 100
+    DV: 0
+    PV: 0
+    PDR: 0
+    EDR: 0
+    EP: 0
+    STR: 5
+    END: 6
+    DEX: 10
+    PER: 10
+    LER: 7
+    WIL: 12
+    MAG: 13
+    CHA: 13
+    SPD: 110
+    INT: 16
+    martial: 1
+    pen: 0
+    elements: b104000001000000bd040000010000002f0100000300000030010000050000002d01000004000000
+    skill: ●
+    figure: 頭|首|体|背|手|手|指|指|腕|腰|脚|足|
+    geneCap: 3
+    material: meat
+    corpse:
+    - _meat
+    - 20
+    loot: []
+    blood: 2
+    meleeStyle:
+    castStyle:
+    EQ:
+    - all
+    sex: 53
+    age: 0a00000090010000
+    height: 180
+    breeder: 70
+    food:
+    - 100
+    fur:
+    detail_JP: エレアはシエラ・テールでもっとも古い、大人しく、神秘的で、美しい種族です。彼らは他の種族との干渉を避け、森の中で静かに暮らすことを好みます。エレアはエーテルへの耐性と高い魔力を持ち、魔力の反動によるダメージを軽減することができます。
+    detail: Among the oldest and most mysterious races in Sierre Terre, the Elea are serene, mystical, and beautiful beings. Preferring isolation, they live peacefully in forests. They have resistance to ether and vast magical powers, with the capability to mitigate damage from magical backlash.
+  - _index: 6
+    id: mutant
+    name_JP: カオスシェイプ
+    name: chaos shape
+    playable: 1
+    tag:
+    - gelatin
+    - humanSpeak
+    life: 100
+    mana: 100
+    vigor: 100
+    DV: 0
+    PV: 0
+    PDR: 0
+    EDR: 0
+    EP: 0
+    STR: 6
+    END: 5
+    DEX: 5
+    PER: 7
+    LER: 7
+    WIL: 9
+    MAG: 7
+    CHA: 1
+    SPD: 100
+    INT: 7
+    martial: 5
+    pen: 0
+    elements: b3040000010000002c010000030000002d01000003000000f2020000ecffffff
+    skill: ●
+    figure: 体|手|
+    geneCap: 3
+    material: meat
+    corpse:
+    - _meat
+    - 20
+    loot: []
+    blood: 2
+    meleeStyle:
+    castStyle:
+    EQ:
+    - all
+    sex: 53
+    age: 0800000032000000
+    height: 140
+    breeder: 40
+    food:
+    - 100
+    fur:
+    detail_JP: カオスシェイプについて分かっていることは、ほとんどありません。異形の人とも呼ばれる彼らは、かろうじて人の形を保っています。カオスシェイプは成長とともに新しい身体の部位を獲得しますが、何が生えてくるかは予測不可能です。
+    detail: Little is known about the Chaos Shape, also referred to as the "Deformed Ones." They barely retain a human form. Chaos Shapes acquire new body parts as they grow, but what emerges is unpredictable.
+  - _index: 7
+    id: snail
+    name_JP: かたつむり
+    name: snail
+    playable: 1
+    tag:
+    - sand
+    - ride
+    - mofu
+    - fish
+    life: 100
+    mana: 80
+    vigor: 100
+    DV: 0
+    PV: 0
+    PDR: 0
+    EDR: 0
+    EP: 0
+    STR: 4
+    END: 5
+    DEX: 3
+    PER: 6
+    LER: 3
+    WIL: 4
+    MAG: 2
+    CHA: 4
+    SPD: 40
+    INT: 1
+    martial: 1
+    pen: 0
+    elements: bb04000001000000
+    skill: ●
+    figure: 背|
+    geneCap: 10
+    material: meat
+    corpse:
+    - _meat
+    - 20
+    loot: []
+    blood: 2
+    meleeStyle:
+    castStyle:
+    EQ: []
+    sex: 53
+    age: 010000000a000000
+    height: 8
+    breeder: 500
+    food:
+    - 150
+    fur:
+    detail_JP: カタツムリは非常に鈍い生き物です。彼らは脆く、非力で、不器用で、学習能力がなく、塩で溶けます。
+    detail: The snail is a notably sluggish creature. Fragile, weak, clumsy, and devoid of learning aptitude, they can be dissolved by salt.
+  - _index: 8
+    id: lich
+    name_JP: リッチ
+    name: lich
+    playable: 1
+    tag:
+    - undead
+    - humanSpeak
+    life: 60
+    mana: 150
+    vigor: 100
+    DV: 15
+    PV: 0
+    PDR: 25
+    EDR: 30
+    EP: 0
+    STR: 5
+    END: 6
+    DEX: 6
+    PER: 7
+    LER: 8
+    WIL: 13
+    MAG: 15
+    CHA: 5
+    SPD: 100
+    INT: 18
+    martial: 2
+    pen: 0
+    elements: ba040000010000002d0100000400000030010000030000003101000003000000d304000001000000
+    skill: ●
+    figure: 頭|首|体|背|手|手|指|指|腕|腰|脚|足|
+    geneCap: 3
+    material: meat
+    corpse:
+    - _meat
+    - 20
+    loot: []
+    blood: 3
+    meleeStyle:
+    castStyle:
+    EQ:
+    - all
+    sex: 53
+    age: 0a000000dc050000
+    height: 180
+    breeder: 25
+    food:
+    - 100
+    fur:
+    detail_JP: リッチは高い知能と魔力を備えた不朽のアンデッドです。彼らは他の種族よりも高いマナと瞑想の技術を得ますが、肉弾戦に耐え切れるほどの体力はありません。リッチは幾つかの属性への耐性を持っていますが、炎は苦手です。
+    detail: Immortal undead endowed with immense intelligence and magic, Liches possess greater mana and meditation skills than other races. However, they lack the physical stamina for direct combat. While liches have resistance to several elements, they are vulnerable to fire.
+  - _index: 9
+    id: wraith
+    name_JP: 幽鬼
+    name: wraith
+    playable: 4
+    tag:
+    - undead
+    - humanSpeak
+    life: 40
+    mana: 125
+    vigor: 100
+    DV: 15
+    PV: 0
+    PDR: 0
+    EDR: 0
+    EP: 0
+    STR: 8
+    END: 6
+    DEX: 8
+    PER: 7
+    LER: 8
+    WIL: 10
+    MAG: 12
+    CHA: 6
+    SPD: 100
+    INT: 18
+    martial: 2
+    pen: 0
+    elements: ba040000010000008d050000020000002d0100000400000030010000030000003101000003000000d304000002000000
+    skill: ●
+    figure: 頭|首|体|背|手|手|指|指|腕|腰|脚|足|
+    geneCap: 3
+    material: meat
+    corpse:
+    - _meat
+    - 20
+    loot: []
+    blood: 3
+    meleeStyle:
+    castStyle:
+    EQ:
+    - all
+    sex: 53
+    age: 0a000000dc050000
+    height: 180
+    breeder: 25
+    food:
+    - 100
+    fur:
+    detail_JP: 幽鬼は高い知能と魔力を備えた不朽のアンデッドです。彼らは他の種族よりも高いマナと瞑想の技術を得ますが、肉弾戦に耐え切れるほどの体力はありません。幽鬼は幾つかの属性への耐性を持っていますが、炎は苦手です。
+    detail: Immortal undead endowed with immense intelligence and magic, Wraiths possess greater mana and meditation skills than other races. However, they lack the physical stamina for direct combat. While wraiths have resistance to several elements, they are vulnerable to fire.
+  - _index: 10
+    id: golem
+    name_JP: ゴーレム
+    name: golem
+    playable: 4
+    tag: []
+    life: 150
+    mana: 70
+    vigor: 100
+    DV: 0
+    PV: 10
+    PDR: 10
+    EDR: -15
+    EP: 0
+    STR: 10
+    END: 14
+    DEX: 4
+    PER: 5
+    LER: 4
+    WIL: 10
+    MAG: 6
+    CHA: 5
+    SPD: 70
+    INT: 5
+    martial: 5
+    pen: 0
+    elements: c10400000100000082000000040000002f01000003000000cf00000003000000d304000002000000
+    skill: ●
+    figure: 頭|首|体|背|手|手|指|指|腕|腰|脚|足|
+    geneCap: 3
+    material: granite
+    corpse:
+    - rock
+    - 500
+    loot: []
+    blood: 8
+    meleeStyle:
+    castStyle:
+    EQ:
+    - all
+    sex: 53
+    age: 0a00000050000000
+    height: 700
+    breeder: 40
+    food:
+    - 100
+    fur:
+    detail_JP: ゴーレムは魔力により生命を与えられた物質です。ゴーレムは他の種族に比べ遥かに高い体力を持っています。その代償としてか、彼らのマナと速度は、通常よりも劣っています。ゴーレムには毒への強い耐性があり、また出血と朦朧状態にならないという利点があります。
+    detail: Golems are materials imbued with life through magical means. Compared to other races, they boast vastly superior physical strength. However, perhaps as a trade-off, their mana and speed are notably inferior. Golems have a strong resistance to poison, are immune to bleeding, and possess the advantage of not succumbing to a state of being dazed.
+  - _index: 11
+    id: mifu
+    name_JP: ミフ
+    name: mifu
+    playable: 5
+    tag:
+    - human
+    - mofu
+    life: 70
+    mana: 110
+    vigor: 100
+    DV: 0
+    PV: 0
+    PDR: 0
+    EDR: 0
+    EP: 0
+    STR: 5
+    END: 5
+    DEX: 8
+    PER: 8
+    LER: 12
+    WIL: 7
+    MAG: 11
+    CHA: 9
+    SPD: 130
+    INT: 10
+    martial: 3
+    pen: 0
+    elements: b704000001000000b9040000010000001d0100000400000030010000030000001901000003000000d204000001000000
+    skill: ●
+    figure: 頭|首|体|背|手|手|指|指|腕|腰|脚|足|
+    geneCap: 3
+    material: meat
+    corpse:
+    - _meat
+    - 20
+    loot:
+    - tail_fox/10
+    blood: 2
+    meleeStyle: Claw
+    castStyle:
+    EQ:
+    - all
+    sex: 50
+    age: 0800000064000000
+    height: 140
+    breeder: 120
+    food:
+    - 100
+    fur:
+    detail_JP: ミフはティリスの片隅でひっそりと暮らす狐と人間の亜種族で、姉妹種族のネフとは異なり、白い髪と毛皮、ピンと垂直にたった大きな耳が特徴的です。彼らは明るく、悪戯好きで、あまり打たれ強くはないものの、卓越した祝福と呪いの知識を持っています。
+    detail: The Mifu are a hybrid race of fox-human who live quietly in a corner of Tyris. Unlike their sister race, the Nefu, they are characterized by their white hair and fur, and large fluffy ears that stand up straight. They are cheerful and mischievous, and while they aren't particularly resilient, they make up for it with their outstanding knowledge of blessings and curses.
+  - _index: 12
+    id: nefu
+    name_JP: ネフ
+    name: nefu
+    playable: 5
+    tag:
+    - human
+    - mofu
+    life: 80
+    mana: 120
+    vigor: 100
+    DV: 0
+    PV: 0
+    PDR: 0
+    EDR: 0
+    EP: 0
+    STR: 6
+    END: 5
+    DEX: 10
+    PER: 6
+    LER: 7
+    WIL: 9
+    MAG: 11
+    CHA: 12
+    SPD: 125
+    INT: 10
+    martial: 4
+    pen: 0
+    elements: b804000001000000b9040000010000002d01000002000000300100000400000023010000030000006500000004000000
+    skill: ●
+    figure: 頭|首|体|背|手|手|指|指|腕|腰|脚|足|
+    geneCap: 3
+    material: meat
+    corpse:
+    - _meat
+    - 20
+    loot:
+    - tail_fox/10
+    blood: 2
+    meleeStyle: Claw
+    castStyle:
+    EQ:
+    - all
+    sex: 50
+    age: 0800000064000000
+    height: 145
+    breeder: 80
+    food:
+    - 100
+    fur:
+    detail_JP: ネフは赤い髪と毛皮、大きな胸とふさふさの多尾が特徴的な、狐と人間の亜種族です。姉妹種族のミフ同様に、人里から離れて暮らしていますが、その美しさ、そして魔法と長剣を操り舞うように戦う独特の流儀は、冒険者の間でもよく囁かれています。
+    detail: Featuring red hair and fur, ample bosoms, and fluffy tails that increase in number as they age, the Nefu are a hybrid fox-human race. Similar to the Mifu, they reside far from human settlements. However, their striking beauty, combined with their distinctive spellsword combat style, has become a topic of fascination among adventurers.
+  - _index: 13
+    id: succubus
+    name_JP: サキュバス
+    name: succubus
+    playable: 5
+    tag:
+    - human
+    - ride
+    life: 85
+    mana: 120
+    vigor: 100
+    DV: 0
+    PV: 0
+    PDR: 0
+    EDR: 0
+    EP: 0
+    STR: 5
+    END: 9
+    DEX: 7
+    PER: 11
+    LER: 5
+    WIL: 3
+    MAG: 10
+    CHA: 14
+    SPD: 100
+    INT: 10
+    martial: 2
+    pen: 0
+    elements: c0040000010000002d010000040000001d01000002000000e300000004000000
+    skill: ●
+    figure: 頭|首|体|背|手|手|指|指|腕|腰|脚|足|
+    geneCap: 3
+    material: meat
+    corpse:
+    - _meat
+    - 20
+    loot: []
+    blood: 2
+    meleeStyle:
+    castStyle:
+    EQ:
+    - all
+    sex: 50
+    age: 0800000032000000
+    height: 170
+    breeder: 220
+    food:
+    - 100
+    fur:
+    detail_JP: 月夜の眷属、ルナーという別名でも知られるサキュバスは、月の美しい夜に枕元に現れ、人々を誘惑すると言い伝えられています。実際には、月が出ていようとなかろうと、夜であろうとなかろうと、気持ちいいことが大好きです。彼らは高い魅力と魔力を持ち、快感に耽ることで成長します。
+    detail: Known by the alias "Lunar" or "Moonlit Kins", Succubi are said to appear by one's bedside on beautiful moonlit nights, tempting humans with their allure. The reality of this is whether the moon is out or not, night or day, they simply adore pleasurable experiences. They possess both high charisma and magic, growing stronger by indulging in sensations of pleasure.
+  - _index: 14
+    id: vampire
+    name_JP: 吸血鬼
+    name: vampire
+    playable: 5
+    tag:
+    - undead
+    - humanSpeak
+    life: 110
+    mana: 110
+    vigor: 100
+    DV: 0
+    PV: 0
+    PDR: 0
+    EDR: 0
+    EP: 0
+    STR: 12
+    END: 11
+    DEX: 8
+    PER: 7
+    LER: 7
+    WIL: 6
+    MAG: 12
+    CHA: 11
+    SPD: 100
+    INT: 10
+    martial: 4
+    pen: 0
+    elements: e204000001000000ba04000001000000e3040000010000002d010000030000001d0100000300000031010000030000009800000003000000
+    skill: ●
+    figure: 頭|首|体|背|手|手|指|指|腕|腰|脚|足|
+    geneCap: 3
+    material: meat
+    corpse:
+    - _meat
+    - 20
+    loot: []
+    blood: 2
+    meleeStyle: Claw
+    castStyle:
+    EQ:
+    - all
+    sex: 50
+    age: 0a000000dc050000
+    height: 170
+    breeder: 10
+    food:
+    - 100
+    fur:
+    detail_JP: 吸血鬼は古来より夜の支配者として恐れられてきた種族で、高い身体能力と知性を備えています。彼らは闇夜の中で並外れた能力を発揮しますが、日の光と炎には脆弱で、通常の食事で栄養を満たすことができず、常に新鮮な生き血に飢えています。
+    detail: Vampires have long been feared as rulers of the night, gifted with both exceptional physical prowess and keen intellect. They display extraordinary abilities under the cover of darkness, yet remain vulnerable to sunlight and flame. Unable to sustain themselves on ordinary food, they are ever in hunger for fresh, living blood.
+  - _index: 15
+    id: demigod
+    name_JP: 半神
+    name: demigod
+    playable: 5
+    tag:
+    - human
+    - ride
+    - god
+    life: 110
+    mana: 110
+    vigor: 100
+    DV: 0
+    PV: 0
+    PDR: 0
+    EDR: 0
+    EP: 0
+    STR: 7
+    END: 7
+    DEX: 7
+    PER: 7
+    LER: 7
+    WIL: 7
+    MAG: 7
+    CHA: 10
+    SPD: 100
+    INT: 20
+    martial: 3
+    pen: 0
+    elements: cc04000001000000f804000001000000840000000400000030010000040000002c010000020000002d01000003000000
+    skill: ●
+    figure: 頭|首|体|背|手|手|指|指|腕|腰|脚|足|
+    geneCap: 3
+    material: meat
+    corpse:
+    - _meat
+    - 20
+    loot: []
+    blood: 2
+    meleeStyle:
+    castStyle:
+    EQ:
+    - all
+    sex: 52
+    age: 320000002c010000
+    height: 165
+    breeder: 5
+    food:
+    - 100
+    fur:
+    detail_JP: 半神は地上に降り立った神の化身が人間と交わった結果生まれた子供たちです。その多くは神々の戯れの産物であり、彼らが自身の出自や特異な能力に気づくことは稀です。彼らは神の造形がごとく美しく、均整の取れた能力を持ち、強い生命力とマナを備えています。
+    detail: Demigods are the offspring of a god incarnate who descended to the earth and mingled with humans. Most of them are the product of the gods' whims, and it is rare for them to realize their own origins or their unique abilities. They possess beauty akin to that of the gods, well-balanced abilities, strong vitality, and mana.
+  - _index: 16
+    id: centaur
+    name_JP: ケンタウロス
+    name: centaur
+    playable: 5
+    tag:
+    - humanSpeak
+    - ride
+    life: 100
+    mana: 40
+    vigor: 100
+    DV: 0
+    PV: 0
+    PDR: 0
+    EDR: -10
+    EP: 0
+    STR: 11
+    END: 9
+    DEX: 12
+    PER: 9
+    LER: 11
+    WIL: 7
+    MAG: 4
+    CHA: 6
+    SPD: 120
+    INT: 20
+    martial: 4
+    pen: 0
+    elements: dc04000001000000dd0400000100000085000000040000002c010000030000009600000003000000
+    skill: ●
+    figure: 頭|首|体|背|手|手|指|指|腕|脚|足|足|
+    geneCap: 3
+    material: meat
+    corpse:
+    - _meat
+    - 20
+    loot: []
+    blood: 2
+    meleeStyle:
+    castStyle:
+    EQ:
+    - all
+    sex: 52
+    age: 0a0000002c010000
+    height: 180
+    breeder: 100
+    food:
+    - 100
+    fur:
+    detail_JP: ケンタウロスは、強靭な肉体と叡智を併せ持つ半人半獣族です。荒野や戦場を駆け抜けるその高貴な姿は、古来より多くの英雄譚に語られています。彼らは魔術を苦手としていますが、それを補って余りあるほどの射撃術を誇ります。彼らの中には、稀に「第七感」に目覚める者が現れるとされ、それにより解き放たれる能力は常人をはるかに凌ぎ、矢は必ず標的を捉えると言われています。
+    detail: Centaurs are a half-human, half-beast race who embody both a powerful physique and wisdom. Their noble figures, galloping across the wilderness and battlefield alike, have been celebrated in countless tales. Though averse to sorcery, they more than make up for it with their mastery of archery. Among them, rare individuals awaken to the “Seventh Sense,” a gift that grants abilities far beyond ordinary beings, and their arrows are said to never miss their mark.
+  - _index: 17
+    id: shiba
+    name_JP: シバ
+    name: shiba
+    playable: 7
+    tag:
+    - animal
+    - ride
+    - mofu
+    - sleepBeside
+    life: 110
+    mana: 90
+    vigor: 100
+    DV: 0
+    PV: 0
+    PDR: 0
+    EDR: 0
+    EP: 0
+    STR: 7
+    END: 9
+    DEX: 6
+    PER: 8
+    LER: 10
+    WIL: 8
+    MAG: 10
+    CHA: 12
+    SPD: 120
+    INT: 7
+    martial: 3
+    pen: 0
+    elements: c804000001000000b904000001000000c904000001000000d200000008000000cf000000030000009600000005000000c800000003000000
+    skill: ●
+    figure: 頭|首|体|背|手|足|足|
+    geneCap: 5
+    material: meat
+    corpse:
+    - _meat
+    - 20
+    loot:
+    - tail_dog/10
+    blood: 2
+    meleeStyle: Bite
+    castStyle:
+    EQ: []
+    sex: 53
+    age: 010000000f000000
+    height: 80
+    breeder: 680
+    food:
+    - 100
+    fur: fiber/wool
+    detail_JP: シバは多様な種族により形成され、その外見や生態も様々ですが、総じてがっちりした体格と、友好的で従順な性格で知られています。彼らは賢く、キュートで、氷に対する耐性を持っています。
+    detail: The Shiba, while diverse in appearance and ecology, are generally known for their sturdy build and friendly, submissive nature. They are intelligent and adorable. and possess resistance to cold.
+  - _index: 18
+    id: eldercrab
+    name_JP: 古代蟹
+    name: elder crab
+    playable: 7
+    tag:
+    - fish
+    - sand
+    life: 150
+    mana: 80
+    vigor: 100
+    DV: 0
+    PV: 15
+    PDR: 25
+    EDR: 25
+    EP: 0
+    STR: 10
+    END: 13
+    DEX: 6
+    PER: 10
+    LER: 3
+    WIL: 4
+    MAG: 5
+    CHA: 6
+    SPD: 60
+    INT: 1
+    martial: 5
+    pen: 0
+    elements: e404000005000000c304000001000000641900000100000083000000050000002c01000004000000cf00000004000000c800000003000000
+    skill: ●
+    figure: 背|手|手|指|指|足|足|足||足|
+    geneCap: 3
+    material: meat
+    corpse:
+    - _meat
+    - 20
+    loot: []
+    blood: 2
+    meleeStyle: Claw
+    castStyle:
+    EQ: []
+    sex: 53
+    age: 010000000a000000
+    height: 450
+    breeder: 210
+    food:
+    - 200
+    fur:
+    detail_JP: 古代蟹は最も古い蟹の種族で、水辺を好み、生息する地域に適応し様々な属性へと進化しています。基本的には美味しいものの、属性によって風味も変化します。筋力と耐久に秀で、その巨大なハサミで敵を拘束し、また泡のブレスを吐くことができます。
+    detail: The Elder Crab is the oldest of the crab species, preferring waterside habitats and evolving into various elements adapted to their environments. They are basically delicious, but their flavor changes depending on their element. Excelling in strength and endurance, they can restrain enemies with their massive pincers and are capable of exhaling a bubble breath.
+  - _index: 19
+    id: ratkin
+    name_JP: ラトキン
+    name: ratkin
+    playable: 8
+    tag:
+    - human
+    - mofu
+    life: 80
+    mana: 90
+    vigor: 100
+    DV: 0
+    PV: 0
+    PDR: 0
+    EDR: 0
+    EP: 0
+    STR: 5
+    END: 7
+    DEX: 13
+    PER: 14
+    LER: 8
+    WIL: 6
+    MAG: 7
+    CHA: 7
+    SPD: 150
+    INT: 13
+    martial: 4
+    pen: 0
+    elements: b204000002000000d2040000030000009800000003000000d200000003000000f0000000040000001f010000040000007a06000001000000fc04000003000000b904000001000000
+    skill: ●
+    figure: 頭|首|体|背|手|手|指|指|腕|腰|脚|足|
+    geneCap: 3
+    material: meat
+    corpse:
+    - _meat
+    - 20
+    loot: []
+    blood: 2
+    meleeStyle: Bite
+    castStyle:
+    EQ:
+    - all
+    sex: 50
+    age: 0400000014000000
+    height: 125
+    breeder: 800
+    food:
+    - 100
+    fur:
+    detail_JP:
+    detail:
+  - _index: 20
+    id: werewolf
+    name_JP: 人狼
+    name: werewolf
+    playable: 8
+    tag:
+    - human
+    - mofu
+    life: 130
+    mana: 70
+    vigor: 100
+    DV: 0
+    PV: 0
+    PDR: 0
+    EDR: 0
+    EP: 0
+    STR: 12
+    END: 10
+    DEX: 6
+    PER: 9
+    LER: 4
+    WIL: 6
+    MAG: 4
+    CHA: 5
+    SPD: 120
+    INT: 13
+    martial: 6
+    pen: 0
+    elements: 2c01000005000000d200000004000000d40400000100000082000000030000008400000004000000
+    skill: ●
+    figure: 頭|首|体|背|手|手|指|指|腕|腰|脚|足|
+    geneCap: 3
+    material: meat
+    corpse:
+    - _meat
+    - 20
+    loot:
+    - tail_wolf/20
+    blood: 2
+    meleeStyle: Claw
+    castStyle:
+    EQ:
+    - all
+    sex: 50
+    age: 080000003c000000
+    height: 175
+    breeder: 60
+    food:
+    - 100
+    fur:
+    detail_JP:
+    detail:
+  - _index: 21
+    id: goblin
+    name_JP: ゴブリン
+    name: goblin
+    playable: 8
+    tag:
+    - humanSpeak
+    life: 110
+    mana: 90
+    vigor: 100
+    DV: 0
+    PV: 0
+    PDR: 0
+    EDR: 0
+    EP: 0
+    STR: 8
+    END: 8
+    DEX: 5
+    PER: 5
+    LER: 8
+    WIL: 7
+    MAG: 7
+    CHA: 4
+    SPD: 100
+    INT: 8
+    martial: 2
+    pen: 0
+    elements: ca04000001000000
+    skill: "rsHealing 5\nrsFishing 2\nrsMining 2\nrsCritical 3"
+    figure: 頭|首|体|背|手|手|指|指|腕|腰|脚|足|
+    geneCap: 4
+    material: meat
+    corpse:
+    - _meat
+    - 20
+    loot: []
+    blood: 2
+    meleeStyle:
+    castStyle:
+    EQ:
+    - all
+    sex: 53
+    age: 0800000032000000
+    height: 140
+    breeder: 540
+    food:
+    - 100
+    fur:
+    detail_JP:
+    detail:
+  - _index: 22
+    id: kobolt
+    name_JP: コボルト
+    name: kobold
+    playable: 8
+    tag:
+    - humanSpeak
+    life: 90
+    mana: 80
+    vigor: 100
+    DV: 0
+    PV: 0
+    PDR: 0
+    EDR: 0
+    EP: 0
+    STR: 8
+    END: 6
+    DEX: 5
+    PER: 3
+    LER: 2
+    WIL: 2
+    MAG: 4
+    CHA: 2
+    SPD: 100
+    INT: 9
+    martial: 3
+    pen: 0
+    elements: ca04000001000000f1020000e2ffffff
+    skill: "rsPickpocket 3\nrsStealth 2\nrsMagicDevice 3"
+    figure: 頭|体|背|手|手|指|指|腕|腰|脚|足|
+    geneCap: 4
+    material: meat
+    corpse:
+    - _meat
+    - 20
+    loot: []
+    blood: 2
+    meleeStyle:
+    castStyle:
+    EQ:
+    - all
+    sex: 50
+    age: 0800000032000000
+    height: 150
+    breeder: 260
+    food:
+    - 100
+    fur:
+    detail_JP:
+    detail:
+  - _index: 23
+    id: orc
+    name_JP: オーク
+    name: orc
+    playable: 8
+    tag:
+    - humanSpeak
+    life: 130
+    mana: 70
+    vigor: 100
+    DV: 0
+    PV: 0
+    PDR: 0
+    EDR: 0
+    EP: 0
+    STR: 5
+    END: 6
+    DEX: 3
+    PER: 2
+    LER: 2
+    WIL: 3
+    MAG: 4
+    CHA: 2
+    SPD: 100
+    INT: 7
+    martial: 4
+    pen: 0
+    elements:
+    skill: "rsHealing 3\nrsHeavyArmor 3\nrsShield 3"
+    figure: 頭|体|背|手|手|指|腕|腰|脚|足|
+    geneCap: 4
+    material: meat
+    corpse:
+    - _meat
+    - 20
+    loot: []
+    blood: 2
+    meleeStyle:
+    castStyle:
+    EQ:
+    - all
+    sex: 51
+    age: 0800000032000000
+    height: 150
+    breeder: 620
+    food:
+    - 100
+    fur:
+    detail_JP:
+    detail:
+  - _index: 24
+    id: troll
+    name_JP: トロール
+    name: troll
+    playable: 8
+    tag:
+    - humanSpeak
+    life: 240
+    mana: 50
+    vigor: 100
+    DV: 0
+    PV: 5
+    PDR: 15
+    EDR: 0
+    EP: 0
+    STR: 10
+    END: 9
+    DEX: 1
+    PER: 2
+    LER: 2
+    WIL: 2
+    MAG: 3
+    CHA: 3
+    SPD: 70
+    INT: 5
+    martial: 5
+    pen: 0
+    elements: ca040000010000002c01000032000000d204000004000000
+    skill: ●
+    figure: 頭|体|背|手|手|腕|腰|
+    geneCap: 5
+    material: meat
+    corpse:
+    - _meat
+    - 20
+    loot: []
+    blood: 2
+    meleeStyle:
+    castStyle:
+    EQ:
+    - all
+    sex: 51
+    age: 0800000032000000
+    height: 400
+    breeder: 200
+    food:
+    - 100
+    fur:
+    detail_JP:
+    detail:
+  - _index: 25
+    id: lizardman
+    name_JP: リザードマン
+    name: lizardman
+    playable: 8
+    tag:
+    - sand
+    - humanSpeak
+    life: 120
+    mana: 70
+    vigor: 100
+    DV: 12
+    PV: 0
+    PDR: 0
+    EDR: 0
+    EP: 0
+    STR: 7
+    END: 5
+    DEX: 6
+    PER: 7
+    LER: 4
+    WIL: 4
+    MAG: 5
+    CHA: 3
+    SPD: 120
+    INT: 8
+    martial: 3
+    pen: 0
+    elements:
+    skill: "rsPole 3\nrsShield 3\nrsEvade 2"
+    figure: 頭|体|背|手|手|指|腕|腰|脚|足|
+    geneCap: 4
+    material: meat
+    corpse:
+    - _meat
+    - 20
+    loot: []
+    blood: 2
+    meleeStyle:
+    castStyle:
+    EQ:
+    - all
+    sex: 51
+    age: 0800000032000000
+    height: 240
+    breeder: 230
+    food:
+    - 150
+    fur:
+    detail_JP:
+    detail:
+  - _index: 26
+    id: minotaur
+    name_JP: ミノタウロス
+    name: minotaur
+    playable: 8
+    tag:
+    - humanSpeak
+    life: 170
+    mana: 60
+    vigor: 100
+    DV: 0
+    PV: 0
+    PDR: 0
+    EDR: 0
+    EP: 0
+    STR: 12
+    END: 8
+    DEX: 3
+    PER: 4
+    LER: 3
+    WIL: 4
+    MAG: 7
+    CHA: 4
+    SPD: 80
+    INT: 6
+    martial: 4
+    pen: 0
+    elements: d204000003000000d204000002000000
+    skill: "rsTactics 4\nrsCritical 3"
+    figure: 頭|体|手|手|指|腰|脚|足|
+    geneCap: 4
+    material: meat
+    corpse:
+    - _meat
+    - 20
+    loot: []
+    blood: 2
+    meleeStyle:
+    castStyle:
+    EQ:
+    - all
+    sex: 51
+    age: 0800000032000000
+    height: 350
+    breeder: 470
+    food:
+    - 150
+    fur:
+    detail_JP:
+    detail:
+  - _index: 27
+    id: norland
+    name_JP: ノーランド
+    name: norland
+    playable: 8
+    tag:
+    - human
+    life: 100
+    mana: 100
+    vigor: 100
+    DV: 0
+    PV: 0
+    PDR: 0
+    EDR: 0
+    EP: 0
+    STR: 8
+    END: 8
+    DEX: 6
+    PER: 6
+    LER: 7
+    WIL: 9
+    MAG: 7
+    CHA: 6
+    SPD: 100
+    INT: 11
+    martial: 2
+    pen: 0
+    elements: d404000001000000680000000400000085000000030000008400000002000000d200000003000000
+    skill: "rsCasting 3\nrsTactics 3\nrsTwohand 3\nrsMagicControl 3"
+    figure: 頭|首|体|背|手|手|指|指|腕|腰|脚|足|
+    geneCap: 3
+    material: meat
+    corpse:
+    - _meat
+    - 20
+    loot: []
+    blood: 2
+    meleeStyle:
+    castStyle:
+    EQ:
+    - all
+    sex: 52
+    age: 0800000032000000
+    height: 170
+    breeder: 130
+    food:
+    - 100
+    fur:
+    detail_JP:
+    detail:
+  - _index: 28
+    id: asura
+    name_JP: 阿修羅
+    name: asura
+    playable: 8
+    tag:
+    - humanSpeak
+    - god
+    life: 90
+    mana: 70
+    vigor: 100
+    DV: 16
+    PV: 0
+    PDR: 0
+    EDR: 20
+    EP: 15
+    STR: 11
+    END: 9
+    DEX: 14
+    PER: 6
+    LER: 4
+    WIL: 4
+    MAG: 5
+    CHA: 5
+    SPD: 100
+    INT: 10
+    martial: 4
+    pen: 0
+    elements: 830000000c000000
+    skill: "rsTwoWield 30\nrsEvadePlus 6\nrsAnatomy 4"
+    figure: 手|手|手|手|首|
+    geneCap: 6
+    material: meat
+    corpse:
+    - _meat
+    - 20
+    loot: []
+    blood: 2
+    meleeStyle:
+    castStyle:
+    EQ:
+    - all
+    sex: 52
+    age: 0a000000c8000000
+    height: 220
+    breeder: 110
+    food:
+    - 100
+    fur:
+    detail_JP:
+    detail:
+  - _index: 29
+    id: slime
+    name_JP: スライム
+    name: slime
+    playable: 4
+    tag:
+    - ride
+    - gelatin
+    - sleepBeside
+    - sand
+    life: 80
+    mana: 120
+    vigor: 100
+    DV: 0
+    PV: 0
+    PDR: 0
+    EDR: 0
+    EP: 0
+    STR: 4
+    END: 5
+    DEX: 7
+    PER: 5
+    LER: 6
+    WIL: 8
+    MAG: 4
+    CHA: 14
+    SPD: 70
+    INT: 1
+    martial: 2
+    pen: 0
+    elements: fa04000001000000bc0200001e000000c303000014000000c8000000040000002c01000005000000e300000005000000
+    skill: "rsEvade 2\nrsPerform 3"
+    figure: 頭|
+    geneCap: 9
+    material: jelly
+    corpse:
+    - _meat
+    - 20
+    loot: []
+    blood: 4
+    meleeStyle:
+    castStyle: castSpill
+    EQ: []
+    sex: 54
+    age: 010000000a000000
+    height: 40
+    breeder: 600
+    food:
+    - 100
+    fur:
+    detail_JP: スライムは不定形の体を持つ粘体生物です。見た目は頼りなく、最弱の魔物と呼ばれることもありますが、あらゆるものを取り込み、自らの力へと変えていく不思議な可能性を秘めています。もし目覚めたときに自分がスライムだったとしても、嘆く必要はありません。その体は、無限の進化へと続く始まりなのです。
+    detail: Slimes are amorphous, gelatinous beings with bodies that lack a fixed shape. They may appear fragile and are often called the weakest of monsters, yet they possess a mysterious potential to absorb whatever they take in and transform it into their own strength. Even if you were to awaken one day as a slime, there would be no need to despair. That humble body is merely the beginning of an endless path of evolution.
+  - _index: 30
+    id: wolf
+    name_JP: 狼
+    name: wolf
+    playable: 8
+    tag:
+    - animal
+    - ride
+    - mofu
+    life: 90
+    mana: 80
+    vigor: 100
+    DV: 14
+    PV: 0
+    PDR: 0
+    EDR: 0
+    EP: 0
+    STR: 8
+    END: 8
+    DEX: 6
+    PER: 11
+    LER: 7
+    WIL: 8
+    MAG: 4
+    CHA: 6
+    SPD: 120
+    INT: 3
+    martial: 3
+    pen: 0
+    elements: 96000000030000009700000003000000
+    skill: ●
+    figure: 頭|首|体|背|腕|脚|足|
+    geneCap: 5
+    material: meat
+    corpse:
+    - _meat
+    - 20
+    loot:
+    - tail_wolf/10
+    blood: 2
+    meleeStyle: Bite
+    castStyle:
+    EQ: []
+    sex: 55
+    age: 010000000f000000
+    height: 100
+    breeder: 380
+    food:
+    - 150
+    fur: fiber/wool
+    detail_JP:
+    detail:
+  - _index: 31
+    id: zombie
+    name_JP: ゾンビ
+    name: zombie
+    playable: 8
+    tag:
+    - undead
+    life: 125
+    mana: 80
+    vigor: 100
+    DV: 0
+    PV: 0
+    PDR: 10
+    EDR: 0
+    EP: 0
+    STR: 10
+    END: 8
+    DEX: 2
+    PER: 2
+    LER: 1
+    WIL: 6
+    MAG: 6
+    CHA: 2
+    SPD: 60
+    INT: 2
+    martial: 4
+    pen: 0
+    elements: ba04000002000000d304000002000000e304000001000000
+    skill: "rsCooking 3\nrsFishing 3"
+    figure: 頭|首|体|背|手|指|腕|腰|
+    geneCap: 6
+    material: meat
+    corpse:
+    - _meat
+    - 20
+    loot: []
+    blood: 3
+    meleeStyle:
+    castStyle:
+    EQ: []
+    sex: 50
+    age: 0a000000c8000000
+    height: 160
+    breeder: 100
+    food:
+    - 100
+    fur:
+    detail_JP:
+    detail:
+  - _index: 32
+    id: rabbit
+    name_JP: ウサギ
+    name: rabbit
+    playable: 8
+    tag:
+    - animal
+    - mofu
+    - sleepBeside
+    life: 60
+    mana: 90
+    vigor: 100
+    DV: 10
+    PV: 0
+    PDR: 0
+    EDR: 0
+    EP: 10
+    STR: 5
+    END: 4
+    DEX: 6
+    PER: 11
+    LER: 5
+    WIL: 4
+    MAG: 4
+    CHA: 10
+    SPD: 150
+    INT: 3
+    martial: 1
+    pen: 0
+    elements: b904000001000000
+    skill: rsRiding 3
+    figure: 頭|首|体|背|腕|
+    geneCap: 7
+    material: meat
+    corpse:
+    - _meat
+    - 20
+    loot: []
+    blood: 2
+    meleeStyle:
+    castStyle:
+    EQ: []
+    sex: 53
+    age: 010000000a000000
+    height: 40
+    breeder: 720
+    food:
+    - 200
+    fur: fiber/cashmere
+    detail_JP:
+    detail:
+  - _index: 33
+    id: rabbitkin
+    name_JP: ラビアン
+    name: ravian
+    playable: 8
+    tag:
+    - human
+    - mofu
+    life: 80
+    mana: 90
+    vigor: 100
+    DV: 10
+    PV: 0
+    PDR: 0
+    EDR: 0
+    EP: 25
+    STR: 6
+    END: 6
+    DEX: 9
+    PER: 10
+    LER: 5
+    WIL: 4
+    MAG: 9
+    CHA: 13
+    SPD: 150
+    INT: 3
+    martial: 4
+    pen: 0
+    elements: b904000001000000d304000003000000
+    skill: rsRiding 3
+    figure: 頭|首|体|背|手|手|指|指|腕|腰|脚|足|
+    geneCap: 4
+    material: meat
+    corpse:
+    - _meat
+    - 20
+    loot: []
+    blood: 2
+    meleeStyle: Kick
+    castStyle:
+    EQ: []
+    sex: 53
+    age: 060000001e000000
+    height: 190
+    breeder: 440
+    food:
+    - 100
+    fur: fiber/cashmere
+    detail_JP:
+    detail:
+  - _index: 34
+    id: sheep
+    name_JP: 羊
+    name: sheep
+    playable: 8
+    tag:
+    - animal
+    - mofu
+    life: 130
+    mana: 80
+    vigor: 100
+    DV: 0
+    PV: 0
+    PDR: 0
+    EDR: 0
+    EP: 0
+    STR: 6
+    END: 6
+    DEX: 5
+    PER: 8
+    LER: 4
+    WIL: 5
+    MAG: 4
+    CHA: 7
+    SPD: 80
+    INT: 3
+    martial: 1
+    pen: 0
+    elements:
+    skill: "rsHealing 3\nrsAnatomy 3"
+    figure: 頭|首|体|背|腕|脚|足|
+    geneCap: 6
+    material: meat
+    corpse:
+    - _meat
+    - 20
+    loot: []
+    blood: 2
+    meleeStyle: Bite
+    castStyle:
+    EQ: []
+    sex: 53
+    age: 010000000a000000
+    height: 150
+    breeder: 1000
+    food:
+    - 250
+    fur: fiber/wool
+    detail_JP:
+    detail:
+  - _index: 35
+    id: frog
+    name_JP: 蛙
+    name: frog
+    playable: 8
+    tag:
+    - noRide
+    - fish
+    - sand
+    life: 80
+    mana: 80
+    vigor: 100
+    DV: 0
+    PV: 0
+    PDR: 0
+    EDR: 0
+    EP: 0
+    STR: 6
+    END: 6
+    DEX: 6
+    PER: 8
+    LER: 5
+    WIL: 5
+    MAG: 5
+    CHA: 6
+    SPD: 90
+    INT: 1
+    martial: 1
+    pen: 0
+    elements: e404000001000000c800000004000000
+    skill: "rsPerform 3\nrsInvest 2"
+    figure: 体|
+    geneCap: 8
+    material: meat
+    corpse:
+    - _meat
+    - 20
+    loot: []
+    blood: 2
+    meleeStyle: Kick
+    castStyle:
+    EQ: []
+    sex: 53
+    age: 010000000a000000
+    height: 10
+    breeder: 610
+    food:
+    - 100
+    fur:
+    detail_JP:
+    detail:
+  - _index: 36
+    id: centipede
+    name_JP: ムカデ
+    name: centipede
+    playable: 8
+    tag:
+    - noRide
+    - insect
+    life: 90
+    mana: 80
+    vigor: 100
+    DV: 0
+    PV: 0
+    PDR: 0
+    EDR: 0
+    EP: 0
+    STR: 6
+    END: 5
+    DEX: 5
+    PER: 6
+    LER: 3
+    WIL: 2
+    MAG: 2
+    CHA: 2
+    SPD: 90
+    INT: 1
+    martial: 1
+    pen: 0
+    elements: ca04000001000000f1020000ecffffff
+    skill: rsCritical 3
+    figure: 背|指|指|
+    geneCap: 7
+    material: meat
+    corpse:
+    - _meat
+    - 20
+    loot: []
+    blood: 2
+    meleeStyle: Touch
+    castStyle:
+    EQ: []
+    sex: 53
+    age: 010000000a000000
+    height: 10
+    breeder: 420
+    food:
+    - 100
+    fur:
+    detail_JP:
+    detail:
+  - _index: 37
+    id: mandrake
+    name_JP: マンドレイク
+    name: mandrake
+    playable: 8
+    tag:
+    - plant
+    life: 70
+    mana: 120
+    vigor: 100
+    DV: 0
+    PV: 0
+    PDR: 0
+    EDR: 40
+    EP: 0
+    STR: 5
+    END: 6
+    DEX: 5
+    PER: 10
+    LER: 8
+    WIL: 8
+    MAG: 10
+    CHA: 4
+    SPD: 90
+    INT: 4
+    martial: 2
+    pen: 0
+    elements:
+    skill: "rsMemorize 3\nrsLiteracy 2\nrsMagicCapacity 3"
+    figure: 頭|背|
+    geneCap: 8
+    material: meat
+    corpse:
+    - _meat
+    - 20
+    loot: []
+    blood: 2
+    meleeStyle: Spore
+    castStyle:
+    EQ: []
+    sex: 53
+    age: 01000000c8000000
+    height: 25
+    breeder: 80
+    food:
+    - 150
+    fur:
+    detail_JP:
+    detail:
+  - _index: 38
+    id: beetle
+    name_JP: 甲虫
+    name: beetle
+    playable: 8
+    tag:
+    - insect
+    life: 80
+    mana: 80
+    vigor: 100
+    DV: 0
+    PV: 0
+    PDR: 20
+    EDR: 0
+    EP: 0
+    STR: 5
+    END: 6
+    DEX: 5
+    PER: 7
+    LER: 4
+    WIL: 5
+    MAG: 4
+    CHA: 3
+    SPD: 110
+    INT: 1
+    martial: 3
+    pen: 0
+    elements:
+    skill: "rsDetection 3\nrsStealth 3"
+    figure: 首|
+    geneCap: 8
+    material: meat
+    corpse:
+    - _meat
+    - 20
+    loot: []
+    blood: 2
+    meleeStyle: Bite
+    castStyle:
+    EQ: []
+    sex: 53
+    age: 010000000a000000
+    height: 10
+    breeder: 750
+    food:
+    - 100
+    fur: fiber/silk
+    detail_JP:
+    detail:
+  - _index: 39
+    id: mushroom
+    name_JP: きのこ
+    name: mushroom
+    playable: 8
+    tag:
+    - plant
+    life: 70
+    mana: 80
+    vigor: 100
+    DV: 0
+    PV: 0
+    PDR: 0
+    EDR: 0
+    EP: 0
+    STR: 5
+    END: 7
+    DEX: 4
+    PER: 8
+    LER: 4
+    WIL: 8
+    MAG: 10
+    CHA: 4
+    SPD: 90
+    INT: 3
+    martial: 1
+    pen: 0
+    elements: ca04000001000000
+    skill: "rsTailor 3\nrsAlchemy 2"
+    figure: 頭|首|
+    geneCap: 9
+    material: meat
+    corpse:
+    - _meat
+    - 20
+    loot: []
+    blood: 2
+    meleeStyle: Spore
+    castStyle: castSpore
+    EQ: []
+    sex: 53
+    age: 0100000014000000
+    height: 20
+    breeder: 820
+    food:
+    - 200
+    fur:
+    detail_JP:
+    detail:
+  - _index: 40
+    id: bat
+    name_JP: コウモリ
+    name: bat
+    playable: 8
+    tag:
+    - animal
+    - filth
+    life: 40
+    mana: 80
+    vigor: 100
+    DV: 40
+    PV: 0
+    PDR: 0
+    EDR: 0
+    EP: 50
+    STR: 3
+    END: 5
+    DEX: 9
+    PER: 9
+    LER: 4
+    WIL: 3
+    MAG: 6
+    CHA: 2
+    SPD: 220
+    INT: 4
+    martial: 2
+    pen: 0
+    elements: 97000000050000009101000001000000
+    skill: ●
+    figure: 頭|
+    geneCap: 7
+    material: meat
+    corpse:
+    - _meat
+    - 20
+    loot: []
+    blood: 2
+    meleeStyle: Bite
+    castStyle:
+    EQ: []
+    sex: 53
+    age: 0100000014000000
+    height: 70
+    breeder: 330
+    food:
+    - 100
+    fur:
+    detail_JP:
+    detail:
+  - _index: 41
+    id: ent
+    name_JP: エント
+    name: ent
+    playable: 8
+    tag:
+    - plant
+    life: 180
+    mana: 10
+    vigor: 100
+    DV: 0
+    PV: 0
+    PDR: 0
+    EDR: 0
+    EP: 0
+    STR: 9
+    END: 12
+    DEX: 4
+    PER: 6
+    LER: 2
+    WIL: 3
+    MAG: 6
+    CHA: 2
+    SPD: 70
+    INT: 10
+    martial: 4
+    pen: 0
+    elements:
+    skill: "rsHealing 2\nrsCarpentry 4"
+    figure: 手|指|指|腕|脚|足|
+    geneCap: 6
+    material: oak
+    corpse:
+    - log
+    - 500
+    loot: []
+    blood: 2
+    meleeStyle:
+    castStyle:
+    EQ: []
+    sex: 53
+    age: 0a000000f4010000
+    height: 1500
+    breeder: 35
+    food:
+    - 100
+    fur: log/willow
+    detail_JP:
+    detail:
+  - _index: 42
+    id: hound
+    name_JP: 猟犬
+    name: hound
+    playable: 8
+    tag:
+    - animal
+    - ride
+    life: 90
+    mana: 50
+    vigor: 100
+    DV: 12
+    PV: 0
+    PDR: 0
+    EDR: 0
+    EP: 0
+    STR: 8
+    END: 9
+    DEX: 11
+    PER: 10
+    LER: 5
+    WIL: 4
+    MAG: 3
+    CHA: 3
+    SPD: 120
+    INT: 6
+    martial: 3
+    pen: 0
+    elements:
+    skill: "rsDetection 4\nrsPerform 2"
+    figure: 頭|首|体|背|脚|足|
+    geneCap: 5
+    material: meat
+    corpse:
+    - _meat
+    - 20
+    loot:
+    - tail_wolf/10
+    blood: 2
+    meleeStyle: Bite
+    castStyle:
+    EQ: []
+    sex: 53
+    age: 010000000f000000
+    height: 160
+    breeder: 540
+    food:
+    - 100
+    fur:
+    detail_JP:
+    detail:
+  - _index: 43
+    id: ghost
+    name_JP: 幽霊
+    name: ghost
+    playable: 8
+    tag:
+    - undead
+    - humanSpeak
+    life: 30
+    mana: 130
+    vigor: 20
+    DV: 16
+    PV: 0
+    PDR: 75
+    EDR: 75
+    EP: 30
+    STR: 4
+    END: 7
+    DEX: 6
+    PER: 14
+    LER: 7
+    WIL: 6
+    MAG: 11
+    CHA: 11
+    SPD: 90
+    INT: 10
+    martial: 2
+    pen: 0
+    elements: ba040000020000009101000001000000d304000002000000a001000001000000e3040000010000009605000001000000
+    skill: "rsMagicCapacity 4\nrsMagicDevice 2"
+    figure: 頭|首|体|背|手|手|指|指|
+    geneCap: 5
+    material: meat
+    corpse:
+    - _meat
+    - 20
+    loot: []
+    blood: 5
+    meleeStyle: Touch
+    castStyle:
+    EQ: []
+    sex: 53
+    age: 0a000000dc050000
+    height: 180
+    breeder: 30
+    food:
+    - 100
+    fur:
+    detail_JP:
+    detail:
+  - _index: 44
+    id: spirit
+    name_JP: 精霊
+    name: spirit
+    playable: 8
+    tag: []
+    life: 90
+    mana: 120
+    vigor: 100
+    DV: 5
+    PV: 0
+    PDR: 0
+    EDR: 30
+    EP: 0
+    STR: 5
+    END: 9
+    DEX: 5
+    PER: 7
+    LER: 8
+    WIL: 10
+    MAG: 13
+    CHA: 4
+    SPD: 100
+    INT: 11
+    martial: 2
+    pen: 0
+    elements: bc040000020000009101000001000000d304000003000000c00300000a000000
+    skill: "rsCasting 3\nrsMagicControl 2"
+    figure: 頭|首|体|背|手|手|指|指|
+    geneCap: 4
+    material: meat
+    corpse:
+    - _meat
+    - 20
+    loot: []
+    blood: 5
+    meleeStyle:
+    castStyle:
+    EQ: []
+    sex: 53
+    age: 0a000000dc050000
+    height: 100
+    breeder: 25
+    food:
+    - 100
+    fur:
+    detail_JP:
+    detail:
+  - _index: 45
+    id: eye
+    name_JP: 目
+    name: eye
+    playable: 8
+    tag:
+    - filth
+    life: 100
+    mana: 120
+    vigor: 100
+    DV: 0
+    PV: 0
+    PDR: 0
+    EDR: 30
+    EP: 0
+    STR: 3
+    END: 9
+    DEX: 4
+    PER: 6
+    LER: 4
+    WIL: 7
+    MAG: 10
+    CHA: 4
+    SPD: 40
+    INT: 2
+    martial: 3
+    pen: 0
+    elements: ca04000001000000be03000014000000ba0300000a000000f2020000f6ffffff
+    skill: "rsDetection 3\nrsAnatomy 3"
+    figure: 頭|
+    geneCap: 9
+    material: meat
+    corpse:
+    - _meat
+    - 20
+    loot: []
+    blood: 3
+    meleeStyle: Gaze
+    castStyle:
+    EQ: []
+    sex: 53
+    age: 010000000a000000
+    height: 40
+    breeder: 50
+    food:
+    - 100
+    fur:
+    detail_JP:
+    detail:
+  - _index: 46
+    id: wyvern
+    name_JP: ワイバーン
+    name: wyvern
+    playable: 8
+    tag:
+    - dragon
+    life: 180
+    mana: 80
+    vigor: 100
+    DV: 0
+    PV: 0
+    PDR: 0
+    EDR: 0
+    EP: 0
+    STR: 11
+    END: 13
+    DEX: 8
+    PER: 9
+    LER: 5
+    WIL: 7
+    MAG: 8
+    CHA: 4
+    SPD: 100
+    INT: 12
+    martial: 5
+    pen: 0
+    elements: 9101000001000000b603000014000000d204000002000000
+    skill: "rsLiteracy 3\nrsTravel 3"
+    figure: 首|体|指|指|
+    geneCap: 5
+    material: meat
+    corpse:
+    - _meat
+    - 20
+    loot: []
+    blood: 2
+    meleeStyle: Claw
+    castStyle:
+    EQ: []
+    sex: 53
+    age: 0a0000002c010000
+    height: 1600
+    breeder: 60
+    food:
+    - 150
+    fur: fiber/hide_dragon
+    detail_JP:
+    detail:
+  - _index: 47
+    id: wasp
+    name_JP: ワスプ
+    name: wasp
+    playable: 8
+    tag:
+    - insect
+    life: 55
+    mana: 80
+    vigor: 100
+    DV: 28
+    PV: 0
+    PDR: 0
+    EDR: 0
+    EP: 30
+    STR: 7
+    END: 6
+    DEX: 13
+    PER: 11
+    LER: 4
+    WIL: 6
+    MAG: 3
+    CHA: 2
+    SPD: 150
+    INT: 3
+    martial: 3
+    pen: 0
+    elements: 9101000001000000bb03000014000000
+    skill: rsEvadePlus 2
+    figure: 頭|
+    geneCap: 8
+    material: meat
+    corpse:
+    - _meat
+    - 20
+    loot: []
+    blood: 2
+    meleeStyle: Sting
+    castStyle:
+    EQ: []
+    sex: 53
+    age: 010000000a000000
+    height: 80
+    breeder: 580
+    food:
+    - 100
+    fur:
+    detail_JP:
+    detail:
+  - _index: 48
+    id: giant
+    name_JP: 巨人
+    name: giant
+    playable: 8
+    tag:
+    - human
+    life: 300
+    mana: 80
+    vigor: 100
+    DV: 0
+    PV: 0
+    PDR: 0
+    EDR: 0
+    EP: 0
+    STR: 13
+    END: 14
+    DEX: 9
+    PER: 4
+    LER: 8
+    WIL: 5
+    MAG: 6
+    CHA: 3
+    SPD: 90
+    INT: 5
+    martial: 7
+    pen: 0
+    elements: 6c00000007000000
+    skill: "rsAnatomy 3\nrsMagicDevice 2\nrsCarpentry 3"
+    figure: 体|背|手|手|腕|脚|足|
+    geneCap: 4
+    material: meat
+    corpse:
+    - _meat
+    - 20
+    loot: []
+    blood: 2
+    meleeStyle:
+    castStyle:
+    EQ:
+    - all
+    sex: 53
+    age: 0a0000002c010000
+    height: 1800
+    breeder: 50
+    food:
+    - 100
+    fur:
+    detail_JP:
+    detail:
+  - _index: 49
+    id: imp
+    name_JP: インプ
+    name: imp
+    playable: 8
+    tag:
+    - fairy
+    life: 65
+    mana: 110
+    vigor: 100
+    DV: 25
+    PV: 0
+    PDR: 0
+    EDR: 30
+    EP: 30
+    STR: 5
+    END: 6
+    DEX: 8
+    PER: 8
+    LER: 8
+    WIL: 4
+    MAG: 7
+    CHA: 3
+    SPD: 100
+    INT: 12
+    martial: 2
+    pen: 0
+    elements: bc04000001000000ca04000001000000
+    skill: "rsMemorize 3\nrsMagicControl 3"
+    figure: 首|体|手|手|指|指|指|
+    geneCap: 6
+    material: meat
+    corpse:
+    - _meat
+    - 20
+    loot: []
+    blood: 2
+    meleeStyle: Claw
+    castStyle:
+    EQ: []
+    sex: 53
+    age: 0a00000028000000
+    height: 80
+    breeder: 240
+    food:
+    - 100
+    fur:
+    detail_JP:
+    detail:
+  - _index: 50
+    id: hand
+    name_JP: 手
+    name: hand
+    playable: 8
+    tag: []
+    life: 100
+    mana: 100
+    vigor: 100
+    DV: 0
+    PV: 0
+    PDR: 0
+    EDR: 0
+    EP: 0
+    STR: 8
+    END: 9
+    DEX: 9
+    PER: 4
+    LER: 8
+    WIL: 6
+    MAG: 5
+    CHA: 2
+    SPD: 100
+    INT: 2
+    martial: 4
+    pen: 0
+    elements:
+    skill: rsCritical 4
+    figure: 手|手|指|指|腕|
+    geneCap: 6
+    material: meat
+    corpse:
+    - _meat
+    - 20
+    loot: []
+    blood: 2
+    meleeStyle: Punch
+    castStyle:
+    EQ:
+    - all
+    sex: 53
+    age: 0800000032000000
+    height: 70
+    breeder: 160
+    food:
+    - 100
+    fur:
+    detail_JP:
+    detail:
+  - _index: 51
+    id: snake
+    name_JP: 蛇
+    name: snake
+    playable: 8
+    tag:
+    - animal
+    - sand
+    life: 100
+    mana: 100
+    vigor: 100
+    DV: 0
+    PV: 0
+    PDR: 0
+    EDR: 0
+    EP: 0
+    STR: 6
+    END: 9
+    DEX: 8
+    PER: 10
+    LER: 4
+    WIL: 6
+    MAG: 6
+    CHA: 4
+    SPD: 100
+    INT: 2
+    martial: 2
+    pen: 0
+    elements: ca04000001000000bb03000014000000
+    skill: rsStealth 4
+    figure: 体|
+    geneCap: 8
+    material: meat
+    corpse:
+    - _meat
+    - 20
+    loot: []
+    blood: 2
+    meleeStyle: Bite
+    castStyle:
+    EQ: []
+    sex: 53
+    age: 010000000a000000
+    height: 50
+    breeder: 430
+    food:
+    - 100
+    fur:
+    detail_JP:
+    detail:
+  - _index: 52
+    id: drake
+    name_JP: ドレイク
+    name: drake
+    playable: 8
+    tag:
+    - ride
+    - dragon
+    life: 180
+    mana: 80
+    vigor: 100
+    DV: 0
+    PV: 12
+    PDR: 0
+    EDR: 0
+    EP: 0
+    STR: 11
+    END: 12
+    DEX: 11
+    PER: 8
+    LER: 6
+    WIL: 9
+    MAG: 8
+    CHA: 7
+    SPD: 100
+    INT: 14
+    martial: 5
+    pen: 0
+    elements: d204000003000000
+    skill: "rsTravel 3\nrsFishing 2"
+    figure: 首|体|指|指|
+    geneCap: 5
+    material: meat
+    corpse:
+    - _meat
+    - 20
+    loot: []
+    blood: 2
+    meleeStyle: Claw
+    castStyle:
+    EQ: []
+    sex: 53
+    age: 0a000000f4010000
+    height: 1400
+    breeder: 90
+    food:
+    - 150
+    fur: fiber/hide_dragon
+    detail_JP:
+    detail:
+  - _index: 53
+    id: bear
+    name_JP: 熊
+    name: bear
+    playable: 8
+    tag:
+    - animal
+    - ride
+    life: 160
+    mana: 80
+    vigor: 100
+    DV: 0
+    PV: 0
+    PDR: 0
+    EDR: 0
+    EP: 0
+    STR: 10
+    END: 10
+    DEX: 5
+    PER: 6
+    LER: 6
+    WIL: 6
+    MAG: 3
+    CHA: 5
+    SPD: 100
+    INT: 5
+    martial: 4
+    pen: 0
+    elements:
+    skill: "rsHealing 3\nrsPerform 2\nrsCritical 3"
+    figure: 手|手|指|指|腕|腰|脚|足|
+    geneCap: 5
+    material: meat
+    corpse:
+    - _meat
+    - 20
+    loot: []
+    blood: 2
+    meleeStyle: Claw
+    castStyle:
+    EQ: []
+    sex: 53
+    age: 0100000014000000
+    height: 280
+    breeder: 340
+    food:
+    - 100
+    fur: fiber/hide
+    detail_JP:
+    detail:
+  - _index: 54
+    id: armor
+    name_JP: 鎧
+    name: armor
+    playable: 8
+    tag:
+    - undead
+    life: 30
+    mana: 80
+    vigor: 100
+    DV: 0
+    PV: 40
+    PDR: 80
+    EDR: 0
+    EP: 0
+    STR: 8
+    END: 4
+    DEX: 7
+    PER: 5
+    LER: 6
+    WIL: 6
+    MAG: 7
+    CHA: 4
+    SPD: 50
+    INT: 6
+    martial: 3
+    pen: 0
+    elements: c104000001000000
+    skill: "rsOpenLock 3\nrsMagicDevice 2"
+    figure: 頭|首|体|背|手|手|腕|腰|
+    geneCap: 6
+    material: meat
+    corpse:
+    - _meat
+    - 20
+    loot: []
+    blood: 8
+    meleeStyle:
+    castStyle:
+    EQ:
+    - all
+    sex: 53
+    age: 0800000032000000
+    height: 550
+    breeder: 40
+    food:
+    - 100
+    fur:
+    detail_JP:
+    detail:
+  - _index: 55
+    id: medusa
+    name_JP: メデューサ
+    name: medusa
+    playable: 8
+    tag:
+    - humanSpeak
+    life: 100
+    mana: 110
+    vigor: 100
+    DV: 10
+    PV: 0
+    PDR: 0
+    EDR: 25
+    EP: 0
+    STR: 7
+    END: 6
+    DEX: 8
+    PER: 7
+    LER: 7
+    WIL: 9
+    MAG: 11
+    CHA: 5
+    SPD: 100
+    INT: 12
+    martial: 3
+    pen: 0
+    elements:
+    skill: "rsMagicCapacity 3\nrsMagicControl 3"
+    figure: 頭|頭|頭|体|手|手|指|指|腕|脚|足|
+    geneCap: 3
+    material: meat
+    corpse:
+    - _meat
+    - 20
+    loot: []
+    blood: 2
+    meleeStyle:
+    castStyle:
+    EQ:
+    - all
+    sex: 53
+    age: 0a000000c8000000
+    height: 160
+    breeder: 180
+    food:
+    - 100
+    fur:
+    detail_JP:
+    detail:
+  - _index: 56
+    id: cupid
+    name_JP: キューピット
+    name: cupid
+    playable: 8
+    tag: []
+    life: 80
+    mana: 130
+    vigor: 100
+    DV: 20
+    PV: 0
+    PDR: 0
+    EDR: 25
+    EP: 25
+    STR: 6
+    END: 7
+    DEX: 9
+    PER: 8
+    LER: 8
+    WIL: 7
+    MAG: 12
+    CHA: 8
+    SPD: 110
+    INT: 11
+    martial: 2
+    pen: 0
+    elements: 9101000001000000c003000014000000
+    skill: "rsLiteracy 4\nrsMagicControl 3"
+    figure: 首|体|手|手|指|指|腕|
+    geneCap: 5
+    material: meat
+    corpse:
+    - _meat
+    - 20
+    loot:
+    - helm_angel/5
+    blood: 2
+    meleeStyle:
+    castStyle:
+    EQ:
+    - all
+    sex: 53
+    age: 0a0000002c010000
+    height: 120
+    breeder: 360
+    food:
+    - 100
+    fur:
+    detail_JP:
+    detail:
+  - _index: 57
+    id: phantom
+    name_JP: ファントム
+    name: phantom
+    playable: 8
+    tag:
+    - undead
+    life: 70
+    mana: 90
+    vigor: 100
+    DV: 0
+    PV: 20
+    PDR: 15
+    EDR: 50
+    EP: 0
+    STR: 6
+    END: 6
+    DEX: 8
+    PER: 7
+    LER: 6
+    WIL: 6
+    MAG: 9
+    CHA: 4
+    SPD: 100
+    INT: 9
+    martial: 2
+    pen: 0
+    elements: ba04000002000000d3040000020000009605000001000000
+    skill: "rsStealth 3\nrsDisarmTrap 3"
+    figure: 首|体|手|手|指|指|腕|
+    geneCap: 5
+    material: meat
+    corpse:
+    - _meat
+    - 20
+    loot: []
+    blood: 8
+    meleeStyle:
+    castStyle:
+    EQ:
+    - all
+    sex: 53
+    age: 0a0000002c010000
+    height: 450
+    breeder: 35
+    food:
+    - 100
+    fur:
+    detail_JP:
+    detail:
+  - _index: 58
+    id: harpy
+    name_JP: ハーピー
+    name: harpy
+    playable: 8
+    tag: []
+    life: 90
+    mana: 100
+    vigor: 100
+    DV: 15
+    PV: 0
+    PDR: 0
+    EDR: 0
+    EP: 20
+    STR: 8
+    END: 6
+    DEX: 9
+    PER: 9
+    LER: 6
+    WIL: 8
+    MAG: 9
+    CHA: 4
+    SPD: 100
+    INT: 8
+    martial: 3
+    pen: 0
+    elements:
+    skill: "rsMagicCapacity 3\nrsMagicDevice 2"
+    figure: 首|手|手|指|指|腕|脚|足|脚|足|
+    geneCap: 4
+    material: meat
+    corpse:
+    - _meat
+    - 20
+    loot: []
+    blood: 2
+    meleeStyle: Kick
+    castStyle:
+    EQ: []
+    sex: 53
+    age: 0a00000050000000
+    height: 140
+    breeder: 420
+    food:
+    - 150
+    fur: fiber/griffon
+    detail_JP:
+    detail:
+  - _index: 59
+    id: dragon
+    name_JP: ドラゴン
+    name: dragon
+    playable: 8
+    tag:
+    - ride
+    - dragon
+    life: 260
+    mana: 100
+    vigor: 100
+    DV: 0
+    PV: 12
+    PDR: 10
+    EDR: 0
+    EP: 0
+    STR: 14
+    END: 15
+    DEX: 10
+    PER: 9
+    LER: 10
+    WIL: 9
+    MAG: 13
+    CHA: 9
+    SPD: 100
+    INT: 20
+    martial: 6
+    pen: 0
+    elements: d204000005000000d6040000010000009101000001000000c800000005000000
+    skill: "rsTravel 3\nrsJeweller 3"
+    figure: 首|体|指|指|
+    geneCap: 5
+    material: meat
+    corpse:
+    - _meat
+    - 20
+    loot: []
+    blood: 2
+    meleeStyle: Claw
+    castStyle:
+    EQ: []
+    sex: 53
+    age: 0a00000058020000
+    height: 2400
+    breeder: 20
+    food:
+    - 250
+    fur: fiber/hide_dragon
+    detail_JP:
+    detail:
+  - _index: 60
+    id: dinosaur
+    name_JP: 恐竜
+    name: dinosaur
+    playable: 8
+    tag:
+    - animal
+    - dragon
+    life: 140
+    mana: 40
+    vigor: 100
+    DV: 0
+    PV: 8
+    PDR: 0
+    EDR: 0
+    EP: 0
+    STR: 11
+    END: 10
+    DEX: 6
+    PER: 5
+    LER: 4
+    WIL: 5
+    MAG: 6
+    CHA: 5
+    SPD: 150
+    INT: 5
+    martial: 7
+    pen: 0
+    elements: d204000005000000
+    skill: "rsTravel 3\nrsEvadePlus 2"
+    figure: 首|体|指|指|
+    geneCap: 4
+    material: meat
+    corpse:
+    - _meat
+    - 20
+    loot: []
+    blood: 2
+    meleeStyle: Claw
+    castStyle:
+    EQ: []
+    sex: 53
+    age: 0a00000064000000
+    height: 2000
+    breeder: 30
+    food:
+    - 150
+    fur: fiber/hide
+    detail_JP:
+    detail:
+  - _index: 61
+    id: alien
+    name_JP: エイリアン
+    name: alien
+    playable: 8
+    tag: []
+    life: 110
+    mana: 20
+    vigor: 100
+    DV: 20
+    PV: 30
+    PDR: 30
+    EDR: 25
+    EP: 0
+    STR: 11
+    END: 9
+    DEX: 8
+    PER: 9
+    LER: 8
+    WIL: 8
+    MAG: 2
+    CHA: 3
+    SPD: 130
+    INT: 5
+    martial: 8
+    pen: 0
+    elements: c303000014000000f1020000d8ffffffc8000000030000009405000001000000
+    skill: "rsTravel 3\nrsEvadePlus 2"
+    figure: 頭|首|体|手|手|腕|脚|足|
+    geneCap: 4
+    material: meat
+    corpse:
+    - _meat
+    - 20
+    loot: []
+    blood: 2
+    meleeStyle: Claw
+    castStyle:
+    EQ: []
+    sex: 53
+    age: 0100000032000000
+    height: 400
+    breeder: 5
+    food:
+    - 100
+    fur: fiber/zylon
+    detail_JP:
+    detail:
+  - _index: 62
+    id: cerberus
+    name_JP: ケルベロス
+    name: cerberus
+    playable: 8
+    tag:
+    - animal
+    - dungeon
+    life: 180
+    mana: 70
+    vigor: 100
+    DV: 0
+    PV: 0
+    PDR: 10
+    EDR: 0
+    EP: 0
+    STR: 11
+    END: 9
+    DEX: 10
+    PER: 11
+    LER: 6
+    WIL: 8
+    MAG: 7
+    CHA: 4
+    SPD: 110
+    INT: 6
+    martial: 4
+    pen: 0
+    elements: ca04000001000000d204000003000000
+    skill: "rsDetection 3\nrsTailor 3"
+    figure: 頭|頭|頭|首|体|腕|脚|足|脚|足|
+    geneCap: 4
+    material: meat
+    corpse:
+    - _meat
+    - 20
+    loot:
+    - tail_dog/10
+    blood: 2
+    meleeStyle: Claw
+    castStyle:
+    EQ: []
+    sex: 53
+    age: 0a00000064000000
+    height: 1200
+    breeder: 70
+    food:
+    - 150
+    fur:
+    detail_JP:
+    detail:
+  - _index: 63
+    id: spider
+    name_JP: 蜘蛛
+    name: spider
+    playable: 8
+    tag:
+    - ride
+    - webfree
+    - insect
+    - filth
+    life: 40
+    mana: 70
+    vigor: 100
+    DV: 17
+    PV: 0
+    PDR: 0
+    EDR: 0
+    EP: 20
+    STR: 5
+    END: 5
+    DEX: 9
+    PER: 12
+    LER: 5
+    WIL: 6
+    MAG: 8
+    CHA: 4
+    SPD: 180
+    INT: 3
+    martial: 2
+    pen: 0
+    elements: bb03000014000000f1020000ecffffff
+    skill: "rsStealth 3\nrsAnatomy 5"
+    figure: 指|指|
+    geneCap: 7
+    material: meat
+    corpse:
+    - _meat
+    - 20
+    loot: []
+    blood: 6
+    meleeStyle: Bite
+    castStyle: castSpider
+    EQ: []
+    sex: 53
+    age: 0100000014000000
+    height: 60
+    breeder: 570
+    food:
+    - 100
+    fur: fiber/spidersilk
+    detail_JP:
+    detail:
+  - _index: 64
+    id: rock
+    name_JP: 岩
+    name: rock
+    playable: 8
+    tag: []
+    life: 80
+    mana: 50
+    vigor: 100
+    DV: 0
+    PV: 20
+    PDR: 25
+    EDR: 0
+    EP: 0
+    STR: 8
+    END: 22
+    DEX: 3
+    PER: 8
+    LER: 2
+    WIL: 3
+    MAG: 4
+    CHA: 10
+    SPD: 80
+    INT: 2
+    martial: 3
+    pen: 0
+    elements: c104000001000000
+    skill: "rsWeightLifting 3\nrsMining 3"
+    figure: 頭|
+    geneCap: 9
+    material: granite
+    corpse:
+    - rock
+    - 500
+    loot: []
+    blood: 8
+    meleeStyle:
+    castStyle:
+    EQ: []
+    sex: 53
+    age: 0a00000058020000
+    height: 500
+    breeder: 130
+    food:
+    - 100
+    fur:
+    detail_JP:
+    detail:
+  - _index: 65
+    id: crab
+    name_JP: 蟹
+    name: crab
+    playable: 8
+    tag:
+    - fish
+    - sand
+    life: 60
+    mana: 80
+    vigor: 100
+    DV: 0
+    PV: 15
+    PDR: 15
+    EDR: 0
+    EP: 0
+    STR: 6
+    END: 6
+    DEX: 7
+    PER: 7
+    LER: 3
+    WIL: 4
+    MAG: 4
+    CHA: 3
+    SPD: 80
+    INT: 1
+    martial: 2
+    pen: 0
+    elements: e404000003000000c800000004000000
+    skill: "rsDisarmTrap 2\nrsShield 3"
+    figure: 背|手|手|指|指|脚|足|
+    geneCap: 6
+    material: meat
+    corpse:
+    - _meat
+    - 20
+    loot: []
+    blood: 2
+    meleeStyle: Claw
+    castStyle:
+    EQ: []
+    sex: 53
+    age: 010000000a000000
+    height: 50
+    breeder: 420
+    food:
+    - 150
+    fur:
+    detail_JP:
+    detail:
+  - _index: 66
+    id: skeleton
+    name_JP: 骸骨
+    name: skeleton
+    playable: 8
+    tag:
+    - undead
+    life: 90
+    mana: 80
+    vigor: 100
+    DV: 0
+    PV: 0
+    PDR: 0
+    EDR: 0
+    EP: 0
+    STR: 8
+    END: 7
+    DEX: 8
+    PER: 6
+    LER: 4
+    WIL: 6
+    MAG: 9
+    CHA: 4
+    SPD: 90
+    INT: 6
+    martial: 3
+    pen: 0
+    elements: ba04000002000000d304000002000000
+    skill: "rsLongSword 3\nrsShield 2\nrsOpenlock 3"
+    figure: 頭|首|体|背|手|手|指|指|腕|腰|脚|足|
+    geneCap: 4
+    material: bone
+    corpse:
+    - bone
+    - 500
+    loot: []
+    blood: 14
+    meleeStyle:
+    castStyle:
+    EQ:
+    - all
+    sex: 53
+    age: 0a00000096000000
+    height: 160
+    breeder: 30
+    food:
+    - 100
+    fur: fiber/bone
+    detail_JP:
+    detail:
+  - _index: 67
+    id: piece
+    name_JP: 駒
+    name: piece
+    playable: 8
+    tag:
+    - humanSpeak
+    life: 90
+    mana: 80
+    vigor: 100
+    DV: 0
+    PV: 10
+    PDR: 15
+    EDR: 0
+    EP: 0
+    STR: 9
+    END: 7
+    DEX: 6
+    PER: 4
+    LER: 5
+    WIL: 9
+    MAG: 10
+    CHA: 4
+    SPD: 100
+    INT: 7
+    martial: 3
+    pen: 0
+    elements: d304000002000000
+    skill: "rsMagicCapacity 2\nrsLiteracy 3"
+    figure: 頭|首|体|背|手|手|指|指|腕|腰|
+    geneCap: 3
+    material: meat
+    corpse:
+    - _meat
+    - 20
+    loot: []
+    blood: 8
+    meleeStyle:
+    castStyle:
+    EQ:
+    - all
+    sex: 53
+    age: 0a00000064000000
+    height: 750
+    breeder: 25
+    food:
+    - 100
+    fur:
+    detail_JP:
+    detail:
+  - _index: 68
+    id: cat
+    name_JP: 猫
+    name: cat
+    playable: 8
+    tag:
+    - animal
+    - ride
+    - cat
+    - mofu
+    - sleepBeside
+    life: 100
+    mana: 120
+    vigor: 100
+    DV: 10
+    PV: 0
+    PDR: 0
+    EDR: 0
+    EP: 25
+    STR: 6
+    END: 7
+    DEX: 7
+    PER: 7
+    LER: 4
+    WIL: 4
+    MAG: 7
+    CHA: 12
+    SPD: 160
+    INT: 8
+    martial: 3
+    pen: 0
+    elements: b904000001000000bd020000ffffffffd101000014000000
+    skill: "rsPerform 2\nrsEvadePlus 3\nrsEvade 2"
+    figure: 頭|首|体|背|手|脚|足|脚|足|
+    geneCap: 6
+    material: meat
+    corpse:
+    - _meat
+    - 20
+    loot:
+    - tail_cat/10
+    blood: 2
+    meleeStyle: Claw
+    castStyle: castGaze
+    EQ: []
+    sex: 53
+    age: 010000000f000000
+    height: 60
+    breeder: 640
+    food:
+    - 50
+    fur:
+    detail_JP:
+    detail:
+  - _index: 69
+    id: dog
+    name_JP: 犬
+    name: dog
+    playable: 8
+    tag:
+    - animal
+    - ride
+    - mofu
+    - sleepBeside
+    life: 100
+    mana: 80
+    vigor: 100
+    DV: 0
+    PV: 0
+    PDR: 0
+    EDR: 0
+    EP: 0
+    STR: 7
+    END: 8
+    DEX: 7
+    PER: 7
+    LER: 8
+    WIL: 7
+    MAG: 7
+    CHA: 7
+    SPD: 120
+    INT: 7
+    martial: 3
+    pen: 0
+    elements: b904000001000000c800000002000000
+    skill: "rsWeightLifting 3\nrsPerform 2\nrsDetection 3"
+    figure: 頭|首|体|背|手|脚|足|脚|足|
+    geneCap: 5
+    material: meat
+    corpse:
+    - _meat
+    - 20
+    loot:
+    - tail_dog/10
+    blood: 2
+    meleeStyle: Bite
+    castStyle:
+    EQ: []
+    sex: 53
+    age: 010000000f000000
+    height: 80
+    breeder: 660
+    food:
+    - 50
+    fur:
+    detail_JP:
+    detail:
+  - _index: 70
+    id: roran
+    name_JP: ローラン
+    name: roran
+    playable: 8
+    tag:
+    - human
+    - ride
+    life: 100
+    mana: 80
+    vigor: 100
+    DV: 10
+    PV: 0
+    PDR: 0
+    EDR: 0
+    EP: 0
+    STR: 4
+    END: 6
+    DEX: 5
+    PER: 7
+    LER: 7
+    WIL: 6
+    MAG: 7
+    CHA: 10
+    SPD: 110
+    INT: 10
+    martial: 3
+    pen: 0
+    elements: d5040000010000002c010000040000002d010000030000008400000003000000
+    skill: "rsMeditation 3\nrsLiteracy 4\nrsInvest 2"
+    figure: 頭|首|体|背|手|手|指|指|腕|腰|脚|足|
+    geneCap: 5
+    material: meat
+    corpse:
+    - _meat
+    - 20
+    loot: []
+    blood: 2
+    meleeStyle:
+    castStyle:
+    EQ:
+    - all
+    sex: 0
+    age: 0600000020000000
+    height: 150
+    breeder: 120
+    food:
+    - 100
+    fur:
+    detail_JP:
+    detail:
+  - _index: 71
+    id: mermaid
+    name_JP: 人魚
+    name: mermaid
+    playable: 8
+    tag:
+    - human
+    - ride
+    - fish
+    - water
+    life: 90
+    mana: 120
+    vigor: 100
+    DV: 10
+    PV: 5
+    PDR: 0
+    EDR: 0
+    EP: 0
+    STR: 4
+    END: 5
+    DEX: 7
+    PER: 8
+    LER: 6
+    WIL: 6
+    MAG: 10
+    CHA: 13
+    SPD: 90
+    INT: 10
+    martial: 4
+    pen: 0
+    elements: e404000002000000d5040000010000002c010000040000002d010000030000008400000003000000c800000006000000
+    skill: "rsMeditation 3\nrsLiteracy 4\nrsInvest 2"
+    figure: 頭|首|体|背|手|手|指|指|腕|
+    geneCap: 6
+    material: meat
+    corpse:
+    - _meat
+    - 20
+    loot: []
+    blood: 2
+    meleeStyle:
+    castStyle:
+    EQ:
+    - all
+    sex: 0
+    age: 0600000020000000
+    height: 150
+    breeder: 160
+    food:
+    - 100
+    fur: fiber/scale
+    detail_JP:
+    detail:
+  - _index: 72
+    id: rat
+    name_JP: ねずみ
+    name: rat
+    playable: 8
+    tag:
+    - animal
+    - noRide
+    life: 60
+    mana: 80
+    vigor: 100
+    DV: 0
+    PV: 0
+    PDR: 0
+    EDR: 0
+    EP: 0
+    STR: 5
+    END: 4
+    DEX: 8
+    PER: 10
+    LER: 3
+    WIL: 3
+    MAG: 2
+    CHA: 3
+    SPD: 120
+    INT: 2
+    martial: 1
+    pen: 0
+    elements:
+    skill: "rsStealth 3\nrsAnatomy 2"
+    figure: 背|腕|腰|脚|足|
+    geneCap: 7
+    material: meat
+    corpse:
+    - _meat
+    - 20
+    loot: []
+    blood: 2
+    meleeStyle: Bite
+    castStyle:
+    EQ: []
+    sex: 53
+    age: 010000000a000000
+    height: 30
+    breeder: 1160
+    food:
+    - 50
+    fur:
+    detail_JP:
+    detail:
+  - _index: 73
+    id: shell
+    name_JP: やどかり
+    name: shell
+    playable: 8
+    tag:
+    - fish
+    - sand
+    life: 45
+    mana: 80
+    vigor: 100
+    DV: 0
+    PV: 25
+    PDR: 25
+    EDR: 0
+    EP: 0
+    STR: 7
+    END: 7
+    DEX: 5
+    PER: 4
+    LER: 4
+    WIL: 5
+    MAG: 3
+    CHA: 4
+    SPD: 35
+    INT: 1
+    martial: 1
+    pen: 0
+    elements: c800000003000000
+    skill: "rsMeditation 3\nrsSenseQuality 3"
+    figure: 足|
+    geneCap: 8
+    material: meat
+    corpse:
+    - _meat
+    - 20
+    loot: []
+    blood: 2
+    meleeStyle: Claw
+    castStyle:
+    EQ: []
+    sex: 53
+    age: 010000000a000000
+    height: 120
+    breeder: 380
+    food:
+    - 150
+    fur:
+    detail_JP:
+    detail:
+  - _index: 74
+    id: machine
+    name_JP: 機械
+    name: machine
+    playable: 8
+    tag:
+    - machine
+    - ride
+    life: 100
+    mana: 65
+    vigor: 100
+    DV: 0
+    PV: 5
+    PDR: 20
+    EDR: 0
+    EP: 0
+    STR: 7
+    END: 10
+    DEX: 7
+    PER: 9
+    LER: 5
+    WIL: 12
+    MAG: 5
+    CHA: 6
+    SPD: 110
+    INT: 9
+    martial: 4
+    pen: 0
+    elements: c104000001000000f3020000ecffffffd20000000400000069000000030000007a00000003000000
+    skill: "rsMeditation 3\nrsOpenLock 3\nrsDisarmTrap 3"
+    figure: 頭|首|体|背|手|手|指|指|腕|腰|脚|足|
+    geneCap: 3
+    material: iron
+    corpse:
+    - ore
+    - 300
+    loot: []
+    blood: 10
+    meleeStyle:
+    castStyle: castMachine
+    EQ:
+    - all
+    sex: 53
+    age: 01000000dc050000
+    height: 170
+    breeder: 15
+    food:
+    - 100
+    fur:
+    detail_JP:
+    detail:
+  - _index: 75
+    id: wisp
+    name_JP: ウィスプ
+    name: wisp
+    playable: 8
+    tag:
+    - fairy
+    life: 60
+    mana: 150
+    vigor: 100
+    DV: 10
+    PV: 0
+    PDR: 50
+    EDR: 50
+    EP: 0
+    STR: 5
+    END: 10
+    DEX: 10
+    PER: 20
+    LER: 10
+    WIL: 15
+    MAG: 15
+    CHA: 4
+    SPD: 50
+    INT: 7
+    martial: 1
+    pen: 0
+    elements: bc040000030000009101000001000000d304000003000000a001000001000000c00300000f000000
+    skill: "rsMagicControl 3\nrsMagicCapacity 5"
+    figure: 頭|
+    geneCap: 8
+    material: meat
+    corpse:
+    - _meat
+    - 20
+    loot: []
+    blood: 5
+    meleeStyle: Gaze
+    castStyle:
+    EQ: []
+    sex: 53
+    age: 01000000c8000000
+    height: 40
+    breeder: 25
+    food:
+    - 100
+    fur:
+    detail_JP:
+    detail:
+  - _index: 76
+    id: chicken
+    name_JP: 鶏
+    name: chicken
+    playable: 8
+    tag:
+    - animal
+    - ride
+    life: 80
+    mana: 80
+    vigor: 100
+    DV: 5
+    PV: 0
+    PDR: 0
+    EDR: 0
+    EP: 0
+    STR: 8
+    END: 6
+    DEX: 7
+    PER: 7
+    LER: 4
+    WIL: 4
+    MAG: 5
+    CHA: 7
+    SPD: 100
+    INT: 3
+    martial: 1
+    pen: 0
+    elements: c800000003000000
+    skill: "rsAnatomy 3\nrsMeditation 3"
+    figure: 頭|
+    geneCap: 9
+    material: meat
+    corpse:
+    - _meat
+    - 20
+    loot: []
+    blood: 2
+    meleeStyle: Bite
+    castStyle:
+    EQ: []
+    sex: 53
+    age: 010000000a000000
+    height: 40
+    breeder: 1320
+    food:
+    - 220
+    fur:
+    detail_JP:
+    detail:
+  - _index: 77
+    id: stalker
+    name_JP: ストーカー
+    name: stalker
+    playable: 8
+    tag:
+    - undead
+    life: 90
+    mana: 140
+    vigor: 100
+    DV: 13
+    PV: 0
+    PDR: 0
+    EDR: 0
+    EP: 0
+    STR: 9
+    END: 8
+    DEX: 5
+    PER: 11
+    LER: 7
+    WIL: 6
+    MAG: 9
+    CHA: 3
+    SPD: 150
+    INT: 8
+    martial: 3
+    pen: 0
+    elements: ba040000010000009f01000001000000a001000001000000
+    skill: "rsCritical 3\nrsStealth 4"
+    figure: 首|手|手|指|指|腕|
+    geneCap: 6
+    material: meat
+    corpse:
+    - _meat
+    - 20
+    loot: []
+    blood: 3
+    meleeStyle: Claw
+    castStyle:
+    EQ: []
+    sex: 53
+    age: 0800000032000000
+    height: 180
+    breeder: 25
+    food:
+    - 100
+    fur:
+    detail_JP:
+    detail:
+  - _index: 78
+    id: yeek
+    name_JP: イーク
+    name: yeek
+    playable: 8
+    tag:
+    - humanSpeak
+    life: 70
+    mana: 90
+    vigor: 100
+    DV: 5
+    PV: 0
+    PDR: 0
+    EDR: 0
+    EP: 0
+    STR: 3
+    END: 7
+    DEX: 6
+    PER: 7
+    LER: 6
+    WIL: 4
+    MAG: 6
+    CHA: 6
+    SPD: 130
+    INT: 8
+    martial: 2
+    pen: 0
+    elements:
+    skill: "rsMeditation 3\nrsTrade 4"
+    figure: 頭|首|体|背|手|手|指|指|腕|腰|脚|足|
+    geneCap: 5
+    material: meat
+    corpse:
+    - _meat
+    - 20
+    loot: []
+    blood: 2
+    meleeStyle:
+    castStyle:
+    EQ:
+    - all
+    sex: 50
+    age: 0800000032000000
+    height: 90
+    breeder: 510
+    food:
+    - 100
+    fur:
+    detail_JP:
+    detail:
+  - _index: 79
+    id: yith
+    name_JP: イス
+    name: yith
+    playable: 8
+    tag:
+    - horror
+    life: 180
+    mana: 220
+    vigor: 100
+    DV: 0
+    PV: 0
+    PDR: 0
+    EDR: 0
+    EP: 0
+    STR: 11
+    END: 13
+    DEX: 9
+    PER: 13
+    LER: 6
+    WIL: 8
+    MAG: 9
+    CHA: 11
+    SPD: 120
+    INT: 14
+    martial: 5
+    pen: 0
+    elements: d104000002000000a001000001000000c800000003000000
+    skill: "rsMagicControl 4\nrsMeditation 3\nrsPrayer 4"
+    figure: 手|手|手|手|指|指|指|指|
+    geneCap: 5
+    material: meat
+    corpse:
+    - _meat
+    - 20
+    loot: []
+    blood: 3
+    meleeStyle: Touch
+    castStyle: castTentacle
+    EQ: []
+    sex: 53
+    age: 0a00000088130000
+    height: 950
+    breeder: 25
+    food:
+    - 100
+    fur:
+    detail_JP:
+    detail:
+  - _index: 80
+    id: octopus
+    name_JP: タコ
+    name: octopus
+    playable: 8
+    tag:
+    - water
+    - fish
+    - ride
+    life: 150
+    mana: 70
+    vigor: 100
+    DV: 0
+    PV: 0
+    PDR: 0
+    EDR: 0
+    EP: 0
+    STR: 12
+    END: 11
+    DEX: 11
+    PER: 9
+    LER: 9
+    WIL: 4
+    MAG: 6
+    CHA: 4
+    SPD: 50
+    INT: 14
+    martial: 4
+    pen: 0
+    elements: e4040000030000002c010000140000002d0100000c000000cf00000009000000c800000005000000
+    skill: "rsMagicControl 4\nrsMeditation 3\nrsPrayer 4"
+    figure: 頭|手|手|手|手|手|手|手|手|
+    geneCap: 4
+    material: meat
+    corpse:
+    - _meat
+    - 20
+    loot: []
+    blood: 2
+    meleeStyle: Touch
+    castStyle: castTentacle
+    EQ: []
+    sex: 53
+    age: 0a00000050000000
+    height: 400
+    breeder: 880
+    food:
+    - 100
+    fur:
+    detail_JP:
+    detail:
+  - _index: 81
+    id: horse
+    name_JP: 馬
+    name: horse
+    playable: 8
+    tag:
+    - animal
+    - ride
+    life: 120
+    mana: 50
+    vigor: 100
+    DV: 10
+    PV: 0
+    PDR: 0
+    EDR: 0
+    EP: 0
+    STR: 8
+    END: 9
+    DEX: 4
+    PER: 5
+    LER: 4
+    WIL: 4
+    MAG: 3
+    CHA: 6
+    SPD: 180
+    INT: 4
+    martial: 2
+    pen: 0
+    elements:
+    skill: rsHealing 4
+    figure: 頭|体|脚|足|脚|足|
+    geneCap: 5
+    material: meat
+    corpse:
+    - _meat
+    - 20
+    loot: []
+    blood: 2
+    meleeStyle: Bite
+    castStyle:
+    EQ: []
+    sex: 53
+    age: 0100000014000000
+    height: 250
+    breeder: 680
+    food:
+    - 150
+    fur: fiber/wool
+    detail_JP:
+    detail:
+  - _index: 82
+    id: quickling
+    name_JP: クイックリング
+    name: quickling
+    playable: 8
+    tag:
+    - noRide
+    - humanSpeak
+    life: 10
+    mana: 40
+    vigor: 100
+    DV: 55
+    PV: 0
+    PDR: 0
+    EDR: 0
+    EP: 50
+    STR: 2
+    END: 4
+    DEX: 16
+    PER: 13
+    LER: 5
+    WIL: 6
+    MAG: 10
+    CHA: 7
+    SPD: 440
+    INT: 7
+    martial: 1
+    pen: 0
+    elements:
+    skill: "rsStealth 3\nrsEvade 7\nrsEvadePlus 6"
+    figure: 頭|体|背|手|手|指|指|腕|脚|足|
+    geneCap: 2
+    material: meat
+    corpse:
+    - _meat
+    - 20
+    loot: []
+    blood: 2
+    meleeStyle:
+    castStyle:
+    EQ:
+    - all
+    sex: 53
+    age: 0800000032000000
+    height: 25
+    breeder: 1
+    food:
+    - 100
+    fur:
+    detail_JP:
+    detail:
+  - _index: 83
+    id: metal
+    name_JP: メタル
+    name: metal
+    playable: 8
+    tag:
+    - noRide
+    life: 1
+    mana: 100
+    vigor: 100
+    DV: 20
+    PV: 25
+    PDR: 0
+    EDR: 0
+    EP: 0
+    STR: 3
+    END: 1
+    DEX: 3
+    PER: 32
+    LER: 2
+    WIL: 4
+    MAG: 4
+    CHA: 16
+    SPD: 300
+    INT: 6
+    martial: 1
+    pen: 0
+    elements: c2040000e7030000
+    skill: ●
+    figure: 頭|体|背|
+    geneCap: 6
+    material: platinum
+    corpse:
+    - ore
+    - 300
+    loot: []
+    blood: 10
+    meleeStyle: Bite
+    castStyle:
+    EQ: []
+    sex: 53
+    age: 0800000032000000
+    height: 12
+    breeder: 1
+    food:
+    - 100
+    fur:
+    detail_JP:
+    detail:
+  - _index: 84
+    id: bike
+    name_JP: バイク
+    name: bike
+    playable: 8
+    tag:
+    - machine
+    - ride
+    life: 50
+    mana: 20
+    vigor: 100
+    DV: 0
+    PV: 0
+    PDR: 30
+    EDR: 30
+    EP: 40
+    STR: 9
+    END: 6
+    DEX: 13
+    PER: 3
+    LER: 4
+    WIL: 2
+    MAG: 3
+    CHA: 12
+    SPD: 200
+    INT: 2
+    martial: 2
+    pen: 0
+    elements: c104000001000000f3020000ecffffffd20000000400000069000000030000007a00000003000000cf00000005000000
+    skill: "rsEvade 11\nrsOpenLock 3\nrsDisarmTrap 3"
+    figure: 頭|体|背|手|手|脚|足|脚|足|
+    geneCap: 5
+    material: iron
+    corpse:
+    - ore
+    - 300
+    loot: []
+    blood: 10
+    meleeStyle:
+    castStyle: castMachine
+    EQ: []
+    sex: 53
+    age: 0800000032000000
+    height: 240
+    breeder: 15
+    food:
+    - 100
+    fur:
+    detail_JP:
+    detail:
+  - _index: 85
+    id: fish
+    name_JP: 魚
+    name: fish
+    playable: 8
+    tag:
+    - water
+    - fish
+    - ride
+    life: 80
+    mana: 60
+    vigor: 100
+    DV: 0
+    PV: 0
+    PDR: 0
+    EDR: 0
+    EP: 30
+    STR: 4
+    END: 6
+    DEX: 15
+    PER: 12
+    LER: 3
+    WIL: 3
+    MAG: 6
+    CHA: 6
+    SPD: 90
+    INT: 3
+    martial: 2
+    pen: 0
+    elements: e404000003000000c80000000c000000
+    skill: "rsEvade 11\nrsOpenLock 3\nrsDisarmTrap 3"
+    figure: 頭|体|背|手|手|腰|脚|足|脚|足|
+    geneCap: 5
+    material: meat
+    corpse:
+    - _meat
+    - 20
+    loot: []
+    blood: 2
+    meleeStyle: Bite
+    castStyle:
+    EQ: []
+    sex: 53
+    age: 0800000032000000
+    height: 350
+    breeder: 500
+    food:
+    - 100
+    fur: fiber/scale
+    detail_JP:
+    detail:
+  - _index: 86
+    id: animal
+    name_JP: 豚
+    name: pig
+    playable: 8
+    tag:
+    - animal
+    - ride
+    life: 100
+    mana: 80
+    vigor: 100
+    DV: 0
+    PV: 0
+    PDR: 0
+    EDR: 0
+    EP: 0
+    STR: 9
+    END: 8
+    DEX: 7
+    PER: 7
+    LER: 8
+    WIL: 7
+    MAG: 7
+    CHA: 7
+    SPD: 100
+    INT: 7
+    martial: 3
+    pen: 0
+    elements: d204000003000000
+    skill: "rsWeightLifting 3\nrsPerform 2\nrsDetection 3"
+    figure: 頭|首|体|背|手|脚|足|脚|足|
+    geneCap: 6
+    material: meat
+    corpse:
+    - _meat
+    - 20
+    loot: []
+    blood: 2
+    meleeStyle: Bite
+    castStyle:
+    EQ: []
+    sex: 53
+    age: 010000000f000000
+    height: 80
+    breeder: 920
+    food:
+    - 150
+    fur: fiber/wool
+    detail_JP:
+    detail:
+  - _index: 87
+    id: catgod
+    name_JP: 猫の神
+    name: catgod
+    playable: 9
+    tag:
+    - noRide
+    - god
+    - humanSpeak
+    life: 140
+    mana: 80
+    vigor: 100
+    DV: 25
+    PV: 0
+    PDR: 0
+    EDR: 0
+    EP: 0
+    STR: 12
+    END: 13
+    DEX: 21
+    PER: 28
+    LER: 8
+    WIL: 13
+    MAG: 12
+    CHA: 25
+    SPD: 800
+    INT: 100
+    martial: 6
+    pen: 0
+    elements: b904000001000000bd020000ffffffffa001000001000000d101000032000000
+    skill: "rsEvade 3\nrsEvadePlus 3\nrsCritical 2"
+    figure: 頭|首|体|手|指|腕|脚|足|
+    geneCap: 3
+    material: meat
+    corpse:
+    - _meat
+    - 20
+    loot: []
+    blood: 2
+    meleeStyle: Claw
+    castStyle:
+    EQ:
+    - all
+    sex: 0
+    age: 10270000a0860100
+    height: 120
+    breeder: 5
+    food:
+    - 100
+    fur:
+    detail_JP:
+    detail:
+  - _index: 88
+    id: machinegod
+    name_JP: 機械の神
+    name: machinegod
+    playable: 9
+    tag:
+    - machine
+    - god
+    - humanSpeak
+    life: 200
+    mana: 80
+    vigor: 100
+    DV: 0
+    PV: 15
+    PDR: 0
+    EDR: 0
+    EP: 0
+    STR: 15
+    END: 14
+    DEX: 11
+    PER: 24
+    LER: 12
+    WIL: 15
+    MAG: 8
+    CHA: 10
+    SPD: 100
+    INT: 100
+    martial: 8
+    pen: 0
+    elements: c104000001000000a001000001000000c800000005000000
+    skill: rsGun 30
+    figure: 頭|体|背|手|手|腕|腰|脚|足|
+    geneCap: 3
+    material: steel
+    corpse:
+    - ore
+    - 1000
+    loot: []
+    blood: 10
+    meleeStyle:
+    castStyle:
+    EQ:
+    - all
+    sex: 53
+    age: 10270000a0860100
+    height: 3000
+    breeder: 5
+    food:
+    - 100
+    fur:
+    detail_JP:
+    detail:
+  - _index: 89
+    id: undeadgod
+    name_JP: 死霊の神
+    name: undeadgod
+    playable: 9
+    tag:
+    - undead
+    - god
+    - humanSpeak
+    life: 80
+    mana: 500
+    vigor: 100
+    DV: 0
+    PV: 0
+    PDR: 0
+    EDR: 0
+    EP: 0
+    STR: 10
+    END: 13
+    DEX: 14
+    PER: 12
+    LER: 16
+    WIL: 18
+    MAG: 28
+    CHA: 7
+    SPD: 180
+    INT: 100
+    martial: 4
+    pen: 0
+    elements: ba04000001000000d304000003000000a001000001000000d6040000010000008d05000003000000e304000001000000
+    skill: "rsMagicControl 3\nrsMagicCapacity 5"
+    figure: 首|体|背|手|手|指|指|
+    geneCap: 3
+    material: meat
+    corpse:
+    - _meat
+    - 20
+    loot: []
+    blood: 3
+    meleeStyle:
+    castStyle:
+    EQ:
+    - all
+    sex: 53
+    age: 10270000a0860100
+    height: 1500
+    breeder: 5
+    food:
+    - 100
+    fur:
+    detail_JP:
+    detail:
+  - _index: 90
+    id: catsister
+    name_JP: 妹猫
+    name: catsister
+    playable: 8
+    tag:
+    - noRide
+    - human
+    - mofu
+    life: 25
+    mana: 100
+    vigor: 100
+    DV: 0
+    PV: 0
+    PDR: 0
+    EDR: 30
+    EP: 60
+    STR: 7
+    END: 5
+    DEX: 13
+    PER: 15
+    LER: 8
+    WIL: 10
+    MAG: 13
+    CHA: 22
+    SPD: 280
+    INT: 10
+    martial: 5
+    pen: 0
+    elements: b904000001000000bd020000ffffffffd504000001000000d10100001e000000
+    skill: "rsTwoHand 6\nrsTactics 4"
+    figure: 頭|首|体|背|手|手|指|指|腕|腰|脚|足|
+    geneCap: 6
+    material: meat
+    corpse:
+    - _meat
+    - 20
+    loot:
+    - tail_cat/10
+    blood: 2
+    meleeStyle: Claw
+    castStyle:
+    EQ:
+    - all
+    sex: 0
+    age: 0800000032000000
+    height: 140
+    breeder: 5
+    food:
+    - 50
+    fur:
+    detail_JP:
+    detail:
+  - _index: 91
+    id: demon
+    name_JP: 悪魔
+    name: demon
+    playable: 8
+    tag:
+    - horror
+    - humanSpeak
+    life: 110
+    mana: 190
+    vigor: 100
+    DV: 0
+    PV: 0
+    PDR: 20
+    EDR: 40
+    EP: 0
+    STR: 13
+    END: 10
+    DEX: 8
+    PER: 9
+    LER: 17
+    WIL: 7
+    MAG: 15
+    CHA: 11
+    SPD: 150
+    INT: 20
+    martial: 5
+    pen: 0
+    elements: d704000002000000d6040000010000002f0100000300000030010000050000002d01000004000000
+    skill:
+    figure: 頭|首|体|背|手|手|指|指|腕|腰|脚|足|
+    geneCap: 2
+    material: meat
+    corpse:
+    - _meat
+    - 20
+    loot: []
+    blood: 2
+    meleeStyle:
+    castStyle:
+    EQ:
+    - all
+    sex: 52
+    age: 320000002c010000
+    height: 165
+    breeder: 20
+    food:
+    - 100
+    fur:
+    detail_JP:
+    detail:
+  - _index: 92
+    id: servant
+    name_JP: 使徒
+    name: apostle
+    playable: 8
+    tag:
+    - human
+    - ride
+    - god
+    life: 100
+    mana: 150
+    vigor: 100
+    DV: 0
+    PV: 0
+    PDR: 0
+    EDR: 20
+    EP: 0
+    STR: 7
+    END: 7
+    DEX: 7
+    PER: 7
+    LER: 7
+    WIL: 7
+    MAG: 7
+    CHA: 7
+    SPD: 100
+    INT: 20
+    martial: 3
+    pen: 0
+    elements: cb04000001000000840000000400000030010000040000002c010000020000002d01000003000000
+    skill: "rsTactics 3\nrsCasting 4\nrsTrade 3\nrsThrow 3\nrsTwoWield 4\nrsGun 4\nrsTwoHand 3"
+    figure: 頭|首|体|背|手|手|指|指|腕|腰|脚|足|
+    geneCap: 3
+    material: meat
+    corpse:
+    - _meat
+    - 20
+    loot: []
+    blood: 2
+    meleeStyle:
+    castStyle:
+    EQ:
+    - all
+    sex: 52
+    age: 320000002c010000
+    height: 165
+    breeder: 5
+    food:
+    - 100
+    fur:
+    detail_JP:
+    detail:
+  - _index: 93
+    id: god
+    name_JP: 神
+    name: god
+    playable: 8
+    tag:
+    - noRide
+    - humanSpeak
+    - god
+    life: 200
+    mana: 200
+    vigor: 100
+    DV: 30
+    PV: 20
+    PDR: 0
+    EDR: 0
+    EP: 0
+    STR: 17
+    END: 13
+    DEX: 19
+    PER: 17
+    LER: 16
+    WIL: 25
+    MAG: 24
+    CHA: 21
+    SPD: 200
+    INT: 100
+    martial: 8
+    pen: 0
+    elements: f602000028000000a001000001000000d604000001000000c203000064000000c00300000a000000
+    skill: "rsEvade 3\nrsEvadePlus 3\nrsCritical 2\nrsGun 8\nrsBow 7\nrsTwoWield 7\nrsTwohand 5\nrsTactics 7"
+    figure: 手|手|
+    geneCap: 999
+    material: meat
+    corpse:
+    - _meat
+    - 20
+    loot: []
+    blood: 2
+    meleeStyle:
+    castStyle:
+    EQ:
+    - all
+    sex: 0
+    age: 10270000a0860100
+    height: 180
+    breeder: 1
+    food:
+    - 100
+    fur:
+    detail_JP:
+    detail:
+  - _index: 94
+    id: god_mani
+    name_JP: 神
+    name: god
+    playable: 9
+    tag:
+    - noRide
+    - humanSpeak
+    - god
+    - machine
+    life: 999
+    mana: 999
+    vigor: 100
+    DV: 0
+    PV: 0
+    PDR: 0
+    EDR: 0
+    EP: 0
+    STR: 80
+    END: 70
+    DEX: 90
+    PER: 90
+    LER: 99
+    WIL: 99
+    MAG: 50
+    CHA: 80
+    SPD: 200
+    INT: 100
+    martial: 10
+    pen: 0
+    elements: f602000028000000a001000001000000d604000001000000c203000064000000c00300000a000000b6030000e2ffffff
+    skill: "rsEvade 3\nrsEvadePlus 3\nrsCritical 2\nrsGun 8\nrsBow 7\nrsTwoWield 7\nrsTwohand 5\nrsTactics 7"
+    figure: 頭|首|体|背|手|手|指|指|腕|腰|脚|足|
+    geneCap: 10
+    material: meat
+    corpse:
+    - _meat
+    - 20
+    loot: []
+    blood: 2
+    meleeStyle:
+    castStyle:
+    EQ:
+    - all
+    sex: 0
+    age: 10270000a0860100
+    height: 180
+    breeder: 1
+    food:
+    - 100
+    fur:
+    detail_JP:
+    detail:

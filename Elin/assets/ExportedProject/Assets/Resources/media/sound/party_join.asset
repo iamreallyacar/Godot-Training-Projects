@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 1552053367, guid: 1d758684e0027e4ae5167e6993b2901d, type: 3}
+  m_Name: party_join
+  m_EditorClassIdentifier:
+  clip: {fileID: 8300000, guid: 4f03f2277eb995540b9b237fb0f8201e, type: 3}
+  output: {fileID: 0}
+  loop: 0
+  allowMultiple: 0
+  skipIfPlaying: 0
+  important: 0
+  alwaysPlay: 0
+  fadeAtStart: 0
+  delay: 0
+  startAt: 0
+  fadeLength: 0
+  type: 0
+  volume: 0.25
+  spatial: 0
+  pitch: 1.4
+  randomPitch: 0
+  chance: 1
+  reverbMix: 0
+  minInterval: 0
+  variationPlayMethod: 0
+  noSameSound: 0
+  volumeAsMTP: 0
+  variations: []
+  extraData: {fileID: 0}

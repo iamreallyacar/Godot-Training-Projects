@@ -1,0 +1,4476 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -2008922577, guid: 7d6360ce7459a200d1e8f8d2aa23e968, type: 3}
+  m_Name: SourceMaterial
+  m_EditorClassIdentifier:
+  autoID: 0
+  isNew: 1
+  nameSheet: Material
+  nameBook: SourceBlock.xlsx
+  rows:
+  - _index: 0
+    id: 0
+    alias: void
+    name_JP: ダークマター
+    name: dark matter
+    category:
+    tag:
+    - void
+    thing: fragment
+    goods: []
+    minerals: []
+    decal: 2
+    decay: 0
+    grass: 0
+    defFloor: 1
+    defBlock: 1
+    edge: 0
+    ramp: 6
+    idSound: ore
+    soundFoot: ore
+    hardness: 200
+    groups: []
+    tier: 6
+    chance: 1000
+    weight: 100
+    value: 100
+    quality: 1
+    atk: 0
+    dmg: 0
+    dv: 0
+    pv: 0
+    dice: 100
+    bits: []
+    elements:
+    altName:
+    - void
+    altName_JP:
+    - 無の
+  - _index: 1
+    id: 1
+    alias: oak
+    name_JP: オーク
+    name: oak
+    category: wood
+    tag:
+    - oak
+    thing: log
+    goods: []
+    minerals: []
+    decal: 17
+    decay: 0
+    grass: 0
+    defFloor: 1
+    defBlock: 1
+    edge: 0
+    ramp: 6
+    idSound: wood
+    soundFoot: wood
+    hardness: 20
+    groups:
+    - metal
+    - leather
+    tier: 0
+    chance: 1000
+    weight: 100
+    value: 100
+    quality: 10
+    atk: 2
+    dmg: 3
+    dv: 3
+    pv: 6
+    dice: 100
+    bits: []
+    elements:
+    altName:
+    - forest
+    - wooden
+    altName_JP:
+    - 森から生まれし
+    - 木の
+  - _index: 2
+    id: 2
+    alias: iron
+    name_JP: 鉄
+    name: iron
+    category: ore
+    tag:
+    - iron
+    thing: ore
+    goods: []
+    minerals: []
+    decal: 11
+    decay: 0
+    grass: 0
+    defFloor: 1
+    defBlock: 1
+    edge: 0
+    ramp: 6
+    idSound: ore
+    soundFoot: metal
+    hardness: 56
+    groups:
+    - metal
+    tier: 1
+    chance: 1000
+    weight: 260
+    value: 150
+    quality: 14
+    atk: 8
+    dmg: 8
+    dv: 3
+    pv: 14
+    dice: 135
+    bits:
+    - fire
+    elements: b603000002000000
+    altName:
+    - mass
+    altName_JP:
+    - 鉄塊と呼ばれる
+  - _index: 3
+    id: 3
+    alias: granite
+    name_JP: グラナイト
+    name: granite
+    category: rock
+    tag:
+    - granite
+    thing: rock
+    goods: []
+    minerals: []
+    decal: 11
+    decay: 0
+    grass: 0
+    defFloor: 6
+    defBlock: 1
+    edge: 0
+    ramp: 6
+    idSound: rock
+    soundFoot: stone
+    hardness: 18
+    groups:
+    - metal
+    tier: 0
+    chance: 2000
+    weight: 220
+    value: 90
+    quality: 6
+    atk: 4
+    dmg: 8
+    dv: 2
+    pv: 10
+    dice: 125
+    bits:
+    - fire
+    elements:
+    altName:
+    - rigid
+    - stone
+    altName_JP:
+    - 岩をも砕く
+    - 石の
+  - _index: 4
+    id: 4
+    alias: mud
+    name_JP: 泥
+    name: mud
+    category: soil
+    tag:
+    - soil
+    - mud
+    - farm
+    thing: chunk
+    goods: []
+    minerals: []
+    decal: 9
+    decay: 0
+    grass: 0
+    defFloor: 40
+    defBlock: 1
+    edge: 2
+    ramp: 6
+    idSound: mud
+    soundFoot: dirt
+    hardness: 2
+    groups: []
+    tier: 0
+    chance: 1000
+    weight: 100
+    value: 100
+    quality: 1
+    atk: 0
+    dmg: 0
+    dv: 0
+    pv: 0
+    dice: 100
+    bits: []
+    elements:
+    altName: []
+    altName_JP: []
+  - _index: 5
+    id: 5
+    alias: grass
+    name_JP: 草
+    name: grass
+    category: grass
+    tag:
+    - farm
+    - grass
+    thing: grass
+    goods: []
+    minerals: []
+    decal: 7
+    decay: 0
+    grass: 0
+    defFloor: 35
+    defBlock: 1
+    edge: 1
+    ramp: 3
+    idSound: grass
+    soundFoot: dirt
+    hardness: 2
+    groups:
+    - metal
+    - leather
+    tier: 0
+    chance: 1000
+    weight: 60
+    value: 75
+    quality: 2
+    atk: 2
+    dmg: -2
+    dv: 4
+    pv: 2
+    dice: 100
+    bits: []
+    elements:
+    altName:
+    - practice
+    altName_JP:
+    - 練習用の
+  - _index: 6
+    id: 6
+    alias: grass_forest
+    name_JP: 森の草
+    name: forest grass
+    category: grass
+    tag:
+    - farm
+    - grass_forest
+    thing: grass
+    goods: []
+    minerals: []
+    decal: 7
+    decay: 0
+    grass: 0
+    defFloor: 35
+    defBlock: 1
+    edge: 1
+    ramp: 3
+    idSound: grass
+    soundFoot: dirt
+    hardness: 2
+    groups: []
+    tier: 0
+    chance: 1000
+    weight: 100
+    value: 100
+    quality: 1
+    atk: 0
+    dmg: 0
+    dv: 0
+    pv: 0
+    dice: 100
+    bits: []
+    elements:
+    altName: []
+    altName_JP: []
+  - _index: 7
+    id: 7
+    alias: grass_deep
+    name_JP: 深い草
+    name: deep grass
+    category: grass
+    tag:
+    - farm
+    - coral
+    - grass_deep
+    thing: grass
+    goods: []
+    minerals: []
+    decal: 7
+    decay: 0
+    grass: 0
+    defFloor: 35
+    defBlock: 1
+    edge: 1
+    ramp: 3
+    idSound: grass
+    soundFoot: dirt
+    hardness: 2
+    groups: []
+    tier: 0
+    chance: 1000
+    weight: 100
+    value: 100
+    quality: 1
+    atk: 0
+    dmg: 0
+    dv: 0
+    pv: 0
+    dice: 100
+    bits: []
+    elements:
+    altName: []
+    altName_JP: []
+  - _index: 8
+    id: 8
+    alias: sand
+    name_JP: 砂
+    name: sand
+    category: soil
+    tag:
+    - soil
+    - sand
+    - farm
+    thing: chunk
+    goods: []
+    minerals: []
+    decal: 11
+    decay: 0
+    grass: 0
+    defFloor: 33
+    defBlock: 33
+    edge: 3
+    ramp: 6
+    idSound: mud
+    soundFoot: sand
+    hardness: 3
+    groups:
+    - metal
+    - leather
+    tier: 0
+    chance: 500
+    weight: 50
+    value: 80
+    quality: 1
+    atk: -5
+    dmg: -5
+    dv: -5
+    pv: -5
+    dice: 100
+    bits:
+    - fire
+    elements:
+    altName:
+    - toy
+    altName_JP:
+    - 子供のおもちゃの
+  - _index: 9
+    id: 9
+    alias: jelly
+    name_JP: ゼリー
+    name: jelly
+    category: organic
+    tag:
+    - coral
+    - jelly
+    thing: fragment
+    goods: []
+    minerals: []
+    decal: 4
+    decay: 0
+    grass: 0
+    defFloor: 1
+    defBlock: 1
+    edge: 0
+    ramp: 6
+    idSound: jelly
+    soundFoot: water
+    hardness: 1
+    groups:
+    - metal
+    - leather
+    tier: 0
+    chance: 150
+    weight: 80
+    value: 120
+    quality: 10
+    atk: 12
+    dmg: -2
+    dv: 5
+    pv: 7
+    dice: 100
+    bits:
+    - fire
+    elements: b6030000020000000a00000002000000
+    altName:
+    - trembling
+    altName_JP:
+    - プルプルする
+  - _index: 10
+    id: 10
+    alias: meat
+    name_JP: 生もの
+    name: raw food
+    category: organic
+    tag:
+    - food
+    - meat
+    thing: fragment
+    goods: []
+    minerals: []
+    decal: 2
+    decay: 10
+    grass: 0
+    defFloor: 1
+    defBlock: 1
+    edge: 0
+    ramp: 6
+    idSound: meat
+    soundFoot:
+    hardness: 1
+    groups:
+    - metal
+    - leather
+    tier: 0
+    chance: 150
+    weight: 100
+    value: 100
+    quality: 10
+    atk: -5
+    dmg: -5
+    dv: -5
+    pv: -5
+    dice: 100
+    bits: []
+    elements: 0a00000003000000
+    altName:
+    - edible
+    altName_JP:
+    - 食用
+  - _index: 11
+    id: 11
+    alias: wood_acacia
+    name_JP: アカシア
+    name: acacia
+    category: wood
+    tag:
+    - wood_acacia
+    thing: log
+    goods: []
+    minerals: []
+    decal: 17
+    decay: 0
+    grass: 0
+    defFloor: 1
+    defBlock: 1
+    edge: 0
+    ramp: 6
+    idSound: wood
+    soundFoot: wood
+    hardness: 25
+    groups: []
+    tier: 1
+    chance: 1000
+    weight: 100
+    value: 100
+    quality: 10
+    atk: 2
+    dmg: 3
+    dv: 3
+    pv: 6
+    dice: 100
+    bits: []
+    elements:
+    altName: []
+    altName_JP: []
+  - _index: 12
+    id: 12
+    alias: gold
+    name_JP: 金
+    name: gold
+    category: gem
+    tag:
+    - gold
+    thing: ore_gem
+    goods: []
+    minerals: []
+    decal: 13
+    decay: 0
+    grass: 0
+    defFloor: 1
+    defBlock: 1
+    edge: 0
+    ramp: 6
+    idSound: ore
+    soundFoot: stone
+    hardness: 25
+    groups:
+    - metal
+    - leather
+    tier: 3
+    chance: 400
+    weight: 260
+    value: 400
+    quality: 34
+    atk: 13
+    dmg: 18
+    dv: 14
+    pv: 22
+    dice: 140
+    bits:
+    - fire
+    - acid
+    elements: 4600000003000000ef0200001e000000
+    altName:
+    - golden
+    altName_JP:
+    - 黄金に輝く
+  - _index: 13
+    id: 13
+    alias: silver
+    name_JP: 銀
+    name: silver
+    category: gem
+    tag:
+    - silver
+    thing: ore_gem
+    goods: []
+    minerals: []
+    decal: 13
+    decay: 0
+    grass: 0
+    defFloor: 1
+    defBlock: 1
+    edge: 0
+    ramp: 6
+    idSound: ore
+    soundFoot: stone
+    hardness: 27
+    groups:
+    - metal
+    - leather
+    tier: 1
+    chance: 1000
+    weight: 230
+    value: 220
+    quality: 16
+    atk: 6
+    dmg: 7
+    dv: 4
+    pv: 11
+    dice: 130
+    bits:
+    - fire
+    - acid
+    elements: b903000002000000cd01000019000000
+    altName:
+    - dreadbane
+    altName_JP:
+    - 闇を砕く
+  - _index: 14
+    id: 14
+    alias: copper
+    name_JP: 銅
+    name: copper
+    category: ore
+    tag:
+    - copper
+    thing: ore
+    goods: []
+    minerals: []
+    decal: 11
+    decay: 0
+    grass: 0
+    defFloor: 1
+    defBlock: 1
+    edge: 0
+    ramp: 6
+    idSound: ore
+    soundFoot: metal
+    hardness: 34
+    groups:
+    - metal
+    tier: 0
+    chance: 500
+    weight: 200
+    value: 110
+    quality: 7
+    atk: 6
+    dmg: 5
+    dv: 4
+    pv: 5
+    dice: 110
+    bits:
+    - fire
+    - acid
+    elements: 9003000005000000b8030000fdffffff
+    altName:
+    - lightning
+    altName_JP:
+    - 雷を帯し
+  - _index: 15
+    id: 15
+    alias: bronze
+    name_JP: 青銅
+    name: bronze
+    category: ore
+    tag:
+    - bronze
+    thing: ore
+    goods: []
+    minerals: []
+    decal: 11
+    decay: 0
+    grass: 0
+    defFloor: 1
+    defBlock: 1
+    edge: 0
+    ramp: 6
+    idSound: ore
+    soundFoot: stone
+    hardness: 45
+    groups:
+    - metal
+    tier: 1
+    chance: 1000
+    weight: 200
+    value: 120
+    quality: 12
+    atk: 2
+    dmg: 5
+    dv: 1
+    pv: 5
+    dice: 100
+    bits:
+    - fire
+    elements: b803000002000000
+    altName:
+    - noble
+    altName_JP:
+    - 気高き
+  - _index: 16
+    id: 16
+    alias: mica
+    name_JP: ミカ
+    name: mica
+    category: crystal
+    tag:
+    - mica
+    thing: ore
+    goods: []
+    minerals: []
+    decal: 11
+    decay: 0
+    grass: 0
+    defFloor: 1
+    defBlock: 1
+    edge: 0
+    ramp: 6
+    idSound: ore
+    soundFoot: stone
+    hardness: 5
+    groups:
+    - metal
+    - leather
+    tier: 0
+    chance: 1000
+    weight: 40
+    value: 150
+    quality: 12
+    atk: 10
+    dmg: -2
+    dv: 12
+    pv: 0
+    dice: 100
+    bits:
+    - fire
+    elements: 4e00000003000000fb02000014000000
+    altName:
+    - ephemeral
+    altName_JP:
+    - 儚き
+  - _index: 17
+    id: 17
+    alias: chromite
+    name_JP: クロム
+    name: chromite
+    category: ore
+    tag:
+    - chromite
+    thing: ore
+    goods: []
+    minerals: []
+    decal: 11
+    decay: 0
+    grass: 0
+    defFloor: 1
+    defBlock: 1
+    edge: 0
+    ramp: 6
+    idSound: ore
+    soundFoot: stone
+    hardness: 85
+    groups:
+    - metal
+    tier: 3
+    chance: 1000
+    weight: 240
+    value: 230
+    quality: 30
+    atk: 15
+    dmg: 17
+    dv: 12
+    pv: 22
+    dice: 150
+    bits:
+    - fire
+    elements:
+    altName:
+    - unveiling
+    altName_JP:
+    - 真実を暴く
+  - _index: 18
+    id: 18
+    alias: diamond
+    name_JP: ダイヤモンド
+    name: diamond
+    category: gem
+    tag:
+    - diamond
+    thing: ore_gem
+    goods: []
+    minerals: []
+    decal: 13
+    decay: 0
+    grass: 0
+    defFloor: 1
+    defBlock: 1
+    edge: 0
+    ramp: 6
+    idSound: ore
+    soundFoot: stone
+    hardness: 100
+    groups:
+    - metal
+    tier: 4
+    chance: 1000
+    weight: 280
+    value: 540
+    quality: 48
+    atk: 19
+    dmg: 27
+    dv: 13
+    pv: 31
+    dice: 220
+    bits: []
+    elements: b803000005000000a20100000a000000
+    altName:
+    - everlasting
+    altName_JP:
+    - 変わることなき
+  - _index: 19
+    id: 19
+    alias: rubinus
+    name_JP: ルビナス
+    name: rubynus
+    category: gem
+    tag:
+    - rubinus
+    thing: ore_gem
+    goods: []
+    minerals: []
+    decal: 13
+    decay: 0
+    grass: 0
+    defFloor: 1
+    defBlock: 1
+    edge: 0
+    ramp: 6
+    idSound: ore
+    soundFoot: stone
+    hardness: 110
+    groups:
+    - metal
+    - leather
+    tier: 4
+    chance: 500
+    weight: 220
+    value: 480
+    quality: 46
+    atk: 38
+    dmg: 18
+    dv: 31
+    pv: 24
+    dice: 190
+    bits:
+    - fire
+    elements: 3c00000003000000
+    altName:
+    - crimson
+    altName_JP:
+    - 赤く染まった
+  - _index: 20
+    id: 20
+    alias: steel
+    name_JP: 鋼
+    name: steel
+    category: ore
+    tag:
+    - coral
+    - steel
+    thing: ore
+    goods: []
+    minerals: []
+    decal: 11
+    decay: 0
+    grass: 0
+    defFloor: 1
+    defBlock: 1
+    edge: 0
+    ramp: 6
+    idSound: ore
+    soundFoot: stone
+    hardness: 67
+    groups:
+    - metal
+    tier: 2
+    chance: 1000
+    weight: 270
+    value: 200
+    quality: 21
+    atk: 12
+    dmg: 13
+    dv: 8
+    pv: 18
+    dice: 140
+    bits:
+    - fire
+    - acid
+    elements:
+    altName:
+    - historic
+    altName_JP:
+    - 由緒ある
+  - _index: 21
+    id: 21
+    alias: coral
+    name_JP: 珊瑚
+    name: coral
+    category: bone
+    tag:
+    - coral
+    thing: bone
+    goods: []
+    minerals: []
+    decal: 14
+    decay: 0
+    grass: 0
+    defFloor: 1
+    defBlock: 1
+    edge: 0
+    ramp: 6
+    idSound: bone
+    soundFoot: stone
+    hardness: 7
+    groups:
+    - metal
+    tier: 1
+    chance: 1000
+    weight: 180
+    value: 130
+    quality: 18
+    atk: 7
+    dmg: 2
+    dv: 10
+    pv: 7
+    dice: 120
+    bits: []
+    elements: b803000003000000fb0200001e000000
+    altName:
+    - ocean
+    altName_JP:
+    - 海からもたらされし
+  - _index: 22
+    id: 22
+    alias: glass
+    name_JP: 珪砂
+    name: quartz sand
+    category: soil
+    tag:
+    - soil
+    - sand
+    - farm
+    - coral
+    - glass
+    thing: chunk
+    goods: []
+    minerals: []
+    decal: 11
+    decay: 0
+    grass: 0
+    defFloor: 1
+    defBlock: 1
+    edge: 0
+    ramp: 6
+    idSound: mud
+    soundFoot: dirt
+    hardness: 17
+    groups:
+    - metal
+    tier: 1
+    chance: 1000
+    weight: 120
+    value: 110
+    quality: 12
+    atk: 19
+    dmg: 0
+    dv: 17
+    pv: 0
+    dice: 100
+    bits:
+    - fire
+    elements: 4f00000003000000
+    altName:
+    - glittering
+    - glass
+    altName_JP:
+    - さざめく
+    - ガラスの
+  - _index: 23
+    id: 23
+    alias: crystal
+    name_JP: 水晶
+    name: crystal
+    category: crystal
+    tag:
+    - coral
+    - crystal
+    thing: fragment
+    goods: []
+    minerals: []
+    decal: 13
+    decay: 0
+    grass: 0
+    defFloor: 1
+    defBlock: 1
+    edge: 0
+    ramp: 6
+    idSound: glass
+    soundFoot: glass
+    hardness: 22
+    groups:
+    - metal
+    tier: 2
+    chance: 1000
+    weight: 200
+    value: 180
+    quality: 25
+    atk: 19
+    dmg: 14
+    dv: 16
+    pv: 19
+    dice: 150
+    bits:
+    - fire
+    elements: 4c00000003000000bd03000003000000
+    altName:
+    - luminescent
+    altName_JP:
+    - 異光を放つ
+  - _index: 24
+    id: 24
+    alias: hide
+    name_JP: 革
+    name: hide
+    category: skin
+    tag:
+    - hide
+    thing: skin
+    goods: []
+    minerals: []
+    decal: 15
+    decay: 0
+    grass: 0
+    defFloor: 1
+    defBlock: 1
+    edge: 0
+    ramp: 6
+    idSound: leather
+    soundFoot: carpet
+    hardness: 4
+    groups:
+    - leather
+    tier: 2
+    chance: 1000
+    weight: 100
+    value: 150
+    quality: 22
+    atk: 12
+    dmg: 2
+    dv: 13
+    pv: 6
+    dice: 100
+    bits: []
+    elements:
+    altName:
+    - mysterious
+    altName_JP:
+    - 全てを包む
+  - _index: 25
+    id: 25
+    alias: hide_dragon
+    name_JP: 竜鱗
+    name: dragon scale
+    category: skin
+    tag:
+    - hide_dragon
+    thing: skin
+    goods: []
+    minerals: []
+    decal: 15
+    decay: 0
+    grass: 0
+    defFloor: 1
+    defBlock: 1
+    edge: 0
+    ramp: 6
+    idSound: leather
+    soundFoot: carpet
+    hardness: 12
+    groups:
+    - leather
+    tier: 4
+    chance: 1000
+    weight: 160
+    value: 410
+    quality: 44
+    atk: 25
+    dmg: 24
+    dv: 29
+    pv: 24
+    dice: 160
+    bits:
+    - fire
+    - acid
+    elements: b603000004000000b703000004000000
+    altName:
+    - draconic
+    altName_JP:
+    - 竜を統べし
+  - _index: 26
+    id: 26
+    alias: pearl
+    name_JP: 真珠
+    name: pearl
+    category: gem
+    tag:
+    - coral
+    - pearl
+    thing: ore_gem
+    goods: []
+    minerals: []
+    decal: 13
+    decay: 0
+    grass: 0
+    defFloor: 1
+    defBlock: 1
+    edge: 0
+    ramp: 6
+    idSound: ore
+    soundFoot: stone
+    hardness: 32
+    groups:
+    - leather
+    tier: 2
+    chance: 1000
+    weight: 190
+    value: 280
+    quality: 29
+    atk: 18
+    dmg: 6
+    dv: 18
+    pv: 12
+    dice: 140
+    bits:
+    - fire
+    elements: 4900000003000000ef02000014000000
+    altName:
+    - shining
+    altName_JP:
+    - 闇を照らす
+  - _index: 27
+    id: 27
+    alias: emerald
+    name_JP: エメラルド
+    name: emerald
+    category: gem
+    tag:
+    - emerald
+    thing: ore_gem
+    goods: []
+    minerals: []
+    decal: 13
+    decay: 0
+    grass: 0
+    defFloor: 1
+    defBlock: 1
+    edge: 0
+    ramp: 6
+    idSound: ore
+    soundFoot: stone
+    hardness: 78
+    groups:
+    - metal
+    tier: 3
+    chance: 1000
+    weight: 240
+    value: 320
+    quality: 38
+    atk: 22
+    dmg: 23
+    dv: 18
+    pv: 28
+    dice: 190
+    bits:
+    - fire
+    elements: be03000003000000
+    altName:
+    - miracle
+    altName_JP:
+    - 奇跡を呼ぶ
+  - _index: 28
+    id: 28
+    alias: cobalt
+    name_JP: コバルト
+    name: cobalt
+    category: gem
+    tag:
+    - coral
+    - cobalt
+    thing: ore_gem
+    goods: []
+    minerals: []
+    decal: 11
+    decay: 0
+    grass: 0
+    defFloor: 1
+    defBlock: 1
+    edge: 0
+    ramp: 6
+    idSound: ore
+    soundFoot: stone
+    hardness: 54
+    groups: []
+    tier: 1
+    chance: 1000
+    weight: 130
+    value: 150
+    quality: 12
+    atk: 4
+    dmg: 8
+    dv: 2
+    pv: 10
+    dice: 120
+    bits:
+    - fire
+    elements: 9303000003000000
+    altName: []
+    altName_JP: []
+  - _index: 29
+    id: 29
+    alias: adamantite
+    name_JP: アダマンタイト
+    name: adamantite
+    category: ore
+    tag:
+    - adamantite
+    thing: ore
+    goods: []
+    minerals: []
+    decal: 11
+    decay: 0
+    grass: 0
+    defFloor: 1
+    defBlock: 1
+    edge: 0
+    ramp: 6
+    idSound: ore
+    soundFoot: stone
+    hardness: 115
+    groups:
+    - metal
+    tier: 4
+    chance: 1000
+    weight: 400
+    value: 420
+    quality: 42
+    atk: 11
+    dmg: 38
+    dv: 8
+    pv: 42
+    dice: 240
+    bits:
+    - fire
+    elements: 4700000003000000
+    altName:
+    - earthshaking
+    altName_JP:
+    - 大地を揺るがす
+  - _index: 30
+    id: 30
+    alias: saphire
+    name_JP: サファイア
+    name: sapphire
+    category: gem
+    tag:
+    - saphire
+    thing: ore_gem
+    goods: []
+    minerals: []
+    decal: 13
+    decay: 0
+    grass: 0
+    defFloor: 1
+    defBlock: 1
+    edge: 0
+    ramp: 6
+    idSound: ore
+    soundFoot: stone
+    hardness: 71
+    groups: []
+    tier: 3
+    chance: 1000
+    weight: 200
+    value: 280
+    quality: 38
+    atk: 20
+    dmg: 18
+    dv: 16
+    pv: 25
+    dice: 180
+    bits:
+    - fire
+    elements: 9503000005000000
+    altName: []
+    altName_JP: []
+  - _index: 31
+    id: 31
+    alias: topaz
+    name_JP: トパーズ
+    name: topaz
+    category: gem
+    tag:
+    - coral
+    - topaz
+    thing: ore_gem
+    goods: []
+    minerals: []
+    decal: 13
+    decay: 0
+    grass: 0
+    defFloor: 1
+    defBlock: 1
+    edge: 0
+    ramp: 6
+    idSound: ore
+    soundFoot: stone
+    hardness: 60
+    groups: []
+    tier: 2
+    chance: 1000
+    weight: 160
+    value: 280
+    quality: 28
+    atk: 14
+    dmg: 13
+    dv: 16
+    pv: 15
+    dice: 135
+    bits:
+    - fire
+    elements: 8e03000005000000
+    altName: []
+    altName_JP: []
+  - _index: 32
+    id: 32
+    alias: aquamarine
+    name_JP: アクアマリン
+    name: aquamarine
+    category: gem
+    tag:
+    - aquamarine
+    thing: ore_gem
+    goods: []
+    minerals: []
+    decal: 13
+    decay: 0
+    grass: 0
+    defFloor: 1
+    defBlock: 1
+    edge: 0
+    ramp: 6
+    idSound: ore
+    soundFoot: stone
+    hardness: 68
+    groups: []
+    tier: 3
+    chance: 1000
+    weight: 200
+    value: 280
+    quality: 36
+    atk: 20
+    dmg: 18
+    dv: 16
+    pv: 25
+    dice: 180
+    bits:
+    - fire
+    elements: 8f03000005000000
+    altName: []
+    altName_JP: []
+  - _index: 33
+    id: 33
+    alias: opal
+    name_JP: オパール
+    name: opal
+    category: gem
+    tag:
+    - opal
+    thing: ore_gem
+    goods: []
+    minerals: []
+    decal: 13
+    decay: 0
+    grass: 0
+    defFloor: 1
+    defBlock: 1
+    edge: 0
+    ramp: 6
+    idSound: ore
+    soundFoot: stone
+    hardness: 53
+    groups: []
+    tier: 2
+    chance: 1000
+    weight: 200
+    value: 250
+    quality: 29
+    atk: 14
+    dmg: 9
+    dv: 16
+    pv: 16
+    dice: 130
+    bits:
+    - fire
+    elements: a201000008000000
+    altName: []
+    altName_JP: []
+  - _index: 34
+    id: 34
+    alias: jade
+    name_JP: 翡翠
+    name: jade
+    category: crystal
+    tag:
+    - jade
+    thing: ore_gem
+    goods: []
+    minerals: []
+    decal: 13
+    decay: 0
+    grass: 0
+    defFloor: 1
+    defBlock: 1
+    edge: 0
+    ramp: 6
+    idSound: ore
+    soundFoot: stone
+    hardness: 57
+    groups: []
+    tier: 1
+    chance: 1000
+    weight: 150
+    value: 170
+    quality: 18
+    atk: 4
+    dmg: 8
+    dv: 2
+    pv: 10
+    dice: 125
+    bits:
+    - fire
+    elements:
+    altName: []
+    altName_JP: []
+  - _index: 35
+    id: 35
+    alias: onyx
+    name_JP: オニキス
+    name: onyx
+    category: gem
+    tag:
+    - onyx
+    thing: ore_gem
+    goods: []
+    minerals: []
+    decal: 11
+    decay: 0
+    grass: 0
+    defFloor: 1
+    defBlock: 1
+    edge: 0
+    ramp: 6
+    idSound: ore
+    soundFoot: stone
+    hardness: 50
+    groups: []
+    tier: 0
+    chance: 1000
+    weight: 180
+    value: 160
+    quality: 8
+    atk: 0
+    dmg: 11
+    dv: 1
+    pv: 12
+    dice: 130
+    bits:
+    - fire
+    elements: 9103000003000000
+    altName: []
+    altName_JP: []
+  - _index: 36
+    id: 36
+    alias: lapis
+    name_JP: ラピス
+    name: lapis lazuli
+    category: gem
+    tag:
+    - lapis
+    thing: ore_gem
+    goods: []
+    minerals: []
+    decal: 13
+    decay: 0
+    grass: 0
+    defFloor: 1
+    defBlock: 1
+    edge: 0
+    ramp: 6
+    idSound: ore
+    soundFoot: stone
+    hardness: 42
+    groups: []
+    tier: 0
+    chance: 1000
+    weight: 120
+    value: 180
+    quality: 12
+    atk: 4
+    dmg: 8
+    dv: 3
+    pv: 8
+    dice: 120
+    bits:
+    - fire
+    elements: fb02000014000000
+    altName: []
+    altName_JP: []
+  - _index: 37
+    id: 37
+    alias: turquoise
+    name_JP: ターコイズ
+    name: turquoise
+    category: gem
+    tag:
+    - turquoise
+    thing: ore_gem
+    goods: []
+    minerals: []
+    decal: 11
+    decay: 0
+    grass: 0
+    defFloor: 1
+    defBlock: 1
+    edge: 0
+    ramp: 6
+    idSound: ore
+    soundFoot: stone
+    hardness: 58
+    groups: []
+    tier: 2
+    chance: 1000
+    weight: 140
+    value: 220
+    quality: 28
+    atk: 13
+    dmg: 12
+    dv: 14
+    pv: 14
+    dice: 130
+    bits:
+    - fire
+    elements: fb02000014000000
+    altName: []
+    altName_JP: []
+  - _index: 38
+    id: 38
+    alias: meteorite
+    name_JP: メテオライト
+    name: meteorite
+    category: ore
+    tag:
+    - meteorite
+    thing: ore
+    goods: []
+    minerals: []
+    decal: 11
+    decay: 0
+    grass: 0
+    defFloor: 1
+    defBlock: 1
+    edge: 0
+    ramp: 6
+    idSound: rock
+    soundFoot: stone
+    hardness: 95
+    groups: []
+    tier: 4
+    chance: 1000
+    weight: 190
+    value: 410
+    quality: 40
+    atk: 20
+    dmg: 31
+    dv: 24
+    pv: 38
+    dice: 230
+    bits:
+    - fire
+    elements: 9403000005000000bc03000002000000
+    altName: []
+    altName_JP: []
+  - _index: 39
+    id: 39
+    alias: platinum
+    name_JP: 白金
+    name: platinum
+    category: gem
+    tag:
+    - coral
+    - platinum
+    thing: ore_gem
+    goods: []
+    minerals: []
+    decal: 13
+    decay: 0
+    grass: 0
+    defFloor: 1
+    defBlock: 1
+    edge: 0
+    ramp: 6
+    idSound: ore
+    soundFoot: stone
+    hardness: 49
+    groups:
+    - metal
+    tier: 2
+    chance: 1000
+    weight: 220
+    value: 300
+    quality: 28
+    atk: 16
+    dmg: 11
+    dv: 14
+    pv: 17
+    dice: 140
+    bits:
+    - fire
+    - acid
+    elements: b903000003000000
+    altName:
+    - brilliant
+    altName_JP:
+    - 光をまといし
+  - _index: 40
+    id: 40
+    alias: bone
+    name_JP: 骨
+    name: bone
+    category: bone
+    tag:
+    - bone
+    thing: bone
+    goods: []
+    minerals: []
+    decal: 14
+    decay: 0
+    grass: 0
+    defFloor: 1
+    defBlock: 1
+    edge: 0
+    ramp: 6
+    idSound: bone
+    soundFoot: stone
+    hardness: 12
+    groups:
+    - metal
+    - leather
+    tier: 0
+    chance: 400
+    weight: 120
+    value: 130
+    quality: 8
+    atk: 10
+    dmg: 4
+    dv: 7
+    pv: 6
+    dice: 130
+    bits: []
+    elements: bc03000002000000
+    altName:
+    - immortal
+    altName_JP:
+    - 不死なる
+  - _index: 41
+    id: 41
+    alias: wood_birch
+    name_JP: 樺
+    name: birch
+    category: wood
+    tag:
+    - wood_birch
+    thing: log
+    goods: []
+    minerals: []
+    decal: 17
+    decay: 0
+    grass: 0
+    defFloor: 1
+    defBlock: 1
+    edge: 0
+    ramp: 6
+    idSound: wood
+    soundFoot: wood
+    hardness: 20
+    groups: []
+    tier: 1
+    chance: 1000
+    weight: 100
+    value: 100
+    quality: 10
+    atk: 2
+    dmg: 3
+    dv: 3
+    pv: 6
+    dice: 100
+    bits: []
+    elements: f00200000a000000ee02000014000000
+    altName: []
+    altName_JP: []
+  - _index: 42
+    id: 42
+    alias: paper
+    name_JP: 紙
+    name: paper
+    category: fiber
+    tag:
+    - paper
+    thing: fiber
+    goods: []
+    minerals: []
+    decal: 15
+    decay: 0
+    grass: 0
+    defFloor: 1
+    defBlock: 1
+    edge: 0
+    ramp: 6
+    idSound: paper
+    soundFoot: carpet
+    hardness: 1
+    groups:
+    - metal
+    - leather
+    tier: 0
+    chance: 1000
+    weight: 10
+    value: 90
+    quality: 7
+    atk: 15
+    dmg: -10
+    dv: 12
+    pv: 0
+    dice: 100
+    bits: []
+    elements: 9600000002000000
+    altName:
+    - silly
+    altName_JP:
+    - ふざけた
+  - _index: 43
+    id: 43
+    alias: ether
+    name_JP: エーテル
+    name: ether
+    category: crystal
+    tag:
+    - ether
+    thing: fragment
+    goods: []
+    minerals: []
+    decal: 11
+    decay: 0
+    grass: 0
+    defFloor: 1
+    defBlock: 1
+    edge: 0
+    ramp: 6
+    idSound: glass
+    soundFoot: glass
+    hardness: 120
+    groups:
+    - metal
+    - leather
+    tier: 4
+    chance: 100
+    weight: 80
+    value: 650
+    quality: 48
+    atk: 8
+    dmg: 45
+    dv: 35
+    pv: 8
+    dice: 250
+    bits: []
+    elements: 4f00000005000000990100000a000000
+    altName:
+    - eternal
+    altName_JP:
+    - 永遠なる
+  - _index: 44
+    id: 44
+    alias: pine
+    name_JP: パイン
+    name: pine
+    category: wood
+    tag:
+    - pine
+    thing: log
+    goods: []
+    minerals: []
+    decal: 17
+    decay: 0
+    grass: 0
+    defFloor: 1
+    defBlock: 1
+    edge: 0
+    ramp: 6
+    idSound: wood
+    soundFoot: wood
+    hardness: 20
+    groups: []
+    tier: 1
+    chance: 1000
+    weight: 100
+    value: 100
+    quality: 10
+    atk: 2
+    dmg: 3
+    dv: 3
+    pv: 6
+    dice: 100
+    bits: []
+    elements:
+    altName: []
+    altName_JP: []
+  - _index: 45
+    id: 45
+    alias: soil
+    name_JP: 土
+    name: soil
+    category: soil
+    tag:
+    - soil
+    - farm
+    thing: chunk
+    goods: []
+    minerals: []
+    decal: 9
+    decay: 0
+    grass: 5
+    defFloor: 40
+    defBlock: 1
+    edge: 2
+    ramp: 3
+    idSound: mud
+    soundFoot: dirt
+    hardness: 2
+    groups: []
+    tier: 0
+    chance: 1000
+    weight: 100
+    value: 100
+    quality: 1
+    atk: 0
+    dmg: 0
+    dv: 0
+    pv: 0
+    dice: 100
+    bits: []
+    elements:
+    altName: []
+    altName_JP: []
+  - _index: 46
+    id: 46
+    alias: soil_forest
+    name_JP: 森の土
+    name: forest soil
+    category: soil
+    tag:
+    - soil
+    - farm
+    - coral
+    - soil_forest
+    thing: chunk
+    goods: []
+    minerals: []
+    decal: 9
+    decay: 0
+    grass: 6
+    defFloor: 40
+    defBlock: 1
+    edge: 2
+    ramp: 3
+    idSound: mud
+    soundFoot: dirt
+    hardness: 2
+    groups: []
+    tier: 0
+    chance: 1000
+    weight: 100
+    value: 100
+    quality: 1
+    atk: 0
+    dmg: 0
+    dv: 0
+    pv: 0
+    dice: 100
+    bits: []
+    elements:
+    altName: []
+    altName_JP: []
+  - _index: 47
+    id: 47
+    alias: soil_deep
+    name_JP: 深土
+    name: deep soil
+    category: soil
+    tag:
+    - soil
+    - farm
+    - soil_deep
+    thing: chunk
+    goods: []
+    minerals: []
+    decal: 9
+    decay: 0
+    grass: 7
+    defFloor: 40
+    defBlock: 1
+    edge: 2
+    ramp: 3
+    idSound: mud
+    soundFoot: dirt
+    hardness: 2
+    groups: []
+    tier: 0
+    chance: 1000
+    weight: 100
+    value: 100
+    quality: 1
+    atk: 0
+    dmg: 0
+    dv: 0
+    pv: 0
+    dice: 100
+    bits:
+    - fire
+    elements:
+    altName: []
+    altName_JP: []
+  - _index: 48
+    id: 48
+    alias: snow
+    name_JP: 雪
+    name: snow
+    category: soil
+    tag:
+    - snow
+    thing: chunk
+    goods: []
+    minerals: []
+    decal: 19
+    decay: 0
+    grass: 0
+    defFloor: 39
+    defBlock: 36
+    edge: 1
+    ramp: 6
+    idSound: mud
+    soundFoot: snow
+    hardness: 2
+    groups: []
+    tier: 0
+    chance: 1000
+    weight: 100
+    value: 100
+    quality: 1
+    atk: 0
+    dmg: 0
+    dv: 0
+    pv: 0
+    dice: 100
+    bits:
+    - fire
+    elements:
+    altName: []
+    altName_JP: []
+  - _index: 49
+    id: 49
+    alias: limestone
+    name_JP: ライムストーン
+    name: limestone
+    category: rock
+    tag:
+    - limestone
+    thing: rock
+    goods: []
+    minerals: []
+    decal: 11
+    decay: 0
+    grass: 0
+    defFloor: 1
+    defBlock: 1
+    edge: 0
+    ramp: 6
+    idSound: rock
+    soundFoot: stone
+    hardness: 30
+    groups: []
+    tier: 0
+    chance: 100
+    weight: 180
+    value: 140
+    quality: 6
+    atk: 6
+    dmg: 9
+    dv: 1
+    pv: 11
+    dice: 120
+    bits:
+    - fire
+    elements:
+    altName: []
+    altName_JP: []
+  - _index: 50
+    id: 50
+    alias: marble
+    name_JP: 大理石
+    name: marble
+    category: rock
+    tag:
+    - marble
+    thing: rock
+    goods: []
+    minerals: []
+    decal: 11
+    decay: 0
+    grass: 0
+    defFloor: 1
+    defBlock: 1
+    edge: 0
+    ramp: 6
+    idSound: rock
+    soundFoot: stone
+    hardness: 40
+    groups: []
+    tier: 1
+    chance: 200
+    weight: 170
+    value: 220
+    quality: 16
+    atk: 6
+    dmg: 8
+    dv: 6
+    pv: 10
+    dice: 120
+    bits:
+    - fire
+    elements:
+    altName: []
+    altName_JP: []
+  - _index: 51
+    id: 51
+    alias: basalt
+    name_JP: バサルト
+    name: basalt
+    category: rock
+    tag:
+    - basalt
+    thing: rock
+    goods: []
+    minerals: []
+    decal: 11
+    decay: 0
+    grass: 0
+    defFloor: 1
+    defBlock: 1
+    edge: 0
+    ramp: 6
+    idSound: rock
+    soundFoot: stone
+    hardness: 52
+    groups: []
+    tier: 1
+    chance: 1000
+    weight: 180
+    value: 130
+    quality: 11
+    atk: 3
+    dmg: 11
+    dv: 2
+    pv: 11
+    dice: 130
+    bits:
+    - fire
+    elements:
+    altName: []
+    altName_JP: []
+  - _index: 52
+    id: 52
+    alias: slate
+    name_JP: スレート
+    name: slate
+    category: rock
+    tag:
+    - slate
+    thing: rock
+    goods: []
+    minerals: []
+    decal: 11
+    decay: 0
+    grass: 0
+    defFloor: 1
+    defBlock: 1
+    edge: 0
+    ramp: 6
+    idSound: rock
+    soundFoot: stone
+    hardness: 38
+    groups: []
+    tier: 1
+    chance: 1000
+    weight: 140
+    value: 160
+    quality: 11
+    atk: 6
+    dmg: 8
+    dv: 6
+    pv: 9
+    dice: 120
+    bits:
+    - fire
+    elements:
+    altName: []
+    altName_JP: []
+  - _index: 53
+    id: 53
+    alias: silt
+    name_JP: シルト
+    name: silt
+    category: rock
+    tag:
+    - silt
+    thing: rock
+    goods: []
+    minerals: []
+    decal: 11
+    decay: 0
+    grass: 0
+    defFloor: 1
+    defBlock: 1
+    edge: 0
+    ramp: 6
+    idSound: rock
+    soundFoot: stone
+    hardness: 24
+    groups: []
+    tier: 1
+    chance: 1000
+    weight: 110
+    value: 120
+    quality: 12
+    atk: 8
+    dmg: 6
+    dv: 7
+    pv: 7
+    dice: 110
+    bits:
+    - fire
+    elements:
+    altName: []
+    altName_JP: []
+  - _index: 54
+    id: 54
+    alias: diorite
+    name_JP: ダイオライト
+    name: diorite
+    category: rock
+    tag:
+    - diorite
+    thing: rock
+    goods: []
+    minerals: []
+    decal: 11
+    decay: 0
+    grass: 0
+    defFloor: 1
+    defBlock: 1
+    edge: 0
+    ramp: 6
+    idSound: rock
+    soundFoot: stone
+    hardness: 46
+    groups: []
+    tier: 1
+    chance: 1000
+    weight: 160
+    value: 120
+    quality: 13
+    atk: 5
+    dmg: 9
+    dv: 4
+    pv: 9
+    dice: 125
+    bits:
+    - fire
+    elements:
+    altName: []
+    altName_JP: []
+  - _index: 55
+    id: 55
+    alias: obsidian
+    name_JP: 黒曜石
+    name: obsidian
+    category: ore
+    tag:
+    - obsidian
+    thing: ore
+    goods: []
+    minerals: []
+    decal: 11
+    decay: 0
+    grass: 0
+    defFloor: 1
+    defBlock: 1
+    edge: 0
+    ramp: 6
+    idSound: rock
+    soundFoot: stone
+    hardness: 60
+    groups:
+    - metal
+    tier: 1
+    chance: 1000
+    weight: 160
+    value: 160
+    quality: 16
+    atk: 16
+    dmg: 10
+    dv: 13
+    pv: 14
+    dice: 140
+    bits:
+    - fire
+    elements: bf03000003000000d201000014000000
+    altName:
+    - godbane
+    altName_JP:
+    - 神殺しの
+  - _index: 56
+    id: 56
+    alias: phyllite
+    name_JP: フィライト
+    name: phyllite
+    category: rock
+    tag:
+    - phyllite
+    thing: rock
+    goods: []
+    minerals: []
+    decal: 11
+    decay: 0
+    grass: 0
+    defFloor: 1
+    defBlock: 1
+    edge: 0
+    ramp: 6
+    idSound: rock
+    soundFoot: stone
+    hardness: 13
+    groups: []
+    tier: 0
+    chance: 500
+    weight: 160
+    value: 120
+    quality: 8
+    atk: 8
+    dmg: 6
+    dv: 4
+    pv: 7
+    dice: 110
+    bits:
+    - fire
+    elements:
+    altName: []
+    altName_JP: []
+  - _index: 57
+    id: 57
+    alias: tofu
+    name_JP: 温泉水
+    name: hot spring water
+    category: water
+    tag:
+    - tofu
+    thing: dye
+    goods: []
+    minerals: []
+    decal: 4
+    decay: 0
+    grass: 0
+    defFloor: 40
+    defBlock: 1
+    edge: 1
+    ramp: 6
+    idSound: jelly
+    soundFoot: water
+    hardness: 2
+    groups: []
+    tier: 0
+    chance: 1000
+    weight: 100
+    value: 100
+    quality: 1
+    atk: 0
+    dmg: 0
+    dv: 0
+    pv: 0
+    dice: 100
+    bits: []
+    elements:
+    altName: []
+    altName_JP: []
+  - _index: 58
+    id: 58
+    alias: pudding
+    name_JP: 薄い色の土
+    name: pale soil
+    category: soil
+    tag:
+    - soil
+    - pudding
+    thing: chunk
+    goods: []
+    minerals: []
+    decal: 9
+    decay: 0
+    grass: 0
+    defFloor: 40
+    defBlock: 1
+    edge: 1
+    ramp: 6
+    idSound: mud
+    soundFoot: dirt
+    hardness: 2
+    groups: []
+    tier: 0
+    chance: 1000
+    weight: 100
+    value: 100
+    quality: 1
+    atk: 0
+    dmg: 0
+    dv: 0
+    pv: 0
+    dice: 100
+    bits: []
+    elements:
+    altName: []
+    altName_JP: []
+  - _index: 59
+    id: 59
+    alias: mahogany
+    name_JP: マホガニー
+    name: mahogany
+    category: wood
+    tag:
+    - mahogany
+    thing: log
+    goods: []
+    minerals: []
+    decal: 17
+    decay: 0
+    grass: 0
+    defFloor: 1
+    defBlock: 1
+    edge: 0
+    ramp: 6
+    idSound: wood
+    soundFoot: wood
+    hardness: 25
+    groups: []
+    tier: 2
+    chance: 1000
+    weight: 100
+    value: 100
+    quality: 10
+    atk: 2
+    dmg: 3
+    dv: 3
+    pv: 6
+    dice: 100
+    bits: []
+    elements: ef02000014000000
+    altName: []
+    altName_JP: []
+  - _index: 60
+    id: 60
+    alias: rosewood
+    name_JP: ローズウッド
+    name: rosewood
+    category: wood
+    tag:
+    - rosewood
+    thing: log
+    goods: []
+    minerals: []
+    decal: 17
+    decay: 0
+    grass: 0
+    defFloor: 1
+    defBlock: 1
+    edge: 0
+    ramp: 6
+    idSound: wood
+    soundFoot: wood
+    hardness: 30
+    groups: []
+    tier: 3
+    chance: 1000
+    weight: 100
+    value: 100
+    quality: 10
+    atk: 2
+    dmg: 3
+    dv: 3
+    pv: 6
+    dice: 100
+    bits: []
+    elements:
+    altName: []
+    altName_JP: []
+  - _index: 61
+    id: 61
+    alias: ice
+    name_JP: 氷
+    name: ice
+    category: rock
+    tag:
+    - ice
+    thing: rock
+    goods: []
+    minerals: []
+    decal: 19
+    decay: 0
+    grass: 0
+    defFloor: 38
+    defBlock: 35
+    edge: 0
+    ramp: 6
+    idSound: glass
+    soundFoot: glass
+    hardness: 15
+    groups: []
+    tier: 0
+    chance: 0
+    weight: 120
+    value: 80
+    quality: 5
+    atk: 0
+    dmg: 0
+    dv: 0
+    pv: 0
+    dice: 110
+    bits:
+    - fire
+    elements:
+    altName: []
+    altName_JP: []
+  - _index: 62
+    id: 62
+    alias: straw
+    name_JP: 藁
+    name: straw
+    category: grass
+    tag:
+    - straw
+    thing: grass
+    goods: []
+    minerals: []
+    decal: 7
+    decay: 0
+    grass: 0
+    defFloor: 36
+    defBlock: 34
+    edge: 0
+    ramp: 6
+    idSound: straw
+    soundFoot: carpet
+    hardness: 2
+    groups:
+    - leather
+    tier: 0
+    chance: 1000
+    weight: 40
+    value: 70
+    quality: 5
+    atk: -1
+    dmg: -1
+    dv: 8
+    pv: 1
+    dice: 100
+    bits: []
+    elements: b703000001000000b6030000feffffff
+    altName:
+    - farmwork
+    altName_JP:
+    - 農作業用の
+  - _index: 63
+    id: 63
+    alias: cedar
+    name_JP: 杉
+    name: cedar
+    category: wood
+    tag:
+    - cedar
+    thing: log
+    goods: []
+    minerals: []
+    decal: 17
+    decay: 0
+    grass: 0
+    defFloor: 1
+    defBlock: 1
+    edge: 0
+    ramp: 6
+    idSound: wood
+    soundFoot: wood
+    hardness: 20
+    groups: []
+    tier: 0
+    chance: 1000
+    weight: 100
+    value: 100
+    quality: 10
+    atk: 2
+    dmg: 3
+    dv: 3
+    pv: 6
+    dice: 100
+    bits: []
+    elements:
+    altName: []
+    altName_JP: []
+  - _index: 64
+    id: 64
+    alias: soil_mystic
+    name_JP: 神秘的な土
+    name: mystic soil
+    category: soil
+    tag:
+    - soil
+    - farm
+    - soil_mystic
+    thing: chunk
+    goods: []
+    minerals: []
+    decal: 9
+    decay: 0
+    grass: 65
+    defFloor: 35
+    defBlock: 1
+    edge: 2
+    ramp: 3
+    idSound: mud
+    soundFoot: dirt
+    hardness: 2
+    groups: []
+    tier: 0
+    chance: 1000
+    weight: 100
+    value: 100
+    quality: 1
+    atk: 0
+    dmg: 0
+    dv: 0
+    pv: 0
+    dice: 100
+    bits: []
+    elements:
+    altName: []
+    altName_JP: []
+  - _index: 65
+    id: 65
+    alias: grass_mystic
+    name_JP: 神秘的な草
+    name: mystic grass
+    category: grass
+    tag:
+    - farm
+    - grass_mystic
+    thing: grass
+    goods: []
+    minerals: []
+    decal: 7
+    decay: 0
+    grass: 0
+    defFloor: 35
+    defBlock: 1
+    edge: 1
+    ramp: 3
+    idSound: grass
+    soundFoot: dirt
+    hardness: 2
+    groups: []
+    tier: 1
+    chance: 1000
+    weight: 100
+    value: 100
+    quality: 3
+    atk: 0
+    dmg: 0
+    dv: 0
+    pv: 0
+    dice: 100
+    bits: []
+    elements:
+    altName: []
+    altName_JP: []
+  - _index: 66
+    id: 66
+    alias: water
+    name_JP: 水
+    name: water
+    category: water
+    tag:
+    - water
+    thing: dye
+    goods: []
+    minerals: []
+    decal: 4
+    decay: 0
+    grass: 0
+    defFloor: 43
+    defBlock: 53
+    edge: 0
+    ramp: 6
+    idSound: jelly
+    soundFoot: water
+    hardness: 1
+    groups: []
+    tier: 0
+    chance: 1000
+    weight: 100
+    value: 100
+    quality: 1
+    atk: 0
+    dmg: 0
+    dv: 0
+    pv: 0
+    dice: 100
+    bits:
+    - fire
+    elements:
+    altName: []
+    altName_JP: []
+  - _index: 67
+    id: 67
+    alias: water_fresh
+    name_JP: 淡水
+    name: fresh water
+    category: water
+    tag:
+    - water_fresh
+    thing: dye
+    goods: []
+    minerals: []
+    decal: 4
+    decay: 0
+    grass: 0
+    defFloor: 44
+    defBlock: 53
+    edge: 0
+    ramp: 6
+    idSound: jelly
+    soundFoot: water
+    hardness: 1
+    groups: []
+    tier: 0
+    chance: 1000
+    weight: 100
+    value: 100
+    quality: 1
+    atk: 0
+    dmg: 0
+    dv: 0
+    pv: 0
+    dice: 100
+    bits:
+    - fire
+    elements:
+    altName: []
+    altName_JP: []
+  - _index: 68
+    id: 68
+    alias: mithril
+    name_JP: ミスリル
+    name: mithril
+    category: ore
+    tag:
+    - mithril
+    thing: ore
+    goods: []
+    minerals: []
+    decal: 13
+    decay: 0
+    grass: 0
+    defFloor: 1
+    defBlock: 1
+    edge: 0
+    ramp: 6
+    idSound: ore
+    soundFoot: stone
+    hardness: 98
+    groups:
+    - metal
+    tier: 3
+    chance: 1000
+    weight: 120
+    value: 420
+    quality: 38
+    atk: 20
+    dmg: 18
+    dv: 25
+    pv: 17
+    dice: 190
+    bits:
+    - fire
+    elements: 3001000003000000
+    altName:
+    - ancient
+    altName_JP:
+    - 古なる
+  - _index: 69
+    id: 69
+    alias: titanium
+    name_JP: タイタニアム
+    name: titanium
+    category: crystal
+    tag:
+    - titanium
+    thing: ore
+    goods: []
+    minerals: []
+    decal: 11
+    decay: 0
+    grass: 0
+    defFloor: 1
+    defBlock: 1
+    edge: 0
+    ramp: 6
+    idSound: ore
+    soundFoot: stone
+    hardness: 89
+    groups:
+    - metal
+    tier: 4
+    chance: 1000
+    weight: 180
+    value: 380
+    quality: 40
+    atk: 21
+    dmg: 18
+    dv: 19
+    pv: 35
+    dice: 180
+    bits:
+    - fire
+    elements: 4600000006000000
+    altName:
+    - stainless
+    altName_JP:
+    - 色褪せぬ
+  - _index: 70
+    id: 70
+    alias: cotton
+    name_JP: 綿
+    name: cotton
+    category: fiber
+    tag:
+    - cotton
+    thing: fiber
+    goods: []
+    minerals: []
+    decal: 15
+    decay: 0
+    grass: 0
+    defFloor: 1
+    defBlock: 1
+    edge: 0
+    ramp: 6
+    idSound: leather
+    soundFoot: carpet
+    hardness: 2
+    groups:
+    - leather
+    tier: 0
+    chance: 1000
+    weight: 40
+    value: 80
+    quality: 8
+    atk: 2
+    dmg: 1
+    dv: 9
+    pv: 0
+    dice: 100
+    bits: []
+    elements: ee02000014000000
+    altName:
+    - lightweight
+    altName_JP:
+    - 薄い
+  - _index: 71
+    id: 71
+    alias: silk
+    name_JP: シルク
+    name: silk
+    category: fiber
+    tag:
+    - silk
+    thing: fiber
+    goods: []
+    minerals: []
+    decal: 15
+    decay: 0
+    grass: 0
+    defFloor: 1
+    defBlock: 1
+    edge: 0
+    ramp: 6
+    idSound: leather
+    soundFoot: carpet
+    hardness: 2
+    groups:
+    - leather
+    tier: 1
+    chance: 1000
+    weight: 60
+    value: 210
+    quality: 17
+    atk: 6
+    dmg: -2
+    dv: 12
+    pv: 2
+    dice: 100
+    bits: []
+    elements: ba03000002000000ee0200001e000000
+    altName:
+    - beautiful
+    altName_JP:
+    - 美しき
+  - _index: 72
+    id: 72
+    alias: scale
+    name_JP: 鱗
+    name: scale
+    category: skin
+    tag:
+    - scale
+    thing: skin
+    goods: []
+    minerals: []
+    decal: 15
+    decay: 0
+    grass: 0
+    defFloor: 1
+    defBlock: 1
+    edge: 0
+    ramp: 6
+    idSound: leather
+    soundFoot: carpet
+    hardness: 4
+    groups:
+    - leather
+    tier: 1
+    chance: 1000
+    weight: 180
+    value: 150
+    quality: 11
+    atk: 14
+    dmg: 6
+    dv: 12
+    pv: 11
+    dice: 120
+    bits:
+    - fire
+    elements: b603000004000000
+    altName:
+    - wrath
+    altName_JP:
+    - 逆鱗に触れし
+  - _index: 73
+    id: 73
+    alias: cashmere
+    name_JP: カシミア
+    name: cashmere
+    category: fiber
+    tag:
+    - cashmere
+    thing: fiber
+    goods: []
+    minerals: []
+    decal: 15
+    decay: 0
+    grass: 0
+    defFloor: 1
+    defBlock: 1
+    edge: 0
+    ramp: 6
+    idSound: leather
+    soundFoot: carpet
+    hardness: 4
+    groups:
+    - leather
+    tier: 2
+    chance: 1000
+    weight: 80
+    value: 320
+    quality: 28
+    atk: 2
+    dmg: 1
+    dv: 15
+    pv: 18
+    dice: 100
+    bits: []
+    elements: b7030000030000004d00000002000000f00200001e000000
+    altName:
+    - warm
+    altName_JP:
+    - 暖かなる
+  - _index: 74
+    id: 74
+    alias: zylon
+    name_JP: ザイロン
+    name: zylon
+    category: fiber
+    tag:
+    - zylon
+    thing: fiber
+    goods: []
+    minerals: []
+    decal: 15
+    decay: 0
+    grass: 0
+    defFloor: 1
+    defBlock: 1
+    edge: 0
+    ramp: 6
+    idSound: leather
+    soundFoot: carpet
+    hardness: 4
+    groups:
+    - leather
+    tier: 3
+    chance: 1000
+    weight: 50
+    value: 220
+    quality: 30
+    atk: 5
+    dmg: 4
+    dv: 21
+    pv: 16
+    dice: 100
+    bits: []
+    elements: bc03000004000000
+    altName:
+    - exotic
+    altName_JP:
+    - 異国からもたらされし
+  - _index: 75
+    id: 75
+    alias: spirit
+    name_JP: 霊布
+    name: spirit cloth
+    category: fiber
+    tag:
+    - spirit
+    thing: fiber
+    goods: []
+    minerals: []
+    decal: 15
+    decay: 0
+    grass: 0
+    defFloor: 1
+    defBlock: 1
+    edge: 0
+    ramp: 6
+    idSound: leather
+    soundFoot: carpet
+    hardness: 7
+    groups:
+    - leather
+    tier: 3
+    chance: 1000
+    weight: 40
+    value: 360
+    quality: 45
+    atk: 3
+    dmg: 2
+    dv: 34
+    pv: 6
+    dice: 100
+    bits: []
+    elements: 4f00000005000000
+    altName:
+    - otherworldly
+    altName_JP:
+    - この世ならざる
+  - _index: 76
+    id: 76
+    alias: dusk
+    name_JP: 宵晒
+    name: dawn cloth
+    category: fiber
+    tag:
+    - dusk
+    thing: fiber
+    goods: []
+    minerals: []
+    decal: 15
+    decay: 0
+    grass: 0
+    defFloor: 1
+    defBlock: 1
+    edge: 0
+    ramp: 6
+    idSound: leather
+    soundFoot: carpet
+    hardness: 8
+    groups:
+    - leather
+    tier: 4
+    chance: 500
+    weight: 45
+    value: 460
+    quality: 46
+    atk: 10
+    dmg: 8
+    dv: 35
+    pv: 15
+    dice: 100
+    bits: []
+    elements: 3d00000005000000
+    altName:
+    - dusk
+    altName_JP:
+    - 宵闇をまといし
+  - _index: 77
+    id: 77
+    alias: griffon
+    name_JP: 翼鳥鱗
+    name: griffon scale
+    category: skin
+    tag:
+    - griffon
+    thing: skin
+    goods: []
+    minerals: []
+    decal: 15
+    decay: 0
+    grass: 0
+    defFloor: 1
+    defBlock: 1
+    edge: 0
+    ramp: 6
+    idSound: leather
+    soundFoot: carpet
+    hardness: 12
+    groups:
+    - leather
+    tier: 4
+    chance: 1000
+    weight: 90
+    value: 360
+    quality: 42
+    atk: 16
+    dmg: 17
+    dv: 32
+    pv: 24
+    dice: 150
+    bits:
+    - fire
+    elements: 9600000006000000
+    altName:
+    - fallen
+    altName_JP:
+    - 翼を折られし
+  - _index: 78
+    id: 78
+    alias: plastic
+    name_JP: プラスチック
+    name: plastic
+    category: ore
+    tag:
+    - plastic
+    thing: ore
+    goods: []
+    minerals: []
+    decal: 11
+    decay: 0
+    grass: 0
+    defFloor: 1
+    defBlock: 1
+    edge: 0
+    ramp: 6
+    idSound: ore
+    soundFoot: stone
+    hardness: 10
+    groups:
+    - metal
+    - leather
+    tier: 1
+    chance: 1000
+    weight: 60
+    value: 120
+    quality: 11
+    atk: 12
+    dmg: 1
+    dv: 16
+    pv: 4
+    dice: 100
+    bits:
+    - fire
+    elements:
+    altName:
+    - transparent
+    altName_JP:
+    - 透き通った
+  - _index: 79
+    id: 79
+    alias: soil_blue
+    name_JP: 青い土
+    name: blue soil
+    category: soil
+    tag:
+    - soil
+    - farm
+    - soil_blue
+    thing: chunk
+    goods: []
+    minerals: []
+    decal: 9
+    decay: 0
+    grass: 7
+    defFloor: 40
+    defBlock: 1
+    edge: 2
+    ramp: 3
+    idSound: mud
+    soundFoot: dirt
+    hardness: 2
+    groups: []
+    tier: 0
+    chance: 1000
+    weight: 100
+    value: 100
+    quality: 1
+    atk: 0
+    dmg: 0
+    dv: 0
+    pv: 0
+    dice: 100
+    bits:
+    - fire
+    elements:
+    altName: []
+    altName_JP: []
+  - _index: 80
+    id: 80
+    alias: wool
+    name_JP: ウール
+    name: wool
+    category: fiber
+    tag:
+    - wool
+    thing: fiber
+    goods: []
+    minerals: []
+    decal: 15
+    decay: 0
+    grass: 0
+    defFloor: 1
+    defBlock: 1
+    edge: 0
+    ramp: 6
+    idSound: leather
+    soundFoot: carpet
+    hardness: 4
+    groups:
+    - leather
+    tier: 2
+    chance: 1000
+    weight: 70
+    value: 160
+    quality: 25
+    atk: 3
+    dmg: 3
+    dv: 16
+    pv: 12
+    dice: 100
+    bits: []
+    elements: b703000002000000
+    altName:
+    - soft
+    altName_JP:
+    - 柔らかい
+  - _index: 81
+    id: 81
+    alias: spidersilk
+    name_JP: 蜘蛛糸
+    name: spider silk
+    category: fiber
+    tag:
+    - spidersilk
+    thing: fiber
+    goods: []
+    minerals: []
+    decal: 15
+    decay: 0
+    grass: 0
+    defFloor: 1
+    defBlock: 1
+    edge: 0
+    ramp: 6
+    idSound: leather
+    soundFoot: carpet
+    hardness: 2
+    groups:
+    - leather
+    tier: 2
+    chance: 1000
+    weight: 50
+    value: 240
+    quality: 26
+    atk: 7
+    dmg: 3
+    dv: 22
+    pv: 14
+    dice: 100
+    bits: []
+    elements: ef0200001e000000
+    altName:
+    - entangled
+    altName_JP:
+    - 絡みつく
+  - _index: 82
+    id: 82
+    alias: ash
+    name_JP: 灰
+    name: ash
+    category: soil
+    tag:
+    - soil
+    - farm
+    - carbone
+    - ash
+    thing: chunk
+    goods: []
+    minerals: []
+    decal: 9
+    decay: 0
+    grass: 5
+    defFloor: 40
+    defBlock: 1
+    edge: 2
+    ramp: 3
+    idSound: mud
+    soundFoot: dirt
+    hardness: 2
+    groups: []
+    tier: 0
+    chance: 0
+    weight: 100
+    value: 100
+    quality: 1
+    atk: 0
+    dmg: 0
+    dv: 0
+    pv: 0
+    dice: 100
+    bits: []
+    elements:
+    altName: []
+    altName_JP: []
+  - _index: 83
+    id: 83
+    alias: redsoil
+    name_JP: 赤土
+    name: red soil
+    category: soil
+    tag:
+    - soil
+    - farm
+    - redsoil
+    thing: chunk
+    goods: []
+    minerals: []
+    decal: 9
+    decay: 0
+    grass: 5
+    defFloor: 40
+    defBlock: 1
+    edge: 2
+    ramp: 3
+    idSound: mud
+    soundFoot: dirt
+    hardness: 2
+    groups: []
+    tier: 0
+    chance: 1000
+    weight: 100
+    value: 100
+    quality: 1
+    atk: 0
+    dmg: 0
+    dv: 0
+    pv: 0
+    dice: 100
+    bits: []
+    elements:
+    altName: []
+    altName_JP: []
+  - _index: 84
+    id: 84
+    alias: fir
+    name_JP: モミ
+    name: fir
+    category: wood
+    tag:
+    - fir
+    thing: log
+    goods: []
+    minerals: []
+    decal: 17
+    decay: 0
+    grass: 0
+    defFloor: 1
+    defBlock: 1
+    edge: 0
+    ramp: 6
+    idSound: wood
+    soundFoot: wood
+    hardness: 20
+    groups: []
+    tier: 1
+    chance: 1000
+    weight: 100
+    value: 100
+    quality: 10
+    atk: 2
+    dmg: 3
+    dv: 3
+    pv: 6
+    dice: 100
+    bits: []
+    elements: ee0200001e000000
+    altName: []
+    altName_JP: []
+  - _index: 85
+    id: 85
+    alias: palm
+    name_JP: パルル
+    name: palulu
+    category: wood
+    tag:
+    - palm
+    thing: log
+    goods: []
+    minerals: []
+    decal: 17
+    decay: 0
+    grass: 0
+    defFloor: 1
+    defBlock: 1
+    edge: 0
+    ramp: 6
+    idSound: wood
+    soundFoot: wood
+    hardness: 20
+    groups: []
+    tier: 1
+    chance: 1000
+    weight: 100
+    value: 100
+    quality: 10
+    atk: 2
+    dmg: 3
+    dv: 3
+    pv: 6
+    dice: 100
+    bits: []
+    elements: f00200001e000000
+    altName: []
+    altName_JP: []
+  - _index: 86
+    id: 86
+    alias: soil_light
+    name_JP: 明るい土
+    name: light soil
+    category: soil
+    tag:
+    - soil
+    - farm
+    - soil_light
+    thing: chunk
+    goods: []
+    minerals: []
+    decal: 9
+    decay: 0
+    grass: 5
+    defFloor: 40
+    defBlock: 1
+    edge: 2
+    ramp: 3
+    idSound: mud
+    soundFoot: dirt
+    hardness: 2
+    groups: []
+    tier: 0
+    chance: 1000
+    weight: 100
+    value: 100
+    quality: 1
+    atk: 0
+    dmg: 0
+    dv: 0
+    pv: 0
+    dice: 100
+    bits:
+    - fire
+    elements:
+    altName: []
+    altName_JP: []
+  - _index: 87
+    id: 87
+    alias: soil_yellow
+    name_JP: 黄色い土
+    name: yellow soil
+    category: soil
+    tag:
+    - soil
+    - farm
+    - soil_yellow
+    thing: chunk
+    goods: []
+    minerals: []
+    decal: 9
+    decay: 0
+    grass: 5
+    defFloor: 40
+    defBlock: 1
+    edge: 2
+    ramp: 3
+    idSound: mud
+    soundFoot: dirt
+    hardness: 2
+    groups: []
+    tier: 0
+    chance: 1000
+    weight: 100
+    value: 100
+    quality: 1
+    atk: 0
+    dmg: 0
+    dv: 0
+    pv: 0
+    dice: 100
+    bits:
+    - fire
+    elements:
+    altName: []
+    altName_JP: []
+  - _index: 88
+    id: 88
+    alias: water_sea
+    name_JP: 海水
+    name: sea water
+    category: water
+    tag:
+    - water_sea
+    thing: dye
+    goods: []
+    minerals: []
+    decal: 4
+    decay: 0
+    grass: 0
+    defFloor: 44
+    defBlock: 53
+    edge: 0
+    ramp: 6
+    idSound: jelly
+    soundFoot: water
+    hardness: 1
+    groups: []
+    tier: 0
+    chance: 1000
+    weight: 100
+    value: 100
+    quality: 1
+    atk: 0
+    dmg: 0
+    dv: 0
+    pv: 0
+    dice: 100
+    bits:
+    - fire
+    elements:
+    altName: []
+    altName_JP: []
+  - _index: 89
+    id: 89
+    alias: water_tropical
+    name_JP: 南の島の水
+    name: tropical water
+    category: water
+    tag:
+    - water_tropical
+    thing: dye
+    goods: []
+    minerals: []
+    decal: 4
+    decay: 0
+    grass: 0
+    defFloor: 44
+    defBlock: 53
+    edge: 0
+    ramp: 6
+    idSound: jelly
+    soundFoot: water
+    hardness: 1
+    groups: []
+    tier: 0
+    chance: 1000
+    weight: 100
+    value: 100
+    quality: 1
+    atk: 0
+    dmg: 0
+    dv: 0
+    pv: 0
+    dice: 100
+    bits:
+    - fire
+    elements:
+    altName: []
+    altName_JP: []
+  - _index: 90
+    id: 90
+    alias: sand_white
+    name_JP: 白砂
+    name: white sand
+    category: soil
+    tag:
+    - soil
+    - sand
+    - farm
+    - sand_white
+    thing: chunk
+    goods: []
+    minerals: []
+    decal: 11
+    decay: 0
+    grass: 0
+    defFloor: 33
+    defBlock: 33
+    edge: 3
+    ramp: 6
+    idSound: mud
+    soundFoot: sand
+    hardness: 3
+    groups: []
+    tier: 0
+    chance: 1000
+    weight: 50
+    value: 80
+    quality: 1
+    atk: -5
+    dmg: -5
+    dv: -5
+    pv: -5
+    dice: 100
+    bits:
+    - fire
+    elements:
+    altName: []
+    altName_JP: []
+  - _index: 91
+    id: 91
+    alias: hemp
+    name_JP: 麻
+    name: hemp
+    category: fiber
+    tag:
+    - hemp
+    thing: fiber
+    goods: []
+    minerals: []
+    decal: 15
+    decay: 0
+    grass: 0
+    defFloor: 1
+    defBlock: 1
+    edge: 0
+    ramp: 6
+    idSound: leather
+    soundFoot: carpet
+    hardness: 2
+    groups:
+    - leather
+    tier: 0
+    chance: 1000
+    weight: 60
+    value: 90
+    quality: 6
+    atk: 1
+    dmg: 1
+    dv: 7
+    pv: 14
+    dice: 100
+    bits: []
+    elements: ef020000f6ffffff
+    altName:
+    - tough
+    altName_JP:
+    - 強靭なる
+  - _index: 92
+    id: 92
+    alias: willow
+    name_JP: 柳
+    name: willow
+    category: wood
+    tag:
+    - willow
+    thing: log
+    goods: []
+    minerals: []
+    decal: 17
+    decay: 0
+    grass: 0
+    defFloor: 1
+    defBlock: 1
+    edge: 0
+    ramp: 6
+    idSound: wood
+    soundFoot: wood
+    hardness: 20
+    groups: []
+    tier: 3
+    chance: 1000
+    weight: 100
+    value: 100
+    quality: 12
+    atk: 2
+    dmg: 3
+    dv: 3
+    pv: 6
+    dice: 100
+    bits: []
+    elements: f002000014000000
+    altName: []
+    altName_JP: []
+  - _index: 93
+    id: 93
+    alias: cherryblossom
+    name_JP: 桜
+    name: cherryblossom
+    category: wood
+    tag:
+    - coral
+    - cherryblossom
+    thing: log
+    goods: []
+    minerals: []
+    decal: 17
+    decay: 0
+    grass: 0
+    defFloor: 1
+    defBlock: 1
+    edge: 0
+    ramp: 6
+    idSound: wood
+    soundFoot: wood
+    hardness: 20
+    groups: []
+    tier: 4
+    chance: 1000
+    weight: 100
+    value: 100
+    quality: 20
+    atk: 2
+    dmg: 3
+    dv: 3
+    pv: 6
+    dice: 100
+    bits: []
+    elements: f00200000a000000ee02000014000000
+    altName: []
+    altName_JP: []
+  - _index: 94
+    id: 94
+    alias: process
+    name_JP: 加工物
+    name: processed food
+    category: organic
+    tag:
+    - food
+    - process
+    thing: fragment
+    goods: []
+    minerals: []
+    decal: 2
+    decay: 0
+    grass: 0
+    defFloor: 1
+    defBlock: 1
+    edge: 0
+    ramp: 6
+    idSound: leather
+    soundFoot:
+    hardness: 1
+    groups: []
+    tier: 0
+    chance: 1000
+    weight: 100
+    value: 100
+    quality: 10
+    atk: 0
+    dmg: 0
+    dv: 0
+    pv: 0
+    dice: 100
+    bits: []
+    elements: 0a00000001000000
+    altName: []
+    altName_JP: []
+  - _index: 95
+    id: 95
+    alias: carbone
+    name_JP: 炭
+    name: carbon
+    category: wood
+    tag:
+    - carbone
+    thing: log
+    goods: []
+    minerals: []
+    decal: 17
+    decay: 0
+    grass: 0
+    defFloor: 1
+    defBlock: 1
+    edge: 0
+    ramp: 6
+    idSound: wood
+    soundFoot: wood
+    hardness: 20
+    groups: []
+    tier: 1
+    chance: 1000
+    weight: 100
+    value: 100
+    quality: 6
+    atk: 2
+    dmg: 3
+    dv: 3
+    pv: 6
+    dice: 100
+    bits:
+    - fire
+    elements:
+    altName: []
+    altName_JP: []
+  - _index: 96
+    id: 96
+    alias: poplar
+    name_JP: ポプラ
+    name: poplar
+    category: wood
+    tag:
+    - poplar
+    thing: log
+    goods: []
+    minerals: []
+    decal: 7
+    decay: 0
+    grass: 0
+    defFloor: 1
+    defBlock: 1
+    edge: 0
+    ramp: 6
+    idSound: wood
+    soundFoot: wood
+    hardness: 20
+    groups: []
+    tier: 1
+    chance: 1000
+    weight: 100
+    value: 100
+    quality: 10
+    atk: 2
+    dmg: 3
+    dv: 3
+    pv: 6
+    dice: 100
+    bits: []
+    elements:
+    altName: []
+    altName_JP: []
+  - _index: 97
+    id: 97
+    alias: sand_sea
+    name_JP: 海砂
+    name: sea sand
+    category: soil
+    tag:
+    - soil
+    - sand
+    - farm
+    - sand_sea
+    thing: chunk
+    goods: []
+    minerals: []
+    decal: 11
+    decay: 0
+    grass: 0
+    defFloor: 33
+    defBlock: 33
+    edge: 3
+    ramp: 6
+    idSound: mud
+    soundFoot: sand
+    hardness: 3
+    groups: []
+    tier: 0
+    chance: 1000
+    weight: 50
+    value: 80
+    quality: 1
+    atk: -5
+    dmg: -5
+    dv: -5
+    pv: -5
+    dice: 100
+    bits:
+    - fire
+    elements:
+    altName: []
+    altName_JP: []
+  - _index: 98
+    id: 98
+    alias: bamboo
+    name_JP: 竹
+    name: bamboo
+    category: wood
+    tag:
+    - bamboo
+    thing: log
+    goods: []
+    minerals: []
+    decal: 17
+    decay: 0
+    grass: 0
+    defFloor: 1
+    defBlock: 1
+    edge: 0
+    ramp: 6
+    idSound: wood
+    soundFoot: wood
+    hardness: 35
+    groups: []
+    tier: 3
+    chance: 1000
+    weight: 100
+    value: 100
+    quality: 16
+    atk: 2
+    dmg: 3
+    dv: 3
+    pv: 6
+    dice: 100
+    bits: []
+    elements: ee0200000a000000
+    altName: []
+    altName_JP: []
+  - _index: 99
+    id: 99
+    alias: amethyst
+    name_JP: アメジスト
+    name: amethyst
+    category: crystal
+    tag:
+    - amethyst
+    thing: fragment
+    goods: []
+    minerals: []
+    decal: 13
+    decay: 0
+    grass: 0
+    defFloor: 1
+    defBlock: 1
+    edge: 0
+    ramp: 6
+    idSound: glass
+    soundFoot: glass
+    hardness: 72
+    groups:
+    - metal
+    tier: 3
+    chance: 1000
+    weight: 90
+    value: 250
+    quality: 38
+    atk: 14
+    dmg: 26
+    dv: 10
+    pv: 18
+    dice: 200
+    bits:
+    - fire
+    elements: 4d00000003000000ba03000003000000
+    altName:
+    - bewitching
+    altName_JP:
+    - 妖艶なる
+  - _index: 100
+    id: 100
+    alias: feywood
+    name_JP: フェイウッド
+    name: feywood
+    category: wood
+    tag:
+    - coral
+    - feywood
+    thing: log
+    goods: []
+    minerals: []
+    decal: 17
+    decay: 0
+    grass: 0
+    defFloor: 1
+    defBlock: 1
+    edge: 0
+    ramp: 6
+    idSound: wood
+    soundFoot: wood
+    hardness: 60
+    groups: []
+    tier: 4
+    chance: 1000
+    weight: 80
+    value: 100
+    quality: 28
+    atk: 12
+    dmg: 5
+    dv: 16
+    pv: 5
+    dice: 140
+    bits: []
+    elements: ee0200000a000000ef0200001e0000009b01000005000000c103000001000000
+    altName: []
+    altName_JP: []
+  - _index: 101
+    id: 101
+    alias: coralwood
+    name_JP: コーラルウッド
+    name: coralwood
+    category: wood
+    tag:
+    - coral
+    - coralwood
+    thing: log
+    goods: []
+    minerals: []
+    decal: 17
+    decay: 0
+    grass: 0
+    defFloor: 1
+    defBlock: 1
+    edge: 0
+    ramp: 6
+    idSound: wood
+    soundFoot: wood
+    hardness: 52
+    groups: []
+    tier: 3
+    chance: 1000
+    weight: 125
+    value: 100
+    quality: 10
+    atk: 4
+    dmg: 11
+    dv: 7
+    pv: 15
+    dice: 150
+    bits: []
+    elements: f002000014000000ad0100000a0000009c01000014000000bd03000002000000fb02000032000000
+    altName: []
+    altName_JP: []
+  - _index: 102
+    id: 102
+    alias: rosequartz
+    name_JP: ローズクオーツ
+    name: rose quartz
+    category: crystal
+    tag:
+    - coral
+    - rosequartz
+    thing: fragment
+    goods: []
+    minerals: []
+    decal: 13
+    decay: 0
+    grass: 0
+    defFloor: 1
+    defBlock: 1
+    edge: 0
+    ramp: 6
+    idSound: glass
+    soundFoot: glass
+    hardness: 65
+    groups:
+    - metal
+    tier: 3
+    chance: 300
+    weight: 90
+    value: 260
+    quality: 35
+    atk: 22
+    dmg: 12
+    dv: 20
+    pv: 13
+    dice: 150
+    bits:
+    - fire
+    elements: 4d00000004000000a101000001000000
+    altName:
+    - lovely
+    altName_JP:
+    - 愛らしい
+  - _index: 103
+    id: 103
+    alias: cream
+    name_JP: 生クリーム
+    name: fresh cream
+    category: water
+    tag:
+    - food
+    - cream
+    thing: dye
+    goods: []
+    minerals: []
+    decal: 4
+    decay: 0
+    grass: 0
+    defFloor: 43
+    defBlock: 53
+    edge: 0
+    ramp: 6
+    idSound: jelly
+    soundFoot: water
+    hardness: 3
+    groups: []
+    tier: 0
+    chance: 1000
+    weight: 100
+    value: 100
+    quality: 1
+    atk: 0
+    dmg: 0
+    dv: 0
+    pv: 0
+    dice: 100
+    bits:
+    - fire
+    elements: 0a00000001000000
+    altName: []
+    altName_JP: []
+  - _index: 104
+    id: 104
+    alias: amber
+    name_JP: 琥珀
+    name: amber
+    category: gem
+    tag:
+    - amber
+    thing: ore_gem
+    goods: []
+    minerals: []
+    decal: 13
+    decay: 0
+    grass: 0
+    defFloor: 1
+    defBlock: 1
+    edge: 0
+    ramp: 6
+    idSound: ore
+    soundFoot: stone
+    hardness: 22
+    groups: []
+    tier: 0
+    chance: 250
+    weight: 80
+    value: 150
+    quality: 14
+    atk: 10
+    dmg: 8
+    dv: 9
+    pv: 8
+    dice: 110
+    bits: []
+    elements:
+    altName: []
+    altName_JP: []
+  - _index: 105
+    id: 105
+    alias: magma
+    name_JP: マグマ
+    name: magma
+    category: water
+    tag:
+    - magma
+    thing: dye
+    goods: []
+    minerals: []
+    decal: 4
+    decay: 0
+    grass: 0
+    defFloor: 43
+    defBlock: 53
+    edge: 0
+    ramp: 6
+    idSound: jelly
+    soundFoot: water
+    hardness: 8
+    groups: []
+    tier: 0
+    chance: 1000
+    weight: 100
+    value: 100
+    quality: 1
+    atk: 0
+    dmg: 0
+    dv: 0
+    pv: 0
+    dice: 100
+    bits:
+    - fire
+    elements:
+    altName: []
+    altName_JP: []
+  - _index: 106
+    id: 106
+    alias: blood
+    name_JP: 血
+    name: blood
+    category: water
+    tag:
+    - blood
+    thing: dye
+    goods: []
+    minerals: []
+    decal: 4
+    decay: 0
+    grass: 0
+    defFloor: 43
+    defBlock: 53
+    edge: 0
+    ramp: 6
+    idSound: jelly
+    soundFoot: water
+    hardness: 4
+    groups: []
+    tier: 0
+    chance: 1000
+    weight: 100
+    value: 100
+    quality: 1
+    atk: 0
+    dmg: 0
+    dv: 0
+    pv: 0
+    dice: 100
+    bits:
+    - fire
+    elements: 0a00000001000000
+    altName: []
+    altName_JP: []
+  - _index: 107
+    id: 107
+    alias: obsidian_void
+    name_JP: 真なる黒曜
+    name: true obsidian
+    category: ore
+    tag:
+    - obsidian_void
+    thing: ore
+    goods: []
+    minerals: []
+    decal: 11
+    decay: 0
+    grass: 0
+    defFloor: 1
+    defBlock: 1
+    edge: 0
+    ramp: 6
+    idSound: rock
+    soundFoot: stone
+    hardness: 220
+    groups:
+    - metal
+    - leather
+    tier: 6
+    chance: 0
+    weight: 160
+    value: 160
+    quality: 16
+    atk: 16
+    dmg: 10
+    dv: 13
+    pv: 14
+    dice: 140
+    bits:
+    - fire
+    elements: bf03000003000000d201000014000000
+    altName:
+    - 'lawbreaking '
+    altName_JP:
+    - 摂理を断つ
+  - _index: 108
+    id: 108
+    alias: gold_elder
+    name_JP: エルダーゴールド
+    name: elder gold
+    category: gem
+    tag:
+    - gold_elder
+    thing: ore_gem
+    goods: []
+    minerals: []
+    decal: 13
+    decay: 0
+    grass: 0
+    defFloor: 1
+    defBlock: 1
+    edge: 0
+    ramp: 6
+    idSound: ore
+    soundFoot: stone
+    hardness: 192
+    groups:
+    - metal
+    - leather
+    tier: 6
+    chance: 0
+    weight: 260
+    value: 400
+    quality: 34
+    atk: 13
+    dmg: 18
+    dv: 14
+    pv: 22
+    dice: 140
+    bits:
+    - fire
+    - acid
+    elements: 4600000003000000ef0200001e000000
+    altName:
+    - dusk
+    altName_JP:
+    - 黄昏の
+  - _index: 109
+    id: 109
+    alias: orichalcum
+    name_JP: オリハルコン
+    name: orichalcum
+    category: ore
+    tag:
+    - orichalcum
+    thing: ore
+    goods: []
+    minerals: []
+    decal: 11
+    decay: 0
+    grass: 0
+    defFloor: 1
+    defBlock: 1
+    edge: 0
+    ramp: 6
+    idSound: ore
+    soundFoot: stone
+    hardness: 136
+    groups:
+    - metal
+    tier: 5
+    chance: 0
+    weight: 400
+    value: 420
+    quality: 42
+    atk: 11
+    dmg: 38
+    dv: 8
+    pv: 42
+    dice: 240
+    bits:
+    - fire
+    elements: 4700000003000000
+    altName:
+    - unbreakable
+    altName_JP:
+    - 砕けることなき
+  - _index: 110
+    id: 110
+    alias: steel_deep
+    name_JP: 深淵鋼
+    name: deep steel
+    category: ore
+    tag:
+    - coral
+    - steel_deep
+    thing: ore
+    goods: []
+    minerals: []
+    decal: 11
+    decay: 0
+    grass: 0
+    defFloor: 1
+    defBlock: 1
+    edge: 0
+    ramp: 6
+    idSound: ore
+    soundFoot: stone
+    hardness: 154
+    groups:
+    - metal
+    tier: 5
+    chance: 0
+    weight: 270
+    value: 200
+    quality: 21
+    atk: 12
+    dmg: 13
+    dv: 8
+    pv: 18
+    dice: 140
+    bits:
+    - fire
+    - acid
+    elements:
+    altName:
+    - abyssal
+    altName_JP:
+    - 深淵を映す
+  - _index: 111
+    id: 111
+    alias: netherite
+    name_JP: ネザライト
+    name: netherite
+    category: ore
+    tag:
+    - coral
+    - netherite
+    thing: ore
+    goods: []
+    minerals: []
+    decal: 11
+    decay: 0
+    grass: 0
+    defFloor: 1
+    defBlock: 1
+    edge: 0
+    ramp: 6
+    idSound: ore
+    soundFoot: stone
+    hardness: 129
+    groups:
+    - metal
+    tier: 5
+    chance: 0
+    weight: 270
+    value: 200
+    quality: 21
+    atk: 12
+    dmg: 13
+    dv: 8
+    pv: 18
+    dice: 140
+    bits:
+    - fire
+    - acid
+    elements:
+    altName:
+    - 'infernal '
+    altName_JP:
+    - 煉獄で鍛えられし
+  - _index: 112
+    id: 112
+    alias: eternity
+    name_JP: 永砂
+    name: eternal sand
+    category: crystal
+    tag:
+    - eternity
+    thing: fragment
+    goods: []
+    minerals: []
+    decal: 11
+    decay: 0
+    grass: 0
+    defFloor: 1
+    defBlock: 1
+    edge: 0
+    ramp: 6
+    idSound: glass
+    soundFoot: glass
+    hardness: 300
+    groups:
+    - metal
+    - leather
+    tier: 7
+    chance: 0
+    weight: 80
+    value: 650
+    quality: 48
+    atk: 8
+    dmg: 45
+    dv: 35
+    pv: 8
+    dice: 250
+    bits: []
+    elements: 4f00000005000000990100000a000000
+    altName:
+    - infinite
+    altName_JP:
+    - 無限の
+  - _index: 113
+    id: 113
+    alias: iron_unfading
+    name_JP: うつろわざる鉄
+    name: unfading iron
+    category: ore
+    tag:
+    - iron_unfading
+    thing: ore
+    goods: []
+    minerals: []
+    decal: 11
+    decay: 0
+    grass: 0
+    defFloor: 1
+    defBlock: 1
+    edge: 0
+    ramp: 6
+    idSound: ore
+    soundFoot: metal
+    hardness: 350
+    groups:
+    - metal
+    - leather
+    tier: 7
+    chance: 0
+    weight: 260
+    value: 150
+    quality: 14
+    atk: 8
+    dmg: 8
+    dv: 3
+    pv: 14
+    dice: 135
+    bits:
+    - fire
+    elements: b603000002000000
+    altName:
+    - unfading
+    altName_JP:
+    - うつろわざる
+  - _index: 114
+    id: 114
+    alias: cloud
+    name_JP: 雲
+    name: cloud
+    category: fiber
+    tag:
+    - cloud
+    thing: fiber
+    goods: []
+    minerals: []
+    decal: 15
+    decay: 0
+    grass: 0
+    defFloor: 1
+    defBlock: 1
+    edge: 0
+    ramp: 6
+    idSound: leather
+    soundFoot: carpet
+    hardness: 2
+    groups:
+    - leather
+    tier: 2
+    chance: 1
+    weight: 20
+    value: 240
+    quality: 26
+    atk: 0
+    dmg: 0
+    dv: 0
+    pv: 0
+    dice: 100
+    bits: []
+    elements:
+    altName:
+    - puffy
+    altName_JP:
+    - ふわふわの

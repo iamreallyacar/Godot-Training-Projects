@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 146794686, guid: 6a0938bb91b3dc6020d44f3ea6b44507, type: 3}
+  m_Name: brush sand_plain
+  m_EditorClassIdentifier:
+  Tileset: {fileID: 11400000, guid: b0db12f6fdf97404a8e6da6d3aa95d7e, type: 2}
+  Params:
+    m_paramList: []
+  m_group: 7
+  m_autotilingMode: 21
+  m_showInPalette: 1
+  TileIds: 540000005400000054000000670000005400000054000000650000005d0000005400000066000000540000005e000000640000005c0000005f00000054000000
+  InteriorCornerTileIds: 63000000620000006100000060000000

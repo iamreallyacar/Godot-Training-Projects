@@ -1,0 +1,101 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -1310679766, guid: 7d6360ce7459a200d1e8f8d2aa23e968, type: 3}
+  m_Name: _Debug Public
+  m_EditorClassIdentifier:
+  startScene: 0
+  startLoadout: 0
+  startParty: 0
+  startHour: 8
+  startSetting:
+    race:
+    job:
+    lv: 0
+  startZone:
+  showSceneSelector: 0
+  skipModSync: 0
+  langCode: 10
+  ignorePool: 0
+  resetPlayerConfig: 0
+  dontUseThread: 1
+  useNewConfig: 0
+  ignoreAutoSave: 0
+  alwaysResetWindow: 0
+  validateData: 0
+  dontCompressSave: 0
+  skipMod: 0
+  command:
+  debugInput: 0
+  keypadDebug: 0
+  debugHotkeys: 0
+  advanceMin: 0
+  testLOS: 0
+  testLOS2: 0
+  debugProps: 0
+  revealMap: 0
+  debugHoard: 1
+  revealInner: 0
+  ignorePopup: 1
+  skipEvent: 0
+  skipNerun: 0
+  showTone: 0
+  showExtra: 0
+  test: 0
+  godMode: 0
+  randomResource: 0
+  debugScatter: 0
+  _godBuild: 0
+  godCraft: 0
+  godFood: 0
+  ignoreBuildRule: 0
+  ignoreWeight: 0
+  autoIdentify: 0
+  allAbility: 0
+  allSkill: 0
+  allHomeSkill: 0
+  allArt: 0
+  allBGM: 0
+  ignoreEncounter: 0
+  returnAnywhere: 0
+  instaReturn: 0
+  travelAnywhere: 0
+  hidePCItemsInBuild: 0
+  autoAdvanceQuest: 0
+  enableMapPieceEditor: 0
+  testThingQuality: 0
+  numResource: 0
+  unlimitedInterest: 0
+  inviteAnytime: 0
+  marryAnytime: 0
+  showFav: 0
+  alwaysFavFood: 0
+  maxQuests: 0
+  allRecipe: 0
+  allMenu: 0
+  allPolicy: 0
+  allStory: 0
+  logAdv: 0
+  logCombat: 0
+  logDice: 0
+  validatePref: 0
+  param1: 0
+  param2: 0
+  matColorTest:
+    enable: 0
+    color: {r: 0, g: 0, b: 0, a: 0}
+    matColor: 0
+    profile: {fileID: 11400000, guid: 026489f3a66f5714386c87df09a6e85f, type: 2}
+  boradcast: 0
+  testFixedColor: 0
+  fixedColor:
+    serializedVersion: 2
+    rgba: 0

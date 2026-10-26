@@ -1,0 +1,78 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -296334677, guid: ae4c1366b1d887edea2b5d923b08a853, type: 3}
+  m_Name: CellTypeList
+  m_EditorClassIdentifier:
+  Null:
+    name: Null
+    passable: 0
+    color: {r: 1, g: 0.0047169924, b: 0.8033478, a: 1}
+  Wall:
+    name: Wall
+    passable: 0
+    color: {r: 0.3773585, g: 0.3773585, b: 0.3773585, a: 1}
+  Wall2:
+    name: Wall2
+    passable: 0
+    color: {r: 0.21787113, g: 0.24547401, b: 0.3018868, a: 1}
+  Wall3:
+    name: Wall3
+    passable: 0
+    color: {r: 0.05393377, g: 0.0541871, b: 0.11320752, a: 1}
+  Path:
+    name: Path
+    passable: 1
+    color: {r: 0.6792453, g: 0.6792453, b: 0.6792453, a: 1}
+  Door:
+    name: Door
+    passable: 0
+    color: {r: 1, g: 0.5641353, b: 0, a: 1}
+  Entrance:
+    name: Entrance
+    passable: 1
+    color: {r: 0, g: 0.12316942, b: 1, a: 1}
+  Exit:
+    name: Exit
+    passable: 1
+    color: {r: 1, g: 0, b: 0.029988289, a: 1}
+  Maze_A:
+    name: Maze_A
+    passable: 0
+    color: {r: 1, g: 0.514151, b: 0.514151, a: 1}
+  Maze_B:
+    name: Maze_B
+    passable: 0
+    color: {r: 0.8584906, g: 0.4008989, b: 0.4008989, a: 1}
+  Abyss:
+    name: Abyss
+    passable: 1
+    color: {r: 0, g: 0, b: 0, a: 1}
+  PathOutside:
+    name: PathOutside
+    passable: 1
+    color: {r: 0.068084724, g: 0.2830189, b: 0.11547243, a: 1}
+  Frame:
+    name: Frame
+    passable: 0
+    color: {r: 0.2688679, g: 0.6986385, b: 1, a: 1}
+  tmp1:
+    name: tmp1
+    passable: 0
+    color: {r: 0.9281553, g: 0.06132078, b: 1, a: 1}
+  Tower:
+    name: Tower
+    passable: 0
+    color: {r: 0.40000004, g: 0.8235294, b: 0.674554, a: 1}
+  Stairs:
+    name: Stairs
+    passable: 0
+    color: {r: 0.19339621, g: 0.86146766, b: 1, a: 1}

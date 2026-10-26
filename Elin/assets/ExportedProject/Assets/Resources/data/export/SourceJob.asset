@@ -1,0 +1,452 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 1837262, guid: 7d6360ce7459a200d1e8f8d2aa23e968, type: 3}
+  m_Name: SourceJob
+  m_EditorClassIdentifier:
+  autoID: 0
+  isNew: 1
+  nameSheet: Job
+  nameBook: SourceChara.xlsx
+  rows:
+  - _index: 0
+    id: warrior
+    name_JP: 戦士
+    name: warrior
+    playable: 1
+    STR: 10
+    END: 10
+    DEX: 2
+    PER: 0
+    LER: 0
+    WIL: 3
+    MAG: 0
+    CHA: 0
+    SPD: 0
+    elements: 65000000060000006b000000040000006f0000000600000066000000060000006a000000040000006e00000005000000820000000400000084000000040000002c010000050000007b000000030000007a000000030000007805000002000000
+    weapon:
+    - sword
+    - axe
+    - blunt
+    - polearm
+    - scythe
+    equip: warrior
+    domain: 8e030000010000008f030000010000009c03000001000000
+    detail_JP: 戦士は己の肉体を武器に、立ちはだかるものを破壊し突き進みます。魔法の扱いには向いていませんが、その高い戦闘能力には目を見張るものがあります。
+    detail: Warriors use their bodies as weapons, relentlessly destroying obstacles in their path. While they may not be adept at wielding magic, their impressive combat prowess is undeniable.
+  - _index: 1
+    id: thief
+    name_JP: 遺跡荒らし
+    name: thief
+    playable: 1
+    STR: 4
+    END: 4
+    DEX: 8
+    PER: 5
+    LER: 4
+    WIL: 0
+    MAG: 0
+    CHA: 0
+    SPD: 0
+    elements: 65000000030000006b00000004000000660000000300000067000000030000006d000000040000001801000003000000190100000400000025010000040000009600000003000000230100000300000083000000050000007905000002000000
+    weapon:
+    - sword
+    - dagger
+    equip: archer
+    domain: 930300000100000091030000010000009803000001000000
+    detail_JP: 遺跡荒らしは、財宝を目当てに墓や遺跡から貴重品を持ち出すことで生計をたてています。彼らにはそこそこの戦闘能力と、商人と駆け引きをするために必要な才能があります。
+    detail: Thieves make their living by extracting valuable items from tombs and ruins, driven by the allure of treasure. They possess decent combat skills and a knack for negotiating with merchants.
+  - _index: 2
+    id: wizard
+    name_JP: 魔法使い
+    name: wizard
+    playable: 1
+    STR: 0
+    END: 0
+    DEX: 0
+    PER: 4
+    LER: 3
+    WIL: 8
+    MAG: 10
+    CHA: 0
+    SPD: 0
+    elements: 67000000030000006b000000020000001d010000030000003001000005000000310100000300000033010000030000002e010000040000007a05000002000000
+    weapon:
+    - staff
+    equip: mage
+    domain: 8e030000010000008f03000001000000900300000100000092030000010000009903000001000000
+    detail_JP: 魔法使いは、その名のとおり魔法の知識に長けています。魔法使いの生死は、魔法書の取得と管理にかかっています。
+    detail: As the name suggests, wizards are well-versed in the art of magic. Their survival hinges on obtaining and managing their spellbooks.
+  - _index: 3
+    id: farmer
+    name_JP: 農民
+    name: farmer
+    playable: 1
+    STR: 5
+    END: 5
+    DEX: 2
+    PER: 0
+    LER: 8
+    WIL: 5
+    MAG: 0
+    CHA: 0
+    SPD: 0
+    elements: 6e000000060000006a0000000300000067000000030000002c0100000300000032010000020000001e010000050000001f01000004000000e2000000030000007b050000020000007206000001000000
+    weapon:
+    - scythe
+    equip: warrior
+    domain: 8e030000010000008f030000010000009003000001000000
+    detail_JP: 農民は生産を得意とする職業です。彼らは我慢強く、またある程度の身体能力を持っています。
+    detail: Farmers are professionals who excel in production. They are resilient and possess a fair amount of physical ability.
+  - _index: 4
+    id: archer
+    name_JP: 狩人
+    name: archer
+    playable: 1
+    STR: 6
+    END: 4
+    DEX: 8
+    PER: 5
+    LER: 2
+    WIL: 0
+    MAG: 0
+    CHA: 0
+    SPD: 0
+    elements: 68000000050000006d0000000500000066000000030000006b000000040000007800000003000000960000000400000085000000050000002201000003000000e2000000030000007c05000002000000
+    weapon:
+    - dagger
+    - axe
+    equip: archer
+    domain: 900300000100000093030000010000009c03000001000000
+    detail_JP: 狩人は遠隔攻撃のスペシャリストです。多少の打撃能力もありますが、大抵は敵の接近を許さずに倒すことができるでしょう。
+    detail: Archers are specialists in ranged attacks. They may have some melee capabilities, but they typically defeat enemies from a distance without allowing them to get close.
+  - _index: 5
+    id: warmage
+    name_JP: 魔法戦士
+    name: warmage
+    playable: 1
+    STR: 6
+    END: 6
+    DEX: 2
+    PER: 0
+    LER: 0
+    WIL: 4
+    MAG: 7
+    CHA: 0
+    SPD: 0
+    elements: 65000000040000006f0000000400000067000000040000006a000000040000001d01000003000000300100000400000096000000040000008400000003000000e30000000300000078050000010000007a05000001000000
+    weapon:
+    - sword
+    - polearm
+    equip: warrior
+    domain: 8e030000010000008f0300000100000094030000010000009603000001000000
+    detail_JP: 魔法戦士は戦士と魔法使いの中間的な職業で、より打撃に重点を置いています。魔法を使いこなすためにも、バランスをとり成長させることが必要でしょう。
+    detail: Warmages represent an intermediate class between warriors and mages, with a focus on melee combat. To master magic, they must strike a balance and grow in both areas.
+  - _index: 6
+    id: tourist
+    name_JP: 観光客
+    name: tourist
+    playable: 1
+    STR: 0
+    END: 0
+    DEX: 0
+    PER: 0
+    LER: 0
+    WIL: 0
+    MAG: 0
+    CHA: 0
+    SPD: 0
+    elements: c800000003000000f500000003000000f0000000030000007e05000005000000
+    weapon:
+    - dagger
+    - blunt
+    - staff
+    equip: tourist
+    domain: 8e0300000100000095030000010000009803000001000000
+    detail_JP: 観光客はこの世界における伝統的な職業で、予想を裏切らないほど軟弱です。
+    detail: Tourists are a traditional class in this world, and they are predictably fragile.
+  - _index: 7
+    id: pianist
+    name_JP: ピアニスト
+    name: pianist
+    playable: 1
+    STR: 4
+    END: 0
+    DEX: 2
+    PER: 5
+    LER: 6
+    WIL: 0
+    MAG: 2
+    CHA: 8
+    SPD: 0
+    elements: cf00000005000000f1000000050000006c000000040000001d0100000300000023010000030000007d05000002000000
+    weapon:
+    - dagger
+    - blunt
+    - staff
+    equip: pianist
+    domain: 950300000100000092030000010000009603000001000000
+    detail_JP: ピアニストは演奏を生業とする孤高の職業です。彼らは常にピアノを背負っているため、重荷に耐える能力があります。
+    detail: Pianists, the solitary professionals, make a living through their performances. Always burdened with their pianos, they have a remarkable capacity to bear heavy loads.
+  - _index: 8
+    id: priest
+    name_JP: 神官
+    name: priest
+    playable: 1
+    STR: 2
+    END: 2
+    DEX: 0
+    PER: 2
+    LER: 2
+    WIL: 10
+    MAG: 7
+    CHA: 2
+    SPD: 0
+    elements: 6f000000050000006a000000030000006b00000003000000670000000300000032010000050000007b000000040000001d0100000300000030010000030000007a000000040000007f050000010000007a05000001000000
+    weapon:
+    - blunt
+    - staff
+    equip: mage
+    domain: 8e03000001000000900300000100000097030000010000009903000001000000
+    detail_JP: 神官は魔法の能力と供に、若干の肉弾戦への適正を持っています。彼らは信仰する神から、最大限の恩恵を受けることができるでしょう。
+    detail: Alongside their magical abilities, priests possess a certain aptitude for hand-to-hand combat. Their unwavering faith allows them to receive maximum blessings from the gods they serve.
+  - _index: 9
+    id: gunner
+    name_JP: 機工兵
+    name: gunner
+    playable: 1
+    STR: 0
+    END: 2
+    DEX: 5
+    PER: 8
+    LER: 5
+    WIL: 4
+    MAG: 3
+    CHA: 0
+    SPD: 0
+    elements: 69000000060000006f000000030000006d0000000300000085000000050000002501000004000000d200000004000000960000000300000098000000030000007c050000010000007905000001000000
+    weapon:
+    - blunt
+    equip: gunner
+    domain: 8e0300000100000090030000010000009503000001000000
+    detail_JP: 機工兵は銃器と爆薬の扱いに長けた近代兵器の専門家です。彼らはイエルが産み出した最新の兵器、または古代の機械の遺物を巧みに操ることができます。
+    detail: Gunners are experts in modern weaponry, skilled in handling firearms and explosives. They can adeptly operate the latest weapons produced by Yerl, as well as artifacts of ancient machinery.
+  - _index: 10
+    id: inquisitor
+    name_JP: 異端審問官
+    name: inquisitor
+    playable: 4
+    STR: 7
+    END: 4
+    DEX: 4
+    PER: 7
+    LER: 0
+    WIL: 4
+    MAG: 0
+    CHA: 0
+    SPD: 0
+    elements: 65000000030000006b0000000300000069000000050000006d00000004000000320100000400000085000000040000001d010000030000003001000004000000960000000400000088050000010000007f05000001000000
+    weapon:
+    - sword
+    equip: gunner
+    domain: 910300000100000092030000010000009603000001000000
+    detail_JP: 異端審問官は異端や他教を排除することに情熱を燃やす聖職者です。彼らは銃器の扱いに長け、身軽な装備で機敏な立ち回りを得意とします。異端審問官は敵対者に破門を宣告し神の恩恵をはく奪することができます。
+    detail: Inquisitors are clergy passionate about rooting out heresy and other faiths. They are skilled in the use of firearms and excel in agile maneuvers with light equipment. Inquisitors can excommunicate adversaries, stripping them of divine grace.
+  - _index: 11
+    id: paladin
+    name_JP: パラディン
+    name: paladin
+    playable: 4
+    STR: 7
+    END: 8
+    DEX: 0
+    PER: 0
+    LER: 0
+    WIL: 4
+    MAG: 0
+    CHA: 6
+    SPD: 0
+    elements: 65000000060000006f000000060000006a00000006000000820000000500000084000000040000002c0100000300000030010000030000007a000000040000007f050000020000008005000001000000
+    weapon:
+    - sword
+    - blunt
+    - polearm
+    equip: warrior
+    domain: 8e0300000100000090030000010000009703000001000000
+    detail_JP: パラディンは神に忠誠を誓う狂信的な戦士です。彼らは両手持ちの武器を振りかざし、常に戦闘の矢面に立ち味方を守ります。ジュアのパラディンは、特にその敬虔さと勇猛さで有名です。
+    detail: Paladins are zealous warriors who swear loyalty to their deity. They wield two-handed weapons and are always at the forefront of battle, protecting their allies. The paladins of Jure are particularly renowned for their devoutness and bravery.
+  - _index: 12
+    id: witch
+    name_JP: 魔女
+    name: witch
+    playable: 5
+    STR: 0
+    END: 0
+    DEX: 0
+    PER: 5
+    LER: 8
+    WIL: 4
+    MAG: 7
+    CHA: 4
+    SPD: 0
+    elements: 67000000030000006b000000040000006e000000030000006c00000004000000300100000300000031010000040000000101000005000000e20000000300000089050000010000007a05000001000000
+    weapon:
+    - staff
+    equip: mage
+    domain: 8e03000001000000930300000100000098030000010000009903000001000000
+    detail_JP: 魔女は秘伝の錬金術の知識を操り、怪しげなポーションの調合で生計を立てています。魔法の知識も豊富な魔女は、毒物を投げつけたり、呪いや魔道具を好んで用いたりと、敵に回すと非常に煩わしい相手です。彼女たちは黒猫との気ままな生活を送り、町の人々にポーションを売ったり、ほうきに乗って世界を旅しています。
+    detail: Witches manipulate the secrets of alchemy and make a living by concocting mysterious potions. They are also rich in magical knowledge, making them quite troublesome adversaries with their penchant for throwing poisons, casting curses, and using magical artifacts. They lead carefree lives with their black cats, selling potions to the townsfolk and traveling the world on their brooms.
+  - _index: 13
+    id: executioner
+    name_JP: 処刑人
+    name: executioner
+    playable: 4
+    STR: 12
+    END: 8
+    DEX: 5
+    PER: 0
+    LER: 0
+    WIL: 0
+    MAG: 0
+    CHA: 0
+    SPD: 0
+    elements: 650000000400000066000000070000006e00000006000000820000000600000084000000040000002c0100000300000022010000040000006c000000050000008c050000010000008d05000001000000
+    weapon:
+    - scythe
+    - axe
+    equip: warrior
+    domain: 8f030000010000009c030000010000009603000001000000
+    detail_JP: 処刑人は国王の命により代々世襲される処刑の専門家です。彼らは滞りなく死刑を執行するために、武器と人体、そして鉄球の知識に精通しています。彼らは死を抱擁し、死の淵に立つほど自らの力を引き出すことができます。
+    detail: The executioners are hereditary experts in execution, appointed by the king through generations. They are well-versed in weapons, the human body, and the knowledge of iron balls to carry out executions smoothly. They embrace death and can harness their full power when standing on the brink of death.
+  - _index: 14
+    id: swordsage
+    name_JP: 陰陽師
+    name: sword sage
+    playable: 4
+    STR: 7
+    END: 6
+    DEX: 0
+    PER: 0
+    LER: 0
+    WIL: 5
+    MAG: 7
+    CHA: 0
+    SPD: 0
+    elements: 65000000050000006a0000000300000067000000050000006d0000000200000084000000050000002d010000030000001d01000003000000300100000400000031010000040000008a05000002000000
+    weapon:
+    - sword
+    equip: warrior
+    domain: 8e030000010000008f03000001000000900300000100000094030000010000009703000001000000
+    detail_JP: 陰陽師は、霊界と現世の間を行き来し、悪霊を退ける力を持った祈祷師です。彼らは呪術や占術を巧みに操り、魔力を封じ込めた霊符で武器を強化する術を学んでいます。
+    detail: Sword Sages are spiritual practitioners who traverses between the spirit world and the mortal realm, wielding the power to repel malevolent spirits. Skilled in the arts of curses and divination, they master the technique of enhancing weapons with talismans infused with spells.
+  - _index: 15
+    id: predator
+    name_JP: プレデター
+    name: predator
+    playable: 8
+    STR: 8
+    END: 11
+    DEX: 8
+    PER: 0
+    LER: 0
+    WIL: 0
+    MAG: 0
+    CHA: 0
+    SPD: 10
+    elements: 2c01000003000000840000000300000030010000030000008500000003000000d2000000030000009600000003000000
+    weapon: []
+    equip: predator
+    domain: 8e030000010000008f030000010000009003000001000000
+    detail_JP:
+    detail:
+  - _index: 16
+    id: bard
+    name_JP: 唄い手
+    name: bard
+    playable: 8
+    STR: 9
+    END: 3
+    DEX: 7
+    PER: 6
+    LER: 0
+    WIL: 0
+    MAG: 4
+    CHA: 0
+    SPD: 0
+    elements: 67000000030000006b000000020000002c01000003000000840000000300000030010000030000008500000003000000f100000003000000
+    weapon:
+    - staff
+    equip: warrior
+    domain: 8e030000010000008f030000010000009003000001000000
+    detail_JP:
+    detail:
+  - _index: 17
+    id: alchemist
+    name_JP: 錬金術師
+    name: alchemist
+    playable: 8
+    STR: 0
+    END: 0
+    DEX: 0
+    PER: 4
+    LER: 3
+    WIL: 8
+    MAG: 10
+    CHA: 0
+    SPD: 0
+    elements: 67000000030000006b000000020000001d010000030000003001000005000000310100000300000033010000030000002e010000040000007a05000002000000
+    weapon:
+    - staff
+    equip: mage
+    domain: 8e030000010000008f03000001000000900300000100000092030000010000009903000001000000
+    detail_JP:
+    detail:
+  - _index: 18
+    id: defender
+    name_JP: 防衛者
+    name: defender
+    playable: 8
+    STR: 9
+    END: 3
+    DEX: 7
+    PER: 6
+    LER: 0
+    WIL: 0
+    MAG: 4
+    CHA: 0
+    SPD: 0
+    elements: 2c01000003000000840000000300000030010000030000008500000003000000
+    weapon:
+    - sword
+    equip: warrior
+    domain: 8e030000010000008f030000010000009003000001000000
+    detail_JP:
+    detail:
+  - _index: 19
+    id: none
+    name_JP: なし
+    name: none
+    playable: 8
+    STR: 2
+    END: 2
+    DEX: 2
+    PER: 2
+    LER: 2
+    WIL: 2
+    MAG: 2
+    CHA: 2
+    SPD: 0
+    elements: 2c01000003000000840000000300000030010000030000008500000003000000
+    weapon: []
+    equip: warrior
+    domain: 8e030000010000008f030000010000009003000001000000
+    detail_JP:
+    detail:

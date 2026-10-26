@@ -1,0 +1,42 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 922477009, guid: 7d6360ce7459a200d1e8f8d2aa23e968, type: 3}
+  m_Name: Sky
+  m_EditorClassIdentifier:
+  variation: {fileID: 11400000, guid: 625251e170c638c4ca353f63251b5778, type: 2}
+  height: {fileID: 11400000, guid: 50528b387aab086428a0bae28937de32, type: 2}
+  seeds:
+    height: -1
+    poi: -1
+    biome: 0
+    biomeSub: 0
+    bush: 0
+  size: 100
+  sizeBounds: 18
+  offsetX: 0
+  offsetZ: 0
+  blockHeight: 0
+  water: -4
+  bushMod: 3
+  extraShores: 0
+  shoreHeight: 0
+  biomeSubScale: 0.5
+  isShore: 0
+  setShore: 0
+  noWater: 1
+  river: 0
+  useRootSize: 1
+  indoor: 0
+  clearEdge: 0
+  idSceneProfile:
+  genType: 1
+  mapBG: 0

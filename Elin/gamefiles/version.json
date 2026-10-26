@@ -1,0 +1,15 @@
+{
+    "version": "0.23.355.0",
+    "versionText": "EA 23.355",
+    "versionInt": 23355,
+    "major": 0,
+    "minor": 23,
+    "batch": 355,
+    "fix": 0,
+    "demo": false,
+    "nightly": false,
+    "channel": "Stable",
+    "releaseMode": "Public",
+    "unityVersion": "2021.3.45f2",
+    "buildDate": "2026-10-11T03:41:56Z"
+}

@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 304508569, guid: 7d6360ce7459a200d1e8f8d2aa23e968, type: 3}
+  m_Name: objs_snow
+  m_EditorClassIdentifier:
+  id: objSnow
+  type: 0
+  date:
+    ticks: 639261793204458148
+  tex: {fileID: 2800000, guid: e44a408942d375c4aa7f5b6b323a3c6b, type: 3}
+  forceRefresh: 0
+  tileW: 64
+  tileH: 64

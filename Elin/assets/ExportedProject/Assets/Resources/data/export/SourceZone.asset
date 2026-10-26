@@ -1,0 +1,2893 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -1257527923, guid: 7d6360ce7459a200d1e8f8d2aa23e968, type: 3}
+  m_Name: SourceZone
+  m_EditorClassIdentifier:
+  autoID: 0
+  isNew: 1
+  nameSheet: Zone
+  nameBook: SourceGame.xlsx
+  rows:
+  - _index: 0
+    id: world
+    parent:
+    name_JP: イルヴァ
+    name: Ylva
+    type: World
+    LV: 1
+    chance: 100
+    faction:
+    value: 0
+    idProfile:
+    idFile: []
+    idBiome: Plain
+    idGen:
+    idPlaylist:
+    tag: []
+    costSkyTravel: 0
+    cost: 0
+    dev: 0
+    image: default
+    pos:
+    questTag: []
+    textFlavor_JP:
+    textFlavor:
+    detail_JP: 人類など多くの生命体が存在する天体。
+    detail: The planet inhabited by many life-forms.
+  - _index: 1
+    id: ntyris
+    parent: world
+    name_JP: ノースティリス
+    name: North Tyris
+    type: Region
+    LV: 1
+    chance: 100
+    faction:
+    value: 0
+    idProfile:
+    idFile: []
+    idBiome: Plain
+    idGen:
+    idPlaylist: EloMap
+    tag: []
+    costSkyTravel: 0
+    cost: 0
+    dev: 0
+    image: default
+    pos:
+    questTag: []
+    textFlavor_JP:
+    textFlavor:
+    detail_JP: アセリア海の北西に位置する大陸。
+    detail: The continent northeast of the Sea of Asseria.
+  - _index: 2
+    id: elin_valley
+    parent: asseria
+    name_JP: ラーナの森
+    name: Larna Forest
+    type: Zone
+    LV: 1
+    chance: 100
+    faction:
+    value: 0
+    idProfile:
+    idFile:
+    - start
+    - test2
+    idBiome: Plain
+    idGen:
+    idPlaylist:
+    tag: []
+    costSkyTravel: 0
+    cost: 0
+    dev: 0
+    image: default
+    pos: 31000000d7ffffff50010000
+    questTag: []
+    textFlavor_JP:
+    textFlavor:
+    detail_JP:
+    detail:
+  - _index: 3
+    id: cave_elona
+    parent: ntyris
+    name_JP: 丘の洞窟
+    name: Hill Cave
+    type: Zone_StartSiteCave
+    LV: 1
+    chance: 100
+    faction:
+    value: 0
+    idProfile:
+    idFile:
+    - cave_elona
+    idBiome: Cave
+    idGen: Cave/cave1
+    idPlaylist:
+    tag: []
+    costSkyTravel: 0
+    cost: 0
+    dev: 0
+    image: default
+    pos: 03000000eaffffff76010000
+    questTag: []
+    textFlavor_JP:
+    textFlavor:
+    detail_JP:
+    detail:
+  - _index: 4
+    id: kapul
+    parent: ntyris
+    name_JP: ポート・カプール
+    name: Port Kapul
+    type: Zone_Kapul
+    LV: 1
+    chance: 100
+    faction: palmia
+    value: 250000000
+    idProfile:
+    idFile:
+    - kapul
+    idBiome: Plain
+    idGen:
+    idPlaylist:
+    tag:
+    - light
+    - oneblock
+    costSkyTravel: 0
+    cost: 0
+    dev: 243
+    image: default
+    pos: f0fffffff0ffffff50010000
+    questTag:
+    - food/5
+    textFlavor_JP: ポート・カプールが見える。港は船で賑わっている。
+    textFlavor: You see Port Kapul. The port is crowded with merchants.
+    detail_JP:
+    detail:
+  - _index: 5
+    id: beach
+    parent: ntyris
+    name_JP: 静かな砂浜
+    name: Quiet Beach
+    type: Zone_Beach
+    LV: 1
+    chance: 100
+    faction:
+    value: 5000
+    idProfile:
+    idFile:
+    - beach
+    idBiome: Plain
+    idGen:
+    idPlaylist:
+    tag:
+    - light
+    - oneblock
+    costSkyTravel: 10
+    cost: 0
+    dev: 0
+    image: default
+    pos: f0ffffffebffffff39010000
+    questTag: []
+    textFlavor_JP:
+    textFlavor:
+    detail_JP:
+    detail:
+  - _index: 6
+    id: elin_snow
+    parent: asseria
+    name_JP: 大雪原
+    name: The Great Glacier
+    type: Zone
+    LV: 1
+    chance: 100
+    faction:
+    value: 0
+    idProfile:
+    idFile: []
+    idBiome: Plain
+    idGen:
+    idPlaylist:
+    tag: []
+    costSkyTravel: 0
+    cost: 1
+    dev: 0
+    image: default
+    pos: 4d000000fdffffff52010000
+    questTag: []
+    textFlavor_JP:
+    textFlavor:
+    detail_JP: メイルーンからさらに東に位置し、雪と氷以外何も存在しない極寒の地。
+    detail: 'A place once full of life. It was one of the Gardens of Elin.  '
+  - _index: 7
+    id: elin_plain
+    parent: asseria
+    name_JP: カラナ平野
+    name: Karana Plains
+    type: Zone
+    LV: 1
+    chance: 100
+    faction:
+    value: 0
+    idProfile:
+    idFile: []
+    idBiome: Plain
+    idGen:
+    idPlaylist:
+    tag: []
+    costSkyTravel: 0
+    cost: 10000
+    dev: 0
+    image: default
+    pos:
+    questTag: []
+    textFlavor_JP:
+    textFlavor:
+    detail_JP:
+    detail:
+  - _index: 8
+    id: elin_plain2
+    parent: asseria
+    name_JP: プリーザントビュー
+    name: Pleasantview
+    type: Zone
+    LV: 1
+    chance: 100
+    faction:
+    value: 0
+    idProfile:
+    idFile: []
+    idBiome: Plain
+    idGen:
+    idPlaylist:
+    tag: []
+    costSkyTravel: 0
+    cost: 100
+    dev: 0
+    image: default
+    pos:
+    questTag: []
+    textFlavor_JP:
+    textFlavor:
+    detail_JP:
+    detail:
+  - _index: 9
+    id: elin_plain3
+    parent: asseria
+    name_JP: 忘れられた庭
+    name: Lost Garden
+    type: Zone
+    LV: 1
+    chance: 100
+    faction:
+    value: 0
+    idProfile:
+    idFile: []
+    idBiome: Plain
+    idGen:
+    idPlaylist:
+    tag: []
+    costSkyTravel: 0
+    cost: 0
+    dev: 0
+    image: default
+    pos: 14000000e9ffffff50010000
+    questTag: []
+    textFlavor_JP:
+    textFlavor:
+    detail_JP:
+    detail:
+  - _index: 10
+    id: field
+    parent:
+    name_JP: 野外
+    name: Wilds
+    type: Zone_Field
+    LV: 1
+    chance: 100
+    faction:
+    value: 0
+    idProfile:
+    idFile: []
+    idBiome: Plain
+    idGen:
+    idPlaylist:
+    tag: []
+    costSkyTravel: 0
+    cost: 0
+    dev: 0
+    image: default
+    pos: 000000000000000000000000
+    questTag: []
+    textFlavor_JP:
+    textFlavor:
+    detail_JP: ランダムな場所。
+    detail: A random place.
+  - _index: 11
+    id: user
+    parent:
+    name_JP: ユーザーマップ
+    name: User Map
+    type: Zone_User
+    LV: 1
+    chance: 100
+    faction:
+    value: 0
+    idProfile:
+    idFile: []
+    idBiome: Plain
+    idGen:
+    idPlaylist:
+    tag: []
+    costSkyTravel: 0
+    cost: 0
+    dev: 0
+    image: default
+    pos:
+    questTag: []
+    textFlavor_JP:
+    textFlavor:
+    detail_JP: ユーザーの場所。
+    detail: An imported place.
+  - _index: 12
+    id: asseria
+    parent: world
+    name_JP: アセリア
+    name: Asseria
+    type: Region
+    LV: 1
+    chance: 100
+    faction:
+    value: 0
+    idProfile:
+    idFile: []
+    idBiome: Plain
+    idGen:
+    idPlaylist:
+    tag: []
+    costSkyTravel: 0
+    cost: 0
+    dev: 0
+    image: default
+    pos:
+    questTag: []
+    textFlavor_JP:
+    textFlavor:
+    detail_JP: アセリア海の東に位置する大陸。
+    detail: The continent west of the Sea of Asseria.
+  - _index: 13
+    id: hospital
+    parent: asseria
+    name_JP: 野外病院
+    name: Field Hospital
+    type: Zone_Hospital
+    LV: 1
+    chance: 100
+    faction:
+    value: 0
+    idProfile: Random
+    idFile: []
+    idBiome: Plain
+    idGen:
+    idPlaylist:
+    tag:
+    - light
+    costSkyTravel: 0
+    cost: 0
+    dev: 0
+    image: default
+    pos: 24000000ecffffff50010000
+    questTag: []
+    textFlavor_JP:
+    textFlavor:
+    detail_JP: 傷ついた者たちが搬送される病院。
+    detail: The free hospital those who are fatally wounded are sent.
+  - _index: 14
+    id: somewhere
+    parent: asseria
+    name_JP: 遠い場所
+    name: Faraway Place
+    type: Zone
+    LV: 1
+    chance: 100
+    faction:
+    value: 0
+    idProfile: Random
+    idFile: []
+    idBiome: Plain
+    idGen:
+    idPlaylist:
+    tag: []
+    costSkyTravel: 0
+    cost: 0
+    dev: 0
+    image: default
+    pos: 000000000000000050010000
+    questTag: []
+    textFlavor_JP:
+    textFlavor:
+    detail_JP:
+    detail:
+  - _index: 15
+    id: wilds
+    parent: asseria
+    name_JP: ワイルズ
+    name: Wilds
+    type: Zone_Wilds
+    LV: 1
+    chance: 100
+    faction:
+    value: 0
+    idProfile: Random
+    idFile: []
+    idBiome: Plain
+    idGen:
+    idPlaylist:
+    tag: []
+    costSkyTravel: 0
+    cost: 0
+    dev: 0
+    image: default
+    pos: 16000000e0ffffff76010000
+    questTag: []
+    textFlavor_JP:
+    textFlavor:
+    detail_JP: 未知の生き物や行方不明者が彷徨う場所。
+    detail: An unknown place where unknown creatures and missing people roam.
+  - _index: 16
+    id: shelter
+    parent:
+    name_JP: シェルター
+    name: Shelter
+    type: Zone_Shelter
+    LV: 1
+    chance: 100
+    faction:
+    value: 0
+    idProfile:
+    idFile:
+    - shelter
+    idBiome: Plain
+    idGen:
+    idPlaylist:
+    tag: []
+    costSkyTravel: 0
+    cost: 0
+    dev: 0
+    image: default
+    pos:
+    questTag: []
+    textFlavor_JP:
+    textFlavor:
+    detail_JP:
+    detail:
+  - _index: 17
+    id: startVillage2
+    parent: ntyris
+    name_JP: 永遠の庭
+    name: Garden of Eternity
+    type: Zone_EternalGarden
+    LV: 1
+    chance: 100
+    faction:
+    value: 0
+    idProfile:
+    idFile:
+    - test2
+    idBiome: Plain
+    idGen:
+    idPlaylist:
+    tag:
+    - oneblock
+    costSkyTravel: 60
+    cost: 0
+    dev: 0
+    image: default
+    pos: 280000000d0000005b010000
+    questTag: []
+    textFlavor_JP:
+    textFlavor:
+    detail_JP:
+    detail:
+  - _index: 18
+    id: startVillage
+    parent: ntyris
+    name_JP: 開発ルーム
+    name: Dev Room
+    type: Zone_StartVillage
+    LV: 1
+    chance: 100
+    faction:
+    value: 0
+    idProfile:
+    idFile:
+    - test
+    idBiome: Plain
+    idGen:
+    idPlaylist:
+    tag:
+    - debug
+    costSkyTravel: 0
+    cost: 0
+    dev: 0
+    image: default
+    pos: 270000000d0000005b010000
+    questTag: []
+    textFlavor_JP:
+    textFlavor:
+    detail_JP:
+    detail:
+  - _index: 19
+    id: startVillage3
+    parent: ntyris
+    name_JP: 開発ルーム屋外
+    name: Dev Room Outside
+    type: Zone_StartVillage
+    LV: 1
+    chance: 100
+    faction:
+    value: 0
+    idProfile:
+    idFile:
+    - test3
+    idBiome: Plain
+    idGen:
+    idPlaylist:
+    tag:
+    - debug
+    costSkyTravel: 0
+    cost: 0
+    dev: 0
+    image: default
+    pos: 260000000d0000005b010000
+    questTag: []
+    textFlavor_JP:
+    textFlavor:
+    detail_JP:
+    detail:
+  - _index: 20
+    id: startCave
+    parent:
+    name_JP: 小さな洞窟
+    name: Small Cave
+    type: Zone_StartCave
+    LV: 1
+    chance: 100
+    faction:
+    value: 0
+    idProfile:
+    idFile:
+    - startCave
+    idBiome: Cave
+    idGen: Cave/cave1
+    idPlaylist:
+    tag: []
+    costSkyTravel: 0
+    cost: 0
+    dev: 0
+    image: default
+    pos: 09000000daffffff76010000
+    questTag: []
+    textFlavor_JP:
+    textFlavor:
+    detail_JP:
+    detail:
+  - _index: 21
+    id: startSite
+    parent: ntyris
+    name_JP: 野原
+    name: Meadow
+    type: Zone_StartSite
+    LV: 1
+    chance: 100
+    faction:
+    value: 0
+    idProfile:
+    idFile:
+    - startSite
+    idBiome: Plain
+    idGen:
+    idPlaylist:
+    tag: []
+    costSkyTravel: 0
+    cost: 0
+    dev: 0
+    image: default
+    pos: 0b000000d0ffffff4c010000
+    questTag: []
+    textFlavor_JP:
+    textFlavor:
+    detail_JP:
+    detail:
+  - _index: 22
+    id: survival
+    parent: asseria
+    name_JP: 空
+    name: Sky
+    type: Zone_StartSiteSky
+    LV: 1
+    chance: 100
+    faction:
+    value: 0
+    idProfile:
+    idFile:
+    - startSiteSky
+    idBiome: Plain
+    idGen:
+    idPlaylist:
+    tag: []
+    costSkyTravel: 0
+    cost: 0
+    dev: 0
+    image: default
+    pos: 0b000000d0ffffff4c010000
+    questTag: []
+    textFlavor_JP:
+    textFlavor:
+    detail_JP:
+    detail:
+  - _index: 23
+    id: nymelle
+    parent: ntyris
+    name_JP: ナイミール
+    name: Nymelle
+    type: Zone_Nymelle
+    LV: 3
+    chance: 100
+    faction:
+    value: 0
+    idProfile: Lesimas
+    idFile: []
+    idBiome: Cave
+    idGen: Cave/cave1
+    idPlaylist: Dungeon
+    tag: []
+    costSkyTravel: 0
+    cost: 0
+    dev: 0
+    image: default
+    pos: 11000000ccffffff76010000
+    questTag: []
+    textFlavor_JP: ナイミールの洞窟がある。風の音が聞こえる。
+    textFlavor: You see the cave of Nymelle. The sound of the wind echoes.
+    detail_JP:
+    detail:
+  - _index: 24
+    id: lysanas
+    parent: ntyris
+    name_JP: リサナス
+    name: Lysanas
+    type: Zone_Lysanas
+    LV: 30
+    chance: 100
+    faction:
+    value: 0
+    idProfile: Lesimas
+    idFile: []
+    idBiome: Dungeon
+    idGen: Cave/cave1
+    idPlaylist: Dungeon
+    tag: []
+    costSkyTravel: 0
+    cost: 0
+    dev: 0
+    image: default
+    pos: 57000000d1ffffff76010000
+    questTag: []
+    textFlavor_JP: リサナスの遺跡がある。何か重要なものが眠っている気がする。
+    textFlavor: You see the ruins of Lysanas. You feel that something important is slumbering there.
+    detail_JP:
+    detail:
+  - _index: 25
+    id: void
+    parent: ntyris
+    name_JP: すくつ
+    name: The Void
+    type: Zone_Void
+    LV: 50
+    chance: 100
+    faction:
+    value: 0
+    idProfile: Lesimas
+    idFile: []
+    idBiome: Dungeon
+    idGen: Cave/cave1
+    idPlaylist: Dungeon
+    tag: []
+    costSkyTravel: 0
+    cost: 0
+    dev: 0
+    image: default
+    pos: 29000000fdffffff57010000
+    questTag: []
+    textFlavor_JP: なんだこの場所は…？
+    textFlavor: What is this place...?
+    detail_JP:
+    detail:
+  - _index: 26
+    id: lumiest_ruin
+    parent: ntyris
+    name_JP: ルミエスト・クレーター
+    name: Lumiest Crater
+    type: Zone_LumiestRuin
+    LV: 20
+    chance: 100
+    faction:
+    value: 80000
+    idProfile:
+    idFile:
+    - ruin
+    idBiome: Plain
+    idGen:
+    idPlaylist:
+    tag:
+    - light
+    costSkyTravel: 0
+    cost: 0
+    dev: 0
+    image: default
+    pos: 29000000ddffffff52010000
+    questTag: []
+    textFlavor_JP:
+    textFlavor:
+    detail_JP:
+    detail:
+  - _index: 27
+    id: oldGuild
+    parent:
+    name_JP: ギルド廃墟
+    name: Guild Ruins
+    type: Zone_OldGuild
+    LV: 1
+    chance: 100
+    faction:
+    value: 500000
+    idProfile:
+    idFile:
+    - oldguild
+    idBiome: Plain
+    idGen:
+    idPlaylist:
+    tag: []
+    costSkyTravel: 0
+    cost: 0
+    dev: 0
+    image: default
+    pos: fdffffffd2ffffff4e010000
+    questTag: []
+    textFlavor_JP:
+    textFlavor:
+    detail_JP:
+    detail:
+  - _index: 28
+    id: tinkerCamp
+    parent: ntyris
+    name_JP: 旅商人の停泊地
+    name: Tinker's Camp
+    type: Zone_TinkerCamp
+    LV: 10
+    chance: 100
+    faction: guild_merchant
+    value: 200000
+    idProfile:
+    idFile:
+    - tinkerCamp
+    idBiome: Plain
+    idGen:
+    idPlaylist:
+    tag:
+    - oneblock
+    costSkyTravel: 20
+    cost: 0
+    dev: 42
+    image: default
+    pos: 0e000000d5ffffff63010000
+    questTag:
+    - war/0
+    - music/0
+    - farm/0
+    textFlavor_JP: 旅商人の停泊地が見える。まるで街の一角のような賑わいだ！
+    textFlavor: You see an encampment of traveling tinkers. It's as lively as a corner of a town!
+    detail_JP:
+    detail:
+  - _index: 29
+    id: olvina
+    parent: ntyris
+    name_JP: オルヴィナ
+    name: Olvina
+    type: Zone_Olvina
+    LV: 1
+    chance: 100
+    faction: mysilia
+    value: 16000000
+    idProfile:
+    idFile:
+    - olvina
+    idBiome: Plain
+    idGen:
+    idPlaylist:
+    tag:
+    - light
+    - oneblock
+    costSkyTravel: 0
+    cost: 0
+    dev: 85
+    image: default
+    pos: 0d000000c3ffffff5a010000
+    questTag:
+    - farm/2
+    textFlavor_JP: オルヴィナの村が見える。葡萄酒と温泉の香りがする。
+    textFlavor: You see the town of Olvina. The scent of wine and hot springs fills the air.
+    detail_JP:
+    detail:
+  - _index: 30
+    id: testroom
+    parent:
+    name_JP: テストルーム1
+    name: Test Room1
+    type: Zone_TestRoom
+    LV: 1
+    chance: 100
+    faction:
+    value: 0
+    idProfile:
+    idFile:
+    - testRoom
+    idBiome: Plain
+    idGen:
+    idPlaylist:
+    tag: []
+    costSkyTravel: 0
+    cost: 0
+    dev: 0
+    image: default
+    pos: 000000000000000058010000
+    questTag: []
+    textFlavor_JP:
+    textFlavor:
+    detail_JP:
+    detail:
+  - _index: 31
+    id: testroom2
+    parent:
+    name_JP: テストルーム2
+    name: Test Room2
+    type: Zone
+    LV: 1
+    chance: 100
+    faction:
+    value: 0
+    idProfile:
+    idFile:
+    - ruin
+    idBiome: Plain
+    idGen:
+    idPlaylist:
+    tag: []
+    costSkyTravel: 0
+    cost: 0
+    dev: 0
+    image: default
+    pos: 000000000000000055010000
+    questTag: []
+    textFlavor_JP:
+    textFlavor:
+    detail_JP:
+    detail:
+  - _index: 32
+    id: testroom3
+    parent:
+    name_JP: テストルーム3
+    name: Test Room3
+    type: Zone
+    LV: 1
+    chance: 100
+    faction:
+    value: 0
+    idProfile:
+    idFile:
+    - oldguild
+    idBiome: Plain
+    idGen:
+    idPlaylist:
+    tag: []
+    costSkyTravel: 0
+    cost: 0
+    dev: 0
+    image: default
+    pos: 000000000000000058010000
+    questTag: []
+    textFlavor_JP:
+    textFlavor:
+    detail_JP:
+    detail:
+  - _index: 33
+    id: testMap
+    parent:
+    name_JP: テストマップ
+    name: Test Map
+    type: Zone_TestMap
+    LV: 1
+    chance: 100
+    faction:
+    value: 0
+    idProfile:
+    idFile: []
+    idBiome: Plain
+    idGen:
+    idPlaylist:
+    tag: []
+    costSkyTravel: 0
+    cost: 0
+    dev: 0
+    image: default
+    pos: a6000000e4ffffff56010000
+    questTag: []
+    textFlavor_JP:
+    textFlavor:
+    detail_JP:
+    detail:
+  - _index: 34
+    id: embassy_palmia
+    parent: ntyris
+    name_JP: パルミア大使館
+    name: The Embassy
+    type: Zone_EmbassyPalmia
+    LV: 1
+    chance: 100
+    faction: palmia
+    value: 3000000
+    idProfile:
+    idFile:
+    - embassyPalmia
+    idBiome: Plain
+    idGen:
+    idPlaylist:
+    tag:
+    - light
+    costSkyTravel: 0
+    cost: 0
+    dev: 38
+    image: default
+    pos: 22000000eaffffff49010000
+    questTag: []
+    textFlavor_JP: パルミア大使館が見える。建物は厳重に警備されている。
+    textFlavor: You see the embassy of Palmia. The building is heavily guarded.
+    detail_JP:
+    detail:
+  - _index: 35
+    id: aquli
+    parent: ntyris
+    name_JP: アクリ・テオラ
+    name: Aquli Teola
+    type: Zone_Aquli
+    LV: 1
+    chance: 100
+    faction:
+    value: 100000000
+    idProfile:
+    idFile:
+    - aquli
+    idBiome: Plain
+    idGen:
+    idPlaylist:
+    tag:
+    - light
+    - tech
+    - oneblock
+    costSkyTravel: 0
+    cost: 0
+    dev: 186
+    image: default
+    pos: 02000000e4ffffff44010000
+    questTag:
+    - war/3
+    - monster/3
+    - music/0
+    - farm/0
+    textFlavor_JP: 何やら奇妙な建物が見える。
+    textFlavor: You see a very strange building.
+    detail_JP:
+    detail:
+  - _index: 36
+    id: vernis
+    parent: ntyris
+    name_JP: ヴェルニース
+    name: Vernis
+    type: Zone_Vernis
+    LV: 1
+    chance: 100
+    faction: palmia
+    value: 10000
+    idProfile:
+    idFile:
+    - vernis
+    idBiome: Plain
+    idGen:
+    idPlaylist:
+    tag:
+    - light
+    costSkyTravel: 0
+    cost: 0
+    dev: 0
+    image: default
+    pos: 07000000e8ffffff4c010000
+    questTag:
+    - supply/2
+    textFlavor_JP:
+    textFlavor:
+    detail_JP:
+    detail:
+  - _index: 37
+    id: vernis_mine
+    parent:
+    name_JP: ヴェルニース炭鉱
+    name: Vernis Mine
+    type: Zone_VernisMine
+    LV: 5
+    chance: 100
+    faction:
+    value: 0
+    idProfile: DungeonCursedManor
+    idFile: []
+    idBiome: Mine
+    idGen:
+    idPlaylist: Dungeon
+    tag: []
+    costSkyTravel: 0
+    cost: 0
+    dev: 0
+    image: default
+    pos:
+    questTag: []
+    textFlavor_JP:
+    textFlavor:
+    detail_JP:
+    detail:
+  - _index: 38
+    id: yowyn
+    parent: ntyris
+    name_JP: ヨウィン
+    name: Yowyn
+    type: Zone_Yowyn
+    LV: 1
+    chance: 100
+    faction: palmia
+    value: 4300000
+    idProfile:
+    idFile:
+    - yowyn
+    idBiome: Plain
+    idGen:
+    idPlaylist:
+    tag:
+    - light
+    - oneblock
+    costSkyTravel: 0
+    cost: 0
+    dev: 56
+    image: default
+    pos: 18000000dfffffff5a010000
+    questTag:
+    - farm/5
+    textFlavor_JP: ヨウィンの村が見える。懐かしい土の匂いがする。
+    textFlavor: You see a small town, Yowyn. You remember fondly the smell of the soil.
+    detail_JP:
+    detail:
+  - _index: 39
+    id: specwing
+    parent: ntyris
+    name_JP: スペクウィング
+    name: Specwing
+    type: Zone_Specwing
+    LV: 1
+    chance: 100
+    faction:
+    value: 500000
+    idProfile:
+    idFile:
+    - specwing
+    idBiome: Plain
+    idGen:
+    idPlaylist:
+    tag:
+    - light
+    - oneblock
+    costSkyTravel: 0
+    cost: 0
+    dev: 42
+    image: default
+    pos: 2b000000f7ffffff3e010000
+    questTag:
+    - supply/2
+    textFlavor_JP: とてつもなく巨大な大木がある。妖精たちが軽やかに舞っている。
+    textFlavor: You see an enormous tree. Fairies are gracefully dancing around it.
+    detail_JP:
+    detail:
+  - _index: 40
+    id: village_exile
+    parent: ntyris
+    name_JP: 贖罪の村
+    name: Village of Atonement
+    type: Zone_Exile
+    LV: 1
+    chance: 100
+    faction:
+    value: 85000
+    idProfile:
+    idFile:
+    - village_exile
+    idBiome: Plain
+    idGen:
+    idPlaylist:
+    tag:
+    - light
+    - oneblock
+    costSkyTravel: 80
+    cost: 0
+    dev: 25
+    image: default
+    pos: 3c000000c9ffffff5a010000
+    questTag:
+    - supply/5
+    - food/3
+    - music/0
+    - farm/0
+    - war/0
+    - monster/0
+    - escort/0
+    - deliver/1
+    textFlavor_JP: 暗い森の中に寂れた村がある。
+    textFlavor: You see an abandoned village in the dark forest.
+    detail_JP:
+    detail:
+  - _index: 41
+    id: foxtown
+    parent: ntyris
+    name_JP: ミフの里
+    name: Mifu Village
+    type: Zone_Mifu
+    LV: 1
+    chance: 100
+    faction:
+    value: 1200000
+    idProfile:
+    idFile:
+    - foxtown
+    idBiome: Plain
+    idGen:
+    idPlaylist:
+    tag:
+    - light
+    - oneblock
+    costSkyTravel: 0
+    cost: 0
+    dev: 68
+    image: default
+    pos: 31000000d3ffffff75010000
+    questTag:
+    - farm/3
+    textFlavor_JP: のどかな異国風の村が見える。稲の匂いがする。
+    textFlavor: You see a peaceful village. The smell of rice is in the air.
+    detail_JP:
+    detail:
+  - _index: 42
+    id: foxtown_nefu
+    parent: ntyris
+    name_JP: ネフの里
+    name: Nefu Village
+    type: Zone_Nefu
+    LV: 1
+    chance: 100
+    faction:
+    value: 1200000
+    idProfile:
+    idFile:
+    - foxtown_nefu
+    idBiome: Plain
+    idGen:
+    idPlaylist:
+    tag:
+    - light
+    - oneblock
+    costSkyTravel: 0
+    cost: 0
+    dev: 68
+    image: default
+    pos: 270000000600000075010000
+    questTag:
+    - war/2
+    - music/3
+    - monster/3
+    textFlavor_JP: 大きな異国の寺院が見える。滝の音が響いている。
+    textFlavor: You see a large, exotic temple. The sound of a waterfall resonates.
+    detail_JP:
+    detail:
+  - _index: 43
+    id: casino
+    parent: ntyris
+    name_JP: フォーチュン・ベル
+    name: Fortune Bell
+    type: Zone_Casino
+    LV: 1
+    chance: 100
+    faction: palmia
+    value: 50000000
+    idProfile:
+    idFile:
+    - casino
+    idBiome: Plain
+    idGen:
+    idPlaylist:
+    tag:
+    - light
+    - tech
+    - oneblock
+    costSkyTravel: 30
+    cost: 0
+    dev: 137
+    image: default
+    pos: 24000000e6ffffff64010000
+    questTag: []
+    textFlavor_JP: 空に巨大な飛空艇が浮かんでいる。
+    textFlavor: You see a massive airship floating in the sky.
+    detail_JP:
+    detail:
+  - _index: 44
+    id: palmia
+    parent: ntyris
+    name_JP: パルミア
+    name: Palmia
+    type: Zone_Palmia
+    LV: 1
+    chance: 100
+    faction: palmia
+    value: 350000000
+    idProfile:
+    idFile:
+    - palmia
+    idBiome: Plain
+    idGen:
+    idPlaylist:
+    tag:
+    - light
+    - oneblock
+    costSkyTravel: 0
+    cost: 0
+    dev: 276
+    image: default
+    pos: 22000000e7ffffff54010000
+    questTag:
+    - music/5
+    textFlavor_JP: パルミアの都が見える。都は高い壁に囲われている。
+    textFlavor: You see the great city of Palmia. Entire city is surrounded by tall walls.
+    detail_JP:
+    detail:
+  - _index: 45
+    id: lothria
+    parent: ntyris
+    name_JP: ウィロウ
+    name: Willow
+    type: Zone_Lothria
+    LV: 1
+    chance: 100
+    faction: mysilia
+    value: 8000000
+    idProfile:
+    idFile:
+    - lothria
+    idBiome: Plain
+    idGen:
+    idPlaylist:
+    tag:
+    - light
+    - oneblock
+    costSkyTravel: 0
+    cost: 0
+    dev: 61
+    image: default
+    pos: 19000000bdffffff79010000
+    questTag:
+    - war/2
+    - monster/2
+    textFlavor_JP: ウィロウの砦が見える。柳の木々が風に揺れている。
+    textFlavor: You see an elegant keep. The willow trees are swaying in the wind.
+    detail_JP:
+    detail:
+  - _index: 46
+    id: mysilia
+    parent: ntyris
+    name_JP: ミシリア
+    name: Mysilia
+    type: Zone_Mysilia
+    LV: 1
+    chance: 100
+    faction: mysilia
+    value: 160000000
+    idProfile:
+    idFile:
+    - mysilia
+    idBiome: Plain
+    idGen:
+    idPlaylist:
+    tag:
+    - light
+    - oneblock
+    costSkyTravel: 0
+    cost: 0
+    dev: 154
+    image: default
+    pos: 1e000000c7ffffff54010000
+    questTag:
+    - farm/2
+    textFlavor_JP: ミシリアの都が見える。自然に囲まれ、落ち着いた街並みが広がっている。
+    textFlavor: You see the city of Mysilia. Surrounded by nature, the city feels calm and peaceful.
+    detail_JP:
+    detail:
+  - _index: 47
+    id: derphy
+    parent: ntyris
+    name_JP: ダルフィ
+    name: Derphy
+    type: Zone_Derphy
+    LV: 1
+    chance: 100
+    faction: palmia
+    value: 40000000
+    idProfile:
+    idFile:
+    - derphy
+    idBiome: Plain
+    idGen:
+    idPlaylist:
+    tag:
+    - light
+    - oneblock
+    costSkyTravel: 0
+    cost: 0
+    dev: 139
+    image: default
+    pos: fbffffffdcffffff5a010000
+    questTag:
+    - supply/2
+    textFlavor_JP: ダルフィの街がある。何やら危険な香りがする。
+    textFlavor: You see the infamous rogue's den Derphy.
+    detail_JP:
+    detail:
+  - _index: 48
+    id: derphy_whore
+    parent:
+    name_JP: ダルフィ娼館
+    name: Derphy Whore Den
+    type: Zone_DerphyWhore
+    LV: 1
+    chance: 100
+    faction:
+    value: 0
+    idProfile:
+    idFile:
+    - derphy_whore
+    idBiome: Plain
+    idGen:
+    idPlaylist:
+    tag:
+    - light
+    costSkyTravel: 0
+    cost: 0
+    dev: 0
+    image: default
+    pos:
+    questTag: []
+    textFlavor_JP:
+    textFlavor:
+    detail_JP:
+    detail:
+  - _index: 49
+    id: lesimas
+    parent: ntyris
+    name_JP: レシマス
+    name: Lesimas
+    type: Zone_Lesimas
+    LV: 1
+    chance: 100
+    faction:
+    value: 0
+    idProfile: Lesimas
+    idFile: []
+    idBiome: Dungeon
+    idGen: Cave/cave1
+    idPlaylist: Dungeon
+    tag: []
+    costSkyTravel: 0
+    cost: 0
+    dev: 0
+    image: default
+    pos: 04000000e2ffffff57010000
+    questTag: []
+    textFlavor_JP: レシマスの洞窟がある。運命の鼓動を感じる。
+    textFlavor: You see the dungeon of Lesimas. The wheel of fortune starts to turn.
+    detail_JP:
+    detail:
+  - _index: 50
+    id: cave_puppy
+    parent: ntyris
+    name_JP: 仔犬の洞窟
+    name: Puppy's Cave
+    type: Zone_DungeonPuppy
+    LV: 1
+    chance: 100
+    faction:
+    value: 0
+    idProfile: Lesimas
+    idFile: []
+    idBiome: Cave
+    idGen: Cave/cave1
+    idPlaylist: Dungeon
+    tag: []
+    costSkyTravel: 0
+    cost: 0
+    dev: 0
+    image: default
+    pos: 09000000d2ffffff76010000
+    questTag: []
+    textFlavor_JP:
+    textFlavor:
+    detail_JP:
+    detail:
+  - _index: 51
+    id: pyramid
+    parent: ntyris
+    name_JP: ピラミッド
+    name: Pyramid
+    type: Zone_Dungeon
+    LV: 1
+    chance: 100
+    faction:
+    value: 400000
+    idProfile: Dungeon
+    idFile: []
+    idBiome: Dungeon
+    idGen:
+    idPlaylist: Dungeon
+    tag:
+    - closed
+    - light
+    costSkyTravel: 0
+    cost: 0
+    dev: 0
+    image: default
+    pos: f1fffffff4ffffff76010000
+    questTag: []
+    textFlavor_JP:
+    textFlavor:
+    detail_JP:
+    detail:
+  - _index: 52
+    id: jail
+    parent:
+    name_JP: 収容所
+    name: Jail
+    type: Zone
+    LV: 1
+    chance: 100
+    faction:
+    value: 100000
+    idProfile:
+    idFile: []
+    idBiome: Plain
+    idGen:
+    idPlaylist:
+    tag:
+    - closed
+    - light
+    costSkyTravel: 0
+    cost: 0
+    dev: 0
+    image: default
+    pos: 09000000daffffff62010000
+    questTag: []
+    textFlavor_JP: 収容所がある。入り口は固く閉ざされている。
+    textFlavor: You see a prison. The entrance is strictly closed.
+    detail_JP:
+    detail:
+  - _index: 53
+    id: oldkeep
+    parent: ntyris
+    name_JP: 古城
+    name: Old Keep
+    type: Zone_OldKeep
+    LV: 1
+    chance: 100
+    faction:
+    value: 0
+    idProfile:
+    idFile:
+    - oldkeep
+    idBiome: Plain
+    idGen:
+    idPlaylist:
+    tag:
+    - light
+    costSkyTravel: 0
+    cost: 0
+    dev: 0
+    image: default
+    pos: 06000000c5ffffff5c010000
+    questTag: []
+    textFlavor_JP: 古びた美しい城が見える。不思議と心を引かれる。
+    textFlavor: You see a weathered, beautiful castle. You cannot help but feel drawn to it.
+    detail_JP:
+    detail:
+  - _index: 54
+    id: oldkeep_dungeon
+    parent:
+    name_JP: 古城
+    name: Old Keep
+    type: Zone_OldKeepDungeon
+    LV: 45
+    chance: 100
+    faction:
+    value: 0
+    idProfile: DungeonFactory
+    idFile: []
+    idBiome: Dungeon_Factory_Curry
+    idGen:
+    idPlaylist: Dungeon
+    tag: []
+    costSkyTravel: 0
+    cost: 0
+    dev: 0
+    image: default
+    pos:
+    questTag: []
+    textFlavor_JP:
+    textFlavor:
+    detail_JP:
+    detail:
+  - _index: 55
+    id: oldchurch
+    parent: ntyris
+    name_JP: 古い教会
+    name: Old Church
+    type: Zone_OldChurch
+    LV: 1
+    chance: 100
+    faction:
+    value: 0
+    idProfile:
+    idFile:
+    - oldchurch
+    idBiome: Plain
+    idGen:
+    idPlaylist:
+    tag:
+    - debug
+    - light
+    costSkyTravel: 0
+    cost: 0
+    dev: 0
+    image: default
+    pos: 41000000dcffffff5c010000
+    questTag: []
+    textFlavor_JP:
+    textFlavor:
+    detail_JP:
+    detail:
+  - _index: 56
+    id: keep_seeker
+    parent: ntyris
+    name_JP: 探求者の孤城
+    name: Seeker's Keep
+    type: Zone_Seeker
+    LV: 1
+    chance: 100
+    faction:
+    value: 600000
+    idProfile:
+    idFile:
+    - seeker
+    idBiome: Plain
+    idGen:
+    idPlaylist:
+    tag:
+    - oneblock
+    costSkyTravel: 60
+    cost: 0
+    dev: 0
+    image: default
+    pos: f1ffffff0500000072010000
+    questTag: []
+    textFlavor_JP:
+    textFlavor:
+    detail_JP:
+    detail:
+  - _index: 57
+    id: cave_dead
+    parent: ntyris
+    name_JP: 死者の洞窟
+    name: Crypt of the Damned
+    type: Zone_DungeonDead
+    LV: 31
+    chance: 100
+    faction:
+    value: 0
+    idProfile: DungeonDead
+    idFile: []
+    idBiome: Dungeon_Dead
+    idGen:
+    idPlaylist: Dungeon
+    tag: []
+    costSkyTravel: 0
+    cost: 0
+    dev: 0
+    image: default
+    pos: 12000000eaffffff59010000
+    questTag: []
+    textFlavor_JP: 体の芯まで凍りつくような寒気を感じる。
+    textFlavor: A cold shiver ran through you, freezing you from the inside out.
+    detail_JP:
+    detail:
+  - _index: 58
+    id: cave_lerna
+    parent: ntyris
+    name_JP: 山道への入り口
+    name: Mountain Pass
+    type: Zone
+    LV: 1
+    chance: 100
+    faction:
+    value: 0
+    idProfile:
+    idFile: []
+    idBiome: Cave
+    idGen:
+    idPlaylist:
+    tag:
+    - closed
+    costSkyTravel: 0
+    cost: 0
+    dev: 0
+    image: default
+    pos: 2d000000d4ffffff42010000
+    questTag: []
+    textFlavor_JP:
+    textFlavor:
+    detail_JP:
+    detail:
+  - _index: 59
+    id: larna
+    parent: ntyris
+    name_JP: ラーナ
+    name: Larna
+    type: Zone
+    LV: 1
+    chance: 100
+    faction:
+    value: 0
+    idProfile:
+    idFile: []
+    idBiome: Plain
+    idGen:
+    idPlaylist:
+    tag:
+    - closed
+    - light
+    costSkyTravel: 0
+    cost: 0
+    dev: 60
+    image: default
+    pos: 2d000000d0ffffff59010000
+    questTag: []
+    textFlavor_JP:
+    textFlavor:
+    detail_JP:
+    detail:
+  - _index: 60
+    id: housedome
+    parent: ntyris
+    name_JP: ハウスドーム
+    name: House Dome
+    type: Zone
+    LV: 1
+    chance: 100
+    faction:
+    value: 0
+    idProfile:
+    idFile: []
+    idBiome: Plain
+    idGen:
+    idPlaylist:
+    tag:
+    - closed
+    - light
+    costSkyTravel: 0
+    cost: 0
+    dev: 0
+    image: default
+    pos: 10000000e4ffffff5f010000
+    questTag: []
+    textFlavor_JP:
+    textFlavor:
+    detail_JP:
+    detail:
+  - _index: 61
+    id: little_garden
+    parent: ntyris
+    name_JP: リトルガーデン
+    name: Little Garden
+    type: Zone_LittleGarden
+    LV: 1
+    chance: 100
+    faction:
+    value: 2000000
+    idProfile:
+    idFile:
+    - little_garden
+    idBiome: Plain
+    idGen:
+    idPlaylist:
+    tag:
+    - light
+    - return
+    - oneblock
+    costSkyTravel: 25
+    cost: 0
+    dev: 0
+    image: default
+    pos: f8ffffffd4ffffff71010000
+    questTag: []
+    textFlavor_JP: 綺麗に手入れされた庭が見える。心が温まる感じがする。
+    textFlavor: You see a well-maintained garden. It gives you a warm feeling inside.
+    detail_JP:
+    detail:
+  - _index: 62
+    id: chaos_castle
+    parent: ntyris
+    name_JP: 不気味な城
+    name: Fort of Chaos
+    type: Zone
+    LV: 1
+    chance: 100
+    faction:
+    value: 0
+    idProfile:
+    idFile: []
+    idBiome: Dungeon
+    idGen:
+    idPlaylist:
+    tag:
+    - closed
+    costSkyTravel: 0
+    cost: 0
+    dev: 0
+    image: default
+    pos: 20000000dfffffff45010000
+    questTag: []
+    textFlavor_JP: 不気味な城がある。絶対に入ってはいけない予感がする。
+    textFlavor: You see an unearthly fort. Your inner voice warns you to not go there.
+    detail_JP:
+    detail:
+  - _index: 63
+    id: cave_mino
+    parent: ntyris
+    name_JP: ミノタウロスの巣
+    name: Minotaur's Nest
+    type: Zone_DungeonMino
+    LV: 25
+    chance: 100
+    faction:
+    value: 0
+    idProfile: Dungeon
+    idFile: []
+    idBiome: Cave
+    idGen:
+    idPlaylist: Dungeon
+    tag: []
+    costSkyTravel: 0
+    cost: 0
+    dev: 0
+    image: default
+    pos: 18000000d8ffffff42010000
+    questTag: []
+    textFlavor_JP: ミノタウロスの巣だ。入口の穴はとても大きい。
+    textFlavor: It’s a minotaur’s lair. The entrance hole is enormous.
+    detail_JP:
+    detail:
+  - _index: 64
+    id: cave_yeek
+    parent: ntyris
+    name_JP: イークの洞窟
+    name: Yeek Cave
+    type: Zone_DungeonYeek
+    LV: 4
+    chance: 100
+    faction:
+    value: 0
+    idProfile: Dungeon
+    idFile: []
+    idBiome: Cave
+    idGen:
+    idPlaylist:
+    tag: []
+    costSkyTravel: 0
+    cost: 0
+    dev: 0
+    image: default
+    pos: 13000000e0ffffff42010000
+    questTag: []
+    textFlavor_JP: イークが住む洞窟だ。入口の穴はとても小さい。
+    textFlavor: You see a cave inhabited by yeeks. The entrance is scarcely more than a hole.
+    detail_JP:
+    detail:
+  - _index: 65
+    id: cave_fairy
+    parent: ntyris
+    name_JP: 帰らずの森
+    name: Forest of the Lost Way
+    type: Zone_DungeonFairy
+    LV: 18
+    chance: 100
+    faction:
+    value: 0
+    idProfile: DungeonForest
+    idFile: []
+    idBiome: Dungeon_Forest
+    idGen:
+    idPlaylist:
+    tag: []
+    costSkyTravel: 0
+    cost: 0
+    dev: 0
+    image: default
+    pos: 210000000200000042010000
+    questTag: []
+    textFlavor_JP:
+    textFlavor:
+    detail_JP:
+    detail:
+  - _index: 66
+    id: temple_undersea
+    parent: ntyris
+    name_JP: ルーリエ海底神殿
+    name: Sunken Temple of Lurie
+    type: Zone_UnderseaTemple
+    LV: 24
+    chance: 100
+    faction:
+    value: 0
+    idProfile: DungeonWater
+    idFile: []
+    idBiome: Dungeon_Water
+    idGen:
+    idPlaylist: Dungeon_Lurie
+    tag: []
+    costSkyTravel: 0
+    cost: 0
+    dev: 0
+    image: default
+    pos: 48000000c4ffffff98010000
+    questTag: []
+    textFlavor_JP: 海底に沈んだ遺跡への入口がある。
+    textFlavor: You see an entrance leading to the ruins sunken beneath the sea.
+    detail_JP:
+    detail:
+  - _index: 67
+    id: lumiest
+    parent: ntyris
+    name_JP: ルミエスト
+    name: Lumiest
+    type: Zone_Lumiest
+    LV: 1
+    chance: 100
+    faction: palmia
+    value: 200000000
+    idProfile:
+    idFile:
+    - lumiest
+    idBiome: Plain
+    idGen:
+    idPlaylist:
+    tag:
+    - light
+    - oneblock
+    costSkyTravel: 0
+    cost: 0
+    dev: 216
+    image: default
+    pos: 2a000000dfffffff50010000
+    questTag:
+    - music/3
+    textFlavor_JP: ルミエストの都が見える。水のせせらぎが聴こえる。
+    textFlavor: You see Lumiest. Murmuring of water pleasantly echos.
+    detail_JP:
+    detail:
+  - _index: 68
+    id: truce_ground
+    parent: ntyris
+    name_JP: 神々の休戦地
+    name: Truce Ground
+    type: Zone_TruceGround
+    LV: 1
+    chance: 100
+    faction:
+    value: 700000
+    idProfile:
+    idFile:
+    - truceground
+    idBiome: Plain
+    idGen:
+    idPlaylist:
+    tag:
+    - oneblock
+    costSkyTravel: 0
+    cost: 0
+    dev: 0
+    image: default
+    pos: 20000000f6ffffff43010000
+    questTag: []
+    textFlavor_JP: 寺院がある。神聖な雰囲気がする。
+    textFlavor: You see old shrines. Sacred air surrounds the ground.
+    detail_JP:
+    detail:
+  - _index: 69
+    id: curryruin
+    parent: ntyris
+    name_JP: ドーガ遺跡キャンプ
+    name: Doga Ruins Camp
+    type: Zone_CurryRuin
+    LV: 1
+    chance: 100
+    faction:
+    value: 250000
+    idProfile:
+    idFile:
+    - curry
+    idBiome: Plain
+    idGen:
+    idPlaylist:
+    tag:
+    - light
+    - oneblock
+    costSkyTravel: 30
+    cost: 0
+    dev: 88
+    image: default
+    pos: 1a000000fdffffff4b010000
+    questTag: []
+    textFlavor_JP:
+    textFlavor:
+    detail_JP:
+    detail:
+  - _index: 70
+    id: academy_roran
+    parent:
+    name_JP: ローラン女学院
+    name: Roran Academy
+    type: Zone_AcademyRoran
+    LV: 1
+    chance: 100
+    faction:
+    value: 41800000
+    idProfile:
+    idFile:
+    - academy_roran
+    idBiome: Plain
+    idGen:
+    idPlaylist:
+    tag:
+    - light
+    costSkyTravel: 0
+    cost: 0
+    dev: 210
+    image: default
+    pos:
+    questTag: []
+    textFlavor_JP:
+    textFlavor:
+    detail_JP:
+    detail:
+  - _index: 71
+    id: curryruin_dungeon
+    parent:
+    name_JP: ドーガの工場
+    name: Factory of Doga
+    type: Zone_CurryRuinDungeon
+    LV: 38
+    chance: 100
+    faction:
+    value: 0
+    idProfile: DungeonFactory
+    idFile: []
+    idBiome: Dungeon_Factory_Curry
+    idGen:
+    idPlaylist: Dungeon
+    tag: []
+    costSkyTravel: 0
+    cost: 0
+    dev: 0
+    image: default
+    pos:
+    questTag: []
+    textFlavor_JP:
+    textFlavor:
+    detail_JP:
+    detail:
+  - _index: 72
+    id: miral_garok
+    parent: ntyris
+    name_JP: 工房ミラル・ガロク
+    name: Miral and Garokk's Workshop
+    type: Zone_MiralGarok
+    LV: 1
+    chance: 100
+    faction:
+    value: 1500000
+    idProfile:
+    idFile:
+    - miral_garok
+    idBiome: Plain
+    idGen:
+    idPlaylist:
+    tag:
+    - light
+    - oneblock
+    costSkyTravel: 40
+    cost: 0
+    dev: 145
+    image: default
+    pos: 45000000e6ffffff5e010000
+    questTag: []
+    textFlavor_JP: こじんまりとした工房がある。猫の鳴き声が聞こえる。
+    textFlavor: You see a quaint little workshop. The sounds of cats meowing reach your ears.
+    detail_JP:
+    detail:
+  - _index: 73
+    id: house_sister
+    parent: ntyris
+    name_JP: 妹の館
+    name: The Mansion of Younger Sister
+    type: Zone_SisterHouse
+    LV: 1
+    chance: 100
+    faction:
+    value: 110000
+    idProfile:
+    idFile:
+    - house_sister
+    idBiome: Plain
+    idGen:
+    idPlaylist:
+    tag:
+    - return
+    costSkyTravel: 30
+    cost: 0
+    dev: 24
+    image: default
+    pos: fffffffffdffffffffffffff
+    questTag: []
+    textFlavor_JP:
+    textFlavor:
+    detail_JP:
+    detail:
+  - _index: 74
+    id: guild_merchant
+    parent: ntyris
+    name_JP: 商人ギルド
+    name: Merchants Guild
+    type: Zone_MerchantGuild
+    LV: 1
+    chance: 100
+    faction: guild_merchant
+    value: 80000000
+    idProfile:
+    idFile:
+    - guild_merchant
+    idBiome: Plain
+    idGen:
+    idPlaylist:
+    tag:
+    - oneblock
+    costSkyTravel: 0
+    cost: 0
+    dev: 165
+    image: default
+    pos: 1d000000c5ffffff78010000
+    questTag: []
+    textFlavor_JP: 商人ギルドがある。たくさんの荷車が停めてある。
+    textFlavor: You see a merchants guild. Numerous carts are parked nearby.
+    detail_JP:
+    detail:
+  - _index: 75
+    id: cursed_manor
+    parent: ntyris
+    name_JP: 呪われた館
+    name: The Cursed Manor
+    type: Zone_CursedManor
+    LV: 10
+    chance: 30
+    faction:
+    value: 150000
+    idProfile:
+    idFile:
+    - cursed_manor
+    idBiome: Dungeon_CursedManor
+    idGen:
+    idPlaylist:
+    tag: []
+    costSkyTravel: 0
+    cost: 0
+    dev: 22
+    image: default
+    pos: fcffffffecffffff4f010000
+    questTag: []
+    textFlavor_JP: 大きなお屋敷が見える。辺りの空気はとても冷たい。
+    textFlavor: You see a grand mansion. The air around feels very cold.
+    detail_JP:
+    detail:
+  - _index: 76
+    id: cursed_manor_dungeon
+    parent:
+    name_JP: 呪われた館
+    name: The Cursed Manor
+    type: Zone_CursedManorDungeon
+    LV: 30
+    chance: 30
+    faction:
+    value: 0
+    idProfile: DungeonCursedManor
+    idFile: []
+    idBiome: Dungeon_CursedManor
+    idGen:
+    idPlaylist: Dungeon
+    tag: []
+    costSkyTravel: 0
+    cost: 0
+    dev: 0
+    image: default
+    pos:
+    questTag: []
+    textFlavor_JP:
+    textFlavor:
+    detail_JP:
+    detail:
+  - _index: 77
+    id: noyel
+    parent: ntyris
+    name_JP: ノイエル
+    name: Noyel
+    type: Zone_Noyel
+    LV: 1
+    chance: 100
+    faction: palmia
+    value: 22000000
+    idProfile:
+    idFile:
+    - noyel
+    idBiome: Plain
+    idGen:
+    idPlaylist:
+    tag:
+    - light
+    - oneblock
+    costSkyTravel: 0
+    cost: 0
+    dev: 108
+    image: default
+    pos: 47000000f1ffffff5d010000
+    questTag:
+    - deliver/2
+    - supply/2
+    textFlavor_JP: ノイエルの村がある。子供たちの笑い声が聞こえる。
+    textFlavor: You see Noyel. The laughters of children travel from the playground.
+    detail_JP:
+    detail:
+  - _index: 78
+    id: windrest
+    parent: ntyris
+    name_JP: 風の眠る場所
+    name: Where Winds Rest
+    type: Zone_WindRest
+    LV: 1
+    chance: 100
+    faction:
+    value: 0
+    idProfile:
+    idFile:
+    - windrest
+    idBiome: Plain
+    idGen:
+    idPlaylist:
+    tag:
+    - oneblock
+    costSkyTravel: 60
+    cost: 0
+    dev: 0
+    image: default
+    pos: 38000000c0ffffff43010000
+    questTag: []
+    textFlavor_JP: 見慣れない木々がそびえ立っている。風一つ吹いていない静かな森だ。
+    textFlavor: You see a forest utterly still, without a single breath of wind.
+    detail_JP:
+    detail:
+  - _index: 79
+    id: snowgrave
+    parent: ntyris
+    name_JP: 永久凍土
+    name: Permafrost
+    type: Zone_SnowGrave
+    LV: 30
+    chance: 100
+    faction:
+    value: 0
+    idProfile:
+    idFile:
+    - snowgrave
+    idBiome: SnowGrave
+    idGen:
+    idPlaylist:
+    tag: []
+    costSkyTravel: 80
+    cost: 0
+    dev: 0
+    image: default
+    pos: 56000000fcffffff43010000
+    questTag: []
+    textFlavor_JP: ここは…世界の果てだろうか？
+    textFlavor: Is this... the end of the world?
+    detail_JP:
+    detail:
+  - _index: 80
+    id: lumiest_graveyard
+    parent: ntyris
+    name_JP: 墓所
+    name: The Graveyard
+    type: Zone_LumiestGraveyard
+    LV: 1
+    chance: 100
+    faction:
+    value: 8000
+    idProfile:
+    idFile:
+    - lumiest_graveyard
+    idBiome: Plain
+    idGen:
+    idPlaylist:
+    tag:
+    - oneblock
+    costSkyTravel: 40
+    cost: 0
+    dev: 13
+    image: default
+    pos: 37000000e0ffffff59010000
+    questTag: []
+    textFlavor_JP: 墓所が見える。辺りは静寂に包まれている…
+    textFlavor: You see the graveyard of Lumiest. It's slient. Very silent.
+    detail_JP:
+    detail:
+  - _index: 81
+    id: cave_dragon
+    parent: ntyris
+    name_JP: 竜窟
+    name: Dragon's Nest
+    type: Zone_DungeonDragon
+    LV: 50
+    chance: 100
+    faction:
+    value: 0
+    idProfile: Dungeon
+    idFile: []
+    idBiome: Cave
+    idGen:
+    idPlaylist: Dungeon
+    tag: []
+    costSkyTravel: 0
+    cost: 0
+    dev: 0
+    image: default
+    pos: faffffffdfffffff42010000
+    questTag: []
+    textFlavor_JP:
+    textFlavor:
+    detail_JP:
+    detail:
+  - _index: 82
+    id: underground
+    parent:
+    name_JP: 地下
+    name: Underground
+    type: Zone_Underground
+    LV: 1
+    chance: 100
+    faction:
+    value: 0
+    idProfile:
+    idFile:
+    - underground_1
+    idBiome: Underground
+    idGen:
+    idPlaylist: Underground
+    tag: []
+    costSkyTravel: 0
+    cost: 0
+    dev: 0
+    image: default
+    pos:
+    questTag: []
+    textFlavor_JP:
+    textFlavor:
+    detail_JP:
+    detail:
+  - _index: 83
+    id: nymelle_crystal
+    parent:
+    name_JP: ナイミール
+    name: Nymelle
+    type: Zone_Nymelle
+    LV: 5
+    chance: 100
+    faction:
+    value: 0
+    idProfile:
+    idFile:
+    - nymelle_crystal
+    idBiome: Plain
+    idGen:
+    idPlaylist:
+    tag: []
+    costSkyTravel: 0
+    cost: 0
+    dev: 0
+    image: default
+    pos:
+    questTag: []
+    textFlavor_JP:
+    textFlavor:
+    detail_JP:
+    detail:
+  - _index: 84
+    id: nymelle_boss
+    parent:
+    name_JP: ナイミール
+    name: Nymelle
+    type: Zone_Nymelle
+    LV: 5
+    chance: 100
+    faction:
+    value: 0
+    idProfile:
+    idFile:
+    - nymelle_boss
+    idBiome: Plain
+    idGen:
+    idPlaylist:
+    tag: []
+    costSkyTravel: 0
+    cost: 0
+    dev: 0
+    image: default
+    pos:
+    questTag: []
+    textFlavor_JP:
+    textFlavor:
+    detail_JP:
+    detail:
+  - _index: 85
+    id: tent1
+    parent:
+    name_JP: テント
+    name: Tent
+    type: Zone_Tent
+    LV: 1
+    chance: 100
+    faction:
+    value: 0
+    idProfile:
+    idFile:
+    - tent1
+    idBiome: Plain
+    idGen:
+    idPlaylist:
+    tag: []
+    costSkyTravel: 0
+    cost: 0
+    dev: 0
+    image: default
+    pos:
+    questTag: []
+    textFlavor_JP:
+    textFlavor:
+    detail_JP:
+    detail:
+  - _index: 86
+    id: tent2
+    parent:
+    name_JP: テント
+    name: Tent
+    type: Zone_Tent
+    LV: 1
+    chance: 100
+    faction:
+    value: 0
+    idProfile:
+    idFile:
+    - tent2
+    idBiome: Plain
+    idGen:
+    idPlaylist:
+    tag: []
+    costSkyTravel: 0
+    cost: 0
+    dev: 0
+    image: default
+    pos:
+    questTag: []
+    textFlavor_JP:
+    textFlavor:
+    detail_JP:
+    detail:
+  - _index: 87
+    id: tent_snow
+    parent:
+    name_JP: かまくら
+    name: Igloo
+    type: Zone_Tent
+    LV: 1
+    chance: 100
+    faction:
+    value: 0
+    idProfile:
+    idFile:
+    - tent_snow
+    idBiome: Plain
+    idGen:
+    idPlaylist:
+    tag: []
+    costSkyTravel: 0
+    cost: 0
+    dev: 0
+    image: default
+    pos:
+    questTag: []
+    textFlavor_JP:
+    textFlavor:
+    detail_JP:
+    detail:
+  - _index: 88
+    id: arena
+    parent: ntyris
+    name_JP: 闘技場
+    name: Arena
+    type: Zone_Arena
+    LV: 1
+    chance: 100
+    faction:
+    value: 0
+    idProfile:
+    idFile:
+    - arena
+    idBiome: Plain
+    idGen:
+    idPlaylist:
+    tag: []
+    costSkyTravel: 0
+    cost: 0
+    dev: 0
+    image: default
+    pos: 290000000d0000004c010000
+    questTag: []
+    textFlavor_JP:
+    textFlavor:
+    detail_JP:
+    detail:
+  - _index: 89
+    id: instance_arena
+    parent:
+    name_JP: 戦場
+    name: Battlefield
+    type: Zone_Arena
+    LV: 1
+    chance: 100
+    faction:
+    value: 0
+    idProfile:
+    idFile:
+    - instance_defense
+    idBiome: Plain
+    idGen:
+    idPlaylist:
+    tag: []
+    costSkyTravel: 0
+    cost: 0
+    dev: 0
+    image: default
+    pos:
+    questTag: []
+    textFlavor_JP:
+    textFlavor:
+    detail_JP:
+    detail:
+  - _index: 90
+    id: instance_arena2
+    parent:
+    name_JP: 魔物の巣窟
+    name: Monster's Den
+    type: Zone_Arena2
+    LV: 1
+    chance: 100
+    faction:
+    value: 0
+    idProfile:
+    idFile: []
+    idBiome: Plain
+    idGen:
+    idPlaylist:
+    tag: []
+    costSkyTravel: 0
+    cost: 0
+    dev: 0
+    image: default
+    pos:
+    questTag: []
+    textFlavor_JP:
+    textFlavor:
+    detail_JP:
+    detail:
+  - _index: 91
+    id: instance_harvest
+    parent:
+    name_JP: 郊外の畑
+    name: Suburban Field
+    type: Zone_Harvest
+    LV: 1
+    chance: 100
+    faction:
+    value: 0
+    idProfile:
+    idFile: []
+    idBiome: Plain
+    idGen:
+    idPlaylist:
+    tag: []
+    costSkyTravel: 0
+    cost: 0
+    dev: 0
+    image: default
+    pos:
+    questTag: []
+    textFlavor_JP:
+    textFlavor:
+    detail_JP:
+    detail:
+  - _index: 92
+    id: instance_music
+    parent:
+    name_JP: 演奏会場
+    name: Concert Hall
+    type: Zone_Music
+    LV: 1
+    chance: 100
+    faction:
+    value: 0
+    idProfile:
+    idFile:
+    - music_hall
+    idBiome: Plain
+    idGen:
+    idPlaylist:
+    tag: []
+    costSkyTravel: 0
+    cost: 0
+    dev: 0
+    image: default
+    pos:
+    questTag: []
+    textFlavor_JP:
+    textFlavor:
+    detail_JP:
+    detail:
+  - _index: 93
+    id: instance_wedding
+    parent:
+    name_JP: 古い教会
+    name: Old Church
+    type: Zone_Wedding
+    LV: 1
+    chance: 100
+    faction:
+    value: 0
+    idProfile:
+    idFile:
+    - oldchurch
+    idBiome: Plain
+    idGen:
+    idPlaylist:
+    tag: []
+    costSkyTravel: 0
+    cost: 0
+    dev: 0
+    image: default
+    pos:
+    questTag: []
+    textFlavor_JP:
+    textFlavor:
+    detail_JP:
+    detail:
+  - _index: 94
+    id: dungeon
+    parent:
+    name_JP: 洞窟
+    name: Cave
+    type: Zone_RandomDungeon
+    LV: 1
+    chance: 100
+    faction:
+    value: 0
+    idProfile: Lesimas
+    idFile: []
+    idBiome: Cave
+    idGen:
+    idPlaylist: Dungeon
+    tag:
+    - random
+    costSkyTravel: 0
+    cost: 0
+    dev: 0
+    image: default
+    pos: 000000000000000083010000
+    questTag: []
+    textFlavor_JP:
+    textFlavor:
+    detail_JP:
+    detail:
+  - _index: 95
+    id: gathering_plain
+    parent:
+    name_JP: 採取地
+    name: Gathering Spot
+    type: Zone_Gathering
+    LV: 1
+    chance: 0
+    faction:
+    value: 0
+    idProfile:
+    idFile: []
+    idBiome: Plain
+    idGen:
+    idPlaylist: Dungeon
+    tag:
+    - random
+    costSkyTravel: 0
+    cost: 0
+    dev: 0
+    image: default
+    pos: 000000000000000085010000
+    questTag: []
+    textFlavor_JP:
+    textFlavor:
+    detail_JP:
+    detail:
+  - _index: 96
+    id: dungeon_plain
+    parent:
+    name_JP: 草原
+    name: Grassland
+    type: Zone_RandomDungeonPlain
+    LV: 1
+    chance: 40
+    faction:
+    value: 0
+    idProfile: DungeonForest
+    idFile: []
+    idBiome: Plain
+    idGen:
+    idPlaylist: Dungeon
+    tag:
+    - random
+    costSkyTravel: 0
+    cost: 0
+    dev: 0
+    image: default
+    pos: 000000000000000085010000
+    questTag: []
+    textFlavor_JP:
+    textFlavor:
+    detail_JP:
+    detail:
+  - _index: 97
+    id: dungeon_forest
+    parent:
+    name_JP: 森
+    name: Forest
+    type: Zone_RandomDungeonForest
+    LV: 1
+    chance: 40
+    faction:
+    value: 0
+    idProfile: DungeonForest
+    idFile: []
+    idBiome: Dungeon_Forest
+    idGen:
+    idPlaylist: Dungeon
+    tag:
+    - random
+    costSkyTravel: 0
+    cost: 0
+    dev: 0
+    image: default
+    pos: 00000000000000009a010000
+    questTag: []
+    textFlavor_JP:
+    textFlavor:
+    detail_JP:
+    detail:
+  - _index: 98
+    id: dungeon_ruin
+    parent:
+    name_JP: 遺跡
+    name: Ruin
+    type: Zone_RandomDungeon
+    LV: 1
+    chance: 100
+    faction:
+    value: 0
+    idProfile: Lesimas
+    idFile: []
+    idBiome: Ruin
+    idGen:
+    idPlaylist: Dungeon
+    tag:
+    - random
+    costSkyTravel: 0
+    cost: 0
+    dev: 0
+    image: default
+    pos: 000000000000000087010000
+    questTag: []
+    textFlavor_JP:
+    textFlavor:
+    detail_JP:
+    detail:
+  - _index: 99
+    id: dungeon_water
+    parent:
+    name_JP: 海底遺跡
+    name: Underwater Ruin
+    type: Zone_RandomDungeonWater
+    LV: 1
+    chance: 0
+    faction:
+    value: 0
+    idProfile: DungeonWater
+    idFile: []
+    idBiome: Dungeon_Water
+    idGen:
+    idPlaylist: Dungeon
+    tag:
+    - random
+    costSkyTravel: 0
+    cost: 0
+    dev: 0
+    image: default
+    pos: 000000000000000098010000
+    questTag: []
+    textFlavor_JP:
+    textFlavor:
+    detail_JP:
+    detail:
+  - _index: 100
+    id: dungeon_factory
+    parent:
+    name_JP: 機械遺跡
+    name: Machinarium
+    type: Zone_RandomDungeonFactory
+    LV: 1
+    chance: 40
+    faction:
+    value: 0
+    idProfile: DungeonFactory
+    idFile: []
+    idBiome: Dungeon_Factory
+    idGen:
+    idPlaylist: Dungeon
+    tag:
+    - random
+    costSkyTravel: 0
+    cost: 0
+    dev: 0
+    image: default
+    pos: 000000000000000089010000
+    questTag: []
+    textFlavor_JP:
+    textFlavor:
+    detail_JP:
+    detail:
+  - _index: 101
+    id: mine
+    parent:
+    name_JP: 鉱山
+    name: Mine
+    type: Zone_Mine
+    LV: 1
+    chance: 100
+    faction:
+    value: 0
+    idProfile: Mine
+    idFile: []
+    idBiome: Cave
+    idGen:
+    idPlaylist: Dungeon
+    tag: []
+    costSkyTravel: 0
+    cost: 0
+    dev: 0
+    image: default
+    pos: 000000000000000083010000
+    questTag: []
+    textFlavor_JP:
+    textFlavor:
+    detail_JP:
+    detail:
+  - _index: 102
+    id: cave_monster
+    parent:
+    name_JP: 魔物の巣窟
+    name: Monster Cave
+    type: Zone_CaveMonster
+    LV: 1
+    chance: 100
+    faction:
+    value: 0
+    idProfile: Mine
+    idFile: []
+    idBiome: Cave
+    idGen:
+    idPlaylist: Dungeon
+    tag: []
+    costSkyTravel: 0
+    cost: 0
+    dev: 0
+    image: default
+    pos: 000000000000000083010000
+    questTag: []
+    textFlavor_JP:
+    textFlavor:
+    detail_JP:
+    detail:
+  - _index: 103
+    id: asylum
+    parent: ntyris
+    name_JP: 孤児院
+    name: Orphanage
+    type: Zone_Asylum
+    LV: 1
+    chance: 100
+    faction: mysilia
+    value: 50000
+    idProfile:
+    idFile:
+    - asylum
+    idBiome: Plain
+    idGen:
+    idPlaylist:
+    tag:
+    - oneblock
+    costSkyTravel: 0
+    cost: 0
+    dev: 33
+    image: default
+    pos: 17000000cdffffff4e010000
+    questTag: []
+    textFlavor_JP: 孤児院が見える。子供たちの笑い声が聞こえる。
+    textFlavor: You see an orphanage. The laughter of children echoes in the air.
+    detail_JP:
+    detail:

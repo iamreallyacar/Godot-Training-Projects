@@ -1,0 +1,20 @@
+using System.Collections.Generic;
+
+public class ConHOT : Timebuff
+{
+	public override void Tick()
+	{
+		if (owner.hp < owner.MaxHP)
+		{
+			Dice dice = Dice.Create("SpHOT", power);
+			owner.HealHP(dice.Roll(), HealSource.HOT);
+		}
+		Mod(-1);
+	}
+
+	public override void OnWriteNote(List<string> list)
+	{
+		Dice dice = Dice.Create("SpHOT", power);
+		list.Add("hintHOT".lang(dice.ToString()));
+	}
+}

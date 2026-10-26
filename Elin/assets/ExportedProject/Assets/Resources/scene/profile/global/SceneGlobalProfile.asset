@@ -1,0 +1,109 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -1738896512, guid: 7d6360ce7459a200d1e8f8d2aa23e968, type: 3}
+  m_Name: SceneGlobalProfile
+  m_EditorClassIdentifier:
+  fovPower: 1.11
+  fovModNonGradient: 2.5
+  playerLightPowerLimit: 0.8
+  lightLookupCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: -0.044128418
+      inSlope: 282.6925
+      outSlope: 282.6925
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.07306242
+    - serializedVersion: 3
+      time: 0.11434531
+      value: 13.157733
+      inSlope: 19.975378
+      outSlope: 19.975378
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.6354713
+      outWeight: 0.10367869
+    - serializedVersion: 3
+      time: 1
+      value: 20
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  snowLimit:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0.2
+      value: 0.65
+      inSlope: -0
+      outSlope: 0.4456269
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.058593772
+    - serializedVersion: 3
+      time: 0.3
+      value: 0.9
+      inSlope: 2.2950287
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.07314294
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  roofLightLimitMod:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0.2
+      value: 0.7
+      inSlope: 0.014850978
+      outSlope: 3.3703375
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.062856965
+    - serializedVersion: 3
+      time: 0.3
+      value: 0.9
+      inSlope: -0.5805636
+      outSlope: -0.043240733
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.05257159
+      outWeight: 0.86462134
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  modSublight1: 2
+  modSublight2: 0.12
+  edgeLight: 1
+  snowLight: -0.1
+  snowColor: 0
+  snowColor2: 0.2
+  snowBrightness: -0.02
+  snowRGB: {x: 0, y: 2, z: 3}
+  limitGradient: 1
+  testFovRange: 0
+  testFovPower: 0
