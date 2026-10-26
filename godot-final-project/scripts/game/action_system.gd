@@ -51,6 +51,7 @@ func _ready() -> void:
 	maps.character_spawned.connect(_on_world_character_spawned)
 	maps.character_removed.connect(_on_world_character_removed)
 	maps.player_changed_map.connect(_on_player_changed_map)
+	maps.player_defeated.connect(_on_player_defeated)
 	maps.cleared.connect(_on_world_cleared)
 
 
@@ -370,8 +371,16 @@ func _on_world_character_removed(character: Character) -> void:
 	turn_manager.unregister_character(character)
 
 
-# A player character moved to another map: update its map in the turn order
+# A player character was defeated: forget its queued action (DTH-2)
+func _on_player_defeated(character: Character) -> void:
+	if character.is_player:
+		pending_actions.erase(character.slot)
+
+
+# A player character moved to another map: update its map in the turn order and forget its queued action (DTH-2)
 func _on_player_changed_map(character: Character, _old_world: World, new_world: World) -> void:
+	if character.is_player:
+		pending_actions.erase(character.slot)
 	turn_manager.update_character_map(character, new_world.map_id)
 
 

@@ -19,6 +19,8 @@ signal player_changed_map(character: Character, old_world: World, new_world: Wor
 signal home_settlement_changed(new_home_id: String)
 # Emitted when a settlement is claimed by a faction (CLM-1)
 signal settlement_claimed(map_id: String, faction: String)
+# Emitted on the host when a player is defeated and wakes up at home (DTH-1, DTH-2)
+signal player_defeated(character: Character)
 
 const WORLD_SCENE: PackedScene = preload("res://scenes/game/world.tscn")
 
@@ -491,6 +493,7 @@ func _on_world_player_defeated(character: Character) -> void:
 	character.set_hp(character.get_max_hp())
 	character.current_energy = 0
 	character.entry_side = Vector2i.ZERO
+	player_defeated.emit(character)
 	var home: World = load_map(home_settlement_id)
 	move_player(character, home_settlement_id, home.get_entry_tile(Vector2i.ZERO))
 

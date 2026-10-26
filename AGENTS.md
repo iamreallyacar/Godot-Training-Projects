@@ -54,7 +54,9 @@ Character sprite: 32 x 48
 
 ### Development Ideology
 
-- Modularity
+- Modularity: Code must be partitioned along functional and domain boundaries.
+- Avoid God Objects: Prevent central coordination classes (`World`, `Character`) from accumulating domain mechanics. New map-level systems must be designed as dedicated `World___Manager` classes, and character systems as composed components, following `Documentation/Architecture.md`.
+- Functional Splitting: Never split files or introduce artificial abstractions based purely on file size or line count budgets. Decompose code strictly along distinct functional and domain responsibilities.
 
 ### Development Procedure
 

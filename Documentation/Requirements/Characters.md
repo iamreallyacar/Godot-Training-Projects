@@ -3,11 +3,9 @@
 - Player Characters (PCs) are controlled by players
 - Non Player Characters (NPCs) are controlled by AI
 
-## Character Control
-
 | ID    | Requirements                                                                                                          | Priority    |
 | ----- | --------------------------------------------------------------------------------------------------------------------- | ----------- |
-| CHR-1 | Players are Characters controlled by a player                                                                         | Implemented |
+| CHR-1 | PCs are Characters controlled by a player                                                                             | Implemented |
 | CHR-2 | NPCs are Characters controlled by AI                                                                                  | Implemented |
 | CHR-3 | Each Character has a species and a class                                                                              | Implemented |
 | CHR-4 | Stats are the species' base stats plus the class's modifiers                                                          | Implemented |
@@ -32,13 +30,39 @@
 
 ### Species Group Catalog
 
-| Species Group | Baseline Species | Equipment Slots | Base Stat Profile | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Humanoid** | Human, Elf, Dwarf | Main hand, off hand, ranged, head, body, legs, feet | Balanced all-round attributes | Medium |
-| **Animal** | Dog, Cat, Bear, Wolf | Main hand, body | High Spd, high Atk, low Mys | Medium |
-| **Bird** | Hawk, Crow | Ranged, body | High Eva, high Spd, low Def | Medium |
-| **Insect** | Beetle, Wasp | Main hand, body | High Def, low HP | Medium |
-| **Arachnid** | Spider, Scorpion | Main hand, off hand, body | High Acc, poison affinity | Medium |
+| Species Group | Baseline Species  | Base Stat Profile             | Status |
+| :------------ | :---------------- | :---------------------------- | :----- |
+| **Humanoid**  | Human, Elf, Dwarf | Balanced all-round attributes | Medium |
+| **Animal**    | Dog, Cat, Bear    | High Spd, high Atk, low Mys   | Medium |
+| **Bird**      | Chicken, Pigeon   | High Eva, high Spd, low Def   | Medium |
+| **Insect**    | Ant, Cockroach    | High Def, low HP              | Medium |
+| **Arachnid**  | Spider, Scorpion  | High Acc, poison affinity     | Medium |
+
+### Species Catalog
+
+| Species Group | Members           | Hand | Ranged | Head | Body | Legs | Feet | Status |
+| ------------- | ----------------- | ---- | ------ | ---- | ---- | ---- | ---- | ------ |
+| Humanoid      | Human, Elf, Dwarf | 2    | 1      | 1    | 1    | 1    | 1    | Medium |
+| Animal        | Dog, Cat, Bear    | 2    | 1      | 1    | 1    | 0    | 1    | Medium |
+| Bird          | Chicken, Pigeon   | 2    | 1      | 1    | 0    | 0    | 1    | Medium |
+| Insect        | Ant, Cockroach    | 2    | 1      | 0    | 0    | 0    | 0    | Medium |
+| Arachnid      | Spider, Scorpion  | 6    | 1      | 0    | 0    | 0    | 0    | Medium |
+| Octopus       | Octopus           | 8    | 1      | 1    | 0    | 0    | 0    | Medium |
+
+| Species   | MAX HP     | MAX SP     | MAX STA | MAX HGR | MAX SLP | ATK     | DEF     | CHA     | MYS     | RES     | ACC | EVA | LUK | SPD |
+| --------- | ---------- | ---------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | --- | --- | --- | --- |
+| Human     | 100(80+20) | 100(80+20) | 100     | 100     | 100     | (80+20) | (80+20) | (80+20) | (80+20) | (80+20) |     |     |     | 100 |
+| Elf       | 80(80+20)  | 120(100)   |         |         |         |         |         |         |         |         |     |     |     | 100 |
+| Dwarf     | 120(100)   | 80(80+20)  |         |         |         |         |         |         |         |         |     |     |     | 100 |
+| Dog       | 40         |            |         |         |         |         |         |         |         |         |     |     |     |     |
+| Cat       | 40         |            |         |         |         |         |         |         |         |         |     |     |     |     |
+| Bear      | 200        |            |         |         |         |         |         |         |         |         |     |     |     |     |
+| Chicken   | 20         |            |         |         |         |         |         |         |         |         |     |     |     |     |
+| Pigeon    | 20         |            |         |         |         |         |         |         |         |         |     |     |     |     |
+| Ant       | 1          | 1          | 100     | 100     | 100     | 1       | 1       | 1       | 1       | 1       | 1   | 1   | 1   | 10  |
+| Cockroach | 500        |            |         |         |         |         |         |         |         |         |     |     |     |     |
+| Spider    | 50         |            |         |         |         |         |         |         |         |         |     |     |     |     |
+| Scorpion  | 150        |            |         |         |         |         |         |         |         |         |     |     |     |     |
 
 ## Class
 
@@ -49,16 +73,23 @@
 | CLS-1 | Classes modify starting stats                                            | Implemented |
 | CLS-2 | Classes modify starting skills                                           | Medium      |
 | CLS-3 | Classes modify starting traits                                           | Medium      |
-| CLS-4 | Classes modify starting loadouts according to the Starting Class Catalog | Medium      |
 
 ### Starting Class Catalog
 
-| Class | Archetype | Starting Stat Modifiers | Starting Skills | Starting Traits | Status |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| **Farmer** | Production / Survival | +Stamina, +Def | Chopping, Mining, Cooking | Hardworking | Medium |
-| **Warrior** | Melee Combat | +HP, +Atk | Sword, Two-handed, Shield | Brave | Medium |
-| **Archer** | Ranged Combat | +Acc, +Spd | Bow, Foraging | Keen Eye | Medium |
-| **Scholar** | Cultivation / Magic | +SP, +Mys | Casting, Mystical Arts | Focused | Medium |
+| Class       | Starting Stat Modifiers | Starting Skills           | Starting Traits | Status |
+| :---------- | :---------------------- | :------------------------ | :-------------- | :----- |
+| **Farmer**  | +Stamina, +Def          | Chopping, Mining, Cooking | Hardworking     | Medium |
+| **Warrior** | +HP, +Atk               | Sword, Two-handed, Shield | Brave           | Medium |
+| **Archer**  | +Acc, +Spd              | Bow, Foraging             | Keen Eye        | Medium |
+| **Scholar** | +SP, +Mys               | Casting, Mystical Arts    | Focused         | Medium |
+|             |                         |                           |                 |        |
+
+| Class      | MAX HP | MAX SP | MAX STA | MAX HGR | MAX SLP | ATK | DEF | CHA | MYS | RES | ACC | EVA |
+| ---------- | ------ | ------ | ------- | ------- | ------- | --- | --- | --- | --- | --- | --- | --- |
+| Farmer     | 0      | 0      | 20      | 0       | 0       | 0   | 0   | 0   | 0   | 0   | 0   | 0   |
+| Warrior    | 50     | 0      | 0       | 0       | 0       | 5   | 5   | 0   | 0   | 0   | 0   | 0   |
+| Archer     | 0      | 0      | 0       | 0       | 0       | 0   | 0   | 0   | 0   | 0   | 10  | 0   |
+| Cultivator | 0      | 0      | 0       | 0       | 0       | 0   | 0   | 0   | 5   | 5   | 0   | 0   |
 
 ## Appearance
 

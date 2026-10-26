@@ -99,6 +99,9 @@ func client_spawn_entity(data: Dictionary, entity_id: int) -> void:
 
 # Client: removes an entity the host despawned
 func client_despawn_entity(entity_id: int) -> void:
+	if not world.entities.has(entity_id):
+		report_desync(entity_id, "despawn")
+		return
 	world.despawn_entity(entity_id)
 
 
@@ -262,7 +265,13 @@ func on_local_player_carried_furniture_changed(_furniture_id: String, character:
 
 
 # Returns true if the new inventory and equipment do not exceed the character's currently owned item counts
-func validate_item_conservation(character: Character, new_inventory: Array, new_equipment: Dictionary, new_carried_furniture: String = "") -> bool:
+func validate_item_conservation(
+	character: Character,
+	new_inventory: Array,
+	new_equipment: Dictionary,
+	new_carried_furniture: String = "",
+	new_active_tool: String = ""
+) -> bool:
 	# Tally existing items in character's inventory
 	var current_counts: Dictionary = character.inventory.get_item_counts()
 
@@ -300,6 +309,12 @@ func validate_item_conservation(character: Character, new_inventory: Array, new_
 	if not new_carried_furniture.is_empty():
 		new_counts[new_carried_furniture] = new_counts.get(new_carried_furniture, 0) + 1
 
+	# If an active tool is requested, verify character possesses it in tool belt or inventory
+	if not new_active_tool.is_empty():
+		var has_tool: bool = character.tool_belt.has(new_active_tool) or new_counts.get(new_active_tool, 0) > 0
+		if not has_tool:
+			return false
+
 	# New counts cannot exceed existing counts for any item
 	for item_id: String in new_counts:
 		if new_counts[item_id] > current_counts.get(item_id, 0):
@@ -334,7 +349,7 @@ func host_receive_inventory_and_equipment(
 		return
 
 	# Validate item conservation so items cannot be duplicated or invented
-	if not validate_item_conservation(character, inventory_data, equipment_data, carried_furniture_id):
+	if not validate_item_conservation(character, inventory_data, equipment_data, carried_furniture_id, active_tool_id):
 		push_warning("[Sync] Host: item conservation check failed for peer %d" % peer_id)
 		world._client_receive_inventory.rpc_id(peer_id, character.entity_id, character.inventory.save())
 		world._client_receive_equipment.rpc_id(peer_id, character.entity_id, character.equipment.save())

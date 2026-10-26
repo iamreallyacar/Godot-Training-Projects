@@ -1,6 +1,6 @@
 extends GdUnitTestSuite
 
-# Turn order and time passing (TR-1, TR-2, TR-11, TR-12)
+# Turn order and time passing (TR-1, TR-11, TR-12)
 
 var _manager: TurnManager
 

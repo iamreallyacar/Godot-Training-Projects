@@ -217,6 +217,52 @@ func test_defeated_player_identity_preserved_at_home() -> void:
 	assert_int(home_player.current_energy).is_equal(0)
 
 
+# Defeated or transitioning player has queued actions cleared so they never leak to the new map (DTH-2)
+func test_queued_action_cleared_on_map_transition_and_defeat() -> void:
+	# Set up Maps, TurnManager, and ActionSystem
+	var maps: Maps = auto_free(Maps.new())
+	var turn_manager: TurnManager = auto_free(TurnManager.new())
+	var action_system: ActionSystem = auto_free(ActionSystem.new())
+	action_system.maps = maps
+	action_system.turn_manager = turn_manager
+	add_child(maps)
+	add_child(turn_manager)
+	add_child(action_system)
+
+	# Set up home settlement and wild map
+	maps.load_map(Maps.HOME_MAP_ID)
+	var wild_world: World = maps.load_map("wild_combat_action", {"type": "forest", "world_tile_x": 5, "world_tile_y": 5})
+	var player: Character = maps.spawn_player({
+		"slot": 1,
+		"kind": Character.KIND,
+		"team": Character.Team.PLAYER,
+		"map": "wild_combat_action",
+		"grid_x": 10,
+		"grid_y": 10
+	})
+
+	# Queue an auto-attack action targeting an entity on the wild map
+	var dummy_attack := AttackAction.new(99, true)
+	action_system.pending_actions[player.slot] = dummy_attack
+	assert_bool(action_system.pending_actions.has(player.slot)).is_true()
+
+	# Trigger player defeat on the wild map (DTH-1, DTH-2)
+	player.set_hp(0)
+	wild_world.defeat_character(player)
+
+	# Queued action must be cleared upon defeat and transition home
+	assert_bool(action_system.pending_actions.has(player.slot)).is_false()
+	assert_str(maps.world_of(player).map_id).is_equal(Maps.HOME_MAP_ID)
+
+	# Queue an action on the home map and manually move player to another map
+	var dummy_move := MoveAction.new(Vector2i(1, 1))
+	action_system.pending_actions[player.slot] = dummy_move
+	maps.move_player(player, "wild_combat_action", Vector2i(5, 5))
+
+	# Queued action must be cleared upon manual map transition
+	assert_bool(action_system.pending_actions.has(player.slot)).is_false()
+
+
 # Old map unloads when the last player leaves, but stays loaded if another player remains
 func test_empty_old_map_unloads_deferred() -> void:
 	# Instantiate maps manager

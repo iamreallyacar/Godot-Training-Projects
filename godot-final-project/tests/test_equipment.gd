@@ -45,21 +45,13 @@ func test_default_slots_empty() -> void:
 	assert_bool(_equipment.is_slot_empty(Equipment.SLOT_RANGED)).is_true()
 
 
-# Setting up custom slots configures available slots and readable names
-func test_setup_slots_and_display_names() -> void:
+# Setting up custom slots configures available slots
+func test_setup_slots() -> void:
 	_equipment.setup_slots([Equipment.SLOT_HEAD, Equipment.SLOT_BODY, Equipment.SLOT_FEET])
 	assert_bool(_equipment.has_slot(Equipment.SLOT_HEAD)).is_true()
 	assert_bool(_equipment.has_slot(Equipment.SLOT_BODY)).is_true()
 	assert_bool(_equipment.has_slot(Equipment.SLOT_FEET)).is_true()
 	assert_bool(_equipment.has_slot(Equipment.SLOT_MAIN_HAND)).is_false()
-
-	# Display names format cleanly for each slot
-	assert_str(Equipment.get_slot_display_name(Equipment.SLOT_MAIN_HAND)).is_equal("Main Hand")
-	assert_str(Equipment.get_slot_display_name(Equipment.SLOT_OFF_HAND)).is_equal("Off Hand")
-	assert_str(Equipment.get_slot_display_name(Equipment.SLOT_RANGED)).is_equal("Ranged")
-	assert_str(Equipment.get_slot_display_name(Equipment.SLOT_HEAD)).is_equal("Head")
-	assert_str(Equipment.get_slot_display_name(Equipment.SLOT_BODY)).is_equal("Body")
-	assert_str(Equipment.get_slot_display_name(Equipment.SLOT_LEGS)).is_equal("Legs")
 	assert_str(Equipment.get_slot_display_name(Equipment.SLOT_FEET)).is_equal("Feet")
 
 

@@ -167,6 +167,23 @@ func test_validate_item_conservation_rejects_invented_carried_furniture() -> voi
 	assert_bool(_world._validate_item_conservation(_character, empty_inventory, empty_equipment, "wall")).is_false()
 
 
+# Item conservation validates active tool possession in inventory or tool belt
+func test_validate_item_conservation_checks_active_tool() -> void:
+	var empty_equipment: Dictionary = {}
+
+	# Character with axe in inventory can hold axe
+	_character.inventory.set_slot(0, "axe", 1)
+	var inv_with_axe: Array = [{"item": "axe", "count": 1}]
+	assert_bool(_world._validate_item_conservation(_character, inv_with_axe, empty_equipment, "", "axe")).is_true()
+
+	# Character without pickaxe cannot declare holding pickaxe
+	assert_bool(_world._validate_item_conservation(_character, inv_with_axe, empty_equipment, "", "pickaxe")).is_false()
+
+	# Character with pickaxe in tool belt can hold pickaxe
+	_character.set_tool_belt_slot(0, "pickaxe")
+	assert_bool(_world._validate_item_conservation(_character, inv_with_axe, empty_equipment, "", "pickaxe")).is_true()
+
+
 # Client carried furniture RPC updates the target character's carried furniture
 func test_client_set_carried_furniture_updates_visual_and_id() -> void:
 	# Set carried furniture to wall via client RPC handler

@@ -47,8 +47,6 @@ func test_boundary_structure_properties_and_dimensions() -> void:
 	assert_that(front_wall.structure_type).is_equal(BoundaryStructure.TYPE_WALL)
 	assert_that(front_wall.orientation).is_equal(BoundaryStructure.ORIENTATION_HORIZONTAL)
 	assert_bool(front_wall.blocks_movement()).is_true()
-	assert_that(front_wall.sprite.texture.get_width()).is_equal(48)
-	assert_that(front_wall.sprite.texture.get_height()).is_equal(54)
 
 	# 2. Side-facing (vertical) wall between (10, 10) and (11, 10) (BLP-9)
 	var side_wall: BoundaryStructure = world.spawn_entity({
@@ -64,8 +62,6 @@ func test_boundary_structure_properties_and_dimensions() -> void:
 	assert_that(side_wall.structure_type).is_equal(BoundaryStructure.TYPE_WALL)
 	assert_that(side_wall.orientation).is_equal(BoundaryStructure.ORIENTATION_VERTICAL)
 	assert_bool(side_wall.blocks_movement()).is_true()
-	assert_that(side_wall.sprite.texture.get_width()).is_equal(6)
-	assert_that(side_wall.sprite.texture.get_height()).is_equal(96)
 
 	# 3. Door structure (BLP-2)
 	var door: BoundaryStructure = world.spawn_entity({

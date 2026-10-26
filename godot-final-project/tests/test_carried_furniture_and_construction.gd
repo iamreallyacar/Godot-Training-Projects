@@ -32,8 +32,7 @@ func _create_test_character(world: World, grid_pos: Vector2i, slot: int = 1) -> 
 
 # Tests carrying furniture overhead, sprite display, and persistence (BLD-5, GSC-31)
 func test_carried_furniture_overhead() -> void:
-	var world: World = _create_test_world()
-	var character: Character = _create_test_character(world, Vector2i(10, 10))
+	var character: Character = auto_free(Character.new())
 
 	# Initially character carries nothing
 	assert_bool(character.has_carried_furniture()).is_false()
@@ -55,12 +54,10 @@ func test_carried_furniture_overhead() -> void:
 	# Persistence: carried furniture is saved and restored
 	character.carry_furniture("door")
 	var saved_data: Dictionary = character.save()
-	var restored_character: Character = _create_test_character(world, Vector2i(12, 12), 2)
+	var restored_character: Character = auto_free(Character.new())
 	restored_character.load_data(saved_data)
 	assert_bool(restored_character.has_carried_furniture()).is_true()
 	assert_str(restored_character.get_carried_furniture_id()).is_equal("door")
-
-	world.free()
 
 
 # Tests right-clicking building parts in inventory window grabs them overhead (GSC-31, BLD-5)

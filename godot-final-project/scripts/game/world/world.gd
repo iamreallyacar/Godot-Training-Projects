@@ -24,11 +24,11 @@ signal fertility_changed(current: int, maximum: int)
 signal population_changed(current: int, maximum: int)
 
 # Default owning faction for player-claimed settlements (SAT-1)
-const FACTION_PLAYER: String = "player"
+const FACTION_PLAYER: String = WorldSettlementManager.FACTION_PLAYER
 # Default maximum fertility for settlements (SAT-2)
-const DEFAULT_MAX_FERTILITY: int = 100
+const DEFAULT_MAX_FERTILITY: int = WorldSettlementManager.DEFAULT_MAX_FERTILITY
 # Default maximum population for settlements (SAT-3)
-const DEFAULT_MAX_POPULATION: int = 10
+const DEFAULT_MAX_POPULATION: int = WorldSettlementManager.DEFAULT_MAX_POPULATION
 
 # Scenes used to build entities at runtime
 const CHARACTER_SCENE: PackedScene = preload("res://scenes/characters/character.tscn")
@@ -53,11 +53,11 @@ var natural_resources: Dictionary[int, NaturalResource] = {}
 # Boundary structures in the world, by entity id (BLP-4, BLP-5)
 var boundary_structures: Dictionary[int, BoundaryStructure]:
 	get:
-		return boundary_manager.boundary_structures if boundary_manager else {}
+		return boundary_manager.boundary_structures
 # Boundary structures indexed by canonical edge key (BLP-4)
 var boundary_structures_by_edge: Dictionary[String, BoundaryStructure]:
 	get:
-		return boundary_manager.boundary_structures_by_edge if boundary_manager else {}
+		return boundary_manager.boundary_structures_by_edge
 # ID for new entities
 var next_entity_id: int = 1
 
@@ -65,6 +65,7 @@ var next_entity_id: int = 1
 var boundary_manager: WorldBoundaryManager
 var item_manager: WorldItemManager
 var network_sync: WorldNetworkSync
+var settlement_manager: WorldSettlementManager
 
 # Which map this is. Also the node's name, so network calls reach the same World on every computer
 var map_id: String = ""
@@ -83,15 +84,35 @@ var reset_due: bool = false
 # Danger rating of this map that decides enemy difficulty (MAP-3, MAP-13, MAP-15)
 var danger_rating: int = 0
 # True if this map is a settlement (TRM-2)
-var is_settlement: bool = false
+var is_settlement: bool:
+	get:
+		return settlement_manager.is_settlement
+	set(value):
+		settlement_manager.is_settlement = value
 # Faction that owns this settlement, or empty if wild/unclaimed (SAT-1)
-var owning_faction: String = ""
+var owning_faction: String:
+	get:
+		return settlement_manager.owning_faction
+	set(value):
+		set_owning_faction(value)
 # Current fertility of the settlement, deciding crop growth capacity (SAT-2)
-var current_fertility: int = DEFAULT_MAX_FERTILITY
+var current_fertility: int:
+	get:
+		return settlement_manager.current_fertility
+	set(value):
+		settlement_manager.current_fertility = value
 # Maximum fertility capacity of the settlement (SAT-2)
-var max_fertility: int = DEFAULT_MAX_FERTILITY
+var max_fertility: int:
+	get:
+		return settlement_manager.max_fertility
+	set(value):
+		settlement_manager.max_fertility = value
 # Maximum population cap for residents in this settlement (SAT-3)
-var max_population: int = DEFAULT_MAX_POPULATION
+var max_population: int:
+	get:
+		return settlement_manager.max_population
+	set(value):
+		settlement_manager.max_population = value
 # The map's tiles, from the map scene
 var tile_map: TileMapLayer
 
@@ -103,6 +124,12 @@ func _init() -> void:
 	boundary_manager = WorldBoundaryManager.new(self)
 	item_manager = WorldItemManager.new(self)
 	network_sync = WorldNetworkSync.new(self)
+	settlement_manager = WorldSettlementManager.new(self)
+
+	# Forward settlement manager signals through World (SAT-1, SAT-2, SAT-3)
+	settlement_manager.owning_faction_changed.connect(func(new_faction: String) -> void: owning_faction_changed.emit(new_faction))
+	settlement_manager.fertility_changed.connect(func(current: int, maximum: int) -> void: fertility_changed.emit(current, maximum))
+	settlement_manager.population_changed.connect(func(current: int, maximum: int) -> void: population_changed.emit(current, maximum))
 
 
 
@@ -135,11 +162,7 @@ func setup(new_map_id: String, scene_path: String, new_map_type: String, new_wor
 			pathfinder.add_edge_barrier(structure.tile_a, structure.tile_b)
 
 	# Settlement initialization (CLM-1, HOM-1, SAT-1, SAT-2, SAT-3)
-	if new_map_id == Maps.HOME_MAP_ID or Maps.is_settlement(new_map_id):
-		is_settlement = true
-		danger_rating = Maps.SETTLEMENT_DANGER
-		if new_map_id == Maps.HOME_MAP_ID and owning_faction.is_empty():
-			owning_faction = FACTION_PLAYER
+	settlement_manager.setup(new_map_id)
 
 
 # ==============================================================================
@@ -174,8 +197,7 @@ func spawn_entity(data: Dictionary, entity_id: int = -1) -> Entity:
 	if character:
 		_connect_character_signals(character)
 		character_spawned.emit(character)
-		if is_settlement and character.is_resident():
-			population_changed.emit(get_current_population(), max_population)
+		settlement_manager.on_character_spawned(character)
 
 	# Tell the players on this map to create the same entity
 	if multiplayer and multiplayer.is_server():
@@ -270,8 +292,7 @@ func despawn_entity(entity_id: int) -> void:
 		if character.is_player:
 			players.erase(character.slot)
 		character_removed.emit(character)
-		if is_settlement and was_resident:
-			population_changed.emit(get_current_population(), max_population)
+		settlement_manager.on_character_despawned(was_resident)
 
 	# Free it once it is forgotten everywhere
 	entity.queue_free()
@@ -296,8 +317,7 @@ func transfer_character_out(character: Character) -> void:
 	_disconnect_character_signals(character)
 
 	# Update settlement population if departing character was a resident
-	if is_settlement and was_resident:
-		population_changed.emit(get_current_population(), max_population)
+	settlement_manager.on_character_despawned(was_resident)
 
 	# Tell other players on this map to despawn the departing character
 	if multiplayer and multiplayer.is_server():
@@ -344,8 +364,7 @@ func transfer_character_in(character: Character, target_tile: Vector2i) -> void:
 	_connect_character_signals(character)
 
 	# Update settlement population if incoming character is a resident
-	if is_settlement and character.is_resident():
-		population_changed.emit(get_current_population(), max_population)
+	settlement_manager.on_character_spawned(character)
 
 	# Tell other players on this map to spawn the incoming character
 	if multiplayer and multiplayer.is_server():
@@ -661,77 +680,37 @@ func _set_ground_item_count(ground_item: GroundItem, new_count: int) -> void:
 
 # Returns the number of resident NPCs currently in this settlement (SAT-3, HOM-2, ROL-27)
 func get_current_population() -> int:
-	var count: int = 0
-	# Count characters who are residents and not players or livestock
-	for entity: Entity in entities.values():
-		var character := entity as Character
-		if character and not character.is_player and character.is_resident():
-			count += 1
-	return count
+	return settlement_manager.get_current_population()
 
 
 # Sets the current fertility of the settlement, clamped to [0, max_fertility] (SAT-2)
 func set_fertility(amount: int) -> void:
-	# Clamp fertility to valid bounds
-	var clamped_value: int = clampi(amount, 0, max_fertility)
-	if current_fertility == clamped_value:
-		return
-
-	# Update value and notify listeners
-	current_fertility = clamped_value
-	fertility_changed.emit(current_fertility, max_fertility)
+	settlement_manager.set_fertility(amount)
 
 
 # Sets the maximum fertility capacity of the settlement (SAT-2)
 func set_max_fertility(new_max: int) -> void:
-	# Maximum fertility cannot be negative
-	var clamped_max: int = maxi(0, new_max)
-	if max_fertility == clamped_max:
-		return
-
-	# Update max fertility and clamp current fertility if it exceeds the new cap
-	max_fertility = clamped_max
-	current_fertility = mini(current_fertility, max_fertility)
-	fertility_changed.emit(current_fertility, max_fertility)
+	settlement_manager.set_max_fertility(new_max)
 
 
 # Modifies fertility by a relative delta (SAT-2)
 func modify_fertility(delta: int) -> void:
-	# Delegate to set_fertility with clamped addition
-	set_fertility(current_fertility + delta)
+	settlement_manager.modify_fertility(delta)
 
 
 # Sets the maximum resident population cap for this settlement (SAT-3)
 func set_max_population(new_max: int) -> void:
-	# Max population cannot be negative
-	var clamped_max: int = maxi(0, new_max)
-	if max_population == clamped_max:
-		return
-
-	# Update max population and emit change signal
-	max_population = clamped_max
-	population_changed.emit(get_current_population(), max_population)
+	settlement_manager.set_max_population(new_max)
 
 
 # Sets the owning faction of this settlement (SAT-1, CLM-1)
 func set_owning_faction(new_faction: String) -> void:
-	# If unchanged, do nothing
-	if owning_faction == new_faction:
-		return
-
-	# Update owning faction and settlement status
-	owning_faction = new_faction
-	if not owning_faction.is_empty():
-		is_settlement = true
-		danger_rating = Maps.SETTLEMENT_DANGER
-	owning_faction_changed.emit(owning_faction)
+	settlement_manager.set_owning_faction(new_faction)
 
 
 # Callback when a character's resident status changes while on this map (SAT-3, AFL-2)
-func _on_character_resident_status_changed(_new_status: String) -> void:
-	# Update settlement population listeners if this is a settlement
-	if is_settlement:
-		population_changed.emit(get_current_population(), max_population)
+func _on_character_resident_status_changed(new_status: String) -> void:
+	settlement_manager.on_character_resident_status_changed(new_status)
 
 
 # ==============================================================================
@@ -749,7 +728,7 @@ func save(include_players: bool = true) -> Dictionary:
 		entity_data[str(entity_id)] = entities[entity_id].save()
 
 	# Keep the map's own info alongside its entities
-	return {
+	var map_data: Dictionary = {
 		"scene": map_scene_path,
 		"type": map_type,
 		"world_tile_x": world_tile.x,
@@ -758,12 +737,9 @@ func save(include_players: bool = true) -> Dictionary:
 		"danger_rating": danger_rating,
 		"next_entity_id": next_entity_id,
 		"entities": entity_data,
-		"is_settlement": is_settlement,
-		"owning_faction": owning_faction,
-		"current_fertility": current_fertility,
-		"max_fertility": max_fertility,
-		"max_population": max_population,
 	}
+	map_data.merge(settlement_manager.save_data())
+	return map_data
 
 
 # Replaces everything on the map with the saved entities. The tiles come from setup
@@ -791,13 +767,7 @@ func load_data(data: Dictionary) -> void:
 	danger_rating = SaveReader.read_int(data, "danger_rating", danger_rating, "Map " + map_id)
 
 	# Restore settlement attributes (SAT-1, SAT-2, SAT-3, CLM-1)
-	var default_is_settlement: bool = (map_id == Maps.HOME_MAP_ID or Maps.is_settlement(map_id))
-	is_settlement = SaveReader.read_bool(data, "is_settlement", default_is_settlement, "Map " + map_id)
-	var default_faction: String = FACTION_PLAYER if (map_id == Maps.HOME_MAP_ID) else ""
-	owning_faction = SaveReader.read_string(data, "owning_faction", default_faction, "Map " + map_id)
-	max_fertility = SaveReader.read_int(data, "max_fertility", DEFAULT_MAX_FERTILITY, "Map " + map_id)
-	current_fertility = SaveReader.read_int(data, "current_fertility", max_fertility, "Map " + map_id)
-	max_population = SaveReader.read_int(data, "max_population", DEFAULT_MAX_POPULATION, "Map " + map_id)
+	settlement_manager.load_data(data)
 
 
 # ==============================================================================
@@ -936,8 +906,14 @@ func _on_local_player_carried_furniture_changed(furniture_id: String, character:
 
 
 # Returns true if the new inventory and equipment do not exceed the character's currently owned item counts
-func _validate_item_conservation(character: Character, new_inventory: Array, new_equipment: Dictionary, new_carried_furniture: String = "") -> bool:
-	return network_sync.validate_item_conservation(character, new_inventory, new_equipment, new_carried_furniture)
+func _validate_item_conservation(
+	character: Character,
+	new_inventory: Array,
+	new_equipment: Dictionary,
+	new_carried_furniture: String = "",
+	new_active_tool: String = ""
+) -> bool:
+	return network_sync.validate_item_conservation(character, new_inventory, new_equipment, new_carried_furniture, new_active_tool)
 
 
 # Host: receives updated inventory and equipment from a client player

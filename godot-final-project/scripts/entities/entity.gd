@@ -1,6 +1,9 @@
 extends Node2D
 class_name Entity
 
+# Default tile dimensions in pixels (48 x 48)
+const TILE_SIZE: int = 48
+
 @export var tile_map: TileMapLayer
 @export var grid_pos: Vector2i = Vector2i(0, 0)
 
@@ -29,7 +32,7 @@ func get_container_name() -> String:
 func snap_to_tile(new_pos: Vector2i) -> void:
 	# Update grid coordinate and snap world position
 	grid_pos = new_pos
-	position = tile_map.map_to_local(grid_pos) if tile_map else Vector2(grid_pos * 16)
+	position = tile_map.map_to_local(grid_pos) if tile_map else Vector2(grid_pos * TILE_SIZE)
 
 
 # Returns the entity's state as a Dictionary for save files and network messages

@@ -47,6 +47,7 @@ func test_boundary_manager_registration_and_queries() -> void:
 
 	# Query structure via manager and verify canonical edge key
 	var key: String = WorldBoundaryManager.get_edge_key(Vector2i(2, 2), Vector2i(2, 3))
+	assert_str(key).is_equal("h:2,2")
 	assert_object(manager.get_boundary_structure_at(Vector2i(2, 2), Vector2i(2, 3))).is_same(wall)
 	assert_object(manager.get_boundary_structure_at(Vector2i(2, 3), Vector2i(2, 2))).is_same(wall)
 	assert_bool(manager.has_boundary_barrier(Vector2i(2, 2), Vector2i(2, 3))).is_true()
@@ -81,6 +82,7 @@ func test_boundary_manager_construction_and_wipe() -> void:
 		"tile_b_y": 6,
 		"is_player_built": true,
 	}) as BoundaryStructure
+	assert_object(wall).is_not_null()
 
 	# Cannot construct where structure already exists
 	assert_bool(manager.can_construct_at(character, Vector2i(5, 5), Vector2i(5, 6))).is_false()

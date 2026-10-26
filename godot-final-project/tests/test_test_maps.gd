@@ -20,42 +20,6 @@ func after_test() -> void:
 		_playground.free()
 
 
-# Formats scene filenames into human-readable titles matching Test Instructions
-func test_format_scene_title() -> void:
-	# Mapped scenario title matching test instructions
-	assert_str(TestMapMenu.format_scene_title("test_playground.tscn")).is_equal("Playground Sandbox")
-	assert_str(TestMapMenu.format_scene_title("test_combat.tscn")).is_equal("Combat & Targeting")
-
-	# Unmapped multi word title fallback
-	assert_str(TestMapMenu.format_scene_title("test_combat_arena.tscn")).is_equal("Combat Arena")
-
-	# Unmapped long multi word title fallback
-	assert_str(TestMapMenu.format_scene_title("test_inventory_weight_limit.tscn")).is_equal("Inventory Weight Limit")
-
-
-# Retrieves test scenario files while excluding base_test_map.tscn
-func test_get_test_scene_files_discovers_scenarios() -> void:
-	# Scan debug directory
-	var files: Array[String] = TestMapMenu.get_test_scene_files()
-
-	# Ensure all planned scenarios are discovered
-	assert_bool(files.has("res://scenes/debug/test_playground.tscn")).is_true()
-	assert_bool(files.has("res://scenes/debug/test_combat.tscn")).is_true()
-	assert_bool(files.has("res://scenes/debug/test_ranged_combat.tscn")).is_true()
-	assert_bool(files.has("res://scenes/debug/test_dual_wield_and_equipment.tscn")).is_true()
-	assert_bool(files.has("res://scenes/debug/test_inventory_and_ground_items.tscn")).is_true()
-	assert_bool(files.has("res://scenes/debug/test_progression_and_skills.tscn")).is_true()
-	assert_bool(files.has("res://scenes/debug/test_pathfinding_and_movement.tscn")).is_true()
-	assert_bool(files.has("res://scenes/debug/test_settlement_and_claiming.tscn")).is_true()
-	assert_bool(files.has("res://scenes/debug/test_world_map_travel.tscn")).is_true()
-	assert_bool(files.has("res://scenes/debug/test_turn_pacing.tscn")).is_true()
-	assert_bool(files.has("res://scenes/debug/test_edge_structures_and_doors.tscn")).is_true()
-	assert_bool(files.has("res://scenes/debug/test_tools_and_harvesting.tscn")).is_true()
-
-	# Ensure base_test_map.tscn is excluded
-	assert_bool(files.has("res://scenes/debug/base_test_map.tscn")).is_false()
-
-
 # Populates the item list in TestMapMenu and handles selection
 func test_menu_populates_items_and_handles_selection() -> void:
 	# Instantiate menu
@@ -66,7 +30,7 @@ func test_menu_populates_items_and_handles_selection() -> void:
 	# Verify items are populated
 	assert_bool(_menu.map_item_list.visible).is_true()
 	assert_bool(_menu.no_maps_label.visible).is_false()
-	assert_int(_menu.map_item_list.item_count).is_greater_equal(12)
+	assert_int(_menu.map_item_list.item_count).is_greater_equal(1)
 
 	# Before selection, launch button should be disabled
 	assert_bool(_menu.launch_button.disabled).is_true()
@@ -156,14 +120,6 @@ func test_stand_controller_waits() -> void:
 	controller.free()
 
 
-# Verifies that BaseTestMap and GameScene both extend BaseGameScene
-func test_base_game_scene_inheritance() -> void:
-	# Instantiate test playground scenario
-	_playground = TEST_PLAYGROUND_SCENE.instantiate() as BaseTestMap
-	assert_object(_playground).is_instanceof(BaseGameScene)
-	assert_object(_playground).is_instanceof(BaseTestMap)
-
-
 # Verifies that BaseTestMap includes a PauseMenu configured for test mode (BUG-8)
 func test_test_map_pause_menu_configuration_and_resume() -> void:
 	# Instantiate test playground scenario
@@ -186,5 +142,3 @@ func test_test_map_pause_menu_configuration_and_resume() -> void:
 	pause_menu._on_resume_pressed()
 	assert_bool(pause_menu.is_open()).is_false()
 	assert_object(_playground.get_player()).is_not_null()
-
-

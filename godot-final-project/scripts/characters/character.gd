@@ -359,7 +359,7 @@ func move_to_tile(tile: Vector2i, duration: float = -1.0) -> void:
 		move_tween.kill()
 
 	# Slide the sprite to the new tile with smooth easing if tile map is available
-	var target_pos: Vector2 = tile_map.map_to_local(tile) if tile_map else Vector2(tile * 16)
+	var target_pos: Vector2 = tile_map.map_to_local(tile) if tile_map else Vector2(tile * TILE_SIZE)
 	if is_inside_tree():
 		move_tween = create_tween()
 		move_tween.set_parallel(true)
