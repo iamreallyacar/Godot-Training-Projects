@@ -13,6 +13,8 @@ signal character_removed(character: Character)
 signal cleared
 # Emitted on the host after the host's own character leaves one map for another
 signal host_changed_map
+# Emitted after a player character transfers to another map, preserving its instance identity
+signal player_changed_map(character: Character, old_world: World, new_world: World)
 # Emitted when the player designates a new home settlement (CLM-8)
 signal home_settlement_changed(new_home_id: String)
 # Emitted when a settlement is claimed by a faction (CLM-1)
@@ -392,16 +394,50 @@ func despawn_player(slot: int) -> Dictionary:
 	return data
 
 
-# Host: moves a player character to a tile on another map
+# Host: moves a player character to a tile on another map, transferring the existing instance
 func move_player(character: Character, map_id: String, tile: Vector2i) -> void:
-	var slot: int = character.slot
-	var data: Dictionary = despawn_player(slot)
-	# Without its data the player would come back as a blank character
-	if data.is_empty():
+	if character == null:
 		return
-	data.merge({"map": map_id, "grid_x": tile.x, "grid_y": tile.y}, true)
-	spawn_player(data)
-	if slot == Network.HOST_SLOT:
+
+	var old_world: World = world_of(character)
+	var target_world: World = load_map(map_id)
+	if target_world == null:
+		push_error("[Maps] Cannot move player to unknown map: %s" % map_id)
+		return
+
+	# If the character is already on this map, simply reposition it
+	if old_world == target_world:
+		var free_tile: Vector2i = target_world.find_free_tile_near(tile, character.team)
+		character.snap_to_tile(free_tile)
+		if multiplayer and multiplayer.is_server():
+			target_world._send_to_map_peers(target_world._client_move_character, [character.entity_id, free_tile, 0.0])
+		return
+
+	# The player's computer gets the map before the character lands on it
+	var peer_id: int = Network.get_peer_id(character.slot)
+	if peer_id != 0 and peer_id != multiplayer.get_unique_id():
+		_client_enter_map.rpc_id(peer_id, target_world.map_id, target_world.save(false))
+
+	# Find a free tile near the target location on the target world
+	var free_tile: Vector2i = target_world.find_free_tile_near(tile, character.team)
+
+	# Remove character from old world without destroying the node
+	if old_world != null:
+		old_world.transfer_character_out(character)
+
+	# Add character to new world preserving identity and reparenting
+	target_world.transfer_character_in(character, free_tile)
+
+	# If the old map is now empty of players, unload it
+	if old_world != null and old_world.players.is_empty():
+		unload_map.call_deferred(old_world)
+
+	# Update visibility so the local player's current map is visible
+	_update_visible_map()
+
+	# Notify listeners that the player moved to a new map
+	player_changed_map.emit(character, old_world, target_world)
+	if character.slot == Network.HOST_SLOT:
 		host_changed_map.emit()
 
 

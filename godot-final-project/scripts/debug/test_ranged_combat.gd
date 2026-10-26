@@ -17,8 +17,8 @@ func _setup_scenario() -> void:
 	# Spawn stationary close-range target dummy at 2 tiles north (25, 23)
 	spawn_npc(Vector2i(25, 23), Character.Team.NEUTRAL, "stand", 500, "Close Dummy (2 tiles)")
 
-	# Spawn stationary maximum-range target dummy at exactly 5 tiles north (25, 20)
-	spawn_npc(Vector2i(25, 20), Character.Team.NEUTRAL, "stand", 500, "Max-Range Dummy (5 tiles)")
+	# Spawn stationary maximum-range target dummy at exactly 4 tiles north (25, 21) (EQP-11)
+	spawn_npc(Vector2i(25, 21), Character.Team.NEUTRAL, "stand", 500, "Max-Range Dummy (4 tiles)")
 
 	# Spawn stationary out-of-range target dummy at 7 tiles north (25, 18)
 	spawn_npc(Vector2i(25, 18), Character.Team.NEUTRAL, "stand", 500, "Out-Of-Range Dummy (7 tiles)")

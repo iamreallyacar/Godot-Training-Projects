@@ -5,14 +5,14 @@
 
 ## Character Control
 
-| ID    | Requirements                                                                                  | Priority    |
-| ----- | --------------------------------------------------------------------------------------------- | ----------- |
-| CHR-1 | Players are Characters controlled by a player                                                 | Implemented |
-| CHR-2 | NPCs are Characters controlled by AI                                                          | Implemented |
-| CHR-3 | Each Character has a species and a class                                                      | Implemented |
-| CHR-4 | Stats are the species' base stats plus the class's modifiers                                  | Implemented |
-| CHR-5 | Players and NPCs share the same progression system (see [[#Progression]])                     | Implemented |
-| CHR-6 | A player controls only their own character, never an NPC                                      | Implemented |
+| ID    | Requirements                                                                                                          | Priority    |
+| ----- | --------------------------------------------------------------------------------------------------------------------- | ----------- |
+| CHR-1 | Players are Characters controlled by a player                                                                         | Implemented |
+| CHR-2 | NPCs are Characters controlled by AI                                                                                  | Implemented |
+| CHR-3 | Each Character has a species and a class                                                                              | Implemented |
+| CHR-4 | Stats are the species' base stats plus the class's modifiers                                                          | Implemented |
+| CHR-5 | Players and NPCs share the same progression system (see [[#Progression]])                                             | Implemented |
+| CHR-6 | A player controls only their own character, never an NPC                                                              | Implemented |
 | CHR-7 | A player can lead a party of up to 8 friendly NPCs as a maximum hard limit (see [[Requirements/NPC AI#Party Member]]) | Medium      |
 
 ## Species
@@ -23,26 +23,42 @@
 | ID    | Requirements                                                                             | Priority |
 | ----- | ---------------------------------------------------------------------------------------- | -------- |
 | SPC-1 | Species groups: Humanoid (Human, Elf, Dwarf), Animal, Bird, Insect, and Arachnid         | Medium   |
-| SPC-2 | Species sets base combat stats (...)                                                     | Medium   |
-| SPC-7 | Species sets base survival stats (stamina, hunger, sleep)                                | Medium   |
-| SPC-3 | Species groups sets equipment slots: main hand, off hand, ranged, head, body, legs, feet | Medium   |
+| SPC-2 | Species sets base combat stats                                                           | Medium   |
+| SPC-3 | Species sets base survival stats (stamina, hunger, sleep)                                | Medium   |
+| SPC-4 | Species groups sets equipment slots: main hand, off hand, ranged, head, body, legs, feet | Medium   |
 | SPC-5 | Species sets starting skills                                                             | Medium   |
 | SPC-6 | Species decide appearance options                                                        | Medium   |
-| SPC-8 | Species sets starting traits                                                             |          |
+| SPC-7 | Species sets starting traits                                                             | Medium   |
 
-Removed:
-- `SPC-4` Each species group has its own equipment slots - [Medium] (Repeated)
+### Species Group Catalog
+
+| Species Group | Baseline Species | Equipment Slots | Base Stat Profile | Status |
+| :--- | :--- | :--- | :--- | :--- |
+| **Humanoid** | Human, Elf, Dwarf | Main hand, off hand, ranged, head, body, legs, feet | Balanced all-round attributes | Medium |
+| **Animal** | Dog, Cat, Bear, Wolf | Main hand, body | High Spd, high Atk, low Mys | Medium |
+| **Bird** | Hawk, Crow | Ranged, body | High Eva, high Spd, low Def | Medium |
+| **Insect** | Beetle, Wasp | Main hand, body | High Def, low HP | Medium |
+| **Arachnid** | Spider, Scorpion | Main hand, off hand, body | High Acc, poison affinity | Medium |
 
 ## Class
 
 - Class modifies starting skills, stats, and traits
 
-| ID    | Requirements                   | Priority    |
-| ----- | ------------------------------ | ----------- |
-| CLS-1 | Classes modify starting stats  | Implemented |
-| CLS-2 | Classes modify starting skills | Medium      |
-| CLS-3 | Classes modify starting traits | Medium      |
-| CLS-4 | Classes: Farmer                | Medium      |
+| ID    | Requirements                                                             | Priority    |
+| ----- | ------------------------------------------------------------------------ | ----------- |
+| CLS-1 | Classes modify starting stats                                            | Implemented |
+| CLS-2 | Classes modify starting skills                                           | Medium      |
+| CLS-3 | Classes modify starting traits                                           | Medium      |
+| CLS-4 | Classes modify starting loadouts according to the Starting Class Catalog | Medium      |
+
+### Starting Class Catalog
+
+| Class | Archetype | Starting Stat Modifiers | Starting Skills | Starting Traits | Status |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Farmer** | Production / Survival | +Stamina, +Def | Chopping, Mining, Cooking | Hardworking | Medium |
+| **Warrior** | Melee Combat | +HP, +Atk | Sword, Two-handed, Shield | Brave | Medium |
+| **Archer** | Ranged Combat | +Acc, +Spd | Bow, Foraging | Keen Eye | Medium |
+| **Scholar** | Cultivation / Magic | +SP, +Mys | Casting, Mystical Arts | Focused | Medium |
 
 ## Appearance
 
@@ -57,24 +73,14 @@ Removed:
 
 ## Skills
 
-| ID     | Requirements                                                                                                                                                              | Priority    |
-| ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------- |
-| SKL-1  | Skills improve by using them                                                                                                                                              | Implemented |
-| SKL-2  | Each skill has an associated attribute                                                                                                                                    | Implemented |
-| SKL-3  | Actions only trains skills it uses                                                                                                                                        | Medium      |
-| SKL-4  | PCs and NPCs can both learn and use any skills                                                                                                                            | Medium      |
-| SKL-18 | Landing an attack on an enemy or neutral target, as long as it doesn't miss, regardless of the damage dealt, grants 10 raw skill exp to the associated weapon skill | Implemented |
-| SKL-19 | Gain in skill exp equals raw skill exp multiplied by potential divided by 100 plus 25 times current skill level: `Raw Skill Exp × (Potential / (100 + 25 × Skill Level))` | Implemented |
-| SKL-20 | Skills require 1,000 skill exp to level up                                                                                                                                | Implemented |
-| SKL-21 | When a skill reaches 1,000 skill exp or more, it levels up, 1,000 skill exp is deducted, and excess exp carries over                                                      | Implemented |
-| SKL-22 | Sword, Mace, Spear, Bow, Two-handed, and Dual wield skills are associated with Atk                                                                                        | Implemented |
-| SKL-23 | Shield skill is associated with Def                                                                                                                                       | Implemented |
-| SKL-24 | Landing a physical attack while dual wielding grants 10 raw skill exp to main hand weapon, 10 raw skill exp to off hand weapon, and 10 raw skill exp to Dual wield skill | Implemented |
-| SKL-25 | Landing a physical attack while two-handing grants double skill exp (20 raw skill exp)                                                                                    | Implemented |
-| SKL-26 | Landing a ranged attack with a bow grants 10 raw skill exp to Bow skill                                                                                                   | Implemented |
-| SKL-27 | When a character equipped with a shield is hit by an enemy attack, they gain 10 raw skill exp in Shield skill                                                             | Implemented |
-| SKL-28 | Attacks that miss grant 0 skill exp; attacks that land grant skill exp even if damage dealt is 0                                                                          | Implemented |
-| SKL-29 | Experience values are tracked as floating-point numbers                                                                                                                   | Implemented |
+### General Skill Rules
+
+| ID    | Requirements                                                                                | Priority    |
+| ----- | ------------------------------------------------------------------------------------------- | ----------- |
+| SKL-1 | Skills improve by using them                                                                | Implemented |
+| SKL-2 | Each skill has an associated attribute (see [[#Skill Catalog]])                             | Implemented |
+| SKL-3 | Actions only trains skills it uses                                                          | Medium      |
+| SKL-4 | PCs and NPCs can both learn and use any skills                                              | Medium      |
 
 ### Production Skills
 
@@ -104,6 +110,46 @@ Removed:
 | SKL-16 | Magic skills add to the damage of spells and mystical arts                                                                       | Medium   |
 | SKL-17 | Magic depends only on magic skills and stats, never on weapons held (see `EQP-4`)                                                | Medium   |
 
+### Skill Experience and Progression
+
+| ID     | Requirements                                                                                                                                                              | Priority    |
+| ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------- |
+| SKL-18 | Landing an attack on an enemy or neutral target, as long as it doesn't miss, regardless of the damage dealt, grants 10 raw skill exp to the associated weapon skill | Implemented |
+| SKL-19 | Gain in skill exp equals raw skill exp multiplied by potential divided by 100 plus 25 times current skill level: `Raw Skill Exp × (Potential / (100 + 25 × Skill Level))` | Implemented |
+| SKL-20 | Skills require 1,000 skill exp to level up                                                                                                                                | Implemented |
+| SKL-21 | When a skill reaches 1,000 skill exp or more, it levels up, 1,000 skill exp is deducted, and excess exp carries over                                                      | Implemented |
+| SKL-22 | Sword, Mace, Spear, Bow, Two-handed, and Dual wield skills are associated with Atk                                                                                        | Implemented |
+| SKL-23 | Shield skill is associated with Def                                                                                                                                       | Implemented |
+| SKL-24 | Landing a physical attack while dual wielding grants 10 raw skill exp to main hand weapon, 10 raw skill exp to off hand weapon, and 10 raw skill exp to Dual wield skill | Implemented |
+| SKL-25 | Landing a physical attack while two-handing grants double skill exp (20 raw skill exp)                                                                                    | Implemented |
+| SKL-26 | Landing a ranged attack with a bow grants 10 raw skill exp to Bow skill                                                                                                   | Implemented |
+| SKL-27 | When a character equipped with a shield is hit by an enemy attack, they gain 10 raw skill exp in Shield skill                                                             | Implemented |
+| SKL-28 | Attacks that miss grant 0 skill exp; attacks that land grant skill exp even if damage dealt is 0                                                                          | Implemented |
+| SKL-29 | Experience values are tracked as floating-point numbers                                                                                                                   | Implemented |
+
+### Skill Catalog
+
+| Skill | Category | Associated Stat | Training Action | Equipment / Condition | Status |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Sword** | Combat (Weapon) | Atk | Land physical attack | Main hand or off hand Sword | Implemented |
+| **Mace** | Combat (Weapon) | Atk | Land physical attack | Main hand or off hand Mace | Implemented |
+| **Spear** | Combat (Weapon) | Atk | Land physical attack | Main hand or off hand Spear | Implemented |
+| **Bow** | Combat (Weapon) | Atk | Land ranged attack | Ranged slot Bow | Implemented |
+| **Two-handed** | Combat (Style) | Atk | Land physical attack | Melee weapon in one hand, other hand empty | Implemented |
+| **Dual wield** | Combat (Style) | Atk | Land physical attack | Melee weapons in both hands | Implemented |
+| **Shield** | Combat (Style) | Def | Hit by enemy attack while equipped | Shield equipped in off hand | Implemented |
+| **Casting** | Magic | Mys | Cast a spell | Consumes SP | Medium |
+| **Mystical Arts** | Magic | Mys | Activate cultivation technique | Consumes SP | Medium |
+| **Crafting** | Production | Atk | Complete crafting queue item | Crafting Station | Medium |
+| **Carpentry** | Production | Def | Complete carpentry queue item | Carpentry Station | Medium |
+| **Stonework** | Production | Def | Complete stonework queue item | Stonework Station | Medium |
+| **Blacksmithing**| Production | Atk | Complete smithing queue item | Blacksmith Station | Medium |
+| **Cooking** | Production | Luk | Prepare meal or food item | Cooking Station | Medium |
+| **Foraging** | Collection | Cha | Harvest plants/herbs on ground | Wild herb/plant tile | Medium |
+| **Chopping** | Collection | Atk | Chop tree down (3 turns) | Requires Axe in hand | High |
+| **Mining** | Collection | Def | Mine rock or ore deposit (3 turns) | Requires Pickaxe in hand | High |
+| **Digging** | Collection | Spd | Dig dirt/ground tile (3 turns) | Requires Shovel in hand | Medium |
+
 ## Stats
 
 Each stat does one thing (e.g. Atk only affects physical damage), unlike Elin where one attribute affects many stats.
@@ -112,18 +158,18 @@ Each stat does one thing (e.g. Atk only affects physical damage), unlike Elin wh
 
 How Acc, Eva and Res apply to attacks is in [[Requirements/Combat#Hit Rules]].
 
-| ID     | Requirements                                                                                                          | Priority    |     |
-| ------ | --------------------------------------------------------------------------------------------------------------------- | ----------- | --- |
-| STA-1  | HP / Max HP: reaching 0 HP defeats the character                                                                      | Implemented |     |
-| STA-2  | SP (spirit) / Max SP: spent to cast spells and mystical arts (see [[Requirements/Cultivation#Magic and Cultivation]]) | Medium      |     |
-| STA-3  | Atk: physical damage                                                                                                  | Implemented |     |
-| STA-4  | Def: physical defence                                                                                                 | Implemented |     |
-| STA-5  | Acc: accuracy of physical attacks, melee and ranged (not magic)                                                       | Implemented |     |
-| STA-6  | Eva: evasion against physical attacks, melee and ranged (not magic)                                                   | Implemented |     |
-| STA-7  | Mys: mystic damage, the strength of spells and mystical arts                                                          | Medium      |     |
-| STA-8  | Res: resistance, defence against spells and mystical arts                                                             | Medium      |     |
-| STA-9  | Spd: how fast the character gains energy to act (see [[Requirements/World#Turn System]])                              | Implemented |     |
-| STA-10 | Potential: an individual stat or skill's levelling speed multiplier (see `PRG-4`, raised by cultivation, see `TIR-2`) | Medium      |     |
+| ID     | Requirements                                                                                                          | Priority    |
+| ------ | --------------------------------------------------------------------------------------------------------------------- | ----------- |
+| STA-1  | HP / Max HP: reaching 0 HP defeats the character                                                                      | Implemented |
+| STA-2  | SP (spirit) / Max SP: spent to cast spells and mystical arts (see [[Requirements/Cultivation#Magic and Cultivation]]) | Medium      |
+| STA-3  | Atk: physical damage                                                                                                  | Implemented |
+| STA-4  | Def: physical defence                                                                                                 | Implemented |
+| STA-5  | Acc: accuracy of physical attacks, melee and ranged (not magic)                                                       | Implemented |
+| STA-6  | Eva: evasion against physical attacks, melee and ranged (not magic)                                                   | Implemented |
+| STA-7  | Mys: mystic damage, the strength of spells and mystical arts                                                          | Medium      |
+| STA-8  | Res: resistance, defence against spells and mystical arts                                                             | Medium      |
+| STA-9  | Spd: how fast the character gains energy to act (see [[Requirements/World#Turn System]])                              | Implemented |
+| STA-10 | Potential: an individual stat or skill's levelling speed multiplier (see `PRG-4`, raised by cultivation, see `TIR-2`) | Medium      |
 
 ### Survival Stats
 
@@ -146,6 +192,31 @@ How Acc, Eva and Res apply to attacks is in [[Requirements/Combat#Hit Rules]].
 | STA-15 | Luk: luck     | Medium   |
 | STA-16 | Cha: charisma | Medium   |
 
+### Stat & Attribute Catalog
+
+| Stat | Key | Category | Primary Function | Source / Depletion / Levelling | Status |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Health** | HP / Max HP | Combat (Vital) | Life pool; reaching 0 defeats character | Restored by rest, food, items; +10 per attribute level | Implemented |
+| **Spirit** | SP / Max SP | Combat (Vital) | Consumed to cast spells and mystical arts | Restored by sleep and meditation | Medium |
+| **Stamina** | STM / Max Stamina | Survival | Consumed by movement and harvesting | Restored by sleeping | Medium |
+| **Hunger** | HNG / Max Hunger | Survival | Drains over time; causes starvation penalties | Restored by eating food | Medium |
+| **Sleep** | SLP / Max Sleep | Survival | Drains over time; causes fatigue penalties | Restored by sleeping | Medium |
+| **Attack** | Atk | Combat | Scales physical damage | Leveled via physical weapon skills | Implemented |
+| **Defense**| Def | Combat | Reduces incoming physical damage | Leveled via Shield skill / armor | Implemented |
+| **Accuracy**| Acc | Combat | Determines physical hit chance against evasion | Leveled via weapon skills | Implemented |
+| **Evasion** | Eva | Combat | Determines chance to dodge physical attacks | Leveled via dodging / mobility | Implemented |
+| **Mystic** | Mys | Combat | Scales damage and strength of spells & mystical arts | Leveled via magic skills | Medium |
+| **Resistance**| Res | Combat | Defence against spells and mystical arts | Leveled via cultivation / defensive arts | Medium |
+| **Speed**  | Spd | Combat | Dictates energy accumulation per simulation tick | Leveled via breakthrough / progression | Implemented |
+| **Potential**| Potential | Progression | Levelling speed multiplier for individual stats/skills | Default 100; raised by food and cultivation | Implemented |
+| **Fire** | Fire | Element | Fire element damage, technique scaling, and resistance | Cultivation tiers and breakthroughs | Medium |
+| **Water**| Water | Element | Water element damage, technique scaling, and resistance | Cultivation tiers and breakthroughs | Medium |
+| **Earth**| Earth | Element | Earth element damage, technique scaling, and resistance | Cultivation tiers and breakthroughs | Medium |
+| **Metal**| Metal | Element | Metal element damage, technique scaling, and resistance | Cultivation tiers and breakthroughs | Medium |
+| **Wood** | Wood | Element | Wood element damage, technique scaling, and resistance | Cultivation tiers and breakthroughs | Medium |
+| **Luck** | Luk | General | Influences RNG rolls, rare drops, and critical chance | Leveled via Cooking / events | Medium |
+| **Charisma**| Cha | General | Influences NPC interactions, trade prices, and recruitment | Leveled via leadership / social | Medium |
+
 ## Traits
 
 | ID    | Requirements                        | Priority |
@@ -159,10 +230,10 @@ Trait points let players customise their character and give NPCs less role overl
 
 | ID    | Requirements                                                            | Priority |
 | ----- | ----------------------------------------------------------------------- | -------- |
-| PRG-5 | Levelling up awards +1 trait point                                      | Medium   |
-| PRG-6 | Characters at level 1 start with 1 trait point                          | Medium   |
-| PRG-7 | NPCs who spawn at higher levels start with trait points for their level | Medium   |
-| PRG-8 | Players and NPCs spend trait points the same way                        | Medium   |
+| TRT-3 | Levelling up awards +1 trait point                                      | Medium   |
+| TRT-4 | Characters at level 1 start with 1 trait point                          | Medium   |
+| TRT-5 | NPCs who spawn at higher levels start with trait points for their level | Medium   |
+| TRT-6 | Players and NPCs spend trait points the same way                        | Medium   |
 
 ## Status Effects
 
@@ -176,7 +247,7 @@ Affinity, Humiliation and Karma are described in [[Requirements/Relationships]].
 
 Progression happens in several ways across cultivation, skills, attributes and character levels:
 
-skill use → skill exp (`SKL-1`) + level exp (`PRG-2`). Raw skill exp feeds raw attribute exp (`PRG-11`). Attribute level-up raises base stat (`PRG-15`). Food (`PRG-3`) and cultivation (`TIR-2`) feed into attributes too. Potential applies to both skill exp gains (`SKL-19`) and attribute exp gains (`PRG-14`). Attribute potential is primarily gained by eating food (`PRG-3`); skill potential defaults to 100.
+skill use → skill exp (`SKL-1`) + level exp (`PRG-2`). Raw skill exp feeds raw attribute exp (`PRG-7`). Attribute level-up raises base stat (`PRG-11`). Food (`PRG-3`) and cultivation (`TIR-2`) feed into attributes too. Potential applies to both skill exp gains (`SKL-19`) and attribute exp gains (`PRG-10`). Attribute potential is primarily gained by eating food (`PRG-3`); skill potential defaults to 100.
 
 | ID     | Requirements                                                                                                                                                                                          | Priority    |
 | ------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------- |
@@ -184,14 +255,14 @@ skill use → skill exp (`SKL-1`) + level exp (`PRG-2`). Raw skill exp feeds raw
 | PRG-2  | Each point of skill exp gained also grants 1 character level exp                                                                                                                                      | Implemented |
 | PRG-3  | Eating food grants exp to the food's related attribute (see `ITM-1`)                                                                                                                                  | Medium      |
 | PRG-4  | Each stat and skill has its own individual Potential value, starting and defaulting to 100                                                                                                            | Implemented |
-| PRG-9  | Attributes require 1,000 attribute exp to level up                                                                                                                                                    | Implemented |
-| PRG-10 | When an attribute levels up, 1,000 attribute exp is deducted and excess exp carries over                                                                                                              | Implemented |
-| PRG-11 | Gaining raw skill exp grants 10% of that raw amount as raw attribute exp to the skill's associated attribute                                                                                           | Implemented |
-| PRG-12 | Character exp required to reach the next character level is `500 + 300 × Character Level`                                                                                                             | Implemented |
-| PRG-13 | When a character reaches the required character exp, they level up, the required exp is deducted, and excess exp carries over                                                                        | Implemented |
-| PRG-14 | Gain in attribute exp equals raw attribute exp multiplied by potential divided by 100 plus 25 times current attribute level: `Raw Attribute Exp × (Potential / (100 + 25 × Attribute Level))`          | Implemented |
-| PRG-15 | Levelling up an attribute increases the character's base stat by 1, except Max HP which increases by 10                                                              | Implemented |
-| PRG-16 | Starting attribute and skill levels are determined by the character's species and class                                                                                                               | High        |
+| PRG-5  | Attributes require 1,000 attribute exp to level up                                                                                                                                                    | Implemented |
+| PRG-6  | When an attribute levels up, 1,000 attribute exp is deducted and excess exp carries over                                                                                                              | Implemented |
+| PRG-7  | Gaining raw skill exp grants 10% of that raw amount as raw attribute exp to the skill's associated attribute                                                                                           | Implemented |
+| PRG-8  | Character exp required to reach the next character level is `500 + 300 × Character Level`                                                                                                             | Implemented |
+| PRG-9  | When a character reaches the required character exp, they level up, the required exp is deducted, and excess exp carries over                                                                        | Implemented |
+| PRG-10 | Gain in attribute exp equals raw attribute exp multiplied by potential divided by 100 plus 25 times current attribute level: `Raw Attribute Exp × (Potential / (100 + 25 × Attribute Level))`          | Implemented |
+| PRG-11 | Levelling up an attribute increases the character's base stat by 1, except Max HP which increases by 10                                                                                              | Implemented |
+| PRG-12 | Starting attribute and skill levels are determined by the character's species and class                                                                                                               | High        |
 
 ### PC Progression
 
@@ -201,16 +272,15 @@ skill use → skill exp (`SKL-1`) + level exp (`PRG-2`). Raw skill exp feeds raw
 
 ### Team Rules
 
-| ID     | Requirements                                                                                                                 | Priority    |
-| ------ | ---------------------------------------------------------------------------------------------------------------------------- | ----------- |
-| TEM-1  | Teams: Player, Friendly, Neutral, Hostile                                                                                    | Implemented |
-| TEM-2  | Hostiles are enemies of Players and Friendlies                                                                               | Implemented |
-| TEM-3  | Neutrals are nobody's enemy                                                                                                  | Implemented |
-| TEM-4  | A character cannot share a tile with an enemy                                                                                | Implemented |
-| TEM-5  | Hostiles cannot share tiles with each other                                                                                  | Implemented |
-| TEM-6  | Player and Friendly characters can share a tile                                                                              | Implemented |
-| TEM-7  | UI labels display character names colored by team: green for Player and Friendly, red for Hostile, white for Neutral         | Implemented |
-| TEM-13 | Character overhead names in the world are colored by team: green for Player and Friendly, red for Hostile, white for Neutral | Medium      |
+| ID    | Requirements                                                                                                          | Priority    |
+| ----- | --------------------------------------------------------------------------------------------------------------------- | ----------- |
+| TEM-1 | Teams: Player, Friendly, Neutral, Hostile                                                                             | Implemented |
+| TEM-2 | Hostiles are enemies of Players and Friendlies                                                                        | Implemented |
+| TEM-3 | Neutrals are nobody's enemy                                                                                           | Implemented |
+| TEM-4 | A character cannot share a tile with an enemy                                                                         | Implemented |
+| TEM-5 | Hostiles cannot share tiles with each other                                                                           | Implemented |
+| TEM-6 | Player and Friendly characters can share a tile                                                                       | Implemented |
+| TEM-7 | UI labels display character names colored by team: green for Player and Friendly, red for Hostile, white for Neutral  | Implemented |
 
 ### Friendly Team
 
@@ -226,3 +296,4 @@ skill use → skill exp (`SKL-1`) + level exp (`PRG-2`). Raw skill exp feeds raw
 | TEM-10 | Friendlies automatically fight Hostiles without waiting for the player                                     | High        |
 | TEM-11 | Players and Friendlies cannot attack members of their own or allied team (see [[Requirements/Relationships#Challenge Duels]]) | Implemented |
 | TEM-12 | Attacking a Neutral makes it Hostile, even on a miss                                                       | Implemented |
+| TEM-13 | Character overhead names in the world are colored by team: green for Player and Friendly, red for Hostile, white for Neutral | Medium      |

@@ -26,6 +26,13 @@ func register_character(character: Character, map_id: String) -> void:
 	_map_ids[character] = map_id
 
 
+# Updates the map an acting character is on, preserving its position in turn order
+func update_character_map(character: Character, map_id: String) -> void:
+	if not characters.has(character):
+		characters.append(character)
+	_map_ids[character] = map_id
+
+
 # Removes a Character from the acting list
 func unregister_character(character: Character) -> void:
 	characters.erase(character)

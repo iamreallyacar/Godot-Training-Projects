@@ -1,3 +1,5 @@
+NOTE: IGNORE UNLESS INSTRUCTED
+
 ### Gathering Tools & Resource Harvesting (Phase 5)
 
 Tile interaction currently only covers walking, picking up, and dropping items.
@@ -19,8 +21,8 @@ NPC AI currently only supports wandering and attacking when hostile.
 - **Fundamental Requirements:**
     - `CHR-7` `[Medium]` – A player can lead a party of up to 8 friendly NPCs.
     - `TEM-10` `[High]` – Friendlies automatically fight Hostiles without waiting for the player.
-    - `ROL-3` `[Medium]` – Party members follow the player instead of wandering.
+    - `ROL-2` `[Medium]` – Party members follow the player instead of wandering.
 - **What They Enable:**
     - **World Map Travel** (`WLM-5`, `WLM-15`, `WLM-24`, `WLM-25`): Party members following across map transitions and on the world map.
-    - **Party Combat** (`ROL-4`, `ACB-5`–`ACB-7`): Companion auto-combat execution.
+    - **Party Combat** (`ROL-3`, `ACB-5`–`ACB-7`): Companion auto-combat execution.
     - **Party Defeat & Healing** (`DTH-5`, `DTH-11`, `DTH-12`): Companion death, town healer revivals, and 7-day respawn timers.

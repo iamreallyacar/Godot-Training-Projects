@@ -50,6 +50,7 @@ func _ready() -> void:
 	# Characters joining or leaving the world join or leave the turn order
 	maps.character_spawned.connect(_on_world_character_spawned)
 	maps.character_removed.connect(_on_world_character_removed)
+	maps.player_changed_map.connect(_on_player_changed_map)
 	maps.cleared.connect(_on_world_cleared)
 
 
@@ -277,11 +278,12 @@ func _take_turn(actor: Character) -> bool:
 		if finished:
 			pending_actions.erase(slot)
 
-		# A player who changed map is a new character object, so look them up again by slot
-		var player_now: Character = maps.get_player(slot)
-		var energy_after: int = player_now.current_energy if player_now else energy_before
+		# Actor identity is preserved across map transitions (P5)
+		var energy_after: int = actor.current_energy
 		turn_log.add(turn_manager.ticks_passed, "%s %s%s, energy %s -> %s" % [actor_name, action.get_type(),
 			" (finished)" if finished else "", TurnLog.energy_text(energy_before), TurnLog.energy_text(energy_after)])
+		if not turn_log.check(is_instance_valid(actor) and not actor.is_queued_for_deletion(), "TR-5", "%s was destroyed during its own turn" % actor_name):
+			return false
 		return turn_log.check(energy_after < energy_before, "TR-15", "%s took a turn without spending energy" % actor_name)
 
 	# NPC turn: the controller picks an action, which is checked like a player's. An action that can't happen
@@ -366,6 +368,11 @@ func _on_world_character_removed(character: Character) -> void:
 	if character.is_player:
 		pending_actions.erase(character.slot)
 	turn_manager.unregister_character(character)
+
+
+# A player character moved to another map: update its map in the turn order
+func _on_player_changed_map(character: Character, _old_world: World, new_world: World) -> void:
+	turn_manager.update_character_map(character, new_world.map_id)
 
 
 # The world is being rebuilt: any running cycle stops at its next pause, and a new one may start right away

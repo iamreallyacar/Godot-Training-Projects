@@ -1,7 +1,7 @@
 extends GdUnitTestSuite
 
 # Tests for home settlement, claimed land, center spawning, and settlement attributes
-# (CLM-1, HOM-1, CLM-7, CLM-8, HOM-3, SAT-1, SAT-2, SAT-3, AFL-2, ROL-28)
+# (CLM-1, HOM-1, CLM-7, CLM-8, HOM-3, SAT-1, SAT-2, SAT-3, AFL-2, ROL-27)
 
 const WORLD_SCENE: PackedScene = preload("res://scenes/game/world.tscn")
 
@@ -259,7 +259,7 @@ func test_settlement_population_tracks_residents() -> void:
 	assert_int(world.get_current_population()).is_equal(1)
 
 
-# Livestock do not count towards the settlement resident population cap (SAT-3, ROL-28)
+# Livestock do not count towards the settlement resident population cap (SAT-3, ROL-27)
 func test_livestock_excluded_from_population() -> void:
 	var world: World = _make_world("test_livestock")
 	world.is_settlement = true

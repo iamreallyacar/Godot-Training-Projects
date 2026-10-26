@@ -9,12 +9,12 @@ extends BaseTestMap
 
 # Called during initialization to set up settlement test conditions
 func _setup_scenario() -> void:
-	# Spawn a stationary cow with livestock status (ROL-21)
+	# Spawn a stationary cow with livestock status (ROL-20)
 	spawn_npc(Vector2i(5, 5), Character.Team.NEUTRAL, "stand", 100, "Dairy Cow", {
 		"resident_status": Character.RESIDENT_STATUS_LIVESTOCK
 	})
 
-	# Spawn a stationary chicken with livestock status (ROL-21)
+	# Spawn a stationary chicken with livestock status (ROL-20)
 	spawn_npc(Vector2i(6, 5), Character.Team.NEUTRAL, "stand", 20, "Chicken", {
 		"resident_status": Character.RESIDENT_STATUS_LIVESTOCK
 	})

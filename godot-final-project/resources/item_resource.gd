@@ -178,7 +178,7 @@ static func format_stat_name(stat_key: String) -> String:
 			return stat_key.capitalize()
 
 
-# Returns the detailed tooltip text for this item (GSC-6)
+# Returns the detailed tooltip text for this item (GSC-5)
 func get_tooltip_text() -> String:
 	var lines: Array[String] = [display_name]
 

@@ -137,3 +137,58 @@ func test_validate_item_conservation_rejects_invalid_equipment() -> void:
 	var invalid_equipment: Dictionary = {Equipment.SLOT_MAIN_HAND: "shield"}
 	assert_bool(_world._validate_item_conservation(_character, new_inventory, invalid_equipment)).is_false()
 
+
+# Item conservation accepts moving furniture between inventory and carried state
+func test_validate_item_conservation_accepts_carried_furniture_transfer() -> void:
+	# Character has wall in inventory
+	_character.inventory.add_item("wall", 1)
+
+	# Moving wall from inventory to carried furniture
+	var inventory_after_carry: Array = [{"item": "", "count": 0}]
+	var empty_equipment: Dictionary = {}
+	assert_bool(_world._validate_item_conservation(_character, inventory_after_carry, empty_equipment, "wall")).is_true()
+
+	# Character is now carrying wall
+	_character.inventory.set_slot(0, "", 0)
+	_character.carry_furniture("wall")
+
+	# Canceling or returning wall to inventory from carried state
+	var inventory_after_return: Array = [{"item": "wall", "count": 1}]
+	assert_bool(_world._validate_item_conservation(_character, inventory_after_return, empty_equipment, "")).is_true()
+
+
+# Item conservation rejects creating carried furniture out of thin air
+func test_validate_item_conservation_rejects_invented_carried_furniture() -> void:
+	# Character has empty inventory and no carried furniture
+	var empty_inventory: Array = []
+	var empty_equipment: Dictionary = {}
+
+	# Client reports carrying a wall without possessing one
+	assert_bool(_world._validate_item_conservation(_character, empty_inventory, empty_equipment, "wall")).is_false()
+
+
+# Client carried furniture RPC updates the target character's carried furniture
+func test_client_set_carried_furniture_updates_visual_and_id() -> void:
+	# Set carried furniture to wall via client RPC handler
+	_world._client_set_carried_furniture(_character.entity_id, "wall")
+	assert_str(_character.get_carried_furniture_id()).is_equal("wall")
+	assert_bool(_character.has_carried_furniture()).is_true()
+
+	# Clear carried furniture via client RPC handler with empty string
+	_world._client_set_carried_furniture(_character.entity_id, "")
+	assert_str(_character.get_carried_furniture_id()).is_equal("")
+	assert_bool(_character.has_carried_furniture()).is_false()
+
+
+# Client active tool RPC updates the target character's active tool
+func test_client_set_active_tool_updates_tool() -> void:
+	# Set active tool to pickaxe via client RPC handler
+	_world._client_set_active_tool(_character.entity_id, "pickaxe")
+	assert_str(_character.get_active_tool_id()).is_equal("pickaxe")
+	assert_bool(_character.is_holding_tool()).is_true()
+
+	# Holster active tool via client RPC handler with empty string
+	_world._client_set_active_tool(_character.entity_id, "")
+	assert_str(_character.get_active_tool_id()).is_equal("")
+	assert_bool(_character.is_holding_tool()).is_false()
+

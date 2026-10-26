@@ -25,17 +25,28 @@
 
 ## Calendar
 
-| ID    | Requirements                                              | Priority    |
-| ----- | --------------------------------------------------------- | ----------- |
+| ID    | Requirements                                                    | Priority    |
+| ----- | --------------------------------------------------------------- | ----------- |
 | CLK-6 | A week has 7 days (Sunday through Saturday), starting on Sunday | Implemented |
-| CLK-7 | A month has 28 days, split into 4 weeks                   | Implemented |
-| CLK-8 | A new world starts on Sunday, Day 1 of Month 1            | Implemented |
+| CLK-7 | A month has 28 days, split into 4 weeks                         | Implemented |
+| CLK-8 | A new world starts on Sunday, Day 1 of Month 1                  | Implemented |
+
+### World Clock & Calendar Catalog
+
+| Time Unit | Ticks Equivalent | In-Game Duration | Related Events / Periodic Resets | Status |
+| :--- | :--- | :--- | :--- | :--- |
+| **1 Tick** | 1 tick | Base simulation cycle | Energy accumulation (`TR-1`) | Implemented |
+| **1 Turn** | 100 ticks | 1 clock turn (Speed 100) | Turn cycle step, status ticks | Implemented |
+| **1 Hour** | 100 turns | 10,000 ticks | Breakthrough duration (`BRK-6`) | Medium |
+| **1 Day** | 24 hours | 240,000 ticks | Daily work outputs, livestock production, master tribute | Medium |
+| **1 Week** | 7 days | 1,680,000 ticks | Weekly map reset (`WKC-2`), Humiliation decay (`HUM-2`) | Implemented |
+| **1 Month** | 4 weeks (28 days) | 6,720,000 ticks | Lunar cycle, monthly merchant restocks | Medium |
 
 # Weekly Cycle
 
 At the start of each week (Sunday 00:00):
 
-Also occurring on the weekly cycle: exploration teams return (`ROL-16`) and humiliation decreases (`HUM-2`). Companion respawns use a separate 7-day timer (see `DTH-11`).
+Also occurring on the weekly cycle: exploration teams return (`ROL-14`) and humiliation decreases (`HUM-2`). Companion respawns use a separate 7-day timer (see `DTH-11`).
 
 | ID    | Requirements                                                                                                          | Priority    |
 | ----- | --------------------------------------------------------------------------------------------------------------------- | ----------- |
@@ -55,29 +66,33 @@ A map is any explorable area. A claimed map is a [[Requirements/Settlement]].
 
 Danger scales with player Reputation (10 per town quest). Overall danger level is `1 + floor(Lowest Player Reputation / 100)`. In multiplayer, the lowest player reputation decides the overall danger level. Generated wild map danger fluctuates by ±5 around the overall danger level (minimum Danger 1), while settlement maps have Danger 0.
 
-| ID     | Requirements                                                                                | Priority    |
-| ------ | ------------------------------------------------------------------------------------------- | ----------- |
-| MAP-1  | Maps use a square tile grid (not isometric)                                                 | Implemented |
-| MAP-2  | Maps are square, with equal width and height                                                | Implemented |
-| MAP-3  | Each map has a Danger rating that decides the level and difficulty of enemies               | Implemented |
-| MAP-4  | Each map has a biome type (field, forest, mountain, cave, beach, ocean)                      | Implemented |
-| MAP-12 | Overall danger level equals 1 plus the lowest player's reputation divided by 100            | Implemented |
-| MAP-13 | Wild map Danger rating fluctuates between -5 and +5 of the overall danger level             | Implemented |
-| MAP-14 | Wild map Danger rating cannot fall below 1                                                  | Implemented |
-| MAP-15 | Settlement tiles have a Danger rating of 0                                                  | Implemented |
-| MAP-16 | Enemy levels on a map spawn between -3 and +3 of the map's Danger rating                    | Implemented |
-| MAP-17 | Spawned enemy level cannot fall below 1                                                     | Implemented |
-| MAP-18 | Wild maps spawn at most 20 enemies                                                          | Implemented |
-| MAP-19 | Biomes use placeholder tile art until dedicated art is provided                             | Implemented |
+| ID    | Requirements                                                                  | Priority    |
+| ----- | ----------------------------------------------------------------------------- | ----------- |
+| MAP-1 | Maps use a square tile grid (not isometric)                                   | Implemented |
+| MAP-2 | Maps are square, with equal width and height                                  | Implemented |
+| MAP-3 | Each map has a Danger rating that decides the level and difficulty of enemies | Implemented |
+| MAP-4 | Each map has a biome type (field, forest, mountain, cave, beach, ocean)        | Implemented |
+
+### Map Biomes Catalog
+
+| Biome Type | Tile Texture | Primary Terrain Features | Typical Resources | Status |
+| :--- | :--- | :--- | :--- | :--- |
+| **Field** | Grass / Dirt | Open flatlands, plains | Wild herbs, seeds | Implemented |
+| **Forest** | Grass / Forest | Dense tree groves | Wood logs, branches | Implemented |
+| **Mountain** | Mountain stone | Rocky hills, stone ridges | Stone, ore deposits | Implemented |
+| **Cave** | Cave floor / wall | Enclosed subterranean caverns | Deep minerals, gems | Implemented |
+| **Beach** | Sand / Beach tile | Coastal sandy shoreline | Sand, clay, shells | Implemented |
+| **Ocean** | Ocean water | Water barriers, islands | Water, fish | Implemented |
+| **Settlement**| Structure floor | Player or NPC towns, buildings | Stored goods, crafting stations | Implemented |
 
 ## Map Sizes
 
-| ID    | Requirements                                              | Priority    |
-| ----- | --------------------------------------------------------- | ----------- |
-| MAP-5 | Wild maps are 50 x 50 tiles                               | Implemented |
-| MAP-6 | NPC settlements are 50 x 50 to 100 x 100 tiles            | Medium      |
-| MAP-7 | Player settlements start at 50 x 50 tiles                 | Medium      |
-| MAP-8 | Player settlements can expand up to 100 x 100 tiles       | Medium      |
+| ID    | Requirements                                        | Priority    |
+| ----- | --------------------------------------------------- | ----------- |
+| MAP-5 | Wild maps are 50 x 50 tiles                         | Implemented |
+| MAP-6 | NPC settlements are 50 x 50 to 100 x 100 tiles      | Medium      |
+| MAP-7 | Player settlements start at 50 x 50 tiles           | Medium      |
+| MAP-8 | Player settlements can expand up to 100 x 100 tiles | Medium      |
 
 ## Fog of War
 
@@ -86,52 +101,68 @@ Danger scales with player Reputation (10 per town quest). Overall danger level i
 | MAP-9  | Newly generated maps start covered in fog of war                                                               | Medium   |
 | MAP-10 | Fog of war clears as players explore tiles                                                                     | Medium   |
 | MAP-11 | Cleared fog of war is shared across all players                                                                | Medium   |
-| MAP-20 | Tile vision is categorized into three states: Visible, Explored but not visible, and Not explored and not visible | Medium   |
-| MAP-21 | Visible tiles are bright and display real-time updates                                                         | Medium   |
+
+## Map Danger and Enemy Spawning
+
+| ID     | Requirements                                                                     | Priority    |
+| ------ | -------------------------------------------------------------------------------- | ----------- |
+| MAP-12 | Overall danger level equals 1 plus the lowest player's reputation divided by 100 | Implemented |
+| MAP-13 | Wild map Danger rating fluctuates between -5 and +5 of the overall danger level  | Implemented |
+| MAP-14 | Wild map Danger rating cannot fall below 1                                       | Implemented |
+| MAP-15 | Settlement tiles have a Danger rating of 0                                       | Implemented |
+| MAP-16 | Enemy levels on a map spawn between -3 and +3 of the map's Danger rating         | Implemented |
+| MAP-17 | Spawned enemy level cannot fall below 1                                          | Implemented |
+| MAP-18 | Wild maps spawn at most 20 enemies                                               | Implemented |
+| MAP-19 | Biomes use placeholder tile art until dedicated art is provided                  | Implemented |
+
+## Tile Vision and Fog Exploration
+
+| ID     | Requirements                                                                                                                   | Priority |
+| ------ | ------------------------------------------------------------------------------------------------------------------------------ | -------- |
+| MAP-20 | Tile vision is categorized into three states: Visible, Explored but not visible, and Not explored and not visible               | Medium   |
+| MAP-21 | Visible tiles are bright and display real-time updates                                                                         | Medium   |
 | MAP-22 | Explored but not visible tiles are dimmer and display their last-seen state without real-time updates until re-entering vision | Medium   |
-| MAP-23 | Not explored and not visible tiles are covered in grey mist fog of war                                         | Medium   |
-| MAP-24 | Weekly reset on unclaimed maps resets fog of war back to unexplored (see `WKC-7`)                              | Medium   |
+| MAP-23 | Not explored and not visible tiles are covered in grey mist fog of war                                                         | Medium   |
+| MAP-24 | Weekly reset on unclaimed maps resets fog of war back to unexplored (see `WKC-7`)                                              | Medium   |
 
 # World Map
 
-Travel between maps happens on the world map (see [[Requirements/User Interface#World Map Screen]]).
+The world map connects all local maps.
 
-## Layout
-
-| ID     | Requirements                                                                                                              | Priority    |
-| ------ | ------------------------------------------------------------------------------------------------------------------------- | ----------- |
-| WLM-1  | The world map is a single fixed, hand-crafted map                                                                         | Implemented |
-| WLM-2  | Walking off the edge of a map puts the character on the world map at that map's coordinate (see `WMS-1`)                 | Implemented |
-| WLM-3  | Moving 1 tile on the world map costs 5 turns (see `TR-15`)                                                                | Implemented |
-| WLM-4  | Interacting with the current world map tile enters that map                                                               | Implemented |
-| WLM-5  | Moving to the world map places party members on tiles around the player                                                   | Medium      |
-| WLM-6  | Each player in multiplayer commands only their own party (see `CHR-7`)                                                    | Medium      |
-| WLM-7  | Entering a map puts the character on the edge they arrived from                                                           | Implemented |
-| WLM-8  | Leaving a map and immediately re-entering without moving places the character back on the same edge                       | Implemented |
-| WLM-9  | All 200 x 200 world map tiles are walkable with no impassable barriers                                                    | Implemented |
-| WLM-10 | The world map is 200 x 200 tiles                                                                                          | Implemented |
-| WLM-11 | Players can walk off map edges at any time, including during combat                                                       | Implemented |
-| WLM-12 | World map tiles show ownership (NPC settlement name, player land, or unclaimed)                                           | Medium      |
-| WLM-13 | The entire world map is visible with no fog of war                                                                        | Implemented |
-| WLM-14 | Enemies cannot follow characters onto the world map                                                                       | Implemented |
-| WLM-15 | Party members follow their leader across map transitions regardless of distance or combat                                 | Medium      |
-| WLM-16 | The world map advances clock time while at least one player is on it (see `CLK-5`)                                        | Implemented |
-| WLM-17 | Multiple players entering the same world map coordinate enter the same map                                                | Implemented |
-| WLM-18 | Characters on the world map can only move and enter maps                                                                  | Implemented |
-| WLM-19 | World map tile art represents its biome type (trees for forest, grass for field)                                          | Implemented |
-| WLM-20 | Maps do not connect directly to each other; all travel goes through the world map                                         | Implemented |
-| WLM-21 | Speed scales travel time on the world map (a Speed 2,500 character crosses at normal walking pace)                         | Implemented |
-| WLM-22 | Multi-turn world map movement is spread across turns in multiplayer while other players act                              | Implemented |
-| WLM-23 | Entering an unvisited tile generates a new map for that biome                                                             | Implemented |
-| WLM-24 | Party members stay close to the player while travelling on the world map                                                  | Medium      |
-| WLM-25 | Entering a map brings the player's active party inside, placed beside the player                                          | Medium      |
-| WLM-26 | World map tiles show their Danger rating (see `MAP-3`)                                                                    | Implemented |
-| WLM-27 | If the middle tile of an arrival edge is blocked, entering characters are placed on the closest walkable tile along that edge | Medium |
-| WLM-28 | NPCs do not spawn on the world map                                                                                        | Implemented |
+| ID     | Requirements                                                                                                          | Priority    |
+| ------ | --------------------------------------------------------------------------------------------------------------------- | ----------- |
+| WLM-1  | The world map uses an infinite procedural square tile grid                                                            | Implemented |
+| WLM-2  | A world map step costs 5 turns (see [[Requirements/Turn Rules#What a Turn Costs\|TR-15]])                             | Implemented |
+| WLM-3  | A world map step is paid up front and time passes sequentially (see [[Requirements/Turn Rules#What a Turn Costs\|TR-16]]) | Implemented |
+| WLM-4  | Player characters appear on the world map as their character sprite                                                   | Implemented |
+| WLM-5  | Party members move with the player character as a single unit on the world map                                        | Medium      |
+| WLM-6  | Players enter a local map by clicking an icon above the player's tile or pressing 'E'                                 | Implemented |
+| WLM-7  | Entering a local map costs 0 turns and generates the map if it does not exist                                         | Implemented |
+| WLM-8  | Each world map tile maps to a distinct local map                                                                      | Implemented |
+| WLM-9  | World map tiles generate based on Simplex noise                                                                       | Implemented |
+| WLM-10 | World map generation is deterministic based on the world seed                                                         | Implemented |
+| WLM-11 | World map generation creates biomes matching local map biomes (see `MAP-4`)                                           | Implemented |
+| WLM-12 | Local maps generated from the world map use the tile's biome                                                          | Implemented |
+| WLM-13 | Each player has their own camera view on the world map                                                                | Implemented |
+| WLM-14 | Fog of war applies to the world map and clears per tile as players explore (see [[#Fog of War]])                      | Medium      |
+| WLM-15 | Moving on the world map trains character progression skills based on biomes traversed                                 | Medium      |
+| WLM-16 | The world map displays player position coordinates                                                                    | Implemented |
+| WLM-17 | Players can open a minimap view of the explored world map                                                             | Medium      |
+| WLM-18 | World map generation creates roads connecting NPC settlements                                                         | Medium      |
+| WLM-19 | Moving along roads on the world map costs 3 turns per step instead of 5                                               | Medium      |
+| WLM-20 | NPC settlements spawn on the world map at generated locations                                                         | Medium      |
+| WLM-21 | World map tiles display icons for settlements, dungeons, and special locations                                        | Implemented |
+| WLM-22 | Walking off the edge of any local map transitions the character to the world map on that tile's position             | Implemented |
+| WLM-23 | Transitioning to the world map places the character on the corresponding world map tile                               | Implemented |
+| WLM-24 | All party members transition to the world map together with the player                                                | Medium      |
+| WLM-25 | Exiting a local map with party members maintains party formation on the world map                                     | Medium      |
+| WLM-26 | World map tiles show their Danger rating (see `MAP-3`)                                                                | Implemented |
+| WLM-27 | Wild map generation on the world map uses noise-based feature placement for trees, rocks, and water                   | Implemented |
+| WLM-28 | Players can place map markers on the world map with custom names and icons                                            | Medium      |
 
 # Dungeons
 
-| ID    | Requirements                                  | Priority |
-| ----- | --------------------------------------------- | -------- |
-| DNG-1 | Handcrafted fixed dungeons                    | Medium   |
-| DNG-2 | Procedurally generated random dungeons        | Medium   |
+| ID    | Requirements                                                                                | Priority |
+| ----- | ------------------------------------------------------------------------------------------- | -------- |
+| DNG-1 | Dungeons spawn as special locations on the world map with higher Danger ratings             | Medium   |
+| DNG-2 | Dungeons consist of multiple descending map layers connected by ladders (see [[Requirements/Settlement#Ladders]]) | Medium |

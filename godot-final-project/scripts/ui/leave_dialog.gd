@@ -71,6 +71,8 @@ func _remember_dont_ask() -> void:
 
 # The OK button saves first when asking about unsaved changes, otherwise it just leaves
 func _on_confirmed() -> void:
+	# Hide the dialog window immediately to prevent window manager race conditions during scene unload (BUG-7)
+	hide()
 	_remember_dont_ask()
 	if _is_asking_about_unsaved:
 		save_and_leave_chosen.emit()

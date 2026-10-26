@@ -21,21 +21,21 @@ To launch any test scenario:
    - **Expected Outcome**: The player automatically steps East towards the Goblin and attacks consecutively on subsequent turns until the Goblin reaches 0 HP. The Goblin disappears upon defeat, and auto-combat ends.
 3. **Neutral Retaliation**: Left-click on tile `(24, 25)` (Neutral Villager, directly 1 tile West of player).
    - **Expected Outcome**: The player attacks the villager once. The message log records the attack, and the villager's team status shifts from Neutral to Hostile (`TEM-12`).
-4. **Player Defeat & Respawn**: Step South towards the Orc Berserker at `(25, 27)` by left-clicking tile `(25, 26)`, then left-click on the Orc at `(25, 27)`.
-   - **Expected Outcome**: The Orc attacks the player with lethal damage. The player is defeated (`DTH-1`), immediately respawning at the designated home settlement with full HP and full energy (`DTH-4`), retaining all inventory items (`DTH-3`).
+4. **Player Defeat & Respawn**: Step South towards the Orc Berserker at `(25, 27)` by left-clicking tile `(25, 26)`.
+   - **Expected Outcome**: Moving adjacent to the Orc Berserker at `(25, 27)` causes the Orc to attack the player with lethal damage. The player is defeated (`DTH-1`), immediately respawning at the designated home settlement at `(25, 25)` with full HP and full energy (`DTH-4`), retaining all inventory items (`DTH-3`).
 
 ---
 
 ## 2. Ranged Combat (`test_ranged_combat.tscn`)
-**Features Tested**: `SKL-26` (bow attacks), `ACB-3` & `ACB-5` (weapon range limit of 5 tiles), `HIT-1` (hit/miss calculations at distance).
+**Features Tested**: `SKL-26` (bow attacks), `ACB-3` & `EQP-11` (weapon range limit of 4 tiles), `HIT-1` (hit/miss calculations at distance).
 
 ### Click-by-Click Instructions
 1. **Close-Range Shot (2 tiles)**: Left-click on tile `(25, 23)` (Close Dummy, 2 tiles North of player).
    - **Expected Outcome**: The player fires an arrow from a distance without moving from tile `(25, 25)`. Damage and hit resolution are logged in the message log.
-2. **Maximum-Range Shot (5 tiles)**: Left-click on tile `(25, 20)` (Max-Range Dummy, exactly 5 tiles North of player).
-   - **Expected Outcome**: The player successfully attacks from maximum bow reach (5 tiles) without moving. The attack is registered and logged.
+2. **Maximum-Range Shot (4 tiles)**: Left-click on tile `(25, 21)` (Max-Range Dummy, exactly 4 tiles North of player).
+   - **Expected Outcome**: The player successfully attacks from maximum bow reach (4 tiles) without moving (`EQP-11`). The attack is registered and logged.
 3. **Out-of-Range Shot (7 tiles)**: Left-click on tile `(25, 18)` (Out-of-Range Dummy, 7 tiles North of player).
-   - **Expected Outcome**: Target is beyond maximum reach. The player does not fire from the current position; the pathfinding system steps the player forward towards the 5-tile firing distance (`ACB-8`).
+   - **Expected Outcome**: Target is beyond maximum reach. The player does not fire from the current position; the pathfinding system steps the player forward towards the 4-tile firing distance (`ACB-8`).
 
 ---
 
@@ -50,16 +50,16 @@ To launch any test scenario:
 3. **Equip Off-Hand Sword (Dual Wield)**: Left-click the second sword in inventory slot 1 to pick it up on the cursor, then left-click the **Off-Hand** equipment slot.
    - **Expected Outcome**: Both hands now hold swords (Dual Wielding mode).
 4. **Test Dual Wield Attack**: Press `I` to close the inventory window. Left-click on tile `(26, 25)` (Sturdy Dummy, 1 tile East).
-   - **Expected Outcome**: The player strikes with both weapons. Two hit calculations are logged in the message log, awarding experience to both the main-hand weapon, off-hand weapon, and Dual Wield skill (`SKL-24`).
-5. **Two-Handing Weapon**: Press `I`. Pick up the spear in slot 2 and left-click the **Main Hand** slot.
-   - **Expected Outcome**: The off-hand sword is unequipped back into inventory, and the spear is equipped as a two-handed weapon (`EQP-7`).
+   - **Expected Outcome**: The player strikes the dummy. A single attack damage calculation is logged in the message log, awarding experience simultaneously to the main-hand weapon skill, off-hand weapon skill, and Dual Wield skill (`SKL-24`).
+5. **Two-Handing Weapon**: Press `I`. Left-click the off-hand sword in the **Off-Hand** equipment slot and place it back into an empty inventory slot so the off-hand is empty. Pick up the spear in slot 2 and left-click the **Main Hand** equipment slot.
+   - **Expected Outcome**: The spear is equipped in Main Hand while Off-Hand is empty, establishing Two-Handed combat style (`EQP-8`, `SKL-25`).
 6. **Equip Defense Armor**: Drag the helmet from slot 4 to the **Head** slot, and drag the shield from slot 3 to the **Off-Hand** slot.
    - **Expected Outcome**: InfoHub reflects an immediate increase in Def stat modifiers.
 
 ---
 
 ## 4. Inventory & Ground Items (`test_inventory_and_ground_items.tscn`)
-**Features Tested**: `GRD-1` to `GRD-6` (ground items, walk-over auto-pickup, tile pickup with `G`, stack merging up to 999), `INV-1` to `INV-4`, `GSC-10` to `GSC-24` (cursor dragging, dropping).
+**Features Tested**: `GRD-1` to `GRD-6` (ground items, walk-over auto-pickup, standing tile pickup, stack merging up to 999), `INV-1` to `INV-4`, `GSC-21` to `GSC-27` (cursor dragging, dropping).
 
 ### Click-by-Click Instructions
 1. **Auto-Pickup Stack (5 Wood)**: Left-click tile `(25, 24)` (1 tile North of player).
@@ -70,8 +70,8 @@ To launch any test scenario:
    - **Expected Outcome**: Player waits 1 turn without moving or changing position (`MOV-4`).
 4. **Drop Items from Inventory**: Press `I` to open inventory. Left-click the stack of 40 wood to hold it on the cursor. Click the **Drop All** button.
    - **Expected Outcome**: The 40 wood is placed onto the ground tile `(25, 23)` under the player, taking 1 turn (`GRD-5`).
-5. **Manual Tile Pickup**: Press `G` (or click the player's own tile).
-   - **Expected Outcome**: The 40 wood on the player's tile is picked up back into the inventory (`GRD-3`).
+5. **Manual Tile Pickup**: Left-click on the player's own tile `(25, 23)`.
+   - **Expected Outcome**: The 40 wood on the player's tile is picked up back into the inventory (`GRD-3`, `MOV-4`).
 
 ---
 
@@ -102,13 +102,13 @@ To launch any test scenario:
 ---
 
 ## 7. Settlement & Claiming (`test_settlement_and_claiming.tscn`)
-**Features Tested**: `CLM-1` to `CLM-8` (claiming settlement, designating home settlement), `HOM-1` to `HOM-4`, `SAT-1` to `SAT-3` (danger rating 0, fertility, population), `ROL-21` (livestock resident status).
+**Features Tested**: `CLM-1` to `CLM-8` (claiming settlement, designating home settlement), `HOM-1` to `HOM-4`, `SAT-1` (settlement danger rating 0), `ROL-20` (livestock resident status).
 
 ### Click-by-Click Instructions
-1. **Verify Settlement Stats**: Hover the mouse over settlement ground tiles.
-   - **Expected Outcome**: The InfoHub HUD displays Danger rating **0** (`MAP-15`, `SAT-1`), alongside settlement fertility and population numbers (`SAT-2`, `SAT-3`).
-2. **Verify Livestock Status**: Hover over the Dairy Cow at `(5, 5)` and Chicken at `(6, 5)`.
-   - **Expected Outcome**: The InfoHub identifies them with resident status `livestock` (`ROL-21`).
+1. **Verify Settlement HUD**: Hover the mouse over the Dairy Cow at `(5, 5)` and Chicken at `(6, 5)`.
+   - **Expected Outcome**: The InfoHub HUD displays their names, Neutral team status, and HP (`TEM-7`, `GSC-17`), with livestock resident status tracked on the entity data (`ROL-20`). When hovering empty settlement ground tiles, the InfoHub panel hides. Settlement tiles have Danger rating 0 (`MAP-15`, `SAT-1`).
+2. **Verify Resident Status**: Hover over the Settlement Farmer at `(9, 7)`.
+   - **Expected Outcome**: The InfoHub identifies them as a Friendly resident with full HP (`AFL-2`).
 3. **Toggle Faction Claim**: Press the `C` key.
    - **Expected Outcome**: The settlement's owning faction toggles between `player` and `unaligned` (`CLM-1`). The message log prints: `[Settlement] Claimed for: unaligned` (or `player`).
 4. **Designate Home Settlement**: Press the `H` key.
@@ -117,14 +117,14 @@ To launch any test scenario:
 ---
 
 ## 8. World Map Travel (`test_world_map_travel.tscn`)
-**Features Tested**: `WLM-1` to `WLM-26` (walking off edge to 200x200 world map, 25 turns/step travel cost, tile danger ratings, entering generated biome maps from world map).
+**Features Tested**: `WLM-1` to `WLM-4`, `WLM-7`, `WLM-9`, `WLM-10`, `WLM-13`, `WLM-16`, `WLM-19`, `WLM-20`, `WLM-23`, `WLM-26`, `WLM-28` (walking off edge to 200x200 world map, 5 turns/step travel cost, tile danger ratings, entering generated biome maps from world map).
 
 ### Click-by-Click Instructions
 1. **Exit to World Map**: Player starts at `(48, 25)`. Left-click tile `(49, 25)`, then click off the map's eastern edge.
    - **Expected Outcome**: The player exits the local map and transitions to the 200x200 World Map (`WLM-2`), placed at the world-map coordinate corresponding to this map.
 2. **Travel on World Map**: Left-click an adjacent tile on the world map.
-   - **Expected Outcome**: The player takes 1 step on the world map, advancing the world clock by **25 turns** (`WLM-3`, `TR-15`). The InfoHub updates with the new tile's biome and Danger rating (`WLM-26`).
-3. **Enter Biome Map**: Press `E` (or click on the player's current tile on the world map).
+   - **Expected Outcome**: The player takes 1 step on the world map, advancing the world clock by **5 turns** (`WLM-3`, `TR-15`). The InfoHub updates with the new tile's Danger rating (`WLM-26`, `WMS-6`), and the tile art displays the biome type (`WLM-19`).
+3. **Enter Biome Map**: Left-click on the player's current tile on the world map.
    - **Expected Outcome**: The player enters the local generated map for that biome (`WLM-4`, `WLM-23`), appearing at the entry edge corresponding to their direction of arrival (`WLM-7`).
 
 ---

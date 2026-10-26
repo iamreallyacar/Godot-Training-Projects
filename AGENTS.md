@@ -77,14 +77,18 @@
 
 ### Requirements
 
-- ID should be composed of three alphabets + a hyphen + a number
-- Priority:
+- Two table formats are recognized:
+	- **Functional Requirements Table**: `| ID | Requirements | Priority |` for system logic, mechanics, state transitions, algorithms, and behavioral constraints
+	- **Entity Catalog Table**: Domain-specific columns (e.g. `| Entity | Category | Attributes | Trigger / Behavior | Status |`) placed immediately below the relevant requirement section for enumerating bounded game content entities (Stats, Skills, Equipment Types, Tools, Stations, Roles, Tiers)
+- Functional requirements define how systems operate and reference the catalog (e.g., "Each skill has an associated attribute defined in the Skill Catalog"); catalogs enumerate the specific entities and their properties
+- ID should be composed of three alphabets + a hyphen + a number (exception: `Turn Rules.md` uses immutable `TR-` IDs)
+- Priority and Catalog Status:
 	- Critical
 	- High
 	- Medium
 	- Low
 	- Implemented
-- Requirements must be written in a table
+- Requirements within each prefix section must be contiguous and numbered sequentially without gaps
 - Requirements must be written with consistent terminology
 - Requirements must be simple, specific, and measurable
 - Requirements must only do one thing and describe one thing

@@ -10,6 +10,7 @@
 [ext_resource type="Script" path="res://scripts/game/action_system.gd" id="8_act_sys"]
 [ext_resource type="Script" path="res://scripts/game/world_clock.gd" id="9_clock"]
 [ext_resource type="PackedScene" path="res://scenes/ui/tool_belt.tscn" id="10_toolbelt"]
+[ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="11_pause"]
 
 [node name="BaseTestMap" type="Node2D"]
 script = ExtResource("1_test_base")
@@ -24,6 +25,8 @@ script = ExtResource("2_maps")
 [node name="InventoryWindow" parent="." instance=ExtResource("4_inv_win")]
 
 [node name="HealthBar" parent="." instance=ExtResource("5_health")]
+
+[node name="PauseMenu" parent="." instance=ExtResource("11_pause")]
 
 [node name="InfoHub" parent="." instance=ExtResource("6_info_hub")]
 show_debug_info = true

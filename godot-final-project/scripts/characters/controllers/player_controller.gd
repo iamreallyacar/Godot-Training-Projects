@@ -156,17 +156,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		# If carrying furniture, left-clicking player character cancels placement and returns item to inventory (BLD-10)
 		if character and character.has_carried_furniture():
 			if tile_coord == character.grid_pos:
-				var item_id: String = character.get_carried_furniture_id()
-				character.clear_carried_furniture()
-				var excess: int = character.inventory.add_item(item_id, 1)
-				if excess > 0:
-					world.spawn_entity({
-						"kind": GroundItem.KIND,
-						"item": item_id,
-						"count": excess,
-						"grid_x": character.grid_pos.x,
-						"grid_y": character.grid_pos.y,
-					})
+				action_requested.emit(CancelCarryAction.new())
 				_update_placement_preview()
 				return
 			else:

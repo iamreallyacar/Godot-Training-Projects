@@ -232,12 +232,10 @@ func test_left_click_cancel_vs_move() -> void:
 	left_click.button_index = MOUSE_BUTTON_LEFT
 	left_click.pressed = true
 
-	# Set mouse position over player tile (10, 10)
-	var player_pixel_pos: Vector2 = world.tile_map.map_to_local(Vector2i(10, 10))
-	# We simulate the cancel behavior directly to verify inventory recovery
-	var item_id: String = character.get_carried_furniture_id()
-	character.clear_carried_furniture()
-	character.inventory.add_item(item_id, 1)
+	# Perform cancel carry action directly to verify authoritative server behavior (BLD-10)
+	var cancel_action := CancelCarryAction.new()
+	assert_bool(cancel_action.is_valid(world, character)).is_true()
+	assert_bool(cancel_action.perform(world, character)).is_true()
 
 	assert_bool(character.has_carried_furniture()).is_false()
 	assert_int(character.inventory.get_slot_count(0)).is_equal(1)

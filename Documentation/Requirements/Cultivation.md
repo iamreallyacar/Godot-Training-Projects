@@ -25,6 +25,14 @@ Magic and mystical arts (cultivation techniques) coexist.
 | TIR-2 | Reaching a higher tier permanently increases Potential across all stats, raising future levelling speed (see `PRG-4`) | Medium   |
 | TIR-3 | Reaching a higher tier permanently increases Spd                                                               | Medium   |
 
+### Cultivation Tier Catalog
+
+| Tier Name | Rank | Base SP Threshold | Permanent Potential Bonus | Permanent Speed Bonus | Breakthrough Requirements | Status |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| **Mortal** | Tier 0 | 0 SP | Base (100) | Base Speed (100) | Starting baseline tier for mortal characters | Medium |
+| **SP Refining** | Tier 1 | 500 SP | +25% Potential across all stats (`TIR-2`) | +10 Speed (`TIR-3`) | Manual study (`MAN-2`), Feng Shui room, Elemental Manual (`MAN-4`) | Medium |
+| **Foundation** | Tier 2 | 2,000 SP | +50% Potential across all stats (`TIR-2`) | +20 Speed (`TIR-3`) | Advanced manual study, High Feng Shui node, Foundation Pill | Medium |
+
 # Breakthrough
 
 A breakthrough advances a character to the next tier.

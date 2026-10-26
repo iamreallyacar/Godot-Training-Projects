@@ -51,16 +51,16 @@ func _ready() -> void:
 
 
 # Computes world position for a boundary structure given two adjacent tiles (BLP-4, BLP-5)
-static func get_structure_position(tile_map: TileMapLayer, first_tile: Vector2i, second_tile: Vector2i) -> Vector2:
+static func get_structure_position(target_tile_map: TileMapLayer, first_tile: Vector2i, second_tile: Vector2i) -> Vector2:
 	# Horizontal edge: same column, different rows
 	if first_tile.x == second_tile.x:
-		var center_x: float = tile_map.map_to_local(first_tile).x
-		var edge_y: float = (tile_map.map_to_local(first_tile).y + tile_map.map_to_local(second_tile).y) / 2.0
+		var center_x: float = target_tile_map.map_to_local(first_tile).x
+		var edge_y: float = (target_tile_map.map_to_local(first_tile).y + target_tile_map.map_to_local(second_tile).y) / 2.0
 		return Vector2(center_x, edge_y + 3.0)
 
 	# Vertical edge: same row, different columns
-	var edge_x: float = (tile_map.map_to_local(first_tile).x + tile_map.map_to_local(second_tile).x) / 2.0
-	var tile_bottom_y: float = tile_map.map_to_local(first_tile).y + 24.0
+	var edge_x: float = (target_tile_map.map_to_local(first_tile).x + target_tile_map.map_to_local(second_tile).x) / 2.0
+	var tile_bottom_y: float = target_tile_map.map_to_local(first_tile).y + 24.0
 	return Vector2(edge_x, tile_bottom_y + 2.0)
 
 

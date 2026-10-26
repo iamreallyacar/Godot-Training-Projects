@@ -1,7 +1,7 @@
 extends RefCounted
 class_name Equipment
 
-# Equipment slots for a character: hands, ranged, and armor based on species (GSC-5, EQP-5, EQP-6, EQP-7)
+# Equipment slots for a character: hands, ranged, and armor based on species (GSC-4, EQP-5, EQP-6, EQP-7)
 
 # Emitted whenever an equipment slot changes
 signal changed

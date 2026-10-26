@@ -11,7 +11,7 @@ const COLOR_ALLY: Color = Color.GREEN
 const COLOR_ENEMY: Color = Color.RED
 const COLOR_NEUTRAL: Color = Color.WHITE
 
-# Team priority order for multiple characters on the same tile (GSC-17)
+# Team priority order for multiple characters on the same tile (GSC-16)
 # Hostile (0) > Neutral (1) > Friendly (2) > Player (3)
 const TEAM_PRIORITY: Dictionary[Character.Team, int] = {
 	Character.Team.HOSTILE: 0,
@@ -127,7 +127,7 @@ func update_tile(tile: Vector2i) -> void:
 	hovered_tile = tile
 	_last_character_count = found.size()
 
-	# Sort characters by team priority (GSC-17) and show the primary character with stack count (GSC-18)
+	# Sort characters by team priority (GSC-16) and show the primary character with stack count (GSC-17)
 	var sorted_characters: Array[Character] = _sort_by_priority(found)
 	var primary_character: Character = sorted_characters[0]
 	var extra_count: int = sorted_characters.size() - 1
@@ -180,7 +180,7 @@ func _show_character(new_character: Character, extra_count: int = 0) -> void:
 	panel.visible = true
 
 
-# Updates the name label text with display name, extra count (GSC-18), and team color (TEM-7)
+# Updates the name label text with display name, extra count (GSC-17), and team color (TEM-7)
 func _update_name_label(target: Character, extra_count: int) -> void:
 	# Set base display name and append extra character count if any
 	var base_name: String = _get_display_name(target)

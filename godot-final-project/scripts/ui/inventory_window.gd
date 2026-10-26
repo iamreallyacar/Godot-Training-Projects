@@ -135,7 +135,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		toggle()
 		return
 
-	# Clicking outside the inventory window while holding an item drops it (GSC-24)
+	# Clicking outside the inventory window while holding an item drops it (GSC-27)
 	if window.visible and has_held_item():
 		var mouse_button_event := event as InputEventMouseButton
 		if mouse_button_event and mouse_button_event.button_index == MOUSE_BUTTON_LEFT and mouse_button_event.pressed:
@@ -148,7 +148,7 @@ func _unhandled_input(event: InputEvent) -> void:
 				get_viewport().set_input_as_handled()
 
 
-# Opens the window if it's closed, otherwise closes it and returns any held items (GSC-23)
+# Opens the window if it's closed, otherwise closes it and returns any held items (GSC-26)
 func toggle() -> void:
 	if window.visible:
 		# Closing returns any item held on cursor back to the inventory
@@ -343,7 +343,7 @@ func take_held_item() -> Dictionary:
 	return result
 
 
-# Returns held items back into inventory; drops any remainder on tile (GSC-23)
+# Returns held items back into inventory; drops any remainder on tile (GSC-26)
 func _return_held_item_to_inventory() -> void:
 	if not has_held_item():
 		return
@@ -382,12 +382,12 @@ func get_held_count() -> int:
 # Slot Interaction Callbacks
 # ==============================================================================
 
-# Handles clicking on an inventory slot: picks up, places, swaps, or merges (GSC-20, GSC-21)
+# Handles clicking on an inventory slot: picks up, places, swaps, or merges (GSC-23, GSC-24)
 func _on_inventory_slot_clicked(index: int) -> void:
 	if not inventory or index < 0 or index >= inventory.get_capacity():
 		return
 
-	# 1. Cursor is empty: pick up the slot's stack onto cursor (GSC-20)
+	# 1. Cursor is empty: pick up the slot's stack onto cursor (GSC-23)
 	if not has_held_item():
 		var slot_item: String = inventory.get_slot_item(index)
 		var slot_count: int = inventory.get_slot_count(index)
@@ -402,7 +402,7 @@ func _on_inventory_slot_clicked(index: int) -> void:
 		_update_slot_interactivity()
 		return
 
-	# 2. Cursor is holding an item (GSC-21)
+	# 2. Cursor is holding an item (GSC-24)
 	var target_item: String = inventory.get_slot_item(index)
 
 	# 2A. Target slot is empty: place entire held stack into slot
@@ -465,7 +465,7 @@ func _on_inventory_slot_right_clicked(index: int) -> void:
 		return
 
 
-# Handles clicking on an equipment slot cell: picks up or equips/swaps (GSC-22)
+# Handles clicking on an equipment slot cell: picks up or equips/swaps (GSC-25)
 func _on_equipment_cell_clicked(cell: Control) -> void:
 	if not equipment or not equipment_container:
 		return
@@ -481,7 +481,7 @@ func _on_equipment_cell_clicked(cell: Control) -> void:
 		return
 	var slot_name: String = slots_to_show[index]
 
-	# 1. Cursor is empty: pick up the equipped item onto cursor (GSC-22)
+	# 1. Cursor is empty: pick up the equipped item onto cursor (GSC-25)
 	if not has_held_item():
 		if equipment.is_slot_empty(slot_name):
 			return
@@ -525,7 +525,7 @@ func _on_equipment_cell_clicked(cell: Control) -> void:
 # Button Callbacks
 # ==============================================================================
 
-# Drops 1 item from the cursor stack onto player tile (GSC-24)
+# Drops 1 item from the cursor stack onto player tile (GSC-27)
 func _on_drop_one_button_pressed() -> void:
 	if not has_held_item():
 		return
@@ -541,7 +541,7 @@ func _on_drop_one_button_pressed() -> void:
 	_update_slot_interactivity()
 
 
-# Drops all items from the cursor stack onto player tile (GSC-24)
+# Drops all items from the cursor stack onto player tile (GSC-27)
 func _on_drop_all_button_pressed() -> void:
 	if not has_held_item():
 		return

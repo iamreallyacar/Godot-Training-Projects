@@ -1,6 +1,6 @@
 extends GdUnitTestSuite
 
-# Tests for on-screen pause menu button and menu toggling (GSC-8, WMS-3)
+# Tests for on-screen pause menu button and menu toggling (GSC-10, WMS-3)
 
 const PAUSE_MENU_SCENE: PackedScene = preload("res://scenes/ui/pause_menu.tscn")
 
@@ -27,7 +27,7 @@ func test_initial_state_shows_pause_button() -> void:
 	assert_str(_menu.pause_button.text).is_equal("Pause (Esc)")
 
 
-# Pressing the on-screen pause button opens the pause menu (GSC-8)
+# Pressing the on-screen pause button opens the pause menu (GSC-10)
 func test_pressing_pause_button_opens_menu() -> void:
 	# Click the pause button
 	_menu.pause_button.pressed.emit()

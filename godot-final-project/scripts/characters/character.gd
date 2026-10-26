@@ -122,7 +122,7 @@ func _init() -> void:
 		tool_belt.append("")
 
 
-# Recalculates stats when an attribute levels up (PRG-15)
+# Recalculates stats when an attribute levels up (PRG-11)
 func _on_attribute_leveled_up(_attribute_name: String, _new_level: int) -> void:
 	recalculate_stats()
 
@@ -160,7 +160,7 @@ func recalculate_stats() -> void:
 		for stat: String in character_class.stat_modifiers:
 			_general_stats[stat] = _general_stats.get(stat, 0) + character_class.stat_modifiers[stat]
 	if progression:
-		# For each attribute bonus from progression, add to general stats (PRG-15)
+		# For each attribute bonus from progression, add to general stats (PRG-11)
 		for stat: String in progression.get_attribute_bonuses():
 			_general_stats[stat] = _general_stats.get(stat, 0) + progression.get_attribute_bonus(stat)
 
@@ -474,7 +474,7 @@ func is_resident() -> bool:
 	return resident_status == RESIDENT_STATUS_RESIDENT
 
 
-# Returns true if this character is livestock (AFL-2, ROL-28)
+# Returns true if this character is livestock (AFL-2, ROL-27)
 func is_livestock() -> bool:
 	return resident_status == RESIDENT_STATUS_LIVESTOCK
 

@@ -51,11 +51,20 @@ var players: Dictionary[int, Character] = {}
 # Natural resources in the world, by entity id (TLS-6)
 var natural_resources: Dictionary[int, NaturalResource] = {}
 # Boundary structures in the world, by entity id (BLP-4, BLP-5)
-var boundary_structures: Dictionary[int, BoundaryStructure] = {}
+var boundary_structures: Dictionary[int, BoundaryStructure]:
+	get:
+		return boundary_manager.boundary_structures if boundary_manager else {}
 # Boundary structures indexed by canonical edge key (BLP-4)
-var boundary_structures_by_edge: Dictionary[String, BoundaryStructure] = {}
+var boundary_structures_by_edge: Dictionary[String, BoundaryStructure]:
+	get:
+		return boundary_manager.boundary_structures_by_edge if boundary_manager else {}
 # ID for new entities
 var next_entity_id: int = 1
+
+# Modular sub-managers
+var boundary_manager: WorldBoundaryManager
+var item_manager: WorldItemManager
+var network_sync: WorldNetworkSync
 
 # Which map this is. Also the node's name, so network calls reach the same World on every computer
 var map_id: String = ""
@@ -88,10 +97,12 @@ var tile_map: TileMapLayer
 
 var pathfinder: Pathfinder
 
-# Guard to prevent echoing when applying client inventory sync on the host
-var _applying_client_sync: bool = false
-# Guard to prevent echoing when applying host inventory sync on the client
-var _suppress_host_sync: bool = false
+
+# Initializes modular sub-managers
+func _init() -> void:
+	boundary_manager = WorldBoundaryManager.new(self)
+	item_manager = WorldItemManager.new(self)
+	network_sync = WorldNetworkSync.new(self)
 
 
 
@@ -161,16 +172,7 @@ func spawn_entity(data: Dictionary, entity_id: int = -1) -> Entity:
 	# Characters also sync their inventory and HP, and join the turn order
 	var character := entity as Character
 	if character:
-		# Send inventory and equipment changes to the player who owns it
-		if multiplayer and multiplayer.is_server():
-			character.inventory.changed.connect(_on_character_inventory_changed.bind(character))
-			character.equipment.changed.connect(_on_character_equipment_changed.bind(character))
-			# Send HP changes to the players on this map
-			character.hp_changed.connect(_on_character_hp_changed.bind(character))
-		elif character.is_player and character.slot == Network.local_slot:
-			character.inventory.changed.connect(_on_local_player_inventory_changed.bind(character))
-			character.equipment.changed.connect(_on_local_player_equipment_changed.bind(character))
-		character.resident_status_changed.connect(_on_character_resident_status_changed)
+		_connect_character_signals(character)
 		character_spawned.emit(character)
 		if is_settlement and character.is_resident():
 			population_changed.emit(get_current_population(), max_population)
@@ -179,6 +181,70 @@ func spawn_entity(data: Dictionary, entity_id: int = -1) -> Entity:
 	if multiplayer and multiplayer.is_server():
 		_send_to_map_peers(_client_spawn_entity, [entity.save(), entity.entity_id])
 	return entity
+
+
+# Connects world-level synchronization signals for a character
+func _connect_character_signals(character: Character) -> void:
+	if character == null:
+		return
+
+	# Host synchronizes inventory, equipment, HP, tool, and furniture to clients
+	if multiplayer and multiplayer.is_server():
+		character.inventory.changed.connect(_on_character_inventory_changed.bind(character))
+		character.equipment.changed.connect(_on_character_equipment_changed.bind(character))
+		character.hp_changed.connect(_on_character_hp_changed.bind(character))
+		character.active_tool_changed.connect(_on_character_active_tool_changed.bind(character))
+		character.carried_furniture_changed.connect(_on_character_carried_furniture_changed.bind(character))
+	elif character.is_player and character.slot == Network.local_slot:
+		# Local client synchronizes local player state to host
+		character.inventory.changed.connect(_on_local_player_inventory_changed.bind(character))
+		character.equipment.changed.connect(_on_local_player_equipment_changed.bind(character))
+		character.active_tool_changed.connect(_on_local_player_active_tool_changed.bind(character))
+		character.carried_furniture_changed.connect(_on_local_player_carried_furniture_changed.bind(character))
+
+	# Track residency changes for settlement population accounting
+	character.resident_status_changed.connect(_on_character_resident_status_changed)
+
+
+# Disconnects a character's world-level synchronization signals from this world
+func _disconnect_character_signals(character: Character) -> void:
+	if character == null:
+		return
+
+	# Disconnect server-side character synchronization signals
+	var inv_callable: Callable = _on_character_inventory_changed.bind(character)
+	if character.inventory.changed.is_connected(inv_callable):
+		character.inventory.changed.disconnect(inv_callable)
+	var equip_callable: Callable = _on_character_equipment_changed.bind(character)
+	if character.equipment.changed.is_connected(equip_callable):
+		character.equipment.changed.disconnect(equip_callable)
+	var hp_callable: Callable = _on_character_hp_changed.bind(character)
+	if character.hp_changed.is_connected(hp_callable):
+		character.hp_changed.disconnect(hp_callable)
+	var tool_callable: Callable = _on_character_active_tool_changed.bind(character)
+	if character.active_tool_changed.is_connected(tool_callable):
+		character.active_tool_changed.disconnect(tool_callable)
+	var carry_callable: Callable = _on_character_carried_furniture_changed.bind(character)
+	if character.carried_furniture_changed.is_connected(carry_callable):
+		character.carried_furniture_changed.disconnect(carry_callable)
+
+	# Disconnect client-side local player synchronization signals
+	var local_inv_callable: Callable = _on_local_player_inventory_changed.bind(character)
+	if character.inventory.changed.is_connected(local_inv_callable):
+		character.inventory.changed.disconnect(local_inv_callable)
+	var local_equip_callable: Callable = _on_local_player_equipment_changed.bind(character)
+	if character.equipment.changed.is_connected(local_equip_callable):
+		character.equipment.changed.disconnect(local_equip_callable)
+	var local_tool_callable: Callable = _on_local_player_active_tool_changed.bind(character)
+	if character.active_tool_changed.is_connected(local_tool_callable):
+		character.active_tool_changed.disconnect(local_tool_callable)
+	var local_carry_callable: Callable = _on_local_player_carried_furniture_changed.bind(character)
+	if character.carried_furniture_changed.is_connected(local_carry_callable):
+		character.carried_furniture_changed.disconnect(local_carry_callable)
+
+	# Disconnect residency status tracking
+	if character.resident_status_changed.is_connected(_on_character_resident_status_changed):
+		character.resident_status_changed.disconnect(_on_character_resident_status_changed)
 
 
 # Returns the entity with this id, or null if it isn't on this map
@@ -195,19 +261,12 @@ func despawn_entity(entity_id: int) -> void:
 	# Forget it everywhere before freeing it, so nothing holds a broken reference
 	entities.erase(entity_id)
 	natural_resources.erase(entity_id)
-	if boundary_structures.has(entity_id):
-		var boundary_structure: BoundaryStructure = boundary_structures[entity_id]
-		var key: String = get_edge_key(boundary_structure.tile_a, boundary_structure.tile_b)
-		boundary_structures_by_edge.erase(key)
-		if boundary_structure.blocks_movement() and pathfinder:
-			pathfinder.remove_edge_barrier(boundary_structure.tile_a, boundary_structure.tile_b)
-		boundary_structures.erase(entity_id)
+	boundary_manager.unregister_boundary_structure(entity_id)
 	var character := entity as Character
 	var was_resident: bool = false
 	if character:
 		was_resident = character.is_resident()
-		if character.resident_status_changed.is_connected(_on_character_resident_status_changed):
-			character.resident_status_changed.disconnect(_on_character_resident_status_changed)
+		_disconnect_character_signals(character)
 		if character.is_player:
 			players.erase(character.slot)
 		character_removed.emit(character)
@@ -220,6 +279,77 @@ func despawn_entity(entity_id: int) -> void:
 	# Tell the players on this map to remove it too
 	if multiplayer and multiplayer.is_server():
 		_send_to_map_peers(_client_despawn_entity, [entity_id])
+
+
+# Removes a character from this world during a map transition without destroying the instance
+func transfer_character_out(character: Character) -> void:
+	if character == null:
+		return
+
+	# Erase from entity lookup table and player slot table
+	entities.erase(character.entity_id)
+	if character.is_player:
+		players.erase(character.slot)
+
+	# Disconnect signal callbacks linked to this world
+	var was_resident: bool = character.is_resident()
+	_disconnect_character_signals(character)
+
+	# Update settlement population if departing character was a resident
+	if is_settlement and was_resident:
+		population_changed.emit(get_current_population(), max_population)
+
+	# Tell other players on this map to despawn the departing character
+	if multiplayer and multiplayer.is_server():
+		_send_to_map_peers(_client_despawn_entity, [character.entity_id])
+
+
+# Receives a character transitioning from another map, preserving its object identity
+func transfer_character_in(character: Character, target_tile: Vector2i) -> void:
+	if character == null:
+		return
+
+	# Reparent character node under this world's character container
+	var container: Node = get_node_or_null(NodePath(character.get_container_name()))
+	if container == null:
+		container = self
+	if character.get_parent() != container:
+		if character.get_parent():
+			character.reparent(container, false)
+		else:
+			container.add_child(character)
+
+	# Update spatial properties and snap to destination tile
+	character.tile_map = tile_map
+	character.snap_to_tile(target_tile)
+
+	# Update controller world and map layer references
+	if character.controller:
+		character.controller.world = self
+		var player_ctrl := character.controller as PlayerController
+		if player_ctrl:
+			player_ctrl.tile_map = tile_map
+
+	# Resolve entity ID collision if needed, maintaining unique IDs per world
+	if entities.has(character.entity_id):
+		character.entity_id = next_entity_id
+		next_entity_id += 1
+	else:
+		next_entity_id = maxi(next_entity_id, character.entity_id + 1)
+	entities[character.entity_id] = character
+	if character.is_player:
+		players[character.slot] = character
+
+	# Connect synchronization signals for this world
+	_connect_character_signals(character)
+
+	# Update settlement population if incoming character is a resident
+	if is_settlement and character.is_resident():
+		population_changed.emit(get_current_population(), max_population)
+
+	# Tell other players on this map to spawn the incoming character
+	if multiplayer and multiplayer.is_server():
+		_send_to_map_peers(_client_spawn_entity, [character.save(), character.entity_id])
 
 
 # Host: a character's HP reached 0. Defeated NPCs leave the map; defeated players wake up at home (see DTH-1)
@@ -249,6 +379,7 @@ func clear() -> void:
 	# keys() returns a copy, so despawning inside the loop is safe
 	for entity_id: int in entities.keys():
 		despawn_entity(entity_id)
+	boundary_manager.clear()
 	next_entity_id = 1
 
 
@@ -281,83 +412,37 @@ func _register_entity(entity: Entity) -> void:
 	# Boundary structures are kept by entity id and by edge key (BLP-4, BLP-5)
 	var boundary_structure := entity as BoundaryStructure
 	if boundary_structure:
-		boundary_structures[boundary_structure.entity_id] = boundary_structure
-		var key: String = get_edge_key(boundary_structure.tile_a, boundary_structure.tile_b)
-		boundary_structures_by_edge[key] = boundary_structure
-		if boundary_structure.blocks_movement() and pathfinder:
-			pathfinder.add_edge_barrier(boundary_structure.tile_a, boundary_structure.tile_b)
-		boundary_structure.update_door_state(self)
+		boundary_manager.register_boundary_structure(boundary_structure)
 
 
 # Returns canonical edge key representing boundary between two adjacent tiles (BLP-4, BLP-5)
 static func get_edge_key(tile_a: Vector2i, tile_b: Vector2i) -> String:
-	return Pathfinder.get_edge_key(tile_a, tile_b)
+	return WorldBoundaryManager.get_edge_key(tile_a, tile_b)
 
 
 # Returns the boundary structure on the edge between two tiles, or null if none
 func get_boundary_structure_at(tile_a: Vector2i, tile_b: Vector2i) -> BoundaryStructure:
-	var key: String = get_edge_key(tile_a, tile_b)
-	return boundary_structures_by_edge.get(key, null)
+	return boundary_manager.get_boundary_structure_at(tile_a, tile_b)
 
 
 # Returns every boundary structure in the world
 func get_boundary_structures() -> Array[BoundaryStructure]:
-	var list: Array[BoundaryStructure] = []
-	for structure: BoundaryStructure in boundary_structures.values():
-		list.append(structure)
-	return list
+	return boundary_manager.get_boundary_structures()
 
 
 # Returns true if an actor is permitted to place a structure on the edge between tile_a and tile_b (BLD-1, BLD-2, BLD-3, BLD-4)
 func can_construct_at(actor: Character, tile_a: Vector2i, tile_b: Vector2i) -> bool:
-	# Only adjacent tiles can share a boundary edge
-	if absi(tile_a.x - tile_b.x) + absi(tile_a.y - tile_b.y) != 1:
-		return false
-
-	# Must not already have a boundary structure on this edge
-	if get_boundary_structure_at(tile_a, tile_b) != null:
-		return false
-
-	# Non-settlement maps allow construction anywhere without claiming requirements (BLD-1)
-	if not is_settlement:
-		return true
-
-	# On settlement maps, players can build anywhere if the settlement belongs to the player (BLD-2, BLD-4)
-	if actor and actor.is_player:
-		return owning_faction == FACTION_PLAYER
-
-	# Settlements not owned by the player disallow player construction (BLD-3)
-	return false
+	return boundary_manager.can_construct_at(actor, tile_a, tile_b)
 
 
 # Wipes all player-built boundary structures and ground items on this map if unclaimed (WKC-6)
 func wipe_unclaimed_player_structures() -> void:
-	# Settlement maps do not wipe structures (CLM-7)
-	if is_settlement:
-		return
-
-	# Collect all player-built boundary structures
-	var to_despawn: Array[int] = []
-	for structure: BoundaryStructure in boundary_structures.values():
-		if structure.is_player_built:
-			to_despawn.append(structure.entity_id)
-
-	# Collect all ground items
-	for entity: Entity in entities.values():
-		if entity is GroundItem:
-			to_despawn.append(entity.entity_id)
-
-	# Despawn the collected entities
-	for entity_id: int in to_despawn:
-		despawn_entity(entity_id)
+	boundary_manager.wipe_unclaimed_player_structures()
 
 
 # Returns true if an edge barrier (such as a wall) blocks traversal between two adjacent tiles (BLP-1, BLP-5)
 func has_boundary_barrier(tile_a: Vector2i, tile_b: Vector2i) -> bool:
-	var structure: BoundaryStructure = get_boundary_structure_at(tile_a, tile_b)
-	if structure != null and structure.blocks_movement():
-		return true
-	return false
+	return boundary_manager.has_boundary_barrier(tile_a, tile_b)
 
 
 # Returns true if a character currently occupies the given tile
@@ -370,11 +455,7 @@ func has_character_at(tile: Vector2i) -> bool:
 
 # Updates the open/closed state of doors adjacent to a tile (BLP-7)
 func _update_doors_near(tile: Vector2i) -> void:
-	for offset: Vector2i in Pathfinder.NEIGHBOUR_OFFSETS:
-		var neighbour: Vector2i = tile + offset
-		var structure: BoundaryStructure = get_boundary_structure_at(tile, neighbour)
-		if structure and structure.structure_type == BoundaryStructure.TYPE_DOOR:
-			structure.update_door_state(self)
+	boundary_manager.update_doors_near(tile)
 
 
 # Returns the natural resource with this ID, or null if it isn't on this map
@@ -551,76 +632,34 @@ func get_map_type_at(tile: Vector2i) -> String:
 
 # Returns every ground item on a tile
 func get_ground_items_at(tile: Vector2i) -> Array[GroundItem]:
-	var found: Array[GroundItem] = []
-	for entity: Entity in entities.values():
-		var ground_item := entity as GroundItem
-		if ground_item and ground_item.grid_pos == tile:
-			found.append(ground_item)
-	return found
+	return item_manager.get_ground_items_at(tile)
 
 
 # Host: moves the items on a tile into the actor's inventory, leaving behind what doesn't fit
 func pick_up_items_at(actor: Character, tile: Vector2i) -> void:
-	# found is a separate Array, so despawning inside the loop is safe
-	for ground_item in get_ground_items_at(tile):
-		var left_over: int = actor.inventory.add_item(ground_item.item_id, ground_item.count)
-		if left_over == 0:
-			despawn_entity(ground_item.entity_id)
-		elif left_over < ground_item.count:
-			_set_ground_item_count(ground_item, left_over)
+	item_manager.pick_up_items_at(actor, tile)
 
 
 # Returns how many of an item fit in one ground stack
 func _get_item_max_stack(item_id: String) -> int:
-	var item: ItemResource = GameData.get_item(item_id)
-	if item == null:
-		push_warning("[World] Unknown item %s, defaulting stack limit to 1" % item_id)
-		return 1
-	return item.max_stack
+	return item_manager.get_item_max_stack(item_id)
 
 
 # Host: puts items on a tile, merging into matching piles up to the stack limit (GRD-6, ITM-2)
 func drop_items_at(item_id: String, count: int, tile: Vector2i) -> void:
-	if count <= 0:
-		return
-
-	# Look up the stack limit for this item
-	var max_stack: int = _get_item_max_stack(item_id)
-	var remaining: int = count
-
-	# 1. Top up existing ground stacks of this item up to the stack limit
-	for ground_item in get_ground_items_at(tile):
-		if remaining <= 0:
-			break
-		if ground_item.item_id == item_id and ground_item.count < max_stack:
-			var added: int = mini(remaining, max_stack - ground_item.count)
-			_set_ground_item_count(ground_item, ground_item.count + added)
-			remaining -= added
-
-	# 2. Put any remaining items into new ground stack(s) capped at max_stack
-	while remaining > 0:
-		var spawn_count: int = mini(remaining, max_stack)
-		spawn_entity({
-			"kind": GroundItem.KIND,
-			"item": item_id,
-			"count": spawn_count,
-			"grid_x": tile.x,
-			"grid_y": tile.y,
-		})
-		remaining -= spawn_count
+	item_manager.drop_items_at(item_id, count, tile)
 
 
 # Host: changes a pile's count here and on every client
 func _set_ground_item_count(ground_item: GroundItem, new_count: int) -> void:
-	ground_item.set_count(new_count)
-	_send_to_map_peers(_client_set_ground_item_count, [ground_item.entity_id, new_count])
+	item_manager.set_ground_item_count(ground_item, new_count)
 
 
 # ==============================================================================
 # Settlement Attributes & Tracking
 # ==============================================================================
 
-# Returns the number of resident NPCs currently in this settlement (SAT-3, HOM-2, ROL-28)
+# Returns the number of resident NPCs currently in this settlement (SAT-3, HOM-2, ROL-27)
 func get_current_population() -> int:
 	var count: int = 0
 	# Count characters who are residents and not players or livestock
@@ -765,248 +804,149 @@ func load_data(data: Dictionary) -> void:
 # Network Sync
 # ==============================================================================
 
-# Host: calls a client RPC on every other computer whose player is on this map.
-# Takes the method itself rather than its name, so a typo is caught by the editor
+# Host: calls a client RPC on every other computer whose player is on this map
 func _send_to_map_peers(method: Callable, args: Array) -> void:
-	if not (is_inside_tree() and multiplayer):
-		return
-	for slot in players:
-		var peer_id: int = Network.get_peer_id(slot)
-		if peer_id != 0 and peer_id != multiplayer.get_unique_id():
-			method.bindv(args).rpc_id(peer_id)
+	network_sync.send_to_map_peers(method, args)
+
+
+# Host: calls a client RPC on every computer on this map except the excluded peer and the host
+func _send_to_map_peers_except(excluded_peer_id: int, method: Callable, args: Array) -> void:
+	network_sync.send_to_map_peers_except(excluded_peer_id, method, args)
 
 
 # Host: sends a character's new HP to the players on this map
-func _on_character_hp_changed(hp: int, _max_hp: int, character: Character) -> void:
-	_send_to_map_peers(_client_set_hp, [character.entity_id, hp])
+func _on_character_hp_changed(hp: int, max_hp: int, character: Character) -> void:
+	network_sync.on_character_hp_changed(hp, max_hp, character)
+
+
+# Host: sends a character's active tool to the players on this map
+func _on_character_active_tool_changed(tool_id: String, character: Character) -> void:
+	network_sync.on_character_active_tool_changed(tool_id, character)
+
+
+# Host: sends a character's carried furniture to the players on this map
+func _on_character_carried_furniture_changed(furniture_id: String, character: Character) -> void:
+	network_sync.on_character_carried_furniture_changed(furniture_id, character)
 
 
 # Host: sends a player's changed inventory to that player
 func _on_character_inventory_changed(character: Character) -> void:
-	if _applying_client_sync:
-		return
-	if not character.is_player:
-		return
-	# The host's own inventory is already up to date, and offline players can't receive it
-	var peer_id: int = Network.get_peer_id(character.slot)
-	if peer_id == 0 or peer_id == multiplayer.get_unique_id():
-		return
-	_client_receive_inventory.rpc_id(peer_id, character.entity_id, character.inventory.save())
+	network_sync.on_character_inventory_changed(character)
 
 
 # Host: sends a player's changed equipment to that player
 func _on_character_equipment_changed(character: Character) -> void:
-	if _applying_client_sync:
-		return
-	if not character.is_player:
-		return
-	# The host's own equipment is already up to date, and offline players can't receive it
-	var peer_id: int = Network.get_peer_id(character.slot)
-	if peer_id == 0 or peer_id == multiplayer.get_unique_id():
-		return
-	_client_receive_equipment.rpc_id(peer_id, character.entity_id, character.equipment.save())
+	network_sync.on_character_equipment_changed(character)
 
 
 # Client: creates an entity the host spawned
 @rpc("authority", "call_remote", "reliable")
 func _client_spawn_entity(data: Dictionary, entity_id: int) -> void:
-	# A map that has left the scene tree is being replaced, so the entity would land on a map nobody sees (BUG-6)
-	if not is_inside_tree():
-		push_error("[Sync] Spawn of %s #%d reached map %s after it was removed (players here: %s)" % [
-			SaveReader.read_string(data, "kind", "?", "Entity"), entity_id, map_id, players.keys()])
-		return
-	spawn_entity(data, entity_id)
+	network_sync.client_spawn_entity(data, entity_id)
 
 
 # Client: removes an entity the host despawned
 @rpc("authority", "call_remote", "reliable")
 func _client_despawn_entity(entity_id: int) -> void:
-	if not entities.has(entity_id):
-		_report_desync(entity_id, "despawn")
-		return
-	despawn_entity(entity_id)
+	network_sync.client_despawn_entity(entity_id)
 
 
 # Client: animates a character the host moved
 @rpc("authority", "call_remote", "reliable")
 func _client_move_character(entity_id: int, tile: Vector2i, duration: float = -1.0) -> void:
-	var character := _get_entity(entity_id) as Character
-	if character == null:
-		_report_desync(entity_id, "move")
-		return
-	character.move_to_tile(tile, duration)
+	network_sync.client_move_character(entity_id, tile, duration)
 
 
 # Client: shows a pile's new count after part of it was picked up
 @rpc("authority", "call_remote", "reliable")
 func _client_set_ground_item_count(entity_id: int, new_count: int) -> void:
-	var ground_item := _get_entity(entity_id) as GroundItem
-	if ground_item == null:
-		_report_desync(entity_id, "ground item count")
-		return
-	ground_item.set_count(new_count)
+	network_sync.client_set_ground_item_count(entity_id, new_count)
 
 
 # Client: sets a character's HP to the host's value
 @rpc("authority", "call_remote", "reliable")
 func _client_set_hp(entity_id: int, hp: int) -> void:
-	var character := _get_entity(entity_id) as Character
-	if character == null:
-		_report_desync(entity_id, "HP")
-		return
-	character.set_hp(hp)
+	network_sync.client_set_hp(entity_id, hp)
 
 
 # Client: replaces a character's inventory with the host's copy
 @rpc("authority", "call_remote", "reliable")
 func _client_receive_inventory(entity_id: int, inventory_data: Array) -> void:
-	var character := _get_entity(entity_id) as Character
-	if character == null:
-		_report_desync(entity_id, "inventory")
-		return
-
-	# Load host inventory data without echoing back to host
-	_suppress_host_sync = true
-	character.inventory.load_data(inventory_data)
-	_suppress_host_sync = false
+	network_sync.client_receive_inventory(entity_id, inventory_data)
 
 
 # Client: replaces a character's equipment with the host's copy
 @rpc("authority", "call_remote", "reliable")
 func _client_receive_equipment(entity_id: int, equipment_data: Dictionary) -> void:
-	var character := _get_entity(entity_id) as Character
-	if character == null:
-		_report_desync(entity_id, "equipment")
-		return
-
-	# Load host equipment data without echoing back to host
-	_suppress_host_sync = true
-	character.equipment.load_data(equipment_data)
-	_suppress_host_sync = false
+	network_sync.client_receive_equipment(entity_id, equipment_data)
 
 
 # Client: the host sent an update for an entity this computer doesn't have, so host and client disagree about the map
 func _report_desync(entity_id: int, update: String) -> void:
-	push_error("[Sync] %s update for entity #%d, which isn't on this client's %s" % [update, entity_id, map_id])
+	network_sync.report_desync(entity_id, update)
 
 
 # Client: sets a character's team to the host's value
 @rpc("authority", "call_remote", "reliable")
 func _client_set_team(entity_id: int, new_team: int) -> void:
-	var character := _get_entity(entity_id) as Character
-	if character == null:
-		_report_desync(entity_id, "team")
-		return
+	network_sync.client_set_team(entity_id, new_team)
 
-	# Check that the received team is a valid team value
-	if not Character.Team.values().has(new_team):
-		push_warning("[Sync] Client: unknown team %d received from host" % new_team)
-		return
 
-	character.set_team(new_team as Character.Team)
+# Client: sets a character's carried furniture to the host's value
+@rpc("authority", "call_remote", "reliable")
+func _client_set_carried_furniture(entity_id: int, item_id: String) -> void:
+	network_sync.client_set_carried_furniture(entity_id, item_id)
+
+
+# Client: sets a character's active tool to the host's value
+@rpc("authority", "call_remote", "reliable")
+func _client_set_active_tool(entity_id: int, tool_id: String) -> void:
+	network_sync.client_set_active_tool(entity_id, tool_id)
 
 
 # Client: receives a message logged by the host
 @rpc("authority", "call_remote", "reliable")
 func _client_log_message(text: String) -> void:
-	message_logged.emit(text)
+	network_sync.client_log_message(text)
 
 
 # Client: sends local player inventory and equipment to the host
 func send_player_inventory_to_host(character: Character) -> void:
-	# Only client peers send their inventory to the host
-	if not (is_inside_tree() and multiplayer and not multiplayer.is_server()):
-		return
-	if character == null or not character.is_player or character.slot != Network.local_slot:
-		return
-	_host_receive_inventory_and_equipment.rpc_id(1, character.entity_id, character.inventory.save(), character.equipment.save())
+	network_sync.send_player_inventory_to_host(character)
 
 
 # Client: triggered when local player inventory changes
 func _on_local_player_inventory_changed(character: Character) -> void:
-	# Skip syncing if currently applying incoming data from host
-	if _suppress_host_sync:
-		return
-	send_player_inventory_to_host(character)
+	network_sync.on_local_player_inventory_changed(character)
 
 
 # Client: triggered when local player equipment changes
 func _on_local_player_equipment_changed(character: Character) -> void:
-	# Skip syncing if currently applying incoming data from host
-	if _suppress_host_sync:
-		return
-	send_player_inventory_to_host(character)
+	network_sync.on_local_player_equipment_changed(character)
+
+
+# Client: triggered when local player active tool changes
+func _on_local_player_active_tool_changed(new_tool_id: String, character: Character) -> void:
+	network_sync.on_local_player_active_tool_changed(new_tool_id, character)
+
+
+# Client: triggered when local player carried furniture changes
+func _on_local_player_carried_furniture_changed(furniture_id: String, character: Character) -> void:
+	network_sync.on_local_player_carried_furniture_changed(furniture_id, character)
 
 
 # Returns true if the new inventory and equipment do not exceed the character's currently owned item counts
-func _validate_item_conservation(character: Character, new_inventory: Array, new_equipment: Dictionary) -> bool:
-	# Tally existing items in character's inventory
-	var current_counts: Dictionary = character.inventory.get_item_counts()
-
-	# Tally existing items in character's equipment
-	for eq_slot: String in character.equipment.get_slots():
-		var item_id: String = character.equipment.get_slot_item(eq_slot)
-		if not item_id.is_empty():
-			current_counts[item_id] = current_counts.get(item_id, 0) + 1
-
-	# Tally requested items in new inventory
-	var new_counts: Dictionary = {}
-	for slot_variant: Variant in new_inventory:
-		if not slot_variant is Dictionary:
-			return false
-		var slot_dict: Dictionary = slot_variant
-		var item_id: String = SaveReader.read_string(slot_dict, "item", "", "InventorySync")
-		var count: int = SaveReader.read_int(slot_dict, "count", 0, "InventorySync")
-		if not item_id.is_empty() and count > 0:
-			new_counts[item_id] = new_counts.get(item_id, 0) + count
-
-	# Tally requested items in new equipment
-	for slot_name: String in character.equipment.get_slots():
-		var item_id: String = SaveReader.read_string(new_equipment, slot_name, "", "EquipmentSync")
-		if not item_id.is_empty():
-			# Ensure the item can actually be equipped in this slot
-			if not character.equipment.can_equip(slot_name, item_id):
-				return false
-			new_counts[item_id] = new_counts.get(item_id, 0) + 1
-
-	# New counts cannot exceed existing counts for any item
-	for item_id: String in new_counts:
-		if new_counts[item_id] > current_counts.get(item_id, 0):
-			return false
-
-	return true
+func _validate_item_conservation(character: Character, new_inventory: Array, new_equipment: Dictionary, new_carried_furniture: String = "") -> bool:
+	return network_sync.validate_item_conservation(character, new_inventory, new_equipment, new_carried_furniture)
 
 
 # Host: receives updated inventory and equipment from a client player
 @rpc("any_peer", "call_remote", "reliable")
-func _host_receive_inventory_and_equipment(entity_id: int, inventory_data: Array, equipment_data: Dictionary) -> void:
-	# Only the host processes client inventory updates
-	if not (is_inside_tree() and multiplayer and multiplayer.is_server()):
-		return
-
-	# Identify the sending peer and verify player slot ownership
-	var peer_id: int = multiplayer.get_remote_sender_id()
-	var slot: int = Network.get_slot(peer_id)
-	var character := _get_entity(entity_id) as Character
-	if character == null or not character.is_player or character.slot != slot:
-		push_warning("[Sync] Host: rejected inventory sync for entity #%d from peer %d (slot %d)" % [entity_id, peer_id, slot])
-		return
-
-	# Validate format
-	if not (inventory_data is Array and equipment_data is Dictionary):
-		push_warning("[Sync] Host: invalid inventory sync data format from peer %d" % peer_id)
-		return
-
-	# Validate item conservation so items cannot be duplicated or invented
-	if not _validate_item_conservation(character, inventory_data, equipment_data):
-		push_warning("[Sync] Host: item conservation check failed for peer %d" % peer_id)
-		_client_receive_inventory.rpc_id(peer_id, character.entity_id, character.inventory.save())
-		_client_receive_equipment.rpc_id(peer_id, character.entity_id, character.equipment.save())
-		return
-
-	# Apply the client's inventory and equipment changes without re-broadcasting to sender
-	_applying_client_sync = true
-	character.inventory.load_data(inventory_data)
-	character.equipment.load_data(equipment_data)
-	_applying_client_sync = false
-
+func _host_receive_inventory_and_equipment(
+	entity_id: int,
+	inventory_data: Array,
+	equipment_data: Dictionary,
+	carried_furniture_id: String = "",
+	active_tool_id: String = ""
+) -> void:
+	network_sync.host_receive_inventory_and_equipment(entity_id, inventory_data, equipment_data, carried_furniture_id, active_tool_id)

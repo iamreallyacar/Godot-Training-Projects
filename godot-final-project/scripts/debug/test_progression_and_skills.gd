@@ -29,5 +29,5 @@ func _setup_scenario() -> void:
 	# Spawn a stationary punchbag dummy (high HP) directly east of player
 	spawn_npc(Vector2i(26, 25), Character.Team.NEUTRAL, "stand", 5000, "Punchbag Dummy")
 
-	# Spawn a weak hostile sparring goblin directly south of player to test shield exp
-	spawn_npc(Vector2i(25, 26), Character.Team.HOSTILE, "stand", 100, "Sparring Goblin")
+	# Spawn a weak hostile sparring goblin directly south of player to test shield exp (SKL-27)
+	spawn_npc(Vector2i(25, 26), Character.Team.HOSTILE, "wander", 100, "Sparring Goblin")

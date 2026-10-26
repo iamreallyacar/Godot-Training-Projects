@@ -48,7 +48,7 @@
 	2. Tools: Axe (`TLS-1`), Pickaxe (`TLS-2`), Shovel (`TLS-3`)
 	3. Armour: Helmet, Chestplate, Leggings, Boots (`EQP-2`)
 	4. Accessories: Necklace, Ring, Cape (`EQP-3`)
-	5. Materials & products: Stone / Ore, Milk (`ROL-21`), Egg (`ROL-21`), Land Deed (`CLM-2`)
+	5. Materials & products: Stone / Ore, Milk (`ROL-20`), Egg (`ROL-20`), Land Deed (`CLM-2`)
 12. World object & building part sprites:
 	1. Harvestable Rock / Ore deposit (for pickaxe mining)
 	2. Walls (blocks movement & vision, front 48x54, side 6x96, `BLP-1`, `BLP-8`, `BLP-9`)

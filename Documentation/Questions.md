@@ -17,7 +17,7 @@ These are the 10 open questions from the latest code review to be addressed next
      - Magic skills: `Casting`, `Mystical Arts` (e.g. `Mys` or `Res`)?
      - Production skills: `Crafting`, `Carpentry`, `Stonework`, `Blacksmithing`, `Cooking`?
      - Collection skills: `Foraging`, `Chopping`, `Mining`, `Digging`?
-2. **Starting Attribute Levels & Base Stats (`PRG-16`, `CHR-4`):**
+2. **Starting Attribute Levels & Base Stats (`PRG-12`, `CHR-4`):**
    - Do attributes start at Level 1 by default?
    - Do starting attribute levels modify starting base stats, or are base stats solely derived from Species + Class (`CHR-4`), with attribute levels adding +1 stat (+10 HP) only when progressing in-game?
 3. **Skill Level Benefits & Wielding Style Bonuses (`EQP-8`, `EQP-12`):**
@@ -67,7 +67,7 @@ These are the 10 open questions from the latest code review to be addressed next
 - **Survival Penalties (`STA-11`–`STA-13`):** What happens when hunger or sleep reaches zero: gradual HP loss, stat penalties, or fainting?
 - **Stamina Drain & Recovery (`STA-11`):** What specific actions consume stamina (walking, fighting, harvesting, crafting), and how does it recover?
 - **Food & Attribute Association (`PRG-3`, `ITM-1`):** How are food items tied to attributes (e.g. one specific attribute per food item)? What prevents infinite eating (hunger cap, digestion cooldown)?
-- **Trait Points Spending (`PRG-5`–`PRG-8`):** What can trait points buy: permanent passive perks, stat boosts, or skill masteries?
+- **Trait Points Spending (`TRT-3`–`TRT-6`):** What can trait points buy: permanent passive perks, stat boosts, or skill masteries?
 - **Magic & Technique System:** How do spells and mystical arts differ from physical attacks? Where are they learned, what are their SP costs, and who can cast them?
 - **Multiplayer Sleep Synchronization:** How does sleeping work in multiplayer when players are on different maps: does time fast-forward only when everyone sleeps, or can individuals sleep independently?
 - **Settlement Max Population (`SAT-3`):** What determines Max Population in a settlement (number of constructed beds, houses, or food capacity)?
@@ -86,8 +86,8 @@ These are the 10 open questions from the latest code review to be addressed next
 - **Feng Shui & Location SP (`BRK-2`–`BRK-4`):** Is Feng Shui a property of a tile, a room, or an entire settlement? How do players raise room Feng Shui?
 - **Cultivation Manuals Acquisition & Usage:** Where are cultivation manuals acquired (dungeon chests, shops, quest rewards), and can companions/residents also read manuals?
 - **Production Recipes & Quality:** How are crafting recipes unlocked (skill level, blueprints, experimentation), and how is item quality decided?
-- **Settlement Jobs Passive Output (`ROL-17`, `ROL-18`):** How much resource output does each resident job produce per day (Farming, Lumber, Mining, Fishing)?
-- **Exploration Teams Gathering & Risk (`ROL-9`–`ROL-16`):** How does the player direct exploration teams on the world map, what do they gather per biome, and do they face danger or combat?
+- **Settlement Jobs Passive Output (`ROL-16`, `ROL-17`):** How much resource output does each resident job produce per day (Farming, Lumber, Mining, Fishing)?
+- **Exploration Teams Gathering & Risk (`ROL-8`–`ROL-15`):** How does the player direct exploration teams on the world map, what do they gather per biome, and do they face danger or combat?
 - **Dungeon Progression & Reset (`DNG-1`, `DNG-2`):** How many floors do dungeons have, do they contain unique bosses/chests, and do they reset on the weekly cycle?
 - **Karma Effects (`KRM-1`):** What actions raise or lower Karma (e.g. stealing, attacking neutrals, completing quests), and what does Karma influence (shop prices, NPC reactions)?
 - **Settlement Factions & Territory (`SAT-1`, `CLM-4`):** Can players conquer other settlements, and can NPC factions ever attack player-owned settlements?
@@ -144,4 +144,4 @@ These are the 10 open questions from the latest code review to be addressed next
 - *How do challenge duels initiate and conclude?*
   - **Answered:** Settled in `Relationships.md` (`DUL-4`–`DUL-8`). Left-click Adventurer to talk and challenge, opponent is temporary hostile on duel map, and reverts to friendly without affinity changes.
 - *What happens to master NPCs during enslavement?*
-  - **Answered:** Settled in `Relationships.md` (`COM-5`–`COM-19`) and `NPC AI.md` (`RCT-4`–`RCT-6`). Master forces party slot until reaching Devoted (+4) Affinity makes them a resident; freedom can be bought for 1,000,000 Moni.
+  - **Answered:** Settled in `Relationships.md` (`COM-10`–`COM-16`) and `NPC AI.md` (`RCT-4`–`RCT-6`). Master forces party slot until reaching Devoted (+4) Affinity makes them a resident; freedom can be bought for 1,000,000 Moni.

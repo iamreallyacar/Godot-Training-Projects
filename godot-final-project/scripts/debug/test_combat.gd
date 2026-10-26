@@ -18,5 +18,12 @@ func _setup_scenario() -> void:
 	# Spawn a stationary neutral villager directly adjacent west of player
 	spawn_npc(Vector2i(24, 25), Character.Team.NEUTRAL, "stand", 100, "Neutral Villager")
 
-	# Spawn an aggressive orc warrior south of player to test player defeat and respawn
-	spawn_npc(Vector2i(25, 27), Character.Team.HOSTILE, "stand", 500, "Orc Berserker")
+	# Spawn an aggressive orc warrior south of player with lethal Atk to test player defeat and respawn (DTH-1, DTH-4)
+	spawn_npc(Vector2i(25, 27), Character.Team.HOSTILE, "wander", 500, "Orc Berserker", {
+		"progression": {
+			"character_level": 1,
+			"attributes": {
+				"atk": {"level": 150, "exp": 0.0, "starting_level": 1}
+			}
+		}
+	})

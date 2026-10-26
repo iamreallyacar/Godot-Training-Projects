@@ -1,6 +1,6 @@
 extends BaseTestMap
 
-# Test scenario for edge exits, world map navigation (25 turns/step), and biome map entry.
+# Test scenario for edge exits, world map navigation (5 turns/step), and biome map entry.
 
 
 # ==============================================================================

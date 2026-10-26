@@ -1,7 +1,7 @@
 extends RefCounted
 class_name Progression
 
-# Progression data model and experience pipeline (CHR-5, PRG-1 to PRG-16, SKL-1 to SKL-29).
+# Progression data model and experience pipeline (CHR-5, PRG-1 to PRG-12, SKL-1 to SKL-29).
 # Manages character level, skill levels, attribute levels, and experience gain calculations.
 
 # Emitted whenever a skill gains experience
@@ -17,24 +17,24 @@ signal character_gained_exp(exp_gained: float, current_exp: float)
 # Emitted whenever the character levels up
 signal character_leveled_up(new_level: int)
 
-# Default starting level for characters, skills, and attributes (PRG-6, PRG-16)
+# Default starting level for characters, skills, and attributes (TRT-4, PRG-12)
 const DEFAULT_LEVEL: int = 1
 # Default potential multiplier for leveling speed (PRG-4)
 const DEFAULT_POTENTIAL: float = 100.0
 # Experience required for a skill to level up (SKL-20, SKL-21)
 const SKILL_LEVEL_UP_EXP: float = 1000.0
-# Experience required for an attribute to level up (PRG-9, PRG-10)
+# Experience required for an attribute to level up (PRG-5, PRG-6)
 const ATTRIBUTE_LEVEL_UP_EXP: float = 1000.0
-# Base character level experience requirement (PRG-12)
+# Base character level experience requirement (PRG-8)
 const BASE_CHARACTER_EXP_REQUIRED: float = 500.0
-# Additional character level experience requirement per level (PRG-12)
+# Additional character level experience requirement per level (PRG-8)
 const CHARACTER_EXP_PER_LEVEL: float = 300.0
-# Percentage of raw skill experience granted to the associated attribute (PRG-11)
+# Percentage of raw skill experience granted to the associated attribute (PRG-7)
 const RAW_SKILL_EXP_TO_ATTRIBUTE_RATIO: float = 0.1
 
 # Current character level (PRG-1)
 var character_level: int = DEFAULT_LEVEL
-# Current character level experience tracked as float (SKL-29, PRG-12, PRG-13)
+# Current character level experience tracked as float (SKL-29, PRG-8, PRG-9)
 var character_exp: float = 0.0
 
 # Tracked skills: skill_name -> { "level": int, "exp": float, "starting_level": int }
@@ -51,7 +51,7 @@ static func calculate_skill_exp_gain(raw_exp: float, skill_level: int, potential
 	return raw_exp * (potential / divisor)
 
 
-# Calculates attribute experience gain from raw experience (PRG-14):
+# Calculates attribute experience gain from raw experience (PRG-10):
 # Gain = Raw Attribute Exp * (Potential / (100 + 25 * Attribute Level))
 static func calculate_attribute_exp_gain(raw_attr_exp: float, attribute_level: int, potential: float = DEFAULT_POTENTIAL) -> float:
 	# Denominator scales by 25 per attribute level
@@ -91,12 +91,12 @@ func get_character_exp() -> float:
 	return character_exp
 
 
-# Returns experience required to reach the next character level: 500 + 300 * Character Level (PRG-12)
+# Returns experience required to reach the next character level: 500 + 300 * Character Level (PRG-8)
 func get_character_exp_required() -> float:
 	return BASE_CHARACTER_EXP_REQUIRED + CHARACTER_EXP_PER_LEVEL * float(character_level)
 
 
-# Returns the current level of a skill, defaulting to starting level or 1 (PRG-16)
+# Returns the current level of a skill, defaulting to starting level or 1 (PRG-12)
 func get_skill_level(skill_name: String) -> int:
 	if not _skills.has(skill_name):
 		return DEFAULT_LEVEL
@@ -112,7 +112,7 @@ func get_skill_exp(skill_name: String) -> float:
 	return _read_dict_float(data, "exp", 0.0)
 
 
-# Returns the current level of an attribute, defaulting to starting level or 1 (PRG-16)
+# Returns the current level of an attribute, defaulting to starting level or 1 (PRG-12)
 func get_attribute_level(attribute_name: String) -> int:
 	if not _attributes.has(attribute_name):
 		return DEFAULT_LEVEL
@@ -136,7 +136,7 @@ func get_attribute_exp(attribute_name: String) -> float:
 	return _read_dict_float(data, "exp", 0.0)
 
 
-# Returns the base stat bonus granted by leveling up this attribute (PRG-15)
+# Returns the base stat bonus granted by leveling up this attribute (PRG-11)
 func get_attribute_bonus(attribute_name: String) -> int:
 	return maxi(0, get_attribute_level(attribute_name) - get_starting_attribute_level(attribute_name))
 
@@ -150,7 +150,7 @@ func get_attribute_bonuses() -> Array[String]:
 	return result
 
 
-# Configures starting skill and attribute levels from species and class resources (PRG-16)
+# Configures starting skill and attribute levels from species and class resources (PRG-12)
 func configure_starting_levels(skills_config: Dictionary, attributes_config: Dictionary) -> void:
 	# Configure starting skills
 	for skill_name: String in skills_config:
@@ -171,8 +171,8 @@ func configure_starting_levels(skills_config: Dictionary, attributes_config: Dic
 
 # Adds raw skill experience and executes the entire experience pipeline:
 # 1. Calculates and awards skill experience, leveling up if reaching 1000 exp (SKL-19, SKL-20, SKL-21)
-# 2. Grants 1:1 character level experience and levels up if reaching required threshold (PRG-1, PRG-2, PRG-12, PRG-13)
-# 3. Grants 10% raw attribute experience to the associated attribute and levels up if reaching 1000 exp (PRG-9, PRG-10, PRG-11, PRG-14, PRG-15)
+# 2. Grants 1:1 character level experience and levels up if reaching required threshold (PRG-1, PRG-2, PRG-8, PRG-9)
+# 3. Grants 10% raw attribute experience to the associated attribute and levels up if reaching 1000 exp (PRG-5, PRG-6, PRG-7, PRG-10, PRG-11)
 func add_raw_skill_exp(skill_name: String, raw_exp: float, skill_potential: float = DEFAULT_POTENTIAL, attribute_potential: float = DEFAULT_POTENTIAL) -> void:
 	if raw_exp <= 0.0:
 		return
@@ -209,7 +209,7 @@ func add_raw_skill_exp(skill_name: String, raw_exp: float, skill_potential: floa
 		character_leveled_up.emit(character_level)
 	character_gained_exp.emit(skill_gain, character_exp)
 
-	# Step 3: Grant 10% raw attribute experience to associated attribute (PRG-11)
+	# Step 3: Grant 10% raw attribute experience to associated attribute (PRG-7)
 	var associated_stat: String = Skills.get_associated_attribute(skill_name)
 	if not associated_stat.is_empty():
 		var raw_attr_exp: float = raw_exp * RAW_SKILL_EXP_TO_ATTRIBUTE_RATIO
@@ -219,7 +219,7 @@ func add_raw_skill_exp(skill_name: String, raw_exp: float, skill_potential: floa
 		var attr_data: Dictionary = _attributes[associated_stat]
 		var current_attr_exp: float = _read_dict_float(attr_data, "exp", 0.0) + attr_gain
 
-		# Process attribute level ups, carryover, and base stat increase (PRG-9, PRG-10, PRG-15)
+		# Process attribute level ups, carryover, and base stat increase (PRG-5, PRG-6, PRG-11)
 		var updated_attr_lvl: int = _read_dict_int(attr_data, "level", DEFAULT_LEVEL)
 		var attr_did_level_up: bool = false
 		while current_attr_exp >= ATTRIBUTE_LEVEL_UP_EXP:

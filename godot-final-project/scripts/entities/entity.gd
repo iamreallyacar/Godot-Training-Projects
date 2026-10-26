@@ -27,8 +27,9 @@ func get_container_name() -> String:
 
 # Places the entity exactly on a tile
 func snap_to_tile(new_pos: Vector2i) -> void:
+	# Update grid coordinate and snap world position
 	grid_pos = new_pos
-	position = tile_map.map_to_local(grid_pos)
+	position = tile_map.map_to_local(grid_pos) if tile_map else Vector2(grid_pos * 16)
 
 
 # Returns the entity's state as a Dictionary for save files and network messages

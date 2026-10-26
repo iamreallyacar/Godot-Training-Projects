@@ -2,6 +2,9 @@ extends GdUnitTestSuite
 
 # Actions sent over the network are rebuilt safely (TR-23)
 
+const WORLD_SCENE: PackedScene = preload("res://scenes/game/world.tscn")
+const GENERATED_MAP_SCENE: String = "res://scenes/maps/generated_map.tscn"
+
 
 # A move with a tile destination survives the trip
 func test_move_round_trip() -> void:
@@ -132,4 +135,64 @@ func test_dismantle_structure_round_trip_and_inheritance() -> void:
 	var dismantle: DismantleStructureAction = action as DismantleStructureAction
 	assert_int(dismantle.target_id).is_equal(42)
 	assert_str(dismantle.mode).is_equal(DismantleStructureAction.MODE_MINE)
+
+
+# A cancel carry action survives the trip and deserializes correctly
+func test_cancel_carry_round_trip() -> void:
+	# Cancel carry action round-trip
+	var original: CancelCarryAction = CancelCarryAction.new()
+	var action: Action = Actions.from_dict(original.to_dict())
+	assert_object(action).is_instanceof(CancelCarryAction)
+	assert_str(action.get_type()).is_equal(CancelCarryAction.TYPE)
+
+
+# Cancel carry action validates state, costs 1 turn, and returns furniture to inventory
+func test_cancel_carry_execution_and_step_cost() -> void:
+	var world: World = auto_free(World.new())
+	var character: Character = auto_free(TestHelpers.make_character(100, 1, 1))
+	character.hp = 100
+
+	var action: CancelCarryAction = CancelCarryAction.new()
+
+	# Without carried furniture, action is invalid
+	assert_bool(action.is_valid(world, character)).is_false()
+
+	# Actor carries a wall
+	character.carry_furniture("wall")
+	assert_bool(action.is_valid(world, character)).is_true()
+	assert_int(action.get_step_cost(world, character)).is_equal(1)
+
+	# Performing action clears carried furniture and restores item into inventory
+	assert_bool(action.perform(world, character)).is_true()
+	assert_bool(character.has_carried_furniture()).is_false()
+	assert_str(character.get_carried_furniture_id()).is_equal("")
+	assert_int(character.inventory.count_item("wall")).is_equal(1)
+
+
+# Cancel carry action drops excess on actor tile when inventory is completely full
+func test_cancel_carry_drops_excess_when_inventory_full() -> void:
+	var world: World = auto_free(WORLD_SCENE.instantiate())
+	world.setup("test_world", GENERATED_MAP_SCENE, "plains", Vector2i.ZERO, 0)
+	var character: Character = auto_free(TestHelpers.make_character(100, 1, 1))
+	character.hp = 100
+	character.grid_pos = Vector2i(5, 5)
+
+	# Fill all inventory slots
+	for i: int in character.inventory.get_capacity():
+		character.inventory.set_slot(i, "stone", 99)
+
+	# Actor carries a wall
+	character.carry_furniture("wall")
+
+	var action: CancelCarryAction = CancelCarryAction.new()
+	assert_bool(action.perform(world, character)).is_true()
+
+	# Carried furniture must be cleared
+	assert_bool(character.has_carried_furniture()).is_false()
+
+	# Excess item must be dropped on character's tile
+	var ground_items: Array[GroundItem] = world.get_ground_items_at(Vector2i(5, 5))
+	assert_int(ground_items.size()).is_equal(1)
+	assert_str(ground_items[0].item_id).is_equal("wall")
+	assert_int(ground_items[0].count).is_equal(1)
 

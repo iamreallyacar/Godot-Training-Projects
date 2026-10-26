@@ -1,9 +1,9 @@
 extends GdUnitTestSuite
 
-# Tests progression data model, experience calculations, level-ups, and combat triggers (CHR-5, PRG-1 to PRG-15, SKL-1 to SKL-29)
+# Tests progression data model, experience calculations, level-ups, and combat triggers (CHR-5, PRG-1 to PRG-11, SKL-1 to SKL-29)
 
 
-# New character progression starts at level 1 with 0 exp and default thresholds (PRG-4, PRG-12)
+# New character progression starts at level 1 with 0 exp and default thresholds (PRG-4, PRG-8)
 func test_default_progression_values() -> void:
 	# Create a character and inspect its default progression state
 	var character: Character = auto_free(Character.new())
@@ -56,7 +56,7 @@ func test_skill_exp_grants_character_level_exp_1_to_1() -> void:
 	assert_float(progression.get_character_exp()).is_equal_approx(8.0, 0.001)
 
 
-# Character levels up upon reaching required exp and carries over excess (PRG-1, PRG-12, PRG-13)
+# Character levels up upon reaching required exp and carries over excess (PRG-1, PRG-8, PRG-9)
 func test_character_level_up_and_carryover() -> void:
 	# Level 1 requires 500 + 300 * 1 = 800 exp
 	var character: Character = auto_free(Character.new())
@@ -72,7 +72,7 @@ func test_character_level_up_and_carryover() -> void:
 	assert_float(progression.get_character_exp_required()).is_equal(1100.0)
 
 
-# Raw skill exp grants 10% raw attribute exp to its associated attribute (PRG-11, PRG-14, SKL-2, SKL-22, SKL-23)
+# Raw skill exp grants 10% raw attribute exp to its associated attribute (PRG-7, PRG-10, SKL-2, SKL-22, SKL-23)
 func test_raw_skill_exp_grants_attribute_exp() -> void:
 	# Sword is associated with Atk
 	var character: Character = auto_free(Character.new())
@@ -84,7 +84,7 @@ func test_raw_skill_exp_grants_attribute_exp() -> void:
 	assert_float(progression.get_attribute_exp(Stats.ATK)).is_equal_approx(0.8, 0.001)
 
 
-# Attributes require 1,000 exp to level up and increase the character's base stat by 1 (PRG-9, PRG-10, PRG-15)
+# Attributes require 1,000 exp to level up and increase the character's base stat by 1 (PRG-5, PRG-6, PRG-11)
 func test_attribute_level_up_and_stat_bonus() -> void:
 	# Setup character with species to observe stat change
 	var character: Character = auto_free(Character.new())

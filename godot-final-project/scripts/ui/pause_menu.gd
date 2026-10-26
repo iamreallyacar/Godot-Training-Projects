@@ -125,7 +125,7 @@ func _close_save_load_menu() -> void:
 # Signal Callbacks
 # ==============================================================================
 
-# Opens the pause menu when the on-screen HUD button is clicked (GSC-8, WMS-3)
+# Opens the pause menu when the on-screen HUD button is clicked (GSC-10, WMS-3)
 func _on_pause_button_pressed() -> void:
 	# Open the pause menu modal
 	open()

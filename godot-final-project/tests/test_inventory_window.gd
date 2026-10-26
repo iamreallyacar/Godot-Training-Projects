@@ -1,6 +1,6 @@
 extends GdUnitTestSuite
 
-# Equipment slot display in the inventory window based on species (GSC-5)
+# Equipment slot display in the inventory window based on species (GSC-4)
 
 const INVENTORY_WINDOW_SCENE: PackedScene = preload("res://scenes/ui/inventory_window.tscn")
 
@@ -95,7 +95,7 @@ func test_set_character_integration() -> void:
 	assert_bool(head_button.tooltip_text.contains("Helmet")).is_true()
 
 
-# Tooltips display detailed information including name, type, and stats (GSC-6)
+# Tooltips display detailed information including name, type, and stats (GSC-5)
 func test_detailed_item_tooltips_in_inventory_and_equipment() -> void:
 	var inventory: Inventory = Inventory.new(5)
 	inventory.add_item("wood", 10)
@@ -114,7 +114,7 @@ func test_detailed_item_tooltips_in_inventory_and_equipment() -> void:
 	assert_bool(slot_1.tooltip_text.contains("+5 Atk")).is_true()
 
 
-# Clicking an item attaches its stack to the cursor and clears the slot (GSC-20)
+# Clicking an item attaches its stack to the cursor and clears the slot (GSC-23)
 func test_cursor_picks_up_item_from_inventory() -> void:
 	var inventory: Inventory = Inventory.new(5)
 	inventory.add_item("wood", 5)
@@ -129,7 +129,7 @@ func test_cursor_picks_up_item_from_inventory() -> void:
 	assert_int(inventory.get_slot_count(0)).is_equal(0)
 
 
-# Clicking an empty slot while holding an item places the stack into that slot (GSC-21)
+# Clicking an empty slot while holding an item places the stack into that slot (GSC-24)
 func test_cursor_places_item_in_empty_slot() -> void:
 	var inventory: Inventory = Inventory.new(5)
 	inventory.add_item("wood", 3)
@@ -144,7 +144,7 @@ func test_cursor_places_item_in_empty_slot() -> void:
 	assert_int(inventory.get_slot_count(1)).is_equal(3)
 
 
-# Clicking an occupied slot with a different item swaps the stacks (GSC-21)
+# Clicking an occupied slot with a different item swaps the stacks (GSC-24)
 func test_cursor_swaps_different_items() -> void:
 	var inventory: Inventory = Inventory.new(5)
 	inventory.add_item("wood", 4)
@@ -163,7 +163,7 @@ func test_cursor_swaps_different_items() -> void:
 	assert_int(inventory.get_slot_count(1)).is_equal(4)
 
 
-# Clicking an occupied slot with matching items merges them up to max stack (GSC-21)
+# Clicking an occupied slot with matching items merges them up to max stack (GSC-24)
 func test_cursor_merges_same_item_stacks() -> void:
 	var inventory: Inventory = Inventory.new(5)
 	inventory.add_item("wood", 5)
@@ -177,7 +177,7 @@ func test_cursor_merges_same_item_stacks() -> void:
 	assert_int(inventory.get_slot_count(1)).is_equal(15)
 
 
-# Merging matching items over max stack fills slot and leaves remainder on cursor (GSC-21)
+# Merging matching items over max stack fills slot and leaves remainder on cursor (GSC-24)
 func test_cursor_merges_overflow_keeps_remainder() -> void:
 	var inventory: Inventory = Inventory.new(5)
 	inventory.add_item("wood", 600)
@@ -192,7 +192,7 @@ func test_cursor_merges_overflow_keeps_remainder() -> void:
 	assert_int(_window.get_held_count()).is_equal(201)
 
 
-# Equipping a valid item into empty equipment slot and unequipping onto cursor (GSC-22)
+# Equipping a valid item into empty equipment slot and unequipping onto cursor (GSC-25)
 func test_cursor_equips_and_unequips() -> void:
 	var species: SpeciesResource = SpeciesResource.new()
 	species.equipment_slots = [Equipment.SLOT_MAIN_HAND, Equipment.SLOT_OFF_HAND]
@@ -216,7 +216,7 @@ func test_cursor_equips_and_unequips() -> void:
 	assert_bool(equipment.is_slot_empty(Equipment.SLOT_MAIN_HAND)).is_true()
 
 
-# Attempting to equip an invalid item keeps the item on cursor and leaves slot empty (GSC-22)
+# Attempting to equip an invalid item keeps the item on cursor and leaves slot empty (GSC-25)
 func test_cursor_rejects_invalid_equipment() -> void:
 	var species: SpeciesResource = SpeciesResource.new()
 	species.equipment_slots = [Equipment.SLOT_MAIN_HAND]
@@ -235,7 +235,7 @@ func test_cursor_rejects_invalid_equipment() -> void:
 	assert_bool(equipment.is_slot_empty(Equipment.SLOT_MAIN_HAND)).is_true()
 
 
-# Closing the inventory window returns held items to inventory (GSC-23)
+# Closing the inventory window returns held items to inventory (GSC-26)
 func test_closing_window_returns_held_item() -> void:
 	var inventory: Inventory = Inventory.new(5)
 	inventory.add_item("wood", 5)
@@ -253,7 +253,7 @@ func test_closing_window_returns_held_item() -> void:
 	assert_int(inventory.count_item("wood")).is_equal(5)
 
 
-# Drop 1 and Drop All buttons drop from the cursor stack (GSC-24)
+# Drop 1 and Drop All buttons drop from the cursor stack (GSC-27)
 func test_drop_buttons_with_cursor_item() -> void:
 	var inventory: Inventory = Inventory.new(5)
 	inventory.add_item("wood", 3)
@@ -288,7 +288,7 @@ func test_drop_buttons_with_cursor_item() -> void:
 	assert_bool(_window.drop_one_button.disabled).is_true()
 
 
-# Clicking outside the inventory window drops the held stack (GSC-24)
+# Clicking outside the inventory window drops the held stack (GSC-27)
 func test_click_outside_drops_held_item() -> void:
 	var inventory: Inventory = Inventory.new(5)
 	inventory.add_item("wood", 4)

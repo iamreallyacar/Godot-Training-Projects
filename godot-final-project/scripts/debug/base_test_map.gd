@@ -1,12 +1,10 @@
-extends Node2D
+extends BaseGameScene
 class_name BaseTestMap
 
 # Base test harness providing an isolated, playable scenario environment.
 # Sets up all required game systems (ActionSystem, TurnManager, Player, HUD)
 # so test maps can run standalone via F6 or through the Test Maps menu.
 
-# Scene used to give the player character their keyboard and mouse controls
-const PLAYER_CONTROLLER_SCENE: PackedScene = preload("res://scenes/characters/controllers/player_controller.tscn")
 # Title screen scene path to return to when exiting
 const TITLE_SCREEN_PATH: String = "res://scenes/ui/title_screen.tscn"
 
@@ -30,19 +28,10 @@ const TITLE_SCREEN_PATH: String = "res://scenes/ui/title_screen.tscn"
 # Initial player reputation
 @export var player_starting_reputation: int = 0
 
-@onready var maps: Maps = $Maps
-@onready var turn_manager: TurnManager = $TurnManager
-@onready var action_system: ActionSystem = $ActionSystem
-@onready var world_clock: WorldClock = $WorldClock
-@onready var inventory_window: InventoryWindow = $InventoryWindow
-@onready var health_bar: HealthBar = $HealthBar
-@onready var info_hub: InfoHub = $InfoHub
-@onready var message_log: MessageLog = $MessageLog
-@onready var tool_belt: ToolBelt = get_node_or_null("ToolBelt")
-
 @onready var test_title_label: Label = %TestTitleLabel
 @onready var restart_button: Button = %RestartButton
 @onready var exit_button: Button = %ExitButton
+@onready var pause_menu: PauseMenu = get_node_or_null("PauseMenu")
 
 # Reference to the local player character
 var _local_player: Character
@@ -58,20 +47,14 @@ func _ready() -> void:
 	Network.local_slot = Network.HOST_SLOT
 	Network.register_player(multiplayer.get_unique_id(), Network.HOST_SLOT)
 
-	# Wire maps and info hub dependencies
-	maps.world_clock = world_clock
-	info_hub.maps = maps
+	# Wire common subsystems and signals
+	_setup_subsystems()
 
-	# Wire turn manager and clock progression
-	turn_manager.tick_advanced.connect(world_clock.advance_tick)
-	action_system.world_changed.connect(world_clock.send_to_clients)
-	world_clock.week_passed.connect(maps.reset_generated_maps)
-
-	# Connect character spawning across maps
-	maps.character_spawned.connect(_on_world_character_spawned)
-
-	# Wire inventory drop requests to action system
-	inventory_window.drop_requested.connect(action_system._on_inventory_window_drop_requested)
+	# Configure pause menu for test map if present
+	if pause_menu:
+		pause_menu.set_host_mode(false)
+		pause_menu.return_to_title_requested.connect(_exit_to_title)
+		pause_menu.quit_requested.connect(func() -> void: get_tree().quit())
 
 	# Build the testing world and spawn the player
 	_setup_world()
@@ -84,15 +67,15 @@ func _ready() -> void:
 	_setup_scenario()
 
 
-# Catches hotkeys for rapid testing workflows (Esc to exit, Ctrl+R to restart)
+# Catches hotkeys for rapid testing workflows (Ctrl+R to restart)
 func _unhandled_input(event: InputEvent) -> void:
 	# Handle key press events
 	var key_event: InputEventKey = event as InputEventKey
 	if key_event and key_event.pressed and not key_event.echo:
-		if key_event.keycode == KEY_ESCAPE:
-			_exit_to_title()
-		elif key_event.keycode == KEY_R and key_event.ctrl_pressed:
+		if key_event.keycode == KEY_R and key_event.ctrl_pressed:
 			_restart_scenario()
+		elif key_event.keycode == KEY_ESCAPE and not pause_menu:
+			_exit_to_title()
 
 
 # ==============================================================================
@@ -146,53 +129,6 @@ func _update_overlay() -> void:
 func _setup_scenario() -> void:
 	# Subclasses should override this function to configure test conditions
 	pass
-
-
-# ==============================================================================
-# Character & Controls Handling
-# ==============================================================================
-
-# Adds controls to the player or AI behaviour to spawned NPCs
-func _on_world_character_spawned(character: Character) -> void:
-	# Provide player controls for local player, or NPC behaviour for others
-	if character.is_player and character.slot == Network.local_slot:
-		_add_local_player_controls(character)
-	elif not character.is_player and multiplayer.is_server():
-		var npc_controller: CharacterController = NPCBehaviours.create(character.behaviour)
-		npc_controller.world = maps.world_of(character)
-		character.set_controller(npc_controller)
-
-
-# Gives the player character input controls, camera, and connects the UI
-func _add_local_player_controls(character: Character) -> void:
-	# Instantiate player controller and assign world context
-	var controller: PlayerController = PLAYER_CONTROLLER_SCENE.instantiate()
-	var world: World = maps.world_of(character)
-	controller.tile_map = world.tile_map
-	controller.world = world
-
-	# Forward actions to action system
-	controller.action_requested.connect(action_system.request_local_action, CONNECT_DEFERRED)
-	character.set_controller(controller)
-
-	# Connect HUD panels to the player
-	inventory_window.set_character(character)
-	if tool_belt:
-		tool_belt.inventory_window = inventory_window
-		tool_belt.set_character(character)
-	health_bar.set_character(character)
-	info_hub.set_world(world, maps)
-	info_hub.player = character
-	info_hub.debug_source = action_system.get_debug_text
-	message_log.set_world(world)
-
-	# Attach camera to follow the player if one is not already present
-	var camera: Camera2D = character.get_node_or_null("Camera2D") as Camera2D
-	if not camera:
-		camera = Camera2D.new()
-		camera.name = "Camera2D"
-		character.add_child(camera)
-	camera.make_current()
 
 
 # ==============================================================================
@@ -268,8 +204,14 @@ func _restart_scenario() -> void:
 	get_tree().reload_current_scene()
 
 
-# Exits back to the title screen
+# Exits back to the title screen, resetting network and session state cleanly
 func _exit_to_title() -> void:
+	# Clean up network registration
+	Network.leave_game()
+
+	# Clear pending save data
+	SaveManager.pending_save_data = {}
+
 	# Change scene to title screen
 	get_tree().change_scene_to_file(TITLE_SCREEN_PATH)
 

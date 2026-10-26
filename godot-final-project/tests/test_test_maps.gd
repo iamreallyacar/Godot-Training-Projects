@@ -152,3 +152,36 @@ func test_stand_controller_waits() -> void:
 	# Clean up controller
 	controller.free()
 
+
+# Verifies that BaseTestMap and GameScene both extend BaseGameScene
+func test_base_game_scene_inheritance() -> void:
+	# Instantiate test playground scenario
+	_playground = TEST_PLAYGROUND_SCENE.instantiate() as BaseTestMap
+	assert_object(_playground).is_instanceof(BaseGameScene)
+	assert_object(_playground).is_instanceof(BaseTestMap)
+
+
+# Verifies that BaseTestMap includes a PauseMenu configured for test mode (BUG-8)
+func test_test_map_pause_menu_configuration_and_resume() -> void:
+	# Instantiate test playground scenario
+	_playground = TEST_PLAYGROUND_SCENE.instantiate() as BaseTestMap
+	add_child(_playground)
+
+	# Verify pause menu exists on test scenario
+	var pause_menu: PauseMenu = _playground.pause_menu
+	assert_object(pause_menu).is_not_null()
+
+	# In test scenario, save and load buttons must be hidden
+	assert_bool(pause_menu.save_button.visible).is_false()
+	assert_bool(pause_menu.load_button.visible).is_false()
+
+	# Open the pause menu modal
+	pause_menu.open()
+	assert_bool(pause_menu.is_open()).is_true()
+
+	# Trigger Resume: modal closes and player remains in the test scenario (BUG-8)
+	pause_menu._on_resume_pressed()
+	assert_bool(pause_menu.is_open()).is_false()
+	assert_object(_playground.get_player()).is_not_null()
+
+

@@ -16,6 +16,7 @@ How the code is organised, for adding features to `godot-final-project`. The tur
 - **Save field**: write it in the object's `save()` and read it in `load_data()` with `SaveReader`, which falls back to a default for older saves. Renaming or removing a field means bumping `SaveManager.SAVE_VERSION` and adding one upgrade step to `SaveUpgrades`
 - **Setting**: `Settings` (read and written by hand per key, until there is a second setting)
 - **Math and balance values**: tuning parameters, equation multipliers, and threshold constants must be declared as named `const` variables at the top of the script rather than inline magic numbers, allowing balance adjustments to be made quickly in one place
+- **Requirements & Catalogs**: when adding or adjusting a Stat, Skill, Equipment type, Tool, Station, or Role, update both the code constants/resources and the corresponding Entity Catalog Table in `Documentation/Requirements/`
 
 ## Reporting Problems
 
@@ -28,7 +29,7 @@ How the code is organised, for adding features to `godot-final-project`. The tur
 ## Host and Client
 
 - Only the host runs turns and changes the world. Clients send their actions to the host (`ActionSystem._host_receive_action`) and keep no turn order, queued actions or turn log
-- When a player enters a map, the host sends them a full copy of it (`Maps._client_enter_map`). After that, shared changes are broadcast to the players on that map (`World._send_to_map_peers`): spawn, despawn, move, HP, ground item count, team alignment, and message logs. Private player state (inventory, equipment) is sent directly to the owner via targeted RPCs (`World._client_receive_inventory`, `World._client_receive_equipment`). The clock is sent after every step (`WorldClock.send_to_clients`)
+- When a player enters a map, the host sends them a full copy of it (`Maps._client_enter_map`). When moving between maps, the host transfers the existing character instance directly across World nodes (`Maps.move_player`) preserving object identity, controllers, and UI bindings. After that, shared changes are broadcast to the players on that map (`World._send_to_map_peers`): spawn, despawn, move, HP, ground item count, team alignment, and message logs. Private player state (inventory, equipment) is sent directly to the owner via targeted RPCs (`World._client_receive_inventory`, `World._client_receive_equipment`). The clock is sent after every step (`WorldClock.send_to_clients`)
 - Messages from clients are checked for type before use; anything wrong is refused with a warning
 - A client frees its old map at once when it enters a new one. Godot keeps sending a node's messages to the old object until it is freed, so a map that is only queued for freeing would keep receiving the host's updates
 - Energy on clients is only as fresh as the last map copy, which is fine while energy isn't shown to players

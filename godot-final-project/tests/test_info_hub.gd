@@ -1,6 +1,6 @@
 extends GdUnitTestSuite
 
-# Tests for Info Hub character prioritization (GSC-17), stacking count (GSC-18), and team colors (TEM-7)
+# Tests for Info Hub character prioritization (GSC-16), stacking count (GSC-17), and team colors (TEM-7)
 
 const INFO_HUB_SCENE: PackedScene = preload("res://scenes/ui/info_hub.tscn")
 const WORLD_SCENE: PackedScene = preload("res://scenes/game/world.tscn")
@@ -58,7 +58,7 @@ func test_single_character_display() -> void:
 	assert_that(_hub.name_label.get_theme_color("font_color")).is_equal(InfoHub.COLOR_ALLY)
 
 
-# Priority order selects Hostile over Neutral on the same tile (GSC-17)
+# Priority order selects Hostile over Neutral on the same tile (GSC-16)
 func test_priority_hostile_over_neutral() -> void:
 	var _neutral: Character = _add_char("Merchant", Character.Team.NEUTRAL, Vector2i(2, 2))
 	var _enemy: Character = _add_char("Goblin", Character.Team.HOSTILE, Vector2i(2, 2))
@@ -71,7 +71,7 @@ func test_priority_hostile_over_neutral() -> void:
 	assert_that(_hub.name_label.get_theme_color("font_color")).is_equal(InfoHub.COLOR_ENEMY)
 
 
-# Priority order selects Neutral over Friendly on the same tile (GSC-17)
+# Priority order selects Neutral over Friendly on the same tile (GSC-16)
 func test_priority_neutral_over_friendly() -> void:
 	var _friendly: Character = _add_char("Ally", Character.Team.FRIENDLY, Vector2i(3, 3))
 	var _neutral: Character = _add_char("Villager", Character.Team.NEUTRAL, Vector2i(3, 3))
@@ -84,7 +84,7 @@ func test_priority_neutral_over_friendly() -> void:
 	assert_that(_hub.name_label.get_theme_color("font_color")).is_equal(InfoHub.COLOR_NEUTRAL)
 
 
-# Priority order selects Friendly over Player on the same tile (GSC-17)
+# Priority order selects Friendly over Player on the same tile (GSC-16)
 func test_priority_friendly_over_player() -> void:
 	var _player: Character = _add_char("Hero", Character.Team.PLAYER, Vector2i(4, 4), 1)
 	var _companion: Character = _add_char("Companion", Character.Team.FRIENDLY, Vector2i(4, 4))
@@ -97,7 +97,7 @@ func test_priority_friendly_over_player() -> void:
 	assert_that(_hub.name_label.get_theme_color("font_color")).is_equal(InfoHub.COLOR_ALLY)
 
 
-# Count of additional characters correctly formats for multiple characters (GSC-18)
+# Count of additional characters correctly formats for multiple characters (GSC-17)
 func test_stacking_count_multiple_characters() -> void:
 	var _c1: Character = _add_char("Neutral A", Character.Team.NEUTRAL, Vector2i(5, 5))
 	var _c2: Character = _add_char("Neutral B", Character.Team.NEUTRAL, Vector2i(5, 5))

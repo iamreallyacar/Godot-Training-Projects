@@ -7,6 +7,20 @@
 | AFF-3 | NPCs have 9 Affinity tiers: 4 tiers below Neutral, Neutral, and 4 tiers above Neutral                                     | Medium   |
 | AFF-4 | The 9 Affinity tiers are: Nemesis (-4), Hated (-3), Disliked (-2), Distrustful (-1), Neutral (0), Friendly (+1), Trusted (+2), Loved (+3), Devoted (+4) | Medium |
 
+### Affinity Tiers Catalog
+
+| Tier Level | Numerical Range | Tier Name | Key Unlocked Interactions & Effects | Status |
+| :--- | :--- | :--- | :--- | :--- |
+| **Tier -4** | -500 or below | Nemesis | Hostile on sight; hunts the player relentlessly | Medium |
+| **Tier -3** | -499 to -250 | Hated | Attacks on sight when encountered | Medium |
+| **Tier -2** | -249 to -100 | Disliked | Refuses dialogue; severe trade price penalties | Medium |
+| **Tier -1** | -99 to -1 | Distrustful | Reluctant dialogue; minor trade price penalty | Medium |
+| **Tier 0** | 0 to 99 | Neutral | Standard dialogue and basic commerce | Medium |
+| **Tier +1** | 100 to 249 | Friendly | Can recruit to party (`RCT-2`); master tribute takes 375 Moni (`COM-12`) | Medium |
+| **Tier +2** | 250 to 499 | Trusted | Can swap pet equipment (`COM-2`); master tribute takes 250 Moni (`COM-12`) | Low |
+| **Tier +3** | 500 to 749 | Loved | Intimate dialogue; master tribute takes 125 Moni (`COM-12`) | Low |
+| **Tier +4** | 750 or above | Devoted | Master becomes resident (`RCT-6`); master tribute takes 0 Moni (`COM-12`) | Low |
+
 # Karma
 
 | ID    | Requirements                        | Priority |
@@ -69,22 +83,24 @@ Memory of defeat applies strictly to player characters.
 
 Pets, slaves and master NPCs belong to the Friendly team (see `TEM-9`) and resident pets, slaves, and masters count towards home settlement population (see `HOM-2`).
 
-| ID     | Requirements                                                                                                                          | Priority |
-| ------ | ------------------------------------------------------------------------------------------------------------------------------------- | -------- |
-| COM-1  | Slaves and pets can be recruited as party members                                                                                     | Low      |
-| COM-2  | Changing a pet's equipment requires reaching the Trusted (+2) Affinity tier or higher (see `AFF-4`)                                   | Low      |
-| COM-7  | Players can buy pets from pet merchants in NPC towns (see [[Requirements/Settlement#NPC Roles|NST-6]])                                | Low      |
-| COM-8  | Pets and slaves are NPCs with a species, a class, and equipment slots                                                                 | Low      |
-| COM-9  | Pets and slaves count towards the party companion limit when in the party (see `ROL-1`)                                              | Low      |
-| COM-10 | Removing a pet or slave from a settlement removes their affiliation with the player                                                   | Low      |
-| COM-12 | Slaves and pets do not leave a settlement automatically                                                                               | Low      |
+## Pets
+
+| ID    | Requirements                                                                                           | Priority |
+| ----- | ------------------------------------------------------------------------------------------------------ | -------- |
+| COM-1 | Slaves and pets can be recruited as party members                                                      | Low      |
+| COM-2 | Changing a pet's equipment requires reaching the Trusted (+2) Affinity tier or higher (see `AFF-4`)   | Low      |
+| COM-3 | Players can buy pets from pet merchants in NPC towns (see [[Requirements/Settlement#NPC Roles|NST-6]])| Low      |
+| COM-4 | Pets and slaves are NPCs with a species, a class, and equipment slots                                  | Low      |
+| COM-5 | Pets and slaves count towards the party companion limit when in the party (see `ROL-1`)               | Low      |
+| COM-6 | Removing a pet or slave from a settlement removes their affiliation with the player                    | Low      |
+| COM-7 | Slaves and pets do not leave a settlement automatically                                                | Low      |
 
 ## NPC Slave, Player Master
 
-| ID    | Requirements                                                              | Priority |
-| ----- | ------------------------------------------------------------------------- | -------- |
-| COM-3 | Players can buy slaves from slave merchants in NPC towns (see `RCT-1`)    | Low      |
-| COM-4 | The player can freely manage an owned slave's inventory and equipment     | Low      |
+| ID    | Requirements                                                           | Priority |
+| ----- | ---------------------------------------------------------------------- | -------- |
+| COM-8 | Players can buy slaves from slave merchants in NPC towns (see `RCT-1`) | Low      |
+| COM-9 | The player can freely manage an owned slave's inventory and equipment  | Low      |
 
 ## Player Slave, NPC Master
 
@@ -92,15 +108,15 @@ Master party and resident progression is in `RCT-4` through `RCT-6`.
 
 | ID     | Requirements                                                                                                                                                | Priority |
 | ------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------- | -------- |
-| COM-5  | An NPC master automatically confiscates unequipped items from player inventory in exchange for Affinity gains based on item value (see `INV-10`, `ITM-5`) | Low      |
-| COM-13 | An NPC master automatically equips better equipment found in the player's inventory, which the player cannot unequip                                        | Low      |
-| COM-14 | Confiscated equipment is chosen by superior stats, and replaced old gear is returned to the player's inventory                                              | Low      |
-| COM-15 | An NPC master confiscates unequipped food from the player's inventory when hungry based on food stats                                                       | Low      |
-| COM-16 | Daily Moni confiscation at midday scales down by Affinity tier: Neutral (0) or below takes 500, Friendly (+1) takes 375, Trusted (+2) takes 250, Loved (+3) takes 125, Devoted (+4) takes 0 | Low |
-| COM-18 | An NPC master uses Selfish AI in combat, fighting only when directly approached or targeting low-health enemies to take kill blows                         | Low      |
-| COM-19 | If an NPC master is knocked out in combat, the NPC master loses 50 points of Affinity towards the player                                                     | Low      |
-| COM-6  | After the master becomes a resident, the player can pay a standard 1,000,000 Moni compensation sum to remove the master and end enslavement (`CUR-1`)        | Low      |
-| COM-17 | An unaffiliated former master returns to their home NPC town                                                                                                | Low      |
+| COM-10 | An NPC master automatically confiscates unequipped items from player inventory in exchange for Affinity gains based on item value (see `INV-10`, `ITM-5`) | Low      |
+| COM-11 | An NPC master automatically equips better equipment found in the player's inventory, which the player cannot unequip                                        | Low      |
+| COM-12 | Confiscated equipment is chosen by superior stats, and replaced old gear is returned to the player's inventory                                              | Low      |
+| COM-13 | An NPC master confiscates unequipped food from the player's inventory when hungry based on food stats                                                       | Low      |
+| COM-14 | Daily Moni confiscation at midday scales down by Affinity tier: Neutral (0) or below takes 500, Friendly (+1) takes 375, Trusted (+2) takes 250, Loved (+3) takes 125, Devoted (+4) takes 0 | Low |
+| COM-15 | An NPC master uses Selfish AI in combat, fighting only when directly approached or targeting low-health enemies to take kill blows                         | Low      |
+| COM-16 | If an NPC master is knocked out in combat, the NPC master loses 50 points of Affinity towards the player                                                     | Low      |
+| COM-17 | After the master becomes a resident, the player can pay a standard 1,000,000 Moni compensation sum to remove the master and end enslavement (`CUR-1`)        | Low      |
+| COM-18 | An unaffiliated former master returns to their home NPC town                                                                                                | Low      |
 
 # Offspring
 
