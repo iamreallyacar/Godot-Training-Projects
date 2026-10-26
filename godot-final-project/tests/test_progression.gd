@@ -74,14 +74,15 @@ func test_character_level_up_and_carryover() -> void:
 
 # Raw skill exp grants 10% raw attribute exp to its associated attribute (PRG-7, PRG-10, SKL-2, SKL-22, SKL-23)
 func test_raw_skill_exp_grants_attribute_exp() -> void:
-	# Sword is associated with Atk
+	# Sword has associated attributes: Atk (70%) and Def (30%)
 	var character: Character = auto_free(Character.new())
 	var progression: Progression = character.progression
 
-	# 10 raw skill exp grants 1.0 raw attribute exp to Atk
-	# At level 1 with 100 potential, 1.0 * (100 / 125) = 0.8 attribute exp
+	# 10 raw skill exp grants 1.0 raw attribute exp split as 0.7 to Atk and 0.3 to Def
+	# At level 1 with 100 potential, Atk gains 0.7 * (100 / 125) = 0.56, Def gains 0.3 * (100 / 125) = 0.24
 	progression.add_raw_skill_exp(Skills.SWORD, 10.0)
-	assert_float(progression.get_attribute_exp(Stats.ATK)).is_equal_approx(0.8, 0.001)
+	assert_float(progression.get_attribute_exp(Stats.ATK)).is_equal_approx(0.56, 0.001)
+	assert_float(progression.get_attribute_exp(Stats.DEF)).is_equal_approx(0.24, 0.001)
 
 
 # Attributes require 1,000 exp to level up and increase the character's base stat by 1 (PRG-5, PRG-6, PRG-11)
@@ -92,13 +93,14 @@ func test_attribute_level_up_and_stat_bonus() -> void:
 	character.recalculate_stats()
 	var base_atk: int = character.get_atk()
 
-	# Add enough raw exp to trigger an Atk attribute level up (1000 attr exp at level 1 requires 1250 raw attr exp, or 12500 raw skill exp)
-	# At level 1, 12625 raw skill exp gives 1262.5 raw attr exp -> 1010.0 attr exp
-	character.progression.add_raw_skill_exp(Skills.SWORD, 12625.0)
+	# Add enough raw exp to trigger an Atk attribute level up (1000 attr exp at level 1 requires 1250 raw attr exp)
+	# Sword awards 70% of 10% raw skill exp to Atk (0.07 raw attr exp per raw skill exp)
+	# 18050.0 raw skill exp yields 1263.5 raw Atk attr exp -> 1010.8 attr exp at level 1
+	character.progression.add_raw_skill_exp(Skills.SWORD, 18050.0)
 
-	# Attribute levels up to 2 with 10.0 carried over
+	# Attribute levels up to 2 with 10.8 carried over
 	assert_int(character.progression.get_attribute_level(Stats.ATK)).is_equal(2)
-	assert_float(character.progression.get_attribute_exp(Stats.ATK)).is_equal_approx(10.0, 0.001)
+	assert_float(character.progression.get_attribute_exp(Stats.ATK)).is_equal_approx(10.8, 0.001)
 	# Base Atk increases by 1
 	assert_int(character.get_atk()).is_equal(base_atk + 1)
 
@@ -176,9 +178,10 @@ func test_combat_shield_exp_on_hit() -> void:
 	# Defender takes a hit
 	Combat.resolve_attack(attacker, defender, 0, false)
 
-	# Defender gains 8.0 Shield exp (10 raw exp at level 1) and Def attr exp (1 raw * 0.8 = 0.8)
+	# Defender gains 8.0 Shield exp (10 raw exp at level 1), Def attr exp (0.7 * 0.8 = 0.56), and Max HP attr exp (0.3 * 0.8 = 0.24)
 	assert_float(defender.progression.get_skill_exp(Skills.SHIELD)).is_equal_approx(8.0, 0.001)
-	assert_float(defender.progression.get_attribute_exp(Stats.DEF)).is_equal_approx(0.8, 0.001)
+	assert_float(defender.progression.get_attribute_exp(Stats.DEF)).is_equal_approx(0.56, 0.001)
+	assert_float(defender.progression.get_attribute_exp(Stats.MAX_HP)).is_equal_approx(0.24, 0.001)
 
 
 # Attacks that miss grant 0 exp; attacks that land grant exp even if damage dealt is 0 (SKL-28)
@@ -243,3 +246,38 @@ func test_progression_save_and_load() -> void:
 	assert_float(loaded.progression.get_character_exp()).is_equal_approx(original.progression.get_character_exp(), 0.001)
 	assert_float(loaded.progression.get_skill_exp(Skills.SWORD)).is_equal_approx(original.progression.get_skill_exp(Skills.SWORD), 0.001)
 	assert_float(loaded.progression.get_skill_exp(Skills.BOW)).is_equal_approx(original.progression.get_skill_exp(Skills.BOW), 0.001)
+
+
+# Tests that Chopping, Mining, and Digging have their defined primary and secondary attributes (SKL-2, SKL-10, SKL-22, SKL-23)
+func test_collection_skill_associated_attributes() -> void:
+	# Primary attributes match the highest-weighted attribute in the catalog
+	assert_str(Skills.get_associated_attribute(Skills.CHOPPING)).is_equal(Stats.MAX_STAMINA)
+	assert_str(Skills.get_associated_attribute(Skills.MINING)).is_equal(Stats.MAX_HP)
+	assert_str(Skills.get_associated_attribute(Skills.DIGGING)).is_equal(Stats.MAX_STAMINA)
+
+	# Full attribute weights match the defined skill distribution
+	var chopping_attrs: Dictionary = Skills.get_associated_attributes(Skills.CHOPPING)
+	assert_float(chopping_attrs[Stats.MAX_STAMINA]).is_equal_approx(0.6, 0.001)
+	assert_float(chopping_attrs[Stats.MAX_HP]).is_equal_approx(0.4, 0.001)
+	assert_str(Skills.get_skill_for_tool("axe")).is_equal(Skills.CHOPPING)
+	assert_str(Skills.get_skill_for_tool("pickaxe")).is_equal(Skills.MINING)
+	assert_str(Skills.get_skill_for_tool("shovel")).is_equal(Skills.DIGGING)
+
+
+# Max HP attribute level ups grant +10 Max HP rather than +1 (PRG-11)
+func test_max_hp_attribute_bonus_multiplier() -> void:
+	# Setup character with baseline species stats
+	var character: Character = auto_free(Character.new())
+	character.species = SpeciesResource.new()
+	character.recalculate_stats()
+	var base_hp: int = character.get_max_hp()
+
+	# Add enough raw exp to trigger a Max HP attribute level up via Mining (60% weight to Max HP)
+	# 1000 attr exp at level 1 requires 1250 raw attr exp; 0.06 raw attr exp per raw skill exp
+	# 21050 raw skill exp gives 1263.0 raw attr exp -> 1010.4 attr exp
+	character.progression.add_raw_skill_exp(Skills.MINING, 21050.0)
+
+	# Max HP attribute levels up to 2 and grants +10 Max HP
+	assert_int(character.progression.get_attribute_level(Stats.MAX_HP)).is_equal(2)
+	assert_int(character.progression.get_attribute_bonus(Stats.MAX_HP)).is_equal(10)
+	assert_int(character.get_max_hp()).is_equal(base_hp + 10)

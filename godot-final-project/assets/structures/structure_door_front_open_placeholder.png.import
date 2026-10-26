@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://x2sflfwwdyox"
-path="res://.godot/imported/Placeholder Tile.png-a51336b6f951938028b596aaa8f2ec99.ctex"
+uid="uid://3702ngg2frbu"
+path="res://.godot/imported/structure_door_front_open_placeholder.png-28066f280230c58b6465d19779e2e5df.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/tiles/Placeholder Tile.png"
-dest_files=["res://.godot/imported/Placeholder Tile.png-a51336b6f951938028b596aaa8f2ec99.ctex"]
+source_file="res://assets/structures/structure_door_front_open_placeholder.png"
+dest_files=["res://.godot/imported/structure_door_front_open_placeholder.png-28066f280230c58b6465d19779e2e5df.ctex"]
 
 [params]
 

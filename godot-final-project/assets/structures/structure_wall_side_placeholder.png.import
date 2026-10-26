@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cg87ddp5hei7h"
-path="res://.godot/imported/grasswithborder.png-ed93cca3a8553f389b8234ef518e8bd5.ctex"
+uid="uid://dylfsusuwdy2n"
+path="res://.godot/imported/structure_wall_side_placeholder.png-8fba45340c69deb801f676f4074944b4.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/tiles/grasswithborder.png"
-dest_files=["res://.godot/imported/grasswithborder.png-ed93cca3a8553f389b8234ef518e8bd5.ctex"]
+source_file="res://assets/structures/structure_wall_side_placeholder.png"
+dest_files=["res://.godot/imported/structure_wall_side_placeholder.png-8fba45340c69deb801f676f4074944b4.ctex"]
 
 [params]
 

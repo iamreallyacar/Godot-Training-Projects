@@ -91,24 +91,24 @@ Used by production skills and the [[Requirements/Settlement#Production Queue|pro
 
 # Tools
 
-| ID    | Requirements                                                                                                              | Priority |
-| ----- | ------------------------------------------------------------------------------------------------------------------------- | -------- |
-| TLS-1 | Axes chop trees                                                                                                           | High     |
-| TLS-2 | Pickaxes mine rocks                                                                                                       | High     |
-| TLS-3 | Shovels dig ground                                                                                                        | Medium   |
-| TLS-4 | Tools are held in hand from the Tool Belt or inventory without occupying equipment weapon slots (see `GSC-37`, `GSC-40`) | High     |
-| TLS-5 | Tools have infinite durability and do not break or degrade from use                                                       | Medium   |
-| TLS-6 | Natural resources (trees, rocks, ore deposits) cannot be picked up by hand and require the appropriate tool to harvest   | High     |
-| TLS-7 | Chopping a tree or mining a rock removes the obstacle and converts the tile into an empty walkable tile                  | High     |
-| TLS-8 | Resources collected from tools automatically enter the player's inventory, with excess dropping onto the player's tile (see `GRD-4`) | High |
-| TLS-9 | Natural resources require 3 turns of harvesting to collect                                                                | High     |
+| ID    | Requirements                                                                                                              | Priority    |
+| ----- | ------------------------------------------------------------------------------------------------------------------------- | ----------- |
+| TLS-1 | Axes chop trees                                                                                                           | Implemented |
+| TLS-2 | Pickaxes mine rocks                                                                                                       | Implemented |
+| TLS-3 | Shovels dig ground                                                                                                        | Medium      |
+| TLS-4 | Tools are held in hand from the Tool Belt or inventory without occupying equipment weapon slots (see `GSC-37`, `GSC-40`) | Implemented |
+| TLS-5 | Tools have infinite durability and do not break or degrade from use                                                       | Implemented |
+| TLS-6 | Natural resources (trees, rocks, ore deposits) cannot be picked up by hand and require the appropriate tool to harvest   | Implemented |
+| TLS-7 | Chopping a tree or mining a rock removes the obstacle and converts the tile into an empty walkable tile                  | Implemented |
+| TLS-8 | Resources collected from tools automatically enter the player's inventory, with excess dropping onto the player's tile (see `GRD-4`) | Implemented |
+| TLS-9 | Natural resources require 3 turns of harvesting to collect                                                                | Implemented |
 
 ### Tool Archetypes Catalog
 
 | Tool | Target Obstacle / Tile | Primary Harvest Output | Turns Required | Trained Skill | Durability | Status |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Axe** | Trees, wooden stumps | Wood logs, branches | 3 turns | Chopping (`SKL-10`) | Infinite (`TLS-5`) | High |
-| **Pickaxe** | Rocks, stone walls, ore veins | Stone, ore, minerals | 3 turns | Mining (`SKL-10`) | Infinite (`TLS-5`) | High |
+| **Axe** | Trees, wooden stumps | Wood logs, branches | 3 turns | Chopping (`SKL-10`) | Infinite (`TLS-5`) | Implemented |
+| **Pickaxe** | Rocks, stone walls, ore veins | Stone, ore, minerals | 3 turns | Mining (`SKL-10`) | Infinite (`TLS-5`) | Implemented |
 | **Shovel** | Soil, mud, sand tiles | Dirt, clay, sand | 3 turns | Digging (`SKL-10`) | Infinite (`TLS-5`) | Medium |
 
 # Equipment

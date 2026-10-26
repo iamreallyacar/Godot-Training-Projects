@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dylfsusuwdy2n"
-path="res://.godot/imported/wall_side.png-ab5ac5332964ea570036e6e69bd79c52.ctex"
+uid="uid://bc3ittsfsiktd"
+path="res://.godot/imported/tile_forest_placeholder.png-3600171a0401de1020a14608e115926b.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/wall_side.png"
-dest_files=["res://.godot/imported/wall_side.png-ab5ac5332964ea570036e6e69bd79c52.ctex"]
+source_file="res://assets/tiles/tile_forest_placeholder.png"
+dest_files=["res://.godot/imported/tile_forest_placeholder.png-3600171a0401de1020a14608e115926b.ctex"]
 
 [params]
 

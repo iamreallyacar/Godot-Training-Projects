@@ -9,8 +9,8 @@ const KIND: String = "natural_resource"
 const TYPE_TREE: String = "tree"
 const TYPE_ROCK: String = "rock"
 
-const TREE_TEXTURE: Texture2D = preload("res://assets/tree.png")
-const ROCK_TEXTURE: Texture2D = preload("res://assets/rock.png")
+const TREE_TEXTURE: Texture2D = preload("res://assets/resources/resource_tree_placeholder.png")
+const ROCK_TEXTURE: Texture2D = preload("res://assets/resources/resource_rock_placeholder.png")
 
 # Type of natural resource ("tree" or "rock")
 @export var resource_type: String = TYPE_TREE

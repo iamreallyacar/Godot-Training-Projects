@@ -5,4 +5,4 @@
 
 [node name="TestTurnPacing" instance=ExtResource("1_base")]
 script = ExtResource("2_script")
-test_title = "Turn Pacing & Simultaneous Movement"
+test_title = "Turn Pacing & Movement"

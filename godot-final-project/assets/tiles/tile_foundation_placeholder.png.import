@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bwv1k6as254b1"
-path="res://.godot/imported/OceanPlaceholderTile.png-9e64c34af47ef39473e6e693b22e8dc1.ctex"
+uid="uid://x2sflfwwdyox"
+path="res://.godot/imported/tile_foundation_placeholder.png-8c6259a759d99333ef89e384b29a8912.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/tiles/OceanPlaceholderTile.png"
-dest_files=["res://.godot/imported/OceanPlaceholderTile.png-9e64c34af47ef39473e6e693b22e8dc1.ctex"]
+source_file="res://assets/tiles/tile_foundation_placeholder.png"
+dest_files=["res://.godot/imported/tile_foundation_placeholder.png-8c6259a759d99333ef89e384b29a8912.ctex"]
 
 [params]
 

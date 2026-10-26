@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cnvuuu0ve37cv"
-path="res://.godot/imported/door_side_closed.png-af288722c52b1200129a050e08b65c95.ctex"
+uid="uid://hprypjds4kh0"
+path="res://.godot/imported/item_stone_placeholder.png-68e6d034017bd2a6836081d56035ee08.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/door_side_closed.png"
-dest_files=["res://.godot/imported/door_side_closed.png-af288722c52b1200129a050e08b65c95.ctex"]
+source_file="res://assets/items/item_stone_placeholder.png"
+dest_files=["res://.godot/imported/item_stone_placeholder.png-68e6d034017bd2a6836081d56035ee08.ctex"]
 
 [params]
 

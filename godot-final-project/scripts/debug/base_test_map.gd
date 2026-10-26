@@ -170,7 +170,7 @@ func spawn_item(grid_pos: Vector2i, item_id: String, count: int = 1) -> GroundIt
 	# Create ground item dictionary
 	var data: Dictionary = {
 		"kind": GroundItem.KIND,
-		"item_id": item_id,
+		"item": item_id,
 		"count": count,
 		"grid_x": grid_pos.x,
 		"grid_y": grid_pos.y,

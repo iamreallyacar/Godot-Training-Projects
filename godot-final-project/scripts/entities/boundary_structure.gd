@@ -15,14 +15,14 @@ const ORIENTATION_HORIZONTAL: String = "horizontal"
 const ORIENTATION_VERTICAL: String = "vertical"
 
 # Textures for front-facing (horizontal) structures (BLP-8)
-const TEXTURE_WALL_FRONT: Texture2D = preload("res://assets/wall_front.png")
-const TEXTURE_DOOR_FRONT_CLOSED: Texture2D = preload("res://assets/door_front_closed.png")
-const TEXTURE_DOOR_FRONT_OPEN: Texture2D = preload("res://assets/door_front_open.png")
+const TEXTURE_WALL_FRONT: Texture2D = preload("res://assets/structures/structure_wall_front_placeholder.png")
+const TEXTURE_DOOR_FRONT_CLOSED: Texture2D = preload("res://assets/structures/structure_door_front_closed_placeholder.png")
+const TEXTURE_DOOR_FRONT_OPEN: Texture2D = preload("res://assets/structures/structure_door_front_open_placeholder.png")
 
 # Textures for side-facing (vertical) structures (BLP-9)
-const TEXTURE_WALL_SIDE: Texture2D = preload("res://assets/wall_side.png")
-const TEXTURE_DOOR_SIDE_CLOSED: Texture2D = preload("res://assets/door_side_closed.png")
-const TEXTURE_DOOR_SIDE_OPEN: Texture2D = preload("res://assets/door_side_open.png")
+const TEXTURE_WALL_SIDE: Texture2D = preload("res://assets/structures/structure_wall_side_placeholder.png")
+const TEXTURE_DOOR_SIDE_CLOSED: Texture2D = preload("res://assets/structures/structure_door_side_closed_placeholder.png")
+const TEXTURE_DOOR_SIDE_OPEN: Texture2D = preload("res://assets/structures/structure_door_side_open_placeholder.png")
 
 # Structure type: wall or door
 @export var structure_type: String = TYPE_WALL

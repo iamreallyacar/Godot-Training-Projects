@@ -33,4 +33,4 @@ Combat is in [[Requirements/Combat]].
 | MOV-13 | Hovering over tiles, objects, and characters displays a tooltip showing the action performed by left-click and right-click | Medium   |
 | MOV-14 | While holding an item, right-clicking a Friendly or Neutral NPC gifts the item; right-clicking a Hostile enemy auto-attacks | Medium   |
 | MOV-15 | Left-clicking an interactive object (crafting stations, quest boards, chests, settlement management boards) pathfinds adjacent and opens its interface | High |
-| MOV-16 | While holding an active tool, left-clicking a natural resource pathfinds adjacent and harvests it over 3 turns (see `TLS-9`) | High     |
+| MOV-16 | While holding an active tool, left-clicking a natural resource pathfinds adjacent and harvests it over 3 turns (see `TLS-9`) | Implemented |

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bm3yk235a6mxw"
-path="res://.godot/imported/pickaxe.png-daf2ec6b9a7482fac086560904396a3d.ctex"
+uid="uid://b4y7esfquwonn"
+path="res://.godot/imported/tile_mountain_placeholder.png-b8f9dc8cdfb93ebf79145b39d7060dc4.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/pickaxe.png"
-dest_files=["res://.godot/imported/pickaxe.png-daf2ec6b9a7482fac086560904396a3d.ctex"]
+source_file="res://assets/tiles/tile_mountain_placeholder.png"
+dest_files=["res://.godot/imported/tile_mountain_placeholder.png-b8f9dc8cdfb93ebf79145b39d7060dc4.ctex"]
 
 [params]
 

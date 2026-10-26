@@ -5,4 +5,4 @@
 
 [node name="TestPlayground" instance=ExtResource("1_base")]
 script = ExtResource("2_script")
-test_title = "Playground & Feature Testbed"
+test_title = "Playground Sandbox"

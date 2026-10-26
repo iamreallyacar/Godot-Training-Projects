@@ -1,6 +1,6 @@
 NOTE: IGNORE UNLESS INSTRUCTED
 
-### Gathering Tools & Resource Harvesting (Phase 5)
+### 5. Gathering Tools & Resource Harvesting
 
 Tile interaction currently only covers walking, picking up, and dropping items.
 

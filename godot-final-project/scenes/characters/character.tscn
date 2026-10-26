@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://hem40cfp6f0f"]
 
 [ext_resource type="Script" uid="uid://it1god1s7nxx" path="res://scripts/characters/character.gd" id="1_agfs1"]
-[ext_resource type="Texture2D" uid="uid://bw3bdp5omu1ae" path="res://assets/Character Sprite Testing.png" id="2_rkhd4"]
+[ext_resource type="Texture2D" uid="uid://bw3bdp5omu1ae" path="res://assets/characters/character_test_placeholder.png" id="2_rkhd4"]
 
 [node name="Character" type="Node2D" unique_id=1854431885]
 script = ExtResource("1_agfs1")

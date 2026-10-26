@@ -103,6 +103,12 @@ func is_shovel() -> bool:
 	return tool_type == "shovel"
 
 
+# Returns the collection skill associated with this tool (SKL-10)
+func get_tool_skill() -> String:
+	# Resolves tool type to corresponding collection skill
+	return Skills.get_skill_for_tool(tool_type)
+
+
 # Returns true if this item is a building part or furniture (BLD-5, GSC-31)
 func is_building_part() -> bool:
 	return not structure_type.is_empty()

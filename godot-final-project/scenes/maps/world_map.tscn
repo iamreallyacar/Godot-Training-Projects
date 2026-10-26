@@ -1,7 +1,7 @@
 [gd_scene format=4 uid="uid://c4wg8cs1qo418"]
 
-[ext_resource type="Texture2D" uid="uid://bc3ittsfsiktd" path="res://assets/tiles/ForestPlaceholderTile.png" id="1_vguao"]
-[ext_resource type="Texture2D" uid="uid://c20jtyi64u66" path="res://assets/tiles/PlainsPlaceholderTile.png" id="2_u4o8c"]
+[ext_resource type="Texture2D" uid="uid://bc3ittsfsiktd" path="res://assets/tiles/tile_forest_placeholder.png" id="1_vguao"]
+[ext_resource type="Texture2D" uid="uid://c20jtyi64u66" path="res://assets/tiles/tile_plains_placeholder.png" id="2_u4o8c"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_7y41v"]
 texture = ExtResource("1_vguao")

@@ -405,9 +405,11 @@ func move_player(character: Character, map_id: String, tile: Vector2i) -> void:
 		push_error("[Maps] Cannot move player to unknown map: %s" % map_id)
 		return
 
+	# Find a free tile near the target location on the target world
+	var free_tile: Vector2i = target_world.find_free_tile_near(tile, character.team)
+
 	# If the character is already on this map, simply reposition it
 	if old_world == target_world:
-		var free_tile: Vector2i = target_world.find_free_tile_near(tile, character.team)
 		character.snap_to_tile(free_tile)
 		if multiplayer and multiplayer.is_server():
 			target_world._send_to_map_peers(target_world._client_move_character, [character.entity_id, free_tile, 0.0])
@@ -417,9 +419,6 @@ func move_player(character: Character, map_id: String, tile: Vector2i) -> void:
 	var peer_id: int = Network.get_peer_id(character.slot)
 	if peer_id != 0 and peer_id != multiplayer.get_unique_id():
 		_client_enter_map.rpc_id(peer_id, target_world.map_id, target_world.save(false))
-
-	# Find a free tile near the target location on the target world
-	var free_tile: Vector2i = target_world.find_free_tile_near(tile, character.team)
 
 	# Remove character from old world without destroying the node
 	if old_world != null:

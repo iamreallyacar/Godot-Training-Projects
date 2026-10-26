@@ -9,43 +9,38 @@ Undecided design questions.
 
 # Immediate Review Questions (High-Priority Items)
 
-These are the 10 open questions from the latest code review to be addressed next:
+These are the 9 open questions from the latest code review to be addressed next:
 
 ### Progression & Skills
-1. **Associated Attributes for Non-Combat Skills (`SKL-2`):**
-   - Every skill requires an associated attribute (`SKL-2`). What are the governing attributes for:
-     - Magic skills: `Casting`, `Mystical Arts` (e.g. `Mys` or `Res`)?
-     - Production skills: `Crafting`, `Carpentry`, `Stonework`, `Blacksmithing`, `Cooking`?
-     - Collection skills: `Foraging`, `Chopping`, `Mining`, `Digging`?
-2. **Starting Attribute Levels & Base Stats (`PRG-12`, `CHR-4`):**
+1. **Starting Attribute Levels & Base Stats (`PRG-12`, `CHR-4`):**
    - Do attributes start at Level 1 by default?
    - Do starting attribute levels modify starting base stats, or are base stats solely derived from Species + Class (`CHR-4`), with attribute levels adding +1 stat (+10 HP) only when progressing in-game?
-3. **Skill Level Benefits & Wielding Style Bonuses (`EQP-8`, `EQP-12`):**
+2. **Skill Level Benefits & Wielding Style Bonuses (`EQP-8`, `EQP-12`):**
    - What mechanical benefit do weapon or wielding skill levels provide (e.g. bonus damage, accuracy, unlockable abilities)?
    - `EQP-12` mentions "combat bonuses" for dual wielding, and `EQP-8` mentions two-handed style. What specific combat bonuses do these styles grant?
-4. **Dual-Wield Attribute Exp Gain (`SKL-24`, `SKL-22`):**
+3. **Dual-Wield Attribute Exp Gain (`SKL-24`, `SKL-22`):**
    - Dual-wielding awards 10 raw exp to Main Hand, Off Hand, and Dual Wield skills simultaneously. Since all three feed `Atk` (`SKL-22`), a single attack yields 3 raw Atk exp (vs. 1 for 1H or 2 for 2H). Is this 3x attribute exp intentional?
-5. **Death Penalty Stats & Stat Level Reduction (`DTH-9`, `DTH-10`):**
+4. **Death Penalty Stats & Stat Level Reduction (`DTH-9`, `DTH-10`):**
    - Which stats are eligible to decrease upon death ("stats that increase from food")?
    - When `DTH-10` says the penalty "permanently reduces that stat's level", does it reduce the attribute's level or the base stat directly?
-6. **Day 90 Grace Period Scope (`DTH-6`, `DTH-7`):**
+5. **Day 90 Grace Period Scope (`DTH-6`, `DTH-7`):**
    - Is Day 90 measured by the global world calendar (`World.day >= 90`), or by each individual character's in-game survival days?
 
 ### Combat Rules
-7. **Damage Formulas in Requirements:**
+6. **Damage Formulas in Requirements:**
    - Physical attack damage is implemented in code as `max(1, Atk - Def)`. Should this be formally documented as a requirement under `Combat.md`?
    - How is magic / mystical art damage calculated (e.g. `Mys` vs `Res`)?
-8. **Ranged Combat, Reach & Ammo:**
+7. **Ranged Combat, Reach & Ammo:**
    - What is the max tile range for bow attacks?
    - Do bow attacks consume ammunition items (arrows), or are bow shots unlimited?
    - In `ACB-5` (Adaptive/Spellsword combat preference), what tile distance defines "close" vs. "far"?
    - Do spears have a reach of 2 tiles, or are they strictly adjacent-only (1 tile)?
-9. **Hostile & Friendly AI Perception / Leash Radius:**
+8. **Hostile & Friendly AI Perception / Leash Radius:**
    - What is the detection/aggro range (tile radius) for Hostiles and Friendlies (`TEM-10`)?
    - Does a hostile pursue indefinitely, or does it stop/leash if the player flees past a certain distance?
-10. **Combat Preferences UI & Defaults (`ACB-5`–`ACB-7`):**
-    - Where does the player configure character and companion combat preferences (Character Sheet, HUD popup, or Settings)?
-    - What are the default combat preferences for newly created characters and companions?
+9. **Combat Preferences UI & Defaults (`ACB-5`–`ACB-7`):**
+   - Where does the player configure character and companion combat preferences (Character Sheet, HUD popup, or Settings)?
+   - What are the default combat preferences for newly created characters and companions?
 
 ---
 
@@ -115,6 +110,8 @@ These are the 10 open questions from the latest code review to be addressed next
 
 ## Unnecessary / Answered (Settled by Requirements, Turn Rules, or Code)
 
+- *Associated Attributes for Skills (`SKL-2`, `PRG-7`):*
+  - **Answered:** Confirmed in `Characters.md` (`SKL-2`, `PRG-7`, `STA-17`): Each skill distributes its 10% raw exp across 1 to 5 associated attributes using defined percentage weights. Trainable via skills and food: HP, SP, STA, Atk, Def, Mys, Res, Cha. Exclusive (cannot be leveled via skills or food): Luk, Spd, Acc, Eva, Elements.
 - *Should Mys, Res and Spd have Potential too?*
   - **Answered:** Confirmed in `Characters.md` (`PRG-4`, `STA-10`): Every individual stat and skill tracks its own Potential, starting/defaulting to 100.
 - *What is the physical damage formula?*

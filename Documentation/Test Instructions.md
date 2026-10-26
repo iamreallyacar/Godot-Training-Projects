@@ -12,15 +12,15 @@ To launch any test scenario:
 ---
 
 ## 1. Combat & Targeting (`test_combat.tscn`)
-**Features Tested**: `ACB-1` (auto-combat), `ACB-2` (right-click chase & fight), `ACB-3` (left-click single attack), `TEM-12` (neutral retaliation), `DTH-1` & `DTH-4` (player defeat & full-health respawn at home settlement).
+**Features Tested**: `ACB-1` (auto-combat), `ACB-2` (right-click chase & fight), `ACB-3` (left-click single attack), `TEM-12` (neutral hostility shift upon attack), `DTH-1` & `DTH-4` (player defeat & full-health respawn at home settlement).
 
 ### Click-by-Click Instructions
 1. **Left-Click Single Attack**: Left-click on tile `(26, 25)` (Training Dummy, directly 1 tile East of player).
    - **Expected Outcome**: The player executes a single melee attack. The message log records damage dealt to the Training Dummy. The dummy remains alive with high HP.
 2. **Right-Click Auto-Combat**: Right-click on tile `(28, 25)` (Hostile Goblin, 3 tiles East of player).
    - **Expected Outcome**: The player automatically steps East towards the Goblin and attacks consecutively on subsequent turns until the Goblin reaches 0 HP. The Goblin disappears upon defeat, and auto-combat ends.
-3. **Neutral Retaliation**: Left-click on tile `(24, 25)` (Neutral Villager, directly 1 tile West of player).
-   - **Expected Outcome**: The player attacks the villager once. The message log records the attack, and the villager's team status shifts from Neutral to Hostile (`TEM-12`).
+3. **Neutral Hostility Shift**: Left-click on tile `(24, 25)` (Neutral Villager, directly 1 tile West of player).
+   - **Expected Outcome**: The player attacks the villager once. The message log records the attack, and the villager's team status shifts from Neutral to Hostile (`TEM-12`), causing its overhead name/display to turn red. Note: The villager is stationary (`StandController`) for safe testing and will not counter-attack.
 4. **Player Defeat & Respawn**: Step South towards the Orc Berserker at `(25, 27)` by left-clicking tile `(25, 26)`.
    - **Expected Outcome**: Moving adjacent to the Orc Berserker at `(25, 27)` causes the Orc to attack the player with lethal damage. The player is defeated (`DTH-1`), immediately respawning at the designated home settlement at `(25, 25)` with full HP and full energy (`DTH-4`), retaining all inventory items (`DTH-3`).
 
@@ -170,19 +170,21 @@ To launch any test scenario:
 ---
 
 ## 11. Tools & Harvesting (`test_tools_and_harvesting.tscn`)
-**Features Tested**: `TLS-1` (axes for trees), `TLS-2` (pickaxes for rocks), `TLS-5` & `TLS-6` (3-turn harvesting time), `MOV-16` (clicking resource from afar pathfinds adjacent, then harvests).
+**Features Tested**: `TLS-1` (axes for trees), `TLS-2` (pickaxes for rocks), `TLS-4` (tool belt holding), `TLS-5` (infinite durability), `TLS-6` (requires matching tool), `TLS-7` (clears obstacle), `TLS-8` (inventory drops), `TLS-9` (3-turn harvesting time), `MOV-16` (clicking resource from afar pathfinds adjacent, then harvests), `SKL-1`, `SKL-10`, `SKL-18`, `SKL-19` (collection skill exp), `PRG-2`, `PRG-7`, `PRG-11` (progression and attribute feeding).
 
 ### Click-by-Click Instructions
-1. **Equip Axe**: Press key `1` (or right-click Tool Belt slot 0).
+1. **Equip Axe**: Right-click Tool Belt slot 0 (or right-click the Axe in inventory).
    - **Expected Outcome**: The Axe is highlighted as the active held tool.
 2. **Harvest Adjacent Tree**: Left-click on the adjacent Tree at `(26, 25)` (1 tile East of player).
-   - **Expected Outcome**: A 3-turn harvesting action begins (`TLS-5`). Progress increments over 3 turns, harvesting completes, the tree is replaced with a cleared tile, and 5 Wood is deposited into inventory.
-3. **Equip Pickaxe**: Press key `2` (or right-click Tool Belt slot 1).
+   - **Expected Outcome**: A 3-turn harvesting action begins (`TLS-9`). Each turn awards 10 raw skill EXP to Chopping (`SKL-1`, `SKL-10`, `SKL-18`, `SKL-19`) which feeds into Atk attribute EXP (`PRG-7`) and character level EXP (`PRG-2`). Progress increments over 3 turns, harvesting completes, the tree is replaced with a cleared tile (`TLS-7`), and 2 Wood is deposited into inventory (`TLS-8`).
+3. **Equip Pickaxe**: Right-click Tool Belt slot 1 (or right-click the Pickaxe in inventory).
    - **Expected Outcome**: The Pickaxe becomes the active held tool.
 4. **Harvest Adjacent Rock**: Left-click on the adjacent Rock at `(25, 26)` (1 tile South of player).
-   - **Expected Outcome**: A 3-turn mining action begins (`TLS-6`). After 3 turns, mining completes and stone materials are added to inventory.
-5. **Distant Resource Harvesting**: Left-click on the distant Tree at `(28, 23)` (northeast).
-   - **Expected Outcome**: Player automatically pathfinds to an adjacent tile (`MOV-16`), equips the tool, and seamlessly initiates the 3-turn harvest upon arrival.
+   - **Expected Outcome**: A 3-turn mining action begins (`TLS-9`). Each turn awards 10 raw skill EXP to Mining which feeds into Def attribute EXP (`PRG-7`) and character level EXP (`PRG-2`). After 3 turns, mining completes, obstacle is cleared (`TLS-7`), and 2 Stone is added to inventory (`TLS-8`).
+5. **Mismatched Tool Warning**: While holding the Pickaxe, left-click on the distant Tree at `(28, 23)` (northeast).
+   - **Expected Outcome**: The log displays `[Player] Requires a Axe to harvest`, preventing invalid action submission without passing time.
+6. **Distant Resource Harvesting**: Right-click Tool Belt slot 0 to re-equip the Axe. Left-click on the distant Tree at `(28, 23)`.
+   - **Expected Outcome**: Player automatically pathfinds adjacent to the tree (`MOV-16`) and seamlessly executes the 3-turn harvest upon arrival, awarding Chopping EXP and adding 2 Wood to inventory (`TLS-8`).
 
 ---
 

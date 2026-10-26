@@ -1,24 +1,45 @@
 # AGENTS
 
-## Guidelines
+## Project Overview
+
+Applied Insanity is a turn-based, sandbox, roguelike rpg with base building elements similar Elin but with first class multiplayer support and cultivation elements like in Amazing Cultivation Simulator.
+
+## Project Informatoin
+
+Title: Applied Insanity
+Engine: Godot 4.7.2, Compatibility Renderer
+Genre: Turn-based, Sandbox, RPG, Base building, Roguelike
+Screen: 1280 x 720
+Tiles: 48 x 48
+Character sprite: 32 x 48
+
+## Development Guidelines
+
+### Verification Tools
+
+- `python3 godot-final-project/tools/audit_requirements.py`: Audits requirement contiguity (1..N), Dual Table standard compliance, and bi-directional citations across docs and code.
+- `cd godot-final-project && python3 tools/check_comments.py`: Checks for preceding comments on functions and two-blank-line separation between functions.
+- `cd godot-final-project && python3 tools/check_blocks.py`: Identifies code blocks within functions that follow a blank line without a preceding comment.
+- `cd godot-final-project && python3 tools/check_warnings.py .`: Queries GDScript compiler warnings and static analysis errors via Godot Language Server (requires Godot editor open).
+- `python3 godot-final-project/tools/migrate_requirements.py <mapping.json> [--write]`: Replaces requirement IDs across docs and code.
+- `./godot-final-project/run_tests.sh`: Executes all GdUnit4 unit test suites headlessly.
 
 ### Scope and Permissions
 
-- Stay strictly within the agreed scope.
+- Stay within the scope of the task.
 - If you discover related issues outside scope, report them first.
 - If something outside scope must change for correctness, explain why and get explicit approval before proceeding.
 - Never refactor, rename, reorganize, or clean up unrelated code without asking.
 - If you notice unnecessary redundancy, mention it to the user and acquire permission before working on it.
 - Make the minimal changes required to solve the problem.
-- Match existing style and project conventions
+- Match existing style and project conventions.
 
 ### Problem Solving and Approaches
 
-- Decompose tasks into verifiable goals before implementation.
 - State your assumptions explicitly.
-- State options when multiple approaches exists.
+- State your recommendations explicitly.
 - State when a simpler approach exists.
-- For tasks that are safer done through the GUI, like making new scenes/nodes, or connecting signals, instruct the user on how to do them
+- State options when multiple approaches exists.
 
 ### Quality, Testing, and Error Handling
 
@@ -29,37 +50,69 @@
 
 ### Transparency and Honesty
 
-- Ask when uncertain or unclear during coding and implementation
+- If the user has requested for an overly large or vague task that poses high risk of failure, inform the user right away and propose a better solution
+
+### Development Ideology
+
+- Modularity
+
+### Development Procedure
+
+1. Knowledge Gap Analysis
+2. Planning
+3. Test Creation
+4. Implementation
+5. Cleaning Up
+
+### Knowledge Gap Analysis
+
+1. Inspect the task list
+2. Collect requirements related to the task list entry
+3. Identify potential knowledge gaps that need to be answered before implementation
+	- Identify any contradictions within the requirements and implemented code
+	- Identify any unclear requirements
+4. Consult the user to fill knowledge gaps:
+	- Present to the user the list of contradictions
+	- Present to the user the list of unclear requirements
+	- Prompt the user to provide information to answer the questions
+5. Repeat step 3 and 4 until everything is clear
+6. Reorganize the task list
 
 ## Planning
 
-1. Get priority items from requirements
-2. Get similar items from requirements that can be implemented together without much overhead
-3. Identify knowledge gaps
-4. Consult the user to fill knowledge gaps
-5. State your assumptions on the requirements explicitly
-6. Sort requirements into task list in order of implementation
+1. Plan the tests needed to verify the success or failure of the implementation
+2. Decompose the task list into manageable tasks and subtasks
+3. Plan the completion of the tasks
 
-## Implementation
+### Test Creation
 
-- Decompose first item of task list into verifiable goals
-- Create test cases
-- Code
-- Test
-- If the implementation introduces or modifies player-facing gameplay (not strictly a backend change):
+1. Create GDUnit4 test cases
+2. If the implementation introduces or modifies player-facing gameplay (not strictly a backend change):
 	- Create or update a dedicated test scenario scene in `scenes/debug/` named descriptively (e.g., `test_<feature_name>.tscn`)
 	- Configure the test scenario with the exact conditions needed to test and experience the feature immediately, skipping character/world creation.
 	- Inside Test Instructions.md, add the click by click instructions for testing followed by the expected outcome.
-- Repeat code and test until the task is complete
+
+## Implementation
+
+1. Implement
+2. Test
+3. Repeat
+
 - When using placeholder assets, create dedicated files in their target asset directories with "_placeholder" at the end of the filename (e.g., `item_sword_placeholder.png`) to make placeholders obvious, and wire them directly into scenes/resources so they can be replaced later simply by dropping in new files with matching names
-- Acquire verification from user that the task is completed
-- Notify the user when the task is completed and acquire verification from the user before removing from the task list and committing
-- Move on to the next task
+- Halt if uncertain or unclear during implementation, and fall back to asking the user questions to solve contradictions or request for information
+
+### Cleaning Up
+
+1. If the implementation involves player-facing gameplay, prompt the user to run the test scenario
+2. Get verification from the user before removing the task from the task list and committing the changes
 
 ### Code Documentation
 
-- Description above each function
-- Description above each block of code within a function
+- Comments above functions to explain what they do
+- Comments above each block of code within a function to explain what they do
+- Functions ordering within a file
+- Function and variable names are specific, clear, not generic, and gives a clear idea of what it is used for
+- Line spacing separating blocks of code within a function
 
 ## Directory
 
@@ -72,6 +125,7 @@
 - Documentation/Requirements/Turn Rules.md - the turn system's rules (TR ids cited by code and tests)
 - Documentation/Code Review.md - known limits waiting for a requirements
 - Documentation/Test Instructions.md - click by click instructions and expected outcomes for test scenarios
+- godot-final-project/tools/ - automated requirement audit, comment check, and linter utilities
 
 ## Documentation
 
@@ -99,20 +153,7 @@
 - Requirements should be categorized and subcategorized
 - Requirements that need to be repeated across multiple categories should utilize wikilinks instead of being rewritten
 
-### Task List
+### Questions and Ideas
 
-- List of specific and actionable tasks
-- Sorted by priority
-
-### Ideas
-
-- Ideas.md holds ideas that are still important but not decided yet
-- Once the user decides on an idea, deconstruct it into requirements and move it to requirements
-
-## Code Documentation Quality
-
-- Functions ordering within a file
-- Line spacing separating blocks of code within a function
-- Comments above functions to explain what they do
-- Comments above each block of code within a function to explain what they do
-- Function and variable names are specific, clear, not generic, and gives a clear idea of what it is used for
+- Questions.md holds the list of unanswered questions by the user
+- Ideas.md holds ideas jotted down by the user that has not been turned into requirements

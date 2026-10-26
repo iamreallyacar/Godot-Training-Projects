@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bw3bdp5omu1ae"
-path="res://.godot/imported/Character Sprite Testing.png-1a3a252cb49f876df456d986e20efb89.ctex"
+uid="uid://doimwvu2tndnn"
+path="res://.godot/imported/structure_wall_front_placeholder.png-377106ffb597f91c965bb8b8e80e1316.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/Character Sprite Testing.png"
-dest_files=["res://.godot/imported/Character Sprite Testing.png-1a3a252cb49f876df456d986e20efb89.ctex"]
+source_file="res://assets/structures/structure_wall_front_placeholder.png"
+dest_files=["res://.godot/imported/structure_wall_front_placeholder.png-377106ffb597f91c965bb8b8e80e1316.ctex"]
 
 [params]
 

@@ -11,6 +11,22 @@ signal back_requested
 # Folder where test scenario scenes are located
 const DEBUG_DIR: String = "res://scenes/debug/"
 
+# Standard scenario display titles matching Test Instructions
+const SCENARIO_TITLES: Dictionary = {
+	"test_combat.tscn": "Combat & Targeting",
+	"test_ranged_combat.tscn": "Ranged Combat",
+	"test_dual_wield_and_equipment.tscn": "Dual Wield & Equipment",
+	"test_inventory_and_ground_items.tscn": "Inventory & Ground Items",
+	"test_progression_and_skills.tscn": "Progression & Skills",
+	"test_pathfinding_and_movement.tscn": "Pathfinding & Movement",
+	"test_settlement_and_claiming.tscn": "Settlement & Claiming",
+	"test_world_map_travel.tscn": "World Map Travel",
+	"test_playground.tscn": "Playground Sandbox",
+	"test_edge_structures_and_doors.tscn": "Edge Structures & Doors",
+	"test_tools_and_harvesting.tscn": "Tools & Harvesting",
+	"test_turn_pacing.tscn": "Turn Pacing & Movement",
+}
+
 @onready var map_item_list: ItemList = %MapItemList
 @onready var no_maps_label: Label = %NoMapsLabel
 @onready var launch_button: Button = %LaunchButton
@@ -90,8 +106,12 @@ static func get_test_scene_files() -> Array[String]:
 	return result
 
 
-# Converts a scene filename into a clean readable title
+# Converts a scene filename into a clean readable title matching Test Instructions
 static func format_scene_title(file_name: String) -> String:
+	# Return predefined scenario title if known
+	if SCENARIO_TITLES.has(file_name):
+		return SCENARIO_TITLES[file_name]
+
 	# Strip extension and prefix
 	var base_name: String = file_name.trim_suffix(".tscn").trim_prefix("test_")
 

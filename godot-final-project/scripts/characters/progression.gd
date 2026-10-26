@@ -138,7 +138,10 @@ func get_attribute_exp(attribute_name: String) -> float:
 
 # Returns the base stat bonus granted by leveling up this attribute (PRG-11)
 func get_attribute_bonus(attribute_name: String) -> int:
-	return maxi(0, get_attribute_level(attribute_name) - get_starting_attribute_level(attribute_name))
+	var level_diff: int = maxi(0, get_attribute_level(attribute_name) - get_starting_attribute_level(attribute_name))
+	if attribute_name == Stats.MAX_HP:
+		return level_diff * 10
+	return level_diff
 
 
 # Returns the names of all attributes that currently have a positive stat bonus
@@ -209,10 +212,11 @@ func add_raw_skill_exp(skill_name: String, raw_exp: float, skill_potential: floa
 		character_leveled_up.emit(character_level)
 	character_gained_exp.emit(skill_gain, character_exp)
 
-	# Step 3: Grant 10% raw attribute experience to associated attribute (PRG-7)
-	var associated_stat: String = Skills.get_associated_attribute(skill_name)
-	if not associated_stat.is_empty():
-		var raw_attr_exp: float = raw_exp * RAW_SKILL_EXP_TO_ATTRIBUTE_RATIO
+	# Step 3: Grant 10% raw attribute experience distributed to associated attributes (PRG-7)
+	var associated_stats: Dictionary = Skills.get_associated_attributes(skill_name)
+	for associated_stat: String in associated_stats:
+		var weight: float = associated_stats[associated_stat]
+		var raw_attr_exp: float = raw_exp * RAW_SKILL_EXP_TO_ATTRIBUTE_RATIO * weight
 		_ensure_attribute_entry(associated_stat)
 		var current_attr_lvl: int = get_attribute_level(associated_stat)
 		var attr_gain: float = calculate_attribute_exp_gain(raw_attr_exp, current_attr_lvl, attribute_potential)

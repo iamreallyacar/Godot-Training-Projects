@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b4y7esfquwonn"
-path="res://.godot/imported/MountainPlaceholderTile.png-60fb21853555e3098b417214993eeca1.ctex"
+uid="uid://cg87ddp5hei7h"
+path="res://.godot/imported/tile_grass_placeholder.png-0cf3425db699ec345af73c6d4b1ffb05.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/tiles/MountainPlaceholderTile.png"
-dest_files=["res://.godot/imported/MountainPlaceholderTile.png-60fb21853555e3098b417214993eeca1.ctex"]
+source_file="res://assets/tiles/tile_grass_placeholder.png"
+dest_files=["res://.godot/imported/tile_grass_placeholder.png-0cf3425db699ec345af73c6d4b1ffb05.ctex"]
 
 [params]
 

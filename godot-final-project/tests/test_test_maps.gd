@@ -20,15 +20,16 @@ func after_test() -> void:
 		_playground.free()
 
 
-# Formats scene filenames into human-readable titles
+# Formats scene filenames into human-readable titles matching Test Instructions
 func test_format_scene_title() -> void:
-	# Single word title
-	assert_str(TestMapMenu.format_scene_title("test_playground.tscn")).is_equal("Playground")
+	# Mapped scenario title matching test instructions
+	assert_str(TestMapMenu.format_scene_title("test_playground.tscn")).is_equal("Playground Sandbox")
+	assert_str(TestMapMenu.format_scene_title("test_combat.tscn")).is_equal("Combat & Targeting")
 
-	# Multi word title
+	# Unmapped multi word title fallback
 	assert_str(TestMapMenu.format_scene_title("test_combat_arena.tscn")).is_equal("Combat Arena")
 
-	# Long multi word title
+	# Unmapped long multi word title fallback
 	assert_str(TestMapMenu.format_scene_title("test_inventory_weight_limit.tscn")).is_equal("Inventory Weight Limit")
 
 
@@ -106,6 +107,8 @@ func test_playground_initialization_and_entities() -> void:
 			elif character.character_name == "Villager":
 				villager_found = true
 		elif entity is GroundItem:
+			var ground_item := entity as GroundItem
+			assert_str(ground_item.item_id).is_not_empty()
 			item_found = true
 
 	# Assert that all scenario elements were successfully spawned

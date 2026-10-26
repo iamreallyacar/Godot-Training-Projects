@@ -7,6 +7,8 @@ const TYPE: String = "harvest"
 
 # Required turns of harvesting to collect a natural resource (TLS-9)
 const TURNS_TO_HARVEST: int = 3
+# Raw skill experience awarded per harvest hit (SKL-1, SKL-10, SKL-18, SKL-19)
+const HARVEST_HIT_RAW_EXP: float = 10.0
 
 # The entity ID of the natural resource being harvested
 var target_id: int = -1
@@ -78,6 +80,14 @@ func _perform_interaction(world: World, actor: Character) -> bool:
 	# Perform one harvest turn
 	turns_spent += 1
 	resource.hit()
+
+	# Award raw skill experience on each harvest hit (SKL-1, SKL-10, SKL-18, SKL-19)
+	if actor.progression:
+		var active_tool: ItemResource = actor.get_active_tool()
+		if active_tool:
+			var harvest_skill: String = active_tool.get_tool_skill()
+			if not harvest_skill.is_empty():
+				actor.progression.add_raw_skill_exp(harvest_skill, HARVEST_HIT_RAW_EXP)
 
 	# Action finishes once 3 turns have elapsed
 	if turns_spent < TURNS_TO_HARVEST:

@@ -162,7 +162,7 @@ func recalculate_stats() -> void:
 	if progression:
 		# For each attribute bonus from progression, add to general stats (PRG-11)
 		for stat: String in progression.get_attribute_bonuses():
-			_general_stats[stat] = _general_stats.get(stat, 0) + progression.get_attribute_bonus(stat)
+			_general_stats[stat] = _general_stats.get(stat, Stats.DEFAULTS.get(stat, 0)) + progression.get_attribute_bonus(stat)
 
 	# Add stat modifiers from equipped items, categorizing hand weapons, ranged weapons, and armor/accessories (EQP-11)
 	if equipment:

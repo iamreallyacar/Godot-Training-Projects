@@ -39,6 +39,7 @@ func test_tool_items_and_properties() -> void:
 	assert_bool(axe.is_pickaxe()).is_false()
 	assert_bool(axe.is_equipment()).is_false()
 	assert_that(axe.tool_type).is_equal("axe")
+	assert_that(axe.get_tool_skill()).is_equal(Skills.CHOPPING)
 	assert_that(axe.max_stack).is_equal(1)
 
 	# Pickaxe verification
@@ -49,6 +50,7 @@ func test_tool_items_and_properties() -> void:
 	assert_bool(pickaxe.is_axe()).is_false()
 	assert_bool(pickaxe.is_equipment()).is_false()
 	assert_that(pickaxe.tool_type).is_equal("pickaxe")
+	assert_that(pickaxe.get_tool_skill()).is_equal(Skills.MINING)
 	assert_that(pickaxe.max_stack).is_equal(1)
 
 	# Stone drop verification
@@ -254,5 +256,127 @@ func test_harvest_action_pathfinds_then_harvests() -> void:
 	assert_bool(step_4_finished).is_true()
 	assert_that(player.inventory.count_item("wood")).is_equal(2)
 	assert_that(world.get_natural_resource_at(Vector2i(5, 7))).is_null()
+
+	world.free()
+
+
+# Tests that harvesting natural resources grants Chopping / Mining skill exp and Atk / Def attribute exp per hit (SKL-1, SKL-10, SKL-18, SKL-19, PRG-2, PRG-7)
+func test_harvest_grants_collection_skill_and_attribute_exp() -> void:
+	var world: World = _create_test_world()
+	var player: Character = _create_test_character(world, Vector2i(5, 5))
+
+	# Spawn an adjacent Tree at (5, 6)
+	var tree: NaturalResource = world.spawn_entity({
+		"kind": NaturalResource.KIND,
+		"resource_type": NaturalResource.TYPE_TREE,
+		"grid_x": 5,
+		"grid_y": 6,
+	}) as NaturalResource
+
+	# Verify initial exp state
+	assert_float(player.progression.get_skill_exp(Skills.CHOPPING)).is_equal(0.0)
+	assert_float(player.progression.get_attribute_exp(Stats.MAX_STAMINA)).is_equal(0.0)
+	assert_float(player.progression.get_attribute_exp(Stats.MAX_HP)).is_equal(0.0)
+	assert_float(player.progression.get_character_exp()).is_equal(0.0)
+
+	# Hold axe and initiate harvest
+	player.hold_tool("axe")
+	var axe_harvest: HarvestAction = HarvestAction.new(tree.entity_id)
+
+	# Turn 1: 10 raw exp -> 8.0 Chopping exp, 8.0 Character exp, 0.48 Stamina & 0.32 HP attr exp (SKL-19, PRG-2, PRG-7)
+	axe_harvest.perform(world, player)
+	assert_float(player.progression.get_skill_exp(Skills.CHOPPING)).is_equal_approx(8.0, 0.001)
+	assert_float(player.progression.get_character_exp()).is_equal_approx(8.0, 0.001)
+	assert_float(player.progression.get_attribute_exp(Stats.MAX_STAMINA)).is_equal_approx(0.48, 0.001)
+	assert_float(player.progression.get_attribute_exp(Stats.MAX_HP)).is_equal_approx(0.32, 0.001)
+
+	# Turn 2: another 8.0 exp -> total 16.0 Chopping, 16.0 Char, 0.96 Stamina & 0.64 HP attr exp
+	axe_harvest.perform(world, player)
+	assert_float(player.progression.get_skill_exp(Skills.CHOPPING)).is_equal_approx(16.0, 0.001)
+	assert_float(player.progression.get_character_exp()).is_equal_approx(16.0, 0.001)
+	assert_float(player.progression.get_attribute_exp(Stats.MAX_STAMINA)).is_equal_approx(0.96, 0.001)
+	assert_float(player.progression.get_attribute_exp(Stats.MAX_HP)).is_equal_approx(0.64, 0.001)
+
+	# Turn 3: finishes harvest -> total 24.0 Chopping, 24.0 Char, 1.44 Stamina & 0.96 HP attr exp
+	var finished_tree: bool = axe_harvest.perform(world, player)
+	assert_bool(finished_tree).is_true()
+	assert_float(player.progression.get_skill_exp(Skills.CHOPPING)).is_equal_approx(24.0, 0.001)
+	assert_float(player.progression.get_character_exp()).is_equal_approx(24.0, 0.001)
+	assert_float(player.progression.get_attribute_exp(Stats.MAX_STAMINA)).is_equal_approx(1.44, 0.001)
+	assert_float(player.progression.get_attribute_exp(Stats.MAX_HP)).is_equal_approx(0.96, 0.001)
+
+	# Now spawn an adjacent Rock at (6, 5) and mine with Pickaxe
+	var rock: NaturalResource = world.spawn_entity({
+		"kind": NaturalResource.KIND,
+		"resource_type": NaturalResource.TYPE_ROCK,
+		"grid_x": 6,
+		"grid_y": 5,
+	}) as NaturalResource
+
+	# Verify initial Mining and Def state
+	assert_float(player.progression.get_skill_exp(Skills.MINING)).is_equal(0.0)
+	assert_float(player.progression.get_attribute_exp(Stats.DEF)).is_equal(0.0)
+
+	player.hold_tool("pickaxe")
+	var pickaxe_harvest: HarvestAction = HarvestAction.new(rock.entity_id)
+
+	# Turn 1: 10 raw exp -> 8.0 Mining exp, Def attr exp 0.32, Max HP attr exp +0.48 (1.44), Char exp +8.0 (32.0)
+	pickaxe_harvest.perform(world, player)
+	assert_float(player.progression.get_skill_exp(Skills.MINING)).is_equal_approx(8.0, 0.001)
+	assert_float(player.progression.get_attribute_exp(Stats.DEF)).is_equal_approx(0.32, 0.001)
+	assert_float(player.progression.get_attribute_exp(Stats.MAX_HP)).is_equal_approx(1.44, 0.001)
+	assert_float(player.progression.get_character_exp()).is_equal_approx(32.0, 0.001)
+
+	world.free()
+
+
+# Tests that collection skill and attribute progression level up with carryover and raise base stats (SKL-20, SKL-21, PRG-5, PRG-6, PRG-11)
+func test_harvest_skill_and_attribute_level_up() -> void:
+	var world: World = _create_test_world()
+	var player: Character = _create_test_character(world, Vector2i(5, 5))
+	var initial_stamina: int = player.get_stat(Stats.MAX_STAMINA)
+
+	# Spawn adjacent Tree
+	var tree: NaturalResource = world.spawn_entity({
+		"kind": NaturalResource.KIND,
+		"resource_type": NaturalResource.TYPE_TREE,
+		"grid_x": 5,
+		"grid_y": 6,
+		"max_hits": 9999,
+	}) as NaturalResource
+
+	player.hold_tool("axe")
+
+	# Pre-load Chopping skill exp to 995.0 (just 5 exp away from 1000 level-up threshold)
+	player.progression._skills[Skills.CHOPPING] = {
+		"level": 1,
+		"exp": 995.0,
+		"potential": 100.0,
+	}
+
+	# Perform 1 harvest hit -> grants 8.0 Chopping exp
+	var harvest: HarvestAction = HarvestAction.new(tree.entity_id)
+	harvest.perform(world, player)
+
+	# 995.0 + 8.0 = 1003.0 exp -> levels up to 2 with 3.0 exp carried over (SKL-20, SKL-21)
+	assert_int(player.progression.get_skill_level(Skills.CHOPPING)).is_equal(2)
+	assert_float(player.progression.get_skill_exp(Skills.CHOPPING)).is_equal_approx(3.0, 0.001)
+
+	# Now pre-load Max Stamina attribute exp to 999.6
+	player.progression._attributes[Stats.MAX_STAMINA] = {
+		"level": 1,
+		"exp": 999.6,
+		"potential": 100.0,
+	}
+
+	# Perform another harvest hit -> grants 0.48 Max Stamina attr exp (at level 1)
+	harvest.perform(world, player)
+
+	# 999.6 + 0.48 = 1000.08 exp -> Max Stamina attribute levels up to 2 with 0.08 carried over (PRG-5, PRG-6)
+	assert_int(player.progression.get_attribute_level(Stats.MAX_STAMINA)).is_equal(2)
+	assert_float(player.progression.get_attribute_exp(Stats.MAX_STAMINA)).is_equal_approx(0.08, 0.001)
+
+	# Base Max Stamina increases by 1 due to attribute level-up (PRG-11)
+	assert_int(player.get_stat(Stats.MAX_STAMINA)).is_equal(initial_stamina + 1)
 
 	world.free()

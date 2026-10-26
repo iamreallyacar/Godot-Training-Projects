@@ -167,11 +167,11 @@ func _unhandled_input(event: InputEvent) -> void:
 		# Left clicking an attackable character beside you hits it once; one further away is walked to like any other tile
 		if target and World.are_adjacent(character.grid_pos, target.grid_pos):
 			action_requested.emit(AttackAction.new(target.entity_id))
-		# Left clicking a natural resource with active tool pathfinds adjacent and harvests it (MOV-16)
-		elif resource and character.is_holding_tool():
+		# Left clicking a natural resource with matching active tool pathfinds adjacent and harvests it (MOV-16)
+		elif resource and character.is_holding_tool() and character.get_active_tool() != null and character.get_active_tool().tool_type == resource.required_tool:
 			action_requested.emit(HarvestAction.new(resource.entity_id))
-		# Left clicking a natural resource without matching tool warns the player if adjacent
-		elif resource and World.are_adjacent(character.grid_pos, resource.grid_pos):
+		# Left clicking a natural resource without matching tool warns the player
+		elif resource:
 			world.log_message("[Player] Requires a %s to harvest" % resource.required_tool.capitalize())
 		# Your own tile enters its map on the world map, and picks up (or waits) anywhere else; any other tile is a move
 		elif tile_coord == character.grid_pos and world.is_world_map:

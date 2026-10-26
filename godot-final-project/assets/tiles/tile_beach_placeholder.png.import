@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dra78b6sdje68"
-path="res://.godot/imported/BeachPlaceholderTile.png-0d7c797e94c8bd8bd433a26dfd7f5a08.ctex"
+path="res://.godot/imported/tile_beach_placeholder.png-c3d9136a22331f1f57578f3a3eeca199.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/tiles/BeachPlaceholderTile.png"
-dest_files=["res://.godot/imported/BeachPlaceholderTile.png-0d7c797e94c8bd8bd433a26dfd7f5a08.ctex"]
+source_file="res://assets/tiles/tile_beach_placeholder.png"
+dest_files=["res://.godot/imported/tile_beach_placeholder.png-c3d9136a22331f1f57578f3a3eeca199.ctex"]
 
 [params]
 

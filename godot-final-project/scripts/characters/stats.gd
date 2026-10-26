@@ -5,20 +5,30 @@ class_name Stats
 # Species and class resources still store them as text keys, which recalculate_stats checks against this list
 
 const MAX_HP: String = "max_hp"
+const MAX_SP: String = "max_sp"
+const MAX_STAMINA: String = "max_stamina"
 const ATK: String = "atk"
 const DEF: String = "def"
 const SPEED: String = "speed"
 const ACC: String = "acc"
 const EVA: String = "eva"
+const MYS: String = "mys"
+const RES: String = "res"
+const CHA: String = "cha"
 
 # Each stat's value when neither species nor class sets it
 const DEFAULTS: Dictionary[String, int] = {
 	MAX_HP: 100,
+	MAX_SP: 0,
+	MAX_STAMINA: 100,
 	ATK: 0,
 	DEF: 0,
 	SPEED: 100,
 	ACC: 100,
 	EVA: 0,
+	MYS: 0,
+	RES: 0,
+	CHA: 0,
 }
 
 # A stat's Potential (levelling speed multiplier) is stored under the stat's name plus this, e.g. "atk_potential"

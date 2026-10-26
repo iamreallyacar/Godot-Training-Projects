@@ -2,6 +2,25 @@
 
 ## Current Tasks
 
+1. Production Stations & Material Crafting (Phase 5 - Step 3):
+	- Add placeable Production Station entities: Crafting, Carpentry, Stonework, Blacksmithing, Cooking (`PST-1`, `BLD-11`, `BLD-12`)
+	- Implement recipe data and CraftingManager consuming harvested Wood and Stone (`SKL-5`, `SKL-6`, `SKL-7`)
+	- Add Crafting Window UI for adjacent station interaction
+	- Award production skill EXP upon recipe completion
+	- Create dedicated test scenario `test_crafting_stations.tscn` and unit tests
+
+2. Ladders & Multi-floor Buildings (Phase 5 - Step 4):
+	- Add Ladder item and Carpentry crafting recipe (`LAD-1`, `BLP-3`)
+	- Room roof platform generation for enclosed ground rooms (`LAD-5`, `LAD-13`)
+	- Ladder placement against inside wall and vertical transition between Ground & First Floor (`LAD-6`, `LAD-7`, `LAD-8`)
+	- Roof hiding when entering ground room and inter-floor pathfinding (`LAD-10`, `LAD-12`)
+	- Create dedicated test scenario `test_ladders_and_roofs.tscn` and unit tests
+
+3. Shovels & Ground Digging (Phase 5 - Step 5):
+	- Add Shovel tool item with infinite durability (`TLS-3`, `TLS-5`)
+	- Implement 3-turn DigAction yielding dirt/clay and training Digging skill (`TLS-3`, `TLS-8`, `TLS-9`, `SKL-10`)
+	- Update `test_tools_and_harvesting.tscn` and unit tests
+
 ## Long Term Plan
 
 1. Phase 1 – Finish equipment
@@ -28,17 +47,17 @@
 6. Adjust UI
 7. Figure out how cultivation fits into the game
 8. Additional local map / biome tiles 48 x 48 (currently using placeholder files in `res://assets/tiles/`):
-	1. Mountain Tile (`MountainPlaceholderTile.png`)
-	2. Cave Tile (`CavePlaceholderTile.png`)
-	3. Beach Tile (`BeachPlaceholderTile.png`)
-	4. Ocean / Water Tile (`OceanPlaceholderTile.png`)
-	5. Settlement floor / structure foundation tile (`Placeholder Tile.png` in `home_settlement.tscn`)
+	1. Mountain Tile (`tile_mountain_placeholder.png`)
+	2. Cave Tile (`tile_cave_placeholder.png`)
+	3. Beach Tile (`tile_beach_placeholder.png`)
+	4. Ocean / Water Tile (`tile_ocean_placeholder.png`)
+	5. Settlement floor / structure foundation tile (`tile_foundation_placeholder.png` in `home_settlement.tscn`)
 9. Additional world map tiles 48 x 48:
 	1. Mountain
 	2. Cave / Dungeon entrance
 	3. Beach
 	4. Ocean
-10. Character & creature sprites (currently all sharing `Character Sprite Testing.png`):
+10. Character & creature sprites (currently all sharing `character_test_placeholder.png`):
 	1. Player character sprite / sprite sheet (directional idle / walk)
 	2. Hostile enemy sprites
 	3. NPC / Townsfolk sprites

@@ -78,7 +78,7 @@
 | ID    | Requirements                                                                                | Priority    |
 | ----- | ------------------------------------------------------------------------------------------- | ----------- |
 | SKL-1 | Skills improve by using them                                                                | Implemented |
-| SKL-2 | Each skill has an associated attribute (see [[#Skill Catalog]])                             | Implemented |
+| SKL-2 | Each skill has between 1 and 5 associated attributes with defined percentage weights (see [[#Skill Catalog]]) | Implemented |
 | SKL-3 | Actions only trains skills it uses                                                          | Medium      |
 | SKL-4 | PCs and NPCs can both learn and use any skills                                              | Medium      |
 
@@ -118,8 +118,8 @@
 | SKL-19 | Gain in skill exp equals raw skill exp multiplied by potential divided by 100 plus 25 times current skill level: `Raw Skill Exp × (Potential / (100 + 25 × Skill Level))` | Implemented |
 | SKL-20 | Skills require 1,000 skill exp to level up                                                                                                                                | Implemented |
 | SKL-21 | When a skill reaches 1,000 skill exp or more, it levels up, 1,000 skill exp is deducted, and excess exp carries over                                                      | Implemented |
-| SKL-22 | Sword, Mace, Spear, Bow, Two-handed, and Dual wield skills are associated with Atk                                                                                        | Implemented |
-| SKL-23 | Shield skill is associated with Def                                                                                                                                       | Implemented |
+| SKL-22 | Sword, Mace, Spear, Bow, Two-handed, and Dual wield skills have associated attributes with defined percentage weights (see [[#Skill Catalog]])                           | Implemented |
+| SKL-23 | Shield skill has Def and Max HP as associated attributes with defined percentage weights (see [[#Skill Catalog]])                                                         | Implemented |
 | SKL-24 | Landing a physical attack while dual wielding grants 10 raw skill exp to main hand weapon, 10 raw skill exp to off hand weapon, and 10 raw skill exp to Dual wield skill | Implemented |
 | SKL-25 | Landing a physical attack while two-handing grants double skill exp (20 raw skill exp)                                                                                    | Implemented |
 | SKL-26 | Landing a ranged attack with a bow grants 10 raw skill exp to Bow skill                                                                                                   | Implemented |
@@ -131,24 +131,31 @@
 
 | Skill | Category | Associated Stat | Training Action | Equipment / Condition | Status |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Sword** | Combat (Weapon) | Atk | Land physical attack | Main hand or off hand Sword | Implemented |
-| **Mace** | Combat (Weapon) | Atk | Land physical attack | Main hand or off hand Mace | Implemented |
-| **Spear** | Combat (Weapon) | Atk | Land physical attack | Main hand or off hand Spear | Implemented |
-| **Bow** | Combat (Weapon) | Atk | Land ranged attack | Ranged slot Bow | Implemented |
-| **Two-handed** | Combat (Style) | Atk | Land physical attack | Melee weapon in one hand, other hand empty | Implemented |
-| **Dual wield** | Combat (Style) | Atk | Land physical attack | Melee weapons in both hands | Implemented |
-| **Shield** | Combat (Style) | Def | Hit by enemy attack while equipped | Shield equipped in off hand | Implemented |
-| **Casting** | Magic | Mys | Cast a spell | Consumes SP | Medium |
-| **Mystical Arts** | Magic | Mys | Activate cultivation technique | Consumes SP | Medium |
-| **Crafting** | Production | Atk | Complete crafting queue item | Crafting Station | Medium |
-| **Carpentry** | Production | Def | Complete carpentry queue item | Carpentry Station | Medium |
-| **Stonework** | Production | Def | Complete stonework queue item | Stonework Station | Medium |
-| **Blacksmithing**| Production | Atk | Complete smithing queue item | Blacksmith Station | Medium |
-| **Cooking** | Production | Luk | Prepare meal or food item | Cooking Station | Medium |
-| **Foraging** | Collection | Cha | Harvest plants/herbs on ground | Wild herb/plant tile | Medium |
-| **Chopping** | Collection | Atk | Chop tree down (3 turns) | Requires Axe in hand | High |
-| **Mining** | Collection | Def | Mine rock or ore deposit (3 turns) | Requires Pickaxe in hand | High |
-| **Digging** | Collection | Spd | Dig dirt/ground tile (3 turns) | Requires Shovel in hand | Medium |
+| **Sword** | Combat (Weapon) | Atk (70%), Def (30%) | Land physical attack | Main hand or off hand Sword | Implemented |
+| **Mace** | Combat (Weapon) | Atk (70%), Max HP (30%) | Land physical attack | Main hand or off hand Mace | Implemented |
+| **Spear** | Combat (Weapon) | Atk (70%), Stamina (30%) | Land physical attack | Main hand or off hand Spear | Implemented |
+| **Dagger** | Combat (Weapon) | Atk (70%), SP (30%) | Land physical attack | Main hand or off hand Dagger | Medium |
+| **Barehanded** | Combat (Weapon) | Max HP (70%), Atk (30%) | Land physical attack | Hands empty | Medium |
+| **Bow** | Combat (Weapon) | Stamina (70%), Atk (30%) | Land ranged attack | Ranged slot Bow | Implemented |
+| **Crossbow** | Combat (Weapon) | Atk (70%), Def (30%) | Land ranged attack | Ranged slot Crossbow | Medium |
+| **Gun** | Combat (Weapon) | Atk (70%), SP (30%) | Land ranged attack | Ranged slot Gun | Medium |
+| **Two-handed** | Combat (Style) | Atk (70%), Stamina (30%) | Land physical attack | Melee weapon in one hand, other hand empty | Implemented |
+| **Dual wield** | Combat (Style) | Stamina (70%), Atk (30%) | Land physical attack | Melee weapons in both hands | Implemented |
+| **Shield** | Combat (Style) | Def (70%), Max HP (30%) | Hit by enemy attack while equipped | Shield equipped in off hand | Implemented |
+| **Heavy Armor** | Combat (Style) | Def (70%), Max HP (30%) | Hit by enemy attack while equipped | Heavy armor equipped | Medium |
+| **Light Armor** | Combat (Style) | Stamina (70%), Res (30%) | Evade or take damage while equipped | Light armor equipped | Medium |
+| **Casting** | Magic | Mys (70%), SP (30%) | Cast a spell | Consumes SP | Medium |
+| **Mystical Arts** | Magic | Mys (70%), Res (30%) | Activate cultivation technique | Consumes SP | Medium |
+| **Crafting** | Production | Cha (60%), SP (40%) | Complete crafting queue item | Crafting Station | Medium |
+| **Carpentry** | Production | Def (60%), Stamina (40%) | Complete carpentry queue item | Carpentry Station | Medium |
+| **Stonework** | Production | Def (60%), Max HP (40%) | Complete stonework queue item | Stonework Station | Medium |
+| **Blacksmithing**| Production | Atk (60%), Stamina (40%) | Complete smithing queue item | Blacksmith Station | Medium |
+| **Cooking** | Production | Max HP (60%), Stamina (40%) | Prepare meal or food item | Cooking Station | Medium |
+| **Chopping** | Collection | Stamina (60%), Max HP (40%) | Chop tree down (3 turns) | Requires Axe in hand | Implemented |
+| **Mining** | Collection | Max HP (60%), Def (40%) | Mine rock or ore deposit (3 turns) | Requires Pickaxe in hand | Implemented |
+| **Digging** | Collection | Stamina (60%), Def (40%) | Dig dirt/ground tile (3 turns) | Requires Shovel in hand | Medium |
+| **Foraging** | Collection | Cha (60%), Res (40%) | Harvest plants/herbs on ground | Wild herb/plant tile | Medium |
+| **Farming** | Collection | Stamina (60%), Max HP (40%) | Till or tend crop tile (3 turns) | Requires Hoe in hand | Medium |
 
 ## Stats
 
@@ -187,35 +194,36 @@ How Acc, Eva and Res apply to attacks is in [[Requirements/Combat#Hit Rules]].
 
 ### General Stats
 
-| ID     | Requirements  | Priority |
-| ------ | ------------- | -------- |
-| STA-15 | Luk: luck     | Medium   |
-| STA-16 | Cha: charisma | Medium   |
+| ID     | Requirements                                                                     | Priority    |
+| ------ | -------------------------------------------------------------------------------- | ----------- |
+| STA-15 | Luk: luck                                                                        | Medium      |
+| STA-16 | Cha: charisma                                                                    | Medium      |
+| STA-17 | Luk, Spd, Acc, Eva, and Element affinities cannot be leveled up by skills or food | Implemented |
 
 ### Stat & Attribute Catalog
 
 | Stat | Key | Category | Primary Function | Source / Depletion / Levelling | Status |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Health** | HP / Max HP | Combat (Vital) | Life pool; reaching 0 defeats character | Restored by rest, food, items; +10 per attribute level | Implemented |
-| **Spirit** | SP / Max SP | Combat (Vital) | Consumed to cast spells and mystical arts | Restored by sleep and meditation | Medium |
-| **Stamina** | STM / Max Stamina | Survival | Consumed by movement and harvesting | Restored by sleeping | Medium |
+| **Health** | HP / Max HP | Combat (Vital) | Life pool; reaching 0 defeats character | Restored by rest, food, items; leveled via associated skills/food; +10 per attribute level | Implemented |
+| **Spirit** | SP / Max SP | Combat (Vital) | Consumed to cast spells and mystical arts | Restored by sleep, meditation; leveled via associated skills/food; +1 per attribute level | Medium |
+| **Stamina** | STM / Max Stamina | Survival | Consumed by movement and harvesting | Restored by sleeping; leveled via associated skills/food; +1 per attribute level | Medium |
 | **Hunger** | HNG / Max Hunger | Survival | Drains over time; causes starvation penalties | Restored by eating food | Medium |
 | **Sleep** | SLP / Max Sleep | Survival | Drains over time; causes fatigue penalties | Restored by sleeping | Medium |
-| **Attack** | Atk | Combat | Scales physical damage | Leveled via physical weapon skills | Implemented |
-| **Defense**| Def | Combat | Reduces incoming physical damage | Leveled via Shield skill / armor | Implemented |
-| **Accuracy**| Acc | Combat | Determines physical hit chance against evasion | Leveled via weapon skills | Implemented |
-| **Evasion** | Eva | Combat | Determines chance to dodge physical attacks | Leveled via dodging / mobility | Implemented |
-| **Mystic** | Mys | Combat | Scales damage and strength of spells & mystical arts | Leveled via magic skills | Medium |
-| **Resistance**| Res | Combat | Defence against spells and mystical arts | Leveled via cultivation / defensive arts | Medium |
-| **Speed**  | Spd | Combat | Dictates energy accumulation per simulation tick | Leveled via breakthrough / progression | Implemented |
+| **Attack** | Atk | Combat | Scales physical damage | Leveled via associated skills/food; +1 per attribute level | Implemented |
+| **Defense**| Def | Combat | Reduces incoming physical damage | Leveled via associated skills/food; +1 per attribute level | Implemented |
+| **Accuracy**| Acc | Combat | Determines physical hit chance against evasion | Breakthrough, traits, gear only (cannot level via skills or food) | Implemented |
+| **Evasion** | Eva | Combat | Determines chance to dodge physical attacks | Breakthrough, traits, gear only (cannot level via skills or food) | Implemented |
+| **Mystic** | Mys | Combat | Scales damage and strength of spells & mystical arts | Leveled via associated skills/food; +1 per attribute level | Medium |
+| **Resistance**| Res | Combat | Defence against spells and mystical arts | Leveled via associated skills/food; +1 per attribute level | Medium |
+| **Speed**  | Spd | Combat | Dictates energy accumulation per simulation tick | Breakthrough and cultivation only (cannot level via skills or food) | Implemented |
 | **Potential**| Potential | Progression | Levelling speed multiplier for individual stats/skills | Default 100; raised by food and cultivation | Implemented |
-| **Fire** | Fire | Element | Fire element damage, technique scaling, and resistance | Cultivation tiers and breakthroughs | Medium |
-| **Water**| Water | Element | Water element damage, technique scaling, and resistance | Cultivation tiers and breakthroughs | Medium |
-| **Earth**| Earth | Element | Earth element damage, technique scaling, and resistance | Cultivation tiers and breakthroughs | Medium |
-| **Metal**| Metal | Element | Metal element damage, technique scaling, and resistance | Cultivation tiers and breakthroughs | Medium |
-| **Wood** | Wood | Element | Wood element damage, technique scaling, and resistance | Cultivation tiers and breakthroughs | Medium |
-| **Luck** | Luk | General | Influences RNG rolls, rare drops, and critical chance | Leveled via Cooking / events | Medium |
-| **Charisma**| Cha | General | Influences NPC interactions, trade prices, and recruitment | Leveled via leadership / social | Medium |
+| **Fire** | Fire | Element | Fire element damage, technique scaling, and resistance | Cultivation tiers and breakthroughs only | Medium |
+| **Water**| Water | Element | Water element damage, technique scaling, and resistance | Cultivation tiers and breakthroughs only | Medium |
+| **Earth**| Earth | Element | Earth element damage, technique scaling, and resistance | Cultivation tiers and breakthroughs only | Medium |
+| **Metal**| Metal | Element | Metal element damage, technique scaling, and resistance | Cultivation tiers and breakthroughs only | Medium |
+| **Wood** | Wood | Element | Wood element damage, technique scaling, and resistance | Cultivation tiers and breakthroughs only | Medium |
+| **Luck** | Luk | General | Influences RNG rolls, rare drops, and critical chance | Breakthrough, traits, gear only (cannot level via skills or food) | Medium |
+| **Charisma**| Cha | General | Influences NPC interactions, trade prices, and recruitment | Leveled via associated skills/food; +1 per attribute level | Medium |
 
 ## Traits
 
@@ -257,7 +265,7 @@ skill use → skill exp (`SKL-1`) + level exp (`PRG-2`). Raw skill exp feeds raw
 | PRG-4  | Each stat and skill has its own individual Potential value, starting and defaulting to 100                                                                                                            | Implemented |
 | PRG-5  | Attributes require 1,000 attribute exp to level up                                                                                                                                                    | Implemented |
 | PRG-6  | When an attribute levels up, 1,000 attribute exp is deducted and excess exp carries over                                                                                                              | Implemented |
-| PRG-7  | Gaining raw skill exp grants 10% of that raw amount as raw attribute exp to the skill's associated attribute                                                                                           | Implemented |
+| PRG-7  | Gaining raw skill exp grants 10% of that raw amount distributed to the skill's associated attributes according to their defined percentage weights                    | Implemented |
 | PRG-8  | Character exp required to reach the next character level is `500 + 300 × Character Level`                                                                                                             | Implemented |
 | PRG-9  | When a character reaches the required character exp, they level up, the required exp is deducted, and excess exp carries over                                                                        | Implemented |
 | PRG-10 | Gain in attribute exp equals raw attribute exp multiplied by potential divided by 100 plus 25 times current attribute level: `Raw Attribute Exp × (Potential / (100 + 25 × Attribute Level))`          | Implemented |
