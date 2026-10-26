@@ -94,3 +94,42 @@ func test_pickup_round_trip() -> void:
 	var pickup_action: Action = Actions.from_dict(PickUpAction.new().to_dict())
 	assert_object(pickup_action).is_instanceof(PickUpAction)
 	assert_str(pickup_action.get_type()).is_equal(PickUpAction.TYPE)
+
+
+# A harvest action survives the trip and inherits from TargetedAction
+func test_harvest_round_trip_and_inheritance() -> void:
+	# Harvest action round-trip
+	var original: HarvestAction = HarvestAction.new(15)
+	original.turns_spent = 2
+	var action: Action = Actions.from_dict(original.to_dict())
+	assert_object(action).is_instanceof(HarvestAction)
+	assert_object(action).is_instanceof(TargetedAction)
+	var harvest: HarvestAction = action as HarvestAction
+	assert_int(harvest.target_id).is_equal(15)
+	assert_int(harvest.turns_spent).is_equal(2)
+
+
+# A place structure action survives the trip and inherits from TargetedAction
+func test_place_structure_round_trip_and_inheritance() -> void:
+	# Place structure action round-trip
+	var original: PlaceStructureAction = PlaceStructureAction.new("wall", Vector2i(4, 5), Vector2i(4, 6))
+	var action: Action = Actions.from_dict(original.to_dict())
+	assert_object(action).is_instanceof(PlaceStructureAction)
+	assert_object(action).is_instanceof(TargetedAction)
+	var place: PlaceStructureAction = action as PlaceStructureAction
+	assert_str(place.item_id).is_equal("wall")
+	assert_vector(place.tile_a).is_equal(Vector2i(4, 5))
+	assert_vector(place.tile_b).is_equal(Vector2i(4, 6))
+
+
+# A dismantle structure action survives the trip and inherits from TargetedAction
+func test_dismantle_structure_round_trip_and_inheritance() -> void:
+	# Dismantle structure action round-trip
+	var original: DismantleStructureAction = DismantleStructureAction.new(42, DismantleStructureAction.MODE_MINE)
+	var action: Action = Actions.from_dict(original.to_dict())
+	assert_object(action).is_instanceof(DismantleStructureAction)
+	assert_object(action).is_instanceof(TargetedAction)
+	var dismantle: DismantleStructureAction = action as DismantleStructureAction
+	assert_int(dismantle.target_id).is_equal(42)
+	assert_str(dismantle.mode).is_equal(DismantleStructureAction.MODE_MINE)
+

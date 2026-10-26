@@ -2,14 +2,6 @@
 
 ## Current Tasks
 
-1. Carried Furniture and Construction Interactions (Phase 5 - Step 3):
-	- Grabbing building parts/furniture from inventory as carried furniture displayed above character head (`BLD-5`, `GSC-31`)
-	- Placement silhouette preview hovering over tile boundary edges (`BLD-6`), middle-click rotates horizontal/vertical (`BLD-7`)
-	- Right-clicking map pathfinds and places structure (`BLD-8`), left-click moves without placing (`BLD-9`), left-clicking player character cancels placement (`BLD-10`)
-	- Construction permissions on maps and claimed land (`BLD-1`, `BLD-2`, `BLD-3`, `BLD-4`)
-	- Placed structure retrieval: empty hands right-click picks up structure (`BLD-11`); active pickaxe right-click mines and returns item whole (`BLD-12`)
-	- Unclaimed map weekly reset structure wipe (`WKC-6`)
-
 ## Long Term Plan
 
 1. Phase 1 – Finish equipment

@@ -231,8 +231,8 @@ func get_overall_danger_level() -> int:
 
 # Computes danger level from a given reputation value (MAP-12)
 static func calculate_danger_level_from_reputation(rep: int) -> int:
-	# Calculate base danger plus 1 per 100 reputation
-	return BASE_DANGER_LEVEL + (rep / REPUTATION_PER_DANGER_LEVEL)
+	# Calculate base danger plus 1 per 100 reputation using float division to avoid integer division warning (BUG-9)
+	return BASE_DANGER_LEVEL + int(float(rep) / float(REPUTATION_PER_DANGER_LEVEL))
 
 
 # Returns the current week from the clock or the stored week count

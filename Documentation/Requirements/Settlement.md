@@ -47,18 +47,18 @@ Building parts are in [[Requirements/Objects#Building Parts]].
 
 | ID    | Requirements                                                                                  | Priority |
 | ----- | --------------------------------------------------------------------------------------------- | -------- |
-| BLD-1 | Building can be done on any map (maps that are not settlements reset weekly, see `WKC-2`)     | High     |
-| BLD-2 | Permanent facilities, stations, and houses require claimed land to avoid being reset (see `WKC-6`) | High     |
-| BLD-3 | Construction permissions apply everywhere on player-owned land                               | Medium   |
-| BLD-4 | All players have permission to construct on player-owned settlements                          | Medium   |
-| BLD-5 | Grabbing a building part or furniture as carried furniture displays it held above the character's head | High |
-| BLD-6 | While carrying furniture, hovering the mouse cursor over the map displays a placement silhouette on tile boundary edges | High |
-| BLD-7 | Middle-clicking while carrying furniture rotates the placement silhouette between horizontal and vertical orientations | High |
-| BLD-8 | Right-clicking the map while carrying furniture pathfinds to the placement edge and places the structure down | High |
-| BLD-9 | Left-clicking the map while carrying furniture moves the character to that tile without placing or canceling the carried furniture | Medium |
-| BLD-10 | Left-clicking the player character while carrying furniture cancels placement and returns the item to inventory | Medium |
-| BLD-11 | Placed furniture, walls, and doors can be picked up by hand with right-click when hands are empty, returning them to carried furniture | High |
-| BLD-12 | Placed furniture, walls, and doors can be mined with an active pickaxe, returning the item whole to the player's inventory | High |
+| BLD-1 | Building can be done on any map (maps that are not settlements reset weekly, see `WKC-2`)     | Implemented |
+| BLD-2 | Permanent facilities, stations, and houses require claimed land to avoid being reset (see `WKC-6`) | Implemented |
+| BLD-3 | Construction permissions apply everywhere on player-owned land                               | Implemented |
+| BLD-4 | All players have permission to construct on player-owned settlements                          | Implemented |
+| BLD-5 | Grabbing a building part or furniture as carried furniture displays it held above the character's head | Implemented |
+| BLD-6 | While carrying furniture, hovering the mouse cursor over the map displays a placement silhouette on tile boundary edges | Implemented |
+| BLD-7 | Middle-clicking while carrying furniture rotates the placement silhouette between horizontal and vertical orientations | Implemented |
+| BLD-8 | Right-clicking the map while carrying furniture pathfinds to the placement edge and places the structure down | Implemented |
+| BLD-9 | Left-clicking the map while carrying furniture moves the character to that tile without placing or canceling the carried furniture | Implemented |
+| BLD-10 | Left-clicking the player character while carrying furniture cancels placement and returns the item to inventory | Implemented |
+| BLD-11 | Placed furniture, walls, and doors can be picked up by hand with right-click when hands are empty, returning them to carried furniture | Implemented |
+| BLD-12 | Placed furniture, walls, and doors can be mined with an active pickaxe, returning the item whole to the player's inventory | Implemented |
 | BLD-13 | Dismantling placed furniture, walls, or doors into component materials requires a hammer (see [[Ideas#Dismantling Table]]) | Low |
 
 # Ladders

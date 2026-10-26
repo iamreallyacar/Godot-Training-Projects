@@ -1,4 +1,4 @@
-extends Action
+extends TargetedAction
 class_name DismantleStructureAction
 
 # Picks up or mines a placed boundary structure, removing it from the map (BLD-11, BLD-12).
@@ -13,8 +13,6 @@ const MODE_MINE: String = "mine"
 var target_id: int = -1
 # Dismantle mode: "pickup" (empty hands) or "mine" (pickaxe)
 var mode: String = MODE_PICKUP
-# Cached path for walking adjacent to the target structure
-var _path: Array[Vector2i] = []
 
 
 # Initializes a dismantle structure action
@@ -28,6 +26,23 @@ func get_type() -> String:
 	return TYPE
 
 
+# Returns the target boundary structure entity from the world
+func _get_structure(world: World) -> BoundaryStructure:
+	return world.boundary_structures.get(target_id)
+
+
+# Returns true if the actor is standing on either tile forming the boundary structure edge
+func _is_at_target(world: World, actor: Character) -> bool:
+	var structure: BoundaryStructure = _get_structure(world)
+	return structure != null and (actor.grid_pos == structure.tile_a or actor.grid_pos == structure.tile_b)
+
+
+# Returns candidate target tiles for the boundary structure edge
+func _get_target_tiles(world: World) -> Array[Vector2i]:
+	var structure: BoundaryStructure = _get_structure(world)
+	return [structure.tile_a, structure.tile_b] if structure != null else []
+
+
 # Checks whether the actor can start or perform this action
 func is_valid(world: World, actor: Character) -> bool:
 	# Actor must not be defeated
@@ -35,7 +50,7 @@ func is_valid(world: World, actor: Character) -> bool:
 		return false
 
 	# Target structure must exist in world
-	var structure: BoundaryStructure = world.boundary_structures.get(target_id)
+	var structure: BoundaryStructure = _get_structure(world)
 	if structure == null:
 		return false
 
@@ -52,79 +67,18 @@ func is_valid(world: World, actor: Character) -> bool:
 		return false
 
 	# Must already be on one of the edge tiles or find a reachable path to one
-	if actor.grid_pos == structure.tile_a or actor.grid_pos == structure.tile_b:
+	if _is_at_target(world, actor):
 		return true
-
-	var path_a: Array[Vector2i] = world.find_path(actor, structure.tile_a)
-	var path_b: Array[Vector2i] = world.find_path(actor, structure.tile_b)
-	return path_a.size() >= 2 or path_b.size() >= 2
+	return _has_path_to_target(world, actor)
 
 
-# Checks whether the action can continue making progress on the next turn
-func can_progress(world: World, actor: Character) -> bool:
-	# Ensure basic validity rules remain satisfied
-	if not is_valid(world, actor):
-		return false
-
-	var structure: BoundaryStructure = world.boundary_structures.get(target_id)
-	if structure == null:
-		return false
-
-	# If standing on edge tiles, ready to dismantle
-	if actor.grid_pos == structure.tile_a or actor.grid_pos == structure.tile_b:
-		return true
-
-	# If not adjacent, verify path remains open
-	if not _path.is_empty():
-		return true
-	var path_a: Array[Vector2i] = world.find_path(actor, structure.tile_a)
-	var path_b: Array[Vector2i] = world.find_path(actor, structure.tile_b)
-	return path_a.size() >= 2 or path_b.size() >= 2
-
-
-# Returns the energy cost for this step (1 turn per action step)
-func get_step_cost(world: World, actor: Character) -> int:
-	var structure: BoundaryStructure = world.boundary_structures.get(target_id)
-	if structure and (actor.grid_pos == structure.tile_a or actor.grid_pos == structure.tile_b):
-		return 1
-	return world.turns_per_step
-
-
-# Performs one turn of the dismantle action: walking towards the structure or removing it
-func perform(world: World, actor: Character) -> bool:
-	var structure: BoundaryStructure = world.boundary_structures.get(target_id)
+# Performs boundary structure retrieval when standing adjacent (BLD-11, BLD-12)
+func _perform_interaction(world: World, actor: Character) -> bool:
+	var structure: BoundaryStructure = _get_structure(world)
 	if structure == null:
 		return true
 
-	# 1. If not yet adjacent to the edge, take one step along the path towards tile_a or tile_b
-	if actor.grid_pos != structure.tile_a and actor.grid_pos != structure.tile_b:
-		# Recalculate path if empty or next tile became blocked
-		if _path.is_empty() or world.is_tile_blocked_for(actor, _path[0]):
-			var path_a: Array[Vector2i] = world.find_path(actor, structure.tile_a)
-			var path_b: Array[Vector2i] = world.find_path(actor, structure.tile_b)
-			if path_a.is_empty() and path_b.is_empty():
-				return true
-			if not path_a.is_empty() and not path_b.is_empty():
-				_path = path_a if path_a.size() <= path_b.size() else path_b
-			elif not path_a.is_empty():
-				_path = path_a
-			else:
-				_path = path_b
-
-			if not _path.is_empty():
-				_path.remove_at(0)
-
-		# No path found towards either tile
-		if _path.is_empty():
-			return true
-
-		# Step one tile towards the edge
-		var next_tile: Vector2i = _path[0]
-		_path.remove_at(0)
-		world.step_to(actor, next_tile)
-		return false
-
-	# 2. When standing adjacent to the structure, retrieve it (BLD-11, BLD-12)
+	# Determine item ID to return
 	var item_id: String = structure.item_id
 	if item_id.is_empty():
 		item_id = structure.structure_type
@@ -149,7 +103,6 @@ func perform(world: World, actor: Character) -> bool:
 				"grid_y": actor.grid_pos.y,
 			})
 		world.log_message("[World] Mined %s" % item_id.capitalize())
-
 	return true
 
 

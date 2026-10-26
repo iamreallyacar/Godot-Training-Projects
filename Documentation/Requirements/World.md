@@ -44,7 +44,7 @@ Also occurring on the weekly cycle: exploration teams return (`ROL-16`) and humi
 | WKC-3 | A map due for reset that has a player on it delays resetting until all players leave                                 | Implemented |
 | WKC-4 | Maps regenerate enemies on weekly reset                                                                               | Implemented |
 | WKC-5 | Maps regenerate items on weekly reset                                                                                 | Medium      |
-| WKC-6 | Weekly reset on unclaimed maps deletes all player-built structures and player-dropped items                           | Medium      |
+| WKC-6 | Weekly reset on unclaimed maps deletes all player-built structures and player-dropped items                           | Implemented |
 | WKC-7 | Weekly reset on unclaimed maps resets fog of war back to unexplored (see `MAP-24`)                                   | Medium      |
 
 # Maps

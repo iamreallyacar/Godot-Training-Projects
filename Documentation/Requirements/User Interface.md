@@ -114,7 +114,7 @@ The info hub displays info about the character on the hovered tile.
 | GSC-28 | Right-clicking an item in the inventory triggers that item's primary function                                               | Medium      |
 | GSC-29 | Right-clicking weapons, shields, or armour equips the item and swaps with existing equipment                                | Medium      |
 | GSC-30 | Right-clicking food consumes the item                                                                                        | Medium      |
-| GSC-31 | Right-clicking building parts or furniture causes the character to grab it as carried furniture (see `BLD-5`)                | High        |
+| GSC-31 | Right-clicking building parts or furniture causes the character to grab it as carried furniture (see `BLD-5`)                | Implemented |
 | GSC-32 | Middle-clicking an item in the inventory opens a context menu with secondary actions                                        | Medium      |
 | GSC-33 | Middle-clicking food in the inventory provides an option to grab it as a carried item for gifting (see `MOV-14`)            | Medium      |
 | GSC-34 | Middle-clicking building parts or furniture in the inventory provides an option to grab it as a carried item                | Medium      |

@@ -1,4 +1,4 @@
-extends Action
+extends TargetedAction
 class_name PlaceStructureAction
 
 # Places a carried boundary structure (wall or door) along an edge between two adjacent tiles (BLD-8).
@@ -11,8 +11,6 @@ var item_id: String = ""
 var tile_a: Vector2i = Vector2i.ZERO
 # Second tile sharing the boundary edge
 var tile_b: Vector2i = Vector2i.ZERO
-# Cached path for walking adjacent to the target edge
-var _path: Array[Vector2i] = []
 
 
 # Initializes a place structure action with target edge and item id
@@ -27,6 +25,16 @@ func get_type() -> String:
 	return TYPE
 
 
+# Returns true if the actor is standing on either tile forming the boundary edge
+func _is_at_target(_world: World, actor: Character) -> bool:
+	return actor.grid_pos == tile_a or actor.grid_pos == tile_b
+
+
+# Returns candidate target tiles for the edge
+func _get_target_tiles(_world: World) -> Array[Vector2i]:
+	return [tile_a, tile_b]
+
+
 # Checks whether the actor can start or perform this placement action
 func is_valid(world: World, actor: Character) -> bool:
 	# Actor must not be defeated and must be carrying the matching furniture item (BLD-5, BLD-8)
@@ -38,71 +46,14 @@ func is_valid(world: World, actor: Character) -> bool:
 		return false
 
 	# Must already be standing on one of the edge tiles or find a reachable path to one
-	if actor.grid_pos == tile_a or actor.grid_pos == tile_b:
+	if _is_at_target(world, actor):
 		return true
-
-	var path_a: Array[Vector2i] = world.find_path(actor, tile_a)
-	var path_b: Array[Vector2i] = world.find_path(actor, tile_b)
-	return path_a.size() >= 2 or path_b.size() >= 2
+	return _has_path_to_target(world, actor)
 
 
-# Checks whether the action can continue making progress on the next turn
-func can_progress(world: World, actor: Character) -> bool:
-	# Ensure basic validity rules remain satisfied
-	if not is_valid(world, actor):
-		return false
-
-	# If standing on edge tiles, ready to place
-	if actor.grid_pos == tile_a or actor.grid_pos == tile_b:
-		return true
-
-	# If not adjacent, verify path remains open
-	if not _path.is_empty():
-		return true
-	var path_a: Array[Vector2i] = world.find_path(actor, tile_a)
-	var path_b: Array[Vector2i] = world.find_path(actor, tile_b)
-	return path_a.size() >= 2 or path_b.size() >= 2
-
-
-# Returns the energy cost for this step (1 turn per action step)
-func get_step_cost(world: World, actor: Character) -> int:
-	# Adjacent placement costs 1 turn; walking step costs standard map turn rate
-	if actor.grid_pos == tile_a or actor.grid_pos == tile_b:
-		return 1
-	return world.turns_per_step
-
-
-# Performs one turn of the placement action: walking towards the edge or placing the structure
-func perform(world: World, actor: Character) -> bool:
-	# 1. If not yet adjacent to the edge, take one step along the path towards tile_a or tile_b
-	if actor.grid_pos != tile_a and actor.grid_pos != tile_b:
-		# Recalculate path if empty or next tile became blocked
-		if _path.is_empty() or world.is_tile_blocked_for(actor, _path[0]):
-			var path_a: Array[Vector2i] = world.find_path(actor, tile_a)
-			var path_b: Array[Vector2i] = world.find_path(actor, tile_b)
-			if path_a.is_empty() and path_b.is_empty():
-				return true
-			if not path_a.is_empty() and not path_b.is_empty():
-				_path = path_a if path_a.size() <= path_b.size() else path_b
-			elif not path_a.is_empty():
-				_path = path_a
-			else:
-				_path = path_b
-
-			if not _path.is_empty():
-				_path.remove_at(0)
-
-		# No path found towards either tile
-		if _path.is_empty():
-			return true
-
-		# Step one tile towards the edge
-		var next_tile: Vector2i = _path[0]
-		_path.remove_at(0)
-		world.step_to(actor, next_tile)
-		return false
-
-	# 2. When standing at the edge, place the boundary structure (BLD-8)
+# Performs structure placement on the target boundary edge (BLD-8)
+func _perform_interaction(world: World, actor: Character) -> bool:
+	# Verify construction permissions at the moment of placement
 	if not world.can_construct_at(actor, tile_a, tile_b):
 		return true
 

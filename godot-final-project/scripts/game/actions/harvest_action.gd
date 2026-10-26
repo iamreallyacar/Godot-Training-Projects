@@ -1,4 +1,4 @@
-extends Action
+extends TargetedAction
 class_name HarvestAction
 
 # Harvests a natural resource (tree, rock) over 3 turns when adjacent, or pathfinds adjacent first (MOV-16, TLS-9).
@@ -12,8 +12,6 @@ const TURNS_TO_HARVEST: int = 3
 var target_id: int = -1
 # How many turns this action has spent harvesting while adjacent
 var turns_spent: int = 0
-# Cached path for walking adjacent to the target
-var _path: Array[Vector2i] = []
 
 
 # Initializes a harvest action on a natural resource
@@ -26,6 +24,28 @@ func get_type() -> String:
 	return TYPE
 
 
+# Returns the target natural resource entity from the world
+func _get_resource(world: World) -> NaturalResource:
+	return world.get_natural_resource(target_id)
+
+
+# Returns true if the actor is standing adjacent to the target natural resource
+func _is_at_target(world: World, actor: Character) -> bool:
+	var resource: NaturalResource = _get_resource(world)
+	return resource != null and World.are_adjacent(actor.grid_pos, resource.grid_pos)
+
+
+# Returns candidate target tiles (the natural resource's position)
+func _get_target_tiles(world: World) -> Array[Vector2i]:
+	var resource: NaturalResource = _get_resource(world)
+	return [resource.grid_pos] if resource != null else []
+
+
+# Returns true if the actor can continue harvesting while adjacent
+func _can_progress_at_target(_world: World, _actor: Character) -> bool:
+	return turns_spent < TURNS_TO_HARVEST
+
+
 # Checks whether the actor can start or perform this harvest action
 func is_valid(world: World, actor: Character) -> bool:
 	# Actor must be standing and holding an active tool (TLS-4, TLS-6)
@@ -33,7 +53,7 @@ func is_valid(world: World, actor: Character) -> bool:
 		return false
 
 	# The target resource must exist and still have harvest durability left
-	var resource: NaturalResource = world.get_natural_resource(target_id)
+	var resource: NaturalResource = _get_resource(world)
 	if resource == null or resource.is_exhausted():
 		return false
 
@@ -43,61 +63,19 @@ func is_valid(world: World, actor: Character) -> bool:
 		return false
 
 	# Must already be adjacent or able to find a path towards the resource
-	if World.are_adjacent(actor.grid_pos, resource.grid_pos):
+	if _is_at_target(world, actor):
 		return true
-	return world.find_path(actor, resource.grid_pos).size() >= 2
+	return _has_path_to_target(world, actor)
 
 
-# Checks whether the action can continue making progress on the next turn
-func can_progress(world: World, actor: Character) -> bool:
-	if not is_valid(world, actor):
-		return false
-
-	var resource: NaturalResource = world.get_natural_resource(target_id)
-	if resource == null:
-		return false
-
-	# If adjacent, can continue as long as required turns remain
-	if World.are_adjacent(actor.grid_pos, resource.grid_pos):
-		return turns_spent < TURNS_TO_HARVEST
-
-	# If not adjacent, can progress if path is still open
-	return not _path.is_empty() or world.find_path(actor, resource.grid_pos).size() >= 2
-
-
-# Returns the energy cost for this step (1 turn per action step)
-func get_step_cost(world: World, actor: Character) -> int:
-	var resource: NaturalResource = world.get_natural_resource(target_id)
-	if resource and World.are_adjacent(actor.grid_pos, resource.grid_pos):
-		return 1
-	return world.turns_per_step
-
-
-# Performs one turn of the harvest action: walking towards resource or hitting it
-func perform(world: World, actor: Character) -> bool:
-	var resource: NaturalResource = world.get_natural_resource(target_id)
+# Performs one harvest turn against the adjacent resource (TLS-9)
+func _perform_interaction(world: World, actor: Character) -> bool:
+	# Target resource must still exist
+	var resource: NaturalResource = _get_resource(world)
 	if resource == null:
 		return true
 
-	# 1. If not yet adjacent, take one step along path towards the resource
-	if not World.are_adjacent(actor.grid_pos, resource.grid_pos):
-		# Recalculate path if empty or next tile became blocked
-		if _path.is_empty() or world.is_tile_blocked_for(actor, _path[0]):
-			_path = world.find_path(actor, resource.grid_pos)
-			if not _path.is_empty():
-				_path.remove_at(0)
-
-		# No path found
-		if _path.is_empty():
-			return true
-
-		# Step one tile towards resource
-		var next_tile: Vector2i = _path[0]
-		_path.remove_at(0)
-		world.step_to(actor, next_tile)
-		return false
-
-	# 2. When adjacent, perform one harvest turn (TLS-9)
+	# Perform one harvest turn
 	turns_spent += 1
 	resource.hit()
 
@@ -105,7 +83,7 @@ func perform(world: World, actor: Character) -> bool:
 	if turns_spent < TURNS_TO_HARVEST:
 		return false
 
-	# 3. Harvesting finished: deposit drops into inventory or ground (TLS-8, GRD-4)
+	# Harvesting finished: deposit drops into inventory or ground (TLS-8, GRD-4)
 	var drop_item: String = resource.drop_item_id
 	var drop_amount: int = resource.drop_count
 	var excess: int = actor.inventory.add_item(drop_item, drop_amount)
