@@ -74,7 +74,7 @@
 
 - This section is managed by the user, ignore this section
 
-1. Breakdown requirements to singular files
-2. Find out how Skills -> Stats -> Hit in Elin
-3. Find out how Class -> Stats in Elin
-4. 
+1. Controls
+2. Story Writing
+3. Find out how Skills -> Stats -> Hit in Elin
+4. Find out how Class -> Stats in Elin

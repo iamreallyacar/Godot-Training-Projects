@@ -51,57 +51,24 @@
 | ------ | ---------- | ------------ | ------------ |
 | Tool   | Pick       | Hold as Tool |              |
 
-# Field Interactions (Near, Empty Handed)
+# Field Interactions
 
-| Entity          | Left Click        | Right Click       | Middle Click |
-| --------------- | ----------------- | ----------------- | ------------ |
-| Hostile         | Attack            | Auto Combat       |              |
-| Neutral         | Attack            | Auto Combat       |              |
-| Friendly        | Talk              | Grab as Chatacter |              |
-| Items           | Pick              | N/A               |              |
-| Utilities       | Use               | Grab as Furniture |              |
-| Resource        |                   |                   |              |
-| Building Blocks | N/A               | Grab as Furniture |              |
-| Self            | Wait              | N/A               |              |
-| Tile            | Pathfind          | N/A               |              |
-| Outside Map     | Exit to World Map | N/A               |              |
-
-# Field Interactions (Near, Grab as Item)
-
-| Entity   | Left Click | Right Click | Middle Click |
-| -------- | ---------- | ----------- | ------------ |
-| Hostile  |            | Auto Combat |              |
-| Neutral  | Gift       |             |              |
-| Friendly | Gift       |             |              |
-
-# Field Interactions (Near, Grab as Furniture)
-
-
-| Entity | Left Click | Right Click | Middle Click |
-| ------ | ---------- | ----------- | ------------ |
-|        |            |             |              |
-
-
-# Field Interactions (Far, Empty Handed)
-
-| Entity   | Left Click | Right Click | Middle Click |
-| -------- | ---------- | ----------- | ------------ |
-| Hostile  | Pathfind   | Auto Combat | N/A          |
-| Neutral  | Pathfind   |             |              |
-| Friendly | Pathfind   |             |              |
-|          |            |             |              |
-
-# Field Interactions (Far, Grab as Item)
-
-| Entity   | Left Click | Right Click | Middle Click |
-| -------- | ---------- | ----------- | ------------ |
-| Hostile  | Pathfind   | Throw       |              |
-| Neutral  | Pathfind   | Throw       |              |
-| Friendly | Pathfind   | Throw       |              |
-
-# Field Interactions (Far, Grab as Furniture)
-
-
-| Entity | Left Click | Right Click | Middle Click |
-| ------ | ---------- | ----------- | ------------ |
-|        |            |             |              |
+| Entity                | Left Click                    | Right Click            | Middle Click |
+| --------------------- | ----------------------------- | ---------------------- | ------------ |
+| Grabbing as Character | N/A                           | Throw Character        |              |
+| Holding Tool          | N/A                           | Use Tool               |              |
+| Grabbing as Item      | Gift                          | Throw (>1), Place (<2) |              |
+| Grabbing as Furniture | Gift                          | Throw (>1), Place (<2) |              |
+| Hostile               | Attack                        | Auto Combat            |              |
+| Neutral               | Talk                          | N/A                    |              |
+| Friendly              | Talk                          | Grab as Character (<2) |              |
+| Items                 | Pick                          | Grab as item           |              |
+| Utilities/Furniture   | Use                           | Grab as Furniture      |              |
+| Resource              | N/A                           | Harvest                |              |
+| Blocks                | N/A                           | Grab as Furniture      |              |
+| Self                  | Wait, Put Away Item/Furniture | N/A                    |              |
+| Tile                  | Pathfind                      | N/A                    |              |
+| Outside Map           | Exit to World Map             | N/A                    |              |
+- When multiple targets are on single tile, prioritize according to the table from top to bottom, use middle scroll to switch targets, use middle click to list all available options for all targets
+- Gift is only available if a friendly or neutral target is within 1 tile
+- Throw always throws as item
