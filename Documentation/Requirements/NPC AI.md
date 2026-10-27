@@ -1,6 +1,6 @@
 # NPC Types
 
-Companion respawn is in [[Requirements/Combat#Companion Defeat]].
+Companion respawn is in [[Requirements/Death#Companion Defeat]].
 
 | ID    | Requirements                                                                                           | Priority |
 | ----- | ------------------------------------------------------------------------------------------------------ | -------- |

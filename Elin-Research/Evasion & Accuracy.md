@@ -10,59 +10,38 @@ For related systems, see:
 
 ## 1. Overview & Combat Hit Flow
 
-When a physical attack (melee, ranged, unarmed, or throwing) is executed, hit determination is resolved in `AttackProcess.CalcHit()`.
+When a physical attack (melee, ranged, unarmed, or throwing) is executed, hit determination is resolved through the sequential check pipeline in `AttackProcess.CalcHit()`:
 
-```mermaid
-flowchart TD
-    Start["Initiate Attack"] --> CritFury{"Attacker has Crit Fury?"}
-    CritFury -- Yes --> Crit["Guaranteed Critical Hit"]
-    CritFury -- No --> Seventh{"Seventh Sense + Astral Feat?"}
-    Seventh -- Yes --> AutoHit["Guaranteed Hit"]
-    Seventh -- No --> TargetState{"Target Asleep / Dead?"}
-    TargetState -- Yes --> Crit
-    TargetState -- No --> GreaterEva{"Target Greater Evasion (151)<br/>toHit < Evalue(151) * 10?"}
-    
-    GreaterEva -- Yes --> CheckGEva{"evasion / toHit Ratio Check"}
-    CheckGEva -- Succeeded --> Evaded["Evaded (EvadePlus)"]
-    CheckGEva -- Failed --> PerfectEva
-    GreaterEva -- No --> PerfectEva{"Target Perfect Evasion (57) Check"}
-    
-    PerfectEva -- Succeeded --> Evaded
-    PerfectEva -- Failed --> NatHit{"rnd(20) == 0 ? (5%)"}
-    
-    NatHit -- Yes --> Hit["Hit!"]
-    NatHit -- No --> NatMiss{"rnd(20) == 0 ? (5%)"}
-    
-    NatMiss -- Yes --> Miss["Missed!"]
-    NatMiss -- No --> BaseBounds{"toHit < 1 or evasion < 1?"}
-    
-    BaseBounds -- toHit < 1 --> Miss
-    BaseBounds -- evasion < 1 --> Hit
-    BaseBounds -- Normal --> Roll{"rnd(toHit) < rnd(modifiedEvasion) ?"}
-    
-    Roll -- Yes --> Miss
-    Roll -- No --> CritCheck{"Mind's Eye / Luck / Feat Crit Roll"}
-    CritCheck -- Yes --> Crit
-    CritCheck -- No --> Hit
-```
-
-### Absolute Caps & Special Checks (in Code Order)
-1. **Critical Fury (`critFury`)**: Immediate critical hit (`Crit()`).
-2. **Seventh Sense (`ConSevenSense`)**: If the attacker has `ConSevenSense` combined with an Astral feat (Centaur `1244`, Pegasus `1246`, Libra `1247`, or Cancer `1253`), the attack **automatically hits**.
-3. **Sleeping / Dead Target**: If target is dead or asleep, the attack **automatically critical hits**.
-4. **Dim Stun Critical**: If target has `ConDim`, there is a $25\%$ chance (`rnd(4) == 0`) to immediately critical hit.
-5. **Greater Evasion (Skill 151 / 見切り)**: Tested if target has the skill and $\text{toHit} < \text{skill} \times 10$.
-6. **Perfect Evasion (Element 57 / 完全回避)**: Flat percentage dodge check.
-7. **Natural 5% Hit Guarantee**: `if (EClass.rnd(20) == 0) return true;`
-8. **Natural 5% Miss Guarantee**: `if (EClass.rnd(20) == 0) return false;`
-9. **Final Contest Roll**:
-   ```csharp
-   if (EClass.rnd(toHit) < EClass.rnd(evasion * (IsRanged ? 150 : 125) / 100))
-   {
-       return false; // Miss / Evaded
-   }
-   ```
-10. **Critical Hit Evaluation**: If the attack was not dodged, it rolls for critical chance via Luck (`79`), Mind's Eye (`134`), Critical enchantments (`90`), and low-HP Desperation (`1420`).
+- **1. Pre-Roll Guaranteed Results & State Conditions:**
+  - **Ambush (`ConAmbush`):** If attacker has the Ambush condition, immediately results in a Critical Hit (`Crit()`).
+  - **Critical Fury (`critFury`):** If attacker triggered Critical Fury (e.g. via Frustration revenge), immediately results in a Critical Hit (`Crit()`).
+  - **Seventh Sense (`ConSevenSense`):** If attacker has `ConSevenSense` combined with an Astral feat (Centaur `1244`, Pegasus `1246`, Libra `1247`, or Cancer `1253`), the attack **automatically hits** (`return true`).
+- **2. Target State Checks (if target exists):**
+  - **Dim Stun Critical:** If target has `ConDim`, there is a $25\%$ chance (`rnd(4) == 0`) to immediately land a Critical Hit (`Crit()`).
+  - **Dead or Sleeping Target:** If target is dead or asleep (`TC.IsDeadOrSleeping`), the attack immediately lands a Critical Hit (`Crit()`).
+  - **Greater Evasion (Skill 151 / 見切り):** Evaluated if target has the skill and $\text{toHit} < \text{Skill} \times 10$. Compares the evasion-to-hit ratio ($\frac{\text{evasion} \times 100}{\text{toHit}}$) against skill-scaled rolls; if triggered, the attack is evaded (`EvadePlus()`).
+  - **Perfect Evasion (Element 57 / 完全回避):**
+    - If positive (`Evalue(57) > 0`): Target has an $\text{Evalue}\%$ chance (`Evalue(57) > rnd(100)`) to evade (`EvadePlus()`).
+    - If negative (`Evalue(57) < 0`): Attack has an $|\text{Evalue}|\%$ chance to bypass evasion and automatically hit (`return true`).
+- **3. Natural Rolls (5% Hit / 5% Miss):**
+  - **Natural 5% Hit Guarantee:** `if (EClass.rnd(20) == 0) return true;`
+  - **Natural 5% Miss Guarantee:** `if (EClass.rnd(20) == 0) return false;`
+- **4. Boundary Clamps:**
+  - If $\text{toHit} < 1$: Attack automatically misses (`return false;`).
+  - If $\text{evasion} < 1$: Attack automatically hits (`return true;`).
+- **5. Final Opposed Contest Roll:**
+  - Compares attacker accuracy against stance-modified evasion:
+    ```csharp
+    if (EClass.rnd(toHit) < EClass.rnd(evasion * (IsRanged ? 150 : 125) / 100))
+    {
+        return false; // Miss / Evaded
+    }
+    ```
+- **6. Critical Hit Confirmation (if hit succeeded):**
+  - **Perception Roll (73):** If `rnd(5000) < CC.Evalue(73) + 50`, upgrades to Critical Hit (`Crit()`).
+  - **Mind's Eye (134) & Critical Affixes (90):** If $(\text{CC.Evalue}(90) + \text{Weapon.Evalue}(90) + \sqrt{\text{MindsEye}}) > \text{rnd}(200)$, upgrades to Critical Hit (`Crit()`).
+  - **Desperation Feat (1420):** If attacker HP is low ($\le 50\%$), rolls 4th-power desperation formula to potentially upgrade to Critical Hit (`Crit()`).
+  - **Standard Hit:** If no critical check passes, confirms normal damage hit (`return true;`).
 
 ---
 

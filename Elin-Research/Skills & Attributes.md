@@ -18,7 +18,7 @@ Elin defines 10 primary character attributes in `SourceElement.asset` (`type: At
 | **75** | `WIL` | **Will** | 意志 | Max HP & MP secondary scaling, Cane weapon accuracy, Riding, Travel, Fishing, MP recovery (Meditation), Deity piety (Faith). | 5 |
 | **76** | `MAG` | **Magic** | 魔力 | Primary Max MP scaling, Spell damage & casting success, Magic capacity, Mana burn prevention (Control Magic), Magic devices. | 4 |
 | **77** | `CHA` | **Charisma** | 魅力 | Max summoned minions (`sqrt(CHA)`), Symbiosis/parasite handling, Music performance, Negotiation, Shop investment & trade prices. | 4 |
-| **78** | `LUC` | **Luck** | 運 | Critical hit frequency, rare loot drop chances, fishing quality, favorable random event rolls. | 0 |
+| **78** | `LUC` | **Luck** | 運 | [Dice Advantage / Disadvantage](file:///data/data/com.termux/files/home/storage/shared/Godot-Training-Projects/Elin-Research/Luck.md) (weapon & ammo damage skewing, PV damage mitigation re-rolls), gamble chest jackpot chance, equipment curse resistance. | 0 |
 | **79** | `SPD` | **Speed** | 速度 | Turn frequency & world simulation rate, movement rate, evasion from multi-attacks. | 0 |
 
 > [!NOTE]

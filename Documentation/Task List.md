@@ -1,6 +1,6 @@
 # Task List
 
-## Current Tasks
+## Agent Tasks
 
 1. Production Stations & Material Crafting (Phase 5 - Step 3):
 	- Add placeable Production Station entities: Crafting, Carpentry, Stonework, Blacksmithing, Cooking (`PST-1`, `BLD-11`, `BLD-12`)
@@ -21,17 +21,11 @@
 	- Implement 3-turn DigAction yielding dirt/clay and training Digging skill (`TLS-3`, `TLS-8`, `TLS-9`, `SKL-10`)
 	- Update `test_tools_and_harvesting.tscn` and unit tests
 
-## Long Term Plan
-
-1. Phase 1 – Finish equipment
-2. Phase 2 – Progression
-3. Phase 3 – Map variety and danger
-4. Phase 4 – Home settlement
-5. Phase 5 – Building and tools
-
-## Graphics
+## User Tasks
 
 - This section is managed by the user, ignore this section
+
+### Graphics
 
 1. Figure out art development pipeline
 2. Texture for map tiles 48 x 48:
@@ -80,7 +74,7 @@
 
 - This section is managed by the user, ignore this section
 
-1. Considering refactoring project code
-2. Considering checking test cases, and removing unmeaningful tests
-3. Considering answering questions
-4. Considering migrating ideas to features
+1. Breakdown requirements to singular files
+2. Find out how Skills -> Stats -> Hit in Elin
+3. Find out how Class -> Stats in Elin
+4. 

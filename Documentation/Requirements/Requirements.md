@@ -1,62 +1,12 @@
 # Requirements
 
-Description: This document outlines the structure and format for documenting requirements
+Description: This document outlines the format for documenting requirements
 Purpose: To ensure that requirements have thorough coverage over the scope of the project, are individually verifiable, and easy to locate
-
-## Structure
-
-- Characters
-	- Character Control
-	- NPC Growth
-	- Team Rules
-	- Friendly Team
-	- Hostility
-	- Combat Stats
-	- Survival Stats
-	- Element Affinity
-	- General Stats
-	- Social
-	- Progression Flow
-	- Trait Points
-	- Skills
-	- Production
-	- Collection
-	- Combat
-	- Traits
-	- Appearance
-	- Species Groups
-	- Species Properties
-	- Class
-- Character Restructured
-	- Important Information
-	- Species
-	- Class
-	- Appearance
-	- Skills
-	- Combat Stats
-	- Survival Stats
-	- Element Affinity
-	- General Stats
-	- Traits
-	- Progression
-- Combat
-- Cultivation
-- Minigames
-- Multiplayer
-- NPC AI
-- Objects
-- Quests
-- Relationships
-- Requirements
-- Save and Load
-- Settlement
-- Turn Rules
-- User Interface
-- World
 
 ## Format
 
 ### Functional Requirements Table
+
 Used for system rules, mechanics, logic, algorithms, state transitions, and constraints:
 
 | ID  | Requirements | Priority |
@@ -64,6 +14,7 @@ Used for system rules, mechanics, logic, algorithms, state transitions, and cons
 |     |              |          |
 
 ### Entity Catalog Table
+
 Placed immediately below the matching functional requirements section to enumerate bounded game content entities (e.g. Stats, Skills, Equipment Types, Tools, Stations, Roles, Tiers) with domain-specific columns and a tracking status:
 
 | Entity Name | Category | Primary Attributes / Functions | Trigger / Condition | Status |

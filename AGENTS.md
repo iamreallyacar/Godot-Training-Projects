@@ -128,6 +128,8 @@ Character sprite: 32 x 48
 - Documentation/Code Review.md - known limits waiting for a requirements
 - Documentation/Test Instructions.md - click by click instructions and expected outcomes for test scenarios
 - godot-final-project/tools/ - automated requirement audit, comment check, and linter utilities
+- Elin/ - decompiled version of Elin for reference
+- Elin-Research/ - organize knowledge extracted from Elin
 
 ## Documentation
 

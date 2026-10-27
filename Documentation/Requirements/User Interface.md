@@ -1,17 +1,20 @@
 # Title Screen
 
-| ID     | Requirements                                                                                | Priority    |
-| ------ | ------------------------------------------------------------------------------------------- | ----------- |
-| TTL-1  | Title screen has a New Game button                                                          | Implemented |
-| TTL-2  | Title screen has a Load Game button                                                         | Implemented |
-| TTL-3  | Title screen has a Host Game button                                                         | Implemented |
-| TTL-4  | Title screen has a Join Game button                                                         | Implemented |
-| TTL-5  | Title screen has a Settings button                                                          | Implemented |
-| TTL-6  | Title screen has an Exit button                                                             | Implemented |
-| TTL-7  | Title screen has a Test Map button for developers                                           | Implemented |
-| TTL-8  | Title screen buttons are left-clickable                                                     | Implemented |
-| TTL-9  | Pressing Esc on the Title screen exits the game                                             | Implemented |
-| TTL-10 | A confirmation prompt is shown before exiting the game from the title screen or pause menu  | Implemented |
+| ID     | Requirements                                                                                                   | Priority    |
+| ------ | -------------------------------------------------------------------------------------------------------------- | ----------- |
+| TTL-1  | Title screen has a New Game button to start a new playthrough                                                  | Implemented |
+| TTL-2  | New Game opens character creation for the host (see `JON-8`)                                                   | Implemented |
+| TTL-3  | Title screen has a Load Game button that opens the Save List (see [[Requirements/Save and Load]])                | Implemented |
+| TTL-4  | The "Let others join" checkbox allows hosting a multiplayer session upon entering the game (see [[Requirements/Multiplayer]]) | Implemented |
+| TTL-5  | Title screen has an Address input and Join Game button to connect to a host IP address (see `JON-2`)             | Implemented |
+| TTL-6  | Title screen has a Resume button that loads the most recent save file                                          | Implemented |
+| TTL-7  | The Resume button is disabled when there are no saves                                                          | Implemented |
+| TTL-8  | Title screen has a Test Maps button visible only in debug builds to open the Test Map Menu                      | Implemented |
+| TTL-9  | Title screen has a Settings button to open game settings                                                       | Medium      |
+| TTL-10 | Title screen has a Quit button that closes the game                                                            | Implemented |
+| TTL-11 | Title screen displays a message dialog when disconnected from a game session (see `HST-4`)                     | Implemented |
+| TTL-12 | Pressing Esc on the Title screen exits the game                                                                | Low         |
+| TTL-13 | A confirmation prompt is shown before quitting from the title screen                                           | Low         |
 
 # Pause Menu
 
@@ -53,12 +56,12 @@
 
 | ID    | Requirements                                                                                           | Priority    |
 | ----- | ------------------------------------------------------------------------------------------------------ | ----------- |
-| CRC-1 | Character creation has an appearance editor (see [[Requirements/Characters#Appearance]])               | Low         |
+| CRC-1 | Character creation has an appearance editor (see [[Requirements/Appearance]])               | Low         |
 | CRC-2 | Players choose a name                                                                                  | Implemented |
 | CRC-3 | Players choose a gender                                                                                | Low         |
-| CRC-4 | Players choose a species (see [[Requirements/Characters#Species]])                                      | Implemented |
-| CRC-5 | Players choose a class (see [[Requirements/Characters#Class]])                                          | Implemented |
-| CRC-6 | Players can customize their starting traits using trait points (see [[Requirements/Characters#Traits]]) | Medium      |
+| CRC-4 | Players choose a species (see [[Requirements/Species]])                                                | Implemented |
+| CRC-5 | Players choose a class (see [[Requirements/Class]])                                                    | Implemented |
+| CRC-6 | Players can customize their starting traits using trait points (see [[Requirements/Traits]])           | Medium      |
 | CRC-7 | A Confirm button finishes character creation and starts the game                                       | Implemented |
 
 # Game Screen
@@ -75,7 +78,7 @@
 | ID     | Requirements                                                                           | Priority    |
 | ------ | -------------------------------------------------------------------------------------- | ----------- |
 | GSC-3  | A Tool Belt with 10 slots dedicated exclusively to tools                               | Medium      |
-| GSC-4  | Equipment slots match the character's species (see [[Requirements/Characters#Species]]) | Implemented |
+| GSC-4  | Equipment slots match the character's species (see [[Requirements/Species]]) | Implemented |
 | GSC-5  | Hovering over an item shows a tooltip with its name, type, and stats                   | Implemented |
 | GSC-6  | Hovering over an item shows its description in the tooltip                             | Medium      |
 | GSC-7  | A Message Log displays combat events                                                   | Implemented |

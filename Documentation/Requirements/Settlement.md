@@ -29,7 +29,7 @@
 | ID    | Requirements                                                                                                          | Priority    |
 | ----- | --------------------------------------------------------------------------------------------------------------------- | ----------- |
 | HOM-1 | Each player has at most one Home Settlement at any time                                                               | Implemented |
-| HOM-2 | Defeated players respawn at their Home Settlement (see [[Requirements/Combat#Player Defeat]])                         | Implemented |
+| HOM-2 | Defeated players respawn at their Home Settlement (see [[Requirements/Death#Player Defeat]])                         | Implemented |
 | HOM-3 | Players can change their Home Settlement using the Settlement Management Board (see `CLM-5`)                          | Implemented |
 | HOM-4 | If a player has no Home Settlement, they respawn at the starting town                                                 | Implemented |
 | HOM-5 | Players can fast travel to their Home Settlement from anywhere on the world map                                       | Low         |

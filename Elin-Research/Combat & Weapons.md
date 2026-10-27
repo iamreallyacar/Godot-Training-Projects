@@ -12,24 +12,24 @@ For related systems, see:
 
 When an attack lands successfully, damage is resolved through a strict 4-step pipeline:
 
-```mermaid
-flowchart TD
-    D1["Step 1: Base Dice Roll<br/>Weapon Dice + Ammo Dice"] --> D2["Step 2: Damage Multiplier<br/>dMulti * baseDiceRoll * dmgMulti"]
-    D2 --> CritCheck{"Critical Hit?"}
-    CritCheck -- Yes --> CritRoll["Dice.RollMax()<br/>(Unarmed x1.25)"]
-    CritCheck -- No --> RawDmg["Raw Outgoing Damage"]
-    CritRoll --> RawDmg
-    
-    RawDmg --> PenSplit["Split by Armor Penetration (0-100%)"]
-    PenSplit --> PenDmg["Penetration Damage<br/>(Bypasses PV Protection)"]
-    PenSplit --> MitDmg["Mitigatable Damage<br/>rawDamage - penetrationDamage"]
-    
-    MitDmg --> L1["Card.ApplyProtection Layer 1:<br/>Hyperbolic % Cut: 100 / (100 + Effective PV)"]
-    L1 --> L2["Card.ApplyProtection Layer 2:<br/>Armor Dice Roll Subtraction"]
-    L2 --> FinalCombine["Final Damage = Protected Damage + Penetration Damage"]
-    PenDmg --> FinalCombine
-    FinalCombine --> ApplyDmg["TC.DamageHP(finalDamage)"]
-```
+- **Step 1: Base Dice Roll:**
+  - Rolls base RPG weapon dice: $\text{Dice.Roll}(\text{dNum}, \text{dDim}, \text{dBonus})$.
+  - If a ranged weapon with equipped ammunition is used, rolls and adds ammo dice: $+\;\text{Dice.Roll}(\text{dNum}_{\text{ammo}}, \text{dDim}_{\text{ammo}}, \text{dBonus}_{\text{ammo}})$.
+- **Step 2: Damage Multiplier & Critical Hit Evaluation:**
+  - Computes character damage multiplier $\text{dMulti}$ (from parent attribute, combat skill, tactics/marksman, posture, and distance falloff).
+  - Checks for Critical Hit:
+    - **On Critical Hit:** Dice roll is maximized via `Dice.RollMax()`. If using unarmed or martial weapons (`IsMartial || IsMartialWeapon`), $\text{dMulti}$ is amplified by an additional $\times 1.25$.
+    - **On Standard Hit:** Normal dice roll values are preserved.
+  - Multiplies to determine Raw Damage: $\lfloor\text{dMulti}_{\text{final}} \times \text{BaseRoll} \times \text{dmgMulti}\rfloor$.
+- **Step 3: Armor Penetration Split (0–100%):**
+  - **Penetration Damage:** $\lfloor\text{RawDamage} \times \frac{\text{Penetration}}{100}\rfloor$. Bypasses defender's PV protection completely.
+  - **Mitigatable Damage:** $\text{RawDamage} - \text{Penetration Damage}$. Passes into target's protection layers.
+- **Step 4: Target Armor Protection (`Card.ApplyProtection`):**
+  - **Layer 1 (Hyperbolic Percentage Mitigation):** Reduces mitigatable damage by $\frac{100}{\max(100 + \text{Effective PV}, 1)}$.
+  - **Layer 2 (Flat Armor Dice Subtraction):** Rolls armor dice based on $\lfloor\frac{\text{Effective PV}}{4}\rfloor$ and subtracts the flat roll from Layer 1 damage.
+- **Final Result & Application:**
+  - $\text{Final Damage} = \text{Protected Damage} + \text{Penetration Damage}$.
+  - Applied to target HP via `TC.DamageHP(finalDamage)`.
 
 ---
 
@@ -212,16 +212,12 @@ All weapons in Elin belong to subcategories of `weapon` equipped in Hand slots (
 
 ## 4. Combat Postures & Styles
 
-Elin evaluates combat posture dynamically in `Card.cs` based on equipped hand slots:
+Elin evaluates combat posture dynamically in `CharaBody.GetAttackStyle()` by inspecting all equipped items in Hand slots (BodySlot element `35`):
 
-```mermaid
-flowchart TD
-    CheckHands{"Inspect Hand Slots (Slot 35)"}
-    CheckHands -- "> 1 Melee Weapon" --> DW["Dual Wield (TwoWield)"]
-    CheckHands -- "1 Melee Weapon + 0 Other Hand Items" --> TH["Two-Handed (TwoHand)"]
-    CheckHands -- "Hand Item is NOT a Melee Weapon (e.g. Shield)" --> SH["Shield Style (Shield)"]
-    CheckHands -- "0 Weapons, 0 Hand Items" --> MA["Martial Arts (Default)"]
-```
+- **Dual Wield (`AttackStyle.TwoWield`):** Evaluated first when **more than 1 melee weapon** is held across hand slots (`num > 1`). The character strikes sequentially with each equipped melee weapon, subject to multi-strike accuracy degradation.
+- **Shield Style (`AttackStyle.Shield`):** Evaluated next when at least one hand slot holds an item that is **not a melee weapon** (such as a shield, torch, or non-weapon tool, setting `flag = true`). Grants access to shield block rolls, physical/void damage mitigation, and doubled parry chance.
+- **Two-Handed Style (`AttackStyle.TwoHand`):** Evaluated when holding **exactly 1 melee weapon** and leaving all other hands empty (`num == 1` and `flag == false`). Grants $\times 1.5$ base damage multiplier scaling, flat accuracy bonus, and up to $+50\%$ enchantment amplification.
+- **Martial Arts / Default (`AttackStyle.Default`):** Evaluated when holding **0 melee weapons and no non-weapon items** in hand slots (unarmed or wielding martial weapons). Unarmed dice scale dynamically with Martial Art skill (100).
 
 ### 4.1 Two-Handed Style (`AttackStyle.TwoHand`) — Skill 130 (STR)
 Active when holding **exactly 1 melee weapon** and leaving all other hands empty.

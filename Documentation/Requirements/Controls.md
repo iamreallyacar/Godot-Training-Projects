@@ -2,35 +2,106 @@
 
 ## Controls
 
-Everything can be done with the mouse alone.
-
-| ID    | Requirements                                                                                                                                     | Priority    |
-| ----- | ------------------------------------------------------------------------------------------------------------------------------------------------ | ----------- |
-| MOV-1 | Mouse buttons support Left click (move, pick up, attack), Right click (auto-attack, fast equip, gift held item), and Middle click (context menu) | Implemented |
-| MOV-2 | Keyboard controls support continuous 4-direction movement (WASD / Arrow keys)                                                                    | Implemented |
-| MOV-3 | Movement uses 4 directions (no diagonals)                                                                                                        | Implemented |
-| MOV-4 | Clicking your own tile waits one turn, unless there is an item to pick up (see `GRD-3`)                                                          | Implemented |
+- The game should be playable with just the mouse alone
+- WASD for movements
+- Diagonal movements
 
 ## Pathfinding and Movement
 
-Combat is in [[Requirements/Combat]].
-
-| ID     | Requirements                                                                                                   | Priority    |
-| ------ | -------------------------------------------------------------------------------------------------------------- | ----------- |
-| MOV-5  | Click a tile to walk there with automatic pathfinding                                                          | Implemented |
-| MOV-6  | Clicking outside the map walks to the nearest tile on its edge                                                 | Implemented |
-| MOV-7  | Clicking a new tile replaces the current destination                                                           | Implemented |
-| MOV-8  | The path is recalculated when the next tile becomes blocked                                                    | Implemented |
-| MOV-9  | If the destination cannot be reached (e.g. an enemy is in the way), the character walks to the closest reachable tile | Implemented |
-| MOV-10 | If the path becomes blocked mid-walk with no way forward, the character stops without passing time            | Implemented |
-| MOV-11 | A move that cannot take a single step does nothing and does not pass time                                      | Implemented |
-| MOV-12 | Each tile walked costs one turn                                                                                | Implemented |
+- Left click on a tile triggers automatic pathfinding
+- Performing another interaction interrupts pathfinding
+- Performing another interaction interrupts auto combat
+- Clicking outside map from far pathfinds to the nearest edge
+- Clicking outside map from near exits the map into the world map
+- If the destination is unreachable, pathfinding tried to get to the nearest tile
+- Pathfinding is recalculated when the next tile becomes blocked
+- if the path is blocked mid walk with no way forward, character stops without passing time
+- invalid moves don't cost time
+- Most interaction costs one turn unless specified otherwise
 
 ## Contextual Interaction Controls
 
-| ID     | Requirements                                                                                                            | Priority |
-| ------ | ----------------------------------------------------------------------------------------------------------------------- | -------- |
-| MOV-13 | Hovering over tiles, objects, and characters displays a tooltip showing the action performed by left-click and right-click | Medium   |
-| MOV-14 | While holding an item, right-clicking a Friendly or Neutral NPC gifts the item; right-clicking a Hostile enemy auto-attacks | Medium   |
-| MOV-15 | Left-clicking an interactive object (crafting stations, quest boards, chests, settlement management boards) pathfinds adjacent and opens its interface | High |
-| MOV-16 | While holding an active tool, left-clicking a natural resource pathfinds adjacent and harvests it over 3 turns (see `TLS-9`) | Implemented |
++ Cursor hovering over tiles, objects, and characters display a tooltip that shows the interaction for left click, right click, and middle click to open additional interaction menu
+
+# Terminologies
+
+- Pick - Snaps to cursor
+- Grab as Furniture
+- Grab as Item
+- Grab as Character
+- Hold as Tool
+
+# Interactions
+
+- If multiple entities exist on a single tile, the entity on the top of the below tables take priority first. Interactions with other lower priority entities on the same tile will all appear in middle click.
+- Middle click always open a list of interactions. Perform the interaction by clicking on it in the list.
+
+# Inventory Interactions
+
+| Entity          | Left Click | Right Click       | Middle Click                          |
+| --------------- | ---------- | ----------------- | ------------------------------------- |
+| Weapons, Armor  | Pick       | Equip             | Grab as Furniture, Grab as Item, Drop |
+| Utilities       | Pick       | Use               | Grab as Furniture, Grab as Item, Drop |
+| Building Blocks | Pick       | Grab as Furniture | Grab as Item, Drop                    |
+| Resource        | Pick       | No Interaction    | Grab as Furniture, Grab as Item, Drop |
+
+# Toolbelt Interactions
+
+| Entity | Left Click | Right Click  | Middle Click |
+| ------ | ---------- | ------------ | ------------ |
+| Tool   | Pick       | Hold as Tool |              |
+
+# Field Interactions (Near, Empty Handed)
+
+| Entity          | Left Click        | Right Click       | Middle Click |
+| --------------- | ----------------- | ----------------- | ------------ |
+| Hostile         | Attack            | Auto Combat       |              |
+| Neutral         | Attack            | Auto Combat       |              |
+| Friendly        | Talk              | Grab as Chatacter |              |
+| Items           | Pick              | N/A               |              |
+| Utilities       | Use               | Grab as Furniture |              |
+| Resource        |                   |                   |              |
+| Building Blocks | N/A               | Grab as Furniture |              |
+| Self            | Wait              | N/A               |              |
+| Tile            | Pathfind          | N/A               |              |
+| Outside Map     | Exit to World Map | N/A               |              |
+
+# Field Interactions (Near, Grab as Item)
+
+| Entity   | Left Click | Right Click | Middle Click |
+| -------- | ---------- | ----------- | ------------ |
+| Hostile  |            | Auto Combat |              |
+| Neutral  | Gift       |             |              |
+| Friendly | Gift       |             |              |
+
+# Field Interactions (Near, Grab as Furniture)
+
+
+| Entity | Left Click | Right Click | Middle Click |
+| ------ | ---------- | ----------- | ------------ |
+|        |            |             |              |
+
+
+# Field Interactions (Far, Empty Handed)
+
+| Entity   | Left Click | Right Click | Middle Click |
+| -------- | ---------- | ----------- | ------------ |
+| Hostile  | Pathfind   | Auto Combat | N/A          |
+| Neutral  | Pathfind   |             |              |
+| Friendly | Pathfind   |             |              |
+|          |            |             |              |
+
+# Field Interactions (Far, Grab as Item)
+
+| Entity   | Left Click | Right Click | Middle Click |
+| -------- | ---------- | ----------- | ------------ |
+| Hostile  | Pathfind   | Throw       |              |
+| Neutral  | Pathfind   | Throw       |              |
+| Friendly | Pathfind   | Throw       |              |
+
+# Field Interactions (Far, Grab as Furniture)
+
+
+| Entity | Left Click | Right Click | Middle Click |
+| ------ | ---------- | ----------- | ------------ |
+|        |            |             |              |
