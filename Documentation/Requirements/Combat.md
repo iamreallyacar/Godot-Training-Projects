@@ -1,23 +1,29 @@
 # Combat
 
-Melee
+Wielding Style
 
-- Dual Wield - at least two weapons
-- Two Handed - only 1 weapon
-- Barehanded - no weapons
+if more than one weapon:
+- Dual Wield
+elif has one shield:
+- Shield
+elif has one weapon:
+- Two Handed
+elif has no weapon or shield:
+- Barehanded
+
+- Wielding Style only considers hand slots
 
 ## Attack Type
 
 - Melee/Range: Hit Check -> Damage Check
 - Spells/Mystical Arts: Damage Check
 
-## Accuracy and Evasion
+## Hit Rules
 
 ### ToHit
 
 - ToHit = ToHitBase + ToHitFix
 - ToHitBase =
-	- curve(Acc, 50, 25) + 50
 	- curve(Acc/3 + Weapon Skill, 50, 25) + 50
 - ToHitFix =
 	- Weapon Hit Bonus
@@ -32,7 +38,3 @@ Melee
 
 ## Attack and Defence
 
-
-
-
-# Hit Rules

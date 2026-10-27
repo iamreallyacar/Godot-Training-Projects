@@ -57,12 +57,12 @@ $$\text{toHit} = (\text{toHitBase} + \text{toHitFix}) \times \frac{100 + \text{T
 
 Base accuracy is calculated according to the weapon/attack category:
 
-| Attack Category | Governing Attributes & Skills | Decompiled `toHitBase` Formula | Faction Baseline |
-| :--- | :--- | :--- | :---: |
-| **Throwing (`isThrow`)** | DEX, STR, Throwing (108) | $$\text{Curve}\left(\lfloor\frac{\text{DEX}}{4}\rfloor + \lfloor\frac{\text{STR}}{2}\rfloor + \text{ThrowingSkill},\; 50,\; 25\right) + \text{FactionBase}$$ | PC: $+75$<br>NPC: $+250$ |
-| **Martial Arts (`IsMartial`)** | DEX, STR, Martial Art (100) | $$\text{Curve}\left(\lfloor\frac{\text{DEX}}{3}\rfloor + \lfloor\frac{\text{STR}}{3}\rfloor + \text{MartialSkill},\; 50,\; 25\right) + 50$$ | $+50$ (All) |
-| **Canes / Wands (`IsCane`)** | WIL, Weapon Skill Parent, Magic Device (305) | $$\text{Curve}\left(\lfloor\frac{\text{WIL}}{4}\rfloor + \lfloor\frac{\text{ParentStat}}{3}\rfloor + \text{Skill},\; 50,\; 25\right) + 100$$ | $+100$ (All) |
-| **Standard Melee & Ranged** | DEX / PER, Parent Attribute, Weapon Skill | $$\text{Curve}\left(\lfloor\frac{\text{DEX}}{4}\rfloor + \lfloor\frac{\text{ParentStat}}{3}\rfloor + \text{WeaponSkill},\; 50,\; 25\right) + 50$$ | $+50$ (All) |
+| Attack Category                | Governing Attributes & Skills                | Decompiled `toHitBase` Formula                                                                                                                               |     Faction Baseline     |
+| :----------------------------- | :------------------------------------------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------- | :----------------------: |
+| **Throwing (`isThrow`)**       | DEX, STR, Throwing (108)                     | $$\text{Curve}\left(\lfloor\frac{\text{DEX}}{4}\rfloor + \lfloor\frac{\text{STR}}{2}\rfloor + \text{ThrowingSkill},\; 50,\; 25\right) + \text{FactionBase}$$ | PC: $+75$<br>NPC: $+250$ |
+| **Martial Arts (`IsMartial`)** | DEX, STR, Martial Art (100)                  | $$\text{Curve}\left(\lfloor\frac{\text{DEX}}{3}\rfloor + \lfloor\frac{\text{STR}}{3}\rfloor + \text{MartialSkill},\; 50,\; 25\right) + 50$$                  |       $+50$ (All)        |
+| **Canes / Wands (`IsCane`)**   | WIL, Weapon Skill Parent, Magic Device (305) | $$\text{Curve}\left(\lfloor\frac{\text{WIL}}{4}\rfloor + \lfloor\frac{\text{ParentStat}}{3}\rfloor + \text{Skill},\; 50,\; 25\right) + 100$$                 |       $+100$ (All)       |
+| **Standard Melee & Ranged**    | DEX / PER, Parent Attribute, Weapon Skill    | $$\text{Curve}\left(\lfloor\frac{\text{DEX}}{4}\rfloor + \lfloor\frac{\text{ParentStat}}{3}\rfloor + \text{WeaponSkill},\; 50,\; 25\right) + 50$$            |       $+50$ (All)        |
 
 - **Old Fox Lineage (`Feat 1208`)**: When wielding a Long Sword (`101`), `toHitBase` receives a flat $+15\%$ multiplier:
   $$\text{toHitBase} = \lfloor\text{toHitBase} \times 1.15\rfloor$$

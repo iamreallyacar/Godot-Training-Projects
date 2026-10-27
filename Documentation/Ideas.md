@@ -181,3 +181,4 @@ Idea:
 	- Mace - 1x atk, 1x def
 	- Spear - 2x atk
 
+items gaining sentience

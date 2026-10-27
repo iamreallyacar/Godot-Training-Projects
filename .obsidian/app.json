@@ -3,5 +3,9 @@
   "spellcheck": false,
   "alwaysUpdateLinks": true,
   "readableLineLength": false,
-  "strictLineBreaks": true
+  "strictLineBreaks": true,
+  "userIgnoreFilters": [
+    "Elin/",
+    "godot-final-project/"
+  ]
 }

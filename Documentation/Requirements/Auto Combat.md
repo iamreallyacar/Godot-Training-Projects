@@ -1,6 +1,8 @@
 # Auto Combat
 
-Combat is automatic: once a target is chosen, the character fights on its own using the preferences below. Party members fight automatically too (see `ROL-2`).
+- Auto Combat is initiated when right clicking a hostile or neutral target
+- Auto Combat will allow PCs to fight on their own based on Auto Combat Settings
+- Auto Combat stops when the target or PC is defeated
 
 | ID    | Requirements                                                                                                                                                                                           | Priority    |
 | ----- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----------- |

@@ -56,30 +56,36 @@
 
 ### Skill Catalog
 
-| Skill | Category | Associated Stat | Training Action | Equipment / Condition | Status |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| **Sword** | Combat (Weapon) | Atk (70%), Def (30%) | Land physical attack | Main hand or off hand Sword | Implemented |
-| **Mace** | Combat (Weapon) | Atk (70%), Max HP (30%) | Land physical attack | Main hand or off hand Mace | Implemented |
-| **Spear** | Combat (Weapon) | Atk (70%), Stamina (30%) | Land physical attack | Main hand or off hand Spear | Implemented |
-| **Dagger** | Combat (Weapon) | Atk (70%), SP (30%) | Land physical attack | Main hand or off hand Dagger | Medium |
-| **Barehanded** | Combat (Weapon) | Max HP (70%), Atk (30%) | Land physical attack | Hands empty | Medium |
-| **Bow** | Combat (Weapon) | Stamina (70%), Atk (30%) | Land ranged attack | Ranged slot Bow | Implemented |
-| **Crossbow** | Combat (Weapon) | Atk (70%), Def (30%) | Land ranged attack | Ranged slot Crossbow | Medium |
-| **Gun** | Combat (Weapon) | Atk (70%), SP (30%) | Land ranged attack | Ranged slot Gun | Medium |
-| **Two-handed** | Combat (Style) | Atk (70%), Stamina (30%) | Land physical attack | Melee weapon in one hand, other hand empty | Implemented |
-| **Dual wield** | Combat (Style) | Stamina (70%), Atk (30%) | Land physical attack | Melee weapons in both hands | Implemented |
-| **Shield** | Combat (Style) | Def (70%), Max HP (30%) | Hit by enemy attack while equipped | Shield equipped in off hand | Implemented |
-| **Heavy Armor** | Combat (Style) | Def (70%), Max HP (30%) | Hit by enemy attack while equipped | Heavy armor equipped | Medium |
-| **Light Armor** | Combat (Style) | Stamina (70%), Res (30%) | Evade or take damage while equipped | Light armor equipped | Medium |
-| **Casting** | Magic | Mys (70%), SP (30%) | Cast a spell | Consumes SP | Medium |
-| **Mystical Arts** | Magic | Mys (70%), Res (30%) | Activate cultivation technique | Consumes SP | Medium |
-| **Crafting** | Production | Cha (60%), SP (40%) | Complete crafting queue item | Crafting Station | Medium |
-| **Carpentry** | Production | Def (60%), Stamina (40%) | Complete carpentry queue item | Carpentry Station | Medium |
-| **Stonework** | Production | Def (60%), Max HP (40%) | Complete stonework queue item | Stonework Station | Medium |
-| **Blacksmithing**| Production | Atk (60%), Stamina (40%) | Complete smithing queue item | Blacksmith Station | Medium |
-| **Cooking** | Production | Max HP (60%), Stamina (40%) | Prepare meal or food item | Cooking Station | Medium |
-| **Chopping** | Collection | Stamina (60%), Max HP (40%) | Chop tree down (3 turns) | Requires Axe in hand | Implemented |
-| **Mining** | Collection | Max HP (60%), Def (40%) | Mine rock or ore deposit (3 turns) | Requires Pickaxe in hand | Implemented |
-| **Digging** | Collection | Stamina (60%), Def (40%) | Dig dirt/ground tile (3 turns) | Requires Shovel in hand | Medium |
-| **Foraging** | Collection | Cha (60%), Res (40%) | Harvest plants/herbs on ground | Wild herb/plant tile | Medium |
-| **Farming** | Collection | Stamina (60%), Max HP (40%) | Till or tend crop tile (3 turns) | Requires Hoe in hand | Medium |
+- Weapon Skill: Sword, Mace, Spear, Dagger
+- Wielding Style: Two-Handed, Dual Wield, Shield
+- What if more than two hands?
+	- 2 Weapons and 1 Shield?
+		- Dual Wield and Shield both activates?
+
+| Skill             | Category        | Associated Stat             | Training Action                     | Equipment / Condition                      | Status      |
+| :---------------- | :-------------- | :-------------------------- | :---------------------------------- | :----------------------------------------- | :---------- |
+| **Sword**         | Combat (Weapon) | Atk (70%), Def (30%)        | Land physical attack                | Main hand or off hand Sword                | Implemented |
+| **Mace**          | Combat (Weapon) | Atk (70%), Max HP (30%)     | Land physical attack                | Main hand or off hand Mace                 | Implemented |
+| **Spear**         | Combat (Weapon) | Atk (70%), Stamina (30%)    | Land physical attack                | Main hand or off hand Spear                | Implemented |
+| **Dagger**        | Combat (Weapon) | Atk (70%), SP (30%)         | Land physical attack                | Main hand or off hand Dagger               | Medium      |
+| **Barehanded**    | Combat (Weapon) | Max HP (70%), Atk (30%)     | Land physical attack                | Hands empty                                | Medium      |
+| **Bow**           | Combat (Weapon) | Stamina (70%), Atk (30%)    | Land ranged attack                  | Ranged slot Bow                            | Implemented |
+| **Crossbow**      | Combat (Weapon) | Atk (70%), Def (30%)        | Land ranged attack                  | Ranged slot Crossbow                       | Medium      |
+| **Gun**           | Combat (Weapon) | Atk (70%), SP (30%)         | Land ranged attack                  | Ranged slot Gun                            | Medium      |
+| **Two-handed**    | Combat (Style)  | Atk (70%), Stamina (30%)    | Land physical attack                | Melee weapon in one hand, other hand empty | Implemented |
+| **Dual wield**    | Combat (Style)  | Stamina (70%), Atk (30%)    | Land physical attack                | Melee weapons in both hands                | Implemented |
+| **Shield**        | Combat (Style)  | Def (70%), Max HP (30%)     | Hit by enemy attack while equipped  | Shield equipped in off hand                | Implemented |
+| **Heavy Armor**   | Combat (Style)  | Def (70%), Max HP (30%)     | Hit by enemy attack while equipped  | Heavy armor equipped                       | Medium      |
+| **Light Armor**   | Combat (Style)  | Stamina (70%), Res (30%)    | Evade or take damage while equipped | Light armor equipped                       | Medium      |
+| **Casting**       | Magic           | Mys (70%), SP (30%)         | Cast a spell                        | Consumes SP                                | Medium      |
+| **Mystical Arts** | Magic           | Mys (70%), Res (30%)        | Activate cultivation technique      | Consumes SP                                | Medium      |
+| **Crafting**      | Production      | Cha (60%), SP (40%)         | Complete crafting queue item        | Crafting Station                           | Medium      |
+| **Carpentry**     | Production      | Def (60%), Stamina (40%)    | Complete carpentry queue item       | Carpentry Station                          | Medium      |
+| **Stonework**     | Production      | Def (60%), Max HP (40%)     | Complete stonework queue item       | Stonework Station                          | Medium      |
+| **Blacksmithing** | Production      | Atk (60%), Stamina (40%)    | Complete smithing queue item        | Blacksmith Station                         | Medium      |
+| **Cooking**       | Production      | Max HP (60%), Stamina (40%) | Prepare meal or food item           | Cooking Station                            | Medium      |
+| **Chopping**      | Collection      | Stamina (60%), Max HP (40%) | Chop tree down (3 turns)            | Requires Axe in hand                       | Implemented |
+| **Mining**        | Collection      | Max HP (60%), Def (40%)     | Mine rock or ore deposit (3 turns)  | Requires Pickaxe in hand                   | Implemented |
+| **Digging**       | Collection      | Stamina (60%), Def (40%)    | Dig dirt/ground tile (3 turns)      | Requires Shovel in hand                    | Medium      |
+| **Foraging**      | Collection      | Cha (60%), Res (40%)        | Harvest plants/herbs on ground      | Wild herb/plant tile                       | Medium      |
+| **Farming**       | Collection      | Stamina (60%), Max HP (40%) | Till or tend crop tile (3 turns)    | Requires Hoe in hand                       | Medium      |

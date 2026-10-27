@@ -2,7 +2,7 @@
 
 ## Project Overview
 
-Applied Insanity is a turn-based, sandbox, roguelike rpg with base building elements similar Elin but with first class multiplayer support and cultivation elements like in Amazing Cultivation Simulator.
+Applied Insanity is a turn-based, sandbox, roguelike rpg with base building elements similar to Elin but with first class multiplayer support and cultivation elements like in Amazing Cultivation Simulator.
 
 ## Project Informatoin
 
@@ -23,16 +23,25 @@ Character sprite: 32 x 48
 - `cd godot-final-project && python3 tools/check_warnings.py .`: Queries GDScript compiler warnings and static analysis errors via Godot Language Server (requires Godot editor open).
 - `python3 godot-final-project/tools/migrate_requirements.py <mapping.json> [--write]`: Replaces requirement IDs across docs and code.
 - `./godot-final-project/run_tests.sh`: Executes all GdUnit4 unit test suites headlessly.
+- Notes:
+	- If any of the above tools fail, investigate the cause of failure and update the above commands/information to avoid running into the same error twice.
+	- If any commands ended up being used repeatedly within your tasks, you may propose the creation of a new tool where beneficial
 
-### Scope and Permissions
+### Scope
 
-- Stay within the scope of the task.
-- If you discover related issues outside scope, report them first.
-- If something outside scope must change for correctness, explain why and get explicit approval before proceeding.
-- Never refactor, rename, reorganize, or clean up unrelated code without asking.
-- If you notice unnecessary redundancy, mention it to the user and acquire permission before working on it.
-- Make the minimal changes required to solve the problem.
-- Match existing style and project conventions.
+- Focus within the scope of the task
+- If the scope of the task given is large, propose breaking down the task into smaller parts before execution
+
+### Coding Style
+
+- Files should ideally be written within 300 lines
+- Functions and variables should be given specific, meaningful and distinct names
+- Functions should ideally be  written within 30 lines and should not exceed 50 lines if possible
+- Functions should be broken down if it improves maintainability and that the split cleanly separates functionalities
+- Functions should be organized by functional similarities within a file
+- Functions should have a comment before explaining what they do
+- Code Blocks should have comment before explaining what they do
+- Code Blocks should be separated neatly by empty lines within a function
 
 ### Problem Solving and Approaches
 
@@ -69,7 +78,7 @@ Character sprite: 32 x 48
 ### Knowledge Gap Analysis
 
 1. Inspect the task list
-2. Collect requirements related to the task list entry
+2. Collect and list requirements related to the task list entry
 3. Identify potential knowledge gaps that need to be answered before implementation
 	- Identify any contradictions within the requirements and implemented code
 	- Identify any unclear requirements
@@ -108,14 +117,6 @@ Character sprite: 32 x 48
 1. If the implementation involves player-facing gameplay, prompt the user to run the test scenario
 2. Get verification from the user before removing the task from the task list and committing the changes
 
-### Code Documentation
-
-- Comments above functions to explain what they do
-- Comments above each block of code within a function to explain what they do
-- Functions ordering within a file
-- Function and variable names are specific, clear, not generic, and gives a clear idea of what it is used for
-- Line spacing separating blocks of code within a function
-
 ## Directory
 
 - Documentation/Requirements/
@@ -135,12 +136,7 @@ Character sprite: 32 x 48
 
 ### Requirements
 
-- Two table formats are recognized:
-	- **Functional Requirements Table**: `| ID | Requirements | Priority |` for system logic, mechanics, state transitions, algorithms, and behavioral constraints
-	- **Entity Catalog Table**: Domain-specific columns (e.g. `| Entity | Category | Attributes | Trigger / Behavior | Status |`) placed immediately below the relevant requirement section for enumerating bounded game content entities (Stats, Skills, Equipment Types, Tools, Stations, Roles, Tiers)
-- Functional requirements define how systems operate and reference the catalog (e.g., "Each skill has an associated attribute defined in the Skill Catalog"); catalogs enumerate the specific entities and their properties
-- ID should be composed of three alphabets + a hyphen + a number (exception: `Turn Rules.md` uses immutable `TR-` IDs)
-- Priority and Catalog Status:
+- Priority Tags:
 	- Critical
 	- High
 	- Medium
@@ -151,11 +147,13 @@ Character sprite: 32 x 48
 - Requirements must be simple, specific, and measurable
 - Requirements must only do one thing and describe one thing
 - Requirements that are complex must be split up
-- When a requirement is split, the first part keeps its id and the new parts take the next free number
 - Requirements must only contain statements that the user has confirmed on
 - Requirements should not overlap as much as possible
 - Requirements should be categorized and subcategorized
 - Requirements that need to be repeated across multiple categories should utilize wikilinks instead of being rewritten
+- If a requirement is not something that could ever possibly be judged complete:
+	- If it is an important information to keep in mind, move it above the list of requirements, right below the section header
+- If requirements conflict with each other
 
 ### Questions and Ideas
 

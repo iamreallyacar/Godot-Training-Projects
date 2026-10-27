@@ -1,148 +1,190 @@
 # Title Screen
 
-| ID     | Requirements                                                                                                   | Priority    |
-| ------ | -------------------------------------------------------------------------------------------------------------- | ----------- |
-| TTL-1  | Title screen has a New Game button to start a new playthrough                                                  | Implemented |
-| TTL-2  | New Game opens character creation for the host (see `JON-8`)                                                   | Implemented |
-| TTL-3  | Title screen has a Load Game button that opens the Save List (see [[Requirements/Save and Load]])                | Implemented |
-| TTL-4  | The "Let others join" checkbox allows hosting a multiplayer session upon entering the game (see [[Requirements/Multiplayer]]) | Implemented |
-| TTL-5  | Title screen has an Address input and Join Game button to connect to a host IP address (see `JON-2`)             | Implemented |
-| TTL-6  | Title screen has a Resume button that loads the most recent save file                                          | Implemented |
-| TTL-7  | The Resume button is disabled when there are no saves                                                          | Implemented |
-| TTL-8  | Title screen has a Test Maps button visible only in debug builds to open the Test Map Menu                      | Implemented |
-| TTL-9  | Title screen has a Settings button to open game settings                                                       | Medium      |
-| TTL-10 | Title screen has a Quit button that closes the game                                                            | Implemented |
-| TTL-11 | Title screen displays a message dialog when disconnected from a game session (see `HST-4`)                     | Implemented |
-| TTL-12 | Pressing Esc on the Title screen exits the game                                                                | Low         |
-| TTL-13 | A confirmation prompt is shown before quitting from the title screen                                           | Low         |
+- Title Screen has a New Game Button
+- New Game Button opens the Character Creation Screen
+- Title Screen has a Load Game Button
+- Load Game Button opens the Save List
+- Title Screen has a Resume Button
+- Resume Button loads the most recent save file
+- Resume Button is disabled when there are no saves
+- Title Screen has a Let Others Join Checkbox
+- The Let Others Join Checkbox hosts the joined world upon entering the game
+- Title Screen has an Address Input Field
+- Title Screen has a Join Game Button
+- The Join Game Button connects to the IP address specified in the Address Input Field
+- Title Screen has a Test Maps button
+- Test Maps Button opens the Test Map Menu
+- Test Maps Button is visible only in debug builds
+- Title Screen has a Settings Button
+- Settings Button opens the Settings Screen
+- Title Screen has a Quit Button
+- Quit Button closes the game
+- Title Screen displays a message dialog when disconnected from a game session
 
 # Pause Menu
 
-| ID     | Requirements                                                                                               | Priority    |
-| ------ | ---------------------------------------------------------------------------------------------------------- | ----------- |
-| PAU-1  | Pressing Esc toggles the Pause Menu open and closed                                                        | Implemented |
-| PAU-2  | Opening the pause menu does not pause game logic                                                           | Implemented |
-| PAU-3  | Opening the pause menu stops the character from acting and stops time                                      | Implemented |
-| PAU-4  | Pause Menu has a Resume button                                                                             | Implemented |
-| PAU-5  | Pause Menu has a Save Game button                                                                          | Implemented |
-| PAU-6  | Pause Menu has a Load Game button                                                                          | Implemented |
-| PAU-7  | Pause Menu has a Settings button                                                                           | Implemented |
-| PAU-8  | Pause Menu has an Exit to Title button                                                                     | Implemented |
-| PAU-9  | Pause Menu has an Exit to Desktop button                                                                   | Implemented |
-| PAU-10 | Host controls are inside the pause menu (see [[Requirements/Multiplayer#Host Controls]])                    | Implemented |
-| PAU-11 | Clicking Save Game, Load Game, or Settings from the Pause Menu opens a sub-window with a back button       | Implemented |
-
-# Save List
-
-| ID    | Requirements                                                                                 | Priority    |
-| ----- | -------------------------------------------------------------------------------------------- | ----------- |
-| SLS-1 | Shows all saves sorted with the most recent at the top                                       | Implemented |
-| SLS-2 | Each entry shows save name, character name, time played, and real-world date and time        | Implemented |
-| SLS-3 | Clicking a save selects it, showing its details on the side                                  | Implemented |
-| SLS-4 | Double clicking a save loads it directly                                                     | Implemented |
-| SLS-5 | Delete button with a confirmation popup to delete the selected save                          | Implemented |
-| SLS-6 | Rename button to rename the selected save                                                    | Implemented |
-
-# Settings
-
-| ID    | Requirements                                                      | Priority    |
-| ----- | ----------------------------------------------------------------- | ----------- |
-| STN-1 | Settings window has a Back button that returns to the previous menu | Implemented |
-| STN-2 | Audio settings: Master, Music, and Sound Effects volume sliders   | Implemented |
-| STN-3 | Display settings: Fullscreen toggle and Resolution dropdown       | Implemented |
-| STN-4 | Settings are saved across game sessions                           | Implemented |
+- Pressing Esc toggles the Pause Menu open and closed
+- Pause Menu does not pause game
+- Pause Menu has a Resume Button
+- Resume Button closes the Pause Menu
+- Pause Menu has a Save Game Button
+- Save Button saves the current game
+- Pause Menu has a Load Game Button
+- Load Game Button opens the Save List
+- Pause Menu has a Settings Button
+- Settings Button opens the Settings Screen
+- Pause Menu has an Exit to Title Button
+- Exit to Title Button quits the game and switches to the Title Screen
+- Exit to Desktop Button closes the game
 
 # Character Creation
 
-| ID    | Requirements                                                                                           | Priority    |
-| ----- | ------------------------------------------------------------------------------------------------------ | ----------- |
-| CRC-1 | Character creation has an appearance editor (see [[Requirements/Appearance]])               | Low         |
-| CRC-2 | Players choose a name                                                                                  | Implemented |
-| CRC-3 | Players choose a gender                                                                                | Low         |
-| CRC-4 | Players choose a species (see [[Requirements/Species]])                                                | Implemented |
-| CRC-5 | Players choose a class (see [[Requirements/Class]])                                                    | Implemented |
-| CRC-6 | Players can customize their starting traits using trait points (see [[Requirements/Traits]])           | Medium      |
-| CRC-7 | A Confirm button finishes character creation and starts the game                                       | Implemented |
+- Character Creation screen has an Appearance Editor taking up the right half
+- Character Creation screen has a Character Editor taking up the left half
+- Character Editor has a Name Field
+- Name Field cannot be empty
+- Character Editor has a Gender Dropdown Menu
+- Character Editor has a Species Dropdown Menu
+- Character Editor has a Class Dropdown Menu
+- Character Editor has a Create Button
+- Create Button confirms the creation of a new save and starts the game
+
+# Save List
+
+- Save List shows a list of all Save Entries with the most recently saved at the top
+- Save Entries show Save Name, Character Name, Time Played, and Last Saved Date and Time
+- Clicking a Save Entry selects it and shows its details on the side
+- Double clicking a Save Entry loads it directly
+- Save List has a Delete Button
+- Delete Button deletes the selected Save Entry
+- Delete Button invokes a confirmation popup
+- Save List has a Load Button
+- Load Button loads the selected Save Entry
+- Save List has a Back Button
+- Back Button returns to the previous screen
+
+# Settings
+
+- Settings Screen has a Back Button
+- Back Button returns to the previous screen
+- Settings Screen has an Audio Settings Tab
+- Audio Settings Tab has Master, Music, and Sound Effects volume sliders
+- Audio Settings are saved across sessions
+- Settings Screen has a Display Settings Tab
+- Display Settings Tab has a Fullscreen Toggle and Resolution Dropdown Menu
+- Display Settings are saved across sessions
+- Settings Screen has a Game Settings Tab if in game
+- Game Settings Tab has Auto Attack Settings Section
 
 # Game Screen
 
-## World View
+- Camera follows the Player Character
+- Game Screen has a Tool Belt on the Bottom Center
+- Game Screen has a Hud on the Bottom Center, above the Tool Belt
+- Game Screen has an Inventory Window on the Bottom Right
+- Game Screen has an Equipment Slot Window on the Bottom Right, on the left of the Inventory Window
+- Game Screen has an Info Hub on the Top Center
+- Game Screen has a Pause Button on the bottom left
+- Pause Button opens the Pause Menu
+- Game Screen has a Inventory Button on the bottom left, below the Pause Button
+- Inventory Button toggles the Inventory Window open and closed
+- Game Screen has a Clock on the top left
+- Game Screen has an Announcement Log on the top left, below the Clock
+- Game Screen has an Event Log on the top left, below the Announcement Log
 
-| ID    | Requirements                                           | Priority    |
-| ----- | ------------------------------------------------------ | ----------- |
-| GSC-1 | The screen displays the current map and characters     | Implemented |
-| GSC-2 | The camera centers on and follows the player character | Implemented |
+## Clock
 
-## HUD
+- Clock shows the current time
+- Clock shows the current day of the week
+- Clock shows the current date
 
-| ID     | Requirements                                                                           | Priority    |
-| ------ | -------------------------------------------------------------------------------------- | ----------- |
-| GSC-3  | A Tool Belt with 10 slots dedicated exclusively to tools                               | Medium      |
-| GSC-4  | Equipment slots match the character's species (see [[Requirements/Species]]) | Implemented |
-| GSC-5  | Hovering over an item shows a tooltip with its name, type, and stats                   | Implemented |
-| GSC-6  | Hovering over an item shows its description in the tooltip                             | Medium      |
-| GSC-7  | A Message Log displays combat events                                                   | Implemented |
-| GSC-8  | A Message Log displays dialogue                                                        | Medium      |
-| GSC-9  | A Message Log displays world announcements                                             | Medium      |
-| GSC-10 | An on-screen button can open the Pause Menu                                            | Implemented |
-| GSC-11 | The HUD shows clock time, day of the week, and date                                    | Medium      |
-| GSC-12 | A health bar displays HP and Max HP                                                    | Implemented |
+## Announcement Log
 
-## Info Hub
+- Announcement Log displays world announcements
 
-The info hub displays info about the character on the hovered tile.
+## Event Log
 
-| ID     | Requirements                                                                                                          | Priority    |
-| ------ | --------------------------------------------------------------------------------------------------------------------- | ----------- |
-| GSC-13 | Positioned at the top-center of the screen                                                                            | Implemented |
-| GSC-14 | Shows the name, team, and current HP of the character on the hovered tile                                             | Implemented |
-| GSC-15 | Updates with mouse position and hides when hovering over empty tiles                                                  | Implemented |
-| GSC-16 | When multiple characters share a tile, shows them in order: Hostile, Neutral, Friendly, Player                        | Implemented |
-| GSC-17 | When multiple characters share a tile, shows a count (e.g. "+2 more")                                                 | Implemented |
-| GSC-18 | Scrolling the mouse wheel cycles through characters on the tile                                                       | Low         |
-
-## Inventory Window
-
-| ID     | Requirements                                                                                                                | Priority    |
-| ------ | --------------------------------------------------------------------------------------------------------------------------- | ----------- |
-| GSC-19 | Inventory has 100 slots                                                                                                     | Implemented |
-| GSC-20 | The Inventory Window toggles open and closed with 'I' or the HUD button                                                     | Implemented |
-| GSC-21 | Left-clicking an occupied inventory slot picks up the item onto the cursor (see `GSC-23`)                                   | Implemented |
-| GSC-22 | Drop 1 and Drop All buttons drop items from the cursor-held stack onto the player's tile (see `GRD-5`)                       | Implemented |
-| GSC-23 | Left-clicking an item in inventory picks it up on the cursor                                                                | Implemented |
-| GSC-24 | Left-clicking a slot while holding an item places, swaps, or merges stacks                                                   | Implemented |
-| GSC-25 | Left-clicking an equipment slot with an item equips it; clicking an equipped slot un-equips it to the cursor                 | Implemented |
-| GSC-26 | Closing the inventory puts held items back into inventory                                                                   | Implemented |
-| GSC-27 | Clicking outside the inventory window or clicking Drop drops the held item onto the player's tile, taking one turn (see `GRD-5`) | Implemented |
-| GSC-28 | Right-clicking an item in the inventory triggers that item's primary function                                               | Medium      |
-| GSC-29 | Right-clicking weapons, shields, or armour equips the item and swaps with existing equipment                                | Medium      |
-| GSC-30 | Right-clicking food consumes the item                                                                                        | Medium      |
-| GSC-31 | Right-clicking building parts or furniture causes the character to grab it as carried furniture (see `BLD-5`)                | Implemented |
-| GSC-32 | Middle-clicking an item in the inventory opens a context menu with secondary actions                                        | Medium      |
-| GSC-33 | Middle-clicking food in the inventory provides an option to grab it as a carried item for gifting (see `MOV-14`)            | Medium      |
-| GSC-34 | Middle-clicking building parts or furniture in the inventory provides an option to grab it as a carried item                | Medium      |
-| GSC-35 | Grabbing an item or furniture does not close the inventory window                                                           | Medium      |
+- Event Log displays combat events
+- Event Log displays dialogues
 
 ## Tool Belt
 
-| ID     | Requirements                                                                                          | Priority |
-| ------ | ----------------------------------------------------------------------------------------------------- | -------- |
-| GSC-36 | Left-clicking a tool onto a Tool Belt slot assigns it to that slot                                    | Medium   |
-| GSC-37 | Right-clicking an inactive tool slot in the Tool Belt holds that tool in hand (see `TLS-4`)            | High     |
-| GSC-38 | Right-clicking the active tool slot in the Tool Belt holsters the held tool, returning to empty hands | High     |
-| GSC-39 | Right-clicking a different tool slot in the Tool Belt switches directly to holding that tool          | High     |
-| GSC-40 | Right-clicking a tool inside the inventory window directly holds that tool                           | High     |
+- Left-clicking a tool onto a Tool Belt slot assigns it to that slot
+- Right-clicking an inactive tool on the Tool Belt slot holds that tool
+- Right-clicking an active tool on the Tool Belt stores away the held tool
+- Right-clicking a different tool slot in the Tool Belt switches to holding that tool
+- Right-clicking a tool inside the Inventory directly holds that tool
+
+## HUD
+
+- HUD has a HP bar
+- HP bar displays HP and Max HP
+- HUD has a SP bar
+- HUD has a STA bar
+- HUD has a HGR bar
+- HUD has a SLP bar
+
+## Inventory
+
+- Inventory Window has 100 slots
+- Pressing I toggles the Inventory Window open and closed
+- Hovering over an item shows a Tooltip
+- Tooltip shows the item's name
+- Tooltip shows the item's type
+- Tooltip shows the item's stats
+- Tooltip shows the item's description
+- Closing the Inventory Window puts held items back into the inventory
+- Grabbing an item or furniture does not close the Inventory Window
+
+### Left Click
+
+- Left-clicking an occupied inventory slot picks up the item onto the cursor
+- Left-clicking an empty slot while holding an item places the item in that slot
+- Left-clicking an occupied slot while holding a different item swaps the items
+- Left-clicking an occupied slot while holding the same item merges the stacks
+- Left-clicking an empty Equipment Slot while holding an item equips it
+- Left-clicking an equipped Equipment Slot un-equips the item to the cursor
+- Left-clicking an equipped Equipment Slot while holding another Equipment swaps them
+- Clicking outside the Inventory Window drops the held item onto the player's tile
+- Dropping an item takes one turn
+
+### Right Click
+
+- Right-clicking an item in the inventory triggers that item's primary function
+- Right-clicking an equippable item equips it if there is an empty slot, otherwise swaps it with an equipped item
+- Right-clicking food consumesit
+- Right-clicking building parts causes the character to grab them as carried furniture
+- Right-clicking furniture causes the character to grab it as carried furniture
+
+### Middle Click
+
+- Middle-clicking an item in the inventory opens a Context Menu with secondary actions
+- Context Menu for food has an option to grab it as a carried item for gifting (see `MOV-14`)
+- Context Menu for building parts has an option to grab them as a carried item
+- Context Menu for furniture has an option to grab it as a carried item
+
+## Info Hub
+
+- Displays information about characters hovered over by cursor
+- Disappears completely when cursor doesn't hover over characters
+- Prioritize showing information in the order of: Hostile, Neutral, Friendly, Player
+- Info Hub shows information in 5 rows
+- Info Hub Row 1 shows name (coloured in team colour), age, gender
+- Info Hub Row 2 shows HP, SP, STA, HGR, SLP
+- Info Hub shows information for the characters on the hovered tile
+- When multiple characters share a tile, Info Hub shows them in the priority order above
+- When multiple characters share a tile, Info Hub shows a count of the remaining characters (e.g. "+2 more")
+- Scrolling the mouse wheel over a tile with multiple characters cycles through them
 
 # World Map Screen
 
 On the world map, hovering over entities is disabled, and the Info Hub displays the Danger rating of the player's current tile.
 
-| ID    | Requirements                                                                                | Priority    |
-| ----- | ------------------------------------------------------------------------------------------- | ----------- |
-| WMS-1 | The world map screen displays the player position coordinates                               | Implemented |
-| WMS-2 | The world map screen displays the current biome and region name                             | Implemented |
-| WMS-3 | The on-screen Pause Menu button remains accessible on the world map                         | Implemented |
-| WMS-4 | The Inventory Window button remains accessible on the world map                             | Implemented |
-| WMS-5 | Hovering over tiles displays an enter prompt icon for local maps                            | Implemented |
-| WMS-6 | The Info Hub displays the Danger rating of the player's current tile on the world map       | Implemented |
-| WMS-7 | A Minimap toggle button is available on the world map HUD                                   | Medium      |
+- World Map Screen displays the player position coordinates
+- World Map Screen displays the current biome
+- World Map Screen displays the current region name
+- Pause Button remains accessible on the World Map Screen
+- Inventory Button remains accessible on the World Map Screen
+- Hovering over a tile displays an enter prompt icon if the tile has a local map
+- Info Hub displays the Danger rating of the player's current tile
+- World Map Screen has a Minimap Toggle Button on the HUD
