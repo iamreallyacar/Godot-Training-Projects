@@ -35,7 +35,7 @@ Ideas, undecided items and future possibilities. Not requirements yet: once the 
 
 ## Damage
 
-- Damage Multiplier = 1 + (atk + weapon skill)/100
+- Damage Multiplier = 1 + (Melee Damage + weapon skill)/100
 - Raw Damage = Weapon Damage x Damage Multiplier
 - Taking Damage (if hit)
 - Damage Taken = Raw Damage x (100/max(100 + Def, 1))
@@ -53,12 +53,6 @@ Objectives:
 Problem:
 - Mace, sword, spear are the same skills but applied to different weapons
 - Need to investigate how its done differently in Elin
-
-Idea:
-- Make every weapon skill linked to different ratio of multiple stats, maybe:
-	- Sword - 1x atk, 1x Max HP
-	- Mace - 1x atk, 1x def
-	- Spear - 2x atk
 
 # NPCs
 
@@ -130,7 +124,7 @@ Idea:
 - A picked-up friendly NPC can still attack adjacent enemies
 - A picked-up friendly NPC can still use ranged weapons on far enemies
 - Players can toss a held friendly NPC in 4 directions
-- Tossed NPCs are thrown an additional 1 square for each 10 Atk of the player
+- Tossed NPCs are thrown an additional 1 square for each 10 Melee Damage of the player
 - NPCs cannot be thrown off the map and will stop at the border
 
 ## Player Slave, NPC Master
@@ -183,9 +177,9 @@ Idea:
 - Exploration teams move as a single unit on the world map
 - Exploration teams do not generate maps; gathering is calculated abstractly each day
 - If a player enters the world map tile with an exploration team, the team spawns at the map center
-- The player chooses which collection skill (Foraging, Chopping, Mining, Digging) each NPC trains
-- NPCs gain exp in their assigned collection skill each day
-- Higher collection skills improve the quality and amount of gathered resources
+- The player chooses which gathering skill each NPC trains (which skills is undecided; Foraging and Chopping no longer exist)
+- NPCs gain exp in their assigned gathering skill each day
+- Higher gathering skills improve the quality and amount of gathered resources
 - Gathered resources are sent to settlement storage when the team returns
 - Exploration teams return home at the end of the week
 
@@ -276,44 +270,12 @@ Idea:
 	- Mystical Arts
 	- Etc...
 
-## Skill attribute weights (draft, written by an earlier agent, not confirmed)
-
-Each skill should train several attributes with a percentage for each. The values below need a brainstorming session.
-
-| Skill | Attributes trained |
-| :--- | :--- |
-| Sword | Atk (70%), Def (30%) |
-| Mace | Atk (70%), Max HP (30%) |
-| Spear | Atk (70%), Stamina (30%) |
-| Dagger | Atk (70%), SP (30%) |
-| Barehanded | Max HP (70%), Atk (30%) |
-| Bow | Stamina (70%), Atk (30%) |
-| Crossbow | Atk (70%), Def (30%) |
-| Gun | Atk (70%), SP (30%) |
-| Two-handed | Atk (70%), Stamina (30%) |
-| Dual wield | Stamina (70%), Atk (30%) |
-| Shield | Def (70%), Max HP (30%) |
-| Heavy Armor | Def (70%), Max HP (30%) |
-| Light Armor | Stamina (70%), Res (30%) |
-| Casting | Mys (70%), SP (30%) |
-| Mystical Arts | Mys (70%), Res (30%) |
-| Crafting | Cha (60%), SP (40%) |
-| Carpentry | Def (60%), Stamina (40%) |
-| Stonework | Def (60%), Max HP (40%) |
-| Blacksmithing | Atk (60%), Stamina (40%) |
-| Cooking | Max HP (60%), Stamina (40%) |
-| Chopping | Stamina (60%), Max HP (40%) |
-| Mining | Max HP (60%), Def (40%) |
-| Digging | Stamina (60%), Def (40%) |
-| Foraging | Cha (60%), Res (40%) |
-| Farming | Stamina (60%), Max HP (40%) |
-
 ## Species group stat profiles (design intent)
 
 | Species Group | Baseline Species | Profile |
 | :--- | :--- | :--- |
 | Humanoid | Human, Elf, Dwarf | Balanced all-round attributes |
-| Animal | Dog, Cat, Bear | High Spd, high Atk, low Mys |
+| Animal | Dog, Cat, Bear | High Spd, high Melee Damage |
 | Bird | Chicken, Pigeon | High Eva, high Spd, low Def |
 | Insect | Ant, Cockroach | High Def, low HP |
 | Arachnid | Spider, Scorpion | High Acc, poison affinity |

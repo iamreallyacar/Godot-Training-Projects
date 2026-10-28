@@ -17,7 +17,7 @@
 
 | Tool | Target | Output | Trained Skill |
 | :--- | :--- | :--- | :--- |
-| **Axe** | Trees, wooden stumps | Wood logs, branches | Chopping |
+| **Axe** | Trees, wooden stumps | Wood logs, branches | Carpentry |
 | **Pickaxe** | Rocks, stone walls, ore veins | Stone, ore, minerals | Mining |
 | **Shovel** | Soil, mud, sand tiles | Dirt, clay, sand | Digging |
 | **Hoe** | Crop tiles | Not defined yet | Farming |

@@ -4,6 +4,6 @@
 - Mystical arts are cultivation techniques (see [[Requirements/Cultivation]])
 - Casting a spell costs SP
 - Using a mystical art costs SP
-- Spell and mystical art damage scales with Mys (see [[Requirements/Stats#Stat Catalog]])
+- Spell and mystical art damage scales with LER (see [[Requirements/Stats#Attributes]])
 - Spells and mystical arts never miss (see [[Requirements/Hit Rules]])
-- Magic skills are in [[Requirements/Skills]]
+- The magic skill, Spiritual, is in [[Requirements/Skills#Combat Skills]]

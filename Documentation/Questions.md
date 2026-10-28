@@ -6,9 +6,9 @@
 
 ## Characters and Progression
 
-1. Starting attribute levels: Known: starting attribute and skill levels are decided by species and class (Progression.md). Open: do attributes start at level 1 by default? Are the base stats in Species.md / Class.md the result of those starting levels, or separate from them (with levels adding +1 stat / +10 HP only when progressing in-game)?
+1. Starting attribute levels: Known: starting attribute and skill levels are decided by species and class (Progression.md); the attributes are STR, END, DEX, PER, LER and WIL. Open: do attributes start at level 1 by default? Are the species Max HP, Max SP and Max Stamina values base values that attribute scaling adds to, or does the scaling replace them?
 2. Food attribute exp: Known: food gives raw attribute exp to its one related attribute. Open: how much raw attribute exp does food give, and what prevents infinite eating (hunger cap, cooldown)?
-3. Dual-wield attribute exp: dual-wielding grants 10 raw exp each to main hand, off hand and Dual wield skills (Skills.md), so one attack trains attributes from three skills (vs. one for 1H, double for 2H). Is this intended?
+3. Dual-wield attribute exp: dual-wielding grants 10 raw exp each to main hand, off hand and Dual Wield skills (Skills.md), so one attack trains DEX (through Dual Wield) plus the attribute of each weapon skill. Is this intended?
 4. Trait fruits: can a character eat a trait fruit without enough trait points? (Assumed no.)
 5. Species abilities: do animal/bird/insect/arachnid species have distinct abilities (flight, venom, diet), or only stat and slot differences?
 6. Personality: what personalities exist besides Humble and Brat, and do they affect anything besides Humiliation (idle chatter, job output)?
@@ -22,9 +22,9 @@
 
 ## Combat
 
-11. Damage formulas: `Combat.md` "Attack and Defence" is empty. Should the code's physical damage `max(1, Atk - Def)` become a requirement? How is spell / mystical art damage calculated (Mys, Res, magic skill)?
+11. Damage formulas: `Combat.md` has no damage formula. Known: Melee Damage is scaled by STR and reduced by Def; spell and mystical art damage scales with LER, Spiritual adds to it, and Res reduces it. Open: the exact formulas. Should the code's `max(1, Atk - Def)` become the Melee Damage requirement?
 12. Hit Rules terms: what do `curve(a, 50, 25)` and `rnd(n)` do exactly? What are the default Acc and Eva?
-13. Skill level benefits: Known: weapon skill feeds ToHitBase; magic skills add to spell damage. Open: do weapon skills add damage or unlock abilities? What specific combat bonuses do the Two-handed, Dual wield and Shield styles grant?
+13. Skill level benefits: Known: weapon skill feeds ToHitBase; Spiritual adds to spell and mystical art damage. Open: do weapon skills add damage or unlock abilities? What specific combat bonuses do the Two Handed, Dual Wield, Shield, Barehanded, Ranged and Spiritual styles grant?
 14. Ranged and reach: Known: the equipment catalog says bow range 5, spear "high reach". Open: confirm bow range; do bows use ammunition; does a spear reach 2 tiles; is "close" in Adaptive/Spellsword strictly adjacent?
 15. Hostile leash: Known: sight is a 7-tile circle and hostiles chase enemies they see. Open: does a hostile stop chasing as soon as the enemy leaves sight, or keep pursuing?
 16. Auto Combat preferences: Known: the in-game Settings has an Auto Attack Settings section; party members have AI settings. Open: where are companion preferences set, and what are the defaults for new characters and companions?
@@ -32,7 +32,7 @@
 ## Death
 
 19. Day 90 scope: is day 90 counted on the world calendar or by each character's own days?
-20. Death stat penalty: Known: the stat is picked from attributes (stats that increase from food) and its level is reduced. Open: does "up to 5" mean 1–5 levels chosen at random (uniform?), and can a level drop below its starting value or 0?
+20. Death stat penalty: Known: the attribute is picked from the attributes (STR, END, DEX, PER, LER, WIL) and its level is reduced. Open: does "up to 5" mean 1–5 levels chosen at random (uniform?), and can a level drop below its starting value or 0?
 21. Humiliation growth from deaths: what is the exact increase per death after day 90?
 
 ## Magic and Cultivation
@@ -117,7 +117,9 @@
 These were found while checking the questions; they need a decision, not an answer.
 
 73. Recruitment: NPC AI.md says any NPC can be recruited when its Affinity is high enough; Humiliation.md says it must first be defeated in a challenge duel.
-74. Code vs. Progression.md: `progression.gd` still uses 500 + 300 × level, 1 character exp per skill exp and 10% attribute exp; Progression.md now uses 50 + 30 × level, 10 character exp per skill level-up and `Skill Exp × Percentage / 100`.
+74. Code vs. Progression.md: `progression.gd` still uses 500 + 300 × level, 1 character exp per skill exp and 10% attribute exp; Progression.md now uses 50 + 30 × level, 10 character exp per skill level-up, and each skill trains one attribute with raw attribute exp equal to the skill exp gained.
+131. Skills.md: Lactation and Egg Laying "train Max Stamina", but Max Stamina is no longer levelled; only STR, END, DEX, PER, LER and WIL are.
+132. Code vs. requirements: the code, tests, Architecture.md and Test Instructions.md still use Atk, Def, Mys and Res as levelled attributes, the Casting and Mystical Arts skills, the Collection category and per-skill attribute percentages.
 
 ## Meta
 
@@ -132,12 +134,12 @@ These were found while checking the questions; they need a decision, not an answ
 81. Stats: does the Humiliation debuff lower Max HP and Spd too ("all stats")?
 82. Skills: what recipes do production skills unlock, and at which levels?
 83. Skills: what are spells, and where does the player get them?
-84. Species: only Human and Ant have complete stat rows; the Elf, Dwarf and animal rows are partly blank.
+84. Species: the new attribute columns (STR, END, DEX, PER, LER, WIL) are blank for every species; only Human and Ant have mostly complete rows, and the Elf, Dwarf and animal rows are partly blank.
 85. Potential: what does the temporary part drop by per level-up, and how is it replenished?
 86. Species: what do the bracket numbers in Base Stats mean? Octopus was put in a new Cephalopod group (assumption).
-87. Skills: the attribute weights per skill were moved to Ideas.md for a brainstorming session. Which skill do the Settlement Jobs (Training, Crafting, Fishing) train?
+87. Skills: which skill do the Settlement Jobs (Training, Crafting, Fishing) train?
 88. Skills: does the double exp for two-handing go to the weapon skill, the Two-handed skill, or both?
-89. Class: Cultivator has no starting skills or traits yet. The old qualitative modifiers (Farmer +Def, Warrior +HP/+Atk, Archer +Spd) disagree with the numeric table; the numeric table was used.
+89. Class: Warrior's +5 Def and Cultivator's +5 Mys / +5 Res were removed (Mys no longer exists; Def and Res come only from gear, traits and buffs). Cultivator now has no starting stat modifiers, skills or traits. What replaces them, and should class modifiers be given as attribute levels?
 90. Class and Progression: do species and class set starting attribute and skill levels, or only starting stat values?
 91. Are NPC roles (Healer, Blacksmith, Adventurer and so on) classes?
 92. Which species can players pick in character creation?
@@ -161,7 +163,7 @@ These were found while checking the questions; they need a decision, not an answ
 106. Controls: how does WASD move diagonally (which keys)?
 107. Controls: how close to the map edge counts as "near" when left-clicking outside the map to exit to the world map?
 108. Controls: Settlement.md says middle-click while carrying furniture rotates it, but Controls.md says middle click always opens the context menu. Is rotation an exception, or a context menu option?
-109. Controls: how far can a grabbed item, furniture or character be thrown, and where does a thrown character land? (Ideas.md has "1 extra tile per 10 Atk".)
+109. Controls: how far can a grabbed item, furniture or character be thrown, and where does a thrown character land? (Ideas.md has "1 extra tile per 10 Atk"; Atk is now Melee Damage, scaled by STR.)
 110. Controls: what happens when a thrown item hits a character (damage, gift, nothing)?
 111. Controls: the old inventory table let weapons, utilities and resources be grabbed as furniture and had a Drop option in the middle-click menu. Are these confirmed?
 112. Controls: does throwing or placing a grabbed item cost a turn?
@@ -185,3 +187,16 @@ These were found while checking the questions; they need a decision, not an answ
 128. Cultivation: does a breakthrough also need a minimum tier gap or level, or only cultivation exp, a breakthrough manual and SP?
 129. Quests: what are the quest currencies called, and what do they buy?
 130. Quests: how much Karma does completing or failing a quest change? (see question 32)
+
+## Attributes and Wielding Styles
+
+133. Attribute scaling: how much does each attribute level add to the stats it scales (Max HP from END and WIL, Max SP from LER and WIL, Max Stamina from END, Melee Damage and Max Carry Weight from STR, Acc from DEX, Eva from PER, spell and mystical art damage from LER)?
+134. Carry weight: what happens when inventory weight exceeds Max Carry Weight, and how much does each item weigh?
+135. Ranged damage: Melee Damage is scaled by STR, but no stat covers ranged attack damage. What decides it?
+136. Skill links: which attribute do the weapon skills (Sword, Mace, Spear, Dagger, Bow, Crossbow, Gun), armor skills (Heavy Armor, Light Armor) and livestock skills (Lactation, Egg Laying) train?
+137. Ranged and Spiritual exp: what gives Ranged and Spiritual skill exp (landing a ranged attack, casting a spell or using a mystical art), and how much?
+138. Alchemy: what does it make, does it need a station, and what gives Alchemy exp?
+139. Farming: Farming now covers planting and harvesting. Do tilling and tending with a Hoe still exist (Tools.md lists the Hoe for Farming)?
+140. CHA, LUK and SPD: none is levelled by skills or food. How is Cha raised now (it used to be levelled), and what raises Luk and Spd besides breakthroughs, traits, gear and cultivation?
+141. Crafting: it is listed both as covering dismantling and crafting and in the single-function list. It was written as covering both; is that correct?
+142. Spiritual: now that one skill covers spells and mystical arts, do they still differ in SP cost, damage or how they are learned?

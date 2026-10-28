@@ -1,8 +1,8 @@
 # Terminology
 
 - An attribute is a stat that can be levelled by skills and food
-- The attributes are HP, SP, Stamina, Atk, Def, Mys, Res and Cha
-- Acc, Eva, Spd, Luk and the elements cannot be levelled by skills or food (see [[Requirements/Stats]])
+- The attributes are STR, END, DEX, PER, LER and WIL (see [[Requirements/Stats#Attributes]])
+- Max HP, Max SP, Max Stamina, Melee Damage, Def, Res, Acc, Eva, Max Carry Weight, Cha, Luk, Spd and the elements cannot be levelled by skills or food (see [[Requirements/Stats#Stat Catalog]])
 - Raw exp is exp before Potential is applied
 
 # Potential
@@ -28,16 +28,15 @@
 
 # Attribute Exp
 
-- Each skill has attributes linked to it
-- Each linked attribute has a percentage
-- Raw attribute exp from a skill is `Skill Exp × (Percentage / 100)`
+- Each skill trains one attribute (see [[Requirements/Skills#Skill Catalog]])
+- Raw attribute exp from a skill equals the skill exp gained
 - Eating food gives raw attribute exp to the food's related attribute (see [[Requirements/Items]])
 - Attribute exp is `Raw Attribute Exp × (max(Potential, 10) / (100 + 25 × Attribute Level))`
 - An attribute levels up at 1,000 attribute exp
 - An attribute level-up deducts 1,000 attribute exp
 - Excess attribute exp carries over
-- An attribute level-up raises the character's base stat by 1
-- A Max HP level-up raises the character's base Max HP by 10
+- An attribute level-up raises the attribute by 1
+- How attributes scale stats is in [[Requirements/Stats#Attributes]]
 - There is no attribute level cap
 
 # Character Exp
