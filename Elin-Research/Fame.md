@@ -3,8 +3,8 @@
 Reference notes decompiled from Elin source files (`Player.cs`, `Quest.cs`, `QuestRandom.cs`, `QuestDefenseGame.cs`, `Chara.cs`, `ZonePreEnterBoutWin.cs`, `Card.cs`, `FACTION.cs`, `TraitMerchantTravel.cs`, `EClass.cs`) located in `/home/amia/Dissect/elin/src/Elin/`.
 
 For related systems, see:
-- [Map & World Breakdown](file:///home/amia/Godot-Training-Projects/Dissect/elin/Elin-Research/Map%20&%20World.md) — Overworld exploration, world map transit times, and turn conversions.
-- [Turn & Time Progression Breakdown](file:///home/amia/Godot-Training-Projects/Dissect/elin/Elin-Research/Turn%20&%20Time.md) — Accumulator mechanics and game pace.
+- [Map & World](./Map%20%26%20World.md) — Overworld exploration, world map transit times, and turn conversions.
+- [Turn & Time](./Turn%20%26%20Time.md) — Accumulator mechanics and game pace.
 
 ---
 

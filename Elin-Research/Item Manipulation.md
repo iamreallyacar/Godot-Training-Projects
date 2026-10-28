@@ -3,8 +3,9 @@
 Reference notes decompiled from Elin source code (`Chara.cs`, `ActPlan.cs`, `ActPick.cs`, `InvOwner.cs`, `GameUpdater.cs`, `Player.cs`, `Map.cs`, `Thing.cs`) located in `/home/amia/Dissect/elin/src/Elin/`.
 
 For related systems, see:
-- [Turn & Time Progression Breakdown](file:///home/amia/Godot-Training-Projects/Dissect/elin/Elin-Research/Turn%20&%20Time.md) — The accumulator model, speed ratios, and autopause engine.
-- [Attributes, Derived Stats & Skills Breakdown](file:///home/amia/Godot-Training-Projects/Dissect/elin/Elin-Research/Skills%20&%20Attributes.md) — Weight limits, encumbrance penalties, and carrying capacity formulas.
+- [Turn & Time](./Turn%20%26%20Time.md) — The accumulator model, speed ratios, and autopause engine.
+- [Attributes & Skills](./Attributes%20%26%20Skills.md) — Weight limits, encumbrance penalties, and carrying capacity formulas.
+- [Item Categorization & Classification](./Item%20Categorization%20%26%20Classification.md) — Taxonomy, traits, and storage container filter flags.
 
 ---
 

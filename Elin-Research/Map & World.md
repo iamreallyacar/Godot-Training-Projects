@@ -3,8 +3,8 @@
 Reference notes decompiled from Elin source code (`MapBounds.cs`, `Chara.cs`, `Map.cs`, `MapGenRegion.cs`, `MapGenDungen.cs`, `AM_Region.cs`, `Zone.cs`, `Room.cs`, `EloMap.cs`, `Weather.cs`) located in `/home/amia/Dissect/elin/src/Elin/`.
 
 For related systems, see:
-- [Turn & Time Progression Breakdown](file:///home/amia/Godot-Training-Projects/Dissect/elin/Elin-Research/Turn%20&%20Time.md) — The accumulator model, speed ratios, and autopause engine.
-- [Attributes, Derived Stats & Skills Breakdown](file:///home/amia/Godot-Training-Projects/Dissect/elin/Elin-Research/Skills%20&%20Attributes.md) — Travel skill (240), Fast Journey (407), and weather resistance (408).
+- [Turn & Time](./Turn%20%26%20Time.md) — The accumulator model, speed ratios, and autopause engine.
+- [Attributes & Skills](./Attributes%20%26%20Skills.md) — Travel skill (240), Fast Journey (407), and weather resistance (408).
 
 ---
 

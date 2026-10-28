@@ -3,9 +3,9 @@
 Reference notes decompiled from Elin source code (`SourceCategory.cs`, `SourceThing.cs`, `CardRow.cs`, `RenderRow.cs`, `Card.cs`, `Thing.cs`, `Trait.cs`, `Props.cs`, `CardFilter.cs`, `UIInventory.cs`, `TaskDump.cs`) and asset catalogs (`SourceCategory.asset`, `SourceThing.asset`, `SourceMaterial.asset`) located in `Elin/src/Elin/` and `Elin/assets/ExportedProject/Assets/Resources/data/export/`.
 
 For related systems, see:
-- [Item Manipulation (Pick, Drop & Inventory)](file:///home/amia/Godot-Training-Projects/Elin-Research/Item%20Manipulation.md) — Inventory GUI actions, ground manipulation, turn costs.
-- [Combat & Weapons Breakdown](file:///home/amia/Godot-Training-Projects/Elin-Research/Combat%20&%20Weapons.md) — Weapon categories, damage dice, armor mitigation.
-- [Master Research README](file:///home/amia/Godot-Training-Projects/Elin-Research/README.md) — Index of decompiled Elin systems.
+- [Item Manipulation](./Item%20Manipulation.md) — Inventory GUI actions, ground manipulation, turn costs.
+- [Combat & Weapons](./Combat%20%26%20Weapons.md) — Weapon categories, damage dice, armor mitigation.
+- [Master Research README](./README.md) — Index of decompiled Elin systems.
 
 ---
 

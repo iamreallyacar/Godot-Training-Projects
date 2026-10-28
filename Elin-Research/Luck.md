@@ -3,9 +3,8 @@
 Reference notes decompiled from Elin source files (`Dice.cs`, `AttackProcess.cs`, `Card.cs`, `ElementContainerCard.cs`, `ELEMENT.cs`, `AI_OpenGambleChest.cs`, `ActEffect.cs`, `FactionBranch.cs`, `FEAT.cs`, `SKILL.cs`, `ReligionLuck.cs`) located in `Elin/src/Elin/`.
 
 For related systems, see:
-- [Combat & Weapons Breakdown](file:///data/data/com.termux/files/home/storage/shared/Godot-Training-Projects/Elin-Research/Combat%20&%20Weapons.md) — Damage pipeline, weapon classes, and PV protection layers.
-- [Evasion & Accuracy Breakdown](file:///data/data/com.termux/files/home/storage/shared/Godot-Training-Projects/Elin-Research/Evasion%20&%20Accuracy.md) — Critical strike evaluation and Perception scaling.
-- [Skills & Attributes Breakdown](file:///data/data/com.termux/files/home/storage/shared/Godot-Training-Projects/Elin-Research/Skills%20&%20Attributes.md) — Attribute structure, derived stats, and skill catalogs.
+- [Combat & Weapons](./Combat%20%26%20Weapons.md) — Damage pipeline, hit determination, critical strike evaluation, and PV protection layers.
+- [Attributes & Skills](./Attributes%20%26%20Skills.md) — Attribute structure, derived stats, and skill catalogs.
 
 ---
 

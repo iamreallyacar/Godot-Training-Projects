@@ -2,6 +2,7 @@
 
 ## Other Documents
 
+- [[Game Design]]: vision, pillars and design tests every feature should serve
 - [[Task List]]: agent and user tasks
 - [[Questions]]: open questions for the user
 - [[Architecture]]: where to add things, host and client, checks

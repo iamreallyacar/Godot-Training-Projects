@@ -3,9 +3,9 @@
 Reverse-engineered and decompiled from Elin source code and game asset catalogs (`SourceRace.cs`, `SourceJob.cs`, `SourceRace.asset`, `SourceJob.asset`, `Chara.cs`, `ElementContainer.cs`, `ELEMENT.cs`, `AttbMain.cs`, `SKILL.cs`, `FEAT.cs`, and `UICharaMaker.cs`) located in `/home/amia/Dissect/elin/src/Elin/` and `Elin/assets/ExportedProject/Assets/Resources/data/export/`.
 
 For related systems, see:
-- [Attributes, Derived Stats & Skills Breakdown](file:///data/data/com.termux/files/home/storage/shared/Godot-Training-Projects/Elin-Research/Skills%20&%20Attributes.md) — 10 Primary attributes, secondary stats (HP, MP, Stamina, DV, PV, Speed), and 65-skill catalog.
-- [Combat & Weapon System Breakdown](file:///data/data/com.termux/files/home/storage/shared/Godot-Training-Projects/Elin-Research/Combat%20&%20Weapons.md) — Damage calculation pipeline, PV protection layers, weapon catalogs, and combat postures.
-- [Luck System Breakdown](file:///data/data/com.termux/files/home/storage/shared/Godot-Training-Projects/Elin-Research/Luck.md) — Advantage / disadvantage dice skewing, curse resistance, and gamble odds.
+- [Attributes & Skills](./Attributes%20%26%20Skills.md) — 10 Primary attributes, secondary stats (HP, MP, Stamina, DV, PV, Speed), and 65-skill catalog.
+- [Combat & Weapons](./Combat%20%26%20Weapons.md) — Damage calculation pipeline, PV protection layers, weapon catalogs, and combat postures.
+- [Luck](./Luck.md) — Advantage / disadvantage dice skewing, curse resistance, and gamble odds.
 
 ---
 

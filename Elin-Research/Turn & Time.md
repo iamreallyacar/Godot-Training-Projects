@@ -3,8 +3,8 @@
 Reference notes decompiled from Elin source files (`GameUpdater.cs`, `Chara.cs`, `AM_Adv.cs`, `Player.cs`, `GoalManualMove.cs`, `Core.cs`, `Scene.cs`, `CoreConfig.cs`, `GameSetting.cs`, `StatsBurden.cs`, `ActPlan.cs`) located in `/home/amia/Dissect/elin/src/Elin/`.
 
 For related systems, see:
-- [Item Manipulation Breakdown](file:///home/amia/Godot-Training-Projects/Dissect/elin/Elin-Research/Item%20Manipulation.md) — Exact turn costs for dropping, picking, and inventory actions.
-- [Attributes, Derived Stats & Skills Breakdown](file:///home/amia/Godot-Training-Projects/Dissect/elin/Elin-Research/Skills%20&%20Attributes.md) — Speed formula (`RefreshSpeed`), encumbrance, and fatigue penalties.
+- [Item Manipulation](./Item%20Manipulation.md) — Exact turn costs for dropping, picking, and inventory actions.
+- [Attributes & Skills](./Attributes%20%26%20Skills.md) — Speed formula (`RefreshSpeed`), encumbrance, and fatigue penalties.
 
 ---
 

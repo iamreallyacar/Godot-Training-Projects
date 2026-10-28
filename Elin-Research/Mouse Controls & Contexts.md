@@ -3,8 +3,8 @@
 Reference notes decompiled from Elin assembly source code (`ActionMode.cs`, `AM_Adv.cs`, `ActPlan.cs`, `BaseTileSelector.cs`, `InvOwner.cs`, `ButtonGrid.cs`, `ButtonAbility.cs`, `ButtonHotItem.cs`, `WidgetHotbar.cs`, `DragItemCard.cs`, `UI.cs`, `CoreConfig.cs`, `Scene.cs`, `BaseGameScreen.cs`) located in `Elin/src/Elin/`.
 
 For related systems, see:
-- [Item Manipulation Breakdown](file:///data/data/com.termux/files/home/storage/shared/Godot-Training-Projects/Elin-Research/Item%20Manipulation.md) — Free inventory UI actions vs in-world turn costs, drag-and-drop, and batch pickup.
-- [Turn & Time Progression Breakdown](file:///data/data/com.termux/files/home/storage/shared/Godot-Training-Projects/Elin-Research/Turn%20&%20Time.md) — The hybrid accumulator loop, turn consumption, autopause, and action timing.
+- [Item Manipulation](./Item%20Manipulation.md) — Free inventory UI actions vs in-world turn costs, drag-and-drop, and batch pickup.
+- [Turn & Time](./Turn%20%26%20Time.md) — The hybrid accumulator loop, turn consumption, autopause, and action timing.
 
 ---
 
