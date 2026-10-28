@@ -2,44 +2,8 @@
 
 ## Agent Task
 
-1. Inspect each file and ensure that the requirements are written clearly and neatly. List of uninspected files:
-	1. Auto Combat
-	2. Class
-	3. Combat
-	4. Controls
-	5. Cultivation
-	6. Death
-	7. Items
-	8. Minigames
-	9. Multiplayer
-	10. Objects
-	11. Quests
-	12. Save and Load
-	13. Skills
-	14. Species
-	15. Stats
-	16. Turn Rules
-
-	List of inspected files (open questions are in Questions.md):
-	1. Affinity and Karma
-	2. Appearance
-	3. Characters
-	4. Companions
-	5. Hit Rules
-	6. Humiliation
-	7. NPC AI
-	8. Progression
-	9. Settlement
-	10. Settlement Jobs
-	11. Status Effects
-	12. Teams
-	13. Time
-	14. Traits
-	15. User Interface (written by the user)
-	16. World
-2. Make a table of content for the requirement files and put it somewhere
-3. Inspect code part by part to identify code that isn't written as a requirement
-4. Simplify code base
+1. Inspect code part by part to identify code that isn't written as a requirement
+2. Simplify code base
 
 ## User Tasks
 
@@ -98,6 +62,6 @@
 2. Find out how Skills -> Stats -> Hit in Elin
 3. Find out how Class -> Stats in Elin
 
-During the development, due to an agent trying to rush features, it ended up making a lot of assumptions which crashed the project and made newer features all come with bugs. Currently, the requirements are being rewritten in a much more simple and specific manner to avoid another catastrophe. However, the code and tests are still in a mess. The user is considering implementing spec driven development for future workflows and test driven development for testing to ensure accurate and high quality implementation.
+During the development, due to an agent trying to rush features, it ended up making a lot of assumptions which crashed the project and made newer features all come with bugs. Currently, the requirements have been rewritten in a much more simple and specific manner to avoid another catastrophe. However, the code and tests are still in a mess. Inspect Questions which has the list of questions the user is about to answer. Your task is to search requirements in the small chance that any of these questions have actually already been fully answered. If a question is only partially, vaguely, or not answered, leave the question as is.
 
 Items data and specific entity entries should be somehow written outside in a separate area that the agent wouldn't run across to avoid context bloat? Expect hundreds to thousands of entries just for items alone. Due to being mechanically heavy, need to code in a way where old features don't break when new ones are added.

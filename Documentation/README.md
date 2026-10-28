@@ -1,0 +1,71 @@
+# Documentation
+
+## Other Documents
+
+- [[Task List]]: agent and user tasks
+- [[Questions]]: open questions for the user
+- [[Architecture]]: where to add things, host and client, checks
+- [[Bug Tracker]]
+- [[Test Instructions]]: steps and expected outcomes for test scenarios
+- [[Asset List]]: placeholder assets and whether they are replaced
+- [[Drafts/Ideas]]: ideas and undecided items, not requirements
+- `Story/`: the user's storyline writing
+
+# Requirements
+
+## Characters
+
+- [[Requirements/Characters]]: what every character has
+- [[Requirements/Species]]: equipment slots and base stats per species
+- [[Requirements/Class]]: starting classes
+- [[Requirements/Appearance]]: appearance components and portrait
+- [[Requirements/Stats]]: stat catalog
+- [[Requirements/Progression]]: attributes, Potential, skill, attribute and character exp
+- [[Requirements/Skills]]: skill rules and skill catalog
+- [[Requirements/Traits]]: trait points and trait fruits
+- [[Requirements/Status Effects]]: status effect catalog
+- [[Requirements/Death]]: player death, death penalties, resident and party member respawn
+
+## Combat and Magic
+
+- [[Requirements/Combat]]: wielding style
+- [[Requirements/Hit Rules]]: hit check
+- [[Requirements/Auto Combat]]: single attacks and Auto Combat preferences
+- [[Requirements/Magic]]: spells and mystical arts
+- [[Requirements/Cultivation]]: tiers, map SP, breakthrough, manuals
+
+## Items
+
+- [[Requirements/Items]]: categories and currency
+- [[Requirements/Inventory]]: inventory, tool belt, gifts, ground items
+- [[Requirements/Equipment]]: weapons, armor and equipment catalog
+- [[Requirements/Tools]]: tools, harvesting and tool catalog
+
+## NPCs and Relationships
+
+- [[Requirements/NPC AI]]: NPC kinds, respawn and replacement, behavior, levelling
+- [[Requirements/Teams]]: groups, relations, attacking
+- [[Requirements/Affinity and Karma]]: Affinity tiers and Karma
+- [[Requirements/Companions]]: residents, livestock, pets, slaves, masters, party, offspring
+- [[Requirements/Humiliation]]: Humiliation, challenge duels, Memory of Defeat
+
+## Settlements
+
+- [[Requirements/Settlement]]: claiming, Home Settlement, building, storage, NPC roles
+- [[Requirements/Settlement Jobs]]: resident work, food, livestock
+- [[Requirements/Buildings]]: building parts and production stations
+
+## World
+
+- [[Requirements/World]]: maps, Danger, enemy spawning, world map, dungeons
+- [[Requirements/Time]]: world clock, calendar, weekly cycle
+- [[Requirements/Turn Rules]]: energy, when time moves, turn order and costs
+- [[Requirements/Quests]]: main quests, town quests, Reputation
+- [[Requirements/Minigames]]: Taiko Drum
+
+## Interface and Sessions
+
+- [[Requirements/Controls]]: mouse buttons, pathfinding, field interactions, gifts, throwing
+- [[Requirements/User Interface]]: screens, menus, HUD, Info Hub
+- [[Requirements/Multiplayer]]: joining, character slots, host controls
+- [[Requirements/Save and Load]]: saving, autosave, loading

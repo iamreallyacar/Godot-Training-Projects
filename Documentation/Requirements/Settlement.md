@@ -7,6 +7,7 @@
 - All players belong to the same faction
 - All player settlements are shared by all players
 - A Settlement Management Board is a utility that lets players manage their settlements
+- A Settlement Management Board can only be used in player settlements
 
 # Starting Settlement
 
@@ -47,7 +48,7 @@
 - A player changes their Home Settlement using the Settlement Management Board
 - Any player settlement can be chosen as a Home Settlement
 - Several players can have the same Home Settlement
-- Defeated players respawn at their Home Settlement (see [[Requirements/Death#Player Defeat]])
+- Players who die wake up at their Home Settlement (see [[Requirements/Death#Player Death]])
 
 # Settlement Attributes
 
@@ -66,7 +67,6 @@
 - All players can build in player settlements
 - Structures built on wild maps are deleted on the weekly reset (see [[Requirements/Time#Weekly Cycle]])
 - Structures built in settlements are kept permanently
-- Permanent facilities, stations and houses require a settlement
 
 ## Carrying Furniture
 
@@ -74,13 +74,12 @@
 - Carried furniture is displayed above the character's head
 - While carrying furniture, hovering the cursor over the map shows a placement silhouette on the tile boundary edges
 - Middle-clicking while carrying furniture rotates the silhouette between horizontal and vertical
-- Right-clicking the map while carrying furniture pathfinds to the placement edge
-- Arriving at the placement edge places the furniture
+- Right-clicking a placement edge within 1 tile places the furniture
+- Right-clicking a tile 2 or more tiles away throws the furniture as an item (see [[Requirements/Controls#Throwing]])
 - Left-clicking the map while carrying furniture moves the character to that tile
 - Moving this way does not place the furniture
 - Moving this way does not cancel the carried furniture
-- Left-clicking the player character while carrying furniture cancels placement
-- Cancelling placement returns the furniture to the inventory
+- Left-clicking the player character while carrying furniture puts it away (see [[Requirements/Controls#Terminology]])
 
 ## Retrieving Structures
 
@@ -146,8 +145,8 @@
 NPC settlement sizes are in [[Requirements/World#Map Sizes]]. Weekly replacement of dead fixed-role NPCs is in [[Requirements/Time#Weekly Cycle]].
 
 - Every NPC settlement has at least one of each role below
-- A Healer revives fallen companions immediately (see [[Requirements/Death]])
-- A Healer charges Moni based on the level of the companions revived
+- A Healer revives dead party members and residents (see [[Requirements/Death#Resident and Party Member Death]])
+- A Healer charges Moni based on the level of the characters revived
 - A General Merchant buys general goods
 - A General Merchant sells general goods
 - A Slave Merchant sells slaves

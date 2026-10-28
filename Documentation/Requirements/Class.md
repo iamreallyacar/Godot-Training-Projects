@@ -1,28 +1,14 @@
 # Class
 
-- Class modifies starting skills, stats, and traits
+- A class modifies the starting stats
+- A class modifies the starting skills
+- A class modifies the starting traits
 
 ## Starting Classes
 
-| Class       | Starting Stat Modifiers | Starting Skills           | Starting Traits | Status |
-| :---------- | :---------------------- | :------------------------ | :-------------- | :----- |
-| **Farmer**  | +Stamina, +Def          | Chopping, Mining, Cooking | Hardworking     | Medium |
-| **Warrior** | +HP, +Atk               | Sword, Two-handed, Shield | Brave           | Medium |
-| **Archer**  | +Acc, +Spd              | Bow, Foraging             | Keen Eye        | Medium |
-| **Scholar** | +SP, +Mys               | Casting, Mystical Arts    | Focused         | Medium |
-|             |                         |                           |                 |        |
-
-## Class Skills and Traits Modifier
-
-| Class | Skills | Traits |
-| ----- | ------ | ------ |
-|       |        |        |
-
-# Class Stats Modifier
-
-| Class      | MAX HP | MAX SP | MAX STA | MAX HGR | MAX SLP | ATK | DEF | CHA | MYS | RES | ACC | EVA |
-| ---------- | ------ | ------ | ------- | ------- | ------- | --- | --- | --- | --- | --- | --- | --- |
-| Farmer     | 0      | 0      | 20      | 0       | 0       | 0   | 0   | 0   | 0   | 0   | 0   | 0   |
-| Warrior    | 50     | 0      | 0       | 0       | 0       | 5   | 5   | 0   | 0   | 0   | 0   | 0   |
-| Archer     | 0      | 0      | 0       | 0       | 0       | 0   | 0   | 0   | 0   | 0   | 10  | 0   |
-| Cultivator | 0      | 0      | 0       | 0       | 0       | 0   | 0   | 0   | 5   | 5   | 0   | 0   |
+| Class | Starting Stat Modifiers | Starting Skills | Starting Traits |
+| :--- | :--- | :--- | :--- |
+| **Farmer** | +20 Max Stamina | Chopping, Mining, Cooking | Hardworking |
+| **Warrior** | +50 Max HP, +5 Atk, +5 Def | Sword, Two-handed, Shield | Brave |
+| **Archer** | +10 Acc | Bow, Foraging | Keen Eye |
+| **Cultivator** | +5 Mys, +5 Res | | |

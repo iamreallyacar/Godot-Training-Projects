@@ -1,60 +1,66 @@
-# Magic and Cultivation
+# Cultivation
 
-Magic and mystical arts (cultivation techniques) coexist.
-
-- Magic spells and mystical arts both exist in the game
-- Spells and mystical arts cost SP to cast
-- SP is spent when casting spells or using mystical arts, with damage scaling with the Mys stat (see `STA-7`)
-- Cultivating passively and reading manuals does not cost SP
-- Starting a breakthrough costs SP (see `BRK-3`)
+- Cultivating passively costs no SP
+- Reading a manual costs no SP
+- Spells and mystical arts are in [[Requirements/Magic]]
 
 # Tiers
 
-## Tier List
+- The cultivation tiers are Mortal, Refining and Foundation
+- A new player character starts at Mortal
+- An NPC can start at a tier above Mortal
+- Reaching a tier permanently adds its bonuses
+- Tier bonuses add to the bonuses of earlier tiers
+- The Potential bonus raises the base Potential of every attribute (see [[Requirements/Progression#Potential]])
+- The Potential bonus does not raise skill Potential
 
-- Cultivation tiers: Mortal, Refining, Foundation
+## Tier Catalog
 
-## Tier Bonuses
+These values will become named constants so they can be tweaked.
 
-- Reaching a higher tier permanently increases Potential across all stats, raising future levelling speed (see `PRG-4`)
-- Reaching a higher tier permanently increases Spd
+| Tier | Rank | Potential bonus | Spd bonus | Total Potential bonus | Total Spd bonus |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Mortal** | 0 | +0 | +0 | +0 | +0 |
+| **Refining** | 1 | +25 | +10 | +25 | +10 |
+| **Foundation** | 2 | +25 | +10 | +50 | +20 |
 
-### Cultivation Tier Catalog
+# Map SP
 
-| Tier Name      | Rank   | Base SP Threshold | Permanent Potential Bonus                 | Permanent Speed Bonus | Breakthrough Requirements                                          | Status |
-| :------------- | :----- | :---------------- | :---------------------------------------- | :-------------------- | :----------------------------------------------------------------- | :----- |
-| **Mortal**     | Tier 0 | 0 SP              | Base (100)                                | Base Speed (100)      | Starting baseline tier for mortal characters                       | Medium |
-| ** Refining**  | Tier 1 | 500 SP            | +25% Potential across all stats (`TIR-2`) | +10 Speed (`TIR-3`)   | Manual study (`MAN-2`), Feng Shui room, Elemental Manual (`MAN-4`) | Medium |
-| **Foundation** | Tier 2 | 2,000 SP          | +50% Potential across all stats (`TIR-2`) | +20 Speed (`TIR-3`)   | Advanced manual study, High Feng Shui node, Foundation Pill        | Medium |
+- Each map has its own SP
+- Each map has a max SP
+- A map's SP regenerates slowly up to its max SP
 
 # Breakthrough
 
-A breakthrough advances a character to the next tier.
+- A breakthrough advances a character to the next tier
 
 ## Requirements
 
-- Advancing to the next tier requires reaching the required cultivation exp from manuals (see [[#Manuals]])
-- The breakthrough location must meet a minimum Feng Shui rating
-- Combined SP of the location and the character must meet the tier's SP threshold
-- Combined element of the location and the character must meet the tier's element threshold
-- A breakthrough requires an elemental breakthrough manual matching the target element
+- A breakthrough requires enough cultivation exp from manuals (see [[Requirements/Cultivation#Manuals]])
+- A breakthrough requires an elemental breakthrough manual
+- The breakthrough manual is consumed when the breakthrough starts
 
-## Breakthrough Process
+## Process
 
-- A breakthrough takes 100 turns (1 in-game hour) where the character cannot move or act
-- Allies can defend the character during the breakthrough
-- If an enemy hits the character during the 100 turns, the breakthrough fails
-- Completing the 100 turns without interruption succeeds and advances the character to the next tier
+- A breakthrough takes 100 turns (1 in-game hour)
+- During a breakthrough the character cannot move or act
+- Allies can defend the character during a breakthrough
+- A breakthrough consumes SP from the map first
+- When the map's SP is depleted, the breakthrough consumes the character's SP
+- Having enough SP decides whether the breakthrough succeeds
+- If an enemy hits the character during the breakthrough, the breakthrough fails
+- A successful breakthrough advances the character to the next tier
 
 ## Failure Penalties
 
-- A failed breakthrough inflicts negative status effects lasting multiple days
+- A failed breakthrough gives negative status effects lasting several days (see [[Requirements/Status Effects]])
 - A failed breakthrough permanently reduces stats
 
 # Manuals
 
-- One cultivation manual for each element: Fire, Water, Earth, Metal, Wood
-- Reading a manual gives cultivation exp and element affinity (see `BRK-1`)
-- Manuals give the same amount of cultivation exp regardless of element
-- One breakthrough manual for each element, consumed to start a breakthrough (see `BRK-5`)
-- Each elemental breakthrough manual gives a different stat bonus on success
+- There is one cultivation manual for each element: Fire, Water, Earth, Metal and Wood
+- Reading a cultivation manual gives cultivation exp
+- Reading a cultivation manual gives element affinity in its element
+- Every cultivation manual gives the same cultivation exp
+- There is one breakthrough manual for each element
+- Each breakthrough manual gives a different stat bonus on success

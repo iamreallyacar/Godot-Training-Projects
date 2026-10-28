@@ -10,8 +10,11 @@
 - Each attribute has its own Potential
 - Each skill has its own Potential
 - Potential starts at 100
-- Potential is raised by cultivation (see [[Requirements/Cultivation]])
-- A Potential below 10 counts as 10 when exp is calculated
+- Potential is raised by cultivation (see [[Requirements/Cultivation#Tiers]])
+- Potential cannot drop below 10
+- Potential is a base part plus a temporary part
+- The temporary part drops every time the stat or skill levels up
+- The temporary part can be replenished
 
 # Skill Exp
 

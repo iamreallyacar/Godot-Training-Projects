@@ -43,7 +43,7 @@ Which NPC kinds start in which default group is decided with the NPC categories 
 
 - A player group can attack Friendly or Neutral characters
 - A player group can attack another player's group
-- The control for attacking a Friendly character is not specified yet
+- A Neutral or Friendly character is attacked by middle-clicking it and selecting Attack (see [[Requirements/Auto Combat#Single Attacks]])
 - Attacking a Neutral NPC makes that NPC an Enemy of the attacker's group
 - A miss counts as an attack
 - Attacking a Default Friendly NPC makes every Default Friendly NPC on that map an Enemy of the attacker's group

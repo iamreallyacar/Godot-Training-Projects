@@ -42,13 +42,13 @@ Biomes use placeholder tile art until dedicated art is provided. A settlement is
 
 ## Danger
 
-- The overall danger level is 1 plus the lowest Reputation among online players, divided by 100 and rounded down
+- The overall danger level is 1 plus the lowest Reputation among player characters in play, divided by 100 and rounded down
 - A wild map's Danger rating is the overall danger level plus a random number from -5 to +5
 - A wild map's Danger rating cannot fall below 1
 - A map's Danger rating is generated when a player first walks onto its world map tile
 - A map's Danger rating stays fixed until the map resets
 - After a reset, a map's Danger rating is generated again when a player next walks onto its world map tile
-- Reputation rules are in [[Requirements/Quests]]
+- Reputation rules are in [[Requirements/Quests#Reputation]]
 
 ## Enemy Spawning
 

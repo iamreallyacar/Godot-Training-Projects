@@ -1,24 +1,37 @@
 # Death
 
-## Player Defeat
+## Terminology
 
-- Defeated players wake up immediately at their home settlement (see [[Requirements/Settlement#Home Settlement]])
-- Defeat ends the fight and clears queued actions
-- A defeated player never loses items
-- Defeated players wake up with full HP and full energy, able to act right away
-- Defeat returns all living (undefeated) party members to the home settlement with the player
+- A character is defeated when its HP reaches 0
+- A death is a defeat outside a challenge duel
+- Losing a challenge duel is not a death (see [[Requirements/Humiliation#Challenge Duels]])
 
-## Player Death Penalties
+## Player Death
 
-- Death in the first 90 days has no penalties
-- A player's first death after day 90 gives +1 humiliation (see [[Requirements/Humiliation]])
-- Humiliation from dying grows slightly with every further death
-- Each death after day 90 lowers one random stat by up to 5, picked from stats that increase from food
-- The stat penalty permanently reduces that stat's level
+- A player who dies wakes up at once at their Home Settlement (see [[Requirements/Settlement#Home Settlement]])
+- A player who dies wakes up with full HP
+- A player who dies can act at once (see [[Requirements/Turn Rules#Energy and Time]])
+- Death ends the fight
+- Death clears the player's queued actions
+- A player who dies never loses items
+- Living party members return to the Home Settlement with the player
+- Dead party members do not return with the player
+- Dead party members follow [[Requirements/Death#Resident and Party Member Death]]
 
-## Companion Defeat
+## Death Penalties
 
-- Defeated party members, slaves, and pets respawn 7 days after death, independent of the weekly reset (see [[Requirements/NPC AI#Death and Replacement]])
-- Visiting a healer in a town respawns them immediately (see [[Requirements/Settlement#NPC Roles\|NST-1]])
+- Deaths in the first 90 days have no penalties
+- A player's first death after day 90 adds 1 Humiliation (see [[Requirements/Humiliation]])
+- The Humiliation added by a death grows slightly with every further death
+- Each death after day 90 lowers one random attribute by up to 5 levels
+- The attribute is picked from the attributes that increase from food
+- The lowered attribute level is permanent
+
+## Resident and Party Member Death
+
+- A dead party member respawns 7 days after its death
+- A dead resident respawns 7 days after its death
+- The 7 days do not depend on the weekly reset
+- A Healer revives a dead party member or resident at once (see [[Requirements/Settlement#NPC Roles]])
 - NPCs suffer no penalty for dying
-- Defeated party members do not return immediately with the player and must wait out their 7-day respawn timer (see `DTH-11`)
+- Other NPCs follow their Respawn or Replaced property (see [[Requirements/NPC AI#Death and Replacement]])

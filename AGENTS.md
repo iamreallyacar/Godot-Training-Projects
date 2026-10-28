@@ -167,6 +167,7 @@ End every task with:
 
 ## Directory
 
+- `Documentation/README.md`: table of contents for the requirement files and other documents
 - `Documentation/Requirements/`: requirement files
 - `Documentation/Requirements/Turn Rules.md`: the turn system's rules (TR ids cited by code and tests)
 - `Documentation/Requirements/Time.md`: the world clock, calendar and weekly cycle

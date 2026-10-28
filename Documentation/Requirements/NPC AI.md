@@ -8,7 +8,7 @@
 
 # Death and Replacement
 
-Companion respawn is in [[Requirements/Death#Companion Defeat]].
+Party member and resident respawn is in [[Requirements/Death#Resident and Party Member Death]].
 
 - An NPC can be Consistent
 - A Consistent NPC is the same character in every playthrough
@@ -68,6 +68,12 @@ Companion respawn is in [[Requirements/Death#Companion Defeat]].
 - Each party member has AI settings
 - AI settings decide whether the party member stays close to the player or wanders far from the player
 - AI settings decide whether the party member fights enemies on its own
+
+## Selfish AI
+
+- A master that is not yet a resident fights using Selfish AI (see [[Requirements/Companions#NPC Master]])
+- Selfish AI does not help the player
+- Selfish AI only defends the master itself
 
 # Levelling
 

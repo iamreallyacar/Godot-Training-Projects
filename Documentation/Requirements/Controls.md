@@ -1,78 +1,77 @@
-# Movement
+# Controls
 
-## Controls
+- The game is playable with the mouse alone
+- WASD moves the character
+- The character can move diagonally
 
-- The game should be playable with just the mouse alone
-- WASD for movements
-- Diagonal movements
+## Mouse Buttons
 
-## Pathfinding and Movement
+- Left click performs the primary interaction
+- Right click performs the secondary interaction or starts an automatic action
+- Middle click opens a context menu listing the other interactions
+- Clicking an interaction in the context menu performs it
+- Hovering the cursor over a tile, object or character shows a tooltip
+- The tooltip shows the left click, right click and middle click interactions
+- Inventory clicks are in [[Requirements/Inventory#Mouse Controls]]
 
-- Left click on a tile triggers automatic pathfinding
-- Performing another interaction interrupts pathfinding
-- Performing another interaction interrupts auto combat
-- Clicking outside map from far pathfinds to the nearest edge
-- Clicking outside map from near exits the map into the world map
-- If the destination is unreachable, pathfinding tried to get to the nearest tile
+## Terminology
+
+- Pick: the item snaps to the cursor
+- Grab as Item: the character holds the item to gift, throw or place it
+- Grab as Furniture: the character carries the item to place it (see [[Requirements/Settlement#Carrying Furniture]])
+- Grab as Character: the character holds another character
+- Hold as Tool: the character holds a tool from the tool belt or inventory (see [[Requirements/Tools]])
+- Put Away: the grabbed item or furniture returns to the inventory
+
+# Pathfinding
+
+- Left-clicking a tile pathfinds to it
+- If the destination is unreachable, pathfinding goes to the nearest reachable tile
 - Pathfinding is recalculated when the next tile becomes blocked
-- if the path is blocked mid walk with no way forward, character stops without passing time
-- invalid moves don't cost time
-- Most interaction costs one turn unless specified otherwise
-
-## Contextual Interaction Controls
-
-+ Cursor hovering over tiles, objects, and characters display a tooltip that shows the interaction for left click, right click, and middle click to open additional interaction menu
-
-# Terminologies
-
-- Pick - Snaps to cursor
-- Grab as Furniture
-- Grab as Item
-- Grab as Character
-- Hold as Tool
-
-# Interactions
-
-- If multiple entities exist on a single tile, the entity on the top of the below tables take priority first. Interactions with other lower priority entities on the same tile will all appear in middle click.
-- Middle click always open a list of interactions. Perform the interaction by clicking on it in the list.
-
-# Inventory Interactions
-
-| Entity          | Left Click | Right Click       | Middle Click                          |
-| --------------- | ---------- | ----------------- | ------------------------------------- |
-| Weapons, Armor  | Pick       | Equip             | Grab as Furniture, Grab as Item, Drop |
-| Utilities       | Pick       | Use               | Grab as Furniture, Grab as Item, Drop |
-| Building Blocks | Pick       | Grab as Furniture | Grab as Item, Drop                    |
-| Resource        | Pick       | No Interaction    | Grab as Furniture, Grab as Item, Drop |
-
-# Toolbelt Interactions
-
-| Entity | Left Click | Right Click  | Middle Click |
-| ------ | ---------- | ------------ | ------------ |
-| Tool   | Pick       | Hold as Tool |              |
+- If the path is blocked mid-walk with no way forward, the character stops
+- That stop spends no turn
+- Performing another interaction interrupts pathfinding
+- Performing another interaction interrupts Auto Combat
+- Left-clicking outside the map from far away pathfinds to the nearest map edge
+- Left-clicking outside the map from near the edge exits to the world map
+- Invalid moves cost no turn
+- Most interactions cost one turn unless stated otherwise
 
 # Field Interactions
 
-| Entity                | Left Click                    | Right Click            | Middle Click |
-| --------------------- | ----------------------------- | ---------------------- | ------------ |
-| Grabbing as Character | N/A                           | Throw Character        |              |
-| Holding Tool          | N/A                           | Use Tool               |              |
-| Grabbing as Item      | Gift                          | Throw (>1), Place (<2) |              |
-| Grabbing as Furniture | Gift                          | Throw (>1), Place (<2) |              |
-| Hostile               | Attack                        | Auto Combat            |              |
-| Neutral               | Talk                          | N/A                    |              |
-| Friendly              | Talk                          | Grab as Character (<2) |              |
-| Items                 | Pick                          | Grab as item           |              |
-| Utilities/Furniture   | Use                           | Grab as Furniture      |              |
-| Resource              | N/A                           | Harvest                |              |
-| Blocks                | N/A                           | Grab as Furniture      |              |
-| Self                  | Wait, Put Away Item/Furniture | N/A                    |              |
-| Tile                  | Pathfind                      | N/A                    |              |
-| Outside Map           | Exit to World Map             | N/A                    |              |
-- When multiple targets are on single tile, prioritize according to the table from top to bottom, use middle scroll to switch targets, use middle click to list all available options for all targets
-- Gift is 
+- When several entities share a tile, the entity highest in the table below takes priority
+- Scrolling the middle mouse wheel switches between the targets on that tile
+- The middle-click menu lists the interactions of every target on that tile
 
-Original Branding:
-- Mascot: A smug pink hair twintail girl
-- World map shaped like a right footprint facing leftonly available if a friendly or neutral target is within 1 tile
-- Throw always throws as item
+| Entity | Left Click | Right Click | Middle Click |
+| :--- | :--- | :--- | :--- |
+| **Self while grabbing or carrying** | Put Away | None | |
+| **Self with items on its tile** | Pick up the items | None | |
+| **Self otherwise** | Wait | None | |
+| **Tile while grabbing a character** | Pathfind | Throw the character | |
+| **Tile while grabbing an item or furniture** | Pathfind | Place (within 1 tile), Throw (2 or more tiles away) | |
+| **Tile while holding a tool** | Pathfind | Use the tool | |
+| **Enemy** | Attack once | Auto Combat | |
+| **Neutral character** | Talk | None | Attack |
+| **Friendly character** | Talk | Grab as Character (within 1 tile) | Attack |
+| **Ground item** | Pick | Grab as Item | |
+| **Utility or furniture** | Use | Grab as Furniture | |
+| **Natural resource** | None | Harvest | |
+| **Building block** | None | Grab as Furniture | |
+| **Tile** | Pathfind | None | |
+| **Outside the map** | Exit to the world map (see [[Requirements/Controls#Pathfinding]]) | None | |
+
+- Auto Combat and single attacks are in [[Requirements/Auto Combat]]
+- Attacking a Neutral or Friendly character is in [[Requirements/Teams#Attacking]]
+
+## Gifts
+
+- Right-clicking a Friendly or Neutral character while grabbing an item gives it as a gift
+- The target must be within 1 tile
+- Gift rules are in [[Requirements/Inventory#Gifts]]
+
+## Throwing
+
+- Throwing an item grabbed as an item throws it as an item
+- Throwing an item grabbed as furniture throws it as an item
+- Throwing a grabbed character throws the character

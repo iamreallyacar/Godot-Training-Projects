@@ -5,7 +5,7 @@
 - Humiliation starts at 0
 - Humiliation drops by 1 at the start of each week (see [[Requirements/Time#Weekly Cycle]])
 - Losing a challenge duel adds 20 Humiliation
-- Dying adds Humiliation (see [[Requirements/Death]])
+- Dying adds Humiliation (see [[Requirements/Death#Death Penalties]])
 
 ## Humiliation Debuff
 

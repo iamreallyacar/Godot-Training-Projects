@@ -1,48 +1,108 @@
 # Turn Rules
 
-How the turn system works, agreed with the user on 2026-10-21. These are rules for the code, not player features: each one names the features it supports (e.g. `TRN-2`).
-
-The code and tests cite these ids. `TurnLog.check` reports a broken rule as `Rule TR-n broken`, and test comments name the rule they check. Ids are never renumbered; a rule that no longer applies is marked Removed.
+These rules describe how the turn system works. They were agreed with the user on 2026-10-21. They are rules for the code, not player features.
 
 ## Energy and Time
 
-- A character acts when its energy reaches zero debt (stored as `current_energy >= 0`). Acting spends energy (10,000 per turn, stored as `Character.ENERGY_PER_TURN`), and each tick every acting character gains Speed in energy towards 0 (`TRN-2`)
-- Energy never goes above zero, so turns can't be saved up while idle
-- Every 100 ticks is one clock turn, so the clock moves like a Speed 100 character (`CLK-1` to `CLK-3`)
-- New characters start with zero debt (energy = 0) and can act at once (`TRN-7`). Energy is kept through saving, loading and changing maps (`SDT-3`), except after defeat (see `TR-25`)
-- Only characters on loaded maps (maps with a player on them) gain energy and act (`CLK-5`). All loaded maps share one clock and one turn order
+- A tick is the smallest step of time (see [[Requirements/Time#World Clock]])
+- Every character has energy
+- Energy is stored as a debt: energy is 0 or below
+- A character can act when its energy is 0
+- Acting spends 10,000 energy
+- Spending 10,000 energy is one turn
+- Each tick, every character gains energy equal to its Spd (see [[Requirements/Stats]])
+- Energy gained cannot raise energy above 0
+- Energy cannot be saved up while a character is idle
+- A new character starts with energy 0
+- A new character can act at once
+- Energy is kept through saving, loading and changing maps
+- A player who dies has their energy set to 0 (see [[Requirements/Death#Player Death]])
+- Only characters on loaded maps gain energy
+- Only characters on loaded maps act
+- A loaded map is a map with a player on it
+- All loaded maps share one clock
+- All loaded maps share one turn order
 
 ## When Time Moves
 
-- Time moves only while a player has an action, or is still paying off a multi-turn action such as a world-map step (`TRN-1`)
-- Once no player needs time, it stops straight away, but NPCs who are already ready still take their turns first (`TRN-8`)
-- Before any time passes, player actions that can't make progress are cancelled (`CLK-4`)
-- Only one turn cycle runs at a time. Loading a save or returning to title stops it
-- Ready characters act sequentially in logic; turns are paced at a simulation rate (0.2s base, governed by mean player speed) once all ready characters on the current tick have acted, allowing concurrent animation (`TRN-5`)
+- Time moves only while a player has an action
+- Time also moves while a player is still paying off a multi-turn action, such as a world map step
+- When no player needs time, time stops at once
+- NPCs that are ready when time stops still take their turns first
+- Before any time passes, player actions that cannot make progress are cancelled
+- Only one turn cycle runs at a time
+- Loading a save stops the turn cycle
+- Returning to the title screen stops the turn cycle
+
+## Pacing
+
+- Ready characters act one after another in logic
+- After all ready characters on a tick have acted, the game waits before the next tick
+- The wait is 0.2 seconds at base
+- The wait is governed by the mean player Spd
+- Animations of different characters can play at the same time
 
 ## Who Acts
 
-- When several characters are ready on the same tick, players go before NPCs (`TRN-3`). Players go in slot order (1, 2, 3, 4). NPCs go in a fixed order: by map, then by entity id
-- A player with no action is left out of the turn order. Their energy recovers to zero and stays there, so a ready NPC can never use up their turn, and time can still pass for everyone else
-- A player who clicks after being idle is already ready, so they act on the very next step (`TRN-4`). They gain no extra turns, since energy can't go above zero
-- Removed: idle players no longer wait out the last turn of a cycle, since `TR-12` leaves them out entirely
+- When several characters are ready on the same tick, players act before NPCs
+- Players act in slot order: 1, 2, 3, 4
+- NPCs act by map, then by entity id
+- NPC order is fixed
+- A player with no action is left out of the turn order
+- A player with no action has their energy recovered to 0
+- A ready NPC can never use up the turn of a player with no action
+- Time can still pass for everyone else while a player has no action
+- A player who clicks after being idle is already ready
+- That player acts on the very next step
+- That player gains no extra turns, because energy cannot go above 0
 
 ## What a Turn Costs
 
-- An action that does something costs one turn. A step on the world map costs 5 turns (`WLM-3`), and so does an auto attack's chasing step on the world map. Only the turn cycle spends energy, always before the action runs
-- Multi-turn costs are paid up front. The world-map step happens at once and the player then waits 5 turns, rather than waiting first and stepping at the end
-- A player action that ends up doing nothing costs nothing and the player keeps their turn (blocked move `MOV-11`; a drop whose items are already gone). Waiting is not doing nothing: clicking your own tile waits one turn and costs one turn (`MOV-4`)
-- An NPC's turn always costs at least one turn, even if its action did nothing. An NPC action that can't happen becomes a wait
-- Walking onto items picks them up as part of the step, at no extra cost (`GRD-2`)
+- Only the turn cycle spends energy
+- Energy is always spent before the action runs
+- An action that does something costs one turn
+- A world map step costs 5 turns (see [[Requirements/World#Movement]])
+- An auto attack's chasing step on the world map costs 5 turns
+- Multi-turn costs are paid up front
+- A world map step happens at once and the player then waits the remaining turns
+- A player action that does nothing costs nothing
+- A player keeps their turn when their action does nothing
+- A blocked move does nothing
+- A drop whose items are already gone does nothing
+- Waiting is not doing nothing
+- Clicking your own tile waits one turn
+- Waiting costs one turn
+- An NPC's turn costs at least one turn
+- An NPC action that cannot happen becomes a wait
+- Walking onto items picks them up as part of the step
+- Picking up items costs nothing extra
 
 ## Player Actions Over Several Turns
 
-- A player's action continues over their turns, one step per turn (walking a path, chasing with an auto attack), until it finishes or is cancelled
-- A new click replaces the current action and starts on the player's next turn; the old path is dropped
-- An auto attack hits the target if it is beside the actor, otherwise takes one step closer; each costs one turn. Once no step can get it any closer, the action ends without spending a turn, like any other action that can't make progress (`TR-8`)
+- A player's action continues over their turns
+- An action does one step per turn
+- Walking a path is such an action
+- Chasing with an auto attack is such an action
+- An action continues until it finishes or is cancelled
+- A new click replaces the current action
+- The new action starts on the player's next turn
+- The old path is dropped
+- An auto attack hits the target if it is beside the actor
+- Otherwise an auto attack takes one step closer
+- Each of these costs one turn
+- When no step can get an auto attack any closer, the action ends
+- That ending spends no turn, like any other action that cannot make progress
 
 ## Multiplayer and Defeat
 
-- Only the host decides turns. Clients send actions and are told the results; they keep no turn order of their own
-- Players on different maps share the turn order: while one player acts, the other player's map ticks too, its NPCs act, and the idle player waits (`TRN-4`, `CLK-3`)
-- A defeated NPC leaves the map at once. A defeated player is moved home at once with full HP and full energy, and their current action is cancelled (`DTH-1`, `DTH-2`)
+- Only the host decides turns
+- Clients send actions to the host
+- Clients are told the results
+- Clients keep no turn order of their own
+- Players on different maps share the turn order
+- While one player acts, the other players' maps tick too
+- While one player acts, NPCs on the other maps act
+- While one player acts, the idle player waits
+- A defeated NPC leaves the map at once
+- A player who dies is moved home at once (see [[Requirements/Death#Player Death]])
+- A player who dies has their current action cancelled

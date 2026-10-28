@@ -159,7 +159,7 @@
 ### Middle Click
 
 - Middle-clicking an item in the inventory opens a Context Menu with secondary actions
-- Context Menu for food has an option to grab it as a carried item for gifting (see `MOV-14`)
+- Context Menu for food has an option to grab it as a carried item for gifting
 - Context Menu for building parts has an option to grab them as a carried item
 - Context Menu for furniture has an option to grab it as a carried item
 

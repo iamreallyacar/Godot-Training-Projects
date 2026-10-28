@@ -1,31 +1,32 @@
 # Species
 
-- Species group determines starting equipment slots
-- Species determines starting skills, stats, appearance options, and traits
-- Species groups: Humanoid (Human, Elf, Dwarf), Animal, Bird, Insect, and Arachnid
-- Species sets base combat stats
-- Species sets base survival stats (stamina, hunger, sleep)
-- Species groups sets equipment slots: main hand, off hand, ranged, head, body, legs, feet
-- Species sets starting skills
-- Species decide appearance options
-- Species sets starting traits
+- A species belongs to a species group
+- Species groups are Humanoid, Animal, Bird, Insect, Arachnid and Cephalopod
+- The species group decides the equipment slots
+- The species decides the base stats
+- The species decides the starting skills
+- The species decides the starting traits
+- The species decides the appearance options
 
-| Species Group | Baseline Species  | Base Stat Profile             | Status |
-| :------------ | :---------------- | :---------------------------- | :----- |
-| **Humanoid**  | Human, Elf, Dwarf | Balanced all-round attributes | Medium |
-| **Animal**    | Dog, Cat, Bear    | High Spd, high Atk, low Mys   | Medium |
-| **Bird**      | Chicken, Pigeon   | High Eva, high Spd, low Def   | Medium |
-| **Insect**    | Ant, Cockroach    | High Def, low HP              | Medium |
-| **Arachnid**  | Spider, Scorpion  | High Acc, poison affinity     | Medium |
+## Equipment Slots
 
-| Species Group | Members           | Hand | Ranged | Head | Body | Legs | Feet | Status |
-| ------------- | ----------------- | ---- | ------ | ---- | ---- | ---- | ---- | ------ |
-| Humanoid      | Human, Elf, Dwarf | 2    | 1      | 1    | 1    | 1    | 1    | Medium |
-| Animal        | Dog, Cat, Bear    | 2    | 1      | 1    | 1    | 0    | 1    | Medium |
-| Bird          | Chicken, Pigeon   | 2    | 1      | 1    | 0    | 0    | 1    | Medium |
-| Insect        | Ant, Cockroach    | 2    | 1      | 0    | 0    | 0    | 0    | Medium |
-| Arachnid      | Spider, Scorpion  | 6    | 1      | 0    | 0    | 0    | 0    | Medium |
-| Octopus       | Octopus           | 8    | 1      | 1    | 0    | 0    | 0    | Medium |
+- Equipment slots are hands, ranged, head, body, legs and feet
+- Hand slots are all identical
+- Hand slots are numbered Hand 1, Hand 2 and so on
+- A species group has any number of hand slots
+
+| Species Group | Members | Hands | Ranged | Head | Body | Legs | Feet |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| Humanoid | Human, Elf, Dwarf | 2 | 1 | 1 | 1 | 1 | 1 |
+| Animal | Dog, Cat, Bear | 2 | 1 | 1 | 1 | 0 | 1 |
+| Bird | Chicken, Pigeon | 2 | 1 | 1 | 0 | 0 | 1 |
+| Insect | Ant, Cockroach | 2 | 1 | 0 | 0 | 0 | 0 |
+| Arachnid | Spider, Scorpion | 6 | 1 | 0 | 0 | 0 | 0 |
+| Cephalopod | Octopus | 8 | 1 | 1 | 0 | 0 | 0 |
+
+## Base Stats
+
+This table is being filled in. The numbers in brackets, such as 100(80+20), are still being defined.
 
 | Species   | MAX HP     | MAX SP     | MAX STA | MAX HGR | MAX SLP | ATK     | DEF     | CHA     | MYS     | RES     | ACC | EVA | LUK | SPD |
 | --------- | ---------- | ---------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | ------- | --- | --- | --- | --- |
@@ -41,4 +42,3 @@
 | Cockroach | 500        |            |         |         |         |         |         |         |         |         |     |     |     |     |
 | Spider    | 50         |            |         |         |         |         |         |         |         |         |     |     |     |     |
 | Scorpion  | 150        |            |         |         |         |         |         |         |         |         |     |     |     |     |
-
