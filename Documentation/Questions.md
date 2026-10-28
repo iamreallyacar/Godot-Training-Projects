@@ -200,3 +200,5 @@ These were found while checking the questions; they need a decision, not an answ
 140. CHA, LUK and SPD: none is levelled by skills or food. How is Cha raised now (it used to be levelled), and what raises Luk and Spd besides breakthroughs, traits, gear and cultivation?
 141. Crafting: it is listed both as covering dismantling and crafting and in the single-function list. It was written as covering both; is that correct?
 142. Spiritual: now that one skill covers spells and mystical arts, do they still differ in SP cost, damage or how they are learned?
+143. Hit check curve: should `curve` truncate to an integer in every pass (recommended, keeps ToHit whole), or keep a float and round once at the end?
+144. Hit check rnd: ToEva is 0 when Eva is 0, and Eva x 1.25 or x 1.5 can be fractional. What does `rnd(0)` return (recommended: 0, so a 0 Eva target is hit whenever `rnd(ToHit)` is above 0), should ToEva be truncated to an integer before rolling (recommended), and should a negative ToHit or ToEva fail loudly (recommended)?
