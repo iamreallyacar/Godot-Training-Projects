@@ -74,7 +74,8 @@
 
 - This section is managed by the user, ignore this section
 
-1. Controls
-2. Story Writing
-3. Find out how Skills -> Stats -> Hit in Elin
-4. Find out how Class -> Stats in Elin
+1. Format requirements to bullet points
+2. Manually approve all requirement files
+3. Story Writing
+4. Find out how Skills -> Stats -> Hit in Elin
+5. Find out how Class -> Stats in Elin
