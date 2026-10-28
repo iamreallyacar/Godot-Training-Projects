@@ -17,7 +17,7 @@
 
 ## Collection Skills
 
-- Collection skills are Foraging, Chopping, Mining and Digging (see [[Requirements/NPC AI#Exploration Team]])
+- Collection skills are Foraging, Chopping, Mining and Digging
 
 ## Combat Skills
 

@@ -39,4 +39,5 @@ The weekly cycle happens at the start of each week, on Sunday at 00:00.
 
 ## Other Weekly Events
 
+- Every character's Humiliation drops by 1 (see [[Requirements/Humiliation]])
 - Dead NPCs with fixed roles in NPC settlements are replaced by new NPCs

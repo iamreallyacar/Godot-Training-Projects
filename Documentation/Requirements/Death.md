@@ -11,14 +11,14 @@
 ## Player Death Penalties
 
 - Death in the first 90 days has no penalties
-- A player's first death after day 90 gives +1 humiliation (see [[Requirements/Relationships#Humiliation]])
+- A player's first death after day 90 gives +1 humiliation (see [[Requirements/Humiliation]])
 - Humiliation from dying grows slightly with every further death
 - Each death after day 90 lowers one random stat by up to 5, picked from stats that increase from food
 - The stat penalty permanently reduces that stat's level
 
 ## Companion Defeat
 
-- Defeated party members, slaves, and pets respawn 7 days after death, independent of the weekly reset (see [[Requirements/NPC AI#NPC Types\|NPT-2]])
+- Defeated party members, slaves, and pets respawn 7 days after death, independent of the weekly reset (see [[Requirements/NPC AI#Death and Replacement]])
 - Visiting a healer in a town respawns them immediately (see [[Requirements/Settlement#NPC Roles\|NST-1]])
 - NPCs suffer no penalty for dying
 - Defeated party members do not return immediately with the player and must wait out their 7-day respawn timer (see `DTH-11`)

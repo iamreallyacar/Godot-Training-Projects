@@ -94,6 +94,7 @@
 - Dismantling placed walls into component materials requires a hammer
 - Dismantling placed doors into component materials requires a hammer
 - Retrieving structures works the same in wild maps, player settlements and NPC settlements
+- Retrieving structures in an NPC settlement lowers the player's Karma (see [[Requirements/Affinity and Karma#Karma]])
 
 # Ladders
 
@@ -133,9 +134,12 @@
 - A chest has 100 slots
 - A chest is 10 slots wide and 10 slots tall
 - There is no limit on the number of chests in a settlement
-- All chests in a settlement share one pooled storage
-- The pooled storage is accessible from the Settlement Management Board
-- Settlement storage capacity is the sum of its chests' slots
+- Each chest has a toggle for whether it is shared
+- Each chest has a filter that limits which items it accepts
+- The filter has a checkbox for each item category
+- A chest accepts only the item categories that are checked
+- Each chest has a priority slider
+- When items are dumped into storage, higher priority chests are filled first
 
 # NPC Roles
 
@@ -152,4 +156,4 @@ NPC settlement sizes are in [[Requirements/World#Map Sizes]]. Weekly replacement
 - A Tavern Keeper sells food
 - A Tavern Keeper sells drink
 - A Pet Merchant sells pets
-- A Therapist treats Humiliation for Moni (see [[Requirements/Relationships#Humiliation]])
+- A Therapist treats Humiliation for Moni (see [[Requirements/Humiliation#Therapy]])

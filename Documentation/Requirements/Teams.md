@@ -1,23 +1,74 @@
-# Teams
+# Groups
 
-## Team Rules
+Which NPC kinds start in which default group is decided with the NPC categories (see [[Requirements/NPC AI]]).
 
-- Teams: Player, Friendly, Neutral, Hostile
-- Hostiles are enemies of Players and Friendlies
-- Neutrals are nobody's enemy
+- Every character belongs to exactly one group
+- Each player has a group
+- A player's group consists of the player and their party members
+- A character joins a player's group when it joins that player's party
+- A character that leaves a party joins the Default Friendly group
+- There are three default groups: Default Friendly, Default Neutral and Default Hostile
+- Pets and slaves that are not in a party belong to the Default Friendly group
+- A pet or slave is never an enemy of its own player
+
+# Relations
+
+- Each pair of groups has a relation
+- A relation is Friendly, Neutral or Enemy
+- An individual NPC can have a different relation towards a group than the NPC's own group has
+- Changing one group's relation does not change any other group's relation
+- Players in different groups are Friendly to each other by default
+- A player group and the Default Friendly group are Friendly by default
+- A player group and the Default Neutral group are Neutral by default
+- A player group and the Default Hostile group are Enemies by default
+- The Default Hostile group and the Default Friendly group are Enemies
+- The Default Neutral group is nobody's enemy
+- The Default Hostile group is not an enemy of itself
+
+## Tiles
+
 - A character cannot share a tile with an enemy
-- Hostiles cannot share tiles with each other
-- Player and Friendly characters can share a tile
-- UI labels display character names colored by team: green for Player and Friendly, red for Hostile, white for Neutral
+- Characters of the Default Hostile group cannot share a tile with each other
+- Player group members and Default Friendly characters can share a tile
 
-## Friendly Team
+## Fighting
 
-- Party members are on the Friendly team
-- Pets, slaves and the player's master are on the Friendly team
+- Characters cannot attack members of their own group
+- Party members automatically fight their group's enemies without waiting for the player
+- Default Friendly characters automatically fight Default Hostile characters
+- Characters of other groups can watch a fight
+- Characters of other groups can join either side of a fight
 
-## Hostility
+# Attacking
 
-- Friendlies automatically fight Hostiles without waiting for the player
-- Players and Friendlies cannot attack members of their own or allied team (see [[Requirements/Relationships#Challenge Duels]])
-- Attacking a Neutral makes it Hostile, even on a miss
-- Character overhead names in the world are colored by team: green for Player and Friendly, red for Hostile, white for Neutral
+- A player group can attack Friendly or Neutral characters
+- A player group can attack another player's group
+- The control for attacking a Friendly character is not specified yet
+- Attacking a Neutral NPC makes that NPC an Enemy of the attacker's group
+- A miss counts as an attack
+- Attacking a Default Friendly NPC makes every Default Friendly NPC on that map an Enemy of the attacker's group
+- Attacking another player's group makes that group an Enemy of the attacker's group
+- An attack changes only the attacker's group relation
+- Other players' relations are unchanged by an attack
+
+## Resetting Relations
+
+- A relation caused by an attack on a map resets when the attacker leaves that map
+- After leaving and re-entering a map, the Default Friendly NPCs on it are Friendly again
+- After leaving and re-entering a map, the attacked Neutral NPCs on it are Neutral again
+- Relations caused by Affinity or Karma are not reset by leaving a map
+
+## Evil Players
+
+- When an evil player enters a map, Neutral NPCs on it become Enemies of the player's group at once (see [[Requirements/Affinity and Karma#Karma]])
+- When an evil player enters a map, NPCs in an NPC settlement become Enemies of the player's group at once
+- NPCs in a player settlement do not become Enemies because of Karma
+
+# Display
+
+- Character names are colored by the viewing player's relation to the character
+- Names of the viewer's own group and of Friendly characters are green
+- Names of Enemies are red
+- Names of Neutral characters are white
+- Character names are colored this way in the world
+- Character names are colored this way in the UI labels

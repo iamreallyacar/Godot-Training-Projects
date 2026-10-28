@@ -166,8 +166,25 @@ Ideas, undecided items and future possibilities. Not requirements yet: once the 
 
 - Players can fast travel to their Home Settlement
 - Settlements track Prosperity
-- Taking from NPC settlements affects a Karma value
-- NPCs in an NPC settlement turn hostile when the Karma value is low
+
+## Humiliation and Defeat
+
+- A Therapist treatment that removes Memory of Defeat (needs a funny mechanic)
+
+## Karma for NPCs
+
+- NPCs would have Karma
+- NPCs cannot yet do quests on their own, so they cannot raise Karma
+
+## Lactation and Egg Laying
+
+- A way for players to learn Lactation and Egg Laying (there is no way yet)
+
+## Named NPCs
+
+- Unique NPCs are the same in every playthrough
+- Some NPCs are generated at world creation, differ between playthroughs, and cannot be permanently killed (name not decided)
+- Named monsters can despawn with their map
 
 ## Static Dungeons
 
@@ -201,3 +218,20 @@ Idea:
 	- Spear - 2x atk
 
 items gaining sentience
+
+## NPC goals
+- NPCs have equipment goals: buy, find, and equip weapons and armour matching their style
+- NPCs have skill training goals
+- NPCs have stat development goals
+
+## Exploration teams
+- A settlement can have up to 3 exploration teams
+- An exploration team can have up to 8 NPCs
+- Exploration teams move as a single unit on the world map
+- Exploration teams do not generate maps; gathering is calculated abstractly each day
+- If a player enters the world map tile with an exploration team, the team spawns at the map center
+- The player chooses which collection skill (Foraging, Chopping, Mining, Digging) each NPC trains
+- NPCs gain exp in their assigned collection skill each day
+- Higher collection skills improve the quality and amount of gathered resources
+- Gathered resources are sent to settlement storage when the team returns
+- Exploration teams return home at the end of the week

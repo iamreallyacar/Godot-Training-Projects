@@ -19,7 +19,7 @@
 # Taiko Drum
 
 - Taiko Drum is a rhythm game with four ratings: Perfect, Good, Bad, Miss
-- Used only for the Offspring mechanic (see [[Requirements/Relationships#Offspring]])
+- Used only for the Offspring mechanic (see [[Requirements/Companions#Offspring]])
 - Runs in real time, not turns
 - In multiplayer, the world keeps running while playing Taiko Drum
 - In single-player, playing Taiko Drum takes 0 turns

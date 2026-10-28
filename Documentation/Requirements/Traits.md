@@ -1,13 +1,25 @@
 # Traits
 
-- Traits that give fixed stat bonuses
-- Traits with unique effects
+- A trait is a bonus a character has
+- A trait gives a fixed stat bonus, a skill bonus or a unique effect
+- A character has no limit on the number of traits
+- Species give starting traits (see [[Requirements/Species]])
 
 ## Trait Points
 
-Trait points let players customise their character and give NPCs less role overlap (working the same way for players and NPCs).
+Trait points let players customise their character and give NPCs less role overlap.
 
+- Players and NPCs spend trait points the same way
 - Levelling up awards +1 trait point
 - Characters at level 1 start with 1 trait point
 - NPCs who spawn at higher levels start with trait points for their level
-- Players and NPCs spend trait points the same way
+
+## Trait Fruits
+
+- A trait fruit is an item
+- Eating a trait fruit costs trait points
+- Each trait fruit has its own trait point cost
+- A trait fruit carries one or more traits
+- Eating a trait fruit gives the character the traits written on it
+- A trait fruit's traits are shown when the cursor hovers over the item
+- A trait fruit's cost is shown when the cursor hovers over the item

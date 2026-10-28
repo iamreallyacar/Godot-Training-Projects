@@ -71,8 +71,26 @@ These are the 9 open questions from the latest code review to be addressed next:
 - Where can a Relocation Deed move a settlement (any wild tile)? What happens to the old tile?
 - Can Land Deeds claim dungeons, or only wild maps?
 - How much does a Healer charge per companion level?
-- Therapist cost: Relationships.md says `round(100 × Humiliation × Random(1.0 to 2.5))` Moni and sets Humiliation to 0; the new design is 100 to 500 Moni per humiliation point, with Humiliation set to maximum when the player cannot pay. Which is correct?
-- How does Karma work, and what does taking furniture from an NPC settlement cost?
+
+### Teams (groups)
+- Does a relation between two players' groups caused by PvP reset when the attacker leaves the map, like other attack relations?
+- Does an attacked Neutral NPC reset to Neutral when the attacker leaves the map? (Teams.md assumes yes)
+- What control attacks a Friendly character (middle-click menu)?
+- Which NPC kinds belong to Default Friendly, Default Neutral and Default Hostile?
+- Do Neutral NPCs in a player settlement turn hostile to an evil player? (Teams.md assumes no)
+
+### Relationships split (Affinity and Karma, Humiliation, Companions)
+- Every NPC needs a category: which types of NPC exist besides unique NPCs (Adventurers, fixed-role NPCs, random wild NPCs, named monsters, pets, slaves, masters), and which properties (persistence, respawn, recruitability) define each?
+- What is the name of the NPCs generated at world creation that cannot be permanently killed (Adventurers are in this group)? A unique NPC is the same in every playthrough. Do fixed-role NPCs such as merchants belong to a third group, since dead ones are replaced weekly?
+- How much do the Karma penalties for breaking things, picking things up and failing quests cost?
+- Middle-clicking a friendly NPC to attack and turn them hostile has no requirements yet
+- How is item value calculated (used for gifts and master confiscation)?
+- How much Affinity does a gift give?
+- How much do the trade price penalties of Disliked and Distrustful NPCs cost?
+- What percentage of eggs are fertilized, and how long does a fertilized egg take to hatch?
+- Can Memory of Defeat stacks be removed (by winning a duel, by time, by payment)?
+- What happens if a player cannot pay the Moni a master confiscates each day?
+- How much does a Healer charge per companion level?
 
 - Is a random Danger offset of -5 to +5 uniform over whole numbers?
 
@@ -162,3 +180,28 @@ These are the 9 open questions from the latest code review to be addressed next:
   - **Answered:** Settled in `Relationships.md` (`DUL-4`–`DUL-8`). Left-click Adventurer to talk and challenge, opponent is temporary hostile on duel map, and reverts to friendly without affinity changes.
 - *What happens to master NPCs during enslavement?*
   - **Answered:** Settled in `Relationships.md` (`COM-10`–`COM-16`) and `NPC AI.md` (`RCT-4`–`RCT-6`). Master forces party slot until reaching Devoted (+4) Affinity makes them a resident; freedom can be bought for 1,000,000 Moni.
+
+
+## NPC AI and Settlement Jobs
+- *What is "settlement storage" now that chests are individual?*
+  - **Open:** Crafting, work output and the Settlement Management Board refer to settlement storage. Assumed to be all shared chests.
+- *What range does a chest priority slider have, and what breaks a tie between equal priorities?*
+- *Which default group do Unique NPCs, Persistent generated NPCs and monsters (ordinary, named, boss) start in?*
+- *What does each resident job produce, and how much? (deferred)*
+- *How much pasture does one livestock consume per day?*
+- *NPC Humiliation: assumed an NPC loser of a challenge duel gains 20 Humiliation, and every character's Humiliation drops by 1 weekly. Do NPCs get Memory of Defeat? Can NPCs be treated by a Therapist?*
+- *Do pets and slaves that are bought (not duelled) skip the duel requirement? Assumed yes.*
+- *Does the duel requirement apply to persistent generated NPCs, bosses and monsters the same way?*
+- *Does Memory of Defeat 5 stacks apply against any NPC, including monsters?*
+
+## Characters, Progression and Hit Rules
+- *Hit Rules: what do `curve(a, 50, 25)` and `rnd(n)` do exactly? What are the default Acc and Eva?*
+- *Progression: the old rule gave 10% of raw skill exp to attributes and 1 character exp per skill exp. Now attribute exp is `Skill Exp × Percentage / 100` and 10 character exp per skill level-up. Is the 10% factor gone? Does it use skill exp (after skill Potential), as written?*
+- *How much attribute exp does food give?*
+- *Cultivation tiers: is the Potential bonus (+25, +50...) cumulative or per-tier absolute?*
+- *Code (`progression.gd`) still uses 500 + 300 × level, 1 character exp per skill exp and 10% attribute exp.*
+- *Status Effects: what is each effect's duration, stacking and penalty (Starvation, Fatigue, breakthrough failure)?*
+- *Is there a party list in the UI?*
+- *Trait fruits: can a character eat one without enough trait points? Assumed no.*
+- *Characters: does an NPC use its tool belt?*
+

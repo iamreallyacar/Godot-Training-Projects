@@ -23,7 +23,7 @@
 
 # Shared World
 
-Turn system rules are in [[Requirements/Turn Rules|Turn Rules]] and [[Requirements/Time#World Clock|World Clock]]. Each player commands only their own party (see `CHR-7`, `WLM-6`), and players cannot attack each other (see `TEM-11`).
+Turn system rules are in [[Requirements/Turn Rules|Turn Rules]] and [[Requirements/Time#World Clock|World Clock]]. Each player commands only their own party (see `CHR-7`, `WLM-6`).
 
 - Entity movement and actions sync to all connected clients
 - Players can be on different maps at the same time

@@ -28,7 +28,7 @@ Completing town quests awards Reputation, which scales overall world danger leve
 - Town quests reward currency
 - Each town quest type rewards a specific currency, not Moni (see `CUR-1`)
 - Town quests have a time limit
-- Expiring or abandoning a town quest reduces Karma (see [[Requirements/Relationships#Karma]])
+- Expiring or abandoning a town quest reduces Karma (see [[Requirements/Affinity and Karma#Karma]])
 - Expiring or abandoning a town quest reduces Affinity with the quest giver
 
 ## Monster Extermination

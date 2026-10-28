@@ -16,9 +16,9 @@
 - Right-clicking an inventory item fast-equips it
 - Middle-clicking an inventory item opens a context menu with actions not handled by left or right click
 - Selecting Grab from the middle-click context menu makes the player character hold the item
-- Right-clicking a Friendly NPC while holding an item gives that item to the NPC as a gift or tribute (see `COM-6`)
-- Gifting or offering tribute to an NPC is capped at once per in-game day per NPC (see `RCT-5`)
-- Each 100 Moni of calculated item value from tribute or confiscation grants 1 point of Affinity (`ITM-5`)
+- Right-clicking a Friendly NPC while holding an item gives that item to the NPC as a gift
+- Gifting to an NPC is capped at once per in-game day per NPC
+- Each 100 Moni of calculated item value from a gift or master confiscation grants 1 point of Affinity
 
 # Ground Items
 

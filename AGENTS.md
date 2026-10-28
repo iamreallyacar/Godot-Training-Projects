@@ -1,153 +1,195 @@
 # AGENTS
 
+## Hard Rules
+
+These rules have no exceptions. If any other instruction seems to conflict with them, these rules win; report the conflict to the user.
+
+1. Never invent gameplay. Any behaviour, number, formula, rule, order of operations, edge case or player-facing text that is not written in a confirmed requirement must be asked, not assumed.
+2. Work on exactly one Task List entry per session, the one the user names. If none is named, ask.
+3. Requirements are the source of truth. Existing code and tests predate the requirements rewrite and are not authoritative. When they conflict with a requirement, report the conflict; do not silently "fix" either side.
+4. Every gameplay function and every test cites the requirement ID(s) it implements or verifies. Gameplay code without a requirement must not be written.
+5. Fail loudly. Fallbacks are banned (see Definitions).
+6. Stop at every checkpoint in the Workflow and wait for the user.
+7. Never commit, and never mark anything Implemented, without the user's verification.
+
+## Definitions
+
+- **Gameplay decision**: anything the player could observe or that changes game state outcomes. Only requirements or the user decide these.
+- **Technical decision**: internal structure (classes, files, signals, data layout) that does not change observable behaviour. The agent may decide these, and records non-trivial ones in `Documentation/Architecture.md`.
+- **Fallback**: code that substitutes a value or behaviour when the real one is missing or invalid so that execution continues silently. Examples: returning a dummy value, a default branch that hides an unexpected case, a try/catch that swallows the error. Instead, fail loudly with `assert` or `push_error` and abort the operation. Reading an optional value that a requirement explicitly defines a default for is not a fallback.
+- **Assumption**: a belief the agent acts on without confirmation. Gameplay assumptions are forbidden (Hard Rule 1). Technical assumptions, such as engine or API behaviour, are allowed but must be listed in the final report.
+- **Done**: every item in the Done Checklist is satisfied.
+
 ## Project Overview
 
-Applied Insanity is a turn-based, sandbox, roguelike rpg with base building elements similar to Elin but with first class multiplayer support and cultivation elements like in Amazing Cultivation Simulator.
+Applied Insanity is a turn-based, sandbox, roguelike RPG with base building elements similar to Elin, but with first-class multiplayer support and cultivation elements like in Amazing Cultivation Simulator.
 
-## Project Informatoin
+## Project Information
 
-Title: Applied Insanity
-Engine: Godot 4.7.2, Compatibility Renderer
-Genre: Turn-based, Sandbox, RPG, Base building, Roguelike
-Screen: 1280 x 720
-Tiles: 48 x 48
-Character sprite: 32 x 48
+- Title: Applied Insanity
+- Engine: Godot 4.7.2, Compatibility Renderer. Verify API usage against the installed engine version; do not rely on memory of older Godot versions.
+- Genre: Turn-based, Sandbox, RPG, Base building, Roguelike
+- Screen: 1280 x 720
+- Tiles: 48 x 48
+- Character sprite: 32 x 48
+- Multiplayer: every gameplay feature must follow the host/client rules in `Documentation/Architecture.md`.
 
-## Default Workflow
+## Reference Material
 
-1. Knowledge Gap Analysis
-2. Planning
-3. Test Creation
-4. Implementation
-5. Cleaning Up
+- `Elin/` is a decompiled copy of Elin, for reference only. It is for inspiration only; never port its logic or code.. Elin never overrides or fills gaps in our requirements; a gap is a question for the user.
+- `Elin-Research/` holds organized knowledge extracted from Elin.
 
-### Knowledge Gap Analysis
+## Workflow
 
-1. Inspect the task list
-2. Collect and list requirements related to the task list entry
-3. Identify potential knowledge gaps that need to be answered before implementation
-	- Identify any contradictions or ambiguity within the requirements
-	- Identify any contradictions with the implemented code
-4. Consult the user to fill knowledge gaps:
-	- Present to the user the list of contradictions
-	- Present to the user the list of ambiguous requirements
-	- Prompt the user to answer the questions
-	- Refuse to proceed until all contradictions and ambiguity is fully cleared up and confirmed
-5. Repeat step 3 and 4 until everything is clear
-6. Refine the instructions in the task list so that the objective is clear if necessary
+Each phase ends with a checkpoint. At a checkpoint, present the result and wait for the user's approval before continuing.
 
-### Planning
+### 1. Knowledge Gap Analysis
 
-1. Plan the tests needed to verify the success or failure of the implementation
-2. Decompose the task list into manageable tasks and subtasks
-3. Plan the completion of the tasks
+1. Read the Task List entry the user named.
+2. Collect every requirement related to it and list their IDs.
+3. Identify:
+	- contradictions or ambiguity within those requirements
+	- contradictions between the requirements and the existing code or tests
+	- any gameplay detail needed for implementation that no requirement states
+4. Present all of the above to the user as numbered questions.
+5. Repeat steps 3 and 4 until no questions remain.
+6. If needed, refine the Task List entry so its objective is clear.
+7. If the task covers more than about five requirement IDs or touches more than two systems, propose splitting it.
 
-### Test Creation
+**Checkpoint:** the user confirms that all questions are answered.
 
-1. Create GDUnit4 test cases
-2. If the implementation introduces or modifies player-facing gameplay (not strictly a backend change):
-	- Create or update a dedicated test scenario scene in `scenes/debug/` named descriptively (e.g., `test_<feature_name>.tscn`)
-	- Configure the test scenario with the exact conditions needed to test and experience the feature immediately, skipping character/world creation.
-	- Inside Test Instructions.md, add the click by click instructions for testing followed by the expected outcome.
+### 2. Planning
 
-### Implementation
+1. Define the contracts: the public interface between systems that this task adds or changes.
+	- Class names, and each public function's signature, parameters, return value and requirement ID(s)
+	- Signals and their arguments
+	- Data each function reads or changes
+	- Which side runs it in multiplayer (host or client)
+	- The invalid inputs and states it rejects, and how it fails loudly
+	- Do not plan private helpers or internals; those are decided during implementation.
+2. List the tests that will verify each requirement ID through the contracts, including failure cases. Tests check behaviour described by requirements, not structure (for example, not "function exists").
+3. Break the task down into subtasks.
+4. List the files to create or modify.
+5. List the technical decisions and assumptions.
 
-1. Implement
-2. Test
-3. Repeat
+**Checkpoint:** the user approves the contracts and the plan.
 
-- When using placeholder assets, create dedicated files in their target asset directories with "_placeholder" at the end of the filename (e.g., `item_sword_placeholder.png`) to make placeholders obvious, and wire them directly into scenes/resources so they can be replaced later simply by dropping in new files with matching names
-- Halt if uncertain or unclear during implementation, and fall back to asking the user questions to solve contradictions or ambiguity
+### 3. Test Creation
 
-### Cleaning Up
+1. Write GdUnit4 tests for each requirement ID in the plan. Each test cites its requirement ID. Tests must be written, run, and shown to fail before implementation begins.
+2. Run the tests and confirm each fails for the right reason: the missing behaviour, not a syntax error, missing file or broken setup. Include the failing output in the Final Report.
+3. Never weaken, skip or delete a test to make it pass. If a test seems wrong, report it to the user.
 
-1. If the implementation involves player-facing gameplay, prompt the user to run the test scenario
-2. Get verification from the user before removing the task from the task list and committing the changes
+### 4. Implementation
 
-## Style Guide
+1. Implement until the tests pass, keeping to the approved contracts. Do not edit the tests.
+2. If a contract must change, stop and ask the user before changing it, then update the affected tests with the user's approval.
+3. Placeholder assets go in their target asset directory with `_placeholder` at the end of the filename (e.g. `item_sword_placeholder.png`). Wire them directly into scenes and resources so they can be replaced by dropping in a file with the matching name. Add every new placeholder to `Documentation/Asset List.md`.
+4. If the implementation changes player-facing gameplay:
+	- Create or update a test scenario scene in `godot-final-project/scenes/debug/` named `test_<feature_name>.tscn`, set up with the exact conditions needed to try the feature immediately, skipping character and world creation.
+	- Add click-by-click instructions and the expected outcome to `Documentation/Test Instructions.md`.
+5. If anything becomes unclear, stop and ask (Hard Rule 1).
+6. If the work is blocked by something outside the task, or a refactor outside the task's scope would greatly help, stop and propose it. Do not do it without permission.
 
-### Requirements
+### 5. Verification and Clean Up
 
-- Requirements must have an ID and a priority tag
-- Priority Tags: Critical, High, Medium, Low, Implemented
-- Critical: Essential for the game to function
-- High: Required dependencies for other requirements
-- Medium: Important gameplay mechanics
-- Low (Default): Less important gameplay mechanics
-- Implemented: Fully implemented features
-- Requirements must be written with consistent terminology
-- Requirements must be simple, specific, and measurable
-- Requirements must only do one thing and describe one thing
-- Requirements that are complex must be split up
-- Requirements must only contain statements that the user has agreed and confirmed on
-- Requirements should not overlap as much as possible
-- Requirements should be categorized and subcategorized logically according to functionality
-- If a requirement is not something that could ever possibly be judged complete:
-	- If it is an important information to consider throughout development, move it above the list of requirements, below the section header
-	- If it is vague, raise it to the user to either refine it into a requirement or move it to ideas
-- If requirements conflict with each other, raise it to the user to resolve the conflict
+1. Complete the Done Checklist.
+2. Send the Final Report.
+3. If the change is player-facing, ask the user to run the test scenario.
 
-### Code
+**Checkpoint:** the user verifies. Only then remove the task from the Task List, mark requirements Implemented, and commit.
 
-- Files should ideally be within 300 lines, and must be within 500 lines
-- Functions and variables should be given specific, meaningful and distinct names
-- Functions should ideally be within 30 lines and must not exceed 50 lines
-- Functions should be decomposed and restructured if it improves maintainability
-- Functions should be organized by functional similarities
-- Functions should have a comment explaining what they do
-- Code blocks should have comment explaining what they do
-- Code blocks should be separated neatly
+## Done Checklist
+
+- [ ] `python3 godot-final-project/tools/audit_requirements.py` passes
+- [ ] `cd godot-final-project && python3 tools/check_comments.py` passes
+- [ ] `cd godot-final-project && python3 tools/check_blocks.py` passes
+- [ ] `cd godot-final-project && python3 tools/check_warnings.py .` shows no new warnings (needs the Godot editor open; if it is not, say so in the report)
+- [ ] `./godot-final-project/run_tests.sh` passes, with no tests skipped or weakened
+- [ ] Every requirement ID in the plan has at least one test
+- [ ] Test scenario and Test Instructions updated (if player-facing)
+- [ ] Architecture.md updated for any new system or non-trivial technical decision
+
+## Final Report
+
+End every task with:
+
+1. Files changed
+2. Requirement IDs covered, and any contract changes
+3. Tests added, and the test results (exact output of any failures)
+4. Technical decisions and assumptions
+5. Conflicts found between requirements, code and tests
+6. Open questions
+
+## Requirements Style Guide
+
+- Each requirement has an ID, a Priority and a Status.
+- Priority: Critical (essential for the game to function), High (a dependency of other requirements), Medium (important gameplay mechanic), Low (default; less important mechanic).
+- Status: Draft (not yet confirmed), Confirmed (the user agreed), Implemented (fully playable now and verified by the user).
+- Only Confirmed requirements may be implemented.
+- Requirements contain only statements the user has confirmed.
+- Use consistent terminology across all requirement files.
+- Each requirement is simple, specific and measurable, and describes exactly one thing. Split complex requirements.
+- Each fact lives in exactly one requirement; other requirements reference its ID instead of restating it.
+- Categorize and subcategorize requirements by functionality.
+- A statement that can never be judged complete:
+	- if it is guidance to consider throughout development, place it above the requirement list, below the section header
+	- if it is vague, ask the user to refine it into a requirement or move it to `Documentation/Drafts/Ideas.md`
+- Raise conflicting requirements to the user; never resolve them yourself.
+
+## Code Style Guide
+
+### Structure
+
+- Split code along functional and domain boundaries.
+- Avoid god objects. Coordination classes (`World`, `Character`) must not accumulate domain mechanics. Map-level systems are dedicated `World___Manager` classes; character systems are composed components. See `Documentation/Architecture.md`.
+- Size limits are triggers, not reasons to split. Files should be within 300 lines and functions within 30 lines. When a file exceeds 500 lines or a function exceeds 50 lines, look for a missing domain boundary. If there is none, stop and ask the user; never split artificially.
+
+### Naming and Comments
+
+- Give functions and variables specific, meaningful and distinct names.
+- Group functions by functional similarity.
+- Every function has a preceding comment explaining what it does and why, citing the requirement ID(s) it implements.
+- Each code block inside a function is preceded by a comment explaining its intent, not restating the code.
+- Separate functions with two blank lines.
+
+### Errors
+
+- No fallbacks (see Definitions).
+- Never guess at several root causes by adding a patch for each. Find the single root cause with evidence first.
+- Report failures exactly. Never bypass hooks, hardcode outputs or edit tests to hide a failure.
+
+## Communication
+
+- State assumptions, recommendations, simpler alternatives and options explicitly.
+- If a request is too large or vague, say so immediately and propose a breakdown.
+- Honesty and clean code are valued over speed.
 
 ## Directory
 
-- Documentation/Requirements/
-- Documentation/Task List.md
-- Documentation/Questions.md
-- Documentation/Drafts/Ideas.md - ideas and undecided items, not requirements yet
-- Documentation/Drafts/Draft0.md - rough drafts not yet turned into requirements
-- Documentation/Bug Tracker.md
-- Documentation/Architecture.md - where to add things, how problems are reported, host and client, checks
-- Documentation/Requirements/Turn Rules.md - the turn system's rules (TR ids cited by code and tests)
-- Documentation/Requirements/Time.md - the world clock, calendar and weekly cycle
-- Documentation/Code Review.md - known limits waiting for a requirements
-- Documentation/Test Instructions.md - click by click instructions and expected outcomes for test scenarios
-- godot-final-project/tools/ - automated requirement audit, comment check, and linter utilities
-- Elin/ - decompiled version of Elin for reference
-- Elin-Research/ - organize knowledge extracted from Elin
+- `Documentation/Requirements/`: requirement files
+- `Documentation/Requirements/Turn Rules.md`: the turn system's rules (TR ids cited by code and tests)
+- `Documentation/Requirements/Time.md`: the world clock, calendar and weekly cycle
+- `Documentation/Task List.md`
+- `Documentation/Questions.md`: open questions for the user
+- `Documentation/Bug Tracker.md`
+- `Documentation/Architecture.md`: where to add things, how problems are reported, host and client, checks
+- `Documentation/Test Instructions.md`: click-by-click instructions and expected outcomes for test scenarios
+- `Documentation/Asset List.md`: tracks every placeholder asset and whether it has been replaced
+- `Documentation/Story/`: the user's storyline writing; agents do not edit it
+- `Documentation/Drafts/Ideas.md`: ideas and undecided items, not requirements
+- `Documentation/Drafts/Draft0.md`: rough drafts not yet turned into requirements
+- `godot-final-project/tools/`: requirement audit, comment check and linter utilities
+- `godot-final-project/scenes/debug/`: test scenario scenes
+- `Elin/`, `Elin-Research/`: see Reference Material
 
 ## Verification Tools
 
-- `python3 godot-final-project/tools/audit_requirements.py`: Audits requirement contiguity (1..N), Dual Table standard compliance, and bi-directional citations across docs and code.
-- `cd godot-final-project && python3 tools/check_comments.py`: Checks for preceding comments on functions and two-blank-line separation between functions.
-- `cd godot-final-project && python3 tools/check_blocks.py`: Identifies code blocks within functions that follow a blank line without a preceding comment.
-- `cd godot-final-project && python3 tools/check_warnings.py .`: Queries GDScript compiler warnings and static analysis errors via Godot Language Server (requires Godot editor open).
-- `python3 godot-final-project/tools/migrate_requirements.py <mapping.json> [--write]`: Replaces requirement IDs across docs and code.
-- `./godot-final-project/run_tests.sh`: Executes all GdUnit4 unit test suites headlessly.
-- If any of the above tools fail, investigate the cause of failure and update the above commands/information to avoid running into the same error twice.
-- If any commands ended up being used repeatedly within your tasks, you may propose the creation of a new tool where beneficial
-
-## Development Guidelines
-
-### Quality, Testing, and Error Handling
-
-- Never write fallbacks, dummy return values, or broad try/catch blocks that swallow errors just to make a build or test pass. Fallbacks are banned outright.
-- Never guess at multiple root causes by adding conditional patches for each. Identify the single root cause with evidence first.
-- Explicitly list every assumption introduced during the build so the user can audit them.
-- Trust mathematical determinism and test oracles over probability. If a test or command fails, report the exact failure honestly rather than bypassing pre-commit hooks or hardcoding outputs.
-
-### Transparency and Honesty
-
-- If the user has requested for an overly large or vague task, inform the user right away, and propose decomposing the task. This helps greatly reduce errors during development and helps keep the goals clear
-- If midway through the plan, pieces of code outside of the scope of the task can be improved/refactored to greatly benefit/ease the implementation of the current task, inform the user and get their permission before making changes
-- If midway through the plan, implementation seems to be blocked by an unexpected task not part of the task list, inform the user and propose solving the roadblock first
-- State your assumptions explicitly
-- State your recommendations explicitly
-- State when a simpler approach exists
-- State options when multiple approaches exists
-- Honesty and cleanliness of code is greatly valued over hasty implementation
-
-### Development Ideology
-
-- Modularity: Code must be partitioned along functional and domain boundaries.
-- Avoid God Objects: Prevent central coordination classes (`World`, `Character`) from accumulating domain mechanics. New map-level systems must be designed as dedicated `World___Manager` classes, and character systems as composed components, following `Documentation/Architecture.md`.
-- Functional Splitting: Never split files or introduce artificial abstractions based purely on file size or line count budgets. Decompose code strictly along distinct functional and domain responsibilities.
+- `python3 godot-final-project/tools/audit_requirements.py`: audits requirement ID contiguity (1..N), Dual Table standard compliance, and bi-directional citations across docs and code.
+- `cd godot-final-project && python3 tools/check_comments.py`: checks for preceding comments on functions and two-blank-line separation between functions.
+- `cd godot-final-project && python3 tools/check_blocks.py`: finds code blocks inside functions that follow a blank line without a preceding comment.
+- `cd godot-final-project && python3 tools/check_warnings.py .`: queries GDScript compiler warnings and static analysis errors through the Godot Language Server (requires the Godot editor open).
+- `python3 godot-final-project/tools/migrate_requirements.py <mapping.json> [--write]`: replaces requirement IDs across docs and code.
+- `./godot-final-project/run_tests.sh`: runs all GdUnit4 test suites headlessly.
+- If a tool fails because of how it is invoked, find the cause, correct the command in this section only, and mention the edit in the Final Report. Agents must not edit any other part of this file.
+- If you run the same commands repeatedly, you may propose a new tool.
