@@ -153,6 +153,25 @@ Ideas, undecided items and future possibilities. Not requirements yet: once the 
 ## World Map & Travel
 
 - Auto-travel to places the player has already visited
+- Moving on the world map trains skills based on the biomes traversed (added by an agent, never confirmed)
+- A Travel skill that reduces the turns a world map step costs (as in Elin)
+
+## Player Settlement Expansion
+
+- A new currency for home management is used to buy settlement size upgrades
+- Each size upgrade grows the settlement by 1 tile in every direction
+- Settlements are capped at 100 x 100 tiles
+
+## Settlement Features
+
+- Players can fast travel to their Home Settlement
+- Settlements track Prosperity
+- Taking from NPC settlements affects a Karma value
+- NPCs in an NPC settlement turn hostile when the Karma value is low
+
+## Static Dungeons
+
+- Some dungeons stay on the map permanently and only reset their contents on the weekly cycle
 
 # Combat
 

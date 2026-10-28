@@ -14,7 +14,7 @@ How Acc, Eva and Res apply to attacks is in [[Requirements/Hit Rules]].
 - Eva: evasion against physical attacks, melee and ranged (not magic)
 - Mys: mystic damage, the strength of spells and mystical arts
 - Res: resistance, defence against spells and mystical arts
-- Spd: how fast the character gains energy to act (see [[Requirements/World#Turn System]])
+- Spd: how fast the character gains energy to act (see [[Requirements/Turn Rules#Energy and Time]])
 - Potential: an individual stat or skill's levelling speed multiplier (see `PRG-4`, raised by cultivation, see `TIR-2`)
 
 ## Survival Stats

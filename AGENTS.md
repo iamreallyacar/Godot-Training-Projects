@@ -103,10 +103,12 @@ Character sprite: 32 x 48
 - Documentation/Requirements/
 - Documentation/Task List.md
 - Documentation/Questions.md
-- Documentation/Ideas.md
+- Documentation/Drafts/Ideas.md - ideas and undecided items, not requirements yet
+- Documentation/Drafts/Draft0.md - rough drafts not yet turned into requirements
 - Documentation/Bug Tracker.md
 - Documentation/Architecture.md - where to add things, how problems are reported, host and client, checks
 - Documentation/Requirements/Turn Rules.md - the turn system's rules (TR ids cited by code and tests)
+- Documentation/Requirements/Time.md - the world clock, calendar and weekly cycle
 - Documentation/Code Review.md - known limits waiting for a requirements
 - Documentation/Test Instructions.md - click by click instructions and expected outcomes for test scenarios
 - godot-final-project/tools/ - automated requirement audit, comment check, and linter utilities

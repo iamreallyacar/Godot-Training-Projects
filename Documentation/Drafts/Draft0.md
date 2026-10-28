@@ -26,3 +26,5 @@ NPC AI currently only supports wandering and attacking when hostile.
     - **World Map Travel** (`WLM-5`, `WLM-15`, `WLM-24`, `WLM-25`): Party members following across map transitions and on the world map.
     - **Party Combat** (`ROL-3`, `ACB-5`–`ACB-7`): Companion auto-combat execution.
     - **Party Defeat & Healing** (`DTH-5`, `DTH-11`, `DTH-12`): Companion death, town healer revivals, and 7-day respawn timers.
+
+---

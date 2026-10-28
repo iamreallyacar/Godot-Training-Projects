@@ -56,6 +56,26 @@ These are the 9 open questions from the latest code review to be addressed next:
 
 ## High Priority (Core Systems, Survival, Economy & AI)
 
+### World and Time (from the World.md decomposition)
+- How is a dungeon's depth counted (fixed layer count, random, Danger rising per layer)?
+- What size are the hand-designed NPC settlements?
+- What time of day does a new world start at?
+- Are there named months or a year count on the calendar?
+- Do roads also connect dungeons or player settlements, or only NPC settlements?
+- What does the minimap show, now that the world map has no fog?
+- Are world map markers per player or shared by all players?
+- How should the 0.2s action animation pace scale with differing Speeds?
+### Settlements (from the Settlement.md decomposition)
+- What maximum population does a settlement have, and what raises it?
+- Where does the starting player settlement sit on the world map, and is it also the NPC "starting town"?
+- Where can a Relocation Deed move a settlement (any wild tile)? What happens to the old tile?
+- Can Land Deeds claim dungeons, or only wild maps?
+- How much does a Healer charge per companion level?
+- Therapist cost: Relationships.md says `round(100 × Humiliation × Random(1.0 to 2.5))` Moni and sets Humiliation to 0; the new design is 100 to 500 Moni per humiliation point, with Humiliation set to maximum when the player cannot pay. Which is correct?
+- How does Karma work, and what does taking furniture from an NPC settlement cost?
+
+- Is a random Danger offset of -5 to +5 uniform over whole numbers?
+
 - **Daily Calculations on Frozen Maps (`WRK-1`, `CLK-5`):** Since empty maps are frozen by `CLK-5`, how and when are daily resident outputs, exploration team gathering, and livestock production calculated (e.g. globally triggered at midnight 00:00 by the world clock)?
 - **HP & SP Natural Regeneration:** Do HP and SP regenerate naturally per turn/tick, per clock hour, or strictly through sleep, food, and healing items?
 - **Sleeping Mechanics (`SAV-9`):** How does sleeping function in-game (bed interaction, duration in hours, survival stat restoration, passing turns)?

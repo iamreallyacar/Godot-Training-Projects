@@ -62,7 +62,7 @@ An NPC with resident status can have one assignment: active party, exploration t
 - NPCs gain exp in their assigned collection skill each day
 - Higher collection skills improve the quality and amount of gathered resources
 - Gathered resources are sent to settlement storage when the team returns
-- Exploration teams return home at the end of the week (see [[Requirements/World#Weekly Cycle]])
+- Exploration teams return home at the end of the week (see [[Requirements/Time#Weekly Cycle]])
 
 ## Resident
 
