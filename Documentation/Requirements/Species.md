@@ -2,16 +2,13 @@
 
 - Species group determines starting equipment slots
 - Species determines starting skills, stats, appearance options, and traits
-
-| ID    | Requirements                                                                             | Priority |
-| ----- | ---------------------------------------------------------------------------------------- | -------- |
-| SPC-1 | Species groups: Humanoid (Human, Elf, Dwarf), Animal, Bird, Insect, and Arachnid         | Medium   |
-| SPC-2 | Species sets base combat stats                                                           | Medium   |
-| SPC-3 | Species sets base survival stats (stamina, hunger, sleep)                                | Medium   |
-| SPC-4 | Species groups sets equipment slots: main hand, off hand, ranged, head, body, legs, feet | Medium   |
-| SPC-5 | Species sets starting skills                                                             | Medium   |
-| SPC-6 | Species decide appearance options                                                        | Medium   |
-| SPC-7 | Species sets starting traits                                                             | Medium   |
+- Species groups: Humanoid (Human, Elf, Dwarf), Animal, Bird, Insect, and Arachnid
+- Species sets base combat stats
+- Species sets base survival stats (stamina, hunger, sleep)
+- Species groups sets equipment slots: main hand, off hand, ranged, head, body, legs, feet
+- Species sets starting skills
+- Species decide appearance options
+- Species sets starting traits
 
 | Species Group | Baseline Species  | Base Stat Profile             | Status |
 | :------------ | :---------------- | :---------------------------- | :----- |

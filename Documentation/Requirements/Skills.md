@@ -2,57 +2,47 @@
 
 ## General Skill Rules
 
-| ID    | Requirements                                                                                | Priority    |
-| ----- | ------------------------------------------------------------------------------------------- | ----------- |
-| SKL-1 | Skills improve by using them                                                                | Implemented |
-| SKL-2 | Each skill has between 1 and 5 associated attributes with defined percentage weights (see [[#Skill Catalog]]) | Implemented |
-| SKL-3 | Actions only trains skills it uses                                                          | Medium      |
-| SKL-4 | PCs and NPCs can both learn and use any skills                                              | Medium      |
+- Skills improve by using them
+- Each skill has between 1 and 5 associated attributes with defined percentage weights (see [[#Skill Catalog]])
+- Actions only trains skills it uses
+- PCs and NPCs can both learn and use any skills
 
 ## Production Skills
 
-| ID    | Requirements                                                                          | Priority |
-| ----- | ------------------------------------------------------------------------------------- | -------- |
-| SKL-5 | Production skills are Crafting, Carpentry, Stonework, Blacksmithing and Cooking       | Medium   |
-| SKL-6 | Production skills raise the quality of items made at production stations              | Medium   |
-| SKL-7 | Production skills unlock recipes                                                      | Medium   |
-| SKL-8 | An NPC's production skills decide the quality of what it makes in a settlement queue | Medium   |
-| SKL-9 | NPCs in settlements can automatically use any recipe the player already has           | Medium   |
+- Production skills are Crafting, Carpentry, Stonework, Blacksmithing and Cooking
+- Production skills raise the quality of items made at production stations
+- Production skills unlock recipes
+- An NPC's production skills decide the quality of what it makes in a settlement queue
+- NPCs in settlements can automatically use any recipe the player already has
 
 ## Collection Skills
 
-| ID     | Requirements                                                                                             | Priority |
-| ------ | -------------------------------------------------------------------------------------------------------- | -------- |
-| SKL-10 | Collection skills are Foraging, Chopping, Mining and Digging (see [[Requirements/NPC AI#Exploration Team]]) | Medium   |
+- Collection skills are Foraging, Chopping, Mining and Digging (see [[Requirements/NPC AI#Exploration Team]])
 
 ## Combat Skills
 
-| ID     | Requirements                                                                                                                     | Priority |
-| ------ | -------------------------------------------------------------------------------------------------------------------------------- | -------- |
-| SKL-11 | Each weapon skill is tied to a weapon type                                                                                       | Medium   |
-| SKL-12 | Every melee weapon type (Sword, Mace, Spear) has its own weapon skill, trained alongside the wielding style skill (see `SKL-3`) | Medium   |
-| SKL-13 | Bow is the ranged weapon skill, used with the ranged slot (see `EQP-5`)                                                          | Medium   |
-| SKL-14 | Wielding style skills are Two-handed, Dual wield and Shield, applied based on weapons held                                       | Medium   |
-| SKL-15 | Magic skills are Casting (spells) and Mystical Arts (cultivation techniques)                                                      | Medium   |
-| SKL-16 | Magic skills add to the damage of spells and mystical arts                                                                       | Medium   |
-| SKL-17 | Magic depends only on magic skills and stats, never on weapons held (see `EQP-4`)                                                | Medium   |
+- Each weapon skill is tied to a weapon type
+- Every melee weapon type (Sword, Mace, Spear) has its own weapon skill, trained alongside the wielding style skill (see `SKL-3`)
+- Bow is the ranged weapon skill, used with the ranged slot (see `EQP-5`)
+- Wielding style skills are Two-handed, Dual wield and Shield, applied based on weapons held
+- Magic skills are Casting (spells) and Mystical Arts (cultivation techniques)
+- Magic skills add to the damage of spells and mystical arts
+- Magic depends only on magic skills and stats, never on weapons held (see `EQP-4`)
 
 ## Skill Experience and Progression
 
-| ID     | Requirements                                                                                                                                                              | Priority    |
-| ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------- |
-| SKL-18 | Landing an attack on an enemy or neutral target, as long as it doesn't miss, regardless of the damage dealt, grants 10 raw skill exp to the associated weapon skill | Implemented |
-| SKL-19 | Gain in skill exp equals raw skill exp multiplied by potential divided by 100 plus 25 times current skill level: `Raw Skill Exp × (Potential / (100 + 25 × Skill Level))` | Implemented |
-| SKL-20 | Skills require 1,000 skill exp to level up                                                                                                                                | Implemented |
-| SKL-21 | When a skill reaches 1,000 skill exp or more, it levels up, 1,000 skill exp is deducted, and excess exp carries over                                                      | Implemented |
-| SKL-22 | Sword, Mace, Spear, Bow, Two-handed, and Dual wield skills have associated attributes with defined percentage weights (see [[#Skill Catalog]])                           | Implemented |
-| SKL-23 | Shield skill has Def and Max HP as associated attributes with defined percentage weights (see [[#Skill Catalog]])                                                         | Implemented |
-| SKL-24 | Landing a physical attack while dual wielding grants 10 raw skill exp to main hand weapon, 10 raw skill exp to off hand weapon, and 10 raw skill exp to Dual wield skill | Implemented |
-| SKL-25 | Landing a physical attack while two-handing grants double skill exp (20 raw skill exp)                                                                                    | Implemented |
-| SKL-26 | Landing a ranged attack with a bow grants 10 raw skill exp to Bow skill                                                                                                   | Implemented |
-| SKL-27 | When a character equipped with a shield is hit by an enemy attack, they gain 10 raw skill exp in Shield skill                                                             | Implemented |
-| SKL-28 | Attacks that miss grant 0 skill exp; attacks that land grant skill exp even if damage dealt is 0                                                                          | Implemented |
-| SKL-29 | Experience values are tracked as floating-point numbers                                                                                                                   | Implemented |
+- Landing an attack on an enemy or neutral target, as long as it doesn't miss, regardless of the damage dealt, grants 10 raw skill exp to the associated weapon skill
+- Gain in skill exp equals raw skill exp multiplied by potential divided by 100 plus 25 times current skill level: `Raw Skill Exp × (Potential / (100 + 25 × Skill Level))`
+- Skills require 1,000 skill exp to level up
+- When a skill reaches 1,000 skill exp or more, it levels up, 1,000 skill exp is deducted, and excess exp carries over
+- Sword, Mace, Spear, Bow, Two-handed, and Dual wield skills have associated attributes with defined percentage weights (see [[#Skill Catalog]])
+- Shield skill has Def and Max HP as associated attributes with defined percentage weights (see [[#Skill Catalog]])
+- Landing a physical attack while dual wielding grants 10 raw skill exp to main hand weapon, 10 raw skill exp to off hand weapon, and 10 raw skill exp to Dual wield skill
+- Landing a physical attack while two-handing grants double skill exp (20 raw skill exp)
+- Landing a ranged attack with a bow grants 10 raw skill exp to Bow skill
+- When a character equipped with a shield is hit by an enemy attack, they gain 10 raw skill exp in Shield skill
+- Attacks that miss grant 0 skill exp; attacks that land grant skill exp even if damage dealt is 0
+- Experience values are tracked as floating-point numbers
 
 ### Skill Catalog
 

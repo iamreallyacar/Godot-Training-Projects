@@ -3,22 +3,17 @@
 - Auto Combat is initiated when right clicking a hostile or neutral target
 - Auto Combat will allow PCs to fight on their own based on Auto Combat Settings
 - Auto Combat stops when the target or PC is defeated
-
-| ID    | Requirements                                                                                                                                                                                           | Priority    |
-| ----- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----------- |
-| ACB-1 | Once a target is chosen, the character keeps fighting on its own                                                                                                                                       | Implemented |
-| ACB-2 | Right-clicking an enemy or neutral character chooses it as the target: the character chases it and attacks until it is defeated, then the fight stops (attacks on neutrals make them hostile, see `TEM-12`) | Implemented |
-| ACB-3 | Left-clicking an enemy or adjacent neutral character attacks it once (attacking a neutral makes it hostile, see `TEM-12`)                                                                             | Implemented |
-| ACB-4 | Left-clicking a tile further away walks to that tile, without chasing the enemy or neutral character if it moves                                                                                    | Implemented |
+- Once a target is chosen, the character keeps fighting on its own
+- Right-clicking an enemy or neutral character chooses it as the target: the character chases it and attacks until it is defeated, then the fight stops (attacks on neutrals make them hostile, see `TEM-12`)
+- Left-clicking an enemy or adjacent neutral character attacks it once (attacking a neutral makes it hostile, see `TEM-12`)
+- Left-clicking a tile further away walks to that tile, without chasing the enemy or neutral character if it moves
 
 ## Auto Combat Preferences
 
-| ID    | Requirements                                                                                                                                                                                                   | Priority |
-| ----- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------- |
-| ACB-5 | Attack preference: Melee, Ranged (using the ranged slot weapon), Adaptive (melee when close, ranged when far), Spellsword Spell (melee when close, spells when far), Spellsword Mystical Arts, Spell, Mystical Arts | Medium   |
-| ACB-6 | Targeting preference: Lowest HP, Lowest HP percentage, Closest                                                                                                                                                 | Medium   |
-| ACB-7 | Chase preference: Chase the target, Switch to another target, Stop                                                                                                                                             | Medium   |
-| ACB-8 | A chase stops once the character cannot get any closer to the target, without spending a turn                                                                                                         | Implemented |
+- Attack preference: Melee, Ranged (using the ranged slot weapon), Adaptive (melee when close, ranged when far), Spellsword Spell (melee when close, spells when far), Spellsword Mystical Arts, Spell, Mystical Arts
+- Targeting preference: Lowest HP, Lowest HP percentage, Closest
+- Chase preference: Chase the target, Switch to another target, Stop
+- A chase stops once the character cannot get any closer to the target, without spending a turn
 
 ### Auto Combat Preferences Catalog
 

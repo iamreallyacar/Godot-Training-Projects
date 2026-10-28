@@ -70,5 +70,9 @@
 | Tile                  | Pathfind                      | N/A                    |              |
 | Outside Map           | Exit to World Map             | N/A                    |              |
 - When multiple targets are on single tile, prioritize according to the table from top to bottom, use middle scroll to switch targets, use middle click to list all available options for all targets
-- Gift is only available if a friendly or neutral target is within 1 tile
+- Gift is 
+
+Original Branding:
+- Mascot: A smug pink hair twintail girl
+- World map shaped like a right footprint facing leftonly available if a friendly or neutral target is within 1 tile
 - Throw always throws as item
