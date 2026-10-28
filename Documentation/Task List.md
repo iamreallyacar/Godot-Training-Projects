@@ -1,31 +1,20 @@
 # Task List
 
-## Agent Tasks
+## Agent Task
 
-1. Production Stations & Material Crafting (Phase 5 - Step 3):
-	- Add placeable Production Station entities: Crafting, Carpentry, Stonework, Blacksmithing, Cooking (`PST-1`, `BLD-11`, `BLD-12`)
-	- Implement recipe data and CraftingManager consuming harvested Wood and Stone (`SKL-5`, `SKL-6`, `SKL-7`)
-	- Add Crafting Window UI for adjacent station interaction
-	- Award production skill EXP upon recipe completion
-	- Create dedicated test scenario `test_crafting_stations.tscn` and unit tests
-
-2. Ladders & Multi-floor Buildings (Phase 5 - Step 4):
-	- Add Ladder item and Carpentry crafting recipe (`LAD-1`, `BLP-3`)
-	- Room roof platform generation for enclosed ground rooms (`LAD-5`, `LAD-13`)
-	- Ladder placement against inside wall and vertical transition between Ground & First Floor (`LAD-6`, `LAD-7`, `LAD-8`)
-	- Roof hiding when entering ground room and inter-floor pathfinding (`LAD-10`, `LAD-12`)
-	- Create dedicated test scenario `test_ladders_and_roofs.tscn` and unit tests
-
-3. Shovels & Ground Digging (Phase 5 - Step 5):
-	- Add Shovel tool item with infinite durability (`TLS-3`, `TLS-5`)
-	- Implement 3-turn DigAction yielding dirt/clay and training Digging skill (`TLS-3`, `TLS-8`, `TLS-9`, `SKL-10`)
-	- Update `test_tools_and_harvesting.tscn` and unit tests
+1. List all the uninspected files here below
+2. Inspect each file and ensure that the requirements are written clearly and neatly. List of uninspected files:
+	1. File 1
+	2. File 2
+3. Make a table of content for the requirement files and put it somewhere
+4. Inspect code part by part to identify code that isn't written as a requirement
+5. Simplify code base
 
 ## User Tasks
 
-- This section is managed by the user, ignore this section
-
 ### Graphics
+
+- This section is managed by the user, ignore this section
 
 1. Figure out art development pipeline
 2. Texture for map tiles 48 x 48:
@@ -74,8 +63,10 @@
 
 - This section is managed by the user, ignore this section
 
-1. Format requirements to bullet points
-2. Manually approve all requirement files
-3. Story Writing
-4. Find out how Skills -> Stats -> Hit in Elin
-5. Find out how Class -> Stats in Elin
+1. Story Writing
+2. Find out how Skills -> Stats -> Hit in Elin
+3. Find out how Class -> Stats in Elin
+
+During the development, due to an agent trying to rush features, it ended up making a lot of assumptions which crashed the project and made newer features all come with bugs. Currently, the requirements are being rewritten in a much more simple and specific manner to avoid another catastrophe. However, the code and tests are still in a mess. The user is considering implementing spec driven development for future workflows and test driven development for testing to ensure accurate and high quality implementation.
+
+Items data and specific entity entries should be somehow written outside in a separate area that the agent wouldn't run across to avoid context bloat? Expect hundreds to thousands of entries just for items alone. Due to being mechanically heavy, need to code in a way where old features don't break when new ones are added.
