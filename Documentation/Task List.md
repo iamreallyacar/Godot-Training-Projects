@@ -3,8 +3,52 @@
 ## Agent Task
 
 1. Guide user to complete answering all the questions
-2. Inspect code part by part and remove code that conflicts with requirements
-3. Restructure code base for a more sustainable and maintainable architecture in the long run, and update architecture.md
+2. Discuss with the user how to update AGENTS.md (CLAUDE.md). This is the user's unrefined idea; nothing is decided.
+	- Context:
+		- The current CLAUDE.md puts every workflow in one file.
+		- As different kinds of work emerge, the user thinks some instructions are better moved into skills.
+		- Example: discussions that need open, abstract input (such as requirement design) need a different workflow from implementation work.
+	- Suggested approach for the agent:
+		1. Read CLAUDE.md and list its sections by the kind of work they serve (always-on rules, requirements discussion, implementation, verification).
+		2. Propose which parts stay in CLAUDE.md and which become skills, with a recommendation.
+		3. Agents must not edit CLAUDE.md beyond the Verification Tools section; the user makes or approves every change.
+3. Work with the user to design a tag-based object model ("everything is an object") before the requirements are finished. This is the user's unrefined vision, not a requirement. Nothing here is Confirmed; every gameplay detail must still be asked (Hard Rule 1).
+	- Context:
+		- The user worries about hard-coded logic and about the many unfilled requirement tables, for example the Base Stats table in `Requirements/Species.md` and the Classes table in `Requirements/Class.md`.
+		- The user asks whether they really need to fill in all of these tables in the requirements.
+	- Core idea:
+		- Characters, items, NPCs and every other thing in the game are the same kind of object.
+		- What an object is and does comes from the tags it has, not from a fixed type.
+		- A tag can bring its own properties and sub-tags. Example: the Item tag adds a Quality tag and possibly a Weight tag; the Food tag adds a Nutrition tag.
+		- Example object "12 in 1 Body Wash": it has the Item tag (with Quality, maybe Weight) and the Food tag (with Nutrition and a WIL level 7 effect that raises the eater's WIL when eaten).
+		- Any combination of tags must be possible, even absurd ones: an item that is also an NPC (it moves when put on the ground, can be picked up and thrown into a crafting station), or a character with no sprite that is also a crafting station.
+		- The game does not need a way for players to obtain absurd objects; the system only has to allow them to exist.
+	- Content authoring:
+		- Adding a new thing should mean typing its name and ticking the tags it should have; that could also define a new species or class.
+		- Mechanics belong in requirements. Content (species, classes, items, their numbers) belongs somewhere else that is easy to read and edit, and that the game loads directly.
+		- This would remove the need to write every species and class into the requirement tables.
+	- Dialogue as a tag (vague idea):
+		- NPCs such as healers, therapists and merchants all have dialogue, so Dialogue could be a tag.
+		- Dialogue could hold options such as Store and Service (charges for an effect).
+		- Relates to NPC functions in `Requirements/Class.md` and NPC Roles in `Requirements/Settlement.md`.
+	- Expected impact:
+		- The user expects this to change the requirements heavily and to be the base the code architecture is built on.
+		- It needs substantial requirement work before any architecture or code.
+		- The existing code will not be fixed or restructured; the user has decided it will be redone from scratch once the requirements are ready.
+	- Suggested approach for the agent:
+		1. Follow Requirements Work in CLAUDE.md; search every requirement file for species, class, item, NPC, character and role terms that would become tags.
+		2. Help the user define what a tag is, what a tag can contain (properties, sub-tags, effects), and how tags interact or conflict.
+		3. Propose which existing requirements become generic tag mechanics and which tables become content data.
+		4. Agree with the user on a content data format and location.
+		5. Write only what the user confirms into requirements; move undecided parts to `Drafts/Ideas.md` or `Questions.md`.
+4. Help the user research how to plan a good game design, so the game design document can be worked on and give a clearer vision of what to focus on during the project.
+	- Context:
+		- The user wants a clearer overall vision and priorities before and during requirement work.
+		- The research should feed into the game design document; it does not decide gameplay (Hard Rule 1).
+	- Suggested approach for the agent:
+		1. Research established game design planning practices (for example game design documents, design pillars, core loop definition, scope and prioritisation).
+		2. Summarise the findings with sources and recommend which practices suit this project.
+		3. Ask the user where the game design document should live and how it relates to the requirement files.
 
 ## User Tasks
 
