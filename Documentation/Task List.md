@@ -59,6 +59,6 @@
 
 - This section is managed by the user, ignore this section
 
-1. Review AGENTS.md
+1. Review CLAUDE.md
 2. Review all requirement documents
 3. Answer all questions

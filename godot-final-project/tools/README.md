@@ -48,7 +48,7 @@ Performs atomic, single-pass regex replacement of requirement IDs across markdow
 ## 2. Code Quality & Formatting Linters
 
 ### `check_comments.py`
-Ensures that all GDScript functions have a preceding docstring/comment explaining their purpose and are separated by two blank lines as required by project conventions in `AGENTS.md`.
+Ensures that all GDScript functions have a preceding docstring/comment explaining their purpose and are separated by two blank lines as required by project conventions in `CLAUDE.md`.
 
 - **Usage**:
   ```bash

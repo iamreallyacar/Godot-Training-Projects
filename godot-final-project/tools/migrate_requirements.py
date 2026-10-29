@@ -26,7 +26,7 @@ def get_target_files():
                 files.append(os.path.join(root, fn))
     # Top-level MD files
     repo_root = os.path.abspath(os.path.join(os.path.dirname(__file__), "../../"))
-    for top_md in ["AGENTS.md", "README.md"]:
+    for top_md in ["CLAUDE.md", "README.md"]:
         p = os.path.join(repo_root, top_md)
         if os.path.isfile(p):
             files.append(p)
