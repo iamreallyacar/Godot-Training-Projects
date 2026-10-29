@@ -9,7 +9,7 @@
 - [[Bug Tracker]]
 - [[Test Instructions]]: steps and expected outcomes for test scenarios
 - [[Asset List]]: placeholder assets and whether they are replaced
-- [[Drafts/Ideas]]: ideas and undecided items, not requirements
+- [[IDEAS]]: ideas and undecided items, not requirements
 - `Story/`: the user's storyline writing
 
 # Requirements
