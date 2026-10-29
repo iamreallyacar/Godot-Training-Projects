@@ -91,10 +91,10 @@ $$\text{toHit} = (\text{toHitBase} + \text{toHitFix}) \times \frac{100 + \text{T
 #### A. Base Accuracy (`toHitBase`)
 Decompiled from `AttackProcess.cs:215, 275`. Categorized into 3 canonical engine branches:
 
-| Attack Archetype | Governing Attributes & Skills | Canonical Formula | Faction Baseline |
-| :--- | :--- | :--- | :---: |
-| **Unarmed / Martial Arts** | DEX, STR, Martial Art (100) | $$\text{curve}\left(\left\lfloor\frac{\text{DEX}}{3}\right\rfloor + \left\lfloor\frac{\text{STR}}{3}\right\rfloor + \text{MartialSkill},\; 50,\; 25\right) + 50$$ | $+50$ (All) |
-| **Throwing Weapons** | DEX, STR, Throwing (108) | $$\text{curve}\left(\left\lfloor\frac{\text{DEX}}{4}\right\rfloor + \left\lfloor\frac{\text{STR}}{2}\right\rfloor + \text{ThrowingSkill},\; 50,\; 25\right) + \text{Base}$$ | PC: $+75$<br>NPC: $+250$ |
+| Attack Archetype            | Governing Attributes & Skills        | Canonical Formula                                                                                                                                                                                |        Faction Baseline         |
+| :-------------------------- | :----------------------------------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :-----------------------------: |
+| **Unarmed / Martial Arts**  | DEX, STR, Martial Art (100)          | $$\text{curve}\left(\left\lfloor\frac{\text{DEX}}{3}\right\rfloor + \left\lfloor\frac{\text{STR}}{3}\right\rfloor + \text{MartialSkill},\; 50,\; 25\right) + 50$$                                |           $+50$ (All)           |
+| **Throwing Weapons**        | DEX, STR, Throwing (108)             | $$\text{curve}\left(\left\lfloor\frac{\text{DEX}}{4}\right\rfloor + \left\lfloor\frac{\text{STR}}{2}\right\rfloor + \text{ThrowingSkill},\; 50,\; 25\right) + \text{Base}$$                      |    PC: $+75$<br>NPC: $+250$     |
 | **Standard Melee & Ranged** | DEX / WIL, Parent Attr, Weapon Skill | $$\text{curve}\left(\left\lfloor\frac{\text{Attr}_{\text{base}}}{4}\right\rfloor + \left\lfloor\frac{\text{ParentAttr}}{3}\right\rfloor + \text{WeaponSkill},\; 50,\; 25\right) + \text{Bonus}$$ | $+50$ (Normal)<br>$+100$ (Cane) |
 
 - **Parent Attribute Mapping**:

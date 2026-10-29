@@ -2,8 +2,9 @@
 
 ## Agent Task
 
-1. Inspect code part by part to identify code that isn't written as a requirement
-2. Simplify code base
+1. Guide user to complete answering all the questions
+2. Inspect code part by part and remove code that conflicts with requirements
+3. Restructure code base for a more sustainable and maintainable architecture in the long run, and update architecture.md
 
 ## User Tasks
 
@@ -58,9 +59,9 @@
 
 - This section is managed by the user, ignore this section
 
-1. Story Writing
-2. Find out how Skills -> Stats -> Hit in Elin
-3. Find out how Class -> Stats in Elin
+1. Review AGENTS.md
+2. Review all requirement documents
+3. Answer all questions
 
 During the development, due to an agent trying to rush features, it ended up making a lot of assumptions which crashed the project and made newer features all come with bugs. Currently, the requirements have been rewritten in a much more simple and specific manner to avoid another catastrophe. However, the code and tests are still in a mess. This happens to give me a good time to rethink my design, so I did with your help. Currently I am using the atk, def, mys, res type of stats design. I initially chose this because I thought the str, dex, per...etc used in Elin was overcomplicated. However, after a bit of searching i understand why Elin chose that design. In a simplistic design like my one, players can hyper specialize and ignore stats they don't use. That's not exactly what I want, it makes the game too straightforward and boring. I want to consider other design similar to Elin's and the D&D's STR, DEX, CON, INT, WIS, CHA. For reference, Elin uses STR, END, DEX, PER, LER, WIL, MAG, CHA, LUC, SPD. I want you to help me explore my options.
 
