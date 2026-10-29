@@ -6,12 +6,14 @@
 - Each skill trains one attribute (see [[Requirements/Progression#Attribute Exp]])
 - An action trains only the skills it uses
 - PCs and NPCs can both learn and use any skill
+- A skill the character does not have counts as level 0
+- Evasion starts at level 1 unless the character's species or class sets another level
 - Skill exp, Potential and levelling are in [[Requirements/Progression#Skill Exp]]
 
 ## Production Skills
 
 - Production skills are Crafting, Carpentry, Stonework, Blacksmithing, Cooking, Alchemy, Mining, Digging, Farming and Fishing
-- Farming covers planting and harvesting
+- Farming covers tilling, planting and harvesting
 - Carpentry covers chopping wood and woodworking
 - Crafting covers dismantling and crafting
 - Production skills raise the quality of items made at production stations
@@ -22,7 +24,7 @@
 ## Livestock Skills
 
 - Livestock skills are Lactation and Egg Laying (see [[Requirements/Settlement Jobs#Livestock]])
-- Lactation and Egg Laying train Max Stamina when used
+- Lactation and Egg Laying train END when used
 
 ## Combat Skills
 
@@ -37,37 +39,39 @@
 
 ## Combat Skill Exp
 
-- Landing an attack on an enemy or neutral target gives 10 raw skill exp to the weapon skill
+- Landing an attack on an Enemy or Neutral target gives 10 raw skill exp to the weapon skill
 - The attack gives this exp whatever damage it deals, even 0
 - An attack that misses gives 0 skill exp
-- Landing a physical attack while two-handing gives double raw skill exp (20)
+- Landing a physical attack while two-handing gives double raw skill exp (20) to the weapon skill
+- Landing a physical attack while two-handing gives 10 raw skill exp to the Two Handed skill
 - Landing a physical attack while dual wielding gives 10 raw skill exp to each wielded weapon's skill
 - Landing a physical attack while dual wielding gives 10 raw skill exp to the Dual Wield skill
 - Landing a ranged attack with a bow gives 10 raw skill exp to the Bow skill
-- Being hit by an enemy attack while equipped with a shield gives 10 raw skill exp to the Shield skill
+- Being hit by an Enemy attack while the Shield wielding style is active gives 10 raw skill exp to the Shield skill
+- Holding a shield while another wielding style is active gives no Shield skill exp
 
 ## Skill Catalog
 
 | Skill | Category | Trains | Trained By | Needs |
 | :--- | :--- | :--- | :--- | :--- |
-| **Sword** | Combat (Weapon) | (not defined yet) | Land physical attack | Main hand or off hand Sword |
-| **Mace** | Combat (Weapon) | (not defined yet) | Land physical attack | Main hand or off hand Mace |
-| **Spear** | Combat (Weapon) | (not defined yet) | Land physical attack | Main hand or off hand Spear |
-| **Dagger** | Combat (Weapon) | (not defined yet) | Land physical attack | Main hand or off hand Dagger |
+| **Sword** | Combat (Weapon) | (not defined yet) | Land physical attack | Sword in any hand slot |
+| **Mace** | Combat (Weapon) | (not defined yet) | Land physical attack | Mace in any hand slot |
+| **Spear** | Combat (Weapon) | (not defined yet) | Land physical attack | Spear in any hand slot |
+| **Dagger** | Combat (Weapon) | (not defined yet) | Land physical attack | Dagger in any hand slot |
 | **Bow** | Combat (Weapon) | (not defined yet) | Land ranged attack | Ranged slot Bow |
 | **Crossbow** | Combat (Weapon) | (not defined yet) | Land ranged attack | Ranged slot Crossbow |
 | **Gun** | Combat (Weapon) | (not defined yet) | Land ranged attack | Ranged slot Gun |
 | **Two Handed** | Combat (Style) | STR | Land physical attack | Two Handed style active |
-| **Shield** | Combat (Style) | END | Hit by enemy attack while equipped | Shield style active |
+| **Shield** | Combat (Style) | END | Hit by Enemy attack | Shield style active |
 | **Dual Wield** | Combat (Style) | DEX | Land physical attack | Dual Wield style active |
 | **Ranged** | Combat (Style) | PER | (not defined yet) | Ranged style active |
 | **Barehanded** | Combat (Style) | WIL | Land physical attack | Hands empty |
 | **Evasion** | Combat (Hit) | PER | An attack against the character misses | (not defined yet) |
-| **Heavy Armor** | Combat (Armor) | (not defined yet) | Hit by enemy attack while equipped | Heavy armor equipped |
+| **Heavy Armor** | Combat (Armor) | (not defined yet) | Hit by Enemy attack while equipped | Heavy armor equipped |
 | **Light Armor** | Combat (Armor) | (not defined yet) | Evade or take damage while equipped | Light armor equipped |
 | **Mining** | Production | STR | Mine rock or ore deposit (3 turns) | Requires Pickaxe in hand |
 | **Digging** | Production | STR | Dig dirt/ground tile (3 turns) | Requires Shovel in hand |
-| **Farming** | Production | END | Plant crop; harvest plants/herbs | (not defined yet) |
+| **Farming** | Production | END | Till dirt; plant seed; harvest crop | (not defined yet) |
 | **Carpentry** | Production | END | Chop tree down (3 turns); complete carpentry queue item | Axe in hand to chop; Carpentry Station |
 | **Crafting** | Production | DEX | Dismantle; complete crafting queue item | Hammer to dismantle (see [[Requirements/Settlement]]); Crafting Station |
 | **Stonework** | Production | DEX | Complete stonework queue item | Stonework Station |

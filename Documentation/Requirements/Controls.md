@@ -3,12 +3,14 @@
 - The game is playable with the mouse alone
 - WASD moves the character
 - The character can move diagonally
+- Holding two adjacent direction keys moves diagonally (for example W and D moves up-right)
 
 ## Mouse Buttons
 
 - Left click performs the primary interaction
 - Right click performs the secondary interaction or starts an automatic action
 - Middle click opens a context menu listing the other interactions
+- Middle click while carrying furniture rotates it instead (see [[Requirements/Settlement#Carrying Furniture]])
 - Clicking an interaction in the context menu performs it
 - Hovering the cursor over a tile, object or character shows a tooltip
 - The tooltip shows the left click, right click and middle click interactions
@@ -21,6 +23,7 @@
 - Grab as Furniture: the character carries the item to place it (see [[Requirements/Settlement#Carrying Furniture]])
 - Grab as Character: the character holds another character
 - Hold as Tool: the character holds a tool from the tool belt or inventory (see [[Requirements/Tools]])
+- Any item that fits in the inventory can be grabbed as an item or as furniture
 - Put Away: the grabbed item or furniture returns to the inventory
 
 # Pathfinding
@@ -33,7 +36,7 @@
 - Performing another interaction interrupts pathfinding
 - Performing another interaction interrupts Auto Combat
 - Left-clicking outside the map from far away pathfinds to the nearest map edge
-- Left-clicking outside the map from near the edge exits to the world map
+- Left-clicking outside the map exits to the world map when the player is standing 1 tile from the map edge
 - Invalid moves cost no turn
 - Most interactions cost one turn unless stated otherwise
 
@@ -75,3 +78,5 @@
 - Throwing an item grabbed as an item throws it as an item
 - Throwing an item grabbed as furniture throws it as an item
 - Throwing a grabbed character throws the character
+- Throwing takes one turn
+- Placing a grabbed item or furniture takes one turn

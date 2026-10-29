@@ -4,7 +4,7 @@
 - No feature is hard-coded to be missing from an NPC
 - Every NPC has Affinity towards each player
 - Every NPC belongs to a group (see [[Requirements/Teams]])
-- Any NPC can be recruited when its Affinity towards the player is high enough (see [[Requirements/Companions#Pets]])
+- Any NPC can be recruited (see [[Requirements/Humiliation#Challenge Duels]] and [[Requirements/Companions#NPC Master]])
 
 # Death and Replacement
 
@@ -19,7 +19,7 @@ Party member and resident respawn is in [[Requirements/Death#Resident and Party 
 - The new NPC is not the dead NPC
 - A recruited NPC respawns 7 days after death, whatever its kind
 - A resident, livestock and party member counts as recruited
-- A Healer revives a fallen companion immediately (see [[Requirements/Settlement#NPC Roles]])
+- A Healer revives a dead party member or resident immediately (see [[Requirements/Settlement#NPC Roles]])
 
 ## NPC Kinds
 
@@ -51,11 +51,12 @@ Party member and resident respawn is in [[Requirements/Death#Resident and Party 
 - Sight range is a circle of 7 tiles radius
 - A character sees an enemy that is inside its sight range
 
-## Hostile Behavior
+## Enemy Behavior
 
-- A hostile character next to an enemy attacks it
-- A hostile character chases an enemy it sees
-- A hostile character that sees no enemy wanders across the map
+- A character next to an Enemy attacks it
+- A character chases an Enemy it sees
+- A character that loses sight of the Enemy walks to the last tile where it saw it
+- A character that reaches that tile and does not see the Enemy stops chasing
 
 ## Wandering
 
@@ -68,6 +69,7 @@ Party member and resident respawn is in [[Requirements/Death#Resident and Party 
 - Each party member has AI settings
 - AI settings decide whether the party member stays close to the player or wanders far from the player
 - AI settings decide whether the party member fights enemies on its own
+- Each party member has its own combat preference
 
 ## Selfish AI
 

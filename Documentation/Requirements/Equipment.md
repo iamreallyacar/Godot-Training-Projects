@@ -11,13 +11,18 @@
 - Shield is a weapon-category item
 - Each weapon except a Shield has a Dice Count, a Dice Sides and a Bonus
 - A Shield has no dice and contributes Protection, Dodge or both
-- A weapon's roll is `roll(Dice Count, Dice Sides, Bonus)` (see [[Requirements/Hit Rules#Hit Check]])
+- A weapon's roll is `roll(Dice Count, Dice Sides, Bonus)` (see [[Requirements/Arithmetic#roll]])
 - A melee weapon goes in any hand slot
 - A shield goes in any hand slot
 - Any melee weapon can be dual wielded, including two spears
 - A ranged weapon goes only in the ranged slot
 - The ranged slot accepts only ranged weapons
 - Ranged attacks use the ranged slot without swapping weapons
+- Every ranged weapon has a range of 5 tiles
+- Range is a circle around the attacker with a radius of the range in tiles, like sight range (see [[Requirements/NPC AI#Sight]])
+- A ranged attack needs a clear line of sight to the target
+- A melee weapon reaches only adjacent tiles
+- Ranged weapons use no ammunition
 - Wielding style is decided by the types and number of weapons wielded (see [[Requirements/Combat#Wielding Style]])
 
 ## Armor

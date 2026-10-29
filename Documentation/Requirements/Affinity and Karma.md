@@ -22,9 +22,10 @@
 
 ## Tier Effects
 
-- A Nemesis NPC is hostile to the player on sight
-- A Nemesis NPC hunts the player
-- A Hated NPC attacks the player on sight
+- A Nemesis NPC has every Hated tier effect
+- A Nemesis NPC chases the player while both are on the same map
+- A Nemesis NPC chases the player even when it cannot see the player
+- A Hated NPC is an Enemy of the player's group
 - A Disliked NPC refuses dialogue with the player
 - A Disliked NPC applies a severe trade price penalty to the player
 - A Distrustful NPC is reluctant in dialogue with the player
@@ -36,13 +37,13 @@
 - A Devoted master becomes a resident (see [[Requirements/Companions#NPC Master]])
 - Negative tier effects do not apply to the player's slaves
 - Negative tier effects do not apply to the player's pets
-- A hostile tier effect is hostile only to the player whose Affinity caused it
+- A hostile tier effect applies only to the group of the player whose Affinity caused it
 
 ## Changing Affinity
 
 - Gifting an item to an NPC raises its Affinity towards the player
 - The Affinity gained from a gift is based on the item's value
-- Hostile NPCs cannot be gifted
+- Enemy NPCs cannot be gifted
 - A master's Affinity changes are in [[Requirements/Companions#NPC Master]]
 
 # Karma
@@ -58,6 +59,6 @@
 - Picking things up in an NPC settlement lowers Karma
 - Killing a Neutral NPC does not change Karma
 - A player with Karma below 0 is evil
-- Neutral NPCs are hostile to an evil player
-- Every NPC in an NPC settlement is hostile to an evil player
-- NPCs in a player settlement do not become hostile because of Karma
+- Neutral NPCs are Enemies of an evil player's group
+- Every NPC in an NPC settlement is an Enemy of an evil player's group
+- NPCs in a player settlement do not become Enemies because of Karma

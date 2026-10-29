@@ -15,30 +15,34 @@
 - Hand slots are numbered Hand 1, Hand 2 and so on
 - A species group has any number of hand slots
 
-| Species Group | Members | Hands | Ranged | Head | Body | Legs | Feet |
-| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| Humanoid | Human, Elf, Dwarf | 2 | 1 | 1 | 1 | 1 | 1 |
-| Animal | Dog, Cat, Bear | 2 | 1 | 1 | 1 | 0 | 1 |
-| Bird | Chicken, Pigeon | 2 | 1 | 1 | 0 | 0 | 1 |
-| Insect | Ant, Cockroach | 2 | 1 | 0 | 0 | 0 | 0 |
-| Arachnid | Spider, Scorpion | 6 | 1 | 0 | 0 | 0 | 0 |
-| Cephalopod | Octopus | 8 | 1 | 1 | 0 | 0 | 0 |
+| Members | Hands | Head | Body | Legs | Feet |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| Human, Elf, Dwarf | 2 | 1 | 1 | 1 | 1 |
+| Dog, Cat, Bear | 2 | 1 | 1 | 0 | 1 |
+| Chicken, Pigeon | 2 | 1 | 0 | 0 | 1 |
+| Ant, Cockroach | 2 | 0 | 0 | 0 | 0 |
+| Spider, Scorpion | 6 | 0 | 0 | 0 | 0 |
+| Octopus | 8 | 1 | 0 | 0 | 0 |
 
 ## Base Stats
 
-This table is being filled in. The numbers in brackets, such as 100(80+20), are still being defined.
+This table is being filled in.
 
-| Species   | MAX HP     | MAX SP     | MAX STA | MAX HGR | MAX SLP | STR | END | DEX | PER | LER | WIL | CHA     | LUK | SPD |
-| --------- | ---------- | ---------- | ------- | ------- | ------- | --- | --- | --- | --- | --- | --- | ------- | --- | --- |
-| Human     | 100(80+20) | 100(80+20) | 100     | 100     | 100     |     |     |     |     |     |     | (80+20) |     | 100 |
-| Elf       | 80(80+20)  | 120(100)   |         |         |         |     |     |     |     |     |     |         |     | 100 |
-| Dwarf     | 120(100)   | 80(80+20)  |         |         |         |     |     |     |     |     |     |         |     | 100 |
-| Dog       | 40         |            |         |         |         |     |     |     |     |     |     |         |     |     |
-| Cat       | 40         |            |         |         |         |     |     |     |     |     |     |         |     |     |
-| Bear      | 200        |            |         |         |         |     |     |     |     |     |     |         |     |     |
-| Chicken   | 20         |            |         |         |         |     |     |     |     |     |     |         |     |     |
-| Pigeon    | 20         |            |         |         |         |     |     |     |     |     |     |         |     |     |
-| Ant       | 1          | 1          | 100     | 100     | 100     |     |     |     |     |     |     | 1       | 1   | 10  |
-| Cockroach | 500        |            |         |         |         |     |     |     |     |     |     |         |     |     |
-| Spider    | 50         |            |         |         |         |     |     |     |     |     |     |         |     |     |
-| Scorpion  | 150        |            |         |         |         |     |     |     |     |     |     |         |     |     |
+- The STR, END, DEX, PER, LER and WIL values are the species' starting attribute levels
+- There is no default starting attribute level; every species states its own
+- Max HP and Max Stamina are derived and are not in this table (see [[Requirements/Stats#Attributes]])
+
+| Species | MAX SP | MAX HGR | MAX SLP | STR | END | DEX | PER | LER | WIL | CHA | LUK | SPD |
+| --------- | ------ | ------- | ------- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Human |  |  |  | 7 | 8 | 8 | 8 | 12 | 7 |  | 0 | 100 |
+| Elf |  |  |  | 7 | 7 | 7 | 8 | 7 | 10 |  | 0 | 100 |
+| Dwarf |  |  |  | 12 | 11 | 8 | 6 | 6 | 8 |  | 0 | 100 |
+| Dog |  |  |  | 7 | 8 | 7 | 7 | 8 | 7 |  | 0 | 100 |
+| Cat |  |  |  | 6 | 7 | 7 | 7 | 4 | 4 |  | 0 | 100 |
+| Bear |  |  |  | 10 | 10 | 5 | 6 | 6 | 6 |  | 0 | 100 |
+| Chicken |  |  |  | 8 | 6 | 7 | 7 | 4 | 4 |  | 0 | 100 |
+| Pigeon |  |  |  |  |  |  |  |  |  |  |  |  |
+| Ant |  |  |  |  |  |  |  |  |  |  |  |  |
+| Cockroach |  |  |  |  |  |  |  |  |  |  |  |  |
+| Spider |  |  |  |  |  |  |  |  |  |  |  |  |
+| Scorpion |  |  |  |  |  |  |  |  |  |  |  |  |

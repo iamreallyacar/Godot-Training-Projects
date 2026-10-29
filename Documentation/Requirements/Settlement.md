@@ -18,9 +18,11 @@
 # Claiming a Settlement
 
 - Any wild map can be claimed
+- A dungeon cannot be claimed
 - A claim is made with a Land Deed
 - Any player can claim a map with a Land Deed on behalf of all players
 - Claiming a map makes it a player settlement
+- Claiming a map sets its Danger rating to 0 (see [[Requirements/World#Danger]])
 - Claiming a map places a Settlement Management Board at the center of the map
 - NPC settlements cannot be claimed
 - Player settlements cannot be claimed again
@@ -40,6 +42,11 @@
 - A Relocation Deed costs 100,000 Moni
 - The Relocation Deed price does not change
 - A Relocation Deed moves a whole player settlement to another tile on the world map
+- The destination tile must have no map yet, or have a wild map
+- The destination tile cannot be an NPC settlement, a dungeon or another player settlement
+- The destination map is claimed as it is; its existing contents and the players on it stay
+- The destination map stops resetting
+- The old tile becomes an unclaimed wild map and resets like other wild maps (see [[Requirements/Time#Weekly Cycle]])
 
 # Home Settlement
 
@@ -129,7 +136,8 @@
 
 # Storage
 
-- Settlement storage uses chests placed in the settlement
+- Settlement storage is the shared chests placed in the settlement
+- Chests that are not shared are not settlement storage
 - A chest has 100 slots
 - A chest is 10 slots wide and 10 slots tall
 - There is no limit on the number of chests in a settlement
@@ -144,6 +152,7 @@
 
 NPC settlement sizes are in [[Requirements/World#Map Sizes]]. Weekly replacement of dead fixed-role NPCs is in [[Requirements/Time#Weekly Cycle]].
 
+- A role is a class (see [[Requirements/Class]])
 - Every NPC settlement has at least one of each role below
 - A Healer revives dead party members and residents (see [[Requirements/Death#Resident and Party Member Death]])
 - A Healer charges Moni based on the level of the characters revived
@@ -156,3 +165,5 @@ NPC settlement sizes are in [[Requirements/World#Map Sizes]]. Weekly replacement
 - A Tavern Keeper sells drink
 - A Pet Merchant sells pets
 - A Therapist treats Humiliation for Moni (see [[Requirements/Humiliation#Therapy]])
+- An Official sells Land Deeds (see [[Requirements/Settlement#Land Deeds]])
+- An Official sells Relocation Deeds (see [[Requirements/Settlement#Relocation Deeds]])

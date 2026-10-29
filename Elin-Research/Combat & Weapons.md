@@ -91,18 +91,19 @@ $$\text{toHit} = (\text{toHitBase} + \text{toHitFix}) \times \frac{100 + \text{T
 #### A. Base Accuracy (`toHitBase`)
 Decompiled from `AttackProcess.cs:215, 275`. Categorized into 3 canonical engine branches:
 
-| Attack Archetype            | Governing Attributes & Skills        | Canonical Formula                                                                                                                                                                                |        Faction Baseline         |
-| :-------------------------- | :----------------------------------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :-----------------------------: |
-| **Unarmed / Martial Arts**  | DEX, STR, Martial Art (100)          | $$\text{curve}\left(\left\lfloor\frac{\text{DEX}}{3}\right\rfloor + \left\lfloor\frac{\text{STR}}{3}\right\rfloor + \text{MartialSkill},\; 50,\; 25\right) + 50$$                                |           $+50$ (All)           |
-| **Throwing Weapons**        | DEX, STR, Throwing (108)             | $$\text{curve}\left(\left\lfloor\frac{\text{DEX}}{4}\right\rfloor + \left\lfloor\frac{\text{STR}}{2}\right\rfloor + \text{ThrowingSkill},\; 50,\; 25\right) + \text{Base}$$                      |    PC: $+75$<br>NPC: $+250$     |
-| **Standard Melee & Ranged** | DEX / WIL, Parent Attr, Weapon Skill | $$\text{curve}\left(\left\lfloor\frac{\text{Attr}_{\text{base}}}{4}\right\rfloor + \left\lfloor\frac{\text{ParentAttr}}{3}\right\rfloor + \text{WeaponSkill},\; 50,\; 25\right) + \text{Bonus}$$ | $+50$ (Normal)<br>$+100$ (Cane) |
+| Attack Archetype                                                | Governing Attributes & Skills                                                      | Canonical Formula                                                                                                                                                           |     Faction Baseline     |
+| :-------------------------------------------------------------- | :--------------------------------------------------------------------------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :----------------------: |
+| **Unarmed / Martial Arts**                                      | DEX, STR, Martial Art (`100`)                                                      | $$\text{curve}\left(\left\lfloor\frac{\text{DEX}}{3}\right\rfloor + \left\lfloor\frac{\text{STR}}{3}\right\rfloor + \text{MartialSkill},\; 50,\; 25\right) + 50$$           |       $+50$ (All)        |
+| **Throwing Weapons**                                            | DEX, STR, Throwing (`108`)                                                         | $$\text{curve}\left(\left\lfloor\frac{\text{DEX}}{4}\right\rfloor + \left\lfloor\frac{\text{STR}}{2}\right\rfloor + \text{ThrowingSkill},\; 50,\; 25\right) + \text{Base}$$ | PC: $+75$<br>NPC: $+250$ |
+| **Standard Melee & Ranged**<br>(Swords, Axes, Bows, Guns, etc.) | DEX ($\text{Attr}_{\text{base}}$), Weapon Parent Attr, Weapon Skill                | $$\text{curve}\left(\left\lfloor\frac{\text{DEX}}{4}\right\rfloor + \left\lfloor\frac{\text{ParentAttr}}{3}\right\rfloor + \text{WeaponSkill},\; 50,\; 25\right) + 50$$     |       $+50$ (All)        |
+| **Cane / Magic Wand**<br>(Ranged slot `TraitToolRangeCane`)     | WIL ($\text{Attr}_{\text{base}}$), MAG ($\text{ParentAttr}$), Magic Device (`305`) | $$\text{curve}\left(\left\lfloor\frac{\text{WIL}}{4}\right\rfloor + \left\lfloor\frac{\text{MAG}}{3}\right\rfloor + \text{MagicDeviceSkill},\; 50,\; 25\right) + 100$$      |       $+100$ (All)       |
 
 - **Parent Attribute Mapping**:
-  - Swords (`101`), Axes (`102`), Scythes (`110`) use **STR**.
-  - Maces (`111`), Polearms (`106`), Staves (`103`) use **END**.
+  - Swords (`101`), Axes (`102`), Scythes (`110`) use **STR** ($\lfloor\frac{\text{DEX}}{4}\rfloor + \lfloor\frac{\text{STR}}{3}\rfloor$).
+  - Maces (`111`), Polearms (`106`), Staves (`103`) use **END** ($\lfloor\frac{\text{DEX}}{4}\rfloor + \lfloor\frac{\text{END}}{3}\rfloor$).
   - Short Swords (`107`) and Bows (`104`) use **DEX** ($\lfloor\frac{\text{DEX}}{4}\rfloor + \lfloor\frac{\text{DEX}}{3}\rfloor = \lfloor\frac{7\text{DEX}}{12}\rfloor$).
   - Guns (`105`) and Crossbows (`109`) use **PER** ($\lfloor\frac{\text{DEX}}{4}\rfloor + \lfloor\frac{\text{PER}}{3}\rfloor$).
-  - Canes / Magic Wands (`305`) substitute $\text{Attr}_{\text{base}} = \mathbf{WIL}$ and receive $+100$ baseline bonus.
+  - Canes / Magic Wands (`305`): Equipped in ranged slot; `IsCane` sets $\text{Attr}_{\text{base}} = \mathbf{WIL}$, parent attribute is $\mathbf{MAG}$ (`aliasParent` of Magic Device), and gains $+50$ additional bonus ($50 + 50 = 100$).
 - **Old Fox Lineage Feat (`1208`)**: Long Sword `toHitBase` receives $+15\%$ ($\lfloor\text{toHitBase} \times 1.15\rfloor$).
 - **Unarmed Shield Penalty**: Holding a shield while barehanded cuts `toHitBase` by $25\%$ ($\lfloor\text{toHitBase} \times 0.75\rfloor$).
 
@@ -130,7 +131,7 @@ Decompiled from `AttackProcess.cs:396`:
 $$\text{evasion} = \text{curve}\left(\left\lfloor\frac{\text{Target.PER}}{3}\right\rfloor + \text{Target.EvasionSkill}(150),\; 50,\; 10\right) + \text{Target.DV} + 25$$
 
 - **Perception Anchor**: Perception provides baseline unarmored evasion before skill ranks.
-- **Equipment DV**: Defense Value from armor and shields adds directly to the final evasion rating without soft-cap dampening.
+- **Equipment DV**: DeDV fense Value from armor and shields adds directly to the final evasion rating without soft-cap dampening.
 - **Situational Modifiers**:
   - Blindness (`isBlind`): Evasion cut in half ($\div 2$).
   - Dim / Stunned (`ConDim`): Evasion cut in half ($\div 2$).
@@ -150,23 +151,40 @@ $$\text{BaseRoll} = \text{Dice.Roll}(\text{dNum},\; \text{dDim},\; \text{dBonus}
   $$\text{TotalBaseRoll} = \text{WeaponRoll} + \text{Dice.Roll}(\text{dNum}_{\text{ammo}},\; \text{dDim}_{\text{ammo}},\; \text{dBonus}_{\text{ammo}},\; \text{Attacker})$$
 - *Attacker's Luck (LUC) skews dice rolls toward maximum via [Dice Advantage](./Luck.md).*
 
-### Step 2: Damage Multiplier (`dMulti`)
-$$\text{dMulti}_{\text{base}} = 0.6 + \frac{\text{ParentAttribute} + \lfloor\frac{\text{WeaponSkill}}{2}\rfloor + \text{Tactics/Marksman}}{50} + 0.05 \times \text{MasteryFeat}$$
+### Step 2: Attacker & Weapon Damage Multiplier (`dMulti`)
+In Elin (`AttackProcess.cs`), **`dMulti`** is the single floating-point multiplier representing how effectively the attacker wields their weapon. It is initialized from primary stats and skills, and then modified sequentially across combat steps:
 
-- **Tactics (132)** applies to melee; **Marksman (133)** applies to ranged.
-- **Melee / Ranged Mastery Feats (`1400` / `1404`)**: Add $+0.05$ per feat level.
-- **Two-Handed Posture Bonus**:
-  $$\text{dMulti} = \text{dMulti} \times 1.5 + 0.1 \times \sqrt{\max(0, \text{TwoHandSkill}(130))}$$
-- **Ranged Distance Falloff (`distMod`)**:
-  $$\text{distMod} = \max\left(115 - 10 \times |\text{Distance} - \text{BestDist}| \times \frac{100}{100 + \text{Sharpshooter}(605) \times 10},\; 80\right)$$
-  $$\text{dMulti}_{\text{final}} = \text{dMulti} \times \frac{\text{distMod}}{100}$$
+1. **Initial Value (Attributes, Weapon Skill, & Feats)**:
+   $$\text{dMulti} = 0.6 + \frac{\text{ParentAttribute} + \lfloor\frac{\text{WeaponSkill}}{2}\rfloor + \text{Tactics or Marksman}}{50} + 0.05 \times \text{MasteryFeat}$$
+   - **Tactics (132)** applies to melee; **Marksman (133)** applies to ranged.
+   - **Melee / Ranged Mastery Feats (`1400` / `1404`)**: Add $+0.05$ per feat level.
 
-### Step 3: Raw Damage & Critical Amplification
-$$\text{Raw Damage} = \lfloor\text{dMulti}_{\text{final}} \times \text{BaseRoll} \times \text{dmgMulti}\rfloor$$
+2. **Two-Handed Posture Modification**:
+   If wielding a weapon Two-Handed (`AttackStyle.TwoHand`), `dMulti` is scaled up:
+   $$\text{dMulti} = \text{dMulti} \times 1.5 + 0.1 \times \sqrt{\max(0, \text{TwoHandSkill}(130))}$$
 
-- **On Critical Hit**:
-  - `BaseRoll` is automatically maximized via `Dice.RollMax(dNum, dDim, dBonus)`.
-  - If using unarmed or martial weapons (`IsMartial || IsMartialWeapon`), $\text{dMulti}$ receives an additional $\times 1.25$ multiplier.
+3. **Ranged Distance Falloff (`distMod`)**:
+   For ranged weapons, `dMulti` scales with target distance (`distMod` is 100 for melee):
+   $$\text{distMod} = \max\left(115 - 10 \times |\text{Distance} - \text{BestDist}| \times \frac{100}{100 + \text{Sharpshooter}(605) \times 10},\; 80\right)$$
+   $$\text{dMulti} = \text{dMulti} \times \frac{\text{distMod}}{100}$$
+
+4. **Martial Critical Amplification**:
+   Inside `GetRawDamage()`, if a critical hit lands and the attack is unarmed or uses a martial weapon (`IsMartial || IsMartialWeapon`):
+   $$\text{dMulti} = \text{dMulti} \times 1.25$$
+
+---
+
+### Step 3: Raw Damage Resolution (`GetRawDamage`)
+Raw physical damage combines the base weapon dice roll, the attacker's weapon multiplier (`dMulti`), and the action/skill multiplier (`dmgMulti`):
+
+$$\text{Raw Damage} = \lfloor\text{dMulti} \times \text{BaseRoll} \times \text{dmgMulti}\rfloor$$
+
+- **`BaseRoll`**: Rolled from weapon (+ ammo) dice. On a critical hit (`crit | maxRoll`), dice are maximized via `Dice.RollMax(dNum, dDim, dBonus)`.
+- **`dMulti`**: The attacker's weapon multiplier after applying all stat, posture, distance, and martial crit modifications above.
+- **`dmgMulti`**: The **action / skill damage multiplier** passed into `AttackProcess.Perform(..., dmgMulti = 1f)` by the specific maneuver being executed (distinct from `dMulti`):
+  - **Standard Attack**: `1.0`
+  - **Multi-Strike Maneuvers (e.g. BladeStorm)**: Scaled down (e.g. `BaseDmgMTP = 0.2`, so each strike deals 20% normal damage).
+  - **Ranged Spread / Area Off-Targets**: Scaled down based on distance from the focal tile (clamped down to 0.2).
 
 ---
 
@@ -235,7 +253,7 @@ $$\text{Final Damage} = \text{Protected Damage} + \text{Penetration Damage}$$
 | **Crossbow** | `109` | **PER** | Yes | High single-shot armor penetration, optimal distance $4\text{–}5$ tiles. |
 | **Scythe** | `110` | **STR** | No | Sweeping cleave, innate execution neck hunt procs. |
 | **Mace / Blunt** | `111` | **END** | No | Crushing blunt damage, innate Mining boost (+3). |
-| **Cane / Magic Wand** | `305` | **WIL** | Hybrid | Uses Willpower for accuracy, $+100$ innate toHitBase bonus. |
+| **Cane / Magic Wand** | `305` | **MAG** | Hybrid | Base accuracy uses WIL ($\lfloor\text{WIL}/4\rfloor + \lfloor\text{MAG}/3\rfloor$), $+100$ innate toHitBase bonus. |
 | **Shield** | `123` | **END** | Defensive | Direct block chance, bash procs, $+10\%$ physical/void mitigation at skill $\ge 5$. |
 
 ---

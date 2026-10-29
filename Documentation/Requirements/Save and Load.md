@@ -3,7 +3,8 @@
 - Only the host can save and load (see [[Requirements/Multiplayer#Host Controls]])
 - Each save file records when it was saved
 - Save files are named in sequence: save_1, save_2 and so on
-- Each new game gets the next free number
+- Each new game gets the highest existing save number plus one
+- Deleted save numbers are not reused
 - The Pause Menu Save Game Button is the only save command (see [[Requirements/User Interface#Pause Menu]])
 - There is no quicksave
 - Saving overwrites the current game's save file

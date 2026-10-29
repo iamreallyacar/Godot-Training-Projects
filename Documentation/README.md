@@ -30,6 +30,7 @@
 ## Combat and Magic
 
 - [[Requirements/Combat]]: wielding style
+- [[Requirements/Arithmetic]]: integer division, curve, rnd and roll
 - [[Requirements/Hit Rules]]: hit check
 - [[Requirements/Auto Combat]]: single attacks and Auto Combat preferences
 - [[Requirements/Cultivation]]: tiers, map SP, breakthrough, manuals

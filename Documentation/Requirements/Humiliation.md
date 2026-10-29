@@ -9,12 +9,15 @@
 
 ## Humiliation Debuff
 
-- Humiliation lowers all stats by a percentage
+- Humiliation lowers STR, END, DEX, PER, LER and WIL by a percentage
 - The percentage is half of the Humiliation value
 - Humiliation 0 gives no penalty
-- Humiliation 20 lowers all stats by 10%
-- Humiliation 100 lowers all stats by 50%
+- Humiliation 20 lowers STR, END, DEX, PER, LER and WIL by 10%
+- Humiliation 100 lowers STR, END, DEX, PER, LER and WIL by 50%
 - The debuff lasts until the Humiliation is lowered or cured
+- The debuff lowers the attribute levels only temporarily
+- A lowered attribute level is `level × (200 - Humiliation) / 200`, using integer division (for example Humiliation 40 gives `level × 80 / 100`)
+- Every formula uses the lowered attribute level, including the formulas that derive Max HP, Max SP and Max Stamina
 
 ## Personality
 
@@ -23,6 +26,7 @@
 
 ## Therapy
 
+- A Therapist treats only player characters
 - Left-clicking a Therapist NPC opens a dialogue
 - The dialogue has a Humiliation Treatment option
 - The Humiliation Treatment option is disabled when Humiliation is 0
@@ -47,7 +51,8 @@
 - When a challenge duel ends, both fighters return to where they were
 - When a challenge duel ends, the NPC is Friendly to the player's group again
 - A challenge duel does not change Affinity
-- An NPC must be defeated in a challenge duel by the player before it can be recruited
+- High enough Affinity enables the challenge option, which is the way to recruit an NPC as a pet
+- An NPC must be defeated in a challenge duel by the player before it can be recruited as a pet
 - An NPC can also be gained through the master route (see [[Requirements/Companions#NPC Master]])
 - A recruited NPC becomes the player's pet (see [[Requirements/Companions#Pets]])
 - A recruited NPC becomes a resident

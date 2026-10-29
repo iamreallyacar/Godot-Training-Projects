@@ -20,17 +20,26 @@
 
 ## Death Penalties
 
-- Deaths in the first 90 days have no penalties
+- Day 90 is counted in days since the character was created, on the world calendar
+- Deaths in the first 90 days of a character have no penalties
 - A player's first death after day 90 adds 1 Humiliation (see [[Requirements/Humiliation]])
 - The Humiliation added by a death grows slightly with every further death
-- Each death after day 90 lowers one random attribute by up to 5 levels
-- The attribute is picked from the attributes that increase from food
+- Each death after day 90 lowers one random attribute by a random whole number of levels from 1 to 5
+- Every number from 1 to 5 is equally likely
+- The attribute is picked at random from STR, END, DEX, PER, LER and WIL
+- The lowered attribute level can fall below its starting level
+- The lowered attribute level never falls below 0
 - The lowered attribute level is permanent
 
 ## Resident and Party Member Death
 
 - A dead party member respawns 7 days after its death
 - A dead resident respawns 7 days after its death
+- A dead party member or resident respawns in the settlement it resides in
+- A dead master that is not a resident keeps its party slot while dead
+- A dead master that is not a resident respawns into the player's party 7 days after its death
+- It appears in the party wherever the player is, on whatever map the player is on
+- A dead master that is a resident follows the resident rules above
 - The 7 days do not depend on the weekly reset
 - A Healer revives a dead party member or resident at once (see [[Requirements/Settlement#NPC Roles]])
 - NPCs suffer no penalty for dying

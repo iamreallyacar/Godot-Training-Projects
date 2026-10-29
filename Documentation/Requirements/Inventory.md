@@ -10,19 +10,25 @@
 
 - Left-clicking an inventory item picks it up with the cursor
 - Right-clicking an inventory item fast-equips it
+- Fast-equip uses the first empty slot that fits the item
+- If no fitting slot is empty, fast-equip swaps with the lowest-numbered fitting slot
 - Middle-clicking an inventory item opens a context menu with actions not handled by left or right click
 - Selecting Grab from the context menu makes the player character hold the item
+- The context menu has a Drop action that drops the item on the player's tile
+- Left-clicking an inventory item and then left-clicking the field outside the inventory drops the item on the tile the player is standing on
 
 ## Tool Belt
 
+- Only players have a tool belt
 - The tool belt has 10 slots
+- Keys 1 to 9 select tool belt slots 1 to 9, and key 0 selects slot 10
 - Tools can be held from the tool belt or from the inventory
 - Holding a tool does not use a hand slot
 
 ## Gifts
 
 - Giving a gift is in [[Requirements/Controls#Gifts]]
-- Hostile NPCs cannot be gifted (see [[Requirements/Affinity and Karma#Changing Affinity]])
+- Enemy NPCs cannot be gifted (see [[Requirements/Affinity and Karma#Changing Affinity]])
 - Gifting to an NPC is capped at once per in-game day per NPC
 - Each 100 Moni of item value from a gift or master confiscation gives 1 Affinity
 

@@ -4,8 +4,10 @@
 - A stat can have a current value and a max value
 - HP, SP, Stamina, Hunger and Sleep have a current value and a max value
 - Reaching 0 HP defeats the character
+- When a max value drops below its current value, the current value is set to the new max
+- A current value that is within the new max is unchanged
 - Which stats levelling by skills, food and cultivation can raise is in [[Requirements/Progression#Terminology]]
-- The Humiliation debuff lowers stats (see [[Requirements/Humiliation#Humiliation Debuff]])
+- The Humiliation debuff lowers the attributes (see [[Requirements/Humiliation#Humiliation Debuff]])
 
 ## Attributes
 
@@ -13,10 +15,14 @@
 - Attributes are levelled by skills and food (see [[Requirements/Progression#Attribute Exp]])
 - Each attribute scales one or more stats in the Stat Catalog or is used directly in a formula
 - Which skills train each attribute is in [[Requirements/Skills#Skill Catalog]]
+- Max HP is `3 × END + STR + WIL / 2`
+- Max Stamina is `curve(END + sum of all skill levels, 30, 10, 60) + 15` (see [[Requirements/Arithmetic#curve]])
+- The sum of all skill levels counts every skill the character has; a skill the character does not have counts as 0
+- Max HP is derived from the attributes only; the species does not set it (see [[Requirements/Species#Base Stats]])
 
 | Attribute | Name       | Scales                                           |
 | :-------- | :--------- | :----------------------------------------------- |
-| **STR**   | Strength   | Max Carry Weight                                 |
+| **STR**   | Strength   | Max Carry Weight, Max HP                         |
 | **END**   | Endurance  | Max Stamina, Max HP                              |
 | **DEX**   | Dexterity  | ToHit (see [[Requirements/Hit Rules#Hit Check]]) |
 | **PER**   | Perception | ToEva (see [[Requirements/Hit Rules#Hit Check]]) |
@@ -29,9 +35,9 @@
 
 | Stat | Key | Purpose | Scaled By | Restored / Raised By |
 | :--- | :--- | :--- | :--- | :--- |
-| **Health** | HP / Max HP | Life pool; reaching 0 defeats the character | END, WIL | Restored by rest, food, items |
+| **Health** | HP / Max HP | Life pool; reaching 0 defeats the character | END, STR, WIL | Restored by rest, food, items |
 | **Spirit** | SP / Max SP | Consumed by cultivation breakthroughs (see [[Requirements/Cultivation]]) | LER, WIL | Restored by sleep, meditation |
-| **Stamina** | Stamina / Max Stamina | Spent when performing actions | END | Restored by sleeping |
+| **Stamina** | Stamina / Max Stamina | Spent when performing actions | END, all skills | Restored by sleeping |
 | **Hunger** | Hunger / Max Hunger | Drains over time | | Restored by eating food |
 | **Sleep** | Sleep / Max Sleep | Drains over time | | Restored by sleeping |
 

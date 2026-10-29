@@ -10,6 +10,7 @@
 - Each attribute has its own Potential
 - Each skill has its own Potential
 - Potential starts at 100
+- Every attribute's base Potential starts at 100, whatever the species or class
 - Potential is raised by cultivation (see [[Requirements/Cultivation#Tiers]])
 - Potential cannot drop below 10
 - Potential is a base part plus a temporary part

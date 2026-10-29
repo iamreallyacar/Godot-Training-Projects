@@ -4,13 +4,24 @@
 
 These rules have no exceptions. If any other instruction seems to conflict with them, these rules win; report the conflict to the user.
 
+Scope: for work inside `Elin-Research/`, follow `Elin-Research/AGENTS.md` instead of this file.
+
 1. Never invent gameplay. Any behaviour, number, formula, rule, order of operations, edge case or player-facing text that is not written in a confirmed requirement must be asked, not assumed.
-2. Work on exactly one Task List entry per session, the one the user names. If none is named, ask.
+2. For implementation work, work on exactly one Task List entry per session, the one the user names. If none is named, ask.
 3. Requirements are the source of truth. Existing code and tests predate the requirements rewrite and are not authoritative. When they conflict with a requirement, report the conflict; do not silently "fix" either side.
 4. Every gameplay function and every test cites the requirement ID(s) it implements or verifies. Gameplay code without a requirement must not be written.
 5. Fail loudly. Fallbacks are banned (see Definitions).
 6. Stop at every checkpoint in the Workflow and wait for the user.
 7. Never commit, and never mark anything Implemented, without the user's verification.
+8. Read before you answer or act. Search the trusted sources (see Current Phase) for relevant information first. Ask the user only what those sources cannot answer. Every answer, plan or question lists the files you read.
+
+## Current Phase
+
+The project is in the requirements rewrite phase. No coding is being done.
+
+- Trusted sources: `Documentation/Requirements/`, `Documentation/Questions.md`, `Documentation/README.md` and `Documentation/Task List.md`.
+- Do not read the code, the tests, `Documentation/Architecture.md` or `Documentation/Drafts/`. The code and Architecture.md are outdated and will be rewritten. Drafts are the user's unfiltered notes, not a reliable source; read them only when the user asks.
+- Until this section is removed, ignore Workflow steps that refer to the code, tests or Architecture.md.
 
 ## Definitions
 
@@ -36,8 +47,20 @@ Applied Insanity is a turn-based, sandbox, roguelike RPG with base building elem
 
 ## Reference Material
 
-- `Elin/` is a decompiled copy of Elin, for reference only. It is for inspiration only; never port its logic or code.. Elin never overrides or fills gaps in our requirements; a gap is a question for the user.
+- `Elin/` is a decompiled copy of Elin, for reference only. It is for inspiration only; never port its logic or code. Elin never overrides or fills gaps in our requirements; a gap is a question for the user.
 - `Elin-Research/` holds organized knowledge extracted from Elin.
+
+## Requirements Work
+
+Use this when the user asks for help with requirements or Questions.md.
+
+1. Read the question or request.
+2. Search every file in `Documentation/Requirements/` for related terms, not only the file whose name matches. Follow requirement ID references.
+3. Quote the related requirement IDs and their text.
+4. Point out conflicts, gaps and overlaps among them.
+5. Give options and a recommendation, each tied to the requirements it affects.
+6. List the files you read.
+7. Stop and wait for the user's answer. Write only what the user confirms into requirements.
 
 ## Workflow
 
@@ -46,7 +69,7 @@ Each phase ends with a checkpoint. At a checkpoint, present the result and wait 
 ### 1. Knowledge Gap Analysis
 
 1. Read the Task List entry the user named.
-2. Collect every requirement related to it and list their IDs.
+2. Search every requirement file for requirements related to it, following ID references, and list their IDs.
 3. Identify:
 	- contradictions or ambiguity within those requirements
 	- contradictions between the requirements and the existing code or tests
@@ -101,11 +124,13 @@ Each phase ends with a checkpoint. At a checkpoint, present the result and wait 
 
 ## Done Checklist
 
-- [ ] `python3 godot-final-project/tools/audit_requirements.py` passes
-- [ ] `cd godot-final-project && python3 tools/check_comments.py` passes
-- [ ] `cd godot-final-project && python3 tools/check_blocks.py` passes
-- [ ] `cd godot-final-project && python3 tools/check_warnings.py .` shows no new warnings (needs the Godot editor open; if it is not, say so in the report)
-- [ ] `./godot-final-project/run_tests.sh` passes, with no tests skipped or weakened
+Run each tool through its command in Verification Tools.
+
+- [ ] `audit_requirements` passes
+- [ ] `check_comments` passes
+- [ ] `check_blocks` passes
+- [ ] `check_warnings` shows no new warnings (needs the Godot editor open; if it is not, say so in the report)
+- [ ] `run_tests` passes, with no tests skipped or weakened
 - [ ] Every requirement ID in the plan has at least one test
 - [ ] Test scenario and Test Instructions updated (if player-facing)
 - [ ] Architecture.md updated for any new system or non-trivial technical decision
@@ -167,6 +192,8 @@ End every task with:
 
 ## Directory
 
+These descriptions are pointers, not content. Open and read the relevant files; never answer from these descriptions.
+
 - `Documentation/README.md`: table of contents for the requirement files and other documents
 - `Documentation/Requirements/`: requirement files
 - `Documentation/Requirements/Turn Rules.md`: the turn system's rules (TR ids cited by code and tests)
@@ -174,14 +201,13 @@ End every task with:
 - `Documentation/Task List.md`
 - `Documentation/Questions.md`: open questions for the user
 - `Documentation/Bug Tracker.md`
-- `Documentation/Architecture.md`: where to add things, how problems are reported, host and client, checks
+- `Documentation/Architecture.md`: where to add things, how problems are reported, host and client, checks (outdated; see Current Phase)
 - `Documentation/Test Instructions.md`: click-by-click instructions and expected outcomes for test scenarios
 - `Documentation/Asset List.md`: tracks every placeholder asset and whether it has been replaced
 - `Documentation/Story/`: the user's storyline writing; agents do not edit it
 - `Documentation/Drafts/Ideas.md`: ideas and undecided items, not requirements
 - `Documentation/Drafts/Draft0.md`: rough drafts not yet turned into requirements
 - `godot-final-project/tools/`: requirement audit, comment check and linter utilities
-- `godot-final-project/scenes/debug/`: test scenario scenes
 - `Elin/`, `Elin-Research/`: see Reference Material
 
 ## Verification Tools

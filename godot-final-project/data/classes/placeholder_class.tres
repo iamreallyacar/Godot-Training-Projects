@@ -1,9 +1,0 @@
-[gd_resource type="Resource" script_class="ClassResource" format=3 uid="uid://d267ewkjatr8j"]
-
-[ext_resource type="Script" uid="uid://dd0o7hc3dgyyh" path="res://resources/class_resource.gd" id="1_kb8ni"]
-
-[resource]
-script = ExtResource("1_kb8ni")
-id = "placeholder"
-display_name = "Placeholder"
-metadata/_custom_type_script = "uid://dd0o7hc3dgyyh"

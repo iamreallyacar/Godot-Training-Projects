@@ -52,7 +52,7 @@
 # Save List
 
 - Save List shows a list of all Save Entries with the most recently saved at the top
-- Save Entries show Save Name, Character Name, Time Played, and Last Saved Date and Time
+- Save Entries show the save file name, Character Name, Time Played, and Last Saved Date and Time
 - Clicking a Save Entry selects it and shows its details on the side
 - Double clicking a Save Entry loads it directly
 - Save List has a Delete Button
@@ -167,7 +167,7 @@
 
 - Displays information about characters hovered over by cursor
 - Disappears completely when cursor doesn't hover over characters
-- Prioritize showing information in the order of: Hostile, Neutral, Friendly, Player
+- Prioritize showing information in the order of: Enemy, Neutral, Friendly, Player
 - Info Hub shows information in 5 rows
 - Info Hub Row 1 shows name (coloured in team colour), age, gender
 - Info Hub Row 2 shows HP, SP, STA, HGR, SLP
@@ -191,6 +191,3 @@ On the world map, hovering over entities is disabled, and the Info Hub displays 
 - World Map Screen displays icons on tiles with settlements
 - World Map Screen displays icons on tiles with dungeons
 - World Map Screen displays icons on tiles with special locations
-- Players can place a marker on a world map tile
-- A marker has a custom name
-- A marker has a custom icon

@@ -5,27 +5,19 @@
 
 ## Arithmetic
 
-- All division in these rules is integer division: the remainder is dropped
-- `curve` drops the remainder in every pass
+- `curve`, `rnd`, `roll` and integer division are in [[Requirements/Arithmetic]]
 
 ## Hit Check
 
 - ToHit is ToHitBase plus ToHitFix
 - ToHitBase is `curve(floor(DEX / 4) + floor(Parent Attribute / 3) + Weapon Skill, 50, 25) + 50`
 - Parent Attribute is the attribute that the weapon's skill trains (see [[Requirements/Skills#Skill Catalog]])
-- `curve(a, start, step)` returns `a` if `a <= start`
-- Otherwise `curve` makes up to 10 passes, numbered 0 to 9, starting with `num = a`
-- In pass `i`, `threshold` is `start + i * step`; if `num <= threshold` the passes stop
-- Otherwise `num` becomes `threshold + (num - threshold) * 75 / 100`
-- `curve` returns `num` after the passes stop, clamped to the integer range
 - ToHitFix is the weapon's hit bonus
 - ToEva is `curve(floor(Target PER / 3) + Target Evasion Skill, 50, 10) + Target Dodge + 25`
 - Dodge is the Dodge value of the Target's worn armor (see [[Requirements/Equipment#Armor]])
 - EvaMultiplier is 150 for ranged attacks and 125 for melee attacks
 - A negative Parent Attribute, DEX, PER, Weapon Skill, Evasion Skill or Dodge fails loudly
 - A negative ToHit or ToEva fails loudly
-- `rnd(n)` is a random whole number from 0 to n - 1
-- `roll(count, sides, bonus)` is the sum of `count` dice, each a random whole number from 1 to `sides`, plus `bonus`
 - An attack hits if `rnd(ToHit)` is greater than `rnd(ToEva × EvaMultiplier / 100)`; ToEva is multiplied by EvaMultiplier before the division
 - A tie misses
 - Otherwise the attack misses

@@ -18,6 +18,8 @@ Trait points let players customise their character and give NPCs less role overl
 
 - A trait fruit is an item
 - Eating a trait fruit costs trait points
+- A character without enough trait points cannot eat a trait fruit
+- A refused trait fruit is not used up
 - Each trait fruit has its own trait point cost
 - A trait fruit carries one or more traits
 - Eating a trait fruit gives the character the traits written on it

@@ -1,8 +1,0 @@
-[gd_scene format=3 uid="uid://b1n2d3s4t5r6u"]
-
-[ext_resource type="PackedScene" path="res://scenes/debug/base_test_map.tscn" id="1_base"]
-[ext_resource type="Script" path="res://scripts/debug/test_edge_structures_and_doors.gd" id="2_script"]
-
-[node name="TestEdgeStructuresAndDoors" instance=ExtResource("1_base")]
-script = ExtResource("2_script")
-test_title = "Edge Structures & Doors"

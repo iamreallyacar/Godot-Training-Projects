@@ -139,13 +139,11 @@ $$\text{Backfire Damage} = \left\lfloor\frac{-\text{CurrentMP} \times 400}{100 +
 Wands and staves (`IsCane` or `TraitToolRange`) provide deterministic magical effects without consuming player MP or spell stock, utilizing item charges instead.
 
 ### Wand Accuracy:
-Canes and magic wands evaluate base accuracy using Willpower (**WIL**) rather than Dexterity (`AttackProcess.cs:275`):
+Canes and magic wands evaluate base accuracy using Willpower (**WIL**) rather than Dexterity, combined with Magic (**MAG**) as the parent attribute of Magic Device (`AttackProcess.cs:275`):
 
-$$\text{toHitBase} = \text{curve}\left(\left\lfloor\frac{\text{WIL}}{4}\right\rfloor + \left\lfloor\frac{\text{WIL}}{3}\right\rfloor + \text{MagicDeviceSkill}(305),\; 50,\; 25\right) + 100$$
+$$\text{toHitBase} = \text{curve}\left(\left\lfloor\frac{\text{WIL}}{4}\right\rfloor + \left\lfloor\frac{\text{MAG}}{3}\right\rfloor + \text{MagicDeviceSkill}(305),\; 50,\; 25\right) + 100$$
 
-$$= \text{curve}\left(\left\lfloor\frac{7\text{WIL}}{12}\right\rfloor + \text{MagicDeviceSkill}(305),\; 50,\; 25\right) + 100$$
-
-Notice that wands receive an innate flat $+100$ accuracy bonus (vs $+50$ for standard weapons), making them exceptionally reliable tools even for non-mage archetypes.
+Notice that wands receive an innate flat $+100$ accuracy bonus (vs $+50$ for standard weapons: $+50$ base plus $+50$ from `if (IsCane) toHitBase += 50L;`), making them exceptionally reliable tools even for non-mage archetypes.
 
 ### Wand Zap Power:
 Spell potency from wands scales with:

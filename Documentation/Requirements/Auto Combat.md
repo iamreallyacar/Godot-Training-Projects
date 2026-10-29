@@ -20,8 +20,17 @@ Relations (Enemy, Neutral, Friendly) are in [[Requirements/Teams]].
 
 ## Auto Combat Preferences
 
+- Every character has its own Auto Combat Preferences
+- A new character, including every companion, starts with Adaptive, Closest and Chase
+- A player sets their own preferences in the Auto Attack Settings section of the Game Settings Tab (see [[Requirements/User Interface#Settings]])
+- A party member's preferences are set in its AI settings (see [[Requirements/NPC AI#Party Member Behavior]])
+- With the Ranged attack preference and no ranged weapon equipped, Auto Combat does not start and a message is shown
+- A party member with the Ranged attack preference and no ranged weapon equipped attacks as with Melee
+- With the Adaptive attack preference and no ranged weapon equipped, the character attacks as with Melee
+- When the target is out of sight, the character walks to the last tile where it saw the target, then stops
 - The attack preference is one of: Melee, Ranged, Adaptive
 - The targeting preference is one of: Lowest HP, Lowest HP percentage, Closest
+- The targeting preference is used only when a new target is picked
 - The chase preference is one of: Chase, Switch Target, Stop
 - A chase stops once the character cannot get any closer to the target
 - That stop spends no turn
@@ -31,9 +40,9 @@ Relations (Enemy, Neutral, Friendly) are in [[Requirements/Teams]].
 | **Attack** | Melee | Always engages adjacent targets using equipped melee weapons |
 | **Attack** | Ranged | Attacks targets from a distance using the ranged slot weapon |
 | **Attack** | Adaptive | Uses melee when the target is adjacent, ranged when far |
-| **Targeting** | Closest | Selects the enemy with the smallest tile distance |
-| **Targeting** | Lowest HP | Selects the enemy with the lowest absolute HP |
-| **Targeting** | Lowest HP percentage | Selects the enemy with the lowest percentage of max HP |
+| **Targeting** | Closest | Selects the Enemy with the smallest tile distance |
+| **Targeting** | Lowest HP | Selects the Enemy with the lowest absolute HP |
+| **Targeting** | Lowest HP percentage | Selects the Enemy with the lowest percentage of max HP |
 | **Chase** | Chase | Keeps walking towards the target until adjacent or in range |
-| **Chase** | Switch Target | Retargets to the next priority enemy if the current one runs away |
+| **Chase** | Switch Target | Retargets to the next priority Enemy if the current one runs away |
 | **Chase** | Stop | Cancels Auto Combat if the target moves out of immediate engagement |

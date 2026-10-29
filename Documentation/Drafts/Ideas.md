@@ -314,4 +314,3 @@ Problem:
 	- Do spells and mystical arts still differ in SP cost, damage or how they are learned, now that one skill covers both?
 	- What gives Spiritual skill exp, and how much?
 	- What Spiritual style bonuses exist?
-

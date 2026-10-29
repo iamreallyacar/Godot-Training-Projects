@@ -10,6 +10,7 @@
 - An NPC can start at a tier above Mortal
 - Reaching a tier permanently adds its bonuses
 - Tier bonuses add to the bonuses of earlier tiers
+- The Potential bonus is a number of points, not a percentage
 - The Potential bonus raises the base Potential of every attribute (see [[Requirements/Progression#Potential]])
 - The Potential bonus does not raise skill Potential
 
@@ -38,16 +39,19 @@ These values will become named constants so they can be tweaked.
 - A breakthrough requires enough cultivation exp from manuals (see [[Requirements/Cultivation#Manuals]])
 - A breakthrough requires an elemental breakthrough manual
 - The breakthrough manual is consumed when the breakthrough starts
+- A breakthrough has no other requirements
 
 ## Process
 
 - A breakthrough takes 100 turns (1 in-game hour)
 - During a breakthrough the character cannot move or act
 - Allies can defend the character during a breakthrough
+- A breakthrough consumes its SP turn by turn over its 100 turns, not at the start
 - A breakthrough consumes SP from the map first
 - When the map's SP is depleted, the breakthrough consumes the character's SP
 - Having enough SP decides whether the breakthrough succeeds
-- If an enemy hits the character during the breakthrough, the breakthrough fails
+- If an Enemy hits the character during the breakthrough, the breakthrough fails
+- If the map's SP and the character's SP are both used up before the 100 turns end, the breakthrough fails
 - A successful breakthrough advances the character to the next tier
 
 ## Failure Penalties

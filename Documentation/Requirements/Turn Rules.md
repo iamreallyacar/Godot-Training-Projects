@@ -39,7 +39,8 @@ These rules describe how the turn system works. They were agreed with the user o
 - Ready characters act one after another in logic
 - After all ready characters on a tick have acted, the game waits before the next tick
 - The wait is 0.2 seconds at base
-- The wait is governed by the mean player Spd
+- The wait is `0.2 seconds × 100 / mean player Spd`
+- The wait has a minimum
 - Animations of different characters can play at the same time
 
 ## Who Acts
@@ -103,6 +104,6 @@ These rules describe how the turn system works. They were agreed with the user o
 - While one player acts, the other players' maps tick too
 - While one player acts, NPCs on the other maps act
 - While one player acts, the idle player waits
-- A defeated NPC leaves the map at once
+- A defeated NPC leaves the map at once, except an NPC that loses a challenge duel (see [[Requirements/Humiliation#Challenge Duels]])
 - A player who dies is moved home at once (see [[Requirements/Death#Player Death]])
 - A player who dies has their current action cancelled

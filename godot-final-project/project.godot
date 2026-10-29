@@ -11,16 +11,9 @@ config_version=5
 [application]
 
 config/name="Godot Final Project"
-run/main_scene="uid://pk6bb36rhebq"
 config/quit_on_go_back=false
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
-
-[autoload]
-
-SaveManager="*uid://c167rqt1pqsbx"
-Network="*uid://b05rr8ekdpkq0"
-Settings="*uid://dlf2k1mv3yoid"
 
 [debug]
 
@@ -39,14 +32,6 @@ window/stretch/mode="canvas_items"
 [editor_plugins]
 
 enabled=PackedStringArray("res://addons/gdUnit4/plugin.cfg")
-
-[input]
-
-toggle_inventory={
-"deadzone": 0.2,
-"events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":73,"key_label":0,"unicode":105,"location":0,"echo":false,"script":null)
-]
-}
 
 [physics]
 

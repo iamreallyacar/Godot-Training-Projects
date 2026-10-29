@@ -101,9 +101,8 @@ A master is an NPC that owns a player as a slave.
 Party behavior is in [[Requirements/NPC AI#Party Member Behavior]].
 
 - Each player has a party
-- A party has up to 8 companions
+- A party has up to 8 party members
 - Pets, slaves and masters in the party all count towards the limit
-- Party members can be recruited from the world
 - Party members can be assigned from a settlement's residents
 
 # Offspring

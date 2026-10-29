@@ -29,9 +29,12 @@
 - Each party's town quests progress separately from other players
 - Party members join the player inside quest areas
 - Town quests have a time limit
+- A town quest's time limit is counted in in-game hours
+- A town quest can have a time limit of less than 24 hours
 - Expiring or abandoning a town quest lowers Karma
 - Expiring or abandoning a town quest lowers Affinity with the quest giver (see [[Requirements/Affinity and Karma]])
 - The town quest types are Monster Extermination and Item Delivery
+- An Item Delivery quest is turned in by giving the item to the quest giver NPC or at the quest board directly
 
 ## Monster Extermination
 

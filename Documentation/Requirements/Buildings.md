@@ -14,18 +14,16 @@
 - A door shows an open visual when a character is on an adjacent tile
 - A door shows a closed visual when no character is on an adjacent tile
 - Ladders connect floors (see [[Requirements/Settlement#Ladders]])
-- Front-facing wall and door sprites are 48 px wide and 54 px tall
-- Side-facing wall and door sprites are 6 px wide and 96 px tall
 
 ## Building Parts Catalog
 
-| Structure | Placement | Blocks Movement | Blocks Vision | Sprite Size |
-| :--- | :--- | :--- | :--- | :--- |
-| **Wall (Front)** | Horizontal tile edge | Yes | Yes | 48 x 54 px |
-| **Wall (Side)** | Vertical tile edge | Yes | Yes | 6 x 96 px |
-| **Door (Front)** | Horizontal tile edge | No, opens on pass | Yes when closed | 48 x 54 px |
-| **Door (Side)** | Vertical tile edge | No, opens on pass | Yes when closed | 6 x 96 px |
-| **Ladder** | Tile surface | No | No | 48 x 48 px |
+| Structure | Placement | Blocks Movement | Blocks Vision |
+| :--- | :--- | :--- | :--- |
+| **Wall (Front)** | Horizontal tile edge | Yes | Yes |
+| **Wall (Side)** | Vertical tile edge | Yes | Yes |
+| **Door (Front)** | Horizontal tile edge | No, opens on pass | Yes when closed |
+| **Door (Side)** | Vertical tile edge | No, opens on pass | Yes when closed |
+| **Ladder** | Tile surface | No | No |
 
 # Production Stations
 
