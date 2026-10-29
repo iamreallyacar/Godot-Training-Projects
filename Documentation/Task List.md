@@ -17,6 +17,10 @@
 		1. Read CLAUDE.md and list its sections by the kind of work they serve (always-on rules, requirements discussion, implementation, verification).
 		2. Propose which parts stay in CLAUDE.md and which become skills, with a recommendation.
 		3. Agents must not edit CLAUDE.md beyond the Verification Tools section; the user makes or approves every change.
+	- Open problems for this discussion (found during the legacy cleanup):
+		- Requirements currently have no IDs, Priority or Status (user decision while requirements are being rearranged). So Hard Rule 4 (cite requirement IDs) cannot be followed, there is no marker for Confirmed, and `tools/audit_requirements.py` is vacuous: it finds 0 requirements and prints a hardcoded success line. Decide how code and tests cite requirements and how Confirmed is marked before any rebuild, then rewrite the audit to match.
+		- CLAUDE.md still refers to the old code (Current Phase, the `World` / `Character` / `World___Manager` examples in the Code Style Guide) and to the host/client rules in `Documentation/Architecture.md`, which is now empty.
+		- When to rebuild basic infrastructure (networking, save files, title screen, pause menu, test scenario harness). `Requirements/Turn Rules.md` already refers to saving, loading and the title screen, and every gameplay feature must follow host/client rules, so infrastructure may need to come before gameplay systems.
 3. Work with the user to design a tag-based object model ("everything is an object") before the requirements are finished. This is the user's unrefined vision, not a requirement. Nothing here is Confirmed; every gameplay detail must still be asked (Hard Rule 1).
 	- Context:
 		- The user worries about hard-coded logic and about the many unfilled requirement tables, for example the Base Stats table in `Requirements/Species.md` and the Classes table in `Requirements/Class.md`.
@@ -46,6 +50,14 @@
 		3. Propose which existing requirements become generic tag mechanics and which tables become content data.
 		4. Agree with the user on a content data format and location.
 		5. Write only what the user confirms into requirements; move undecided parts to `Drafts/Ideas.md` or `Questions.md`.
+	- Input for the new `Documentation/Architecture.md` (now empty, to be written from scratch once the tag model is decided; proposals from the legacy cleanup, not decisions):
+		- Folder layout, and where each kind of code goes
+		- Host and client rules every feature follows
+		- How failures are reported, with no fallbacks. The old code relied on fallbacks (default values on missing save keys, empty results on failed loads, a substitute icon for missing icons); do not repeat that pattern
+		- Data layout: content entries (items, species, classes and similar) live as data files outside `Documentation/Requirements/`, are found by id, and are checked when loaded (a missing or repeated id fails loudly)
+		- Save format and versioning
+		- Regression suite: every Implemented requirement keeps at least one test, every task runs all suites, and a test for an Implemented requirement changes only when the user changes that requirement
+		- Test scenario scenes and their shared harness
 4. Help the user research how to plan a good game design, so the game design document can be worked on and give a clearer vision of what to focus on during the project.
 	- Context:
 		- The user wants a clearer overall vision and priorities before and during requirement work.
