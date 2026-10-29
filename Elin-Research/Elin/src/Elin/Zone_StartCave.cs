@@ -1,6 +1,0 @@
-public class Zone_StartCave : Zone
-{
-	public override ZoneTransition.EnterState RegionEnterState => ZoneTransition.EnterState.Bottom;
-
-	public override bool UseFog => lv <= 0;
-}

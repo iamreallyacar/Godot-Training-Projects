@@ -1,3 +1,0 @@
-public class TraitSpotLumberjack : TraitSpot
-{
-}
