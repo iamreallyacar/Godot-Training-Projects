@@ -8,6 +8,11 @@
 		- The current CLAUDE.md puts every workflow in one file.
 		- As different kinds of work emerge, the user thinks some instructions are better moved into skills.
 		- Example: discussions that need open, abstract input (such as requirement design) need a different workflow from implementation work.
+		- The user's current direction (not yet decided):
+			- CLAUDE.md becomes general approaches plus a more general default workflow.
+			- Specific workflows move into skills. Mainly two skills for now:
+				1. Writing requirements: checking for contradictions and lack of clarity.
+				2. High-level thinking and decision making: deciding the architecture, or big-picture design decisions such as how to handle the tag-based object model (Agent Task 3).
 	- Suggested approach for the agent:
 		1. Read CLAUDE.md and list its sections by the kind of work they serve (always-on rules, requirements discussion, implementation, verification).
 		2. Propose which parts stay in CLAUDE.md and which become skills, with a recommendation.
