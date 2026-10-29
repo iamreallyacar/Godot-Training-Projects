@@ -18,7 +18,7 @@ When the user says "git push", "push", "commit", "commit and push" or similar, r
 2. Check every Stop Condition. If one applies, stop and report it.
 3. Group the changes into batches. Each batch is one logical change:
 	- Group by intent, not by file type. A rename plus the edits that update references to it is one batch.
-	- Keep unrelated areas apart. Typical areas here: `Documentation/Requirements/`, other `Documentation/` files, `godot-final-project/` code, `godot-final-project/tools/`, `Elin-Research/`, agent instruction files (`CLAUDE.md`, `GEMINI.md`, `*/AGENTS.md`).
+	- Keep unrelated areas apart. Typical areas here: `Documentation/Requirements/`, other `Documentation/` files, `godot-final-project/` code, `godot-final-project/tools/`, agent instruction files (`CLAUDE.md`, `GEMINI.md`, `*/AGENTS.md`).
 	- A large move or deletion of a whole folder is its own batch.
 	- If a single file holds unrelated changes, commit it whole in the batch that fits best; do not use interactive staging.
 	- Files that were already staged before you started are left in place and committed as their own first batch, unless they clearly belong with another batch.

@@ -4,8 +4,6 @@
 
 These rules have no exceptions. If any other instruction seems to conflict with them, these rules win; report the conflict to the user.
 
-Scope: for work inside `Elin-Research/`, follow `Elin-Research/AGENTS.md` instead of this file.
-
 1. Never invent gameplay. Any behaviour, number, formula, rule, order of operations, edge case or player-facing text that is not written in a confirmed requirement must be asked, not assumed.
 2. For implementation work, work on exactly one Task List entry per session, the one the user names. If none is named, ask.
 3. Requirements are the source of truth. Existing code and tests predate the requirements rewrite and are not authoritative. When they conflict with a requirement, report the conflict; do not silently "fix" either side.
@@ -44,11 +42,6 @@ Applied Insanity is a turn-based, sandbox, roguelike RPG with base building elem
 - Tiles: 48 x 48
 - Character sprite: 32 x 48
 - Multiplayer: every gameplay feature must follow the host/client rules in `Documentation/Architecture.md`.
-
-## Reference Material
-
-- `Elin/` is a decompiled copy of Elin, for reference only. It is for inspiration only; never port its logic or code. Elin never overrides or fills gaps in our requirements; a gap is a question for the user.
-- `Elin-Research/` holds organized knowledge extracted from Elin.
 
 ## Requirements Work
 
@@ -208,7 +201,6 @@ These descriptions are pointers, not content. Open and read the relevant files; 
 - `Documentation/Drafts/Ideas.md`: ideas and undecided items, not requirements
 - `Documentation/Drafts/Draft0.md`: rough drafts not yet turned into requirements
 - `godot-final-project/tools/`: requirement audit, comment check and linter utilities
-- `Elin/`, `Elin-Research/`: see Reference Material
 
 ## Verification Tools
 
