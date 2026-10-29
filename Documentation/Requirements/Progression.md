@@ -2,7 +2,7 @@
 
 - An attribute is a stat that can be levelled by skills and food
 - The attributes are STR, END, DEX, PER, LER and WIL (see [[Requirements/Stats#Attributes]])
-- Max HP, Max SP, Max Stamina, Melee Damage, Def, Res, Acc, Eva, Max Carry Weight, Cha, Luk, Spd and the elements cannot be levelled by skills or food (see [[Requirements/Stats#Stat Catalog]])
+- Max HP, Max SP, Max Stamina, Max Carry Weight, Cha, Luk, Spd and the elements cannot be levelled by skills or food (see [[Requirements/Stats#Stat Catalog]])
 - Raw exp is exp before Potential is applied
 
 # Potential

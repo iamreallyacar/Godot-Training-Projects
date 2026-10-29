@@ -20,7 +20,7 @@ Relations (Enemy, Neutral, Friendly) are in [[Requirements/Teams]].
 
 ## Auto Combat Preferences
 
-- The attack preference is one of: Melee, Ranged, Adaptive, Spellsword Spell, Spellsword Mystical Arts, Spell, Mystical Arts
+- The attack preference is one of: Melee, Ranged, Adaptive
 - The targeting preference is one of: Lowest HP, Lowest HP percentage, Closest
 - The chase preference is one of: Chase, Switch Target, Stop
 - A chase stops once the character cannot get any closer to the target
@@ -31,10 +31,6 @@ Relations (Enemy, Neutral, Friendly) are in [[Requirements/Teams]].
 | **Attack** | Melee | Always engages adjacent targets using equipped melee weapons |
 | **Attack** | Ranged | Attacks targets from a distance using the ranged slot weapon |
 | **Attack** | Adaptive | Uses melee when the target is adjacent, ranged when far |
-| **Attack** | Spellsword Spell | Uses melee when adjacent, casts spells at a distance |
-| **Attack** | Spellsword Mystical Arts | Uses melee when adjacent, activates mystical arts at a distance |
-| **Attack** | Spell | Prioritizes spellcasting at range and in melee |
-| **Attack** | Mystical Arts | Prioritizes cultivation techniques and mystical arts |
 | **Targeting** | Closest | Selects the enemy with the smallest tile distance |
 | **Targeting** | Lowest HP | Selects the enemy with the lowest absolute HP |
 | **Targeting** | Lowest HP percentage | Selects the enemy with the lowest percentage of max HP |

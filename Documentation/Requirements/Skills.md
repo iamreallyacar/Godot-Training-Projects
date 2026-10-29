@@ -30,13 +30,10 @@
 - Melee weapon types are Sword, Mace, Spear and Dagger
 - Ranged weapon types are Bow, Crossbow and Gun
 - Ranged weapon skills are used with the ranged slot
-- Wielding style skills are Two Handed, Dual Wield, Shield, Barehanded, Ranged and Spiritual
+- Wielding style skills are Two Handed, Dual Wield, Shield, Barehanded and Ranged
 - A wielding style skill is trained alongside the weapon skill
 - Wielding style is decided in [[Requirements/Combat#Wielding Style]]
 - Armor skills are Heavy Armor and Light Armor
-- Spiritual is the magic skill for spells and mystical arts (cultivation techniques)
-- Spiritual adds to the damage of spells and mystical arts
-- Magic depends only on Spiritual and stats, never on weapons held
 
 ## Combat Skill Exp
 
@@ -64,8 +61,8 @@
 | **Shield** | Combat (Style) | END | Hit by enemy attack while equipped | Shield style active |
 | **Dual Wield** | Combat (Style) | DEX | Land physical attack | Dual Wield style active |
 | **Ranged** | Combat (Style) | PER | (not defined yet) | Ranged style active |
-| **Spiritual** | Combat (Style) | LER | (not defined yet) | Spiritual style active; consumes SP |
 | **Barehanded** | Combat (Style) | WIL | Land physical attack | Hands empty |
+| **Evasion** | Combat (Hit) | PER | An attack against the character misses | (not defined yet) |
 | **Heavy Armor** | Combat (Armor) | (not defined yet) | Hit by enemy attack while equipped | Heavy armor equipped |
 | **Light Armor** | Combat (Armor) | (not defined yet) | Evade or take damage while equipped | Light armor equipped |
 | **Mining** | Production | STR | Mine rock or ore deposit (3 turns) | Requires Pickaxe in hand |

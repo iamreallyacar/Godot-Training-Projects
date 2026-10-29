@@ -2,7 +2,6 @@
 
 - Cultivating passively costs no SP
 - Reading a manual costs no SP
-- Spells and mystical arts are in [[Requirements/Magic]]
 
 # Tiers
 

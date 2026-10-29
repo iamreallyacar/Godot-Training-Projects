@@ -35,6 +35,7 @@ Ideas, undecided items and future possibilities. Not requirements yet: once the 
 
 ## Damage
 
+- Critical hits: undecided, skipped from the damage check until designed
 - Damage Multiplier = 1 + (Melee Damage + weapon skill)/100
 - Raw Damage = Weapon Damage x Damage Multiplier
 - Taking Damage (if hit)
@@ -295,3 +296,22 @@ Problem:
 - Stonework Station: stone blocks, walls, statues, masonry parts
 - Blacksmith Station: metal weapons, metal armor, shields
 - Cooking Station: prepared meals, dried rations, brewed tea, medicine
+
+# Magic and Mystical Arts (parked)
+
+- Parked to reduce the problem space; none of this is a requirement. Removed from Magic.md, Skills.md, Combat.md, Hit Rules.md, Equipment.md, Auto Combat.md, Stats.md and Cultivation.md.
+- Spells and mystical arts both exist; mystical arts are cultivation techniques (see Cultivation)
+- Casting a spell and using a mystical art cost SP
+- Spell and mystical art damage scales with LER
+- Spells and mystical arts make only a damage check, never miss, ignore the Accuracy and Evasion skills, and are not reduced by Protection
+- Equipment gives no bonuses to magic or mystical arts
+- Spiritual is the magic skill (Combat style skill, trains LER, consumes SP); it adds to spell and mystical art damage; magic depends only on Spiritual and stats, never on weapons held
+- A spell or mystical art uses the Spiritual style, which is independent of the melee wielding styles
+- Auto Combat attack options: Spellsword Spell (melee when adjacent, casts spells at a distance), Spellsword Mystical Arts (melee when adjacent, mystical arts at a distance), Spell (prioritizes spellcasting at range and in melee), Mystical Arts (prioritizes cultivation techniques and mystical arts)
+- Open questions that were removed:
+	- Where are spells and mystical arts learned, what does each cost in SP, who can cast them, and what are spells?
+	- Spell and mystical art damage formulas, and what reduces that damage
+	- Do spells and mystical arts still differ in SP cost, damage or how they are learned, now that one skill covers both?
+	- What gives Spiritual skill exp, and how much?
+	- What Spiritual style bonuses exist?
+

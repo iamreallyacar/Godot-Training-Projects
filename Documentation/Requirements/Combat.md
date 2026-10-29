@@ -5,10 +5,9 @@
 
 ## Wielding Style
 
-- Wielding styles are Dual Wield, Shield, Two Handed, Barehanded, Ranged and Spiritual
+- Wielding styles are Dual Wield, Shield, Two Handed, Barehanded and Ranged
 - An attack with a ranged weapon uses the Ranged style
-- A spell or mystical art uses the Spiritual style
-- Ranged and Spiritual are independent of the melee wielding styles
+- Ranged is independent of the melee wielding styles
 
 ### Melee Wielding Style
 

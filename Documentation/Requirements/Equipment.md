@@ -1,6 +1,5 @@
 # Equipment
 
-- Equipment gives no bonuses to magic or mystical arts
 - Every piece of equipment takes one slot
 - Equipment slots depend on the species group (see [[Requirements/Species#Equipment Slots]])
 - The equipment slots are hands, ranged, head, body, legs and feet
@@ -10,6 +9,9 @@
 - Melee weapons are Sword, Mace, Spear and Dagger
 - Ranged weapons are Bow, Crossbow and Gun
 - Shield is a weapon-category item
+- Each weapon except a Shield has a Dice Count, a Dice Sides and a Bonus
+- A Shield has no dice and contributes Protection, Dodge or both
+- A weapon's roll is `roll(Dice Count, Dice Sides, Bonus)` (see [[Requirements/Hit Rules#Hit Check]])
 - A melee weapon goes in any hand slot
 - A shield goes in any hand slot
 - Any melee weapon can be dual wielded, including two spears
@@ -26,6 +28,14 @@
 - Leggings go in the legs slot
 - Boots go in the feet slot
 - Each armor piece is either Light or Heavy
+- Each armor piece has a Protection value and a Dodge value
+- Protection is the armor's defence value
+- Dodge is the armor's evade value, used in the hit check (see [[Requirements/Hit Rules#Hit Check]])
+- Heavy armor has more Protection and less Dodge than Light armor
+- Light armor has more Dodge and less Protection than Heavy armor
+- A character's Protection is the sum of the Protection of all worn armor pieces and shields
+- A character's Dodge is the sum of the Dodge of all worn armor pieces and shields
+- Armor Skill is Heavy Armor if at least one Heavy armor piece is worn, otherwise Light Armor
 - Light and Heavy armor train the Light Armor and Heavy Armor skills (see [[Requirements/Skills#Skill Catalog]])
 
 ## Equipment Catalog

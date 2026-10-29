@@ -21,6 +21,16 @@ Audits requirements documentation across `Documentation/Requirements/` and cross
   ```
 - **Exit code**: `0` on 100% pass, `1` if any errors detected.
 
+### `attribute_usage.py`
+Lists every requirement line that mentions an attribute (STR, END, DEX, PER, LER, WIL), grouped by file, so all places and formulas using an attribute can be seen at a glance. Read-only; it keeps no copy of the facts.
+
+- **Usage**:
+  ```bash
+  python3 tools/attribute_usage.py          # all six attributes
+  python3 tools/attribute_usage.py dex per  # only the named ones
+  ```
+- **Exit code**: `0` on success, non-zero for an unknown attribute name.
+
 ### `migrate_requirements.py`
 Performs atomic, single-pass regex replacement of requirement IDs across markdown documentation, GDScript code, and tests using an input JSON mapping file.
 

@@ -32,7 +32,6 @@
 - [[Requirements/Combat]]: wielding style
 - [[Requirements/Hit Rules]]: hit check
 - [[Requirements/Auto Combat]]: single attacks and Auto Combat preferences
-- [[Requirements/Magic]]: spells and mystical arts
 - [[Requirements/Cultivation]]: tiers, map SP, breakthrough, manuals
 
 ## Items
