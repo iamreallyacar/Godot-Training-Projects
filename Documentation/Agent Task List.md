@@ -1,8 +1,10 @@
-# Task List
+# Agent Task List
 
 ## Roadmap
 
 ### Requirements Phase Exit Criteria
+
+The project is in the initial requirements phase. No implementation should be done until the initial requirement phase is completed
 
 Proposal: these criteria are not decisions until the user accepts them.
 
@@ -108,21 +110,3 @@ These do not block closing the phase, but must be done before gameplay code: rew
 		- Can other players enter a personal settlement, use its storage or order its residents?
 		- Who pays for shared settlement upgrades, and can any owner order residents or change settings?
 		- Does a character joining mid-game inherit main quest progress?
-
-## User Tasks
-
-### Graphics
-
-- This section is managed by the user, ignore this section
-
-1. Figure out art development pipeline
-2. Adjust UI
-3. Figure out how cultivation fits into the game
-
-## Development
-
-- This section is managed by the user, ignore this section
-
-1. Review CLAUDE.md
-2. Review all requirement documents
-3. Answer all questions

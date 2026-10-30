@@ -8,19 +8,25 @@ IMPORTANT: CLAUDE.MD IS BEING REWRITTEN, TAKE THE INSTRUCTIONS HERE LIGHTLY
 - Spec Driven Development
 - Test Driven Development
 
-## Progress
-
-The project is in the initial requirements phase. No implementation should be done until the initial requirement phase is completed.
+## Design Philosophy
 
 ## Communication
 
 - Honesty and clean solutions are heavily valued over speed.
 - State assumptions and recommendations explicitly.
-- If a request is too large and risky to complete in one go, carry out task decomposition and inform the user you have opt to perform a task decomposition first.
+- If a request is too large and risky to complete in one go, carry out task decomposition, then inform the user you have opt to perform a task decomposition first.
+
+## Guidelines
+
+- At the start of each session, clearly define the success criteria of the session so that the session can be carried out productively with an end goal in mind
+
+## Key Instructions
+
+- Closing: if it's clear the user intends to close the session, ensure everything that needs to be remembered for the upcoming session is stashed away somewhere, the task list is updated, and everything is committed and pushed by the end of the session.
 
 ## Project Overview
 
-Applied Insanity is a turn-based, sandbox, roguelike RPG with base building elements similar to Elin, but with first-class multiplayer support and cultivation elements like in Amazing Cultivation Simulator.
+Applied Insanity is a turn-based, sandbox, roguelike RPG with base building elements. Heavily inspired by Elin, but with first-class multiplayer support and cultivation elements like in Amazing Cultivation Simulator.
 
 ## Project Information
 
@@ -29,26 +35,24 @@ Applied Insanity is a turn-based, sandbox, roguelike RPG with base building elem
 - Genre: Turn-based, Sandbox, RPG, Base building, Roguelike
 - Screen: 1280 x 720
 - Tiles: 48 x 48
-- Sprites: every object has a 48 x 48 sprite, used as its inventory icon and as its map sprite when it fits one tile. An object that does not fit one tile (walls, doors, trees) also has a map sprite of its own size.
-- Multiplayer: every gameplay feature must follow the host/client rules in Documentation/Architecture.md (empty until it is rewritten; see Task List).
+- Sprites: every object has a 48 x 48 sprite, used as its inventory icon and as its map sprite when it fits one tile. An object that does not fit one tile (walls, doors, trees) should have a separate map sprite of its own size.
 
 ## Directory
 
 These descriptions are pointers, not content. Open and read the relevant files; never answer from these descriptions.
 
 - .claude/skills/: currently empty.
-- GEMINI.md: instructions for the separate git agent
-- Documentation/README.md: table of contents for the requirement files and other documents
+- Documentation/README.md: table of contents for the requirement files
 - Documentation/Requirements/: requirement files
 - Documentation/Requirements/Turn Rules.md: the turn system's rules
 - Documentation/Requirements/Time.md: the world clock, calendar and weekly cycle
 - Documentation/Game Design.md: vision, pillars and design tests
-- Documentation/Task List.md
+- Documentation/Agent Task List.md: task list for agents
+- Documentation/Agent Notepad.md: notepad for agents to keep information that are important to bring to the next session but don't fit elsewhere
 - Documentation/Questions.md: open questions for the user
-- Documentation/Bug Tracker.md
-- Documentation/Architecture.md: where to add things, how problems are reported, host and client, checks (outdated; see Current Phase)
-- Documentation/Test Instructions.md: click-by-click instructions and expected outcomes for test scenarios
-- Documentation/Asset List.md: tracks every placeholder asset and whether it has been replaced
-- Documentation/Story/: the user's storyline writing; agents ignore
-- Documentation/Drafts/IDEAS.md: ideas and undecided items; agents ignore
+- Documentation/Bug Tracker.md: track unresolved bugs
+- Documentation/Architecture.md: structure of the code, where to add new code
+- Documentation/Asset List.md: used to track implementation of assets; tracks placeholder asset and whether it has been replaced with real assets
+- Documentation/Story/: game storyline; agents ignore
+- Documentation/Drafts/: user's brain dump and notes directory; agents ignore
 - godot-final-project/tools/: requirement audit, comment check and linter utilities
