@@ -65,6 +65,16 @@
 		- Any object can have status effects, not only characters.
 		- Every character has a tool belt; it is only used while the character is controlled by a player.
 		- `Questions.md` is outdated and is left alone until the requirement work is done.
+	- Step 3, chunk 2 (Stats, Progression, Skills, Cultivation) decisions:
+		- Stats live in small tags (design Option B): Health (HP), Spirit (SP), Stamina, Hunger, Sleep, Attributes, Skills, Progression and Cultivation. The Character tag bundles them.
+		- Skills requires Attributes. Tags with stats derived from attributes (such as Max HP, Max Stamina, Max Carry Weight) require Attributes too.
+		- CHA becomes the seventh attribute, levelled like STR, END, DEX, PER, LER and WIL.
+		- SPD and LUK are also attributes, with Potential and everything else other attributes have, but they are rarer and are not raised by skills or food.
+		- Max Carry Weight is a flat value plus the STR-based amount. An inventory with 0 Max Carry Weight is limited only by its slots.
+		- Code allows a character without the Evasion skill. New player characters start with Evasion level 1. Generated characters will be given some Evasion level as content.
+		- An item with several weapon-type tags (for example Mace and Sword) trains every matching weapon skill.
+		- Attacking an object that has HP but no group (like a training dummy) gives combat skill exp.
+		- Maps keep their own mechanics for now; they are not objects. This may change during development.
 	- Suggested approach for the agent:
 		1. Use the `design` skill; search every requirement file for species, class, item, NPC, character and role terms that would become tags.
 		2. Help the user define what a tag is, what a tag can contain (properties, sub-tags, effects), and how tags interact or conflict.
