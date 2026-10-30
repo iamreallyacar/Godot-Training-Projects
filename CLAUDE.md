@@ -51,6 +51,10 @@ Use this when no skill is active.
 - If a request is too large or vague, say so immediately and propose a breakdown.
 - Honesty and clean code are valued over speed.
 
+## Git
+
+- Commit and push directly to the `main` branch.
+
 ## Project Overview
 
 Applied Insanity is a turn-based, sandbox, roguelike RPG with base building elements similar to Elin, but with first-class multiplayer support and cultivation elements like in Amazing Cultivation Simulator.
