@@ -18,6 +18,7 @@
 		- The design discussion skill must raise criticism of the user's ideas and must not bias towards the user's suggestions.
 		- Implementation workflow, Done Checklist, Final Report and Code Style Guide move into an implementation skill. CLAUDE.md keeps always-on rules and reference.
 		- The user starts skills; the agent does not pick a skill on its own.
+		- `Documentation/Game Design.md` is a trusted source.
 		- One-of-a-kind files use full-caps names. For now only CLAUDE.md, GEMINI.md, README.md, IDEAS.md and IGNORE.md are renamed; renaming the other single documents is deferred as cosmetic. CLAUDE.md still refers to `Drafts/Ideas.md` and must be updated in the rewrite.
 	- Suggested approach for the agent:
 		1. Read CLAUDE.md and list its sections by the kind of work they serve (always-on rules, requirements discussion, design discussion, implementation, verification, reference).
@@ -27,10 +28,11 @@
 		5. Draft the new CLAUDE.md and the skill files outside CLAUDE.md for the user to review.
 		6. Agents must not edit CLAUDE.md beyond the Verification Tools section; the user makes or approves every change.
 		7. After approval, update this Task List where it points to CLAUDE.md sections (for example "Follow Requirements Work in CLAUDE.md" in Agent Task 2).
-	- Open problems for this discussion (found during the legacy cleanup):
-		- Requirements currently have no IDs, Priority or Status (user decision while requirements are being rearranged). So Hard Rule 4 (cite requirement IDs) cannot be followed, there is no marker for Confirmed, and `tools/audit_requirements.py` is vacuous: it finds 0 requirements and prints a hardcoded success line. Decide how code and tests cite requirements and how Confirmed is marked before any rebuild, then rewrite the audit to match.
-		- CLAUDE.md still refers to the old code (Current Phase, the `World` / `Character` / `World___Manager` examples in the Code Style Guide) and to the host/client rules in `Documentation/Architecture.md`, which is now empty.
-		- When to rebuild basic infrastructure (networking, save files, title screen, pause menu, test scenario harness). `Requirements/Turn Rules.md` already refers to saving, loading and the title screen, and every gameplay feature must follow host/client rules, so infrastructure may need to come before gameplay systems.
+	- Open problems found during the legacy cleanup:
+		- Requirement IDs, Priority and Status: moved to Agent Task 5.
+		- CLAUDE.md still refers to the old code: fixed in `CLAUDE.draft.md` and the skills.
+		- When to rebuild basic infrastructure: moved to Agent Task 6.
+	- Status: drafts written (`CLAUDE.draft.md`, `.claude/skills/requirements/`, `.claude/skills/design/`, `.claude/skills/implement/`). The user reviews them and replaces CLAUDE.md themselves.
 2. Work with the user to design a tag-based object model ("everything is an object") before the requirements are finished. This is the user's unrefined vision, not a requirement. Nothing here is Confirmed; every gameplay detail must still be asked (Hard Rule 1).
 	- Context:
 		- The user worries about hard-coded logic and about the many unfilled requirement tables, for example the Base Stats table in `Requirements/Species.md` and the Classes table in `Requirements/Class.md`.
@@ -77,6 +79,20 @@
 		2. Summarise the findings with sources and recommend which practices suit this project.
 		3. Ask the user where the game design document should live and how it relates to the requirement files.
 4. Guide user to complete answering all the questions
+5. Add requirement IDs and Priority, and decide how code and tests cite requirements.
+	- Context:
+		- Requirements currently have no IDs, Priority or Status. The user decided IDs and Priority are added only once all requirements are decided, so they do not have to be renumbered and reprioritised during requirement work.
+		- Until then, the `implement` skill's rule to cite requirement IDs cannot be followed, and `tools/audit_requirements.py` is vacuous: it finds 0 requirements and prints a hardcoded success line.
+	- Suggested approach for the agent:
+		1. Wait until the user says all requirements are decided.
+		2. Agree with the user on the ID format, how Priority and Status are marked, and how code and tests cite IDs.
+		3. Add the IDs and Priority to every requirement, then rewrite `tools/audit_requirements.py` to check them.
+	- Open: how Status (Draft or Confirmed) is marked before IDs exist.
+6. Decide when to rebuild basic infrastructure (networking, save files, title screen, pause menu, test scenario harness).
+	- Context:
+		- `Requirements/Turn Rules.md` already refers to saving, loading and the title screen, and every gameplay feature must follow host/client rules, so infrastructure may need to come before gameplay systems.
+	- Suggested approach for the agent:
+		1. Discuss with the user using the `design` skill, after the tag-based object model (Agent Task 2) is decided.
 
 ## User Tasks
 
