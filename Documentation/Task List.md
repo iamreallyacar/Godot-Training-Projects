@@ -12,8 +12,15 @@
 		- Which merge rule each property uses when two tags give it (`Objects.md`, Combining Tags).
 		- Content data format and location.
 		- Weekly reset of an object a player dropped on a wild map. Proposal: it is deleted like any player-dropped item, unless it is Consistent, Respawns or has a companion status; those are moved to where they would respawn instead, so a reset never destroys a unique or recruited NPC (Game Design: one wrong decision never ruins a save).
-		- One ranked list of tags. Proposal: a single ordered list of tags decides layer 3 of click resolution (the highest-ranked tag offering a left-click or right-click interaction wins), the order of the middle-click menu, the inventory right-click action, the order of objects sharing a tile, and the Info Hub order. A content entry may override its own left-click and right-click. This would replace the rule that every content entry declares its primary and secondary interaction. The user notes that Dialogue tends to rank high. Which click opens dialogue waits for this.
+		- The ranked list itself: which interactions exist and their order (the user notes that Dialogue tends to rank high).
+		- Several objects on one tile: their order, how it ties to the Info Hub, and what middle click lists. The user sees click resolution as choosing between one object's interactions, and the Info Hub order as choosing between the objects on a tile (for example a stack of chests with a merchant and a pile of talking food on top).
 		- Info Hub. Proposal: it shows any object with the Attributes tag, and only the rows for the tags the object has (a crate shows its name and HP).
+	- Decided, to be written into the requirements:
+		- Click resolution layer 3 uses one ranked list of interactions, not of tags, and replaces the rule that every content entry declares its primary and secondary interaction. Interactions are added rarely, so the list should stay manageable; watch for problems with this early.
+		- Every interaction is either a left-click or a right-click interaction.
+		- Left click performs the highest-ranked active left-click interaction of the object; right click works the same way. Interactions that are outranked appear only in the middle-click menu.
+		- A content entry may override its own left click or right click with one of its own interactions. While the overriding interaction is not active (for example its tag does not work in the current location), the ranking decides.
+		- A click with no valid interaction does nothing and spends no turn.
 		- Chest filter with three states per category box (empty, ticked, crossed out). Proposal: an object is accepted when it has at least one ticked category tag and no crossed-out category tag; if no box is ticked, the chest accepts every object without a crossed-out tag.
 		- Offspring of a parent with several species: all species of one parent, or one species tag picked from either parent?
 		- Formulas the user is still researching: item value (base value modified by material and quality), Max SP (LER and WIL), the STR part of Max Carry Weight, and the barehanded base roll.
