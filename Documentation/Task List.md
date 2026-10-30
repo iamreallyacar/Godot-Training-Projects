@@ -10,7 +10,6 @@
 		3. Move the content to content data: every table or list marked "content, to be moved to content data" in the requirement files goes into the JSON files (see Decided), and is deleted from the requirement file only once it is in its new home. The user decided this stays a task to be done, not started yet.
 	- Still open (proposals are not decisions until the user accepts them):
 		- The ranked list itself: which interactions exist and their order (the user notes that Dialogue tends to rank high). Agreed approach: the agent lists every interaction while writing the decisions into the requirements, and the order is settled with the user then.
-		- Chest filter: whether only Item objects are ever dumped into storage, and whether the weapon type tags (Sword, Mace, Spear, Dagger, Bow, Crossbow, Gun) also become category tags under Melee Weapon and Ranged Weapon, so a filter can tick or cross out a single weapon type (the user's idea).
 		- Which materials and qualities exist and what they change. The user's intention: a steel sword does a little more than a wooden sword.
 		- Formulas the user is still researching: item value (base value modified by material and quality), Max SP (LER and WIL), the STR part of Max Carry Weight, and the barehanded base roll.
 		- What Starvation and Fatigue do (removed from the status effect catalog until defined).
@@ -41,7 +40,9 @@
 		- One content entry per kind of item: a sword is one entry, and its material and quality are tags set when the item is made, not separate entries such as Iron Sword and Steel Sword.
 		- Player-facing text is English only; no translation keys.
 		- Weekly reset: an object a reset would delete is moved to where it would respawn instead when it has the Consistent tag, the Respawns tag or a companion status (party members and residents go to their settlement, as in `Death.md`); a Consistent NPC with no settlement goes back to where it spawned. Everything else is deleted as before, so a reset never destroys a unique or recruited NPC.
-		- Storage filter boxes have three states: empty, ticked and crossed out. An object is accepted when it has at least one ticked category tag and no crossed-out one; when no box is ticked, every object without a crossed-out category tag is accepted. A sub-category tag requires its parent category tag (a Shield item also has Weapon). This replaces "A Storage object accepts an object when any of its category tags is checked" in `Settlement.md`.
+		- Storage filter boxes have three states: empty, ticked and crossed out. An object is accepted when it has at least one ticked category tag and no crossed-out one; when no box is ticked, every object without a crossed-out category tag is accepted. A sub-category tag requires its parent category tag (a Shield item also has Weapon). This replaces "A Storage object accepts an object when any of its category tags is checked" in `Settlement.md`. The filter shows the categories as checkboxes in a tree, with each sub-category list in a dropdown under its parent.
+		- The weapon type tags (Sword, Mace, Spear, Dagger, Bow, Crossbow, Gun) are also category tags: Weapon contains Melee Weapon (Sword, Mace, Spear, Dagger), Ranged Weapon (Bow, Crossbow, Gun) and Shield. The user expects this to help later when deciding which weapon categories fit which slots.
+		- Any object can be dumped into storage, characters included; the filter has a Character box, so a player who does not want characters in a chest crosses it out.
 		- Sprites: every object has a 48 x 48 sprite, used as its inventory icon and as its map sprite when it fits one tile. An object that does not fit one tile (Edge Placed objects such as walls and doors, or objects taller than a tile such as trees) also has a map sprite of its own size. This changes the Sprite section of `Objects.md` and `CLAUDE.md` (Project Information). The four 32 x 32 placeholder icons in `Asset List.md` are to be replaced with 48 x 48 placeholders (asset work).
 		- Percentage modifiers add together and apply after flat bonuses: `(base + flat bonuses) × (1 + sum of percentages)`.
 		- Behaviour that is not planned is an error: two tags giving the same exclusive property is an error when content loads and when it happens during play. A tag is added to an exclusive group only by a rule that says what happens to the current tag (for example, paying off a master swaps Master for Pet); otherwise it is an error.
@@ -61,7 +62,7 @@
 	- Input for the new `Documentation/Architecture.md` (now empty, to be written from scratch once the tag model is decided; proposals from the legacy cleanup, not decisions):
 		- Folder layout, and where each kind of code goes
 		- Host and client rules every feature follows
-		- Merged values are calculated, not saved: a save stores each tag's own values, and totals (such as stacked species or class values) are calculated when needed, so a change of merge rule needs no save migration (decided during the tag model discussion)
+		- Merged values are calculated, not saved: a save stores each tag's own values, and totals (such as species plus class values, or stat bonuses from several tags) are calculated when needed, so a change of merge rule needs no save migration (decided during the tag model discussion)
 		- How failures are reported, with no fallbacks. The old code relied on fallbacks (default values on missing save keys, empty results on failed loads, a substitute icon for missing icons); do not repeat that pattern
 		- Data layout (decided with the user: JSON plus a generated table view): content entries live in JSON files under `godot-final-project/data/content/`, grouped into files by theme for people (such as `species.json`, `classes.json`, `items/weapons.json`); the folder has no gameplay meaning. Each entry has an id, unique across all content, lowercase (such as `human`, `iron_ore`), never changed or reused because saves refer to it; the display name is a separate value. JSON has no comments, so notes go in requirements or a `notes` field
 		- Content checks when loaded, each failing loudly: a missing or repeated id, an unknown tag, a property that does not belong to its tag, a missing required value, a missing sprite, two tags giving the same exclusive property
@@ -91,12 +92,22 @@
 		- `Requirements/Turn Rules.md` already refers to saving, loading and the title screen, and every gameplay feature must follow host/client rules, so infrastructure may need to come before gameplay systems.
 	- Suggested approach for the agent:
 		1. Discuss with the user using the `design` skill, after the tag-based object model (Agent Task 1) is decided.
+6. Rethink the turn order (`design` skill).
+	- Context:
+		- The user believes the turn rules in `Requirements/Turn Rules.md` may need changing and can be written better. This is the next discussion the user plans.
+	- Suggested approach for the agent:
+		1. Read `Requirements/Turn Rules.md`, `Requirements/Time.md` and every requirement that mentions turns, energy or speed (SPD), and list what they say and where they conflict or are unclear.
+		2. Discuss the options with the user, keeping the tag model in mind (the Actor tag holds energy and turns; objects in an inventory or container do not take turns).
 
 ## User Tasks
 
 ### Graphics
 
 - This section is managed by the user, ignore this section
+
+1. Figure out art development pipeline
+2. Adjust UI
+3. Figure out how cultivation fits into the game
 
 ## Development
 
