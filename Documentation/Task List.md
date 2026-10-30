@@ -16,6 +16,7 @@
 		- What raises SPD and LUK, which skills and foods train CHA, and whether the Humiliation debuff lowers CHA.
 		- Which species have a ranged slot (`Species.md` has no Ranged column yet; content).
 		- Enemy groupings: the user will rethink them, including the Wanders and starting group cells of the NPC presets in `NPC AI.md`.
+		- Inventory clicks: `User Interface.md` (Inventory, Right Click) says right-clicking an item triggers its "primary function" (food is eaten, furniture and building parts are grabbed), while `Inventory.md` (Mouse Controls) says right-clicking fast-equips. Decide whether the interaction ranking also decides inventory clicks, and replace the word "primary", which the ranking removes.
 		- Every missing formula or rule is marked "not defined yet" in the requirement files; search for that phrase to list them.
 	- Decided, to be written into the requirements:
 		- Click resolution layer 3 uses one ranked list of interactions, not of tags, and replaces the rule that every content entry declares its primary and secondary interaction. Interactions are added rarely, so the list should stay manageable; watch for problems with this early.
