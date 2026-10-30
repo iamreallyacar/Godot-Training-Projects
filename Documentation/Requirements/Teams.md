@@ -1,8 +1,9 @@
 # Groups
 
-Which NPC kinds start in which default group is decided with the NPC categories (see [[Requirements/NPC AI]]).
+Which NPC presets start in which default group is in [[Requirements/NPC AI#NPC Presets]].
 
-- Every character belongs to exactly one group
+- Every object with the Actor tag belongs to exactly one group
+- Objects without the Actor tag have no group
 - Each player has a group
 - A player's group consists of the player and their party members
 - A character joins a player's group when it joins that player's party
@@ -70,5 +71,6 @@ Which NPC kinds start in which default group is decided with the NPC categories 
 - Names of the viewer's own group and of Friendly characters are green
 - Names of Enemies are red
 - Names of Neutral characters are white
+- Names of objects with no group are white
 - Character names are colored this way in the world
 - Character names are colored this way in the UI labels

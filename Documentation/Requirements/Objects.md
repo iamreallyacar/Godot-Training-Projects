@@ -48,6 +48,7 @@
 - Every object is controlled by a player or by the computer
 - A tag can make what it contributes depend on who controls the object (for example, Store appears only when the object is controlled by the computer)
 - Player control requires the Character tag
+- Player control and computer control both sit above Auto Combat: either can act through Auto Combat, and computer control also has its own actions that Auto Combat does not cover (see [[Requirements/Auto Combat]])
 
 ## Click Resolution
 

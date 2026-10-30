@@ -8,8 +8,8 @@
 
 ## Defeat and Drops
 
-- An object that comes back after defeat (players, recruited NPCs, NPCs that respawn) keeps its inventory and equipment
-- An object that is gone for good after defeat (ordinary enemies, named monsters, random NPCs, crates) disappears and drops its inventory and equipment on its tile
+- An object that comes back after defeat keeps its inventory and equipment: player characters, objects with a companion status and objects with the Respawns tag
+- Every other object is gone for good after defeat (such as ordinary enemies, named monsters, boss monsters, random NPCs and crates); it disappears and drops its inventory and equipment on its tile
 
 ## Player Death
 

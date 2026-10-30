@@ -2,14 +2,19 @@
 
 Pets, slaves and masters are NPCs. Party rules are in [[Requirements/Teams]] and [[Requirements/NPC AI]].
 
-- Pets, slaves and masters have a species
-- Pets, slaves and masters have a class
-- Pets, slaves and masters have equipment slots
 - Pets, slaves and masters outside a party belong to the Default Friendly group (see [[Requirements/Teams#Groups]])
 - A resident counts towards the Population of the settlement they reside in
 - Only residents can be party members
 - A master that has not been recruited can be a party member without being a resident
 - Pets and slaves do not leave a settlement on their own
+
+## Companion Statuses
+
+- Companion statuses are tags in three exclusive groups; an object has at most one tag from each group
+- Ownership: Pet, Slave or Master; it records the player it belongs to
+- Settlement status: Resident or Livestock; it records the settlement
+- Assignment: Job or Party Member; it records the settlement job or the player's party
+- Converting, banishing and paying off a master swap or remove these tags
 
 ## Residents and Livestock
 
@@ -91,9 +96,8 @@ A master is an NPC that owns a player as a slave.
 - The master becomes a resident of the player's Home Settlement
 - A master that is a resident can be removed from the party
 - A master that is a resident can be paid off for 1,000,000 Moni
-- Paying a master off removes the master status
+- Paying a master off swaps the Master tag for the Pet tag; the Resident tag stays
 - Paying a master off does not remove the NPC
-- A paid off master remains a pet resident
 - A master cannot be paid off before they are a resident
 
 # Party
@@ -107,7 +111,7 @@ Party behavior is in [[Requirements/NPC AI#Party Member Behavior]].
 
 # Offspring
 
-- Left-clicking a nearby NPC whose Affinity towards the player is Loved or higher offers a mating option in the dialogue
+- Talking to a nearby NPC whose Affinity towards the player is Loved or higher offers a mating option in the dialogue
 - Mating works regardless of species
 - Mating works regardless of gender
 - Mating starts the Taiko Drum minigame (see [[Requirements/Minigames#Taiko Drum]])
@@ -118,9 +122,11 @@ Party behavior is in [[Requirements/NPC AI#Party Member Behavior]].
 - A player can mate with each NPC at most once per week
 - An egg is either fertilized or unfertilized
 - A small percentage of eggs are fertilized
-- Eggs are food
+- Eggs have the Food category tag
 - An egg is placed as furniture
+- A fertilized egg has the Hatches tag
 - A fertilized egg hatches automatically after a period of time
+- Hatching removes the egg and creates a new object; the egg does not become the creature
 - An unfertilized egg never hatches
 - Offspring inherit the species of one of their two parents
-- Offspring start as a pet with livestock status
+- Offspring start with the Pet and Livestock tags

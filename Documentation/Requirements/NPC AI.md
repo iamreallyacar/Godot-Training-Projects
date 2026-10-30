@@ -1,54 +1,50 @@
 # NPC Design Principle
 
-- Features are modular properties, not fixed by an NPC's kind
-- No feature is hard-coded to be missing from an NPC
-- Every NPC has Affinity towards each player
-- Every NPC belongs to a group (see [[Requirements/Teams]])
+- NPCs follow the object model: what an NPC has and does comes from its tags (see [[Requirements/Objects]])
 - Any NPC can be recruited (see [[Requirements/Humiliation#Challenge Duels]] and [[Requirements/Companions#NPC Master]])
 
 # Death and Replacement
 
 Party member and resident respawn is in [[Requirements/Death#Resident and Party Member Death]].
 
-- An NPC can be Consistent
+- Consistent, Respawns and Replaced are tags
 - A Consistent NPC is the same character in every playthrough
-- An NPC can Respawn
 - A Respawning NPC returns 7 days after death
-- An NPC can be Replaced
 - A Replaced NPC leaves a role that is refilled by a new NPC on the weekly cycle (see [[Requirements/Time#Weekly Cycle]])
 - The new NPC is not the dead NPC
-- A recruited NPC respawns 7 days after death, whatever its kind
+- A recruited NPC respawns 7 days after death, whatever its tags
 - A resident, livestock and party member counts as recruited
 - A Healer revives a dead party member or resident immediately (see [[Requirements/Settlement#NPC Roles]])
 
-## NPC Kinds
+## NPC Presets
 
-| Kind | Consistent | Respawns | Replaced |
-| :--- | :---: | :---: | :---: |
-| Unique NPC | Yes | Yes | No |
-| Persistent generated NPC | No | Yes | No |
-| Fixed-role NPC | No | No | Yes |
-| Random NPC | No | No | No |
-| Boss monster | Yes | No | No |
-| Named monster | No | No | No |
-| Ordinary enemy | No | No | No |
+- The NPC kinds are content presets: named bundles of the Consistent, Respawns, Replaced and Wanders tags and a starting group
+- This table is content, to be moved to content data
+
+| Preset | Consistent | Respawns | Replaced | Wanders | Starting Group |
+| :--- | :---: | :---: | :---: | :---: | :--- |
+| Unique NPC | Yes | Yes | No | Not defined yet | Not defined yet |
+| Persistent generated NPC | No | Yes | No | Not defined yet | Not defined yet |
+| Fixed-role NPC | No | No | Yes | Not defined yet | Default Friendly |
+| Random NPC | No | No | No | Yes | Default Neutral |
+| Boss monster | Yes | No | No | Not defined yet | Not defined yet |
+| Named monster | No | No | No | Not defined yet | Not defined yet |
+| Ordinary enemy | No | No | No | Not defined yet | Not defined yet |
 
 - Unique NPCs are the same in every playthrough
 - Fixed-role NPCs are the NPCs of the roles in [[Requirements/Settlement#NPC Roles]]
 - Boss monsters are the same in every playthrough
 - Named monsters are strong monsters that spawn randomly, for example in random dungeons
 
-## Default Groups
-
-- Fixed-role NPCs start in the Default Friendly group
-- Random NPCs start in the Default Neutral group
-
 # Behavior
+
+- AI behaviours are tags on computer-controlled Actors: Wanders, Party Follower and Selfish
 
 ## Sight
 
 - Every character has a sight range
-- Sight range is a circle of 7 tiles radius
+- Sight range is a circle; its radius in tiles is set per species in content
+- Other mechanics may raise the sight range later
 - A character sees an enemy that is inside its sight range
 
 ## Enemy Behavior
@@ -60,10 +56,12 @@ Party member and resident respawn is in [[Requirements/Death#Resident and Party 
 
 ## Wandering
 
-- Random Friendly and Neutral NPCs wander across the map
+- An NPC with the Wanders tag wanders across the map
+- The Random NPC preset has the Wanders tag
 
 ## Party Member Behavior
 
+- Party members have the Party Follower tag
 - Party members follow the player instead of wandering
 - Party members fight automatically without waiting for the player (see [[Requirements/Teams#Fighting]])
 - Each party member has AI settings
@@ -73,7 +71,7 @@ Party member and resident respawn is in [[Requirements/Death#Resident and Party 
 
 ## Selfish AI
 
-- A master that is not yet a resident fights using Selfish AI (see [[Requirements/Companions#NPC Master]])
+- A master that is not yet a resident has the Selfish tag and fights using Selfish AI (see [[Requirements/Companions#NPC Master]])
 - Selfish AI does not help the player
 - Selfish AI only defends the master itself
 

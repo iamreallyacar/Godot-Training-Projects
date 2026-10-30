@@ -1,10 +1,12 @@
 # Affinity
 
+- Affinity is a tag; the Character tag includes it (see [[Requirements/Characters]])
+- Only objects with the Affinity tag can be gifted and have Affinity tiers
 - Affinity is a number
 - Affinity has no minimum
 - Affinity has no maximum
-- Each NPC tracks a separate Affinity towards each player
-- Players do not track Affinity towards NPCs
+- An object with the Affinity tag tracks a separate Affinity towards each player character, up to 4 (one per character slot, see [[Requirements/Multiplayer#Character Slots]])
+- A character does not track Affinity while it is controlled by a player
 - Affinity is divided into 9 tiers
 - Each NPC's tier towards a player is decided by its Affinity towards that player
 
@@ -48,9 +50,9 @@
 
 # Karma
 
-- Karma is tracked for players only
-- NPCs do not have Karma
-- Each player has their own Karma
+- Karma is a property of the Character tag
+- Karma changes only while the character is controlled by a player
+- Each character has its own Karma
 - Karma ranges from -100 to +100
 - Karma starts at 0
 - Completing a quest raises Karma

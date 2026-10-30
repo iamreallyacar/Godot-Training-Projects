@@ -140,6 +140,7 @@
 		- A fertilized egg has a Hatches tag. Hatching removes the egg and creates a new object; the egg does not become the creature.
 		- Objects with no group show their names in white, like Neutral characters.
 		- Karma sits on Character and changes only while the character is controlled by a player.
+		- Wanders and starting group of the other NPC presets stay "not defined yet"; the user will rethink enemy groupings later. Boss monsters drop their loot and never respawn. A paid-off master becomes a Pet; "Pet" means companion and may be renamed later.
 	- Step 3, chunks 6 and 7 (Settlement, Settlement Jobs, World, Time, Quests, Controls, User Interface, Multiplayer, Save and Load, Turn Rules, Minigames) decisions:
 		- Storage is a tag that requires Inventory and holds the shared toggle, the filter and the priority slider. Any object can have it. The private/shared toggle is kept only in `Settlement.md`; `Settlement Jobs.md` refers to it.
 		- Livestock requires Character.
@@ -164,7 +165,7 @@
 		- `Species.md` lists a ranged slot but its slot table has no Ranged column; the user will define ranged slots per species as content.
 	- Progress and next steps:
 		- Steps 1 and 2 are done. Step 3 chunks 1 to 7 have been discussed; the proposals under Still open still need the user's answer. Chunk 4 found that barehanded and ranged base rolls are still undecided, so an object without a weapon cannot deal damage yet.
-		- Requirements writing: chunks 1 to 4 and the general model (`Requirements/Objects.md`) are written. Next is chunk 5. Missing formulas and rules are written as "not defined yet" in the requirement files, so searching for that phrase lists them.
+		- Requirements writing: chunks 1 to 5 and the general model (`Requirements/Objects.md`) are written. Next are chunks 6 and 7. Missing formulas and rules are written as "not defined yet" in the requirement files, so searching for that phrase lists them.
 		- Next: the user starts the `requirements` skill in a new session to write the decisions above (chunks 1 to 7 and the general model) into the requirement files, then the `design` discussion continues with the Still open items and step 4 (content data format and location).
 		- Later chunks may change earlier decisions; when they do, update the decision here and the requirement it was written into.
 	- Suggested approach for the agent:
