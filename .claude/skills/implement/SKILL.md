@@ -33,7 +33,7 @@ This is the last check that the requirements are complete enough to implement wi
 	- details with no Confirmed requirement
 	- contradictions or ambiguity within the related requirements
 	- contradictions between the requirements and the existing code or tests
-5. If anything is found in step 4, present it as numbered questions, tell the user to resolve them with the `requirements` skill, and stop. Do not plan around a gap.
+5. If anything is found in step 4, present it as numbered questions, tell the user to resolve them with the `design` skill, and stop. Do not plan around a gap.
 6. Repeat until nothing is found.
 7. If needed, refine the Task List entry so its objective is clear.
 8. If the task covers more than about five requirement IDs or touches more than two systems, propose splitting it.

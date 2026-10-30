@@ -5,7 +5,7 @@
 1. Finish the tag-based object model ("everything is an object").
 	- Done: the model was designed with the user (`design` skill) and written into the requirements (`requirements` skill). The general model is in `Requirements/Objects.md`; the other requirement files apply it. The requirements are now the record of these decisions; this entry keeps only what is not written there.
 	- Remaining steps:
-		1. Settle the Still open items below with the user (`design` skill), and write what the user confirms into the requirements (`requirements` skill).
+		1. Settle the Still open items below with the user (`design` skill), which writes what the user confirms straight into the requirements.
 		2. Replace the four 32 x 32 placeholder icons in `Asset List.md` with 48 x 48 placeholders (every object now has a 48 x 48 sprite; asset work).
 		3. Move the content to content data: every table or list marked "content, to be moved to content data" in the requirement files goes into the JSON files (see the data layout under Input for the new `Documentation/Architecture.md`), and is deleted from the requirement file only once it is in its new home. The user decided this stays a task to be done, not started yet.
 	- Still open (proposals are not decisions until the user accepts them):
@@ -61,7 +61,7 @@
 		1. Wait until the user says all requirements are decided.
 		2. Agree with the user on the ID format, how Priority and Status are marked, and how code and tests cite IDs.
 		3. Add the IDs and Priority to every requirement, then rewrite `tools/audit_requirements.py` to check them. The audit should also flag a property whose definition states no merge rule (see `Requirements/Objects.md`, Combining Tags).
-	- Decided: until this task is done, every statement in a requirement file counts as Confirmed (confirmed by the user; see the Current Phase Notes in the `requirements` skill).
+	- Decided: until this task is done, every statement in a requirement file counts as Confirmed (confirmed by the user; see the Current Phase Notes in the `design` skill).
 5. Decide when to rebuild basic infrastructure (networking, save files, title screen, pause menu, test scenario harness).
 	- Context:
 		- `Requirements/Turn Rules.md` already refers to saving, loading and the title screen, and every gameplay feature must follow host/client rules, so infrastructure may need to come before gameplay systems.

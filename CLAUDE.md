@@ -32,8 +32,7 @@ The project is in the requirements rewrite phase. No coding is being done, so th
 
 The user starts skills. Do not start one on your own; if a request belongs to a skill that is not active, name the skill and wait.
 
-- `requirements`: checking requirements for contradictions and lack of clarity, writing requirements from the user's descriptions, and updating `Documentation/Questions.md`. Strict and thorough.
-- `design`: high-level and big-picture decisions, such as the architecture or the tag-based object model. Open thinking, criticism and bold proposals.
+- `design`: gameplay and big-picture decisions, such as the architecture or the tag-based object model, and writing what the user confirms straight into the requirements. Open thinking, criticism and bold proposals.
 - `implement`: implementing one Task List entry, from readiness check through tests, code and verification.
 
 ## Default Workflow
@@ -42,7 +41,7 @@ Use this when no skill is active.
 
 1. Read the request, then search the trusted sources for related information.
 2. If the request is too large or vague, say so and propose a breakdown.
-3. If the request is requirement, design or implementation work, name the matching skill and stop.
+3. If the request is requirement, design or implementation work (requirement and design work both belong to `design`), name the matching skill and stop.
 4. Otherwise, do exactly what was asked and nothing more.
 5. Report what changed, the files you read, any assumptions and any open questions.
 
@@ -70,7 +69,7 @@ Applied Insanity is a turn-based, sandbox, roguelike RPG with base building elem
 
 These descriptions are pointers, not content. Open and read the relevant files; never answer from these descriptions.
 
-- `.claude/skills/`: the `requirements`, `design` and `implement` skills
+- `.claude/skills/`: the `design` and `implement` skills
 - `GEMINI.md`: instructions for the separate git agent
 - `Documentation/README.md`: table of contents for the requirement files and other documents
 - `Documentation/Requirements/`: requirement files
