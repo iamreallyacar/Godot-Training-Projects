@@ -51,7 +51,6 @@
 		- Which rule each property uses when two tags give it.
 		- Content data format and location.
 		- Chest filter with three states per category box (empty, ticked, crossed out). Proposal awaiting the user's answer: an object is accepted when it has at least one ticked category tag and no crossed-out category tag; if no box is ticked, the chest accepts every object without a crossed-out tag.
-		- Is Shield a weapon type (so an item cannot be both a Sword and a Shield), or a separate tag that can sit beside one weapon type?
 	- Step 3, chunk 1 (Characters) decisions:
 		- `Characters.md` maps to tags as proposed: its list of what a character has becomes the tags a Character tag requires; parts that non-characters also use (such as Inventory, and Body for equipment slots) become independent tags.
 		- An Actor tag gives energy and turns. A Character tag is a bundle of Actor with the stat tags (see chunk 2), Body, Appearance and Humiliation.
@@ -103,6 +102,17 @@
 		- Tool kinds and the skill each trains stay in requirements; specific tools and outputs are content. An item with several tool-kind tags works as each of them.
 		- Walls, doors and ladders become mechanic tags (such as Edge Placed, Blocks Movement, Blocks Vision, Door); specific walls and doors are content.
 		- A Station tag names its production skill; the five stations are content. Any object can have the Station tag, including a character. The Settlement Management Board is its own tag.
+	- Step 3, chunk 4 (Combat, Hit Rules, Auto Combat, Arithmetic, Death, Humiliation) decisions:
+		- Shield stays in hand slots. It is its own tag (Protection and Dodge, fits hand slots), not a weapon type, and it is exclusive with weapon types: a hand item is either a weapon or a shield. Wielding styles stay as they are. (A separate shield slot was rejected: it would make shields free and break the hand-based wielding styles.)
+		- An object without the Skills tag counts every skill as level 0. An object without equipment has 0 Protection and 0 Dodge.
+		- Every object with Health offers Attack in its middle-click menu, so objects with no relation (like a dummy or crate) can be attacked.
+		- The death penalty can pick STR, END, DEX, PER, LER, WIL and CHA. It cannot pick SPD or LUK; that penalty would be too great.
+		- Player control requires the Character tag.
+		- Only objects with the Character tag offer challenge duels.
+		- Auto Combat Preferences belong to the Actor tag.
+		- Humble and Brat are trait tags with their own rules; they stay in requirements.
+		- `Combat.md`, `Hit Rules.md`, `Auto Combat.md` and `Arithmetic.md` otherwise stay as they are.
+		- Therapy cost becomes `Humiliation × a random whole number from 100 to 500` Moni (every whole number equally likely), replacing `round(100 × Humiliation × Random(1.0 to 5.0))`, so it uses only integers as `Arithmetic.md` requires.
 	- Ideas raised, not decided:
 		- Placed objects could contribute to their map's properties (for example a spirit stone raising map max SP). This could become the base for feng shui, which `Game Design.md` says affects more than cultivation. Discuss in chunk 6 or later.
 	- Conflicts found in the requirements, not yet resolved:
@@ -111,8 +121,8 @@
 		- `Species.md` lists a ranged slot but its slot table has no Ranged column; the user will define ranged slots per species as content.
 		- `Characters.md` says every character has a tool belt and `Inventory.md` says only players have one; resolved by the chunk 1 decision, still to be written into both files.
 	- Progress and next steps:
-		- Steps 1 and 2 are done. Step 3 chunks 1 to 3 are done; chunks 4 to 7 are not started.
-		- Next: the user starts the `requirements` skill in a new session to write the decisions above (chunks 1 to 3 and the general model) into the requirement files, then the `design` discussion continues with chunk 4.
+		- Steps 1 and 2 are done. Step 3 chunks 1 to 4 are done; chunks 5 to 7 are not started. Chunk 4 found that barehanded and ranged base rolls are still undecided, so an object without a weapon cannot deal damage yet.
+		- Next: the user starts the `requirements` skill in a new session to write the decisions above (chunks 1 to 4 and the general model) into the requirement files, then the `design` discussion continues with chunk 5.
 		- Later chunks may change earlier decisions; when they do, update the decision here and the requirement it was written into.
 	- Suggested approach for the agent:
 		1. Use the `design` skill; search every requirement file for species, class, item, NPC, character and role terms that would become tags.
