@@ -50,20 +50,18 @@
 	- Still open:
 		- Which rule each property uses when two tags give it.
 		- Content data format and location.
-		- Gender: is it exclusive (one per object)?
-		- A Species tag added mid-game: do its starting values (attribute levels, skills, traits) apply, as a class's do?
-		- Two Species tags on one object: how do their base stats and equipment slots combine?
-		- Inventory visual: does an object that is also a character always use its sprite in the inventory, or only when it has no inventory icon?
 	- Step 3, chunk 1 (Characters) decisions:
 		- `Characters.md` maps to tags as proposed: its list of what a character has becomes the tags a Character tag requires; parts that non-characters also use (such as Inventory, and Body for equipment slots) become independent tags.
 		- An Actor tag gives energy and turns. A Character tag is a bundle of Actor with Stats, Progression, Body, Appearance and Humiliation.
 		- Only objects with HP can be attacked.
 		- Species, class and appearance options, base stats, starting skills, starting traits and equipment slots per species group are content data. The user will define which species have a ranged slot.
 		- Order: the species sets a starting value, then the class adds its modifier. A class modifier always adds.
-		- Species and Class are not exclusive.
+		- Species, Class and Gender are not exclusive.
+		- Gender has no mechanic; it is a roleplay choice. Gender tags (for example "it is a boy" and "it is a girl") can be on the same object.
 		- A class added mid-game adds its flat stat bonus.
-		- An object can need a different visual for each location. Every visual is a placeholder until the art is made. A missing visual or portrait fails loudly; it is never substituted.
-		- An object that is an item or armor and also a character can use its sprite in the inventory.
+		- Species combine like classes: each Species tag adds its values, including equipment slot counts (for example, 2 hands plus 8 hands is 10 hands). A Species tag added mid-game also adds. This may change later if it proves too strong.
+		- An object has one sprite. It is used both on the map and as the inventory icon.
+		- Every sprite and portrait is a placeholder until the art is made. A missing sprite or portrait fails loudly; it is never substituted.
 		- Any object can have status effects, not only characters.
 		- Every character has a tool belt; it is only used while the character is controlled by a player.
 		- `Questions.md` is outdated and is left alone until the requirement work is done.
