@@ -1,12 +1,12 @@
 # Status Effects
 
-- A status effect is a temporary tag (see [[Requirements/Objects#Lifetime]]), except where its rules say otherwise
+- A status effect is a temporary or removable tag (see [[Requirements/Objects#Lifetime]])
 - Any object can have status effects
 - All status effects are listed in this catalog
 
 ## Catalog
 
-- Humiliated (see [[Requirements/Humiliation]])
+- Humiliated (see [[Requirements/Humiliation]]); a removable tag
 - Memory of Defeat (see [[Requirements/Humiliation#Memory of Defeat]])
 - Breaking Through (see [[Requirements/Cultivation]])
 - Breakthrough failure effects (see [[Requirements/Cultivation#Failure Penalties]])
@@ -22,6 +22,6 @@
 - Fatigue lowers STR, END, DEX, PER, LER, WIL and CHA by 50%
 - Both are percentage modifiers and add with each other and with the Humiliation debuff (see [[Requirements/Arithmetic#Percentage Modifiers]])
 - Neither Starvation nor Fatigue kills
-- Starvation and Fatigue are removable tags, not temporary tags
+- Starvation and Fatigue are removable tags
 - Starvation is removed when the character's Hunger rises above 0
 - Fatigue is removed when the character's Sleep rises above 0

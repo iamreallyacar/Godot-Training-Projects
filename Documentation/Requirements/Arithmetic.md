@@ -9,7 +9,7 @@ These functions and rules are used by the other requirement files.
 
 - Percentage modifiers to a value add together
 - They apply after flat bonuses: `(base + flat bonuses) × (1 + sum of percentages)`
-- An attribute level lowered by percentage modifiers never falls below 0 (for example Humiliation 100, Starvation and Fatigue together lower attributes by 150%, which gives 0)
+- A stat lowered by percentage modifiers never falls below 0, attribute levels and maxima such as Max HP included (for example Humiliation 100, Starvation and Fatigue together lower attributes by 150%, which gives 0)
 
 ## curve
 
