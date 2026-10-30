@@ -3,31 +3,50 @@
 - Each stat in the Stat Catalog has one purpose
 - A stat can have a current value and a max value
 - HP, SP, Stamina, Hunger and Sleep have a current value and a max value
-- Reaching 0 HP defeats the character
+- Reaching 0 HP defeats the object
+- Only objects with the Health tag can be attacked
 - When a max value drops below its current value, the current value is set to the new max
 - A current value that is within the new max is unchanged
 - Which stats levelling by skills, food and cultivation can raise is in [[Requirements/Progression#Terminology]]
 - The Humiliation debuff lowers the attributes (see [[Requirements/Humiliation#Humiliation Debuff]])
 
+## Stat Tags
+
+- Each group of stats belongs to a tag: Health (HP), Spirit (SP), Stamina, Hunger, Sleep, Attributes, Skills, Progression and Cultivation
+- The Attributes tag holds every attribute's level, exp and Potential
+- The Skills tag holds every skill's level, exp and Potential
+- The Progression tag holds the character level, character exp and trait points
+- The Cultivation tag holds the cultivation tier and cultivation exp
+- The Skills tag requires the Attributes tag
+- A tag with a stat derived from attributes (such as Max HP, Max Stamina or Max Carry Weight) requires the Attributes tag
+- An object with a derived stat has the Attributes tag, even if every attribute is 0
+
 ## Attributes
 
-- The attributes are STR, END, DEX, PER, LER and WIL
-- Attributes are levelled by skills and food (see [[Requirements/Progression#Attribute Exp]])
+- The attributes are STR, END, DEX, PER, LER, WIL, CHA, SPD and LUK
+- STR, END, DEX, PER, LER, WIL and CHA are levelled by skills and food (see [[Requirements/Progression#Attribute Exp]])
+- SPD and LUK have Potential like every attribute, but skills and food do not raise them
 - Each attribute scales one or more stats in the Stat Catalog or is used directly in a formula
 - Which skills train each attribute is in [[Requirements/Skills#Skill Catalog]]
-- Max HP is `3 × END + STR + WIL / 2`
-- Max Stamina is `curve(END + sum of all skill levels, 30, 10, 60) + 15` (see [[Requirements/Arithmetic#curve]])
+- Each derived max is a flat value from content plus its formula
+- Max HP is `flat value + 3 × END + STR + WIL / 2`
+- Max Stamina is `flat value + curve(END + sum of all skill levels, 30, 10, 60) + 15` (see [[Requirements/Arithmetic#curve]])
 - The sum of all skill levels counts every skill the character has; a skill the character does not have counts as 0
-- Max HP is derived from the attributes only; the species does not set it (see [[Requirements/Species#Base Stats]])
+- Max SP is a flat value plus an amount based on LER and WIL; that formula is not defined yet
+- Max Carry Weight is a flat value plus an amount based on STR; that formula is not defined yet
+- An inventory with 0 Max Carry Weight is limited only by its slots
 
-| Attribute | Name       | Scales                                           |
-| :-------- | :--------- | :----------------------------------------------- |
-| **STR**   | Strength   | Max Carry Weight, Max HP                         |
-| **END**   | Endurance  | Max Stamina, Max HP                              |
-| **DEX**   | Dexterity  | ToHit (see [[Requirements/Hit Rules#Hit Check]]) |
-| **PER**   | Perception | ToEva (see [[Requirements/Hit Rules#Hit Check]]) |
-| **LER**   | Learning   | Max SP                                         |
-| **WIL**   | Will       | Max HP, Max SP                                   |
+| Attribute | Name       | Scales                                           | Raised By |
+| :-------- | :--------- | :----------------------------------------------- | :--- |
+| **STR**   | Strength   | Max Carry Weight, Max HP                         | Skills, food |
+| **END**   | Endurance  | Max Stamina, Max HP                              | Skills, food |
+| **DEX**   | Dexterity  | ToHit (see [[Requirements/Hit Rules#Hit Check]]) | Skills, food |
+| **PER**   | Perception | ToEva (see [[Requirements/Hit Rules#Hit Check]]) | Skills, food |
+| **LER**   | Learning   | Max SP                                           | Skills, food |
+| **WIL**   | Will       | Max HP, Max SP                                   | Skills, food |
+| **CHA**   | Charisma   | Merchant trade prices, such as at the Slave Merchant and the Pet Merchant | Skills, food (which ones is not defined yet) |
+| **SPD**   | Speed      | How fast the character gains energy to act (see [[Requirements/Turn Rules#Energy and Time]]) | Breakthrough, cultivation |
+| **LUK**   | Luck       | Luck-based events, such as loot drops            | Breakthrough, traits, gear |
 
 ## Stat Catalog
 
@@ -53,14 +72,6 @@
 | :--- | :--- | :--- | :--- | :--- |
 | **Protection** | Protection | Defence value that reduces physical damage (see [[Requirements/Hit Rules#Protection Reduction]]) | | Worn armor (see [[Requirements/Equipment#Armor]]) |
 | **Dodge** | Dodge | Evade value used in the hit check (see [[Requirements/Hit Rules#Hit Check]]) | | Worn armor (see [[Requirements/Equipment#Armor]]) |
-
-### General
-
-| Stat | Key | Purpose | Scaled By | Restored / Raised By |
-| :--- | :--- | :--- | :--- | :--- |
-| **Speed** | Spd | How fast the character gains energy to act (see [[Requirements/Turn Rules#Energy and Time]]) | | Breakthrough, cultivation |
-| **Luck** | Luk | Affects luck-based events, such as loot drops | | Breakthrough, traits, gear |
-| **Charisma** | Cha | Affects merchant trade prices, such as at the Slave Merchant and the Pet Merchant | | |
 
 ### Elements
 

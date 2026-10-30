@@ -44,7 +44,7 @@ These values will become named constants so they can be tweaked.
 ## Process
 
 - A breakthrough takes 100 turns (1 in-game hour)
-- During a breakthrough the character cannot move or act
+- During a breakthrough the character has the Breaking Through status effect, which stops it moving or acting; it ends when the breakthrough ends
 - Allies can defend the character during a breakthrough
 - A breakthrough consumes its SP turn by turn over its 100 turns, not at the start
 - A breakthrough consumes SP from the map first
@@ -61,6 +61,8 @@ These values will become named constants so they can be tweaked.
 
 # Manuals
 
+- A manual is an item with the Readable tag; reading it applies its effects, as eating applies an Edible item's effects
+- A cultivation manual is used up when read
 - There is one cultivation manual for each element: Fire, Water, Earth, Metal and Wood
 - Reading a cultivation manual gives cultivation exp
 - Reading a cultivation manual gives element affinity in its element

@@ -48,6 +48,6 @@ Resident status, livestock status and conversion are in [[Requirements/Companion
 - Producing milk or eggs trains the Lactation or Egg Laying skill
 - Each successful production trains the associated skill
 - A higher skill raises the daily success rate up to 50% milk and 50% egg
-- Lactation and Egg Laying train Max Stamina when used (see [[Requirements/Skills]])
+- Lactation and Egg Laying train END when used (see [[Requirements/Skills]])
 - An NPC keeps its Lactation and Egg Laying skill levels when it becomes a resident
 - Player characters can have Lactation and Egg Laying skills

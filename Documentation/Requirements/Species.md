@@ -32,9 +32,9 @@
 
 This table is being filled in. It is content, to be moved to content data.
 
-- The STR, END, DEX, PER, LER and WIL values are the species' starting attribute levels
+- The STR, END, DEX, PER, LER, WIL, CHA, SPD and LUK values are the species' starting attribute levels
 - There is no default starting attribute level; every species states its own
-- Max HP and Max Stamina are derived and are not in this table (see [[Requirements/Stats#Attributes]])
+- Each species gives the flat values of the derived maxima (Max HP, Max Stamina, Max Carry Weight); the table has no columns for them yet (see [[Requirements/Stats#Attributes]])
 
 | Species | MAX SP | MAX HGR | MAX SLP | STR | END | DEX | PER | LER | WIL | CHA | LUK | SPD |
 | --------- | ------ | ------- | ------- | --- | --- | --- | --- | --- | --- | --- | --- | --- |

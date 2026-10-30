@@ -1,7 +1,7 @@
 # Inventory
 
 - Inventory has 100 slots
-- Inventory weight is limited by Max Carry Weight (see [[Requirements/Stats#Stat Catalog]])
+- Inventory weight is limited by Max Carry Weight, except that 0 Max Carry Weight means only the slots limit it (see [[Requirements/Stats#Attributes]])
 - Picking up items merges into matching stacks before using empty slots
 - Moving items between inventory slots costs 0 turns
 - Moving items between equipment slots costs 0 turns

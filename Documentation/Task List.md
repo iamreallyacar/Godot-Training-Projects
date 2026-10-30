@@ -54,6 +54,7 @@
 		- One ranked list of tags. Proposal awaiting the user's answer: a single ordered list of tags decides layer 3 of click resolution (the highest-ranked tag offering a left-click or right-click interaction wins), the inventory right-click action, the order of objects sharing a tile, and the Info Hub order. A content entry may override its own left-click and right-click. This would replace the decision that every content entry declares its primary and secondary interaction.
 		- Info Hub. Proposal awaiting the user's answer: it shows any object with the Attributes tag, and only the rows for the tags the object has (a crate shows its name and HP).
 		- Offspring of a parent with several species: does it inherit all species of one parent, or one species tag picked from either parent?
+		- The STR part of the Max Carry Weight formula and the Max SP formula (the user is looking for references).
 		- What Starvation and Fatigue do (removed from the status effect catalog until defined).
 		- Chest filter with three states per category box (empty, ticked, crossed out). Proposal awaiting the user's answer: an object is accepted when it has at least one ticked category tag and no crossed-out category tag; if no box is ticked, the chest accepts every object without a crossed-out tag.
 	- Step 3, chunk 1 (Characters) decisions:
@@ -91,6 +92,8 @@
 		- Manuals have a Readable tag that works like Edible, with effects when read.
 		- A breakthrough gives the character a temporary Breaking Through status effect that stops it moving or acting.
 		- Defeat and drops: an object that comes back after defeat (players, recruited NPCs, NPCs that respawn) keeps its inventory and equipment. An object that is gone for good (ordinary enemies, named monsters, random NPCs, crates) disappears and drops its inventory and equipment on its tile.
+		- Lactation and Egg Laying train END. A cultivation manual is used up when read.
+		- Stat tag contents: Attributes holds every attribute's level, exp and Potential; Skills holds skill levels, exp and Potential; Progression holds character level, character exp and trait points; Cultivation holds the tier and cultivation exp.
 		- For chunk 4: the death penalty can pick CHA. Whether the Humiliation debuff lowers CHA is decided later.
 	- Step 3, chunk 3 (Items, Inventory, Equipment, Tools, Buildings) decisions:
 		- Item requires Material and Quality. The stack limit (1 to 999) is a property of the Item tag; each content entry sets its value.
@@ -155,11 +158,10 @@
 	- Ideas raised, not decided:
 		- Placed objects could contribute to their map's properties (for example a spirit stone raising map max SP). This could become the base for feng shui, which `Game Design.md` says affects more than cultivation. Discuss in chunk 6 or later.
 	- Conflicts found in the requirements, not yet resolved:
-		- `Settlement Jobs.md` says Lactation and Egg Laying train Max Stamina; `Skills.md` says they train END and its catalog says "(not defined yet)"; `Progression.md` says Max Stamina cannot be levelled by skills.
 		- `Species.md` lists a ranged slot but its slot table has no Ranged column; the user will define ranged slots per species as content.
 	- Progress and next steps:
 		- Steps 1 and 2 are done. Step 3 chunks 1 to 7 have been discussed; the proposals under Still open still need the user's answer. Chunk 4 found that barehanded and ranged base rolls are still undecided, so an object without a weapon cannot deal damage yet.
-		- Requirements writing: chunk 1 and the general model (`Requirements/Objects.md`) are written. Next is chunk 2.
+		- Requirements writing: chunks 1 and 2 and the general model (`Requirements/Objects.md`) are written. Next is chunk 3.
 		- Next: the user starts the `requirements` skill in a new session to write the decisions above (chunks 1 to 7 and the general model) into the requirement files, then the `design` discussion continues with the Still open items and step 4 (content data format and location).
 		- Later chunks may change earlier decisions; when they do, update the decision here and the requirement it was written into.
 	- Suggested approach for the agent:

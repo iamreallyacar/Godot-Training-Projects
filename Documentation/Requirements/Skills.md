@@ -5,9 +5,9 @@
 - Skills improve by using them
 - Each skill trains one attribute (see [[Requirements/Progression#Attribute Exp]])
 - An action trains only the skills it uses
-- PCs and NPCs can both learn and use any skill
+- Player-controlled and computer-controlled characters can both learn and use any skill
 - A skill the character does not have counts as level 0
-- Evasion starts at level 1 unless the character's species or class sets another level
+- An object without the Skills tag counts every skill as level 0
 - Skill exp, Potential and levelling are in [[Requirements/Progression#Skill Exp]]
 
 ## Production Skills
@@ -39,7 +39,7 @@
 
 ## Combat Skill Exp
 
-- Landing an attack on an Enemy or Neutral target gives 10 raw skill exp to the weapon skill
+- Landing an attack on an Enemy or Neutral target, or on a target with no group, gives 10 raw skill exp to the weapon skill
 - The attack gives this exp whatever damage it deals, even 0
 - An attack that misses gives 0 skill exp
 - Landing a physical attack while two-handing gives double raw skill exp (20) to the weapon skill
@@ -79,5 +79,5 @@
 | **Alchemy** | Production | LER | (not defined yet) | (not defined yet) |
 | **Cooking** | Production | LER | Prepare meal or food item | Cooking Station |
 | **Fishing** | Production | WIL | (not defined yet) | (not defined yet) |
-| **Lactation** | Livestock | (not defined yet) | Producing milk | Livestock status |
-| **Egg Laying** | Livestock | (not defined yet) | Producing an egg | Livestock status |
+| **Lactation** | Livestock | END | Producing milk | Livestock status |
+| **Egg Laying** | Livestock | END | Producing an egg | Livestock status |

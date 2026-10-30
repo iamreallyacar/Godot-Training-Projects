@@ -1,8 +1,8 @@
 # Terminology
 
-- An attribute is a stat that can be levelled by skills and food
-- The attributes are STR, END, DEX, PER, LER and WIL (see [[Requirements/Stats#Attributes]])
-- Max HP, Max SP, Max Stamina, Max Carry Weight, Cha, Luk, Spd and the elements cannot be levelled by skills or food (see [[Requirements/Stats#Stat Catalog]])
+- An attribute is a stat with its own level, exp and Potential (see [[Requirements/Stats#Attributes]])
+- STR, END, DEX, PER, LER, WIL and CHA can be levelled by skills and food
+- SPD, LUK, Max HP, Max SP, Max Stamina, Max Carry Weight and the elements cannot be levelled by skills or food (see [[Requirements/Stats#Stat Catalog]])
 - Raw exp is exp before Potential is applied
 
 # Potential
@@ -51,5 +51,5 @@
 
 # Starting Levels
 
-- Starting attribute levels are decided by the character's species and class
-- Starting skill levels are decided by the character's species and class
+- Each species tag adds its starting attribute and skill levels (see [[Requirements/Species]])
+- Each class tag then adds its modifiers (see [[Requirements/Class]])
