@@ -13,7 +13,7 @@
 
 ## Actor
 
-- The Actor tag gives an object energy and turns (see [[Requirements/Turn Rules]])
+- The Actor tag gives an object a Next Turn and turns (see [[Requirements/Turn Rules]])
 - The Actor tag requires the Attributes tag
 
 ## Gender

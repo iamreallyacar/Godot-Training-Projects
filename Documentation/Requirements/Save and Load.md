@@ -38,7 +38,7 @@
 - A save stores all positions
 - A save stores all stats
 - A save stores all inventories
-- A save stores all turn energy
+- A save stores every Actor's Next Turn
 - A save stores every object with its tags and each tag's own values
 - Totals (such as species plus class values, or stat bonuses from several tags) are calculated, not saved
 

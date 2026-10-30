@@ -1,15 +1,15 @@
 # World Clock
 
-The turn system itself (energy, who acts first, when time moves) is in [[Requirements/Turn Rules]]. This file covers how the clock and calendar are counted.
+The turn system itself (Next Turn, who acts first, when time moves) is in [[Requirements/Turn Rules]]. This file covers how the clock and calendar are counted.
 
 - The world has one clock shared by every map and every player
-- A tick is the smallest step of time
+- A tick is the unit time is measured in
 - 100 ticks make 1 clock turn
 - The clock moves like a Speed 100 character: it gains 1 clock turn every 100 ticks
 - 100 clock turns make 1 clock hour
 - 24 clock hours make 1 day
-- The clock advances only while time is moving (see [[Requirements/Turn Rules#When Time Moves]])
-- A map with no player on it is frozen and does not simulate
+- The clock advances only while time is moving, or by a world map step (see [[Requirements/Turn Rules#When Time Moves]])
+- A map where time is not moving is frozen and does not simulate (see [[Requirements/Turn Rules#When Time Moves]])
 
 # Calendar
 

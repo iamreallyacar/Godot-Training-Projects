@@ -1,5 +1,27 @@
 # Task List
 
+## Roadmap
+
+### Requirements Phase Exit Criteria
+
+Proposal: these criteria are not decisions until the user accepts them.
+
+The requirements phase closes when all of these are true:
+
+- [ ] The first-version scope is written down: every system is marked as in the first version or deferred.
+- [ ] Turn order is settled (Agent Task 6).
+- [ ] The Still open items of Agent Task 1 are decided or marked deferred.
+- [ ] Every Incomplete Requirements and Clarifying question for an in-scope system is answered and written into the requirements. Questions for deferred systems are marked deferred.
+- [ ] No in-scope requirement says "not defined yet". Each marker is replaced with a value or marked deferred.
+- [ ] No Contradiction Questions are open.
+- [ ] The user has reviewed every requirement file, and a consistency pass found no conflicts between files, no retired terms and no in-scope feature without defined multiplayer behaviour.
+- [ ] Requirement IDs and Priority are added, and `tools/audit_requirements.py` checks them (Agent Task 4).
+- [ ] `CLAUDE.md` is finished, and its references to skills and drafts match the files that exist.
+
+Only then is the "no implementation" rule in `CLAUDE.md` removed.
+
+These do not block closing the phase, but must be done before gameplay code: rewriting `Architecture.md`, moving content to content data, deciding when to rebuild infrastructure (Agent Task 5) and replacing the 32 x 32 placeholder icons.
+
 ## Agent Task
 
 1. Finish the tag-based object model ("everything is an object").
@@ -68,11 +90,24 @@
 	- Suggested approach for the agent:
 		1. Discuss with the user using the `design` skill, after the tag-based object model (Agent Task 1) is decided.
 6. Rethink the turn order (`design` skill).
+	- Done: Next Turn, per-map time, Hold, constant-rate pacing, sleep fast-forward and the 3-hour world map step are written into the requirements.
+	- Still open (proposals are not decisions until the user accepts them):
+		- How fast sleeping fast-forwards. Sleeping itself is still undefined (question 12).
+		- A world map step's cost in turns. Proposal: 1 turn.
+		- Whether roads stay in the game. The user said they are not needed for movement; `World.md` still generates them, and question 54 is about them.
+		- The Hold key and the Hold display on the Clock are written, but `Controls.md` does not list H yet.
+7. Rethink the weekly reset.
 	- Context:
-		- The user believes the turn rules in `Requirements/Turn Rules.md` may need changing and can be written better. This is the next discussion the user plans.
+		- World map steps now advance the clock by 3 hours, so a week (56 steps) passes quickly and players on other maps also feel it. The user expects the weekly cycle in `Requirements/Time.md` has to change.
 	- Suggested approach for the agent:
-		1. Read `Requirements/Turn Rules.md`, `Requirements/Time.md` and every requirement that mentions turns, energy or speed (SPD), and list what they say and where they conflict or are unclear.
-		2. Discuss the options with the user, keeping the tag model in mind (the Actor tag holds energy and turns; objects in an inventory or container do not take turns).
+		1. Discuss with the user how often maps should reset and what triggers it.
+8. Decide the shared multiplayer model.
+	- Context:
+		- The user is considering: all players start in one settlement and share main quest progress, the settlement and its storage; inventory, currency, town quests, Karma and reputation are personal; a newly claimed settlement belongs to its claimer; each player sets their own Home Settlement. Not written into the requirements: the user chose to stick with the current requirements first. The competitive mode is dropped for now.
+	- Open, if the model is adopted:
+		- Can other players enter a personal settlement, use its storage or order its residents?
+		- Who pays for shared settlement upgrades, and can any owner order residents or change settings?
+		- Does a character joining mid-game inherit main quest progress?
 
 ## User Tasks
 

@@ -103,8 +103,11 @@ The world map connects all local maps. It has no fog of war and is fully visible
 
 ## Movement
 
-- A world map step costs 5 turns (see [[Requirements/Turn Rules#What a Turn Costs]])
-- A world map step along a road costs 3 turns
+- A world map step is fast in map time and advances the clock by a large amount
+- A world map step's cost in turns is not defined yet (see [[Requirements/Turn Rules#What a Turn Costs]])
+- A world map step advances the clock by 3 hours
+- Roads do not change a world map step
+- A world map step drains Hunger and Sleep and runs down buffs by those 3 hours for the player and their party members
 - A world map step is paid up front and time passes sequentially (see [[Requirements/Turn Rules#What a Turn Costs]])
 - Each player is shown on the world map as their character sprite
 - Players can be on different world map tiles at the same time

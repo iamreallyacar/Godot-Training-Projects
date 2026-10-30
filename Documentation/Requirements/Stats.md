@@ -28,6 +28,7 @@
 - The attributes are STR, END, DEX, PER, LER, WIL, CHA, SPD and LUK
 - STR, END, DEX, PER, LER, WIL and CHA are levelled by skills and food (see [[Requirements/Progression#Attribute Exp]])
 - SPD and LUK have Potential like every attribute, but skills and food do not raise them
+- SPD never falls below 10, whatever lowers it
 - Each attribute scales one or more stats in the Stat Catalog or is used directly in a formula
 - Which skills train each attribute is in [[Requirements/Skills#Skill Catalog]]
 - Each derived max is a flat value from content plus its formula
@@ -47,7 +48,7 @@
 | **LER**   | Learning   | Max SP                                           | Skills, food |
 | **WIL**   | Will       | Max HP, Max SP                                   | Skills, food |
 | **CHA**   | Charisma   | Merchant trade prices, such as at the Slave Merchant and the Pet Merchant | Trading skill, food (which foods is not defined yet) |
-| **SPD**   | Speed      | How fast the character gains energy to act (see [[Requirements/Turn Rules#Energy and Time]]) | Breakthrough, cultivation |
+| **SPD**   | Speed      | How long the character's turns last (see [[Requirements/Turn Rules#Next Turn]]) | Breakthrough, cultivation |
 | **LUK**   | Luck       | Luck-based events, such as loot drops            | Breakthrough, traits, gear |
 
 ## Stat Catalog

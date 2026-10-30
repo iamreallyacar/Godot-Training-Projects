@@ -105,6 +105,8 @@
 - Clock shows the current time
 - Clock shows the current day of the week
 - Clock shows the current date
+- Clock shows when time is held on the player's map (see [[Requirements/Turn Rules#Hold]])
+- Clock shows who is holding
 
 ## Announcement Log
 

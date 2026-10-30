@@ -103,9 +103,7 @@ An existing requirement is ambiguous or incomplete, and its intended meaning nee
 
 ## Multiplayer
 
-104. Multiplayer sleep: when players are on different maps, does time skip only when everyone sleeps, or can each sleep independently?
 112. Relocation Deed: Known: the destination map is claimed as it is and its contents stay; the old tile becomes an unclaimed wild map and resets. Open: do the old settlement's structures, items and residents move to the destination, or are they lost at the reset?
-113. Animation pace: what is the minimum wait between ticks, in seconds?
 
 # Contradiction Questions
 

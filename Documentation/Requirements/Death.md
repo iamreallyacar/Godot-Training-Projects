@@ -15,7 +15,7 @@
 
 - A player who dies wakes up at once at their Home Settlement (see [[Requirements/Settlement#Home Settlement]])
 - A player who dies wakes up with full HP
-- A player who dies can act at once (see [[Requirements/Turn Rules#Energy and Time]])
+- A player who dies can act at once (see [[Requirements/Turn Rules#Next Turn]])
 - Death ends the fight
 - Death clears the player's queued actions
 - A player who dies never loses items

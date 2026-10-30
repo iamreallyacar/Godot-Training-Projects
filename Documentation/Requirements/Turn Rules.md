@@ -2,45 +2,68 @@
 
 These rules describe how the turn system works. They were agreed with the user on 2026-10-21. They are rules for the code, not player features.
 
-## Energy and Time
+## Next Turn
 
-- A tick is the smallest step of time (see [[Requirements/Time#World Clock]])
-- Every Actor has energy (see [[Requirements/Characters#Actor]])
-- Energy is stored as a debt: energy is 0 or below
-- An Actor can act when its energy is 0
-- Acting spends 10,000 energy
-- Spending 10,000 energy is one turn
-- Each tick, every Actor gains energy equal to its SPD (see [[Requirements/Stats]])
-- Energy gained cannot raise energy above 0
-- Energy cannot be saved up while an Actor is idle
-- A new Actor starts with energy 0
+- A tick is the unit time is measured in (see [[Requirements/Time#World Clock]])
+- Every Actor has a Next Turn: the number of ticks until it can act (see [[Requirements/Characters#Actor]])
+- An Actor can act when its Next Turn is 0
+- One turn lasts `10,000 / SPD` ticks (see [[Requirements/Stats]])
+- This length is exact and is not rounded
+- Acting adds the length of the action's turns to Next Turn
+- A change of SPD applies from the Actor's next action
+- As time moves, Next Turn counts down
+- Next Turn never goes below 0
+- Turns cannot be saved up while an Actor is idle
+- A new Actor starts with Next Turn 0
 - A new Actor can act at once
-- Energy is kept through saving, loading and changing maps
-- A player who dies has their energy set to 0 (see [[Requirements/Death#Player Death]])
-- Only Actors on loaded maps gain energy
-- Only Actors on loaded maps act
-- A loaded map is a map with a player on it
-- All loaded maps share one clock
-- All loaded maps share one turn order
+- Next Turn is kept through saving, loading and changing maps
+- A player who dies has their Next Turn set to 0 (see [[Requirements/Death#Player Death]])
+- Next Turn counts down only for Actors on active maps
+- Only Actors on active maps act
+- An active map is a map where time is moving (see [[#When Time Moves]])
+- All active maps share one clock
+- All active maps share one turn order
 
 ## When Time Moves
 
-- Time moves only while a player has an action
-- Time also moves while a player is still paying off a multi-turn action, such as a world map step
-- When no player needs time, time stops at once
-- NPCs that are ready when time stops still take their turns first
+- A player needs time while they have an action
+- A player also needs time while still paying off a multi-turn action, such as harvesting
+- Time moves on a map while a player on that map needs time and no player on that map is holding
+- Time does not move on any other map
+- A player's actions never move time on a map they are not on
+- The clock advances while time moves on at least one map
+- The clock advances at the same rate however many maps are active
+- A world map step also advances the clock directly, without moving time on any other map (see [[Requirements/World#Movement]])
+- When a map stops being active, time stops on it at once
+- NPCs that are ready when time stops on their map still take their turns first
 - Before any time passes, player actions that cannot make progress are cancelled
 - Only one turn cycle runs at a time
 - Loading a save stops the turn cycle
 - Returning to the title screen stops the turn cycle
 
+## Hold
+
+- A player holds by keeping the H key pressed
+- There is no toggle
+- Holding stops time on the holder's map for every player on that map
+- Holding does not affect other maps
+- A hold lasts until the player releases it or is no longer on that map
+- Several players on a map can hold at once
+- Time stays stopped until no player on that map is holding
+- An action clicked during a hold is queued until time moves
+- A player can leave a map during a hold, which ends their hold
+
 ## Pacing
 
 - Ready Actors act one after another in logic
-- After all ready Actors on a tick have acted, the game waits before the next tick
-- The wait is 0.2 seconds at base
-- The wait is `0.2 seconds × 100 / mean player Spd`
-- The wait has a minimum
+- Ticks pass at a constant rate while time is moving
+- The rate is `50,000 / mean player SPD` ticks per second
+- Mean player SPD counts only players on active maps
+- A turn at mean player SPD takes 0.2 seconds
+- The number of Actors does not change the rate
+- Sleeping fast-forwards only while no other player needs time
+- No other action fast-forwards
+- How fast sleeping fast-forwards is not defined yet
 - Animations of different Actors can play at the same time
 
 ## Who Acts
@@ -50,20 +73,20 @@ These rules describe how the turn system works. They were agreed with the user o
 - NPCs act by map, then by entity id
 - NPC order is fixed
 - A player with no action is left out of the turn order
-- A player with no action has their energy recovered to 0
+- A player with no action still has their Next Turn count down to 0
 - A ready NPC can never use up the turn of a player with no action
-- Time can still pass for everyone else while a player has no action
+- Time can still pass for everyone else on the map while a player has no action
 - A player who clicks after being idle is already ready
 - That player acts on the very next step
-- That player gains no extra turns, because energy cannot go above 0
+- That player gains no extra turns, because Next Turn cannot go below 0
 
 ## What a Turn Costs
 
-- Only the turn cycle spends energy
-- Energy is always spent before the action runs
+- Only the turn cycle adds to Next Turn
+- Next Turn is always added to before the action runs
 - An action that does something costs one turn
-- A world map step costs 5 turns (see [[Requirements/World#Movement]])
-- An auto attack's chasing step on the world map costs 5 turns
+- A world map step's cost is in [[Requirements/World#Movement]]
+- An auto attack's chasing step on the world map costs the same as a world map step
 - Multi-turn costs are paid up front
 - A world map step happens at once and the player then waits the remaining turns
 - A player action that does nothing costs nothing
@@ -100,10 +123,9 @@ These rules describe how the turn system works. They were agreed with the user o
 - Clients send actions to the host
 - Clients are told the results
 - Clients keep no turn order of their own
-- Players on different maps share the turn order
-- While one player acts, the other players' maps tick too
-- While one player acts, NPCs on the other maps act
-- While one player acts, the idle player waits
+- Players on different active maps share the turn order
+- While one player acts, a map with no player who needs time stays frozen
+- While one player acts, an idle player on the same map waits
 - A defeated NPC leaves the map at once, except an NPC that loses a challenge duel (see [[Requirements/Humiliation#Challenge Duels]])
 - A player who dies is moved home at once (see [[Requirements/Death#Player Death]])
 - A player who dies has their current action cancelled
