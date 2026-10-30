@@ -7,7 +7,7 @@
 
 ## Trait Points
 
-Trait points let players customise their character and give NPCs less role overlap.
+Trait points let players customise their character and make NPCs of the same class less alike.
 
 - Players and NPCs spend trait points the same way
 - Levelling up awards +1 trait point

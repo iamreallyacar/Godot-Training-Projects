@@ -2,11 +2,10 @@
 
 Resident status, livestock status and conversion are in [[Requirements/Companions#Residents and Livestock]]. Storage is in [[Requirements/Settlement#Storage]].
 
-- Residents have a job
+- A resident's assignment is a Job tag or a Party Member tag (see [[Requirements/Companions#Companion Statuses]])
 - Resident jobs are Farming, Lumber, Mining, Fishing, Training and Crafting
 - A job's output is the resident's settlement bonus
 - The party bonus of a party member is separate from the settlement bonus
-- A resident has one assignment: a job or the party
 - A resident assigned to the party keeps their resident status
 - A resident assigned to the party counts towards Population
 
@@ -21,8 +20,7 @@ Resident status, livestock status and conversion are in [[Requirements/Companion
 
 # Food
 
-- A player can set a storage container to private
-- A player can set a storage container to shared
+- Storage objects can be shared or private (see [[Requirements/Settlement#Storage]])
 - Residents and livestock can use shared containers
 - Residents eat from shared containers automatically
 - Residents take food from a shared container where they find it
@@ -41,6 +39,7 @@ Resident status, livestock status and conversion are in [[Requirements/Companion
 - Livestock take pasture from any container they can access
 - Livestock can access shared containers
 - Pasture is a plant that can be planted and harvested on wild maps
+- The Livestock tag requires the Character tag
 - Any NPC can be livestock, whatever its species, class or gender
 - Livestock do not work a job
 - Livestock cannot be assigned to the party

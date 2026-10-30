@@ -23,6 +23,8 @@ A map is any explorable area. A local map is a map that is entered from the worl
 
 Biomes use placeholder tile art until dedicated art is provided. A settlement is not a biome.
 
+This table is content, to be moved to content data.
+
 | Biome | Tile Texture | Terrain Features | Typical Resources |
 | :--- | :--- | :--- | :--- |
 | **Field** | Grass / Dirt | Open flatlands, plains | Wild herbs, seeds |
@@ -57,6 +59,7 @@ Biomes use placeholder tile art until dedicated art is provided. A settlement is
 - Every whole number from -3 to +3 is equally likely
 - Enemy levels cannot fall below 1
 - Wild maps spawn at most 20 enemies
+- Which content entries spawn in each biome is content
 
 ## Fog of War
 

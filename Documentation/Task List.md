@@ -29,7 +29,7 @@
 		- Goal: the flexibility is for gameplay, not only for development. Ridiculous objects, such as one that is an NPC when put down and an armor piece when worn, must be possible to implement from the start, even if gameplay does not use them yet.
 		- Model (design Option B): mechanic tags (such as Item, Edible, Actor, Placeable, Container, Station, Dialogue) are defined in requirements and code. Each mechanic tag declares its properties, the tags it requires, the interactions it contributes, the stat modifiers it contributes and the events it reacts to. Content entries (such as "12 in 1 Body Wash", Human, Warrior) are named bundles of tags with values.
 		- Composition rules decided once make combinations work without a rule per combination.
-		- Traits, status effects, species, classes and NPC roles are all tags (design Option D). They differ in lifetime: permanent, temporary or removable.
+		- Traits, status effects, species and classes are all tags (design Option D). An NPC's class is what was called its role; the term "role" is no longer used. They differ in lifetime: permanent, temporary or removable.
 		- A sub-tag is a tag that requires another tag and plugs into it. Example: a Merchant tag requires Dialogue and adds a Store option to it; a Therapist tag adds a Humiliation Treatment option.
 		- Some tags are exclusive (at most one per object).
 		- Classes are not hard-coded to be exclusive, but in the current version no non-exploit way to stack classes exists.
@@ -149,6 +149,9 @@
 		- Character creation picks one species, one class and one gender. Whether a species or class can be picked in character creation is a flag on its content entry.
 		- The Blacksmith no longer repairs gear (no durability rule exists); it keeps selling equipment (weapons and armor).
 		- Age is removed from the Info Hub until it is needed.
+		- Character creation picks exactly one gender (Girl or Boy); both or none is possible only later in the game.
+		- Roles are classes. NPCs and player characters can have every class, with the same stat, skill and trait bonuses. Some classes add Dialogue options (General Merchant adds Store, Therapist adds Humiliation Treatment); they appear only while the character is controlled by the computer. The term "role" is dropped ("NPC Roles" became "NPC Classes", "Fixed-role NPC" became "Fixed-class NPC").
+		- The storage filter stays in `Settlement.md` with the rest of the Storage tag.
 		- Mappings presented and not objected to (confirm while writing the requirements):
 			- Claiming, deed prices, Home Settlement, Population, ladders, the production queue, work at 12:00, livestock production, map sizes, Danger, fog of war, the world map, roads, dungeons, the clock, calendar, weekly cycle, quests, mouse buttons, pathfinding, throwing, gifts, title screen, pause menu, save list, settings, HUD, logs, `Multiplayer.md`, `Minigames.md` and the saving and loading rules stay as they are.
 			- Carrying, placing and retrieving furniture, walls and doors are mechanics of a Placeable tag; what hammer dismantling returns is content.

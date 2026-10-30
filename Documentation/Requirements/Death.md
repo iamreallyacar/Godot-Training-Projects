@@ -47,6 +47,6 @@
 - It appears in the party wherever the player is, on whatever map the player is on
 - A dead master that is a resident follows the resident rules above
 - The 7 days do not depend on the weekly reset
-- A Healer revives a dead party member or resident at once (see [[Requirements/Settlement#NPC Roles]])
+- A Healer revives a dead party member or resident at once (see [[Requirements/Settlement#NPC Classes]])
 - NPCs suffer no penalty for dying
 - Other NPCs follow their Respawn or Replaced property (see [[Requirements/NPC AI#Death and Replacement]])

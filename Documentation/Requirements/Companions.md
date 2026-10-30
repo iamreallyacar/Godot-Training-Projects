@@ -36,14 +36,14 @@ Pets, slaves and masters are NPCs. Party rules are in [[Requirements/Teams]] and
 
 ## Pets
 
-- Players can buy pets from Pet Merchants (see [[Requirements/Settlement#NPC Roles]])
+- Players can buy pets from Pet Merchants (see [[Requirements/Settlement#NPC Classes]])
 - An NPC can be recruited as a pet after the player has won a challenge duel against it (see [[Requirements/Humiliation#Challenge Duels]])
 - A recruited pet becomes a resident of the player's Home Settlement
 - A Trusted pet allows the player to change its equipment
 
 ## NPC Slave, Player Master
 
-- Players can buy slaves from Slave Merchants (see [[Requirements/Settlement#NPC Roles]])
+- Players can buy slaves from Slave Merchants (see [[Requirements/Settlement#NPC Classes]])
 - Slaves can be recruited as party members once they are residents
 - A player can freely manage an owned slave's inventory
 - A player can freely manage an owned slave's equipment

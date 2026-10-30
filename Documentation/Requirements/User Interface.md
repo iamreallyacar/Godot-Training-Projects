@@ -46,6 +46,10 @@
 - Character Editor has a Gender Dropdown Menu
 - Character Editor has a Species Dropdown Menu
 - Character Editor has a Class Dropdown Menu
+- The Species Dropdown Menu lists only species whose content entry can be picked
+- The Class Dropdown Menu lists only classes whose content entry can be picked
+- A character is created with one species, one class and one gender (Girl or Boy)
+- Having both genders or none is possible only later in the game (see [[Requirements/Characters#Gender]])
 - Character Editor has a Create Button
 - Create Button confirms the creation of a new save and starts the game
 
@@ -152,7 +156,7 @@
 
 - Right-clicking an item in the inventory triggers that item's primary function
 - Right-clicking an equippable item equips it if there is an empty slot, otherwise swaps it with an equipped item
-- Right-clicking food consumesit
+- Right-clicking food consumes it
 - Right-clicking building parts causes the character to grab them as carried furniture
 - Right-clicking furniture causes the character to grab it as carried furniture
 
@@ -169,7 +173,7 @@
 - Disappears completely when cursor doesn't hover over characters
 - Prioritize showing information in the order of: Enemy, Neutral, Friendly, Player
 - Info Hub shows information in 5 rows
-- Info Hub Row 1 shows name (coloured in team colour), age, gender
+- Info Hub Row 1 shows name (coloured in team colour), gender
 - Info Hub Row 2 shows HP, SP, STA, HGR, SLP
 - Info Hub shows information for the characters on the hovered tile
 - When multiple characters share a tile, Info Hub shows them in the priority order above

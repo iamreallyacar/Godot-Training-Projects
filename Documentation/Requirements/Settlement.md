@@ -6,7 +6,7 @@
 - NPC settlements are pre-built towns and villages with NPC residents
 - All players belong to the same faction
 - All player settlements are shared by all players
-- A Settlement Management Board is a utility that lets players manage their settlements
+- A Settlement Management Board is an object with the Settlement Management Board tag (see [[Requirements/Buildings#Production Stations]]); it lets players manage their settlements
 - A Settlement Management Board can only be used in player settlements
 
 # Starting Settlement
@@ -19,7 +19,7 @@
 
 - Any wild map can be claimed
 - A dungeon cannot be claimed
-- A claim is made with a Land Deed
+- A claim is made by using an item with the Land Deed tag
 - Any player can claim a map with a Land Deed on behalf of all players
 - Claiming a map makes it a player settlement
 - Claiming a map sets its Danger rating to 0 (see [[Requirements/World#Danger]])
@@ -31,6 +31,7 @@
 
 ## Land Deeds
 
+- Land Deed and Relocation Deed are use-effect tags on items, like Edible and Readable (see [[Requirements/Items]])
 - Land Deeds can be bought from officials in NPC settlements
 - The first Land Deed costs 500,000 Moni
 - The price of Land Deeds doubles after every Land Deed purchase
@@ -41,7 +42,7 @@
 - Relocation Deeds can be bought from officials in NPC settlements
 - A Relocation Deed costs 100,000 Moni
 - The Relocation Deed price does not change
-- A Relocation Deed moves a whole player settlement to another tile on the world map
+- Using an item with the Relocation Deed tag moves a whole player settlement to another tile on the world map
 - The destination tile must have no map yet, or have a wild map
 - The destination tile cannot be an NPC settlement, a dungeon or another player settlement
 - The destination map is claimed as it is; its existing contents and the players on it stay
@@ -63,7 +64,7 @@
 - NPC settlements have a Danger rating of 0
 - Settlements track current Population
 - Settlements track max Population
-- Population counts NPCs with resident status
+- Population counts objects with the Resident tag
 - Livestock do not count towards Population
 
 # Building
@@ -136,31 +137,32 @@
 
 # Storage
 
-- Settlement storage is the shared chests placed in the settlement
-- Chests that are not shared are not settlement storage
-- A chest has 100 slots
-- A chest is 10 slots wide and 10 slots tall
-- There is no limit on the number of chests in a settlement
-- Each chest has a toggle for whether it is shared
-- Each chest has a filter that limits which items it accepts
+- Storage is a tag that requires the Inventory tag; any object can have it
+- The Storage tag holds a shared toggle, a filter and a priority slider
+- Settlement storage is the shared Storage objects placed in the settlement
+- Storage objects that are not shared are not settlement storage
+- There is no limit on the number of Storage objects in a settlement
+- The shared toggle sets whether the Storage object is shared or private
+- The filter limits which objects the Storage object accepts
 - The filter has a checkbox for each category tag (see [[Requirements/Items#Categorization]])
-- A chest accepts an object when any of its category tags is checked
-- Each chest has a priority slider
-- When items are dumped into storage, higher priority chests are filled first
+- A Storage object accepts an object when any of its category tags is checked
+- When items are dumped into storage, Storage objects with a higher priority are filled first
+- The chest below is content, to be moved to content data:
+	- A chest has 100 slots
+	- A chest is 10 slots wide and 10 slots tall
 
-# NPC Roles
+# NPC Classes
 
-NPC settlement sizes are in [[Requirements/World#Map Sizes]]. Weekly replacement of dead fixed-role NPCs is in [[Requirements/Time#Weekly Cycle]].
+NPC settlement sizes are in [[Requirements/World#Map Sizes]]. Weekly replacement of dead Fixed-class NPCs is in [[Requirements/Time#Weekly Cycle]].
 
-- A role is a class (see [[Requirements/Class]])
-- Every NPC settlement has at least one of each role below
+- The classes below give an NPC dialogue options (see [[Requirements/Class]])
+- Every NPC settlement has at least one NPC of each class below
 - A Healer revives dead party members and residents (see [[Requirements/Death#Resident and Party Member Death]])
 - A Healer charges Moni based on the level of the characters revived
 - A General Merchant buys general goods
 - A General Merchant sells general goods
 - A Slave Merchant sells slaves
 - A Blacksmith sells equipment
-- A Blacksmith repairs gear
 - A Tavern Keeper sells food
 - A Tavern Keeper sells drink
 - A Pet Merchant sells pets

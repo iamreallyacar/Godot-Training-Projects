@@ -14,9 +14,9 @@
 - A mechanic tag is defined in the requirements
 - A mechanic tag declares its properties, the tags it requires, the interactions it contributes, the stat modifiers it contributes and the events it reacts to
 - When an object gets a tag, it also gets every tag that tag requires that it does not already have
-- A sub-tag is a tag that requires another tag and plugs into it (for example, Merchant requires Dialogue and adds a Store option to it)
+- A sub-tag is a tag that requires another tag and plugs into it (for example, the General Merchant class requires Dialogue and adds a Store option to it)
 - An exclusive tag belongs to an exclusive group; an object has at most one tag from each exclusive group
-- Traits, status effects, species, classes and NPC roles are tags
+- Traits, status effects, species and classes are tags
 - Players can see every tag an object has and its description in game
 
 ### Lifetime

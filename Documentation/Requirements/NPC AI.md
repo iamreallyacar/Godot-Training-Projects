@@ -10,11 +10,11 @@ Party member and resident respawn is in [[Requirements/Death#Resident and Party 
 - Consistent, Respawns and Replaced are tags
 - A Consistent NPC is the same character in every playthrough
 - A Respawning NPC returns 7 days after death
-- A Replaced NPC leaves a role that is refilled by a new NPC on the weekly cycle (see [[Requirements/Time#Weekly Cycle]])
+- A Replaced NPC leaves a place in its NPC settlement that is refilled by a new NPC of the same class on the weekly cycle (see [[Requirements/Time#Weekly Cycle]])
 - The new NPC is not the dead NPC
 - A recruited NPC respawns 7 days after death, whatever its tags
 - A resident, livestock and party member counts as recruited
-- A Healer revives a dead party member or resident immediately (see [[Requirements/Settlement#NPC Roles]])
+- A Healer revives a dead party member or resident immediately (see [[Requirements/Settlement#NPC Classes]])
 
 ## NPC Presets
 
@@ -25,14 +25,14 @@ Party member and resident respawn is in [[Requirements/Death#Resident and Party 
 | :--- | :---: | :---: | :---: | :---: | :--- |
 | Unique NPC | Yes | Yes | No | Not defined yet | Not defined yet |
 | Persistent generated NPC | No | Yes | No | Not defined yet | Not defined yet |
-| Fixed-role NPC | No | No | Yes | Not defined yet | Default Friendly |
+| Fixed-class NPC | No | No | Yes | Not defined yet | Default Friendly |
 | Random NPC | No | No | No | Yes | Default Neutral |
 | Boss monster | Yes | No | No | Not defined yet | Not defined yet |
 | Named monster | No | No | No | Not defined yet | Not defined yet |
 | Ordinary enemy | No | No | No | Not defined yet | Not defined yet |
 
 - Unique NPCs are the same in every playthrough
-- Fixed-role NPCs are the NPCs of the roles in [[Requirements/Settlement#NPC Roles]]
+- Fixed-class NPCs are the NPCs of the classes in [[Requirements/Settlement#NPC Classes]]
 - Boss monsters are the same in every playthrough
 - Named monsters are strong monsters that spawn randomly, for example in random dungeons
 

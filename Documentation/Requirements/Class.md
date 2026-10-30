@@ -5,8 +5,9 @@
 - A class added during the game adds its flat stat bonus
 - An object can have several class tags; the current version has no way to gain a second class other than an exploit
 - Whether a class can be picked in character creation is set in its content entry
-- A class can carry an NPC role tag, such as Merchant or Therapist (see [[Requirements/Settlement#NPC Roles]])
-- An NPC role works only while the character is controlled by the computer
+- NPCs and player characters can have every class; a class gives both the same stat, skill and trait bonuses
+- Some classes add options to the Dialogue tag (for example, the General Merchant class adds Store and the Therapist class adds Humiliation Treatment; see [[Requirements/Settlement#NPC Classes]])
+- A class's dialogue options appear only while the character is controlled by the computer
 
 ## Classes
 

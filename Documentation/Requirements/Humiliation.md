@@ -28,7 +28,7 @@
 
 ## Therapy
 
-- The Therapist tag requires the Dialogue tag and adds the Humiliation Treatment option to it
+- The Therapist class requires the Dialogue tag and adds the Humiliation Treatment option to it (see [[Requirements/Class]])
 - A Therapist treats only player characters
 - Talking to a Therapist opens its dialogue; which click does this is decided by click resolution (see [[Requirements/Objects#Click Resolution]])
 - The Humiliation Treatment option is disabled when Humiliation is 0
