@@ -54,7 +54,14 @@
 	- Suggested approach for the agent:
 		1. Use the `design` skill; search every requirement file for species, class, item, NPC, character and role terms that would become tags.
 		2. Help the user define what a tag is, what a tag can contain (properties, sub-tags, effects), and how tags interact or conflict.
-		3. Propose which existing requirements become generic tag mechanics and which tables become content data.
+		3. Propose which existing requirements become generic tag mechanics and which tables become content data. Work in these chunks, one per discussion round:
+			1. Characters: Characters, Species, Class, Appearance, Traits, Status Effects
+			2. Stats and progression: Stats, Progression, Skills, Cultivation
+			3. Items and building: Items, Inventory, Equipment, Tools, Buildings
+			4. Combat and defeat: Combat, Hit Rules, Auto Combat, Arithmetic, Death, Humiliation
+			5. NPCs and relationships: NPC AI, Teams, Affinity and Karma, Companions
+			6. Settlements and world: Settlement, Settlement Jobs, World, Time, Quests
+			7. Interface and sessions: Controls, User Interface, Multiplayer, Save and Load, Turn Rules, Minigames
 		4. Agree with the user on a content data format and location.
 		5. Write only what the user confirms into requirements; move undecided parts to `Drafts/IDEAS.md` or `Questions.md`.
 	- Input for the new `Documentation/Architecture.md` (now empty, to be written from scratch once the tag model is decided; proposals from the legacy cleanup, not decisions):
