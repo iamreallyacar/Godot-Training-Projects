@@ -50,6 +50,9 @@
 	- Still open:
 		- Which rule each property uses when two tags give it.
 		- Content data format and location.
+		- Weekly reset of an object a player dropped on a wild map. Proposal awaiting the user's answer: it is deleted like any player-dropped item, unless it is Consistent, Respawns or has a companion status; those are moved to where they would respawn instead, so a reset never destroys a unique or recruited NPC (Game Design: one wrong decision never ruins a save).
+		- One ranked list of tags. Proposal awaiting the user's answer: a single ordered list of tags decides layer 3 of click resolution (the highest-ranked tag offering a left-click or right-click interaction wins), the inventory right-click action, the order of objects sharing a tile, and the Info Hub order. A content entry may override its own left-click and right-click. This would replace the decision that every content entry declares its primary and secondary interaction.
+		- Info Hub. Proposal awaiting the user's answer: it shows any object with the Attributes tag, and only the rows for the tags the object has (a crate shows its name and HP).
 		- Offspring of a parent with several species: does it inherit all species of one parent, or one species tag picked from either parent?
 		- Chest filter with three states per category box (empty, ticked, crossed out). Proposal awaiting the user's answer: an object is accepted when it has at least one ticked category tag and no crossed-out category tag; if no box is ticked, the chest accepts every object without a crossed-out tag.
 	- Step 3, chunk 1 (Characters) decisions:
@@ -126,6 +129,24 @@
 		- A fertilized egg has a Hatches tag. Hatching removes the egg and creates a new object; the egg does not become the creature.
 		- Objects with no group show their names in white, like Neutral characters.
 		- Karma sits on Character and changes only while the character is controlled by a player.
+	- Step 3, chunks 6 and 7 (Settlement, Settlement Jobs, World, Time, Quests, Controls, User Interface, Multiplayer, Save and Load, Turn Rules, Minigames) decisions:
+		- Storage is a tag that requires Inventory and holds the shared toggle, the filter and the priority slider. Any object can have it. The private/shared toggle is kept only in `Settlement.md`; `Settlement Jobs.md` refers to it.
+		- Livestock requires Character.
+		- Biomes and spawn lists (which content entries spawn where) are content. When biome behaviour is decided later, it can be broken into map tags the same way.
+		- Land Deed and Relocation Deed are use-effect tags on items, like Edible and Readable.
+		- Character creation picks one species, one class and one gender. Whether a species or class can be picked in character creation is a flag on its content entry.
+		- The Blacksmith no longer repairs gear (no durability rule exists); it keeps selling equipment (weapons and armor).
+		- Age is removed from the Info Hub until it is needed.
+		- Mappings presented and not objected to (confirm while writing the requirements):
+			- Claiming, deed prices, Home Settlement, Population, ladders, the production queue, work at 12:00, livestock production, map sizes, Danger, fog of war, the world map, roads, dungeons, the clock, calendar, weekly cycle, quests, mouse buttons, pathfinding, throwing, gifts, title screen, pause menu, save list, settings, HUD, logs, `Multiplayer.md`, `Minigames.md` and the saving and loading rules stay as they are.
+			- Carrying, placing and retrieving furniture, walls and doors are mechanics of a Placeable tag; what hammer dismantling returns is content.
+			- Quest currencies are content: items with the Currency tag, one per quest type.
+			- Pick, Grab as Item, Grab as Furniture, Grab as Character and Hold as Tool are interactions contributed by tags (Item, Placeable, Character, Tool). Item contributes Grab as Furniture, since any item that fits in the inventory can be grabbed as furniture.
+			- The Field Interactions table is replaced by the click resolution rule; only the order between several objects on one tile is still needed.
+			- The inventory tooltip shows the category tags as the item's type and lists the object's tags.
+			- The Inventory Window shows the slot count of the player character's Inventory (a content value) instead of a fixed 100.
+			- A save stores every object with its tags and their own values; totals (such as stacked species values) are calculated, not saved.
+			- Turn Rules wording: every Actor (not every character) has energy; player-controlled characters act before computer-controlled ones.
 	- Ideas raised, not decided:
 		- Placed objects could contribute to their map's properties (for example a spirit stone raising map max SP). This could become the base for feng shui, which `Game Design.md` says affects more than cultivation. Discuss in chunk 6 or later.
 	- Conflicts found in the requirements, not yet resolved:
@@ -134,8 +155,8 @@
 		- `Species.md` lists a ranged slot but its slot table has no Ranged column; the user will define ranged slots per species as content.
 		- `Characters.md` says every character has a tool belt and `Inventory.md` says only players have one; resolved by the chunk 1 decision, still to be written into both files.
 	- Progress and next steps:
-		- Steps 1 and 2 are done. Step 3 chunks 1 to 5 are done; chunks 6 and 7 are not started. Chunk 4 found that barehanded and ranged base rolls are still undecided, so an object without a weapon cannot deal damage yet.
-		- Next: the user starts the `requirements` skill in a new session to write the decisions above (chunks 1 to 5 and the general model) into the requirement files, then the `design` discussion continues with chunk 6.
+		- Steps 1 and 2 are done. Step 3 chunks 1 to 7 have been discussed; the proposals under Still open still need the user's answer. Chunk 4 found that barehanded and ranged base rolls are still undecided, so an object without a weapon cannot deal damage yet.
+		- Next: the user starts the `requirements` skill in a new session to write the decisions above (chunks 1 to 7 and the general model) into the requirement files, then the `design` discussion continues with the Still open items and step 4 (content data format and location).
 		- Later chunks may change earlier decisions; when they do, update the decision here and the requirement it was written into.
 	- Suggested approach for the agent:
 		1. Use the `design` skill; search every requirement file for species, class, item, NPC, character and role terms that would become tags.
