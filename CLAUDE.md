@@ -1,47 +1,22 @@
-# AGENTS
+# CLAUDE
 
-## Current Phase
+IMPORTANT: CLAUDE.MD IS BEING REWRITTEN, TAKE THE INSTRUCTIONS HERE LIGHTLY
 
-The project is in the requirements rewrite phase. No coding is being done, so the `implement` skill must not be used until this section is removed.
+## Methodology
 
-- Trusted sources: `Documentation/Requirements/`, `Documentation/Questions.md`, `Documentation/README.md`, `Documentation/Task List.md` and `Documentation/Game Design.md`.
-- Do not read the code, the tests, `Documentation/Architecture.md` or `Documentation/Drafts/`. The code and Architecture.md are outdated and will be rewritten. Drafts are the user's unfiltered notes, not a reliable source; read them only when the user asks.
+- Incremental Development
+- Spec Driven Development
+- Test Driven Development
 
-## Definitions
+## Progress
 
-- **Gameplay decision**: anything the player could observe or that changes game state outcomes. Only requirements or the user decide these.
-- **Technical decision**: internal structure (classes, files, signals, data layout) that does not change observable behaviour. The agent may decide these, and records non-trivial ones in `Documentation/Architecture.md`. While Architecture.md is empty and being rewritten, record them under "Input for the new `Documentation/Architecture.md`" in Agent Task 1 of the Task List.
-- **Fallback**: code that substitutes a value or behaviour when the real one is missing or invalid so that execution continues silently. Examples: returning a dummy value, a default branch that hides an unexpected case, a try/catch that swallows the error. Instead, fail loudly with `assert` or `push_error` and abort the operation. Reading an optional value that a requirement explicitly defines a default for is not a fallback.
-- **Assumption**: a belief the agent acts on without confirmation. Gameplay assumptions are forbidden (Hard Rule 1). Technical assumptions, such as engine or API behaviour, are allowed but must be listed in the final report.
-- **Content data**: named entries (species, classes, items and their numbers) that bundle mechanic tags with values. Requirements define what tags do; content data defines which things exist. The user writes or approves content data, as with requirements. It is written in JSON; its location, layout and checks are in Agent Task 1 of the Task List until `Documentation/Architecture.md` is rewritten.
-- **Proposal**: an idea the agent offers for the user to accept or reject. A proposal is never written into requirements or acted on until the user confirms it.
-
-## Skills
-
-The user starts skills. Do not start one on your own; if a request belongs to a skill that is not active, name the skill and wait.
-
-- `design`: gameplay and big-picture decisions, such as the architecture or the tag-based object model, and writing what the user confirms straight into the requirements. Open thinking, criticism and bold proposals.
-- `implement`: implementing one Task List entry, from readiness check through tests, code and verification.
-
-## Default Workflow
-
-Use this when no skill is active.
-
-1. Read the request, then search the trusted sources for related information.
-2. If the request is too large or vague, say so and propose a breakdown.
-3. If the request is requirement, design or implementation work (requirement and design work both belong to `design`), name the matching skill and stop.
-4. Otherwise, do exactly what was asked and nothing more.
-5. Report what changed, the files you read, any assumptions and any open questions.
+The project is in the initial requirements phase. No implementation should be done until the initial requirement phase is completed.
 
 ## Communication
 
-- State assumptions, recommendations, simpler alternatives and options explicitly.
-- If a request is too large or vague, say so immediately and propose a breakdown.
-- Honesty and clean code are valued over speed.
-
-## Git
-
-- Commit and push directly to the `main` branch.
+- Honesty and clean solutions are heavily valued over speed.
+- State assumptions and recommendations explicitly.
+- If a request is too large and risky to complete in one go, carry out task decomposition and inform the user you have opt to perform a task decomposition first.
 
 ## Project Overview
 
@@ -55,26 +30,25 @@ Applied Insanity is a turn-based, sandbox, roguelike RPG with base building elem
 - Screen: 1280 x 720
 - Tiles: 48 x 48
 - Sprites: every object has a 48 x 48 sprite, used as its inventory icon and as its map sprite when it fits one tile. An object that does not fit one tile (walls, doors, trees) also has a map sprite of its own size.
-- Multiplayer: every gameplay feature must follow the host/client rules in `Documentation/Architecture.md` (empty until it is rewritten; see Task List).
+- Multiplayer: every gameplay feature must follow the host/client rules in Documentation/Architecture.md (empty until it is rewritten; see Task List).
 
 ## Directory
 
 These descriptions are pointers, not content. Open and read the relevant files; never answer from these descriptions.
 
-- `.claude/skills/`: the `design` and `implement` skills
-- `GEMINI.md`: instructions for the separate git agent
-- `Documentation/README.md`: table of contents for the requirement files and other documents
-- `Documentation/Requirements/`: requirement files
-- `Documentation/Requirements/Turn Rules.md`: the turn system's rules
-- `Documentation/Requirements/Time.md`: the world clock, calendar and weekly cycle
-- `Documentation/Game Design.md`: vision, pillars and design tests
-- `Documentation/Task List.md`
-- `Documentation/Questions.md`: open questions for the user
-- `Documentation/Bug Tracker.md`
-- `Documentation/Architecture.md`: where to add things, how problems are reported, host and client, checks (outdated; see Current Phase)
-- `Documentation/Test Instructions.md`: click-by-click instructions and expected outcomes for test scenarios
-- `Documentation/Asset List.md`: tracks every placeholder asset and whether it has been replaced
-- `Documentation/Story/`: the user's storyline writing; agents do not edit it
-- `Documentation/Drafts/IDEAS.md`: ideas and undecided items, not requirements
-- `Documentation/Drafts/Draft0.md`: rough drafts not yet turned into requirements
-- `godot-final-project/tools/`: requirement audit, comment check and linter utilities
+- .claude/skills/: currently empty.
+- GEMINI.md: instructions for the separate git agent
+- Documentation/README.md: table of contents for the requirement files and other documents
+- Documentation/Requirements/: requirement files
+- Documentation/Requirements/Turn Rules.md: the turn system's rules
+- Documentation/Requirements/Time.md: the world clock, calendar and weekly cycle
+- Documentation/Game Design.md: vision, pillars and design tests
+- Documentation/Task List.md
+- Documentation/Questions.md: open questions for the user
+- Documentation/Bug Tracker.md
+- Documentation/Architecture.md: where to add things, how problems are reported, host and client, checks (outdated; see Current Phase)
+- Documentation/Test Instructions.md: click-by-click instructions and expected outcomes for test scenarios
+- Documentation/Asset List.md: tracks every placeholder asset and whether it has been replaced
+- Documentation/Story/: the user's storyline writing; agents ignore
+- Documentation/Drafts/IDEAS.md: ideas and undecided items; agents ignore
+- godot-final-project/tools/: requirement audit, comment check and linter utilities
