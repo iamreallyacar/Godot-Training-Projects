@@ -1,6 +1,8 @@
 # Inventory
 
-- Inventory has 100 slots
+- The Inventory tag gives an object an inventory
+- The Inventory tag is exclusive: an object has at most one
+- The inventory's slot count is set in content
 - Inventory weight is limited by Max Carry Weight, except that 0 Max Carry Weight means only the slots limit it (see [[Requirements/Stats#Attributes]])
 - Picking up items merges into matching stacks before using empty slots
 - Moving items between inventory slots costs 0 turns
@@ -10,6 +12,7 @@
 
 - Left-clicking an inventory item picks it up with the cursor
 - Right-clicking an inventory item fast-equips it
+- Fast-equip tries slot kinds in the order hands, ranged, head, body, legs, feet
 - Fast-equip uses the first empty slot that fits the item
 - If no fitting slot is empty, fast-equip swaps with the lowest-numbered fitting slot
 - Middle-clicking an inventory item opens a context menu with actions not handled by left or right click
@@ -35,7 +38,8 @@
 # Ground Items
 
 - Items on the ground sit on a map tile with a stack count
-- Walking onto a tile with items picks them up automatically
+- Walking onto a tile picks up the objects on it that have no Actor tag automatically
+- Picking up an object with the Actor tag needs a Pick or Grab interaction (see [[Requirements/Controls]])
 - Picking up this way costs no extra turn
 - Clicking your own tile picks up items on that tile
 - Picking up this way costs one turn

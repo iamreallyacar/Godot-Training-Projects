@@ -1,16 +1,20 @@
 # Equipment
 
 - Every piece of equipment takes one slot
-- Equipment slots depend on the species group (see [[Requirements/Species#Equipment Slots]])
+- Equipment slots come from the Body tag (see [[Requirements/Species#Equipment Slots]])
+- Each equip tag declares the slot kinds it fits
 - The equipment slots are hands, ranged, head, body, legs and feet
 
 ## Weapons
 
-- Melee weapons are Sword, Mace, Spear and Dagger
-- Ranged weapons are Bow, Crossbow and Gun
-- Shield is a weapon-category item
-- Each weapon except a Shield has a Dice Count, a Dice Sides and a Bonus
-- A Shield has no dice and contributes Protection, Dodge or both
+- A weapon has exactly one weapon type tag: Sword, Mace, Spear, Dagger, Bow, Crossbow or Gun; weapon type tags are exclusive
+- Melee weapon types are Sword, Mace, Spear and Dagger
+- Ranged weapon types are Bow, Crossbow and Gun
+- A weapon can have any tags other than weapon type tags (for example Character, a tool kind or Edible)
+- The weapon type decides the weapon skill it trains
+- Each weapon has a Dice Count, a Dice Sides and a Bonus; they belong to the weapon
+- Shield is its own tag, not a weapon type; it fits hand slots and gives Protection, Dodge or both
+- The Shield tag and the weapon type tags are exclusive: a hand item is either a weapon or a shield
 - A weapon's roll is `roll(Dice Count, Dice Sides, Bonus)` (see [[Requirements/Arithmetic#roll]])
 - A melee weapon goes in any hand slot
 - A shield goes in any hand slot
@@ -27,23 +31,28 @@
 
 ## Armor
 
-- Armor types are Helmet, Chestplate, Leggings and Boots
-- A Helmet goes in the head slot
-- A Chestplate goes in the body slot
-- Leggings go in the legs slot
-- Boots go in the feet slot
+- Armor is a tag with a slot kind, Light or Heavy, a Protection value and a Dodge value
+- The armor types below and their slots are content, to be moved to content data:
+	- Armor types are Helmet, Chestplate, Leggings and Boots
+	- A Helmet goes in the head slot
+	- A Chestplate goes in the body slot
+	- Leggings go in the legs slot
+	- Boots go in the feet slot
 - Each armor piece is either Light or Heavy
 - Each armor piece has a Protection value and a Dodge value
 - Protection is the armor's defence value
 - Dodge is the armor's evade value, used in the hit check (see [[Requirements/Hit Rules#Hit Check]])
 - Heavy armor has more Protection and less Dodge than Light armor
 - Light armor has more Dodge and less Protection than Heavy armor
-- A character's Protection is the sum of the Protection of all worn armor pieces and shields
-- A character's Dodge is the sum of the Dodge of all worn armor pieces and shields
+- An object's Protection is the sum of the Protection of all worn armor pieces and shields
+- An object's Dodge is the sum of the Dodge of all worn armor pieces and shields
+- An object without equipment has 0 Protection and 0 Dodge
 - Armor Skill is Heavy Armor if at least one Heavy armor piece is worn, otherwise Light Armor
 - Light and Heavy armor train the Light Armor and Heavy Armor skills (see [[Requirements/Skills#Skill Catalog]])
 
 ## Equipment Catalog
+
+This table is content, to be moved to content data.
 
 | Equipment | Category | Slot | Associated Skill |
 | :--- | :--- | :--- | :--- |

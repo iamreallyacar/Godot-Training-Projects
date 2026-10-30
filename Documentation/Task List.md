@@ -114,6 +114,8 @@
 		- Tool kinds and the skill each trains stay in requirements; specific tools and outputs are content. An item with several tool-kind tags works as each of them.
 		- Walls, doors and ladders become mechanic tags (such as Edge Placed, Blocks Movement, Blocks Vision, Door); specific walls and doors are content.
 		- A Station tag names its production skill; the five stations are content. Any object can have the Station tag, including a character. The Settlement Management Board is its own tag.
+		- Edible is the mechanic tag; Food and Drink are category tags that require Edible. Helmet, Chestplate, Leggings and Boots are content. The Weapon category covers hand and ranged slots, and Shield stays listed under it as a filter category.
+		- The storage filter's "any category" rule is in `Settlement.md` for now; when chunk 6 is written, say if it fits better elsewhere.
 	- Step 3, chunk 4 (Combat, Hit Rules, Auto Combat, Arithmetic, Death, Humiliation) decisions:
 		- Shield stays in hand slots. It is its own tag (Protection and Dodge, fits hand slots), not a weapon type, and it is exclusive with weapon types: a hand item is either a weapon or a shield. Wielding styles stay as they are. (A separate shield slot was rejected: it would make shields free and break the hand-based wielding styles.)
 		- An object without the Skills tag counts every skill as level 0. An object without equipment has 0 Protection and 0 Dodge.
@@ -161,7 +163,7 @@
 		- `Species.md` lists a ranged slot but its slot table has no Ranged column; the user will define ranged slots per species as content.
 	- Progress and next steps:
 		- Steps 1 and 2 are done. Step 3 chunks 1 to 7 have been discussed; the proposals under Still open still need the user's answer. Chunk 4 found that barehanded and ranged base rolls are still undecided, so an object without a weapon cannot deal damage yet.
-		- Requirements writing: chunks 1 and 2 and the general model (`Requirements/Objects.md`) are written. Next is chunk 3.
+		- Requirements writing: chunks 1 to 3 and the general model (`Requirements/Objects.md`) are written. Next is chunk 4.
 		- Next: the user starts the `requirements` skill in a new session to write the decisions above (chunks 1 to 7 and the general model) into the requirement files, then the `design` discussion continues with the Still open items and step 4 (content data format and location).
 		- Later chunks may change earlier decisions; when they do, update the decision here and the requirement it was written into.
 	- Suggested approach for the agent:

@@ -1,21 +1,25 @@
 # Building Parts
 
-- Walls and doors are placed on the boundary edge between two adjacent tiles
-- Walls and doors do not occupy a full tile
-- Walls block movement across their tile edge
-- Walls block vision across their tile edge
+- Walls, doors and ladders are built from mechanic tags: Edge Placed, Blocks Movement, Blocks Vision, Door and Ladder
+- Specific walls, doors and ladders are content
+- An object with the Edge Placed tag is placed on the boundary edge between two adjacent tiles
+- An Edge Placed object does not occupy a full tile
+- The Blocks Movement tag blocks movement across the object's tile edge
+- The Blocks Vision tag blocks vision across the object's tile edge
 - Walls do not block movement along adjacent tiles
 - Wall corners join seamlessly
 - Horizontal walls render over vertical walls at corners
 - Wall corners block passage through the corner
-- Closed doors block vision
-- Doors open automatically when walked through
+- The Door tag opens automatically when walked through
+- A door blocks vision only when closed
 - Walking through a door costs no extra turn
 - A door shows an open visual when a character is on an adjacent tile
 - A door shows a closed visual when no character is on an adjacent tile
 - Ladders connect floors (see [[Requirements/Settlement#Ladders]])
 
 ## Building Parts Catalog
+
+This table is content, to be moved to content data.
 
 | Structure | Placement | Blocks Movement | Blocks Vision |
 | :--- | :--- | :--- | :--- |
@@ -29,11 +33,16 @@
 
 Production stations are used by production skills and the production queue (see [[Requirements/Settlement#Production Queue]]).
 
-- Production stations exist for Crafting, Carpentry, Stonework, Blacksmithing and Cooking
+- The Station tag names its production skill
+- Any object can have the Station tag, including a character
+- Production stations exist for Crafting, Carpentry, Stonework, Blacksmithing and Cooking; the stations are content
 - A production station can be placed on any map
 - A production station does not need to be indoors
 - A production station can be picked up into the inventory again
+- The Settlement Management Board is its own tag
 - The Settlement Management Board can only be used in player settlements
+
+This table is content, to be moved to content data.
 
 | Station | Production Skill |
 | :--- | :--- |

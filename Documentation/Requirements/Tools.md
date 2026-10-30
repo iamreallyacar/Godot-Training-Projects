@@ -1,15 +1,20 @@
 # Tools
 
+- Each tool kind is a tag; the tool kinds are Axe, Pickaxe, Shovel, Hoe, Scythe, Fishing Rod and Hammer
+- An item with several tool kind tags works as each of them
+- Specific tools and harvest outputs are content
 - Tools are held from the tool belt or the inventory (see [[Requirements/Inventory#Tool Belt]])
 - Holding a tool does not use a hand slot
 - Tools have infinite durability
 - Tools do not break or degrade from use
 - Natural resources are trees, rocks and ore deposits
+- Natural resources are objects with the Harvestable and Obstacle tags
+- The Harvestable tag names the tool kind it needs and its output
 - Natural resources cannot be picked up by hand
 - Natural resources need the matching tool to be harvested
 - Harvesting a natural resource takes 3 turns
 - Harvesting removes the obstacle
-- Harvesting turns the tile into an empty walkable tile
+- Harvesting removes the harvested object; the tile stays as it is
 - Resources collected with tools go into the player's inventory
 - Excess resources drop onto the player's tile
 
@@ -28,6 +33,8 @@
 - Harvesting a farmed crop with a scythe gives only seeds
 
 ## Tool Catalog
+
+The Target and Output columns are content, to be moved to content data.
 
 | Tool | Target | Output | Trained Skill |
 | :--- | :--- | :--- | :--- |

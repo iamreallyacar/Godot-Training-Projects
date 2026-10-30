@@ -143,8 +143,8 @@
 - There is no limit on the number of chests in a settlement
 - Each chest has a toggle for whether it is shared
 - Each chest has a filter that limits which items it accepts
-- The filter has a checkbox for each item category
-- A chest accepts only the item categories that are checked
+- The filter has a checkbox for each category tag (see [[Requirements/Items#Categorization]])
+- A chest accepts an object when any of its category tags is checked
 - Each chest has a priority slider
 - When items are dumped into storage, higher priority chests are filled first
 
