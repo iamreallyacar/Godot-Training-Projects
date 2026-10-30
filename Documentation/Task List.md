@@ -65,7 +65,7 @@
 		- Gender has no mechanic; it is a roleplay choice. Gender tags (for example "it is a boy" and "it is a girl") can be on the same object.
 		- A class added mid-game adds its flat stat bonus.
 		- Species combine like classes: each Species tag adds its values, including equipment slot counts (for example, 2 hands plus 8 hands is 10 hands). A Species tag added mid-game also adds. This may change later if it proves too strong.
-		- An object has one sprite. It is used both on the map and as the inventory icon.
+		- An object has one sprite. It is used both on the map and as the inventory icon. Every sprite, of characters and items alike, is 48 x 48.
 		- Every sprite and portrait is a placeholder until the art is made. A missing sprite or portrait fails loudly; it is never substituted.
 		- Any object can have status effects, not only characters.
 		- Every character has a tool belt; it is only used while the character is controlled by a player.
@@ -197,7 +197,7 @@
 		1. Wait until the user says all requirements are decided.
 		2. Agree with the user on the ID format, how Priority and Status are marked, and how code and tests cite IDs.
 		3. Add the IDs and Priority to every requirement, then rewrite `tools/audit_requirements.py` to check them.
-	- Open: how Status (Draft or Confirmed) is marked before IDs exist.
+	- Decided: until this task is done, every statement in a requirement file counts as Confirmed (confirmed by the user; see the Current Phase Notes in the `requirements` skill).
 5. Decide when to rebuild basic infrastructure (networking, save files, title screen, pause menu, test scenario harness).
 	- Context:
 		- `Requirements/Turn Rules.md` already refers to saving, loading and the title screen, and every gameplay feature must follow host/client rules, so infrastructure may need to come before gameplay systems.
@@ -218,7 +218,7 @@
 	19. Field
 	20. Forest
 	21. Home
-4. Draw icons 32 x 32 for:
+4. Draw icons 48 x 48 for:
 	22. Sword
 5. Draw tree and wood
 6. Adjust UI
@@ -239,7 +239,7 @@
 	33. Hostile enemy sprites
 	34. NPC / Townsfolk sprites
 	35. Livestock / Pet sprites (Chicken, Cow, Pets)
-11. Draw item & equipment icons 32 x 32 (currently missing icons in res://data/items/ or upcoming):
+11. Draw item & equipment icons 48 x 48 (currently missing icons in res://data/items/ or upcoming):
 	36. Weapons & shields: Mace, Spear, Bow, Shield
 	37. Tools: Axe (TLS-1), Pickaxe (TLS-2), Shovel (TLS-3)
 	38. Armour: Helmet, Chestplate, Leggings, Boots (EQP-2)
