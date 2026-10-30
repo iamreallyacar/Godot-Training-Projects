@@ -22,13 +22,18 @@
 			- Only harvesting actions work on a fixed object: Harvest, and the tool actions that harvest it (for example an axe on a tree). It cannot be grabbed, picked or placed. This fits `Tools.md`, where natural resources cannot be picked up by hand
 		- Storage filter checkboxes (hybrid): left click cycles empty, ticked, crossed out, empty; right click crosses out an empty or ticked checkbox and empties a crossed-out one. Ticking or crossing a parent does not change its children, because a sub-category requires its parent and the accept rule already covers the tree. Changing the filter spends no turn
 		- Inventory clicks: a separate Inventory Right-Click Ranking in `Objects.md`, using the same machinery as the map rankings (active conditions, content overrides, outranked interactions in the middle-click menu). Starting order: Equip (the fast-equip rules in `Inventory.md`), Hold Tool, Eat (Edible), Carry as furniture (Placeable). Left click stays the cursor pickup, a UI action outside any ranking; Grab as an item and Drop stay in the middle-click menu. This replaces the "primary function" wording in `User Interface.md` (Inventory, Right Click) and resolves its conflict with `Inventory.md` (Mouse Controls)
+		- Materials and qualities (option a): the Item tag no longer requires Material and Quality. Material is required only by the item kinds that need one (proposal: equipment, tools and crafted furniture) and gives a small flat change (proposal: a bonus to a weapon's Bonus and to Protection, plus its own weight and value). Quality is required only by things made at a production station, cooked food included, and is a short tier list where each tier gives a small flat bonus. This avoids made-up materials on apples, seeds or grabbed characters
+		- Starvation and Fatigue (option a): at 0 Hunger a character gets the Starvation status effect, and at 0 Sleep the Fatigue status effect. Each gives an attribute penalty and neither kills
+		- SPD and LUK: `Stats.md` (Attributes) stays as it is: SPD is raised by breakthrough and cultivation, LUK by breakthrough, traits and gear
+		- CHA: a new Trading skill trains CHA; it is trained by buying and selling
+		- The Humiliation debuff lowers all 7 attributes that skills and food raise: STR, END, DEX, PER, LER, WIL and CHA
+		- Ranged slots: every species has 1 ranged slot for now (content); the user decides per species later
 	- Still open (proposals are not decisions until the user accepts them):
+		- Materials and qualities, details: which item kinds need a material and which need a quality; which materials and quality tiers exist and their numbers (proposal: Poor, Normal, Good, Excellent, Masterwork). The user's intention: a steel sword does a little more than a wooden sword.
+		- Starvation and Fatigue, details: the size of the penalty and which attributes it lowers (proposal: reuse the percentage debuff of Humiliation), and whether they also apply to NPCs.
+		- Trading, details: the exact actions that give its exp, and which foods train CHA (content).
 		- Settlement Management Board tabs (very low priority): the board has several tabs for different functions; one tab is the production queue that assigns crafting jobs to residents. The other tabs are not listed yet.
-		- Which materials and qualities exist and what they change. The user's intention: a steel sword does a little more than a wooden sword.
 		- Formulas the user is still researching: item value (base value modified by material and quality), Max SP (LER and WIL), the STR part of Max Carry Weight, and the barehanded base roll.
-		- What Starvation and Fatigue do (removed from the status effect catalog until defined).
-		- What raises SPD and LUK (the user is not sure whether `Stats.md`, Attributes, is still right: SPD by breakthrough and cultivation, LUK by breakthrough, traits and gear), which skills and foods train CHA, and whether the Humiliation debuff lowers CHA.
-		- Which species have a ranged slot (`Species.md` has no Ranged column yet; content).
 		- Enemy groupings: the user will rethink them, including the Wanders and starting group cells of the NPC presets in `NPC AI.md`.
 		- Every missing formula or rule is marked "not defined yet" in the requirement files; search for that phrase to list them.
 	- Decisions and intentions not written into the requirements:
@@ -41,10 +46,12 @@
 		- "Pet" means companion and may be renamed later.
 		- The term "role" is dropped: an NPC's class is what was called its role.
 		- Later decisions may change earlier ones; when they do, update the requirement that holds the earlier decision.
+		- No dialogue-based skill (such as Persuasion): grinding dialogue options is boring, and in Elin players install mods to skip it.
 		- Right-click actions are not paired with left-click ones: right click depends on the player's state (holding a tool, grabbing) and on how the object is on its tile, so pairs would need exceptions.
 		- The click rankings in `Objects.md` replace the old three click layers and the per-entry primary and secondary interaction. Interactions are added rarely, so the lists should stay manageable; watch for problems with this early. The user based the order on Elin.
 		- The weapon type tags were made category tags because the user expects them to help later when deciding which weapon categories fit which slots.
 	- Ideas raised, not decided:
+		- Dropping Quality later and letting the production skill add its bonus directly (materials and qualities option c).
 		- Placed objects could contribute to their map's properties (for example a spirit stone raising map max SP). This could become the base for feng shui, which `Game Design.md` says affects more than cultivation.
 	- Input for the new `Documentation/Architecture.md` (now empty, to be written from scratch once the tag model is decided; proposals from the legacy cleanup, not decisions):
 		- Folder layout, and where each kind of code goes
