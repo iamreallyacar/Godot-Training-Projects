@@ -25,13 +25,15 @@
 		- Materials and qualities (option a): the Item tag no longer requires Material and Quality. Material is required only by the item kinds that need one (proposal: equipment, tools and crafted furniture) and gives a small flat change (proposal: a bonus to a weapon's Bonus and to Protection, plus its own weight and value). Quality is required only by things made at a production station, cooked food included, and is a short tier list where each tier gives a small flat bonus. This avoids made-up materials on apples, seeds or grabbed characters
 		- Starvation and Fatigue (option a): at 0 Hunger a character gets the Starvation status effect, and at 0 Sleep the Fatigue status effect. Each gives an attribute penalty and neither kills
 		- SPD and LUK: `Stats.md` (Attributes) stays as it is: SPD is raised by breakthrough and cultivation, LUK by breakthrough, traits and gear
-		- CHA: a new Trading skill trains CHA; it is trained by buying and selling
+		- CHA: a new Trading skill trains CHA; buying from any NPC shop or merchant gives Trading exp
+		- Crafted items have a material and a quality. The user would like spawned loot to have them too (intention, not yet a decision)
+		- The Starvation and Fatigue penalty is a percentage debuff on attributes, the same kind as the Humiliation debuff
 		- The Humiliation debuff lowers all 7 attributes that skills and food raise: STR, END, DEX, PER, LER, WIL and CHA
 		- Ranged slots: every species has 1 ranged slot for now (content); the user decides per species later
 	- Still open (proposals are not decisions until the user accepts them):
-		- Materials and qualities, details: which item kinds need a material and which need a quality; which materials and quality tiers exist and their numbers (proposal: Poor, Normal, Good, Excellent, Masterwork). The user's intention: a steel sword does a little more than a wooden sword.
-		- Starvation and Fatigue, details: the size of the penalty and which attributes it lowers (proposal: reuse the percentage debuff of Humiliation), and whether they also apply to NPCs.
-		- Trading, details: the exact actions that give its exp, and which foods train CHA (content).
+		- Materials and qualities, details (the user decides these later): whether spawned loot and other uncrafted items have a material and a quality; which materials and quality tiers exist and their numbers (proposal: Poor, Normal, Good, Excellent, Masterwork). The user's intention: a steel sword does a little more than a wooden sword.
+		- Starvation and Fatigue, details: the percentage, which attributes it lowers, and whether they also apply to NPCs.
+		- Trading, details: whether selling also gives exp, and how much exp a purchase gives. Which foods train CHA is content, not now.
 		- Settlement Management Board tabs (very low priority): the board has several tabs for different functions; one tab is the production queue that assigns crafting jobs to residents. The other tabs are not listed yet.
 		- Formulas the user is still researching: item value (base value modified by material and quality), Max SP (LER and WIL), the STR part of Max Carry Weight, and the barehanded base roll.
 		- Enemy groupings: the user will rethink them, including the Wanders and starting group cells of the NPC presets in `NPC AI.md`.
