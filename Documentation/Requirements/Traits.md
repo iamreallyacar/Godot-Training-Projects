@@ -1,9 +1,9 @@
 # Traits
 
-- A trait is a bonus a character has
+- A trait is a tag that gives a character a bonus (see [[Requirements/Objects]])
 - A trait gives a fixed stat bonus, a skill bonus or a unique effect
 - A character has no limit on the number of traits
-- Species give starting traits (see [[Requirements/Species]])
+- Species and class tags give starting traits (see [[Requirements/Species]] and [[Requirements/Class]])
 
 ## Trait Points
 

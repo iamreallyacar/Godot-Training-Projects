@@ -1,13 +1,16 @@
 # Class
 
-- A class modifies the starting stats
-- A class modifies the starting skills
-- A class modifies the starting traits
-- A class can give an NPC a function, such as selling items or treating Humiliation (see [[Requirements/Settlement#NPC Roles]])
-- A class that gives an NPC a function is an NPC role
-- For a player, every class only decides the starting stats, skills and traits; the NPC function does not apply
+- A class is a tag (see [[Requirements/Objects]])
+- A class adds its modifiers to the starting stats, skills and traits, after the species sets them
+- A class added during the game adds its flat stat bonus
+- An object can have several class tags; the current version has no way to gain a second class other than an exploit
+- Whether a class can be picked in character creation is set in its content entry
+- A class can carry an NPC role tag, such as Merchant or Therapist (see [[Requirements/Settlement#NPC Roles]])
+- An NPC role works only while the character is controlled by the computer
 
 ## Classes
+
+This table is content, to be moved to content data.
 
 | Class | Starting Stat Modifiers | Starting Skills | Starting Traits |
 | :--- | :--- | :--- | :--- |

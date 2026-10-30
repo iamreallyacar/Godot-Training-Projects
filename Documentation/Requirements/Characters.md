@@ -1,20 +1,22 @@
 # Characters
 
+- A character is an object with the Character tag (see [[Requirements/Objects]])
+- The Character tag requires the Actor, Health, Spirit, Stamina, Hunger, Sleep, Attributes, Skills, Progression, Cultivation, Body, Appearance, Humiliation and Inventory tags
+- Each character has at least one species tag (see [[Requirements/Species]])
+- Each character has at least one class tag (see [[Requirements/Class]])
 - Each character has a name
-- Each character has a species
-- Each character has a class
-- Each character has a gender
-- Each character has stats
-- Each character has a level
-- Each character has skills
-- Each character has traits
-- Each character has an inventory
-- Each character has equipment slots
-- Each character has a tool belt
-- Each character has an appearance
-- Each character has Humiliation (see [[Requirements/Humiliation]])
+- Each character has a tool belt; it is used only while the character is controlled by a player (see [[Requirements/Inventory#Tool Belt]])
 - Monsters are characters
-- Player Characters (PCs) are controlled by players
-- Non Player Characters (NPCs) are controlled by computers
 - A player controls exactly one character at a time
-- PCs and NPCs share the same progression system (see [[Requirements/Progression]])
+- Player-controlled and computer-controlled characters share the same progression system (see [[Requirements/Progression]])
+
+## Actor
+
+- The Actor tag gives an object energy and turns (see [[Requirements/Turn Rules]])
+- The Actor tag requires the Attributes tag
+
+## Gender
+
+- Gender has no mechanic; it is a roleplay choice
+- The gender tags are Girl and Boy
+- A character can have the Girl tag, the Boy tag, both or neither

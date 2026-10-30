@@ -1,19 +1,23 @@
 # Species
 
+- A species is a tag (see [[Requirements/Objects]])
+- An object can have several species tags
+- Each species tag adds its values: base stats, starting skills, starting traits and equipment slot counts (for example, 2 hands and 8 hands give 10 hands)
+- A species tag added during the game also adds its values
+- Whether a species can be picked in character creation is set in its content entry
 - A species belongs to a species group
 - Species groups are Humanoid, Animal, Bird, Insect, Arachnid and Cephalopod
-- The species group decides the equipment slots
-- The species decides the base stats
-- The species decides the starting skills
-- The species decides the starting traits
 - The species decides the appearance options
 
 ## Equipment Slots
 
+- Equipment slots belong to the Body tag; species tags give the slot counts
 - Equipment slots are hands, ranged, head, body, legs and feet
 - Hand slots are all identical
 - Hand slots are numbered Hand 1, Hand 2 and so on
 - A species group has any number of hand slots
+- Which species have a ranged slot is not defined yet
+- This table is content, to be moved to content data
 
 | Members | Hands | Head | Body | Legs | Feet |
 | :--- | :---: | :---: | :---: | :---: | :---: |
@@ -26,7 +30,7 @@
 
 ## Base Stats
 
-This table is being filled in.
+This table is being filled in. It is content, to be moved to content data.
 
 - The STR, END, DEX, PER, LER and WIL values are the species' starting attribute levels
 - There is no default starting attribute level; every species states its own

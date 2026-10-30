@@ -14,6 +14,10 @@
 
 # Requirements
 
+## Objects
+
+- [[Requirements/Objects]]: objects, tags, content entries, combining tags, location, control, click resolution, sprites
+
 ## Characters
 
 - [[Requirements/Characters]]: what every character has

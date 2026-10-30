@@ -19,7 +19,7 @@
 
 ## Tool Belt
 
-- Only players have a tool belt
+- Every character has a tool belt; it is used only while the character is controlled by a player
 - The tool belt has 10 slots
 - Keys 1 to 9 select tool belt slots 1 to 9, and key 0 selects slot 10
 - Tools can be held from the tool belt or from the inventory
