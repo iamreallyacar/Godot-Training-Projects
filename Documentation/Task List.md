@@ -9,7 +9,7 @@
 		2. Agree with the user on the content data format and location. Until then, tables marked "content, to be moved to content data" stay in their requirement files and are never deleted.
 		3. Write what the user confirms into the requirements.
 	- Still open (proposals are not decisions until the user accepts them):
-		- Which merge rule each property uses when two tags give it (`Objects.md`, Combining Tags).
+		- Merge rules, still open: whether stacks of a temporary tag share one duration or each keep their own; whether sight range bonuses from other mechanics add to the species sight range.
 		- Content data format and location.
 		- Weekly reset of an object a player dropped on a wild map. Proposal: it is deleted like any player-dropped item, unless it is Consistent, Respawns or has a companion status; those are moved to where they would respawn instead, so a reset never destroys a unique or recruited NPC (Game Design: one wrong decision never ruins a save).
 		- The ranked list itself: which interactions exist and their order (the user notes that Dialogue tends to rank high).
@@ -26,9 +26,16 @@
 		- Objects the player cannot see are skipped by the focus.
 		- Edge Placed objects (walls, doors) are put in focus by pointing at the edge: an 8-pixel border along each tile edge that has an Edge Placed object focuses that object, so the target is 16 pixels wide across the two tiles. A border with no Edge Placed object counts as the centre of the tile. In a corner where two such borders overlap, the edge nearer the cursor wins. The border size is a tuning number to adjust after playtesting, and scales with the tile. Edge Placed objects are not in the mouse-wheel cycle.
 		- The player's own character is not in the focus cycle; clicks on it are handled by layer 1 of click resolution.
+		- Species and class are exclusive groups: an object has at most one species tag and at most one class tag, so a character has exactly one of each. This takes back species and class stacking (`Objects.md`, `Characters.md`, `Species.md`, `Class.md`, `Appearance.md`, `Traits.md` change; the 2 hands and 8 hands example goes).
+		- Every property states its merge rule where it is defined (option A). A requirement audit should flag a property without one.
+		- Lowest wins is a fifth merge rule (the Actor stack limit of 1 uses it).
+		- Starting merge rules: species and class values add to each other (starting attributes, starting skill levels, flat part of the derived maxima); starting traits combine lists, and a trait given by both the species and the class is gained once; stat bonuses from traits, status effects, equipment and cultivation tiers add; interactions and Dialogue options combine lists; sight range uses highest wins; stack limit uses lowest wins; name, sprite, weight and base value are exclusive.
+		- Each tag states what happens when it is added to an object that already has it: nothing, its duration resets, or it adds a stack (up to a maximum number of stacks). Stacks add their effect (for example, a bleed that deals more damage per turn with each stack). Memory of Defeat is a stacking tag.
+		- Percentage modifiers add together and apply after flat bonuses: `(base + flat bonuses) × (1 + sum of percentages)`.
+		- Behaviour that is not planned is an error: two tags giving the same exclusive property is an error when content loads and when it happens during play. A tag is added to an exclusive group only by a rule that says what happens to the current tag (for example, paying off a master swaps Master for Pet); otherwise it is an error.
 		- The Info Hub shows any object in focus, not only characters, with the rows for the tags it has; at least its name (a chest shows "Chest").
 		- Chest filter with three states per category box (empty, ticked, crossed out). Proposal: an object is accepted when it has at least one ticked category tag and no crossed-out category tag; if no box is ticked, the chest accepts every object without a crossed-out tag.
-		- Offspring of a parent with several species: all species of one parent, or one species tag picked from either parent?
+		- Offspring species: now that an object has one species, which parent's species does the offspring get when the parents differ?
 		- Formulas the user is still researching: item value (base value modified by material and quality), Max SP (LER and WIL), the STR part of Max Carry Weight, and the barehanded base roll.
 		- What Starvation and Fatigue do (removed from the status effect catalog until defined).
 		- What raises SPD and LUK, which skills and foods train CHA, and whether the Humiliation debuff lowers CHA.
@@ -41,7 +48,6 @@
 		- What is requirements and what is content: anything a rule refers to by name (stats, skills, slot kinds, tiers, status effects and traits with their own rules) stays in requirements; anything no rule names (a specific species, item, class, flat-bonus trait) is content. Tuning numbers of mechanics stay in requirements for now.
 		- Maps keep their own mechanics for now; they are not objects. This may change. Biome behaviour may later be broken into map tags the same way.
 		- The first-version rule that only tags for the current location work may be relaxed later (for example, opening the Store of a merchant worn as armor by middle-clicking its equipment slot).
-		- Species stacking (each species adds its values, slots included) may change later if it proves too strong.
 		- Eating a character applies only its food tags; death, respawn or Karma effects of eating are possible future content, not part of the current version.
 		- A separate shield slot was rejected: it would make shields free and break the hand-based wielding styles.
 		- "Pet" means companion and may be renamed later.
