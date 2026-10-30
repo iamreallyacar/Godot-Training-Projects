@@ -50,6 +50,7 @@
 	- Still open:
 		- Which rule each property uses when two tags give it.
 		- Content data format and location.
+		- Offspring of a parent with several species: does it inherit all species of one parent, or one species tag picked from either parent?
 		- Chest filter with three states per category box (empty, ticked, crossed out). Proposal awaiting the user's answer: an object is accepted when it has at least one ticked category tag and no crossed-out category tag; if no box is ticked, the chest accepts every object without a crossed-out tag.
 	- Step 3, chunk 1 (Characters) decisions:
 		- `Characters.md` maps to tags as proposed: its list of what a character has becomes the tags a Character tag requires; parts that non-characters also use (such as Inventory, and Body for equipment slots) become independent tags.
@@ -113,6 +114,18 @@
 		- Humble and Brat are trait tags with their own rules; they stay in requirements.
 		- `Combat.md`, `Hit Rules.md`, `Auto Combat.md` and `Arithmetic.md` otherwise stay as they are.
 		- Therapy cost becomes `Humiliation × a random whole number from 100 to 500` Moni (every whole number equally likely), replacing `round(100 × Humiliation × Random(1.0 to 5.0))`, so it uses only integers as `Arithmetic.md` requires.
+	- Step 3, chunk 5 (NPC AI, Teams, Affinity and Karma, Companions) decisions:
+		- The NPC Design Principle is folded into the tag model, which applies it to every object.
+		- Group membership comes with Actor: every Actor is in exactly one group; objects without Actor (a dummy, a crate) have none.
+		- Affinity is its own tag, included in Character. Only objects with Affinity can be gifted and have Affinity tiers. Each tracks a separate Affinity towards each player character, up to 4 (one per character slot). Player-controlled characters do not track Affinity.
+		- The NPC kinds (Unique, Persistent generated, Fixed-role, Random, Boss monster, Named monster, Ordinary enemy) dissolve into tags: Consistent, Respawns, Replaced, Wanders and a starting group. The kind names survive only as content presets.
+		- AI behaviours are tags on computer-controlled Actors (such as Wanders, Party Follower, Selfish). A Master that is not yet a resident has Selfish.
+		- Player control and computer control sit above Auto Combat: both can act through Auto Combat, and the computer controller will also have its own actions that Auto Combat does not cover.
+		- Companion statuses are tags in three groups, at most one tag per group, each recording who it belongs to: ownership (Pet, Slave, Master; a player), settlement status (Resident, Livestock; a settlement), assignment (Job, Party Member; a settlement job or a player's party). Conversion, banishing and paying off a master swap or remove these tags.
+		- Sight range is a value set per species as content, and future mechanics may raise it.
+		- A fertilized egg has a Hatches tag. Hatching removes the egg and creates a new object; the egg does not become the creature.
+		- Objects with no group show their names in white, like Neutral characters.
+		- Karma sits on Character and changes only while the character is controlled by a player.
 	- Ideas raised, not decided:
 		- Placed objects could contribute to their map's properties (for example a spirit stone raising map max SP). This could become the base for feng shui, which `Game Design.md` says affects more than cultivation. Discuss in chunk 6 or later.
 	- Conflicts found in the requirements, not yet resolved:
@@ -121,8 +134,8 @@
 		- `Species.md` lists a ranged slot but its slot table has no Ranged column; the user will define ranged slots per species as content.
 		- `Characters.md` says every character has a tool belt and `Inventory.md` says only players have one; resolved by the chunk 1 decision, still to be written into both files.
 	- Progress and next steps:
-		- Steps 1 and 2 are done. Step 3 chunks 1 to 4 are done; chunks 5 to 7 are not started. Chunk 4 found that barehanded and ranged base rolls are still undecided, so an object without a weapon cannot deal damage yet.
-		- Next: the user starts the `requirements` skill in a new session to write the decisions above (chunks 1 to 4 and the general model) into the requirement files, then the `design` discussion continues with chunk 5.
+		- Steps 1 and 2 are done. Step 3 chunks 1 to 5 are done; chunks 6 and 7 are not started. Chunk 4 found that barehanded and ranged base rolls are still undecided, so an object without a weapon cannot deal damage yet.
+		- Next: the user starts the `requirements` skill in a new session to write the decisions above (chunks 1 to 5 and the general model) into the requirement files, then the `design` discussion continues with chunk 6.
 		- Later chunks may change earlier decisions; when they do, update the decision here and the requirement it was written into.
 	- Suggested approach for the agent:
 		1. Use the `design` skill; search every requirement file for species, class, item, NPC, character and role terms that would become tags.
