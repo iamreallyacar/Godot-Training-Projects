@@ -17,17 +17,16 @@
 - Hand slots are all identical
 - Hand slots are numbered Hand 1, Hand 2 and so on
 - A species group has any number of hand slots
-- Which species have a ranged slot is not defined yet
 - This table is content, to be moved to content data
 
-| Members | Hands | Head | Body | Legs | Feet |
-| :--- | :---: | :---: | :---: | :---: | :---: |
-| Human, Elf, Dwarf | 2 | 1 | 1 | 1 | 1 |
-| Dog, Cat, Bear | 2 | 1 | 1 | 0 | 1 |
-| Chicken, Pigeon | 2 | 1 | 0 | 0 | 1 |
-| Ant, Cockroach | 2 | 0 | 0 | 0 | 0 |
-| Spider, Scorpion | 6 | 0 | 0 | 0 | 0 |
-| Octopus | 8 | 1 | 0 | 0 | 0 |
+| Members | Hands | Ranged | Head | Body | Legs | Feet |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| Human, Elf, Dwarf | 2 | 1 | 1 | 1 | 1 | 1 |
+| Dog, Cat, Bear | 2 | 1 | 1 | 1 | 0 | 1 |
+| Chicken, Pigeon | 2 | 1 | 1 | 0 | 0 | 1 |
+| Ant, Cockroach | 2 | 1 | 0 | 0 | 0 | 0 |
+| Spider, Scorpion | 6 | 1 | 0 | 0 | 0 | 0 |
+| Octopus | 8 | 1 | 1 | 0 | 0 | 0 |
 
 ## Base Stats
 

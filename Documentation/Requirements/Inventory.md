@@ -11,11 +11,12 @@
 ## Mouse Controls
 
 - Left-clicking an inventory item picks it up with the cursor
-- Right-clicking an inventory item fast-equips it
+- Right-clicking an inventory item follows the Inventory Right-Click Ranking (see [[Requirements/Objects#Inventory Right-Click Ranking]])
+- Equip uses fast-equip
 - Fast-equip tries slot kinds in the order hands, ranged, head, body, legs, feet
 - Fast-equip uses the first empty slot that fits the item
 - If no fitting slot is empty, fast-equip swaps with the lowest-numbered fitting slot
-- Middle-clicking an inventory item opens a context menu with actions not handled by left or right click
+- Middle-clicking an inventory item opens a context menu with its outranked interactions and the actions not handled by left or right click
 - Selecting Grab from the context menu makes the player character hold the item
 - The context menu has a Drop action that drops the item on the player's tile
 - Left-clicking an inventory item and then left-clicking the field outside the inventory drops the item on the tile the player is standing on

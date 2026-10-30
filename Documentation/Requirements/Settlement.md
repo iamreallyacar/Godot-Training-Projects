@@ -8,6 +8,7 @@
 - All player settlements are shared by all players
 - A Settlement Management Board is an object with the Settlement Management Board tag (see [[Requirements/Buildings#Production Stations]]); it lets players manage their settlements
 - A Settlement Management Board can only be used in player settlements
+- Using a Settlement Management Board opens its window
 
 # Starting Settlement
 
@@ -145,14 +146,21 @@
 - Storage objects that are not shared are not settlement storage
 - There is no limit on the number of Storage objects in a settlement
 - The shared toggle sets whether the Storage object is shared or private
+- Using a Storage object opens its inventory window
+- Any player can open any Storage object, private ones included
 - The filter limits which objects the Storage object accepts
 - The filter has a checkbox for each category tag (see [[Requirements/Items#Categorization]])
 - The filter shows the checkboxes as a tree; each category's sub-categories are in a dropdown under it
 - Each checkbox is empty, ticked or crossed out
-- How a checkbox changes between its states is not defined yet
+- Left-clicking a checkbox changes it from empty to ticked, from ticked to crossed out, and from crossed out to empty
+- Right-clicking an empty or ticked checkbox crosses it out
+- Right-clicking a crossed-out checkbox empties it
+- Changing a checkbox does not change the checkboxes of its sub-categories
+- Changing the filter spends no turn
 - A Storage object accepts an object that has at least one ticked category tag and no crossed-out category tag
 - When no checkbox is ticked, a Storage object accepts every object that has no crossed-out category tag
 - Any object can be dumped into storage, characters included
+- Objects are dumped only into settlement storage
 - When items are dumped into storage, Storage objects with a higher priority are filled first
 - The chest below is content, to be moved to content data:
 	- A chest has 100 slots

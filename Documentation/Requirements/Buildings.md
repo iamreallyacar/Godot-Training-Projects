@@ -11,6 +11,7 @@
 - Horizontal walls render over vertical walls at corners
 - Wall corners block passage through the corner
 - The Door tag opens automatically when walked through
+- The Door tag contributes no Use interaction; left-clicking a door follows click resolution (see [[Requirements/Objects#Click Resolution]])
 - A door blocks vision only when closed
 - Walking through a door costs no extra turn
 - A door shows an open visual when a character is on an adjacent tile
@@ -34,6 +35,8 @@ This table is content, to be moved to content data.
 Production stations are used by production skills and the production queue (see [[Requirements/Settlement#Production Queue]]).
 
 - The Station tag names its production skill
+- Using a production station opens a recipe list for its production skill
+- The player crafts at the production station personally from that list
 - Any object can have the Station tag, including a character
 - Production stations exist for Crafting, Carpentry, Stonework, Blacksmithing and Cooking; the stations are content
 - A production station can be placed on any map

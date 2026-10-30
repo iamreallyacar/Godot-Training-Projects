@@ -58,11 +58,20 @@ Behaviour that no requirement plans is an error; it never produces a silent resu
 - Every object has a location, such as on a tile, in an inventory, equipped, held or in a container
 - Only the tags that apply to the object's current location work (for example, a merchant worn as armor works only as armor; it cannot attack, act or sell)
 - An object with turns that is in an inventory or a container does not take turns; nothing else about it changes
-- An object on a tile is there as an item, as furniture or standing
+- An object on a tile is there as an item, as furniture, standing or fixed
 - An object dropped or thrown as an item is on its tile as an item
 - An object placed as furniture is on its tile as furniture
 - A character that is not on its tile as an item or as furniture is standing
-- How an object that was never dropped, thrown or placed (for example one generated with the map) is on its tile is not defined yet
+- An object generated with the map is on its tile by its tags, in this order:
+	1. A character is standing
+	2. Otherwise, an object with the Placeable tag is furniture
+	3. Otherwise, an object with the Item tag is an item
+	4. Otherwise, the object is fixed
+- A map generator may place a generated object on its tile in another of these ways
+- A content entry can make its object fixed when generated, even if the object has the Item tag
+- A fixed object is part of the map (for example a tree, a rock or an ore deposit)
+- Only harvesting actions work on a fixed object: Harvest, and the tool actions that harvest it (see [[Requirements/Tools]])
+- A fixed object cannot be picked, grabbed or placed
 - An object with turns that is on its tile as an item or as furniture does not take turns
 
 ## Control
@@ -92,9 +101,9 @@ Highest first. "The player" means the clicking player's character.
 
 | Rank | Interaction | Contributed by | Active when |
 | :---: | :--- | :--- | :--- |
-| 1 | Talk | Dialogue | The object is not an Enemy |
-| 2 | Use | The tag of the used object (such as a crafting station, a door, the Settlement Management Board or Storage) | The object is not an Enemy |
-| 3 | Pick | Item | The object is not an Enemy and is within 1 tile; on the player's own tile, Pick picks up every object on the tile that has the Item tag |
+| 1 | Talk | Dialogue | The object is not an Enemy and is within 1 tile |
+| 2 | Use | The tag of the used object (such as Station, Settlement Management Board or Storage) | The object is not an Enemy and is within 1 tile |
+| 3 | Pick | Item | The object is not an Enemy, is not fixed and is within 1 tile; on the player's own tile, Pick picks up every object on the tile that has the Item tag |
 | 4 | Put Away | The player | The player clicks their own tile while grabbing or carrying |
 | 5 | Wait | The player | The player clicks their own tile |
 | 6 | Attack | Health | The object is an Enemy |
@@ -111,8 +120,19 @@ Highest first. The player never holds a tool and grabs at the same time, so rank
 | 3 | Place | Item (as an item), Placeable (as furniture) | The player grabs an item or carries furniture, and the clicked tile is within 1 tile |
 | 4 | Throw | The player | The player grabs a character, or grabs an item or carries furniture and the clicked tile is 2 or more tiles away (see [[Requirements/Controls#Throwing]]) |
 | 5 | Auto Combat | Health | The object is an Enemy (see [[Requirements/Auto Combat]]) |
-| 6 | Grab | Item (as an item), Placeable (as furniture), Character (as a character) | The object is not an Enemy; how the object is on its tile decides the grab: an item is grabbed as an item, furniture as furniture, and a standing character as a character |
+| 6 | Grab | Item (as an item), Placeable (as furniture), Character (as a character) | The object is not an Enemy and is not fixed; how the object is on its tile decides the grab: an item is grabbed as an item, furniture as furniture, and a standing character as a character |
 | 7 | Harvest | Harvestable | The player holds no tool, and the object is a crop (see [[Requirements/Tools]]) |
+
+### Inventory Right-Click Ranking
+
+Right-clicking an item in the player's inventory follows the same rules as the rankings above: the highest-ranked active interaction is performed, a content entry may override it, and outranked active interactions appear only in the middle-click menu. Left-clicking an inventory item moves it with the cursor and is not an interaction (see [[Requirements/User Interface#Inventory]]).
+
+| Rank | Interaction | Contributed by | Active when |
+| :---: | :--- | :--- | :--- |
+| 1 | Equip | The item's equip tag (see [[Requirements/Equipment]]) | The item fits a slot kind the player has; the slot is chosen by fast-equip (see [[Requirements/Inventory#Mouse Controls]]) |
+| 2 | Hold Tool | The item's tool kind tag (see [[Requirements/Tools]]) | Always |
+| 3 | Eat | Edible (see [[Requirements/Items#Edible]]) | Always |
+| 4 | Carry as furniture | Placeable | Always; the player grabs the object as carried furniture |
 
 ## Sprite
 

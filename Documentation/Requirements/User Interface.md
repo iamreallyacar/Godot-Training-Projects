@@ -159,15 +159,11 @@
 
 ### Right Click
 
-- Right-clicking an item in the inventory triggers that item's primary function
-- Right-clicking an equippable item equips it if there is an empty slot, otherwise swaps it with an equipped item
-- Right-clicking food consumes it
-- Right-clicking building parts causes the character to grab them as carried furniture
-- Right-clicking furniture causes the character to grab it as carried furniture
+- Right-clicking an item in the inventory follows the Inventory Right-Click Ranking (see [[Requirements/Objects#Inventory Right-Click Ranking]])
 
 ### Middle Click
 
-- Middle-clicking an item in the inventory opens a Context Menu with secondary actions
+- Middle-clicking an item in the inventory opens a Context Menu with its outranked interactions and the actions not handled by left or right click (see [[Requirements/Inventory#Mouse Controls]])
 - Context Menu for food has an option to grab it as a carried item for gifting
 - Context Menu for building parts has an option to grab them as a carried item
 - Context Menu for furniture has an option to grab it as a carried item

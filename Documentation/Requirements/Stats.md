@@ -46,7 +46,7 @@
 | **PER**   | Perception | ToEva (see [[Requirements/Hit Rules#Hit Check]]) | Skills, food |
 | **LER**   | Learning   | Max SP                                           | Skills, food |
 | **WIL**   | Will       | Max HP, Max SP                                   | Skills, food |
-| **CHA**   | Charisma   | Merchant trade prices, such as at the Slave Merchant and the Pet Merchant | Skills, food (which ones is not defined yet) |
+| **CHA**   | Charisma   | Merchant trade prices, such as at the Slave Merchant and the Pet Merchant | Trading skill, food (which foods is not defined yet) |
 | **SPD**   | Speed      | How fast the character gains energy to act (see [[Requirements/Turn Rules#Energy and Time]]) | Breakthrough, cultivation |
 | **LUK**   | Luck       | Luck-based events, such as loot drops            | Breakthrough, traits, gear |
 

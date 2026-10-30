@@ -21,6 +21,12 @@
 - An NPC's production skills decide the quality of what it makes in a settlement queue
 - NPCs in settlements can automatically use any recipe the player already has
 
+## Trading
+
+- Trading trains CHA
+- Buying from any NPC shop or merchant gives Trading exp
+- How much exp a purchase gives is not defined yet
+
 ## Livestock Skills
 
 - Livestock skills are Lactation and Egg Laying (see [[Requirements/Settlement Jobs#Livestock]])
@@ -81,3 +87,4 @@
 | **Fishing** | Production | WIL | (not defined yet) | (not defined yet) |
 | **Lactation** | Livestock | END | Producing milk | Livestock status |
 | **Egg Laying** | Livestock | END | Producing an egg | Livestock status |
+| **Trading** | (not defined yet) | CHA | Buy from any NPC shop or merchant | (not defined yet) |

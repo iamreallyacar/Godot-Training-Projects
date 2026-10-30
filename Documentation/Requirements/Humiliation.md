@@ -9,16 +9,15 @@
 
 ## Humiliation Debuff
 
-- Humiliation lowers STR, END, DEX, PER, LER and WIL by a percentage
+- Humiliation lowers STR, END, DEX, PER, LER, WIL and CHA by a percentage
 - The percentage is half of the Humiliation value
 - Humiliation 0 gives no penalty
-- Humiliation 20 lowers STR, END, DEX, PER, LER and WIL by 10%
-- Humiliation 100 lowers STR, END, DEX, PER, LER and WIL by 50%
+- Humiliation 20 lowers STR, END, DEX, PER, LER, WIL and CHA by 10%
+- Humiliation 100 lowers STR, END, DEX, PER, LER, WIL and CHA by 50%
 - The debuff lasts until the Humiliation is lowered or cured
 - The debuff lowers the attribute levels only temporarily
 - A lowered attribute level is `level × (200 - Humiliation) / 200`, using integer division (for example Humiliation 40 gives `level × 80 / 100`)
 - Every formula uses the lowered attribute level, including the formulas that derive Max HP, Max SP and Max Stamina
-- Whether the debuff lowers CHA is not decided yet
 
 ## Personality
 

@@ -8,32 +8,12 @@
 		1. Settle the Still open items below with the user (`design` skill), and write what the user confirms into the requirements (`requirements` skill).
 		2. Replace the four 32 x 32 placeholder icons in `Asset List.md` with 48 x 48 placeholders (every object now has a 48 x 48 sprite; asset work).
 		3. Move the content to content data: every table or list marked "content, to be moved to content data" in the requirement files goes into the JSON files (see the data layout under Input for the new `Documentation/Architecture.md`), and is deleted from the requirement file only once it is in its new home. The user decided this stays a task to be done, not started yet.
-	- Decided, to be written into the requirements (`requirements` skill):
-		- Use:
-			- Doors do not contribute Use; a door is walked through with its open animation, and a left click on a door falls through to Walk
-			- Using a production station opens a recipe list for the station's production skill, where the player crafts personally
-			- Using the Settlement Management Board opens its window
-			- Using a Storage object opens its inventory window; any player can open any Storage object, private ones included; a private Storage object differs only in not being settlement storage, so dumping and crafting orders do not use it
-			- Talk and Use are active only within 1 tile; from farther away a left click falls through to Walk
-		- How objects are on their tile:
-			- A fourth way of being on a tile is added: fixed, for objects that are part of the map and cannot simply be picked up or grabbed (such as trees, rocks and resources)
-			- An object generated with the map is on its tile by its tags, in this order: a Character is standing; otherwise a Placeable is furniture; otherwise an Item is an item; otherwise it is fixed. A map generator may override this
-			- A content entry can make its object fixed, even if it has the Item tag; which resources are fixed is content
-			- Only harvesting actions work on a fixed object: Harvest, and the tool actions that harvest it (for example an axe on a tree). It cannot be grabbed, picked or placed. This fits `Tools.md`, where natural resources cannot be picked up by hand
-		- Storage filter checkboxes (hybrid): left click cycles empty, ticked, crossed out, empty; right click crosses out an empty or ticked checkbox and empties a crossed-out one. Ticking or crossing a parent does not change its children, because a sub-category requires its parent and the accept rule already covers the tree. Changing the filter spends no turn
-		- Inventory clicks: a separate Inventory Right-Click Ranking in `Objects.md`, using the same machinery as the map rankings (active conditions, content overrides, outranked interactions in the middle-click menu). Starting order: Equip (the fast-equip rules in `Inventory.md`), Hold Tool, Eat (Edible), Carry as furniture (Placeable). Left click stays the cursor pickup, a UI action outside any ranking; Grab as an item and Drop stay in the middle-click menu. This replaces the "primary function" wording in `User Interface.md` (Inventory, Right Click) and resolves its conflict with `Inventory.md` (Mouse Controls)
-		- Materials and qualities (option a): the Item tag no longer requires Material and Quality. Material is required only by the item kinds that need one (proposal: equipment, tools and crafted furniture) and gives a small flat change (proposal: a bonus to a weapon's Bonus and to Protection, plus its own weight and value). Quality is required only by things made at a production station, cooked food included, and is a short tier list where each tier gives a small flat bonus. This avoids made-up materials on apples, seeds or grabbed characters
-		- Starvation and Fatigue (option a): at 0 Hunger a character gets the Starvation status effect, and at 0 Sleep the Fatigue status effect. Each gives an attribute penalty and neither kills
-		- SPD and LUK: `Stats.md` (Attributes) stays as it is: SPD is raised by breakthrough and cultivation, LUK by breakthrough, traits and gear
-		- CHA: a new Trading skill trains CHA; buying from any NPC shop or merchant gives Trading exp
-		- Crafted items have a material and a quality. The user would like spawned loot to have them too (intention, not yet a decision)
-		- The Starvation and Fatigue penalty is a percentage debuff on attributes, the same kind as the Humiliation debuff
-		- The Humiliation debuff lowers all 7 attributes that skills and food raise: STR, END, DEX, PER, LER, WIL and CHA
-		- Ranged slots: every species has 1 ranged slot for now (content); the user decides per species later
 	- Still open (proposals are not decisions until the user accepts them):
 		- Materials and qualities, details (the user decides these later): whether spawned loot and other uncrafted items have a material and a quality; which materials and quality tiers exist and their numbers (proposal: Poor, Normal, Good, Excellent, Masterwork). The user's intention: a steel sword does a little more than a wooden sword.
-		- Starvation and Fatigue, details: the percentage, which attributes it lowers, and whether they also apply to NPCs.
-		- Trading, details: whether selling also gives exp, and how much exp a purchase gives. Which foods train CHA is content, not now.
+		- Starvation and Fatigue, details (`Status Effects.md`): which attributes they lower; how they end; whether they also apply to NPCs; and how they combine with each other and with Humiliation. `Arithmetic.md` adds percentage modifiers, so both at once would lower attributes by 100% (to 0), while Humiliation uses its own formula. Also, `Status Effects.md` says a status effect is a temporary tag, which expires after time, but these two depend on Hunger and Sleep.
+		- Personal crafting at a production station: how many turns it takes, and whether it gives production skill exp (the Skill Catalog lists only "complete queue item").
+		- Trading, details: its skill category and Needs column in the Skill Catalog, whether selling also gives exp, and how much exp a purchase gives. Which foods train CHA is content, not now.
+		- Materials and qualities: the user would like spawned loot to have them too (intention, not yet a decision).
 		- Settlement Management Board tabs (very low priority): the board has several tabs for different functions; one tab is the production queue that assigns crafting jobs to residents. The other tabs are not listed yet.
 		- Formulas the user is still researching: item value (base value modified by material and quality), Max SP (LER and WIL), the STR part of Max Carry Weight, and the barehanded base roll.
 		- Enemy groupings: the user will rethink them, including the Wanders and starting group cells of the NPC presets in `NPC AI.md`.
