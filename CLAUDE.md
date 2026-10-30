@@ -63,7 +63,7 @@ Applied Insanity is a turn-based, sandbox, roguelike RPG with base building elem
 - Genre: Turn-based, Sandbox, RPG, Base building, Roguelike
 - Screen: 1280 x 720
 - Tiles: 48 x 48
-- Sprites: 48 x 48 for every object, characters and items alike. An object uses one sprite on the map and as its inventory icon.
+- Sprites: every object has a 48 x 48 sprite, used as its inventory icon and as its map sprite when it fits one tile. An object that does not fit one tile (walls, doors, trees) also has a map sprite of its own size.
 - Multiplayer: every gameplay feature must follow the host/client rules in `Documentation/Architecture.md` (empty until it is rewritten; see Task List).
 
 ## Directory

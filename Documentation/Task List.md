@@ -9,16 +9,14 @@
 		2. Write what the user confirms into the requirements (`requirements` skill).
 		3. Move the content to content data: every table or list marked "content, to be moved to content data" in the requirement files goes into the JSON files (see Decided), and is deleted from the requirement file only once it is in its new home. The user decided this stays a task to be done, not started yet.
 	- Still open (proposals are not decisions until the user accepts them):
-		- Weekly reset of an object a player dropped on a wild map. Proposal: it is deleted like any player-dropped item, unless it is Consistent, Respawns or has a companion status; those are moved to where they would respawn instead, so a reset never destroys a unique or recruited NPC (Game Design: one wrong decision never ruins a save).
-		- The ranked list itself: which interactions exist and their order (the user notes that Dialogue tends to rank high).
-		- Chest filter with three states per category box (empty, ticked, crossed out). Proposal: an object is accepted when it has at least one ticked category tag and no crossed-out category tag; if no box is ticked, the chest accepts every object without a crossed-out tag.
+		- The ranked list itself: which interactions exist and their order (the user notes that Dialogue tends to rank high). Agreed approach: the agent lists every interaction while writing the decisions into the requirements, and the order is settled with the user then.
+		- Chest filter: whether only Item objects are ever dumped into storage, and whether the weapon type tags (Sword, Mace, Spear, Dagger, Bow, Crossbow, Gun) also become category tags under Melee Weapon and Ranged Weapon, so a filter can tick or cross out a single weapon type (the user's idea).
 		- Which materials and qualities exist and what they change. The user's intention: a steel sword does a little more than a wooden sword.
 		- Formulas the user is still researching: item value (base value modified by material and quality), Max SP (LER and WIL), the STR part of Max Carry Weight, and the barehanded base roll.
 		- What Starvation and Fatigue do (removed from the status effect catalog until defined).
 		- What raises SPD and LUK, which skills and foods train CHA, and whether the Humiliation debuff lowers CHA.
 		- Which species have a ranged slot (`Species.md` has no Ranged column yet; content).
 		- Enemy groupings: the user will rethink them, including the Wanders and starting group cells of the NPC presets in `NPC AI.md`.
-		- Sprite size of walls and doors: `Objects.md` says every sprite is 48 x 48, but the Graphics user tasks list walls and doors as 48x54 (front) and 6x96 (side). The four 32x32 item icons in `Asset List.md` are older placeholders.
 		- Every missing formula or rule is marked "not defined yet" in the requirement files; search for that phrase to list them.
 	- Decided, to be written into the requirements:
 		- Click resolution layer 3 uses one ranked list of interactions, not of tags, and replaces the rule that every content entry declares its primary and secondary interaction. Interactions are added rarely, so the list should stay manageable; watch for problems with this early.
@@ -42,6 +40,9 @@
 		- Content data is written in JSON. A tool generates read-only Markdown tables from it (for example every species with its stats) for reviewing and balancing; the tables are never edited by hand.
 		- One content entry per kind of item: a sword is one entry, and its material and quality are tags set when the item is made, not separate entries such as Iron Sword and Steel Sword.
 		- Player-facing text is English only; no translation keys.
+		- Weekly reset: an object a reset would delete is moved to where it would respawn instead when it has the Consistent tag, the Respawns tag or a companion status (party members and residents go to their settlement, as in `Death.md`); a Consistent NPC with no settlement goes back to where it spawned. Everything else is deleted as before, so a reset never destroys a unique or recruited NPC.
+		- Storage filter boxes have three states: empty, ticked and crossed out. An object is accepted when it has at least one ticked category tag and no crossed-out one; when no box is ticked, every object without a crossed-out category tag is accepted. A sub-category tag requires its parent category tag (a Shield item also has Weapon). This replaces "A Storage object accepts an object when any of its category tags is checked" in `Settlement.md`.
+		- Sprites: every object has a 48 x 48 sprite, used as its inventory icon and as its map sprite when it fits one tile. An object that does not fit one tile (Edge Placed objects such as walls and doors, or objects taller than a tile such as trees) also has a map sprite of its own size. This changes the Sprite section of `Objects.md` and `CLAUDE.md` (Project Information). The four 32 x 32 placeholder icons in `Asset List.md` are to be replaced with 48 x 48 placeholders (asset work).
 		- Percentage modifiers add together and apply after flat bonuses: `(base + flat bonuses) × (1 + sum of percentages)`.
 		- Behaviour that is not planned is an error: two tags giving the same exclusive property is an error when content loads and when it happens during play. A tag is added to an exclusive group only by a rule that says what happens to the current tag (for example, paying off a master swaps Master for Pet); otherwise it is an error.
 		- The Info Hub shows any object in focus, not only characters, with the rows for the tags it has; at least its name (a chest shows "Chest").
@@ -96,49 +97,6 @@
 ### Graphics
 
 - This section is managed by the user, ignore this section
-
-1. Figure out art development pipeline
-2. Texture for map tiles 48 x 48:
-	17. Grass Tile
-	18. Dirt Tile
-3. Texture for world map tiles 48 x 48:
-	19. Field
-	20. Forest
-	21. Home
-4. Draw icons 48 x 48 for:
-	22. Sword
-5. Draw tree and wood
-6. Adjust UI
-7. Figure out how cultivation fits into the game
-8. Additional local map / biome tiles 48 x 48 (currently using placeholder files in res://assets/tiles/):
-	23. Mountain Tile (tile_mountain_placeholder.png)
-	24. Cave Tile (tile_cave_placeholder.png)
-	25. Beach Tile (tile_beach_placeholder.png)
-	26. Ocean / Water Tile (tile_ocean_placeholder.png)
-	27. Settlement floor / structure foundation tile (tile_foundation_placeholder.png in home_settlement.tscn)
-9. Additional world map tiles 48 x 48:
-	28. Mountain
-	29. Cave / Dungeon entrance
-	30. Beach
-	31. Ocean
-10. Character & creature sprites (currently all sharing character_test_placeholder.png):
-	32. Player character sprite / sprite sheet (directional idle / walk)
-	33. Hostile enemy sprites
-	34. NPC / Townsfolk sprites
-	35. Livestock / Pet sprites (Chicken, Cow, Pets)
-11. Draw item & equipment icons 48 x 48 (currently missing icons in res://data/items/ or upcoming):
-	36. Weapons & shields: Mace, Spear, Bow, Shield
-	37. Tools: Axe (TLS-1), Pickaxe (TLS-2), Shovel (TLS-3)
-	38. Armour: Helmet, Chestplate, Leggings, Boots (EQP-2)
-	39. Accessories: Necklace, Ring, Cape (EQP-3)
-	40. Materials & products: Stone / Ore, Milk (ROL-20), Egg (ROL-20), Land Deed (CLM-2)
-12. World object & building part sprites:
-	41. Harvestable Rock / Ore deposit (for pickaxe mining)
-	42. Walls (blocks movement & vision, front 48x54, side 6x96, BLP-1, BLP-8, BLP-9)
-	43. Doors (blocks vision, automatic opening, front 48x54, side 6x96, BLP-2, BLP-8, BLP-9)
-	44. Ladders (BLP-3, LAD-1)
-	45. Storage Chest (STG-1, SST-1)
-	46. Settlement Management Board (SMB-1)
 
 ## Development
 
