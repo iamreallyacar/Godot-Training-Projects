@@ -2,9 +2,14 @@
 
 ## Terminology
 
-- A character is defeated when its HP reaches 0
+- An object is defeated when its HP reaches 0
 - A death is a defeat outside a challenge duel
 - Losing a challenge duel is not a death (see [[Requirements/Humiliation#Challenge Duels]])
+
+## Defeat and Drops
+
+- An object that comes back after defeat (players, recruited NPCs, NPCs that respawn) keeps its inventory and equipment
+- An object that is gone for good after defeat (ordinary enemies, named monsters, random NPCs, crates) disappears and drops its inventory and equipment on its tile
 
 ## Player Death
 
@@ -26,7 +31,8 @@
 - The Humiliation added by a death grows slightly with every further death
 - Each death after day 90 lowers one random attribute by a random whole number of levels from 1 to 5
 - Every number from 1 to 5 is equally likely
-- The attribute is picked at random from STR, END, DEX, PER, LER and WIL
+- The attribute is picked at random from STR, END, DEX, PER, LER, WIL and CHA
+- SPD and LUK are never picked
 - The lowered attribute level can fall below its starting level
 - The lowered attribute level never falls below 0
 - The lowered attribute level is permanent

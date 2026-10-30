@@ -126,6 +126,7 @@
 		- Auto Combat Preferences belong to the Actor tag.
 		- Humble and Brat are trait tags with their own rules; they stay in requirements.
 		- `Combat.md`, `Hit Rules.md`, `Auto Combat.md` and `Arithmetic.md` otherwise stay as they are.
+		- Talking to an NPC opens its dialogue; which click does this waits for click resolution (see the ranked tag list proposal under Still open). NPC means a computer-controlled character and player character a player-controlled one (Terminology in `Objects.md`).
 		- Therapy cost becomes `Humiliation × a random whole number from 100 to 500` Moni (every whole number equally likely), replacing `round(100 × Humiliation × Random(1.0 to 5.0))`, so it uses only integers as `Arithmetic.md` requires.
 	- Step 3, chunk 5 (NPC AI, Teams, Affinity and Karma, Companions) decisions:
 		- The NPC Design Principle is folded into the tag model, which applies it to every object.
@@ -163,7 +164,7 @@
 		- `Species.md` lists a ranged slot but its slot table has no Ranged column; the user will define ranged slots per species as content.
 	- Progress and next steps:
 		- Steps 1 and 2 are done. Step 3 chunks 1 to 7 have been discussed; the proposals under Still open still need the user's answer. Chunk 4 found that barehanded and ranged base rolls are still undecided, so an object without a weapon cannot deal damage yet.
-		- Requirements writing: chunks 1 to 3 and the general model (`Requirements/Objects.md`) are written. Next is chunk 4.
+		- Requirements writing: chunks 1 to 4 and the general model (`Requirements/Objects.md`) are written. Next is chunk 5. Missing formulas and rules are written as "not defined yet" in the requirement files, so searching for that phrase lists them.
 		- Next: the user starts the `requirements` skill in a new session to write the decisions above (chunks 1 to 7 and the general model) into the requirement files, then the `design` discussion continues with the Still open items and step 4 (content data format and location).
 		- Later chunks may change earlier decisions; when they do, update the decision here and the requirement it was written into.
 	- Suggested approach for the agent:

@@ -15,12 +15,11 @@ Relations (Enemy, Neutral, Friendly) are in [[Requirements/Teams]].
 - Left-clicking an Enemy attacks it once
 - Left-clicking a tile further away walks to that tile
 - Walking this way does not chase an Enemy that moves
-- Middle-clicking a Neutral or Friendly character opens a context menu
-- The context menu has an Attack option
+- Every object with the Health tag offers Attack in its middle-click menu, including objects with no group (such as a training dummy or a crate)
 
 ## Auto Combat Preferences
 
-- Every character has its own Auto Combat Preferences
+- The Actor tag holds the object's Auto Combat Preferences
 - A new character, including every companion, starts with Adaptive, Closest and Chase
 - A player sets their own preferences in the Auto Attack Settings section of the Game Settings Tab (see [[Requirements/User Interface#Settings]])
 - A party member's preferences are set in its AI settings (see [[Requirements/NPC AI#Party Member Behavior]])

@@ -4,6 +4,11 @@
 - What an object is and does comes from its tags, not from a fixed type
 - Any combination of tags is possible, even when no gameplay produces it (for example an NPC that is an armor piece when worn)
 
+## Terminology
+
+- NPC means a computer-controlled character
+- Player character (PC) means a player-controlled character
+
 ## Tags
 
 - A mechanic tag is defined in the requirements

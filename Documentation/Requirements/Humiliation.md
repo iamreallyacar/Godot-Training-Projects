@@ -1,6 +1,6 @@
 # Humiliation
 
-- Every character has Humiliation
+- The Humiliation tag holds an object's Humiliation; every character has it (see [[Requirements/Characters]])
 - Humiliation ranges from 0 to 100
 - Humiliation starts at 0
 - Humiliation drops by 1 at the start of each week (see [[Requirements/Time#Weekly Cycle]])
@@ -18,27 +18,31 @@
 - The debuff lowers the attribute levels only temporarily
 - A lowered attribute level is `level × (200 - Humiliation) / 200`, using integer division (for example Humiliation 40 gives `level × 80 / 100`)
 - Every formula uses the lowered attribute level, including the formulas that derive Max HP, Max SP and Max Stamina
+- Whether the debuff lowers CHA is not decided yet
 
 ## Personality
 
+- Humble and Brat are trait tags (see [[Requirements/Traits]])
 - A Humble character takes 50% less Humiliation
 - A Brat character takes 50% more Humiliation
 
 ## Therapy
 
+- The Therapist tag requires the Dialogue tag and adds the Humiliation Treatment option to it
 - A Therapist treats only player characters
-- Left-clicking a Therapist NPC opens a dialogue
-- The dialogue has a Humiliation Treatment option
+- Talking to a Therapist opens its dialogue; which click does this is decided by click resolution (see [[Requirements/Objects#Click Resolution]])
 - The Humiliation Treatment option is disabled when Humiliation is 0
 - Selecting the option rolls the cost immediately
-- The cost is `round(100 × Humiliation × Random(1.0 to 5.0))` Moni
+- The cost is `Humiliation × a random whole number from 100 to 500` Moni
+- Every whole number from 100 to 500 is equally likely
 - If the player has enough Moni in their inventory, the cost is deducted and Humiliation is set to 0
 - If the player does not have enough Moni, nothing is deducted and Humiliation is set to 100
 
 # Challenge Duels
 
 - Challenge duels can be fought against any NPC
-- Left-clicking an NPC opens a dialogue
+- Only objects with the Character tag offer a challenge
+- Talking to an NPC opens its dialogue; which click does this is decided by click resolution (see [[Requirements/Objects#Click Resolution]])
 - The dialogue has a challenge option when the NPC's Affinity towards the player is Friendly or higher
 - A challenge duel is fought on a temporary duel map
 - A challenge duel is one against one

@@ -14,7 +14,7 @@
 - Parent Attribute is the attribute that the weapon's skill trains (see [[Requirements/Skills#Skill Catalog]])
 - ToHitFix is the weapon's hit bonus
 - ToEva is `curve(floor(Target PER / 3) + Target Evasion Skill, 50, 10) + Target Dodge + 25`
-- Dodge is the Dodge value of the Target's worn armor (see [[Requirements/Equipment#Armor]])
+- Dodge is the Target's Dodge: the sum from its worn armor and shields, or 0 without equipment (see [[Requirements/Equipment#Armor]])
 - EvaMultiplier is 150 for ranged attacks and 125 for melee attacks
 - A negative Parent Attribute, DEX, PER, Weapon Skill, Evasion Skill or Dodge fails loudly
 - A negative ToHit or ToEva fails loudly
@@ -25,6 +25,7 @@
 ## Damage Check
 
 - A physical attack's base roll is `roll(Dice Count, Dice Sides, Bonus)` of its weapon (see [[Requirements/Equipment#Weapons]])
+- The base roll of an attack without a weapon (Barehanded) is not defined yet
 - Parent Attribute and Weapon Skill are those of the weapon used (see [[Requirements/Hit Rules#Hit Check]])
 - Raw Damage is `base roll × (60 + 2 × Parent Attribute + Weapon Skill) / 100`
 - Effective Protection is `Protection + Armor Skill + DEX / 10`
