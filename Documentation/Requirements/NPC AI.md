@@ -44,7 +44,7 @@ Party member and resident respawn is in [[Requirements/Death#Resident and Party 
 
 - Every character has a sight range
 - Sight range is a circle; its radius in tiles is set per species in content
-- Other mechanics may raise the sight range later
+- Raises to the sight range from other mechanics add to the species sight range
 - A character sees an enemy that is inside its sight range
 
 ## Enemy Behavior

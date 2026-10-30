@@ -40,7 +40,7 @@
 - A save stores all inventories
 - A save stores all turn energy
 - A save stores every object with its tags and each tag's own values
-- Totals (such as stacked species values) are calculated, not saved
+- Totals (such as species plus class values, or stat bonuses from several tags) are calculated, not saved
 
 # Loading
 

@@ -5,6 +5,11 @@ These functions and rules are used by the other requirement files.
 - All division in the requirement formulas is integer division: the remainder is dropped
 - `curve` drops the remainder in every pass
 
+## Percentage Modifiers
+
+- Percentage modifiers to a value add together
+- They apply after flat bonuses: `(base + flat bonuses) × (1 + sum of percentages)`
+
 ## curve
 
 - `curve(a, start, step, rate)` returns `a` if `a <= start`

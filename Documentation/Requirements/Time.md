@@ -35,6 +35,9 @@ The weekly cycle happens at the start of each week, on Sunday at 00:00.
 - A reset map clears every player's explored fog of war
 - A reset map clears its Danger rating (see [[Requirements/World#Danger]])
 - A map due for reset that has a player on it resets once all players have left it
+- An object a reset would delete is moved instead when it has the Consistent tag, the Respawns tag or a companion status (see [[Requirements/Companions]])
+- A moved party member or resident goes to the settlement it resides in (see [[Requirements/Death#Resident and Party Member Death]])
+- A moved object with no settlement goes back to where it spawned
 - Settlements do not reset (see [[Requirements/Settlement]])
 
 ## Other Weekly Events

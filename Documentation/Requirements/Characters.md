@@ -3,8 +3,8 @@
 - A character is an object with the Character tag (see [[Requirements/Objects]])
 - The Character tag requires the Actor, Health, Spirit, Stamina, Hunger, Sleep, Attributes, Skills, Progression, Cultivation, Body, Appearance, Humiliation, Inventory and Affinity tags
 - Karma is a property of the Character tag (see [[Requirements/Affinity and Karma#Karma]])
-- Each character has at least one species tag (see [[Requirements/Species]])
-- Each character has at least one class tag (see [[Requirements/Class]])
+- Each character has exactly one species tag (see [[Requirements/Species]])
+- Each character has exactly one class tag (see [[Requirements/Class]])
 - Each character has a name
 - Each character has a tool belt; it is used only while the character is controlled by a player (see [[Requirements/Inventory#Tool Belt]])
 - Monsters are characters

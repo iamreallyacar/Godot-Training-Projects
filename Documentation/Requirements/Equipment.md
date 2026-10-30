@@ -10,6 +10,7 @@
 - A weapon has exactly one weapon type tag: Sword, Mace, Spear, Dagger, Bow, Crossbow or Gun; weapon type tags are exclusive
 - Melee weapon types are Sword, Mace, Spear and Dagger
 - Ranged weapon types are Bow, Crossbow and Gun
+- Weapon type tags are also category tags (see [[Requirements/Items#Categorization]])
 - A weapon can have any tags other than weapon type tags (for example Character, a tool kind or Edible)
 - The weapon type decides the weapon skill it trains
 - Each weapon has a Dice Count, a Dice Sides and a Bonus; they belong to the weapon

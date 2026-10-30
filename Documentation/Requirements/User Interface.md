@@ -1,3 +1,7 @@
+# General
+
+- Player-facing text is English only; there are no translation keys
+
 # Title Screen
 
 - Title Screen has a New Game Button
@@ -170,16 +174,14 @@
 
 ## Info Hub
 
-- Displays information about characters hovered over by cursor
-- Disappears completely when cursor doesn't hover over characters
-- Prioritize showing information in the order of: Enemy, Neutral, Friendly, Player
+- Info Hub shows the object in focus, whatever its tags (see [[Requirements/Controls#Focus]])
+- Info Hub disappears completely when no object is in focus
 - Info Hub shows information in 5 rows
-- Info Hub Row 1 shows name (coloured in team colour), gender
-- Info Hub Row 2 shows HP, SP, STA, HGR, SLP
-- Info Hub shows information for the characters on the hovered tile
-- When multiple characters share a tile, Info Hub shows them in the priority order above
-- When multiple characters share a tile, Info Hub shows a count of the remaining characters (e.g. "+2 more")
-- Scrolling the mouse wheel over a tile with multiple characters cycles through them
+- Info Hub shows only the rows and values for the tags the object has
+- Info Hub Row 1 shows the name, coloured by the viewing player's relation (see [[Requirements/Teams#Display]]), and the gender tags the object has
+- Every object shows at least its name (for example, a chest shows "Chest")
+- Info Hub Row 2 shows the HP, SP, STA, HGR and SLP the object has
+- When a tile has other objects the player can see, Info Hub shows a count of them (e.g. "+2 more")
 
 # World Map Screen
 

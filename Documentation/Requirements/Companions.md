@@ -128,5 +128,7 @@ Party behavior is in [[Requirements/NPC AI#Party Member Behavior]].
 - A fertilized egg hatches automatically after a period of time
 - Hatching removes the egg and creates a new object; the egg does not become the creature
 - An unfertilized egg never hatches
-- Offspring inherit the species of one of their two parents
+- Only a player can start mating
+- Offspring from mating get the species of the NPC the player mated with
+- Offspring hatched from a livestock egg get the species of the livestock that laid it (see [[Requirements/Settlement Jobs#Livestock]])
 - Offspring start with the Pet and Livestock tags

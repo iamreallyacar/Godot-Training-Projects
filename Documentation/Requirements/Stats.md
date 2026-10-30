@@ -9,6 +9,8 @@
 - A current value that is within the new max is unchanged
 - Which stats levelling by skills, food and cultivation can raise is in [[Requirements/Progression#Terminology]]
 - The Humiliation debuff lowers the attributes (see [[Requirements/Humiliation#Humiliation Debuff]])
+- Stat bonuses from traits, status effects, equipment and cultivation tiers add
+- Percentage modifiers are applied as in [[Requirements/Arithmetic#Percentage Modifiers]]
 
 ## Stat Tags
 

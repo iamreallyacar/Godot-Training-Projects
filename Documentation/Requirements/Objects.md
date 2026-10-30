@@ -16,6 +16,7 @@
 - When an object gets a tag, it also gets every tag that tag requires that it does not already have
 - A sub-tag is a tag that requires another tag and plugs into it (for example, the General Merchant class requires Dialogue and adds a Store option to it)
 - An exclusive tag belongs to an exclusive group; an object has at most one tag from each exclusive group
+- Species and class are exclusive groups: an object has at most one species tag and at most one class tag
 - Traits, status effects, species and classes are tags
 - Players can see every tag an object has and its description in game
 
@@ -26,22 +27,43 @@
 - A temporary tag expires after some time
 - A removable tag does not expire; something in the game can remove it
 
+### Adding a Tag Again
+
+- Each tag states what happens when it is added to an object that already has it: nothing, its duration resets, or it adds a stack
+- A stacking tag states its maximum number of stacks
+- Each stack adds the tag's effect again (for example, a bleed deals more damage per turn with each stack)
+- Each stack of a temporary tag keeps its own duration (for example, a 7-turn bleed added on turn 0 and again on turn 3 loses one stack on turn 7 and the other on turn 10)
+
 ## Content Entries
 
 - A content entry is a named bundle of tags with values (for example Human, Warrior or "12 in 1 Body Wash")
 - Content entries are content data, not requirements
+- Content data is written in JSON
+- Read-only Markdown tables are generated from content data for reviewing and balancing; they are never edited by hand
 
 ## Combining Tags
 
+Behaviour that no requirement plans is an error; it never produces a silent result.
+
 - When two tags give the same property, the property's merge rule decides the result
-- The merge rules are add, highest wins, combine lists and exclusive
+- The merge rules are add, highest wins, lowest wins, combine lists and exclusive
 - Each property states its merge rule where the property is defined
+- The name and the sprite are exclusive
+- Interactions combine lists
+- Two tags giving the same exclusive property is an error, both when content loads and when it happens during play
+- A tag is added to an exclusive group only by a rule that says what happens to the tag the object already has in that group (for example, paying off a master swaps Master for Pet); any other addition is an error
 
 ## Location
 
 - Every object has a location, such as on a tile, in an inventory, equipped, held or in a container
 - Only the tags that apply to the object's current location work (for example, a merchant worn as armor works only as armor; it cannot attack, act or sell)
 - An object with turns that is in an inventory or a container does not take turns; nothing else about it changes
+- An object on a tile is there as an item, as furniture or standing
+- An object dropped or thrown as an item is on its tile as an item
+- An object placed as furniture is on its tile as furniture
+- A character that is not on its tile as an item or as furniture is standing
+- How an object that was never dropped, thrown or placed (for example one generated with the map) is on its tile is not defined yet
+- An object with turns that is on its tile as an item or as furniture does not take turns
 
 ## Control
 
@@ -52,17 +74,51 @@
 
 ## Click Resolution
 
-- A click on an object is resolved in this order:
-	1. The player's own state (carrying, grabbing, holding a tool)
-	2. The relation (for example, an Enemy: left click attacks, right click starts Auto Combat)
-	3. The object's primary interaction (left click) and secondary interaction (right click)
-- Each content entry declares its primary and secondary interaction
-- A primary or secondary interaction must be one that one of the object's tags contributes
-- Middle click lists every interaction of every tag the object has
+- A click applies to the clicked tile and to the object in focus on it (see [[Requirements/Controls#Focus]])
+- Every interaction is a left-click or a right-click interaction
+- Left click performs the highest-ranked active left-click interaction
+- Right click performs the highest-ranked active right-click interaction
+- An interaction is active when the conditions in its ranking row are met and the tag that contributes it works in the object's current location (see Location and Control)
+- A content entry may override its left click or right click with one of its own interactions
+- While the overriding interaction is not active, the ranking decides
+- Active interactions that are outranked appear only in the middle-click menu
+- Middle click lists the outranked active interactions of the object in focus
+- On an object with the Health tag that is not an Enemy, Attack appears in the middle-click menu (see [[Requirements/Auto Combat#Single Attacks]])
+- A click with no active interaction does nothing and spends no turn
+
+### Left-Click Ranking
+
+Highest first. "The player" means the clicking player's character.
+
+| Rank | Interaction | Contributed by | Active when |
+| :---: | :--- | :--- | :--- |
+| 1 | Talk | Dialogue | The object is not an Enemy |
+| 2 | Use | The tag of the used object (such as a crafting station, a door, the Settlement Management Board or Storage) | The object is not an Enemy |
+| 3 | Pick | Item | The object is not an Enemy and is within 1 tile; on the player's own tile, Pick picks up every object on the tile that has the Item tag |
+| 4 | Put Away | The player | The player clicks their own tile while grabbing or carrying |
+| 5 | Wait | The player | The player clicks their own tile |
+| 6 | Attack | Health | The object is an Enemy |
+| 7 | Walk | The player | Always; the player walks to the clicked tile (see [[Requirements/Controls#Pathfinding]]) |
+
+### Right-Click Ranking
+
+Highest first. The player never holds a tool and grabs at the same time, so ranks 1 to 4 never compete.
+
+| Rank | Interaction | Contributed by | Active when |
+| :---: | :--- | :--- | :--- |
+| 1 | Tool action | The held tool's tool kind tag (see [[Requirements/Tools]]) | The player holds a tool, and the tool has a use on the clicked tile (the tile itself or an object on it) |
+| 2 | Gift | The player | The player grabs an item, and the object is a Friendly or Neutral character (see [[Requirements/Controls#Gifts]]) |
+| 3 | Place | Item (as an item), Placeable (as furniture) | The player grabs an item or carries furniture, and the clicked tile is within 1 tile |
+| 4 | Throw | The player | The player grabs a character, or grabs an item or carries furniture and the clicked tile is 2 or more tiles away (see [[Requirements/Controls#Throwing]]) |
+| 5 | Auto Combat | Health | The object is an Enemy (see [[Requirements/Auto Combat]]) |
+| 6 | Grab | Item (as an item), Placeable (as furniture), Character (as a character) | The object is not an Enemy; how the object is on its tile decides the grab: an item is grabbed as an item, furniture as furniture, and a standing character as a character |
+| 7 | Harvest | Harvestable | The player holds no tool, and the object is a crop (see [[Requirements/Tools]]) |
 
 ## Sprite
 
-- An object has one sprite, used both on the map and as its inventory icon
-- Every sprite is 48 x 48
+- Every object has a 48 x 48 sprite
+- The 48 x 48 sprite is the object's inventory icon
+- The 48 x 48 sprite is the object's map sprite when the object fits one tile
+- An object that does not fit one tile also has a map sprite of its own size (for example Edge Placed walls and doors, or a tree taller than a tile)
 - Every sprite and portrait is a placeholder until its art is made
 - A missing sprite or portrait is an error; it is never replaced by another image

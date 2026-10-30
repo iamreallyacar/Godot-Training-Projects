@@ -68,7 +68,8 @@ Which NPC presets start in which default group is in [[Requirements/NPC AI#NPC P
 # Display
 
 - Character names are colored by the viewing player's relation to the character
-- Names of the viewer's own group and of Friendly characters are green
+- Names of player characters are blue, the viewer's own and other players'
+- Names of Friendly characters are green, including the viewer's party members
 - Names of Enemies are red
 - Names of Neutral characters are white
 - Names of objects with no group are white

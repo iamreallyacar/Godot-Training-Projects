@@ -15,7 +15,7 @@ Relations (Enemy, Neutral, Friendly) are in [[Requirements/Teams]].
 - Left-clicking an Enemy attacks it once
 - Left-clicking a tile further away walks to that tile
 - Walking this way does not chase an Enemy that moves
-- Every object with the Health tag offers Attack in its middle-click menu, including objects with no group (such as a training dummy or a crate)
+- Every object with the Health tag that is not an Enemy offers Attack in its middle-click menu, including objects with no group (such as a training dummy or a crate)
 
 ## Auto Combat Preferences
 

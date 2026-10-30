@@ -7,18 +7,18 @@
 
 ## Mouse Buttons
 
-- Left click performs the primary interaction
-- Right click performs the secondary interaction or starts an automatic action
-- Middle click opens a context menu listing the other interactions
+- Left click and right click perform the interaction chosen by click resolution (see [[Requirements/Objects#Click Resolution]])
+- Middle click opens a context menu listing the outranked interactions of the object in focus (see [[Requirements/Objects#Click Resolution]])
 - Middle click while carrying furniture rotates it instead (see [[Requirements/Settlement#Carrying Furniture]])
 - Clicking an interaction in the context menu performs it
-- Hovering the cursor over a tile, object or character shows a tooltip
+- Hovering the cursor over a tile shows a tooltip for the object in focus (see [[Requirements/Controls#Focus]]), or for the tile when no object is in focus
 - The tooltip shows the left click, right click and middle click interactions
 - Inventory clicks are in [[Requirements/Inventory#Mouse Controls]]
 
 ## Terminology
 
-- Pick: the item snaps to the cursor
+- Pick: in the inventory, the item snaps to the cursor; on the map, the object moves into the inventory and Pick takes one turn
+- Use: the character uses an object; the tag that contributes Use states what using does
 - Grab as Item: the character holds the item to gift, throw or place it
 - Grab as Furniture: the character carries the item to place it (see [[Requirements/Settlement#Carrying Furniture]])
 - Grab as Character: the character holds another character
@@ -26,6 +26,7 @@
 - Any item that fits in the inventory can be grabbed as an item or as furniture
 - These interactions are contributed by tags: Pick and Grab as Item by Item, Grab as Furniture by Item and Placeable, Grab as Character by Character, and Hold as Tool by the tool kind tags
 - Put Away: the grabbed item or furniture returns to the inventory
+- A character cannot hold a tool and grab at the same time
 
 # Pathfinding
 
@@ -43,22 +44,8 @@
 
 # Field Interactions
 
-- Clicks on objects follow click resolution (see [[Requirements/Objects#Click Resolution]])
-- The order between several objects on one tile is not defined yet
-- Scrolling the middle mouse wheel switches between the targets on that tile
-- The middle-click menu lists the interactions of every target on that tile
-- The table below is layer 1 of click resolution (the player's own state) and the targets that are not objects
-
-| Target | Left Click | Right Click | Middle Click |
-| :--- | :--- | :--- | :--- |
-| **Self while grabbing or carrying** | Put Away | None | |
-| **Self with items on its tile** | Pick up the items | None | |
-| **Self otherwise** | Wait | None | |
-| **Tile while grabbing a character** | Pathfind | Throw the character | |
-| **Tile while grabbing an item or furniture** | Pathfind | Place (within 1 tile), Throw (2 or more tiles away) | |
-| **Tile while holding a tool** | Pathfind | Use the tool | |
-| **Tile** | Pathfind | None | |
-| **Outside the map** | Exit to the world map (see [[Requirements/Controls#Pathfinding]]) | None | |
+- Clicks on tiles and objects follow click resolution (see [[Requirements/Objects#Click Resolution]])
+- Left-clicking outside the map follows [[Requirements/Controls#Pathfinding]]
 
 - Auto Combat and single attacks are in [[Requirements/Auto Combat]]
 - Attacking a Neutral or Friendly character is in [[Requirements/Teams#Attacking]]
@@ -76,3 +63,30 @@
 - Throwing a grabbed character throws the character
 - Throwing takes one turn
 - Placing a grabbed item or furniture takes one turn
+
+# Focus
+
+- Each tile has one object in focus
+- The tooltip, the Info Hub, left click, right click and middle click apply to the object in focus
+- The objects on a tile are ordered by the viewing player's relation to them: Enemy, then Neutral, then Friendly, then the player's own group, then objects with no group
+- Within each relation, the object whose highest-ranked interaction ranks highest comes first (see [[Requirements/Objects#Click Resolution]]); how a left-click rank compares with a right-click rank is not defined yet
+- Ties go to the object that arrived on the tile most recently
+- The map draws the objects of a tile in this order; the first object is drawn on top
+- When the cursor enters a tile, the first object is in focus
+- Scrolling the mouse wheel down moves the focus to the next object
+- Scrolling the mouse wheel up moves the focus to the previous object
+- The focus wraps from the last object to the first and from the first to the last
+- The object in focus stays in focus while it and the cursor stay on the tile
+- When the object in focus leaves the tile, the first object is in focus
+- Objects the player cannot see are skipped
+- The player's own character is never in focus; clicking the player's own tile uses the player's own interactions (see [[Requirements/Objects#Click Resolution]])
+
+## Edge Placed Objects
+
+- An 8-pixel border runs along each tile edge that has an Edge Placed object (see [[Requirements/Buildings]])
+- The cursor in that border puts the Edge Placed object in focus
+- The two tiles sharing the edge each have a border, so the target is 16 pixels wide
+- A border along an edge with no Edge Placed object counts as the rest of the tile
+- In a corner where two borders overlap, the edge nearer the cursor wins
+- The border size is a tuning number to adjust after playtesting; it scales with the tile size
+- Edge Placed objects are not in the mouse-wheel cycle

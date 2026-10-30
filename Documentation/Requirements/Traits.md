@@ -4,6 +4,7 @@
 - A trait gives a fixed stat bonus, a skill bonus or a unique effect
 - A character has no limit on the number of traits
 - Species and class tags give starting traits (see [[Requirements/Species]] and [[Requirements/Class]])
+- Starting traits from the species and the class combine lists; a trait given by both is gained once
 
 ## Trait Points
 

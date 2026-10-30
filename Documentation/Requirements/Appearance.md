@@ -1,6 +1,6 @@
 # Appearance
 
-- Species tags decide the appearance options (see [[Requirements/Species]])
+- The species tag decides the appearance options (see [[Requirements/Species]])
 - Appearance is chosen in character creation (see [[Requirements/User Interface]])
 - Random NPCs get a generated appearance
 - Armor does not change appearance

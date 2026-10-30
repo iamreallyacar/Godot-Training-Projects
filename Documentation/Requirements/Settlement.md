@@ -147,7 +147,12 @@
 - The shared toggle sets whether the Storage object is shared or private
 - The filter limits which objects the Storage object accepts
 - The filter has a checkbox for each category tag (see [[Requirements/Items#Categorization]])
-- A Storage object accepts an object when any of its category tags is checked
+- The filter shows the checkboxes as a tree; each category's sub-categories are in a dropdown under it
+- Each checkbox is empty, ticked or crossed out
+- How a checkbox changes between its states is not defined yet
+- A Storage object accepts an object that has at least one ticked category tag and no crossed-out category tag
+- When no checkbox is ticked, a Storage object accepts every object that has no crossed-out category tag
+- Any object can be dumped into storage, characters included
 - When items are dumped into storage, Storage objects with a higher priority are filled first
 - The chest below is content, to be moved to content data:
 	- A chest has 100 slots
