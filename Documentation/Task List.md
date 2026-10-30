@@ -8,17 +8,32 @@
 		1. Settle the Still open items below with the user (`design` skill), and write what the user confirms into the requirements (`requirements` skill).
 		2. Replace the four 32 x 32 placeholder icons in `Asset List.md` with 48 x 48 placeholders (every object now has a 48 x 48 sprite; asset work).
 		3. Move the content to content data: every table or list marked "content, to be moved to content data" in the requirement files goes into the JSON files (see the data layout under Input for the new `Documentation/Architecture.md`), and is deleted from the requirement file only once it is in its new home. The user decided this stays a task to be done, not started yet.
+	- Decided, to be written into the requirements (`requirements` skill):
+		- Use:
+			- Doors do not contribute Use; a door is walked through with its open animation, and a left click on a door falls through to Walk
+			- Using a production station opens a recipe list for the station's production skill, where the player crafts personally
+			- Using the Settlement Management Board opens its window
+			- Using a Storage object opens its inventory window; any player can open any Storage object, private ones included
+			- Talk and Use are active only within 1 tile; from farther away a left click falls through to Walk
+		- How objects are on their tile:
+			- A fourth way of being on a tile is added: fixed, for objects that are part of the map and cannot simply be picked up or grabbed (such as trees, rocks and resources)
+			- An object generated with the map is on its tile by its tags, in this order: a Character is standing; otherwise a Placeable is furniture; otherwise an Item is an item; otherwise it is fixed. A map generator may override this
+		- Storage filter checkboxes (hybrid): left click cycles empty, ticked, crossed out, empty; right click crosses out directly. Ticking or crossing a parent does not change its children, because a sub-category requires its parent and the accept rule already covers the tree. Changing the filter spends no turn
+		- Inventory clicks: a separate Inventory Right-Click Ranking in `Objects.md`, using the same machinery as the map rankings (active conditions, content overrides, outranked interactions in the middle-click menu). Starting order: Equip (the fast-equip rules in `Inventory.md`), Hold Tool, Eat (Food), Carry as furniture (Placeable). Left click stays the cursor pickup, a UI action outside any ranking; Grab as an item and Drop stay in the middle-click menu. This replaces the "primary function" wording in `User Interface.md` (Inventory, Right Click) and resolves its conflict with `Inventory.md` (Mouse Controls)
 	- Still open (proposals are not decisions until the user accepts them):
-		- What Use does for each object that contributes it: doors, crafting stations, the Settlement Management Board and Storage (opening it). `Objects.md` (Left-Click Ranking) lists Use; no requirement says what using each does.
-		- How an object that was never dropped, thrown or placed (for example a chest or tree generated with the map) is on its tile: as an item, as furniture or standing (`Objects.md`, Location). The user accepted the three ways of being on a tile "for now"; an NPC dropped as an item does not take turns.
-		- How a storage filter checkbox changes between empty, ticked and crossed out (`Settlement.md`, Storage).
+		- Details left over from the decisions above (proposals):
+			- Checkbox right click: on an empty or ticked checkbox it crosses it out; on a crossed-out checkbox it empties it.
+			- How an object becomes fixed: when it is generated with none of Character, Placeable or Item (step 4 of the generated-object rule), or when its content entry says so, even if it has the Item tag (for example an ore vein).
+			- What a fixed object allows: it cannot be grabbed, picked or placed; tool actions and Harvest still work on it (for example an axe on a tree, harvesting a crop).
+			- Where Hold Tool sits in the inventory ranking: below Equip and above Eat.
+			- What "private" means for Storage now that any player can open a private one: it is only not part of settlement storage, so dumping and crafting orders do not use it.
+		- Settlement Management Board tabs (very low priority): the board has several tabs for different functions; one tab is the production queue that assigns crafting jobs to residents. The other tabs are not listed yet.
 		- Which materials and qualities exist and what they change. The user's intention: a steel sword does a little more than a wooden sword.
 		- Formulas the user is still researching: item value (base value modified by material and quality), Max SP (LER and WIL), the STR part of Max Carry Weight, and the barehanded base roll.
 		- What Starvation and Fatigue do (removed from the status effect catalog until defined).
-		- What raises SPD and LUK, which skills and foods train CHA, and whether the Humiliation debuff lowers CHA.
+		- What raises SPD and LUK (the user is not sure whether `Stats.md`, Attributes, is still right: SPD by breakthrough and cultivation, LUK by breakthrough, traits and gear), which skills and foods train CHA, and whether the Humiliation debuff lowers CHA.
 		- Which species have a ranged slot (`Species.md` has no Ranged column yet; content).
 		- Enemy groupings: the user will rethink them, including the Wanders and starting group cells of the NPC presets in `NPC AI.md`.
-		- Inventory clicks: `User Interface.md` (Inventory, Right Click) says right-clicking an item triggers its "primary function" (food is eaten, furniture and building parts are grabbed), while `Inventory.md` (Mouse Controls) says right-clicking fast-equips. Decide whether the interaction ranking also decides inventory clicks, and replace the word "primary", which the ranking removes.
 		- Every missing formula or rule is marked "not defined yet" in the requirement files; search for that phrase to list them.
 	- Decisions and intentions not written into the requirements:
 		- Goal: the flexibility is for gameplay, not only for development. Ridiculous objects (such as an NPC when put down that is armor when worn) must be possible to implement from the start, even if gameplay does not use them yet.
