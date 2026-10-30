@@ -16,7 +16,7 @@
 - Humiliation 100 lowers STR, END, DEX, PER, LER, WIL and CHA by 50%
 - The debuff lasts until the Humiliation is lowered or cured
 - The debuff lowers the attribute levels only temporarily
-- A lowered attribute level is `level × (200 - Humiliation) / 200`, using integer division (for example Humiliation 40 gives `level × 80 / 100`)
+- The debuff is a percentage modifier, so it adds with other percentage modifiers such as Starvation and Fatigue (see [[Requirements/Arithmetic#Percentage Modifiers]] and [[Requirements/Status Effects#Starvation and Fatigue]])
 - Every formula uses the lowered attribute level, including the formulas that derive Max HP, Max SP and Max Stamina
 
 ## Personality

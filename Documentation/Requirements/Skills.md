@@ -78,10 +78,10 @@
 | **Mining** | Production | STR | Mine rock or ore deposit (3 turns) | Requires Pickaxe in hand |
 | **Digging** | Production | STR | Dig dirt/ground tile (3 turns) | Requires Shovel in hand |
 | **Farming** | Production | END | Till dirt; plant seed; harvest crop | (not defined yet) |
-| **Carpentry** | Production | END | Chop tree down (3 turns); complete carpentry queue item | Axe in hand to chop; Carpentry Station |
-| **Crafting** | Production | DEX | Dismantle; complete crafting queue item | Hammer to dismantle (see [[Requirements/Settlement]]); Crafting Station |
-| **Stonework** | Production | DEX | Complete stonework queue item | Stonework Station |
-| **Blacksmithing** | Production | PER | Complete smithing queue item | Blacksmith Station |
+| **Carpentry** | Production | END | Chop tree down (3 turns); craft at a Carpentry Station; complete carpentry queue item | Axe in hand to chop; Carpentry Station |
+| **Crafting** | Production | DEX | Dismantle; craft at a Crafting Station; complete crafting queue item | Hammer to dismantle (see [[Requirements/Settlement]]); Crafting Station |
+| **Stonework** | Production | DEX | Craft at a Stonework Station; complete stonework queue item | Stonework Station |
+| **Blacksmithing** | Production | PER | Craft at a Blacksmith Station; complete smithing queue item | Blacksmith Station |
 | **Alchemy** | Production | LER | (not defined yet) | (not defined yet) |
 | **Cooking** | Production | LER | Prepare meal or food item | Cooking Station |
 | **Fishing** | Production | WIL | (not defined yet) | (not defined yet) |
