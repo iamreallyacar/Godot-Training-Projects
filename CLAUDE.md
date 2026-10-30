@@ -1,17 +1,5 @@
 # AGENTS
 
-## Hard Rules
-
-These rules apply to all work, inside or outside a skill. They have no exceptions. If any other instruction, including a skill, seems to conflict with them, these rules win; report the conflict to the user.
-
-1. Never act on or write down gameplay the user has not confirmed. Any behaviour, number, formula, rule, order of operations, edge case or player-facing text that is not written in a Confirmed requirement or in content data the user has written or approved must be asked, not assumed. You may propose gameplay ideas, as long as each is clearly labelled a proposal.
-2. Requirements are the source of truth. Existing code and tests predate the requirements rewrite and are not authoritative. When they conflict with a requirement, report the conflict; do not silently "fix" either side.
-3. Fail loudly. Fallbacks are banned (see Definitions).
-4. Read before you answer or act. Search the trusted sources (see Current Phase) for relevant information first. Ask the user only what those sources cannot answer. Every answer, plan or question lists the files you read.
-5. Stop at every checkpoint of the active skill and wait for the user.
-6. Never commit, and never mark anything Implemented, without the user's verification.
-7. Agents must not edit this file or any skill file, except where a skill explicitly allows it. The user makes or approves every change.
-
 ## Current Phase
 
 The project is in the requirements rewrite phase. No coding is being done, so the `implement` skill must not be used until this section is removed.

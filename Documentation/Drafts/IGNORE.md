@@ -2,11 +2,11 @@
 
 ## List of inspected files:
 
-1. Affinity and Karma (Human Reviewed): Tier Effect can be organized better in a table
-2. Appearance (Human Reviewed)
+1. Affinity and Karma
+2. Appearance
 3. Auto Combat
 4. Buildings
-5. Characters (Human Reviewed)
+5. Characters
 6. Class
 7. Combat
 8. Companions
