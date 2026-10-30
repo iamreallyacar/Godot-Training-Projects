@@ -13,14 +13,18 @@
 		- Content data format and location.
 		- Weekly reset of an object a player dropped on a wild map. Proposal: it is deleted like any player-dropped item, unless it is Consistent, Respawns or has a companion status; those are moved to where they would respawn instead, so a reset never destroys a unique or recruited NPC (Game Design: one wrong decision never ruins a save).
 		- The ranked list itself: which interactions exist and their order (the user notes that Dialogue tends to rank high).
-		- Several objects on one tile: their order, how it ties to the Info Hub, and what middle click lists. The user sees click resolution as choosing between one object's interactions, and the Info Hub order as choosing between the objects on a tile (for example a stack of chests with a merchant and a pile of talking food on top).
-		- Info Hub. Proposal: it shows any object with the Attributes tag, and only the rows for the tags the object has (a crate shows its name and HP).
+		- Several objects on one tile, still open: whether the focus stays on an object the player scrolled to, which tile an Edge Placed object belongs to, and whether hidden objects (such as those under a roof) can be in focus.
 	- Decided, to be written into the requirements:
 		- Click resolution layer 3 uses one ranked list of interactions, not of tags, and replaces the rule that every content entry declares its primary and secondary interaction. Interactions are added rarely, so the list should stay manageable; watch for problems with this early.
 		- Every interaction is either a left-click or a right-click interaction.
 		- Left click performs the highest-ranked active left-click interaction of the object; right click works the same way. Interactions that are outranked appear only in the middle-click menu.
 		- A content entry may override its own left click or right click with one of its own interactions. While the overriding interaction is not active (for example its tag does not work in the current location), the ranking decides.
 		- A click with no valid interaction does nothing and spends no turn.
+		- Each tile has one object in focus. The tooltip, the Info Hub, left click, right click and middle click all apply to the object in focus. Scrolling the mouse wheel moves the focus to the next object on the tile.
+		- Objects on one tile are ordered: objects with a group first, in the order Enemy, Neutral, Friendly, Player group; then objects with no group. Within each, the object whose highest-ranked interaction ranks highest comes first; ties go to the object that arrived on the tile most recently. The map draws the objects in the same order. The first object is in focus by default.
+		- Middle click lists only the outranked interactions of the object in focus. This changes `Objects.md` (middle click lists every interaction) and `Controls.md` (the middle-click menu lists the interactions of every target on the tile).
+		- The player's own character is not in the focus cycle; clicks on it are handled by layer 1 of click resolution.
+		- The Info Hub shows any object in focus, not only characters, with the rows for the tags it has; at least its name (a chest shows "Chest").
 		- Chest filter with three states per category box (empty, ticked, crossed out). Proposal: an object is accepted when it has at least one ticked category tag and no crossed-out category tag; if no box is ticked, the chest accepts every object without a crossed-out tag.
 		- Offspring of a parent with several species: all species of one parent, or one species tag picked from either parent?
 		- Formulas the user is still researching: item value (base value modified by material and quality), Max SP (LER and WIL), the STR part of Max Carry Weight, and the barehanded base roll.
