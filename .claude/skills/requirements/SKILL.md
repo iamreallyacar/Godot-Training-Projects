@@ -16,12 +16,10 @@ These notes override the Workflow and Style Guide below until the Task List entr
 	- Refer to a requirement by its file and section (for example `Species.md`, Equipment Slots) wherever this skill says "requirement ID".
 	- Every statement in a requirement file counts as Confirmed, because only confirmed statements are written into them.
 - `Questions.md` is outdated and is left alone until the requirement rewrite is done. Do not edit it; record new gaps under Still open in the related Task List entry instead.
-- Writing the tag model decisions (Agent Task 1):
-	- Decisions listed in Agent Task 1 as confirmed by the user count as confirmed. Do not ask the user to decide them again; at the checkpoint, show only the proposed requirement text and where it goes, so the user can check the wording.
-	- Items listed as "presented and not objected to" need the user's explicit confirmation before they are written.
-	- Items under Still open, and anything marked a proposal, are not written.
-	- The general model (objects, tags, sub-tags, content entries, composition rules, location, control, click resolution) goes into its own requirement file, added to `Documentation/README.md`. Other files reference it instead of restating it.
-	- A table or list that becomes content data stays in its requirement file, marked as content to be moved, until the content data format and location are decided (Agent Task 1, step 4). Never delete content before it has a new home.
+- Tag model (Agent Task 1):
+	- The general model is in `Requirements/Objects.md`. Other files reference it instead of restating it.
+	- Items under Still open in Agent Task 1, and anything marked a proposal, are not written until the user confirms them.
+	- A table or list that becomes content data stays in its requirement file, marked as content to be moved, until the content data format and location are decided (Agent Task 1). Never delete content before it has a new home.
 	- When a decision changes a requirement that contradicts it, rewrite that requirement; list every requirement you change at the checkpoint.
 
 ## Workflow
