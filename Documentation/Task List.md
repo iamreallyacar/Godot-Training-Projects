@@ -71,10 +71,18 @@
 		- CHA becomes the seventh attribute, levelled like STR, END, DEX, PER, LER and WIL.
 		- SPD and LUK are also attributes, with Potential and everything else other attributes have, but they are rarer and are not raised by skills or food.
 		- Max Carry Weight is a flat value plus the STR-based amount. An inventory with 0 Max Carry Weight is limited only by its slots.
-		- Code allows a character without the Evasion skill. New player characters start with Evasion level 1. Generated characters will be given some Evasion level as content.
+		- Code allows a character without the Evasion skill. There is no special Evasion rule; Evasion level 1 goes into the species' starting skills as content, so a species can also have none.
 		- An item with several weapon-type tags (for example Mace and Sword) trains every matching weapon skill.
 		- Attacking an object that has HP but no group (like a training dummy) gives combat skill exp.
 		- Maps keep their own mechanics for now; they are not objects. This may change during development.
+		- Derived maxima (such as Max HP and Max Carry Weight) are a flat value from content plus the attribute formula. An object with a derived stat has the Attributes tag, even if every attribute is 0.
+		- Actor requires Attributes, because energy comes from SPD.
+		- What raises SPD and LUK, and which skills and foods train CHA, are decided later.
+		- What is requirements and what is content: anything a rule refers to by name (stats, skills, slot kinds, tiers, status effects and traits with their own rules) stays in requirements; anything no rule names (a specific species, item, class, flat-bonus trait) is content. Tuning numbers of mechanics stay in requirements for now.
+		- Manuals have a Readable tag that works like Edible, with effects when read.
+		- A breakthrough gives the character a temporary Breaking Through status effect that stops it moving or acting.
+		- Defeat and drops: an object that comes back after defeat (players, recruited NPCs, NPCs that respawn) keeps its inventory and equipment. An object that is gone for good (ordinary enemies, named monsters, random NPCs, crates) disappears and drops its inventory and equipment on its tile.
+		- For chunk 4: the death penalty can pick CHA. Whether the Humiliation debuff lowers CHA is decided later.
 	- Suggested approach for the agent:
 		1. Use the `design` skill; search every requirement file for species, class, item, NPC, character and role terms that would become tags.
 		2. Help the user define what a tag is, what a tag can contain (properties, sub-tags, effects), and how tags interact or conflict.
