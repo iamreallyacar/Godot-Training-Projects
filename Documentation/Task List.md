@@ -174,6 +174,7 @@
 	- Input for the new `Documentation/Architecture.md` (now empty, to be written from scratch once the tag model is decided; proposals from the legacy cleanup, not decisions):
 		- Folder layout, and where each kind of code goes
 		- Host and client rules every feature follows
+		- Merged values are calculated, not saved: a save stores each tag's own values, and totals (such as stacked species or class values) are calculated when needed, so a change of merge rule needs no save migration (decided during the tag model discussion)
 		- How failures are reported, with no fallbacks. The old code relied on fallbacks (default values on missing save keys, empty results on failed loads, a substitute icon for missing icons); do not repeat that pattern
 		- Data layout: content entries (items, species, classes and similar) live as data files outside `Documentation/Requirements/`, are found by id, and are checked when loaded (a missing or repeated id fails loudly)
 		- Save format and versioning
