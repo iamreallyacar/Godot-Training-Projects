@@ -20,10 +20,6 @@
 		- Enemy groupings: the user will rethink them, including the Wanders and starting group cells of the NPC presets in `NPC AI.md`.
 		- Inventory clicks: `User Interface.md` (Inventory, Right Click) says right-clicking an item triggers its "primary function" (food is eaten, furniture and building parts are grabbed), while `Inventory.md` (Mouse Controls) says right-clicking fast-equips. Decide whether the interaction ranking also decides inventory clicks, and replace the word "primary", which the ranking removes.
 		- Every missing formula or rule is marked "not defined yet" in the requirement files; search for that phrase to list them.
-	- Decided, to be written into the requirements (`requirements` skill):
-		- Focus order (`Controls.md`, Focus): within each relation, objects on a tile are ordered by their highest-ranked left-click interaction; the highest-ranked right-click interaction breaks ties; remaining ties go to the object that arrived most recently. This replaces "how a left-click rank compares with a right-click rank is not defined yet".
-		- The focus order uses the interactions an object has, whether or not they are active, so the order changes only when objects arrive or leave (not when the player moves closer or starts grabbing). This replaces "the object whose highest-ranked interaction ranks highest" in `Controls.md` (Focus).
-		- The right-click ranking stays as it is; right-click actions are not paired with left-click ones. The right-click ranking chooses between the active right-click interactions of the object in focus (for example a held tool's action beats Grab and Harvest).
 	- Decisions and intentions not written into the requirements:
 		- Goal: the flexibility is for gameplay, not only for development. Ridiculous objects (such as an NPC when put down that is armor when worn) must be possible to implement from the start, even if gameplay does not use them yet.
 		- What is requirements and what is content: anything a rule refers to by name (stats, skills, slot kinds, tiers, status effects and traits with their own rules) stays in requirements; anything no rule names (a specific species, item, class, flat-bonus trait) is content. Tuning numbers of mechanics stay in requirements for now.
@@ -34,6 +30,7 @@
 		- "Pet" means companion and may be renamed later.
 		- The term "role" is dropped: an NPC's class is what was called its role.
 		- Later decisions may change earlier ones; when they do, update the requirement that holds the earlier decision.
+		- Right-click actions are not paired with left-click ones: right click depends on the player's state (holding a tool, grabbing) and on how the object is on its tile, so pairs would need exceptions.
 		- The click rankings in `Objects.md` replace the old three click layers and the per-entry primary and secondary interaction. Interactions are added rarely, so the lists should stay manageable; watch for problems with this early. The user based the order on Elin.
 		- The weapon type tags were made category tags because the user expects them to help later when deciding which weapon categories fit which slots.
 	- Ideas raised, not decided:

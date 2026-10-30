@@ -69,8 +69,11 @@
 - Each tile has one object in focus
 - The tooltip, the Info Hub, left click, right click and middle click apply to the object in focus
 - The objects on a tile are ordered by the viewing player's relation to them: Enemy, then Neutral, then Friendly, then the player's own group, then objects with no group
-- Within each relation, the object whose highest-ranked interaction ranks highest comes first (see [[Requirements/Objects#Click Resolution]]); how a left-click rank compares with a right-click rank is not defined yet
-- Ties go to the object that arrived on the tile most recently
+- Within each of these, objects are ordered by the rank of their highest-ranked left-click interaction (see [[Requirements/Objects#Left-Click Ranking]])
+- An object with no left-click interaction comes after every object that has one
+- Ties are broken by the rank of the objects' highest-ranked right-click interaction (see [[Requirements/Objects#Right-Click Ranking]])
+- Remaining ties go to the object that arrived on the tile most recently
+- The order uses every interaction an object has, active or not, so it changes only when objects arrive on or leave the tile
 - The map draws the objects of a tile in this order; the first object is drawn on top
 - When the cursor enters a tile, the first object is in focus
 - Scrolling the mouse wheel down moves the focus to the next object
