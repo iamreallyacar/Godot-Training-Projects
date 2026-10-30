@@ -94,7 +94,7 @@
 		- Inventory is exclusive: an object has at most one. Its slot count is a content value (characters and chests have 100 today).
 		- Objects stack only when every tag value is identical. Objects with Actor never stack (stack limit 1).
 		- Walking onto a tile picks up only objects without Actor. Picking up an object with Actor needs an explicit Pick or Grab.
-		- Fast-equip tries slot kinds in the order hands, ranged, head, body, legs, feet, then the lowest-numbered slot within a kind.
+		- Fast-equip tries slot kinds in the order hands, ranged, head, body, legs, feet (the order `Species.md` lists them).
 		- A weapon has exactly one weapon type (Sword, Mace, Spear, Dagger, Bow, Crossbow, Gun); weapon-type tags are exclusive. This keeps the hit check to one Weapon Skill. A weapon can still have any non-weapon tags (character, tool, food and so on).
 		- The weapon type decides the trained skill. The dice (Dice Count, Dice Sides, Bonus) belong to the weapon.
 		- Each equip tag declares the slot kinds it fits. Armor is a tag with a slot kind, Light or Heavy, Protection and Dodge.
