@@ -2,8 +2,7 @@
 
 ## Agent Task
 
-1. Guide user to complete answering all the questions
-2. Discuss with the user how to update AGENTS.md (CLAUDE.md). This is the user's unrefined idea; nothing is decided.
+1. Discuss with the user how to update AGENTS.md (CLAUDE.md). This is the user's unrefined idea; nothing is decided.
 	- Context:
 		- The current CLAUDE.md puts every workflow in one file.
 		- As different kinds of work emerge, the user thinks some instructions are better moved into skills.
@@ -11,17 +10,28 @@
 		- The user's current direction (not yet decided):
 			- CLAUDE.md becomes general approaches plus a more general default workflow.
 			- Specific workflows move into skills. Mainly two skills for now:
-				1. Writing requirements: checking for contradictions and lack of clarity.
-				2. High-level thinking and decision making: deciding the architecture, or big-picture design decisions such as how to handle the tag-based object model (Agent Task 3).
+				1. Writing requirements: checking requirements for contradictions and lack of clarity, updating requirements from the user's descriptions, and updating Questions.md. Strict and thorough.
+				2. High-level thinking and decision making: deciding the architecture, or big-picture design decisions such as how to handle the tag-based object model (Agent Task 2). More freedom to think and make bold suggestions.
+	- Decisions confirmed by the user:
+		- Hard Rule 1 becomes "never act on or write down gameplay the user has not confirmed". Agents may propose gameplay ideas as long as each is labelled a proposal.
+		- The design discussion skill may propose out-of-the-box solutions when they would avoid a less flexible idea that hurts development long term.
+		- The design discussion skill must raise criticism of the user's ideas and must not bias towards the user's suggestions.
+		- Implementation workflow, Done Checklist, Final Report and Code Style Guide move into an implementation skill. CLAUDE.md keeps always-on rules and reference.
+		- The user starts skills; the agent does not pick a skill on its own.
+		- One-of-a-kind files use full-caps names. For now only CLAUDE.md, GEMINI.md, README.md, IDEAS.md and IGNORE.md are renamed; renaming the other single documents is deferred as cosmetic. CLAUDE.md still refers to `Drafts/Ideas.md` and must be updated in the rewrite.
 	- Suggested approach for the agent:
-		1. Read CLAUDE.md and list its sections by the kind of work they serve (always-on rules, requirements discussion, implementation, verification).
-		2. Propose which parts stay in CLAUDE.md and which become skills, with a recommendation.
-		3. Agents must not edit CLAUDE.md beyond the Verification Tools section; the user makes or approves every change.
+		1. Read CLAUDE.md and list its sections by the kind of work they serve (always-on rules, requirements discussion, design discussion, implementation, verification, reference).
+		2. Agree on the skill set: which skills exist, what each one covers, and when each is used (the user invokes it, or the agent picks it from its description).
+		3. Propose which parts stay in CLAUDE.md and which move into each skill, with a recommendation.
+		4. Resolve the open problems below that change what CLAUDE.md or a skill says; record the rest as their own tasks.
+		5. Draft the new CLAUDE.md and the skill files outside CLAUDE.md for the user to review.
+		6. Agents must not edit CLAUDE.md beyond the Verification Tools section; the user makes or approves every change.
+		7. After approval, update this Task List where it points to CLAUDE.md sections (for example "Follow Requirements Work in CLAUDE.md" in Agent Task 2).
 	- Open problems for this discussion (found during the legacy cleanup):
 		- Requirements currently have no IDs, Priority or Status (user decision while requirements are being rearranged). So Hard Rule 4 (cite requirement IDs) cannot be followed, there is no marker for Confirmed, and `tools/audit_requirements.py` is vacuous: it finds 0 requirements and prints a hardcoded success line. Decide how code and tests cite requirements and how Confirmed is marked before any rebuild, then rewrite the audit to match.
 		- CLAUDE.md still refers to the old code (Current Phase, the `World` / `Character` / `World___Manager` examples in the Code Style Guide) and to the host/client rules in `Documentation/Architecture.md`, which is now empty.
 		- When to rebuild basic infrastructure (networking, save files, title screen, pause menu, test scenario harness). `Requirements/Turn Rules.md` already refers to saving, loading and the title screen, and every gameplay feature must follow host/client rules, so infrastructure may need to come before gameplay systems.
-3. Work with the user to design a tag-based object model ("everything is an object") before the requirements are finished. This is the user's unrefined vision, not a requirement. Nothing here is Confirmed; every gameplay detail must still be asked (Hard Rule 1).
+2. Work with the user to design a tag-based object model ("everything is an object") before the requirements are finished. This is the user's unrefined vision, not a requirement. Nothing here is Confirmed; every gameplay detail must still be asked (Hard Rule 1).
 	- Context:
 		- The user worries about hard-coded logic and about the many unfilled requirement tables, for example the Base Stats table in `Requirements/Species.md` and the Classes table in `Requirements/Class.md`.
 		- The user asks whether they really need to fill in all of these tables in the requirements.
@@ -49,7 +59,7 @@
 		2. Help the user define what a tag is, what a tag can contain (properties, sub-tags, effects), and how tags interact or conflict.
 		3. Propose which existing requirements become generic tag mechanics and which tables become content data.
 		4. Agree with the user on a content data format and location.
-		5. Write only what the user confirms into requirements; move undecided parts to `Drafts/Ideas.md` or `Questions.md`.
+		5. Write only what the user confirms into requirements; move undecided parts to `Drafts/IDEAS.md` or `Questions.md`.
 	- Input for the new `Documentation/Architecture.md` (now empty, to be written from scratch once the tag model is decided; proposals from the legacy cleanup, not decisions):
 		- Folder layout, and where each kind of code goes
 		- Host and client rules every feature follows
@@ -58,7 +68,7 @@
 		- Save format and versioning
 		- Regression suite: every Implemented requirement keeps at least one test, every task runs all suites, and a test for an Implemented requirement changes only when the user changes that requirement
 		- Test scenario scenes and their shared harness
-4. Help the user research how to plan a good game design, so the game design document can be worked on and give a clearer vision of what to focus on during the project.
+3. Help the user research how to plan a good game design, so the game design document can be worked on and give a clearer vision of what to focus on during the project.
 	- Context:
 		- The user wants a clearer overall vision and priorities before and during requirement work.
 		- The research should feed into the game design document; it does not decide gameplay (Hard Rule 1).
@@ -66,6 +76,7 @@
 		1. Research established game design planning practices (for example game design documents, design pillars, core loop definition, scope and prioritisation).
 		2. Summarise the findings with sources and recommend which practices suit this project.
 		3. Ask the user where the game design document should live and how it relates to the requirement files.
+4. Guide user to complete answering all the questions
 
 ## User Tasks
 

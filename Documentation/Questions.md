@@ -98,7 +98,7 @@ An existing system or requirement is missing numbers, formulas, catalogs or rule
 
 ## Controls and User Interface
 
-66. Controls: how far can a grabbed item, furniture or character be thrown, and where does a thrown character land? (Ideas.md has an old Atk-based idea; Atk no longer exists.)
+66. Controls: how far can a grabbed item, furniture or character be thrown, and where does a thrown character land? (IDEAS.md has an old Atk-based idea; Atk no longer exists.)
 67. Controls: what happens when a thrown item hits a character (damage, gift, nothing)?
 
 ## Minigames
