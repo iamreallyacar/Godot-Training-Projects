@@ -13,7 +13,6 @@
 		- Content data format and location.
 		- Weekly reset of an object a player dropped on a wild map. Proposal: it is deleted like any player-dropped item, unless it is Consistent, Respawns or has a companion status; those are moved to where they would respawn instead, so a reset never destroys a unique or recruited NPC (Game Design: one wrong decision never ruins a save).
 		- The ranked list itself: which interactions exist and their order (the user notes that Dialogue tends to rank high).
-		- Several objects on one tile, still open: how an Edge Placed object (wall, door) is put in focus. The user's idea: only the centre 32 x 32 of a tile focuses the tile's objects, and the border selects the wall on that side.
 	- Decided, to be written into the requirements:
 		- Click resolution layer 3 uses one ranked list of interactions, not of tags, and replaces the rule that every content entry declares its primary and secondary interaction. Interactions are added rarely, so the list should stay manageable; watch for problems with this early.
 		- Every interaction is either a left-click or a right-click interaction.
@@ -25,6 +24,7 @@
 		- Middle click lists only the outranked interactions of the object in focus. This changes `Objects.md` (middle click lists every interaction) and `Controls.md` (the middle-click menu lists the interactions of every target on the tile).
 		- The focus is sticky: once the player scrolls to an object, it stays in focus while that object and the cursor stay on the tile. The default order applies only when the cursor enters the tile or the object in focus leaves.
 		- Objects the player cannot see are skipped by the focus.
+		- Edge Placed objects (walls, doors) are put in focus by pointing at the edge: an 8-pixel border along each tile edge that has an Edge Placed object focuses that object, so the target is 16 pixels wide across the two tiles. A border with no Edge Placed object counts as the centre of the tile. In a corner where two such borders overlap, the edge nearer the cursor wins. The border size is a tuning number to adjust after playtesting, and scales with the tile. Edge Placed objects are not in the mouse-wheel cycle.
 		- The player's own character is not in the focus cycle; clicks on it are handled by layer 1 of click resolution.
 		- The Info Hub shows any object in focus, not only characters, with the rows for the tags it has; at least its name (a chest shows "Chest").
 		- Chest filter with three states per category box (empty, ticked, crossed out). Proposal: an object is accepted when it has at least one ticked category tag and no crossed-out category tag; if no box is ticked, the chest accepts every object without a crossed-out tag.
