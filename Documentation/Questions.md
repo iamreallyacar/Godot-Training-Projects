@@ -77,7 +77,7 @@ An existing system or requirement is missing numbers, formulas, catalogs or rule
 ## World, Time and Maps
 
 51. Dungeons: Known: several layers, higher Danger than wild maps, reset weekly. Open: how many layers (fixed or random), does Danger rise per layer, are there bosses or unique chests?
-53. Starting time: Known: Sunday, Day 1 of Month 1. Open: what time of day? Are months named, and is there a year count?
+53. Starting time: Known: Sunday, Day 1 of Month 1, Year 543; 12 unnamed months. Open: what time of day?
 55. Minimap: what does the minimap show, given the world map has no fog?
 
 ## Items, Economy and Quests
@@ -133,7 +133,6 @@ Open-ended questions about systems or content that no requirement describes yet.
 
 ## World, Time and Maps
 
-54. Roads: do roads also connect dungeons or player settlements, or only NPC settlements?
 56. Seasons and weather: do they exist, and do they affect crops or visibility?
 
 ## Items, Economy and Quests

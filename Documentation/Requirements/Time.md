@@ -18,7 +18,10 @@ The turn system itself (Next Turn, who acts first, when time moves) is in [[Requ
 - A week starts on Sunday
 - A month has 4 weeks
 - A month has 28 days
-- A new world starts on Sunday, Day 1 of Month 1
+- A year has 12 months
+- Months have no names; they are counted from Month 1 to Month 12
+- Years are counted
+- A new world starts on Sunday, Day 1 of Month 1, Year 543
 
 # Weekly Cycle
 

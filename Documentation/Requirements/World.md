@@ -99,7 +99,7 @@ The world map connects all local maps. It has no fog of war and is fully visible
 ## Roads
 
 - Roads are generated on the world map
-- Roads connect NPC settlements
+- Roads connect only NPC settlements
 - Roads look different from other world map tiles
 - Roads have no gameplay effect
 
