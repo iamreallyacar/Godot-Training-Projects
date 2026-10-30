@@ -44,12 +44,11 @@
 			3. The object's primary interaction (left click) and secondary interaction (right click), declared by each content entry; each must be an interaction one of the object's tags provides
 			- Middle click lists every interaction of every tag.
 		- When two tags give the same property, the property declares how they combine (such as add, highest wins, combine lists, exclusive).
-		- Eating an object applies only its Food tag and related food tags (such as Nutrition or food stat bonuses). Nothing else happens: no death, respawn or Karma rules apply. Those are new content and not the focus of the current version.
+		- Eating an object applies only its Food tag and related food tags (such as Nutrition or food stat bonuses). The eaten object disappears, as food does; this includes an eaten character. Nothing else happens: no death, respawn or Karma rules apply. Those are new content and not the focus of the current version.
 		- An object with turns that is inside an inventory or container stops taking turns. Everything else about it stays the same.
 		- Mechanic tags belong in requirements; content entries with their numbers belong in content data files the user writes or approves (recorded in CLAUDE.md).
 	- Still open:
 		- Merge rules: when two tags give the same property, does each property declare how they combine (add, highest wins, combine lists, exclusive)? Which rule does each property use?
-		- Eating a character: is the eaten object removed, or does it only lose its Food tag?
 		- Which rule each property uses when two tags give it.
 		- Content data format and location.
 	- Suggested approach for the agent:
