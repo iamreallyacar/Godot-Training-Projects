@@ -103,10 +103,3 @@ These do not block closing the phase, but must be done before gameplay code: rew
 		- World map steps now advance the clock by 3 hours, so a week (56 steps) passes quickly and players on other maps also feel it. The user expects the weekly cycle in `Requirements/Time.md` has to change.
 	- Suggested approach for the agent:
 		1. Discuss with the user how often maps should reset and what triggers it.
-8. Decide the shared multiplayer model.
-	- Context:
-		- The user is considering: all players start in one settlement and share main quest progress, the settlement and its storage; inventory, currency, town quests, Karma and reputation are personal; a newly claimed settlement belongs to its claimer; each player sets their own Home Settlement. Not written into the requirements: the user chose to stick with the current requirements first. The competitive mode is dropped for now.
-	- Open, if the model is adopted:
-		- Can other players enter a personal settlement, use its storage or order its residents?
-		- Who pays for shared settlement upgrades, and can any owner order residents or change settings?
-		- Does a character joining mid-game inherit main quest progress?
