@@ -19,7 +19,7 @@ These notes override the Workflow and Style Guide below until the Task List entr
 - Tag model (Agent Task 1):
 	- The general model is in `Requirements/Objects.md`. Other files reference it instead of restating it.
 	- Items under Still open in Agent Task 1, and anything marked a proposal, are not written until the user confirms them.
-	- A table or list that becomes content data stays in its requirement file, marked as content to be moved, until the content data format and location are decided (Agent Task 1). Never delete content before it has a new home.
+	- A table or list that becomes content data stays in its requirement file, marked as content to be moved, until it is moved to content data (Agent Task 1, Remaining steps). Never delete content before it has a new home.
 	- When a decision changes a requirement that contradicts it, rewrite that requirement; list every requirement you change at the checkpoint.
 
 ## Workflow
