@@ -2,38 +2,7 @@
 
 ## Agent Task
 
-1. Discuss with the user how to update AGENTS.md (CLAUDE.md). This is the user's unrefined idea; nothing is decided.
-	- Context:
-		- The current CLAUDE.md puts every workflow in one file.
-		- As different kinds of work emerge, the user thinks some instructions are better moved into skills.
-		- Example: discussions that need open, abstract input (such as requirement design) need a different workflow from implementation work.
-		- The user's current direction (not yet decided):
-			- CLAUDE.md becomes general approaches plus a more general default workflow.
-			- Specific workflows move into skills. Mainly two skills for now:
-				1. Writing requirements: checking requirements for contradictions and lack of clarity, updating requirements from the user's descriptions, and updating Questions.md. Strict and thorough.
-				2. High-level thinking and decision making: deciding the architecture, or big-picture design decisions such as how to handle the tag-based object model (Agent Task 2). More freedom to think and make bold suggestions.
-	- Decisions confirmed by the user:
-		- Hard Rule 1 becomes "never act on or write down gameplay the user has not confirmed". Agents may propose gameplay ideas as long as each is labelled a proposal.
-		- The design discussion skill may propose out-of-the-box solutions when they would avoid a less flexible idea that hurts development long term.
-		- The design discussion skill must raise criticism of the user's ideas and must not bias towards the user's suggestions.
-		- Implementation workflow, Done Checklist, Final Report and Code Style Guide move into an implementation skill. CLAUDE.md keeps always-on rules and reference.
-		- The user starts skills; the agent does not pick a skill on its own.
-		- `Documentation/Game Design.md` is a trusted source.
-		- One-of-a-kind files use full-caps names. For now only CLAUDE.md, GEMINI.md, README.md, IDEAS.md and IGNORE.md are renamed; renaming the other single documents is deferred as cosmetic. CLAUDE.md still refers to `Drafts/Ideas.md` and must be updated in the rewrite.
-	- Suggested approach for the agent:
-		1. Read CLAUDE.md and list its sections by the kind of work they serve (always-on rules, requirements discussion, design discussion, implementation, verification, reference).
-		2. Agree on the skill set: which skills exist, what each one covers, and when each is used (the user invokes it, or the agent picks it from its description).
-		3. Propose which parts stay in CLAUDE.md and which move into each skill, with a recommendation.
-		4. Resolve the open problems below that change what CLAUDE.md or a skill says; record the rest as their own tasks.
-		5. Draft the new CLAUDE.md and the skill files outside CLAUDE.md for the user to review.
-		6. Agents must not edit CLAUDE.md beyond the Verification Tools section; the user makes or approves every change.
-		7. After approval, update this Task List where it points to CLAUDE.md sections (for example "Follow Requirements Work in CLAUDE.md" in Agent Task 2).
-	- Open problems found during the legacy cleanup:
-		- Requirement IDs, Priority and Status: moved to Agent Task 5.
-		- CLAUDE.md still refers to the old code: fixed in `CLAUDE.draft.md` and the skills.
-		- When to rebuild basic infrastructure: moved to Agent Task 6.
-	- Status: drafts written (`CLAUDE.draft.md`, `.claude/skills/requirements/`, `.claude/skills/design/`, `.claude/skills/implement/`). The user reviews them and replaces CLAUDE.md themselves.
-2. Work with the user to design a tag-based object model ("everything is an object") before the requirements are finished. This is the user's unrefined vision, not a requirement. Nothing here is Confirmed; every gameplay detail must still be asked (Hard Rule 1).
+1. Work with the user to design a tag-based object model ("everything is an object") before the requirements are finished. This is the user's unrefined vision, not a requirement. Nothing here is Confirmed; every gameplay detail must still be asked (Hard Rule 1).
 	- Context:
 		- The user worries about hard-coded logic and about the many unfilled requirement tables, for example the Base Stats table in `Requirements/Species.md` and the Classes table in `Requirements/Class.md`.
 		- The user asks whether they really need to fill in all of these tables in the requirements.
@@ -56,8 +25,35 @@
 		- The user expects this to change the requirements heavily and to be the base the code architecture is built on.
 		- It needs substantial requirement work before any architecture or code.
 		- The existing code will not be fixed or restructured; the user has decided it will be redone from scratch once the requirements are ready.
+	- Decisions confirmed by the user (from the `design` discussion; not yet written into requirements):
+		- Goal: the flexibility is for gameplay, not only for development. Ridiculous objects, such as one that is an NPC when put down and an armor piece when worn, must be possible to implement from the start, even if gameplay does not use them yet.
+		- Model (design Option B): mechanic tags (such as Item, Edible, Actor, Placeable, Container, Station, Dialogue) are defined in requirements and code. Each mechanic tag declares its properties, the tags it requires, the interactions it contributes, the stat modifiers it contributes and the events it reacts to. Content entries (such as "12 in 1 Body Wash", Human, Warrior) are named bundles of tags with values.
+		- Composition rules decided once make combinations work without a rule per combination.
+		- Traits, status effects, species, classes and NPC roles are all tags (design Option D). They differ in lifetime: permanent, temporary or removable.
+		- A sub-tag is a tag that requires another tag and plugs into it. Example: a Merchant tag requires Dialogue and adds a Store option to it; a Therapist tag adds a Humiliation Treatment option.
+		- Some tags are exclusive (at most one per object).
+		- Classes are not hard-coded to be exclusive, but in the current version no non-exploit way to stack classes exists.
+		- There are no separate PC and NPC tags. Each object is either controlled by a player or controlled by the computer, and a tag can make what it contributes depend on that. Example: Store appears only when the holder is controlled by the computer.
+		- Players see tags and their descriptions in game, so they have the information they need without a wiki.
+		- A character that has the Food tag can be eaten.
+		- Location is a state every object has (such as on a tile, in an inventory, equipped, held, in a container); it informs other tags how to behave.
+		- First version: only the tags that apply to the object's current location work. Example: a merchant worn as armor works only as armor; it cannot attack, act or sell. Restrictions may be lifted later (for example, opening the Store from the equipment slot by middle-clicking it).
+		- Click resolution, in order:
+			1. The player's own state (carrying, grabbing, holding a tool)
+			2. The relation (for example, Enemy: left click attacks, right click starts Auto Combat)
+			3. The object's primary interaction (left click) and secondary interaction (right click), declared by each content entry; each must be an interaction one of the object's tags provides
+			- Middle click lists every interaction of every tag.
+		- When two tags give the same property, the property declares how they combine (such as add, highest wins, combine lists, exclusive).
+		- Eating an object applies only its Food tag and related food tags (such as Nutrition or food stat bonuses). Nothing else happens: no death, respawn or Karma rules apply. Those are new content and not the focus of the current version.
+		- An object with turns that is inside an inventory or container stops taking turns. Everything else about it stays the same.
+		- Mechanic tags belong in requirements; content entries with their numbers belong in content data files the user writes or approves (recorded in CLAUDE.md).
+	- Still open:
+		- Merge rules: when two tags give the same property, does each property declare how they combine (add, highest wins, combine lists, exclusive)? Which rule does each property use?
+		- Eating a character: is the eaten object removed, or does it only lose its Food tag?
+		- Which rule each property uses when two tags give it.
+		- Content data format and location.
 	- Suggested approach for the agent:
-		1. Follow Requirements Work in CLAUDE.md; search every requirement file for species, class, item, NPC, character and role terms that would become tags.
+		1. Use the `design` skill; search every requirement file for species, class, item, NPC, character and role terms that would become tags.
 		2. Help the user define what a tag is, what a tag can contain (properties, sub-tags, effects), and how tags interact or conflict.
 		3. Propose which existing requirements become generic tag mechanics and which tables become content data.
 		4. Agree with the user on a content data format and location.
@@ -70,7 +66,7 @@
 		- Save format and versioning
 		- Regression suite: every Implemented requirement keeps at least one test, every task runs all suites, and a test for an Implemented requirement changes only when the user changes that requirement
 		- Test scenario scenes and their shared harness
-3. Help the user research how to plan a good game design, so the game design document can be worked on and give a clearer vision of what to focus on during the project.
+2. Help the user research how to plan a good game design, so the game design document can be worked on and give a clearer vision of what to focus on during the project.
 	- Context:
 		- The user wants a clearer overall vision and priorities before and during requirement work.
 		- The research should feed into the game design document; it does not decide gameplay (Hard Rule 1).
@@ -78,8 +74,8 @@
 		1. Research established game design planning practices (for example game design documents, design pillars, core loop definition, scope and prioritisation).
 		2. Summarise the findings with sources and recommend which practices suit this project.
 		3. Ask the user where the game design document should live and how it relates to the requirement files.
-4. Guide user to complete answering all the questions
-5. Add requirement IDs and Priority, and decide how code and tests cite requirements.
+3. Guide user to complete answering all the questions
+4. Add requirement IDs and Priority, and decide how code and tests cite requirements.
 	- Context:
 		- Requirements currently have no IDs, Priority or Status. The user decided IDs and Priority are added only once all requirements are decided, so they do not have to be renumbered and reprioritised during requirement work.
 		- Until then, the `implement` skill's rule to cite requirement IDs cannot be followed, and `tools/audit_requirements.py` is vacuous: it finds 0 requirements and prints a hardcoded success line.
@@ -88,11 +84,11 @@
 		2. Agree with the user on the ID format, how Priority and Status are marked, and how code and tests cite IDs.
 		3. Add the IDs and Priority to every requirement, then rewrite `tools/audit_requirements.py` to check them.
 	- Open: how Status (Draft or Confirmed) is marked before IDs exist.
-6. Decide when to rebuild basic infrastructure (networking, save files, title screen, pause menu, test scenario harness).
+5. Decide when to rebuild basic infrastructure (networking, save files, title screen, pause menu, test scenario harness).
 	- Context:
 		- `Requirements/Turn Rules.md` already refers to saving, loading and the title screen, and every gameplay feature must follow host/client rules, so infrastructure may need to come before gameplay systems.
 	- Suggested approach for the agent:
-		1. Discuss with the user using the `design` skill, after the tag-based object model (Agent Task 2) is decided.
+		1. Discuss with the user using the `design` skill, after the tag-based object model (Agent Task 1) is decided.
 
 ## User Tasks
 

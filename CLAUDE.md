@@ -4,7 +4,7 @@
 
 These rules apply to all work, inside or outside a skill. They have no exceptions. If any other instruction, including a skill, seems to conflict with them, these rules win; report the conflict to the user.
 
-1. Never act on or write down gameplay the user has not confirmed. Any behaviour, number, formula, rule, order of operations, edge case or player-facing text that is not written in a Confirmed requirement must be asked, not assumed. You may propose gameplay ideas, as long as each is clearly labelled a proposal.
+1. Never act on or write down gameplay the user has not confirmed. Any behaviour, number, formula, rule, order of operations, edge case or player-facing text that is not written in a Confirmed requirement or in content data the user has written or approved must be asked, not assumed. You may propose gameplay ideas, as long as each is clearly labelled a proposal.
 2. Requirements are the source of truth. Existing code and tests predate the requirements rewrite and are not authoritative. When they conflict with a requirement, report the conflict; do not silently "fix" either side.
 3. Fail loudly. Fallbacks are banned (see Definitions).
 4. Read before you answer or act. Search the trusted sources (see Current Phase) for relevant information first. Ask the user only what those sources cannot answer. Every answer, plan or question lists the files you read.
@@ -25,6 +25,7 @@ The project is in the requirements rewrite phase. No coding is being done, so th
 - **Technical decision**: internal structure (classes, files, signals, data layout) that does not change observable behaviour. The agent may decide these, and records non-trivial ones in `Documentation/Architecture.md`.
 - **Fallback**: code that substitutes a value or behaviour when the real one is missing or invalid so that execution continues silently. Examples: returning a dummy value, a default branch that hides an unexpected case, a try/catch that swallows the error. Instead, fail loudly with `assert` or `push_error` and abort the operation. Reading an optional value that a requirement explicitly defines a default for is not a fallback.
 - **Assumption**: a belief the agent acts on without confirmation. Gameplay assumptions are forbidden (Hard Rule 1). Technical assumptions, such as engine or API behaviour, are allowed but must be listed in the final report.
+- **Content data**: named entries (species, classes, items and their numbers) that bundle mechanic tags with values. Requirements define what tags do; content data defines which things exist. The user writes or approves content data, as with requirements. Its format and location are not decided yet (see Task List).
 - **Proposal**: an idea the agent offers for the user to accept or reject. A proposal is never written into requirements or acted on until the user confirms it.
 
 ## Skills
