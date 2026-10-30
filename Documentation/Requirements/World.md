@@ -100,11 +100,13 @@ The world map connects all local maps. It has no fog of war and is fully visible
 
 - Roads are generated on the world map
 - Roads connect NPC settlements
+- Roads look different from other world map tiles
+- Roads have no gameplay effect
 
 ## Movement
 
 - A world map step is fast in map time and advances the clock by a large amount
-- A world map step's cost in turns is not defined yet (see [[Requirements/Turn Rules#What a Turn Costs]])
+- A world map step costs 1 turn (see [[Requirements/Turn Rules#What a Turn Costs]])
 - A world map step advances the clock by 3 hours
 - Roads do not change a world map step
 - A world map step drains Hunger and Sleep and runs down buffs by those 3 hours for the player and their party members

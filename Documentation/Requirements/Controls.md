@@ -4,6 +4,7 @@
 - WASD moves the character
 - The character can move diagonally
 - Holding two adjacent direction keys moves diagonally (for example W and D moves up-right)
+- Keeping H pressed holds time (see [[Requirements/Turn Rules#Hold]])
 
 ## Mouse Buttons
 

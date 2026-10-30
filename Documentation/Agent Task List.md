@@ -11,7 +11,7 @@ Proposal: these criteria are not decisions until the user accepts them.
 The requirements phase closes when all of these are true:
 
 - [ ] The first-version scope is written down: every system is marked as in the first version or deferred.
-- [ ] Turn order is settled (Agent Task 6).
+- [x] Turn order is settled.
 - [ ] The Still open items of Agent Task 1 are decided or marked deferred.
 - [ ] Every Incomplete Requirements and Clarifying question for an in-scope system is answered and written into the requirements. Questions for deferred systems are marked deferred.
 - [ ] No in-scope requirement says "not defined yet". Each marker is replaced with a value or marked deferred.
@@ -91,14 +91,7 @@ These do not block closing the phase, but must be done before gameplay code: rew
 		- `Requirements/Turn Rules.md` already refers to saving, loading and the title screen, and every gameplay feature must follow host/client rules, so infrastructure may need to come before gameplay systems.
 	- Suggested approach for the agent:
 		1. Discuss with the user using the `design` skill, after the tag-based object model (Agent Task 1) is decided.
-6. Rethink the turn order (`design` skill).
-	- Done: Next Turn, per-map time, Hold, constant-rate pacing, sleep fast-forward and the 3-hour world map step are written into the requirements.
-	- Still open (proposals are not decisions until the user accepts them):
-		- How fast sleeping fast-forwards. Sleeping itself is still undefined (question 12).
-		- A world map step's cost in turns. Proposal: 1 turn.
-		- Whether roads stay in the game. The user said they are not needed for movement; `World.md` still generates them, and question 54 is about them.
-		- The Hold key and the Hold display on the Clock are written, but `Controls.md` does not list H yet.
-7. Rethink the weekly reset.
+6. Rethink the weekly reset.
 	- Context:
 		- World map steps now advance the clock by 3 hours, so a week (56 steps) passes quickly and players on other maps also feel it. The user expects the weekly cycle in `Requirements/Time.md` has to change.
 	- Suggested approach for the agent:

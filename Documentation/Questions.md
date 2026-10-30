@@ -19,7 +19,7 @@ An existing system or requirement is missing numbers, formulas, catalogs or rule
 
 10. HP and SP regeneration: Known: HP is restored by rest, food and items; SP by sleep and meditation (Stats.md catalog). Open: is there natural regeneration per turn or per hour, and how much? How does rest restore HP, and what is meditation for SP?
 11. Stamina: Known: consumed when performing actions (catalog: movement and harvesting), restored by sleeping. Open: which actions cost how much, and does anything else restore it?
-12. Sleeping: how does sleeping work (bed interaction, duration, how much Sleep/Stamina it restores, how turns pass)?
+12. Sleeping: how does sleeping work (bed interaction, duration, how much Sleep/Stamina it restores, how turns pass, and how fast does sleeping fast-forward time)?
 13. Breakthrough failure effects: Known: Starvation and Fatigue are defined (Status Effects.md). Open: what are the duration, stacking and penalty of the breakthrough failure effects?
 14. Hunger and Sleep: Known: at 0 they give Starvation and Fatigue (Status Effects.md). Open: how fast do Hunger and Sleep drain?
 16. Stats: what value range do the elements have?
