@@ -78,6 +78,7 @@
 
 ## Carrying Furniture
 
+- Carrying, placing and retrieving furniture, walls and doors are mechanics of the Placeable tag
 - Grabbing a building part or furniture makes the character carry it
 - Carried furniture is displayed above the character's head
 - While carrying furniture, hovering the cursor over the map shows a placement silhouette on the tile boundary edges
@@ -100,6 +101,7 @@
 - Dismantling placed furniture into component materials requires a hammer
 - Dismantling placed walls into component materials requires a hammer
 - Dismantling placed doors into component materials requires a hammer
+- What dismantling returns is content
 - Retrieving structures works the same in wild maps, player settlements and NPC settlements
 - Retrieving structures in an NPC settlement lowers the player's Karma (see [[Requirements/Affinity and Karma#Karma]])
 

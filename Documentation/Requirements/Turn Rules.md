@@ -5,20 +5,20 @@ These rules describe how the turn system works. They were agreed with the user o
 ## Energy and Time
 
 - A tick is the smallest step of time (see [[Requirements/Time#World Clock]])
-- Every character has energy
+- Every Actor has energy (see [[Requirements/Characters#Actor]])
 - Energy is stored as a debt: energy is 0 or below
-- A character can act when its energy is 0
+- An Actor can act when its energy is 0
 - Acting spends 10,000 energy
 - Spending 10,000 energy is one turn
-- Each tick, every character gains energy equal to its Spd (see [[Requirements/Stats]])
+- Each tick, every Actor gains energy equal to its SPD (see [[Requirements/Stats]])
 - Energy gained cannot raise energy above 0
-- Energy cannot be saved up while a character is idle
-- A new character starts with energy 0
-- A new character can act at once
+- Energy cannot be saved up while an Actor is idle
+- A new Actor starts with energy 0
+- A new Actor can act at once
 - Energy is kept through saving, loading and changing maps
 - A player who dies has their energy set to 0 (see [[Requirements/Death#Player Death]])
-- Only characters on loaded maps gain energy
-- Only characters on loaded maps act
+- Only Actors on loaded maps gain energy
+- Only Actors on loaded maps act
 - A loaded map is a map with a player on it
 - All loaded maps share one clock
 - All loaded maps share one turn order
@@ -36,16 +36,16 @@ These rules describe how the turn system works. They were agreed with the user o
 
 ## Pacing
 
-- Ready characters act one after another in logic
-- After all ready characters on a tick have acted, the game waits before the next tick
+- Ready Actors act one after another in logic
+- After all ready Actors on a tick have acted, the game waits before the next tick
 - The wait is 0.2 seconds at base
 - The wait is `0.2 seconds × 100 / mean player Spd`
 - The wait has a minimum
-- Animations of different characters can play at the same time
+- Animations of different Actors can play at the same time
 
 ## Who Acts
 
-- When several characters are ready on the same tick, players act before NPCs
+- When several Actors are ready on the same tick, player-controlled characters act before computer-controlled ones
 - Players act in slot order: 1, 2, 3, 4
 - NPCs act by map, then by entity id
 - NPC order is fixed

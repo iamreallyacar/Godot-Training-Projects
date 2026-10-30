@@ -152,7 +152,9 @@
 		- Character creation picks exactly one gender (Girl or Boy); both or none is possible only later in the game.
 		- Roles are classes. NPCs and player characters can have every class, with the same stat, skill and trait bonuses. Some classes add Dialogue options (General Merchant adds Store, Therapist adds Humiliation Treatment); they appear only while the character is controlled by the computer. The term "role" is dropped ("NPC Roles" became "NPC Classes", "Fixed-role NPC" became "Fixed-class NPC").
 		- The storage filter stays in `Settlement.md` with the rest of the Storage tag.
-		- Mappings presented and not objected to (confirm while writing the requirements):
+		- Every class works for player characters; not every class can be picked in character creation yet, and more become pickable during development.
+		- Field Interactions: the object rows are replaced by click resolution; a smaller table keeps the player-state, Tile and Outside-the-map rows (accepted for now).
+		- Mappings below were confirmed by the user while writing the requirements:
 			- Claiming, deed prices, Home Settlement, Population, ladders, the production queue, work at 12:00, livestock production, map sizes, Danger, fog of war, the world map, roads, dungeons, the clock, calendar, weekly cycle, quests, mouse buttons, pathfinding, throwing, gifts, title screen, pause menu, save list, settings, HUD, logs, `Multiplayer.md`, `Minigames.md` and the saving and loading rules stay as they are.
 			- Carrying, placing and retrieving furniture, walls and doors are mechanics of a Placeable tag; what hammer dismantling returns is content.
 			- Quest currencies are content: items with the Currency tag, one per quest type.
@@ -168,8 +170,8 @@
 		- `Species.md` lists a ranged slot but its slot table has no Ranged column; the user will define ranged slots per species as content.
 	- Progress and next steps:
 		- Steps 1 and 2 are done. Step 3 chunks 1 to 7 have been discussed; the proposals under Still open still need the user's answer. Chunk 4 found that barehanded and ranged base rolls are still undecided, so an object without a weapon cannot deal damage yet.
-		- Requirements writing: chunks 1 to 5 and the general model (`Requirements/Objects.md`) are written. Next are chunks 6 and 7. Missing formulas and rules are written as "not defined yet" in the requirement files, so searching for that phrase lists them.
-		- Next: the user starts the `requirements` skill in a new session to write the decisions above (chunks 1 to 7 and the general model) into the requirement files, then the `design` discussion continues with the Still open items and step 4 (content data format and location).
+		- Requirements writing: chunks 1 to 7 and the general model (`Requirements/Objects.md`) are written. Missing formulas and rules are written as "not defined yet" in the requirement files, so searching for that phrase lists them.
+		- Next: the `design` discussion continues with the Still open items and step 4 (content data format and location). Missing formulas and rules in the requirement files are marked "not defined yet".
 		- Later chunks may change earlier decisions; when they do, update the decision here and the requirement it was written into.
 	- Suggested approach for the agent:
 		1. Use the `design` skill; search every requirement file for species, class, item, NPC, character and role terms that would become tags.

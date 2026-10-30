@@ -130,11 +130,12 @@
 
 ## Inventory
 
-- Inventory Window has 100 slots
+- Inventory Window shows the slot count of the player character's Inventory (set in content)
 - Pressing I toggles the Inventory Window open and closed
 - Hovering over an item shows a Tooltip
 - Tooltip shows the item's name
-- Tooltip shows the item's type
+- Tooltip shows the item's category tags as its type (see [[Requirements/Items#Categorization]])
+- Tooltip lists the object's tags
 - Tooltip shows the item's stats
 - Tooltip shows the item's description
 - Closing the Inventory Window puts held items back into the inventory

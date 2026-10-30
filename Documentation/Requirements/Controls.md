@@ -24,6 +24,7 @@
 - Grab as Character: the character holds another character
 - Hold as Tool: the character holds a tool from the tool belt or inventory (see [[Requirements/Tools]])
 - Any item that fits in the inventory can be grabbed as an item or as furniture
+- These interactions are contributed by tags: Pick and Grab as Item by Item, Grab as Furniture by Item and Placeable, Grab as Character by Character, and Hold as Tool by the tool kind tags
 - Put Away: the grabbed item or furniture returns to the inventory
 
 # Pathfinding
@@ -42,11 +43,13 @@
 
 # Field Interactions
 
-- When several entities share a tile, the entity highest in the table below takes priority
+- Clicks on objects follow click resolution (see [[Requirements/Objects#Click Resolution]])
+- The order between several objects on one tile is not defined yet
 - Scrolling the middle mouse wheel switches between the targets on that tile
 - The middle-click menu lists the interactions of every target on that tile
+- The table below is layer 1 of click resolution (the player's own state) and the targets that are not objects
 
-| Entity | Left Click | Right Click | Middle Click |
+| Target | Left Click | Right Click | Middle Click |
 | :--- | :--- | :--- | :--- |
 | **Self while grabbing or carrying** | Put Away | None | |
 | **Self with items on its tile** | Pick up the items | None | |
@@ -54,13 +57,6 @@
 | **Tile while grabbing a character** | Pathfind | Throw the character | |
 | **Tile while grabbing an item or furniture** | Pathfind | Place (within 1 tile), Throw (2 or more tiles away) | |
 | **Tile while holding a tool** | Pathfind | Use the tool | |
-| **Enemy** | Attack once | Auto Combat | |
-| **Neutral character** | Talk | None | Attack |
-| **Friendly character** | Talk | Grab as Character (within 1 tile) | Attack |
-| **Ground item** | Pick | Grab as Item | |
-| **Utility or furniture** | Use | Grab as Furniture | |
-| **Natural resource** | None | Harvest | |
-| **Building block** | None | Grab as Furniture | |
 | **Tile** | Pathfind | None | |
 | **Outside the map** | Exit to the world map (see [[Requirements/Controls#Pathfinding]]) | None | |
 
