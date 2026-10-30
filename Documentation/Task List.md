@@ -171,7 +171,7 @@
 	- Progress and next steps:
 		- Steps 1 and 2 are done. Step 3 chunks 1 to 7 have been discussed; the proposals under Still open still need the user's answer. Chunk 4 found that barehanded and ranged base rolls are still undecided, so an object without a weapon cannot deal damage yet.
 		- Requirements writing: chunks 1 to 7 and the general model (`Requirements/Objects.md`) are written. Missing formulas and rules are written as "not defined yet" in the requirement files, so searching for that phrase lists them.
-		- Next: the `design` discussion continues with the Still open items and step 4 (content data format and location). Missing formulas and rules in the requirement files are marked "not defined yet".
+		- Next: the `design` discussion continues with the Still open items and step 4 (content data format and location).
 		- Later chunks may change earlier decisions; when they do, update the decision here and the requirement it was written into.
 	- Suggested approach for the agent:
 		1. Use the `design` skill; search every requirement file for species, class, item, NPC, character and role terms that would become tags.
