@@ -50,9 +50,11 @@
 	- Still open:
 		- Which rule each property uses when two tags give it.
 		- Content data format and location.
+		- Chest filter with three states per category box (empty, ticked, crossed out). Proposal awaiting the user's answer: an object is accepted when it has at least one ticked category tag and no crossed-out category tag; if no box is ticked, the chest accepts every object without a crossed-out tag.
+		- Is Shield a weapon type (so an item cannot be both a Sword and a Shield), or a separate tag that can sit beside one weapon type?
 	- Step 3, chunk 1 (Characters) decisions:
 		- `Characters.md` maps to tags as proposed: its list of what a character has becomes the tags a Character tag requires; parts that non-characters also use (such as Inventory, and Body for equipment slots) become independent tags.
-		- An Actor tag gives energy and turns. A Character tag is a bundle of Actor with Stats, Progression, Body, Appearance and Humiliation.
+		- An Actor tag gives energy and turns. A Character tag is a bundle of Actor with the stat tags (see chunk 2), Body, Appearance and Humiliation.
 		- Only objects with HP can be attacked.
 		- Species, class and appearance options, base stats, starting skills, starting traits and equipment slots per species group are content data. The user will define which species have a ranged slot.
 		- Order: the species sets a starting value, then the class adds its modifier. A class modifier always adds.
@@ -72,7 +74,6 @@
 		- SPD and LUK are also attributes, with Potential and everything else other attributes have, but they are rarer and are not raised by skills or food.
 		- Max Carry Weight is a flat value plus the STR-based amount. An inventory with 0 Max Carry Weight is limited only by its slots.
 		- Code allows a character without the Evasion skill. There is no special Evasion rule; Evasion level 1 goes into the species' starting skills as content, so a species can also have none.
-		- An item with several weapon-type tags (for example Mace and Sword) trains every matching weapon skill.
 		- Attacking an object that has HP but no group (like a training dummy) gives combat skill exp.
 		- Maps keep their own mechanics for now; they are not objects. This may change during development.
 		- Derived maxima (such as Max HP and Max Carry Weight) are a flat value from content plus the attribute formula. An object with a derived stat has the Attributes tag, even if every attribute is 0.
@@ -83,6 +84,36 @@
 		- A breakthrough gives the character a temporary Breaking Through status effect that stops it moving or acting.
 		- Defeat and drops: an object that comes back after defeat (players, recruited NPCs, NPCs that respawn) keeps its inventory and equipment. An object that is gone for good (ordinary enemies, named monsters, random NPCs, crates) disappears and drops its inventory and equipment on its tile.
 		- For chunk 4: the death penalty can pick CHA. Whether the Humiliation debuff lowers CHA is decided later.
+	- Step 3, chunk 3 (Items, Inventory, Equipment, Tools, Buildings) decisions:
+		- Item requires Material and Quality. The stack limit (1 to 999) is a property of the Item tag; each content entry sets its value.
+		- Item value is a base value from the content entry, modified by material and quality. The formula is still open.
+		- Item categories become tags (such as Melee Weapon, Head Gear, Ingredient, Production Station); "Other" disappears. Some tags are marked as category tags; these appear in chest filters and as the item's type in tooltips.
+		- A chest accepts an object when any of its category tags is accepted (see Still open for the three-state filter).
+		- Drink is a category tag that requires Edible; it adds no new mechanic.
+		- Moni is an item with a Currency tag.
+		- Inventory is exclusive: an object has at most one. Its slot count is a content value (characters and chests have 100 today).
+		- Objects stack only when every tag value is identical. Objects with Actor never stack (stack limit 1).
+		- Walking onto a tile picks up only objects without Actor. Picking up an object with Actor needs an explicit Pick or Grab.
+		- Fast-equip tries slot kinds in the order hands, ranged, head, body, legs, feet, then the lowest-numbered slot within a kind.
+		- A weapon has exactly one weapon type (Sword, Mace, Spear, Dagger, Bow, Crossbow, Gun); weapon-type tags are exclusive. This keeps the hit check to one Weapon Skill. A weapon can still have any non-weapon tags (character, tool, food and so on).
+		- The weapon type decides the trained skill. The dice (Dice Count, Dice Sides, Bonus) belong to the weapon.
+		- Each equip tag declares the slot kinds it fits. Armor is a tag with a slot kind, Light or Heavy, Protection and Dodge.
+		- The Equipment Catalog (specific weapons and armor with their numbers) is content.
+		- Trees, rocks and ore are objects with a Harvestable tag (naming the tool kind and the output) and an Obstacle tag. Tiles (grass, dirt, tilled ground) stay map mechanics.
+		- Tool kinds and the skill each trains stay in requirements; specific tools and outputs are content. An item with several tool-kind tags works as each of them.
+		- Walls, doors and ladders become mechanic tags (such as Edge Placed, Blocks Movement, Blocks Vision, Door); specific walls and doors are content.
+		- A Station tag names its production skill; the five stations are content. Any object can have the Station tag, including a character. The Settlement Management Board is its own tag.
+	- Ideas raised, not decided:
+		- Placed objects could contribute to their map's properties (for example a spirit stone raising map max SP). This could become the base for feng shui, which `Game Design.md` says affects more than cultivation. Discuss in chunk 6 or later.
+	- Conflicts found in the requirements, not yet resolved:
+		- `Settlement Jobs.md` says Lactation and Egg Laying train Max Stamina; `Skills.md` says they train END and its catalog says "(not defined yet)"; `Progression.md` says Max Stamina cannot be levelled by skills.
+		- `Status Effects.md` refers to `Stats#Survival Stats`, which does not exist.
+		- `Species.md` lists a ranged slot but its slot table has no Ranged column; the user will define ranged slots per species as content.
+		- `Characters.md` says every character has a tool belt and `Inventory.md` says only players have one; resolved by the chunk 1 decision, still to be written into both files.
+	- Progress and next steps:
+		- Steps 1 and 2 are done. Step 3 chunks 1 to 3 are done; chunks 4 to 7 are not started.
+		- Next: the user starts the `requirements` skill in a new session to write the decisions above (chunks 1 to 3 and the general model) into the requirement files, then the `design` discussion continues with chunk 4.
+		- Later chunks may change earlier decisions; when they do, update the decision here and the requirement it was written into.
 	- Suggested approach for the agent:
 		1. Use the `design` skill; search every requirement file for species, class, item, NPC, character and role terms that would become tags.
 		2. Help the user define what a tag is, what a tag can contain (properties, sub-tags, effects), and how tags interact or conflict.
