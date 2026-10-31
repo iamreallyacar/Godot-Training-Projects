@@ -5,6 +5,7 @@ var host: GameHost
 var client: GameClient
 
 @onready var map_view: MapView = $MapView
+@onready var player_input: PlayerInput = $PlayerInput
 
 
 # Connects the layers and joins the game
@@ -12,4 +13,5 @@ func _ready() -> void:
 	host = GameHost.new()
 	client = GameClient.new()
 	map_view.show_client(client)
+	player_input.client = client
 	host.join(client)

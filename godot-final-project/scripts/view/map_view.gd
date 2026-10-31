@@ -17,6 +17,7 @@ var _sprites: Dictionary[String, Texture2D] = {}
 func show_client(new_client: GameClient) -> void:
 	client = new_client
 	client.map_received.connect(_on_map_received)
+	client.object_moved.connect(_on_object_moved)
 
 
 # Moves the camera and redraws when a new map arrives
@@ -24,13 +25,20 @@ func _on_map_received() -> void:
 	var pixels: int = client.map_size * TILE_SIZE
 	camera.limit_right = pixels
 	camera.limit_bottom = pixels
-
-	# The first object is the player until the client knows which one is theirs
-	var entry: Dictionary = client.objects[0]
-	var tile: Vector2i = entry["tile"]
-	camera.position = _tile_center(tile)
-	camera.reset_smoothing()
+	_follow_player()
 	queue_redraw()
+
+
+# Redraws when an object moves
+func _on_object_moved(_id: int) -> void:
+	_follow_player()
+	queue_redraw()
+
+
+# Keeps the camera on this client's player
+func _follow_player() -> void:
+	camera.position = _tile_center(client.player_tile())
+	camera.reset_smoothing()
 
 
 # Returns the texture for a sprite path, loading it the first time

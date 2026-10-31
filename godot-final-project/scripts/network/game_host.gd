@@ -2,20 +2,21 @@ class_name GameHost
 extends RefCounted
 # Owns the simulation and tells clients what happens (see Documentation/Architecture.md)
 
-const WILD_MAP_SIZE: int = 50
-const PLAYER_SPRITE: String = "res://assets/characters/character_test_placeholder.png"
+var world: GameWorld = GameWorld.new()
 
-var map: GameMap
-var player: GameObject
-
-
-# Starts a new game
-func _init() -> void:
-	map = GameMap.new(WILD_MAP_SIZE)
-	player = GameObject.new(PLAYER_SPRITE)
-	map.place(player, Vector2i(WILD_MAP_SIZE / 2, WILD_MAP_SIZE / 2))
+var _clients: Array[GameClient] = []
 
 
 # Connects a client and tells it the current state
 func join(client: GameClient) -> void:
-	client.receive_map(map.snapshot())
+	_clients.append(client)
+	client.action_sent.connect(_on_action_sent)
+	client.receive_player(world.player.id)
+	client.receive_map(world.map.snapshot())
+
+
+# Passes an action to the rules and sends every client the results
+func _on_action_sent(action: Dictionary) -> void:
+	for result: Dictionary in world.apply_action(world.player, action):
+		for client: GameClient in _clients:
+			client.receive_result(result)

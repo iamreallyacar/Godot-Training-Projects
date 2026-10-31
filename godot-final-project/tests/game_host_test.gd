@@ -1,17 +1,13 @@
 extends GdUnitTestSuite
-# Checks that a new game starts correctly and reaches a client only as results
-# Covers: Requirements/World#Map Sizes
+# Checks that the game reaches a client only as results, and that clients act only through the host
 # Covers: Requirements/Turn Rules#Multiplayer and Defeat
 
 
-func test_new_game_is_one_wild_map() -> void:
-	var host: GameHost = GameHost.new()
-	assert_int(host.map.size).is_equal(50)
-
-
-func test_player_starts_at_the_center_of_the_map() -> void:
-	var host: GameHost = GameHost.new()
-	assert_object(host.player.tile).is_equal(Vector2i(25, 25))
+# Returns a client that has joined the given host
+func _joined_client(host: GameHost) -> GameClient:
+	var client: GameClient = GameClient.new()
+	host.join(client)
+	return client
 
 
 func test_client_knows_nothing_until_told() -> void:
@@ -32,6 +28,39 @@ func test_client_holds_a_copy_not_the_hosts_state() -> void:
 	var host: GameHost = GameHost.new()
 	var client: GameClient = GameClient.new()
 	host.join(client)
-	host.player.tile = Vector2i(1, 1)
+	host.world.player.tile = Vector2i(1, 1)
 	var entry: Dictionary = client.objects[0]
 	assert_object(entry["tile"]).is_equal(Vector2i(25, 25))
+
+
+func test_client_learns_which_object_is_its_player() -> void:
+	var host: GameHost = GameHost.new()
+	var client: GameClient = _joined_client(host)
+	assert_int(client.player_id).is_equal(host.world.player.id)
+	assert_object(client.player_tile()).is_equal(Vector2i(25, 25))
+
+
+func test_a_sent_action_changes_the_host_and_comes_back_as_a_result() -> void:
+	var host: GameHost = GameHost.new()
+	var client: GameClient = _joined_client(host)
+	client.send_action({"type": "move", "direction": Vector2i(1, 0)})
+	assert_object(host.world.player.tile).is_equal(Vector2i(26, 25))
+	assert_object(client.player_tile()).is_equal(Vector2i(26, 25))
+
+
+func test_client_does_not_move_itself_before_the_host_answers() -> void:
+	var client: GameClient = GameClient.new()
+	client.receive_player(1)
+	client.receive_map({"size": 50, "objects": [{"id": 1, "tile": Vector2i(25, 25), "sprite": "x"}]})
+	client.send_action({"type": "move", "direction": Vector2i(1, 0)})
+	assert_object(client.player_tile()).is_equal(Vector2i(25, 25))
+
+
+func test_a_blocked_move_sends_the_client_nothing() -> void:
+	var host: GameHost = GameHost.new()
+	var client: GameClient = _joined_client(host)
+	host.world.player.tile = Vector2i(0, 25)
+	var moves: Array[int] = []
+	client.object_moved.connect(moves.append)
+	client.send_action({"type": "move", "direction": Vector2i(-1, 0)})
+	assert_array(moves).is_empty()
