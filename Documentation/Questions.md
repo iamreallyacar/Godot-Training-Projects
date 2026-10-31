@@ -93,6 +93,7 @@ Equations an agent constructed so the first version can be built. Each is marked
 39. Enemy count: `min(20, 5 + Danger Rating / 2 + rnd(6))` per wild map (World.md, Enemy Spawning).
 40. Crop growth: 3 days on the world clock (Tools.md, Farming).
 41. Fishing: 3 turns, and Catch Chance from 50% up to 95% (Tools.md, Fishing).
+42. First Slice start: one plain grass map, with the player on its center tile (World.md, Wild Map Generation).
 
 # Deferred Questions
 
@@ -100,29 +101,29 @@ Questions for systems deferred from the first version (see [[README#First-Versio
 
 ## Cultivation
 
-42. Elements: what value range do the elements have? Only cultivation tiers and breakthroughs raise them.
-43. Meditation: Stats.md lists meditation as a way to restore SP. How does meditation work, and how much SP does it restore?
-44. Breakthrough failure effects: Known: Starvation and Fatigue are defined (Status Effects.md). Open: what are the duration, stacking and penalty of the breakthrough failure effects?
-45. Breakthrough exp: Known: a breakthrough needs enough cultivation exp from manuals and an elemental breakthrough manual, with no other requirements. Open: how much cultivation exp does each tier need, and how much does a manual give?
-46. Breakthrough failure: which stats are permanently reduced, and by how much?
-47. Cultivation: what is each map's max SP, and how fast does map SP regenerate?
-48. Cultivation: what is element affinity from manuals, and how much does each reading give?
-49. Manuals: where are cultivation and breakthrough manuals obtained, and can NPCs read them?
-50. Cultivation: Known: each breakthrough manual gives a different stat bonus. Open: must the manual match the character's element?
+43. Elements: what value range do the elements have? Only cultivation tiers and breakthroughs raise them.
+44. Meditation: Stats.md lists meditation as a way to restore SP. How does meditation work, and how much SP does it restore?
+45. Breakthrough failure effects: Known: Starvation and Fatigue are defined (Status Effects.md). Open: what are the duration, stacking and penalty of the breakthrough failure effects?
+46. Breakthrough exp: Known: a breakthrough needs enough cultivation exp from manuals and an elemental breakthrough manual, with no other requirements. Open: how much cultivation exp does each tier need, and how much does a manual give?
+47. Breakthrough failure: which stats are permanently reduced, and by how much?
+48. Cultivation: what is each map's max SP, and how fast does map SP regenerate?
+49. Cultivation: what is element affinity from manuals, and how much does each reading give?
+50. Manuals: where are cultivation and breakthrough manuals obtained, and can NPCs read them?
+51. Cultivation: Known: each breakthrough manual gives a different stat bonus. Open: must the manual match the character's element?
 
 ## Offspring and Livestock Production
 
-51. Eggs: what percentage of eggs are fertilized, and how long does a fertilized egg take to hatch?
-52. Pasture: Known: each livestock consumes a fixed amount per day; a higher skill raises the success rate up to 50%. Open: how much pasture, and how much does each skill level raise the rate?
+52. Eggs: what percentage of eggs are fertilized, and how long does a fertilized egg take to hatch?
+53. Pasture: Known: each livestock consumes a fixed amount per day; a higher skill raises the success rate up to 50%. Open: how much pasture, and how much does each skill level raise the rate?
 
 ## Dungeons
 
-53. Dungeons: Known: several layers, higher Danger than wild maps, reset weekly. Open: how many layers (fixed or random), and does Danger rise per layer?
+54. Dungeons: Known: several layers, higher Danger than wild maps, reset weekly. Open: how many layers (fixed or random), and does Danger rise per layer?
 
 ## Humiliation
 
-54. Humiliation growth from deaths: what is the exact increase per death after day 90?
+55. Humiliation growth from deaths: what is the exact increase per death after day 90?
 
 ## Minigames
 
-55. Taiko Drum: what are the scoring rules and the target score?
+56. Taiko Drum: what are the scoring rules and the target score?

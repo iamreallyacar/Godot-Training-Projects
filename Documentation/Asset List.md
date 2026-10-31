@@ -11,7 +11,7 @@
 
 | ID | Path | Description | Priority |
 | --- | --- | --- | --- |
-| AST-1 | res://assets/characters/character_test_placeholder.png | Character test sprite sheet (48x48) | Implemented |
+| AST-1 | res://assets/characters/character_test_placeholder.png | Character test sprite (32x48, not the 48x48 in Objects.md; drawn centered on its tile) | Implemented |
 | AST-2 | res://assets/items/item_axe_placeholder.png | Axe tool icon (32x32) | Implemented |
 | AST-3 | res://assets/items/item_pickaxe_placeholder.png | Pickaxe tool icon (32x32) | Implemented |
 | AST-4 | res://assets/items/item_stone_placeholder.png | Stone material icon (32x32) | Implemented |

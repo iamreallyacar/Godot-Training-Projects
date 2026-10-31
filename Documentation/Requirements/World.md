@@ -38,6 +38,7 @@ This table is content, to be moved to content data.
 
 ## Wild Map Generation
 
+- [Provisional] In the First Slice, a new game is one wild map of plain grass and the player starts on its center tile
 - Wild maps place trees, rocks and water using noise
 - A wild map is generated from its tile's biome
 - A wild map is generated from its tile's Danger rating

@@ -6,7 +6,7 @@ The user closed the requirements phase on 2026-10-31. Building comes first now; 
 
 ## Next Session
 
-Start on Agent Task 1 straight away. Nothing needs to be decided by the user first.
+Continue Agent Task 2 from its Next step. Nothing needs to be decided by the user first.
 
 ## First Slice
 
@@ -27,20 +27,12 @@ Not in the slice: settlements, inventory, equipment, crafting, quests, NPC recru
 
 ## Agent Task
 
-1. Write `Documentation/Architecture.md` for the First Slice.
-	- Keep it to what the slice needs; later systems add to it when they are built.
-	- Input (proposals from the legacy cleanup, not decisions unless marked):
-		- Folder layout, and where each kind of code goes
-		- Host and client rules every feature follows
-		- Merged values are calculated, not saved: a save stores each tag's own values, and totals (such as species plus class values, or stat bonuses from several tags) are calculated when needed, so a change of merge rule needs no save migration (decided during the tag model discussion)
-		- How failures are reported, with no fallbacks. The old code relied on fallbacks (default values on missing save keys, empty results on failed loads, a substitute icon for missing icons); do not repeat that pattern
-		- Data layout (decided with the user: JSON plus a generated table view): content entries live in JSON files under `godot-final-project/data/content/`, grouped into files by theme for people (such as `species.json`, `classes.json`, `items/weapons.json`); the folder has no gameplay meaning. Each entry has an id, unique across all content, lowercase (such as `human`, `iron_ore`), never changed or reused because saves refer to it; the display name is a separate value. JSON has no comments, so notes go in requirements or a `notes` field
-		- Content checks when loaded, each failing loudly: a missing or repeated id, an unknown tag, a property that does not belong to its tag, a missing required value, a missing sprite, two tags giving the same exclusive property
-		- Save format and versioning
-		- Regression suite: every Implemented requirement keeps at least one test, every task runs all suites, and a test for an Implemented requirement changes only when the user changes that requirement
-		- Test scenario scenes and their shared harness
+1. Keep `Documentation/Architecture.md` current as the slice grows.
+	- Not written yet, needed when their systems are built: content data layout and load checks (JSON under `godot-final-project/data/content/`, ids unique and never reused, every check fails loudly), and save format and versioning.
+	- Decided: merged values are calculated, not saved.
 2. Build the First Slice, test first, using gdUnit4 (`godot-final-project/run_tests.sh`).
-	- `project.godot` has no main scene yet; the slice sets one.
+	- Done: arithmetic functions, map, host and client, and the map and character on screen.
+	- Next step: walking, by mouse and WASD, as an action the client sends to the host.
 	- Put content the slice uses into content data as it is needed, not the whole catalog at once.
 	- Give the two uncatalogued values the slice needs placeholder numbers: Human Max HP flat value and the enemy's species entry.
 3. After the slice works, ask the user which system to build next.

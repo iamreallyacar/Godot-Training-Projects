@@ -1,3 +1,60 @@
 # Architecture
 
-Empty. To be written for the First Slice; see Agent Task 1 in `Documentation/Agent Task List.md`.
+This covers what the First Slice needs. Later systems add to it when they are built.
+
+## Layers
+
+Three layers, in `godot-final-project/scripts/`. Each only talks to the one next to it.
+
+| Layer | Folder | Job | Must not |
+| :--- | :--- | :--- | :--- |
+| Simulation | `simulation/` | The game's rules and state: maps, objects, turns, combat | Use nodes, draw, read input or play sounds |
+| Network | `network/` | Carries player actions to the host and results to clients | Decide rules |
+| View | `view/` | Draws what the client was told and turns input into actions | Change simulation state or read it directly |
+
+`scripts/main.gd` starts a game and connects the layers. `scenes/main.tscn` is the main scene.
+
+## Host and Client
+
+Every feature follows these rules, including in single-player, which is a host with no remote clients.
+
+- Only `GameHost` owns the simulation; only the host decides what happens
+- A client sends actions to the host and never changes state itself
+- The host sends results to clients as plain Dictionaries, so they can go over a real connection later
+- `GameClient` holds only what it was told; the view draws from that
+- The host's own player is an ordinary client of its own host
+
+The two are connected directly for now. A real network connection replaces that link, not the host or the client.
+
+## Where Things Go
+
+| Adding | Goes in |
+| :--- | :--- |
+| A rule, formula or piece of game state | `simulation/`, with a test first |
+| A shared formula from `Requirements/Arithmetic.md` | `simulation/arithmetic.gd` |
+| Something new players need to be told | The host's results, then `GameClient`, then the view |
+| Something drawn on screen | `view/` |
+| A named thing such as a species or item | `godot-final-project/data/content/`, once content data exists |
+| A test | `tests/`, as `<name>_test.gd`, mirroring the script's name |
+
+## Failures
+
+There are no fallbacks. A missing value, an impossible state or a bad argument stops with `assert` and a message that names the problem. Code never substitutes a default to keep going.
+
+## Randomness
+
+Rules take a `RandomNumberGenerator` as an argument and never use the global random functions. Tests can then fix the seed.
+
+## Code Style
+
+- Every variable, argument and return value has a type; the project treats untyped code as an error
+- Each function has a comment above it, except tests, whose names say what they check; functions are separated by two blank lines
+- A block of code after a blank line inside a function starts with a comment
+- `tools/check_comments.py` and `tools/check_blocks.py` check the last two
+
+## Tests
+
+- Tests use gdUnit4; run them with `godot-final-project/run_tests.sh`
+- Every task runs all tests
+- Check the test count in the summary: a script that fails to compile gives "no test cases" with exit code 0, not a failure
+- A test for a requirement changes only when that requirement changes
