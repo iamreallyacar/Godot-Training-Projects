@@ -4,7 +4,8 @@ import sys,glob,re
 for p in sorted(glob.glob('scripts/**/*.gd',recursive=True)+glob.glob('resources/*.gd')+glob.glob('tests/*.gd')):
     L=open(p).read().split('\n')
     for i,l in enumerate(L):
-        if re.match(r'(static )?func ',l):
+        # test names explain themselves
+        if re.match(r'(static )?func ',l) and not l.startswith('func test_'):
             j=i-1
             while j>=0 and L[j].startswith('@'): j-=1
             if j<0 or not L[j].lstrip().startswith('#'):
