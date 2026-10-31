@@ -10,8 +10,8 @@ IMPORTANT: CLAUDE.MD IS BEING REWRITTEN. EVERY RULE HERE APPLIES IN FULL UNTIL I
 
 ## Current Phase
 
-- The requirements phase is closed. The project is building the First Slice in `Documentation/Agent Task List.md`
-- Build only what the current slice needs
+- The requirements phase is closed. The project is building the First Slice in `Documentation/Agent Task List.md`, which is the framework every later feature builds on; the Second Slice follows it
+- Build only what the current slice needs. The First Slice is allowed to build a framework piece before any content needs it, but only a piece that meets its membership rule in the task list, and each with one minimal real user in the same slice
 - Requirements, open questions and `[Provisional]` items never block code
 - When something needed is missing, pick the simplest option that fits the requirements, write it into the requirements marked `[Provisional]`, list it under Provisional Equations in `Documentation/Questions.md`, and keep going
 - Build one visible step at a time, then stop so the user can look at it

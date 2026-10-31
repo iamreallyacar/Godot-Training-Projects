@@ -1,6 +1,6 @@
 # Architecture
 
-This covers what the First Slice needs. Later systems add to it when they are built.
+This covers what the First Slice (the framework) needs. Later systems add to it when they are built.
 
 ## Layers
 
@@ -37,7 +37,7 @@ The two are connected directly for now. A real network connection replaces that 
 - Next Turn is a float, because `10,000 / SPD` is not always a whole number; a value under `READY_SNAP_TICKS` counts as 0, so rounding errors cannot split Actors ready on the same tick
 - A cancelled action leaves a ready player ready, and they are told, so a key held against the map edge resends its step every frame; a real connection will want that limited
 - An NPC's turn is a wait until NPC behaviour exists
-- The cycle assumes one map; several active maps come with the Framework Slice
+- The cycle assumes one map; several active maps come with the First Slice
 
 ## Where Things Go
 

@@ -1,77 +1,91 @@
 # Agent Task List
 
-## Current Phase: First Playable Slice
+## Current Phase: First Slice (Framework)
 
 The user closed the requirements phase on 2026-10-31. Building comes first now; the working rules are under Current Phase in `CLAUDE.md`.
 
 ## Next Session
 
-Continue Agent Task 2 from its Next step. Nothing needs to be decided by the user first.
+Start the First Slice at the first open item of Agent Task 2. Nothing needs to be decided by the user first.
 
 ## First Slice
 
-The smallest game that can be shown to someone. Only this gets built until it works.
+The user reorganized the slices on 2026-10-31: the First Slice is now only what every later feature builds on, so the architecture is settled before content systems exist. Each piece is built with one minimal real user, so no piece is designed in the abstract.
 
-- One 50 x 50 map with placeholder tiles
-- One player character, walking by mouse and WASD
-- The real turn system: Next Turn, ticks and player-before-NPC order (`Requirements/Turn Rules.md`)
-- One enemy that chases and attacks
-- Attacks using the real hit and damage formulas (`Requirements/Hit Rules.md`, `Requirements/Arithmetic.md`)
-- Death: a defeated enemy leaves the map; a defeated player wakes up at a fixed spot with full HP
-- Objects built on the tag model (`Requirements/Objects.md`), with only the tags the slice uses
-- The host and client structure underneath from the first line of code, running with one player: the host decides turns and clients send actions (`Requirements/Turn Rules.md`, Multiplayer and Defeat)
+Membership rule: an item belongs here only if it fixes a data shape or a flow of control that every later feature touches and that costs much more to add later. Everything else goes to the Second Slice.
 
-Done when the user can launch the game, walk up to the enemy, fight it and win or die, with tests passing.
+Already built: the map, WASD walking, the turn cycle, the host and client structure for one player, and the first tags (Actor, Attributes with SPD).
 
-Not in the slice: settlements, inventory, equipment, crafting, quests, NPC recruitment, saving, the world map, a second player and any UI beyond what the fight needs.
+- The full tag engine (`Requirements/Objects.md`): properties, merge rules, required tags, lifetime, stacking, location rules and the events tags react to. Its user: the player's attack and the defeat of the enemy
+- Several active maps in `TurnCycle`, and a second map with one exit to it (`Requirements/Turn Rules.md`, When Time Moves)
+- More than one player in the host. Its user: a second client in the same process
+- Content data loading with its checks, with the enemy defined entirely in content data
+- Saving and loading with versioning, thin: the players, the enemy and the maps (`Requirements/Save and Load.md`)
+- A real network connection carrying the second player (`Requirements/Multiplayer.md`) `[Provisional]`: thin ENet link; moves to the Second Slice if it proves large
+- A minimal enemy: it stands still, can be hit by the player's attack using the real hit and damage formulas (`Requirements/Hit Rules.md`, `Requirements/Arithmetic.md`), and leaves the map when defeated
 
-## Framework Slice
+Done when two clients on two maps can find an enemy loaded from content data, hit it until it is defeated, save, reload, and see the same state, with tests passing.
 
-Starts when the First Slice is done, before any content system such as inventory or settlements. The user chose this order on 2026-10-31. It completes the bare minimum framework the rest of the game builds on, including the parts that cost the most to add late.
+Not in the slice: pathfinding, enemy movement, sight and attacks, player death, settlements, inventory, equipment, crafting, quests, NPC recruitment, the world map and any UI beyond what the above needs.
 
-- The full tag engine (`Requirements/Objects.md`): properties, merge rules, required tags, lifetime, stacking, location rules and the events tags react to
-- Saving and loading with versioning (`Requirements/Save and Load.md`)
-- A real network connection with a second player (`Requirements/Multiplayer.md`), which also removes the host's assumption of one player
-- A second map, with several maps active at once (`Requirements/Turn Rules.md`, When Time Moves)
-- Content data loading with its checks, enough to define the enemy entirely in content data
+## Second Slice
 
-Done when two players can play together, save and reload, with the enemy defined entirely in content data.
+Everything the old First Slice planned that the First Slice does not complete. It starts when the First Slice is done and is built on the framework.
 
-Give this slice its own status table, as Slice Status does for the First Slice, when it starts.
+- Mouse pathfinding as an action that continues over the player's turns
+- The enemy chasing and attacking: sight, enemy behaviour and the enemy's attacks
+- Player death: a defeated player wakes up at a fixed spot with full HP
+- The 50 x 50 map with the remaining placeholder content the fight needs
+- The remaining gaps in Slice Status rows marked 2
+
+Done when the user can launch the game, walk up to the enemy by mouse or WASD, fight it and win or die, with tests passing.
+
+Give this slice its own check against Slice Status when it starts.
 
 ## Slice Status
 
 Update this with every change; the rules are under Tracking in `Documentation/Architecture.md`. Status covers the whole heading, so a heading the slice only needs part of stays Partial.
 
-| Slice item      | Requirement                                                   | Status      | Missing                                                                                  |
-| :-------------- | :------------------------------------------------------------ | :---------- | :--------------------------------------------------------------------------------------- |
-| Map             | [[Requirements/World#Map Properties]]                         | Partial     | Biome and Danger rating                                                                  |
-| Map             | [[Requirements/World#Map Sizes]]                              | Partial     | Only wild maps exist; the slice needs nothing more                                       |
-| Walking         | [[Requirements/Controls#Controls]]                            | Partial     | No H hold                                                                                |
-| Walking         | [[Requirements/Controls#Pathfinding]]                         | Not started |                                                                                          |
-| Turn system     | [[Requirements/Turn Rules#Next Turn]]                         | Partial     | No saving or changing maps; an NPC only waits, and none is in play yet                   |
-| Turn system     | [[Requirements/Turn Rules#When Time Moves]]                   | Partial     | No clock, Hold, or several maps; cycle stops are not built                               |
-| Turn system     | [[Requirements/Turn Rules#Pacing]]                            | Partial     | No sleep fast-forward; only one player; animations do not exist                          |
-| Turn system     | [[Requirements/Turn Rules#Who Acts]]                          | Partial     | Only one player; order among Actors cannot be seen until the enemy exists                |
-| Turn system     | [[Requirements/Turn Rules#What a Turn Costs]]                 | Partial     | No waiting action; an NPC only waits; no world map, drops or pickups                     |
-| Turn system     | [[Requirements/Turn Rules#Player Actions Over Several Turns]] | Partial     | A new action replaces the old one, but every action is one step so far                   |
-| Enemy           | [[Requirements/NPC AI#Sight]]                                 | Not started |                                                                                          |
-| Enemy           | [[Requirements/NPC AI#Enemy Behavior]]                        | Not started |                                                                                          |
-| Enemy           | [[Requirements/Species#Base Stats]]                           | Not started |                                                                                          |
-| Attacks         | [[Requirements/Auto Combat#Single Attacks]]                   | Not started |                                                                                          |
-| Attacks         | [[Requirements/Hit Rules#Hit Check]]                          | Not started |                                                                                          |
-| Attacks         | [[Requirements/Hit Rules#Damage Check]]                       | Not started |                                                                                          |
-| Attacks         | [[Requirements/Hit Rules#Protection Reduction]]               | Not started |                                                                                          |
-| Attacks         | [[Requirements/Arithmetic#curve]]                             | Partial     | Clamp to the integer range; not used in play yet                                         |
-| Attacks         | [[Requirements/Arithmetic#rnd]]                               | Partial     | Not used in play yet                                                                     |
-| Attacks         | [[Requirements/Arithmetic#roll]]                              | Partial     | Not used in play yet                                                                     |
-| Attacks         | [[Requirements/Arithmetic#Percentage Modifiers]]              | Not started | Build when the slice first needs a percentage modifier                                   |
-| Death           | [[Requirements/Death#Defeat and Drops]]                       | Not started |                                                                                          |
-| Death           | [[Requirements/Death#Player Death]]                           | Not started |                                                                                          |
-| Objects         | [[Requirements/Objects#Tags]]                                 | Partial     | Only Actor and Attributes with SPD; required tags are checked, not added; no tag display |
-| Objects         | [[Requirements/Objects#Location]]                             | Partial     | Only on a tile, and no location rules                                                    |
-| Objects         | [[Requirements/Objects#Sprite]]                               | Partial     | The player sprite is 32 x 48, not 48 x 48                                                |
-| Host and client | [[Requirements/Turn Rules#Multiplayer and Defeat]]            | Partial     | Host decides turns for one player; no defeat yet                                         |
+| Slice and item    | Requirement                                                   | Status      | Missing                                                                                            |
+| :---------------- | :------------------------------------------------------------ | :---------- | :------------------------------------------------------------------------------------------------- |
+| 1 · Tag engine    | [[Requirements/Objects#Tags]]                                 | Partial     | Only Actor and Attributes with SPD; required tags are checked, not added; no events or tag display |
+| 1 · Tag engine    | [[Requirements/Objects#Lifetime]]                             | Not started |                                                                                                    |
+| 1 · Tag engine    | [[Requirements/Objects#Adding a Tag Again]]                   | Not started |                                                                                                    |
+| 1 · Tag engine    | [[Requirements/Objects#Combining Tags]]                       | Not started |                                                                                                    |
+| 1 · Tag engine    | [[Requirements/Objects#Location]]                             | Partial     | Only on a tile, and no location rules                                                              |
+| 1 · Tag engine    | [[Requirements/Objects#Sprite]]                               | Partial     | The player sprite is 32 x 48, not 48 x 48                                                          |
+| 1 · Content data  | [[Requirements/Objects#Content Entries]]                      | Not started |                                                                                                    |
+| 1 · Content data  | [[Requirements/Species#Base Stats]]                           | Not started | The enemy's entry comes from content data                                                          |
+| 1 · Maps          | [[Requirements/World#Map Properties]]                         | Partial     | Biome and Danger rating                                                                            |
+| 1 · Maps          | [[Requirements/World#Map Sizes]]                              | Partial     | Only wild maps exist; several maps are not in play                                                 |
+| 1 · Maps          | [[Requirements/World#Entering and Leaving Maps]]              | Not started | Slice needs one exit to the second map                                                             |
+| 1 · Turn system   | [[Requirements/Turn Rules#Next Turn]]                         | Partial     | No saving or changing maps; an NPC only waits, and none is in play yet                             |
+| 1 · Turn system   | [[Requirements/Turn Rules#When Time Moves]]                   | Partial     | No clock, Hold, or several maps; cycle stops are not built                                         |
+| 1 · Turn system   | [[Requirements/Turn Rules#Pacing]]                            | Partial     | No sleep fast-forward; only one player; animations do not exist                                    |
+| 1 · Turn system   | [[Requirements/Turn Rules#Who Acts]]                          | Partial     | Only one player; order among Actors cannot be seen until the enemy exists                          |
+| 1 · Turn system   | [[Requirements/Turn Rules#What a Turn Costs]]                 | Partial     | No waiting action; an NPC only waits; no world map, drops or pickups                               |
+| 1 · Players       | [[Requirements/Turn Rules#Multiplayer and Defeat]]            | Partial     | Host decides turns for one player; no defeat yet                                                   |
+| 1 · Players       | [[Requirements/Multiplayer#Joining]]                          | Not started |                                                                                                    |
+| 1 · Players       | [[Requirements/Multiplayer#Character Slots]]                  | Not started |                                                                                                    |
+| 1 · Players       | [[Requirements/Multiplayer#Shared World]]                     | Not started |                                                                                                    |
+| 1 · Save and load | [[Requirements/Save and Load#Saving]]                         | Not started |                                                                                                    |
+| 1 · Save and load | [[Requirements/Save and Load#Save Contents]]                  | Not started |                                                                                                    |
+| 1 · Save and load | [[Requirements/Save and Load#Loading]]                        | Not started |                                                                                                    |
+| 1 · Attacks       | [[Requirements/Auto Combat#Single Attacks]]                   | Not started | Slice needs the player's attack only                                                               |
+| 1 · Attacks       | [[Requirements/Hit Rules#Hit Check]]                          | Not started |                                                                                                    |
+| 1 · Attacks       | [[Requirements/Hit Rules#Damage Check]]                       | Not started |                                                                                                    |
+| 1 · Attacks       | [[Requirements/Hit Rules#Protection Reduction]]               | Not started |                                                                                                    |
+| 1 · Attacks       | [[Requirements/Arithmetic#curve]]                             | Partial     | Clamp to the integer range; not used in play yet                                                   |
+| 1 · Attacks       | [[Requirements/Arithmetic#rnd]]                               | Partial     | Not used in play yet                                                                               |
+| 1 · Attacks       | [[Requirements/Arithmetic#roll]]                              | Partial     | Not used in play yet                                                                               |
+| 1 · Attacks       | [[Requirements/Arithmetic#Percentage Modifiers]]              | Not started | Build when the slice first needs a percentage modifier                                             |
+| 1 · Death         | [[Requirements/Death#Defeat and Drops]]                       | Not started | Slice needs the enemy leaving the map                                                              |
+| 1 · Walking       | [[Requirements/Controls#Controls]]                            | Partial     | No H hold                                                                                          |
+| 2 · Walking       | [[Requirements/Controls#Pathfinding]]                         | Not started |                                                                                                    |
+| 2 · Turn system   | [[Requirements/Turn Rules#Player Actions Over Several Turns]] | Partial     | A new action replaces the old one, but every action is one step so far                             |
+| 2 · Enemy         | [[Requirements/NPC AI#Sight]]                                 | Not started |                                                                                                    |
+| 2 · Enemy         | [[Requirements/NPC AI#Enemy Behavior]]                        | Not started |                                                                                                    |
+| 2 · Death         | [[Requirements/Death#Player Death]]                           | Not started |                                                                                                    |
 
 ## Agent Task
 
@@ -79,13 +93,12 @@ Update this with every change; the rules are under Tracking in `Documentation/Ar
 	- Not written yet, needed when their systems are built: content data layout and load checks (JSON under `godot-final-project/data/content/`, ids unique and never reused, every check fails loudly), and save format and versioning.
 	- Decided: merged values are calculated, not saved.
 2. Build the First Slice, test first, using gdUnit4 (`godot-final-project/run_tests.sh`).
-	- Progress is in Slice Status above.
-	- Next step: mouse pathfinding, as an action that continues over the player's turns in `TurnCycle`.
-	- After that: the enemy, whose step replaces the NPC wait in `TurnCycle`.
+	- Progress is in Slice Status above; rows marked 1 are this slice.
+	- Order, because each step builds on the one before: the tag engine with the player's attack and the enemy's defeat as its user; content data with the enemy defined in it; more than one player in the host; several maps in `TurnCycle` and the exit to the second one; saving and loading; the real network connection.
 	- Put content the slice uses into content data as it is needed, not the whole catalog at once.
 	- Give the two uncatalogued values the slice needs placeholder numbers: Human Max HP flat value and the enemy's species entry.
-3. After the First Slice works, build the Framework Slice.
-4. After the Framework Slice works, ask the user which system to build next.
+3. After the First Slice works, build the Second Slice.
+4. After the Second Slice works, ask the user which system to build next.
 
 ## Backlog
 
