@@ -19,6 +19,7 @@ IMPORTANT: CLAUDE.MD IS BEING REWRITTEN, TAKE THE INSTRUCTIONS HERE LIGHTLY
 ## Guidelines
 
 - At the start of each session, clearly define the success criteria of the session so that the session can be carried out productively with an end goal in mind
+- Read relevant documents before responding to ensure that your response aligns with existing information
 
 ## Key Instructions
 
