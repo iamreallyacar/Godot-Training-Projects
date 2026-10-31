@@ -9,77 +9,75 @@
 
 An existing system or requirement is missing numbers, formulas, catalogs or rules needed to implement it. Answer these first.
 
-## Characters and Progression
+## Missing Formulas and Numbers
+
+Questions whose open part is a formula, an amount, a rate or a range. Each was moved here from its theme.
 
 1. Food attribute exp: Known: food gives raw attribute exp to its one related attribute. Open: how much raw attribute exp does food give, and what prevents infinite eating (hunger cap, cooldown)?
 2. Potential: what does the temporary part drop by per level-up, and how is it replenished?
-3. MAG: Known: MAG is levelled by skills and food like the other core attributes and adds 3 per level to Max SP. Open: its full name (assumed Magic), which skills and foods train it, whether it scales anything else, and the starting MAG and CHA of each species.
-4. Flat values: Known: Max SP is `flat value + 3 × MAG + WIL + LER / 2 + 10` and Max Carry Weight is `flat value + 500 × STR + 250 × END + 50000`. Open: is the species' flat value added on top of the formula's own constants (+10, +50000), or do the constants replace it? What unit is weight in (the 50000 suggests grams)?
+3. Flat values: Known: Max SP is `flat value + 3 × MAG + WIL + LER / 2 + 10` and Max Carry Weight is `flat value + 500 × STR + 250 × END + 50000`. Open: is the species' flat value added on top of the formula's own constants (+10, +50000), or do the constants replace it? What unit is weight in (the 50000 suggests grams)?
+4. HP and SP restoration: Known: natural regeneration per turn and full restoration by sleeping are defined (Stats.md). Open: how much do food and items restore HP, and what is meditation for SP?
+5. Stamina: Known: consumed when performing actions (catalog: movement and harvesting), restored by sleeping. Open: which actions cost how much, and does anything else restore it?
+6. Breakthrough failure effects: Known: Starvation and Fatigue are defined (Status Effects.md). Open: what are the duration, stacking and penalty of the breakthrough failure effects?
+7. Hunger and Sleep: Known: at 0 they give Starvation and Fatigue (Status Effects.md). Open: how fast do Hunger and Sleep drain?
+8. Stats: what value range do the elements have?
+9. Overweight: how much damage does Overweight deal per turn, and can it defeat the character?
+10. Ranged exp: Known: landing a ranged attack with a bow gives 10 raw exp to the Bow skill. Open: what gives Ranged style, Crossbow and Gun exp, and how much?
+11. Evasion skill exp: how much raw skill exp does the Evasion skill get each time an attack against the character misses, and does an attack that misses a Neutral or Friendly character count?
+12. Base roll of Barehanded attacks: it is undecided (shields have no dice; every weapon, ranged included, has its own dice). What does it roll?
+13. Humiliation growth from deaths: what is the exact increase per death after day 90?
+14. Breakthrough exp: Known: a breakthrough needs enough cultivation exp from manuals and an elemental breakthrough manual, with no other requirements. Open: how much cultivation exp does each tier need, and how much does a manual give?
+15. Breakthrough failure: which stats are permanently reduced, and by how much?
+16. Cultivation: what is each map's max SP, and how fast does map SP regenerate?
+17. Cultivation: what is element affinity from manuals, and how much does each reading give?
+18. Karma amounts: how much do completing and failing quests, breaking things and picking things up change Karma?
+19. Trade price penalties: how large are the Disliked (severe) and Distrustful (minor) penalties?
+20. Eggs: what percentage of eggs are fertilized, and how long does a fertilized egg take to hatch?
+21. Healer cost: Known: based on the level of the characters revived. Open: the formula.
+22. Job output: what and how much does each resident job (Farming, Lumber, Mining, Fishing, Training, Crafting) produce per day?
+23. Pasture: Known: each livestock consumes a fixed amount per day; a higher skill raises the success rate up to 50%. Open: how much pasture, and how much does each skill level raise the rate?
+24. Item value: Known: calculated from type, material and quality. Open: the formula.
+25. Quality: Known: production skills raise quality. Open: how is quality calculated?
+
+## Characters and Progression
+
+26. MAG: Known: MAG is levelled by skills and food like the other core attributes and adds 3 per level to Max SP. Open: its full name (assumed Magic), which skills and foods train it, whether it scales anything else, and the starting MAG and CHA of each species.
 
 ## Stats and Survival
 
-5. HP and SP restoration: Known: natural regeneration per turn and full restoration by sleeping are defined (Stats.md). Open: how much do food and items restore HP, and what is meditation for SP?
-6. Stamina: Known: consumed when performing actions (catalog: movement and harvesting), restored by sleeping. Open: which actions cost how much, and does anything else restore it?
-7. Sleeping: Known: it restores all HP and SP. Open: how does sleeping work (bed interaction, duration, how much Sleep/Stamina it restores, how turns pass, and how fast does sleeping fast-forward time)?
-8. Breakthrough failure effects: Known: Starvation and Fatigue are defined (Status Effects.md). Open: what are the duration, stacking and penalty of the breakthrough failure effects?
-9. Hunger and Sleep: Known: at 0 they give Starvation and Fatigue (Status Effects.md). Open: how fast do Hunger and Sleep drain?
-10. Stats: what value range do the elements have?
-
-11. Overweight: how much damage does Overweight deal per turn, and can it defeat the character?
+27. Sleeping: Known: it restores all HP and SP. Open: how does sleeping work (bed interaction, duration, how much Sleep/Stamina it restores, how turns pass, and how fast does sleeping fast-forward time)?
 
 ## Skills
 
-12. Skills: which skill do the Settlement Jobs (Training, Crafting, Fishing) train?
-13. Skill links: which attribute do the weapon skills (Sword, Mace, Spear, Dagger, Bow, Crossbow, Gun) and armor skills (Heavy Armor, Light Armor) train? Known: Lactation and Egg Laying train END.
-14. Ranged exp: Known: landing a ranged attack with a bow gives 10 raw exp to the Bow skill. Open: what gives Ranged style, Crossbow and Gun exp, and how much?
-15. Alchemy: does it need a station, and what gives Alchemy exp?
+28. Skills: which skill do the Settlement Jobs (Training, Crafting, Fishing) train?
+29. Skill links: which attribute do the weapon skills (Sword, Mace, Spear, Dagger, Bow, Crossbow, Gun) and armor skills (Heavy Armor, Light Armor) train? Known: Lactation and Egg Laying train END.
+30. Alchemy: does it need a station, and what gives Alchemy exp?
 
 ## Combat and Hit Rules
 
-16. Skill level benefits: Known: weapon skill feeds ToHitBase and Raw Damage. Open: do weapon skills unlock abilities? What specific combat bonuses do the Two Handed, Dual Wield, Shield, Barehanded and Ranged styles grant?
-17. Evasion skill exp: how much raw skill exp does the Evasion skill get each time an attack against the character misses, and does an attack that misses a Neutral or Friendly character count?
-18. Wielding style effects on the hit check are to be written later in a different area (your note). Parent Attribute is the weapon skill's attribute and still depends on question 12.
-19. Base roll of Barehanded attacks: it is undecided (shields have no dice; every weapon, ranged included, has its own dice). What does it roll?
-
-## Death
-
-20. Humiliation growth from deaths: what is the exact increase per death after day 90?
+31. Skill level benefits: Known: weapon skill feeds ToHitBase and Raw Damage. Open: do weapon skills unlock abilities? What specific combat bonuses do the Two Handed, Dual Wield, Shield, Barehanded and Ranged styles grant?
+32. Wielding style effects on the hit check are to be written later in a different area (your note). Parent Attribute is the weapon skill's attribute and still depends on question 29.
 
 ## Magic and Cultivation
 
-21. Breakthrough exp: Known: a breakthrough needs enough cultivation exp from manuals and an elemental breakthrough manual, with no other requirements. Open: how much cultivation exp does each tier need, and how much does a manual give?
-22. Manuals: where are cultivation and breakthrough manuals obtained, and can NPCs read them?
-23. Breakthrough failure: which stats are permanently reduced, and by how much?
-24. Cultivation: what is each map's max SP, and how fast does map SP regenerate?
-25. Cultivation: Known: each breakthrough manual gives a different stat bonus. Open: must the manual match the character's element?
-26. Cultivation: what is element affinity from manuals, and how much does each reading give?
+33. Manuals: where are cultivation and breakthrough manuals obtained, and can NPCs read them?
+34. Cultivation: Known: each breakthrough manual gives a different stat bonus. Open: must the manual match the character's element?
 
 ## NPCs and Relationships
 
-27. Affinity sources and decay: Known: gifts (1 per 100 Moni of value, once per day), quest failure, master rules. Open: do other actions change Affinity (dialogue, quests, fighting alongside)? Does Affinity decay? How much does an expired/abandoned quest lower it?
-28. Karma amounts: how much do completing and failing quests, breaking things and picking things up change Karma?
-29. Trade price penalties: how large are the Disliked (severe) and Distrustful (minor) penalties?
-30. Memory of Defeat removal: can stacks be removed (winning a duel, time, payment, items)?
-31. Master Moni confiscation: what happens if the player cannot pay?
-32. Eggs: what percentage of eggs are fertilized, and how long does a fertilized egg take to hatch?
+35. Affinity sources and decay: Known: gifts (1 per 100 Moni of value, once per day), quest failure, master rules. Open: do other actions change Affinity (dialogue, quests, fighting alongside)? Does Affinity decay? How much does an expired/abandoned quest lower it?
+36. Memory of Defeat removal: can stacks be removed (winning a duel, time, payment, items)?
+37. Master Moni confiscation: what happens if the player cannot pay?
 
 ## Settlements and Jobs
 
-33. Max Population: what decides a settlement's max Population (beds, houses, food)?
-34. Starting settlement: Known: it is not related to any NPC settlement. Open: where does it sit on the world map?
-35. Healer cost: Known: based on the level of the characters revived. Open: the formula.
-36. Job output: what and how much does each resident job (Farming, Lumber, Mining, Fishing, Training, Crafting) produce per day?
-37. Pasture: Known: each livestock consumes a fixed amount per day; a higher skill raises the success rate up to 50%. Open: how much pasture, and how much does each skill level raise the rate?
+38. Max Population: what decides a settlement's max Population (beds, houses, food)?
+39. Starting settlement: Known: it is not related to any NPC settlement. Open: where does it sit on the world map?
 
 ## World, Time and Maps
 
-38. Dungeons: Known: several layers, higher Danger than wild maps, reset weekly. Open: how many layers (fixed or random), does Danger rise per layer, are there bosses or unique chests?
-39. Minimap: what does the minimap show, given the world map has no fog?
-
-## Items, Economy and Quests
-
-40. Item value: Known: calculated from type, material and quality. Open: the formula.
-41. Quality: Known: production skills raise quality. Open: how is quality calculated?
+40. Dungeons: Known: several layers, higher Danger than wild maps, reset weekly. Open: how many layers (fixed or random), does Danger rise per layer, are there bosses or unique chests?
+41. Minimap: what does the minimap show, given the world map has no fog?
 
 ## Controls and User Interface
 
