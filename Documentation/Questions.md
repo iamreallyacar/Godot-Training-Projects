@@ -25,43 +25,42 @@ Questions whose open part is a formula, an amount, a rate or a range. Each was m
 9. Ranged exp: Known: landing a ranged attack with a bow gives 10 raw exp to the Bow skill. Open: what gives Ranged style, Crossbow and Gun exp, and how much?
 10. Evasion skill exp: how much raw skill exp does the Evasion skill get each time an attack against the character misses, and does an attack that misses a Neutral or Friendly character count?
 11. Base roll of Barehanded attacks: it is undecided (shields have no dice; every weapon, ranged included, has its own dice). What does it roll?
-12. Humiliation growth from deaths: what is the exact increase per death after day 90?
-13. Karma amounts: how much do completing and failing quests, breaking things and picking things up change Karma?
-14. Affinity from quests: Known: expiring or abandoning a town quest lowers Affinity with the quest giver. Open: by how much?
-15. Trade price penalties: how large are the Disliked (severe) and Distrustful (minor) penalties?
-16. Healer cost: Known: based on the level of the characters revived. Open: the formula.
-17. Job output: what and how much does each resident job (Farming, Lumber, Mining, Fishing, Training, Crafting) produce per day?
-18. Item value: Known: calculated from type, material and quality. Open: the formula.
-19. Quality: Known: production skills raise quality. Open: how is quality calculated?
-20. Shipping chest: Known: it sells its contents every day at 06:00 and splits the Moni among all online player characters (Settlement.md). Open: what price does each object sell for (its item value, or what a General Merchant would pay), and how is Moni split when it does not divide evenly?
-21. Throwing: Known: throw distance depends on STR; a thrown item that hits a character deals damage and drops on that character's tile (Controls.md). Open: the throw distance formula, how much damage a thrown item deals, and where a thrown character lands.
+12. Karma amounts: how much do completing and failing quests, breaking things and picking things up change Karma?
+13. Affinity from quests: Known: expiring or abandoning a town quest lowers Affinity with the quest giver. Open: by how much?
+14. Trade price penalties: how large are the Disliked (severe) and Distrustful (minor) penalties?
+15. Healer cost: Known: based on the level of the characters revived. Open: the formula.
+16. Job output: what and how much does each resident job (Farming, Lumber, Mining, Fishing, Training, Crafting) produce per day?
+17. Item value: Known: calculated from type, material and quality. Open: the formula.
+18. Quality: Known: production skills raise quality. Open: how is quality calculated?
+19. Shipping chest: Known: it sells its contents every day at 06:00 and splits the Moni among all online player characters (Settlement.md). Open: what price does each object sell for (its item value, or what a General Merchant would pay), and how is Moni split when it does not divide evenly?
+20. Throwing: Known: throw distance depends on STR; a thrown item that hits a character deals damage and drops on that character's tile (Controls.md). Open: the throw distance formula, how much damage a thrown item deals, and where a thrown character lands.
 
 ## Characters and Progression
 
-22. MAG: Known: MAG is levelled by skills and food like the other core attributes and adds 3 per level to Max SP. Open: its full name (assumed Magic), which skills and foods train it, and the starting MAG and CHA of each species.
+21. MAG: Known: MAG is levelled by skills and food like the other core attributes and adds 3 per level to Max SP. Open: its full name (assumed Magic), which skills and foods train it, and the starting MAG and CHA of each species.
 
 ## Stats and Survival
 
-23. Sleeping: Known: it restores all HP, SP, Sleep and Stamina and passes 8 in-game hours. Open: how is sleeping started (does it need a bed?), how fast does it fast-forward time, and what happens to the 8 hours when another player needs time and the fast-forward stops?
+22. Sleeping: Known: it restores all HP, SP, Sleep and Stamina and passes 8 in-game hours. Open: how is sleeping started (does it need a bed?), how fast does it fast-forward time, and what happens to the 8 hours when another player needs time and the fast-forward stops?
 
 ## Skills
 
-24. Job skills: Known: the Crafting job trains Crafting and the Fishing job trains Fishing. Open: which skill does the Training job train? Assumption to confirm: the Farming and Mining jobs train their namesake skills and the Lumber job trains Carpentry.
-25. Skill links: which attribute do the weapon skills (Sword, Mace, Spear, Dagger, Bow, Crossbow, Gun) and armor skills (Heavy Armor, Light Armor) train? Known: Lactation and Egg Laying train END.
+23. Job skills: Known: the Crafting job trains Crafting and the Fishing job trains Fishing. Open: which skill does the Training job train? Assumption to confirm: the Farming and Mining jobs train their namesake skills and the Lumber job trains Carpentry.
+24. Skill links: which attribute do the weapon skills (Sword, Mace, Spear, Dagger, Bow, Crossbow, Gun) and armor skills (Heavy Armor, Light Armor) train? Known: Lactation and Egg Laying train END.
 
 ## Combat and Hit Rules
 
-26. Wielding style skills: Known: weapon skills feed ToHitBase and Raw Damage and unlock no abilities. Open: what do the levels of the style skills (Two Handed, Dual Wield, Shield, Barehanded, Ranged) do?
-27. Wielding style effects on the hit check are to be written later in a different area (your note). Parent Attribute is the weapon skill's attribute and still depends on question 25.
+25. Wielding style skills: Known: weapon skills feed ToHitBase and Raw Damage and unlock no abilities. Open: what do the levels of the style skills (Two Handed, Dual Wield, Shield, Barehanded, Ranged) do?
+26. Wielding style effects on the hit check are to be written later in a different area (your note). Parent Attribute is the weapon skill's attribute and still depends on question 24.
 
 ## NPCs and Relationships
 
-28. Master Moni confiscation: what happens if the player cannot pay?
+27. Master Moni confiscation: what happens if the player cannot pay?
 
 ## Settlements and Jobs
 
-29. Max Population: what decides a settlement's max Population (beds, houses, food)?
-30. Starting settlement: Known: it is not related to any NPC settlement. Open: where does it sit on the world map?
+28. Max Population: what decides a settlement's max Population (beds, houses, food)?
+29. Starting settlement: Known: it is not related to any NPC settlement. Open: where does it sit on the world map?
 
 # Clarifying Questions
 
@@ -69,7 +68,7 @@ An existing requirement is ambiguous or incomplete, and its intended meaning nee
 
 ## Items, Economy and Quests
 
-31. Loot tables: Known: monsters have loot tables (Death.md). Open: is a loot table rolled when the monster spawns (into its inventory) or when it is defeated, and does LUK affect the roll (Stats.md says LUK drives loot drops)?
+30. Loot tables: Known: monsters have loot tables (Death.md). Open: is a loot table rolled when the monster spawns (into its inventory) or when it is defeated, and does LUK affect the roll (Stats.md says LUK drives loot drops)?
 
 # Contradiction Questions
 
@@ -83,23 +82,27 @@ Questions for systems deferred from the first version (see [[README#First-Versio
 
 ## Cultivation
 
-32. Meditation: Stats.md lists meditation as a way to restore SP. How does meditation work, and how much SP does it restore?
-33. Breakthrough failure effects: Known: Starvation and Fatigue are defined (Status Effects.md). Open: what are the duration, stacking and penalty of the breakthrough failure effects?
-34. Breakthrough exp: Known: a breakthrough needs enough cultivation exp from manuals and an elemental breakthrough manual, with no other requirements. Open: how much cultivation exp does each tier need, and how much does a manual give?
-35. Breakthrough failure: which stats are permanently reduced, and by how much?
-36. Cultivation: what is each map's max SP, and how fast does map SP regenerate?
-37. Cultivation: what is element affinity from manuals, and how much does each reading give?
-38. Manuals: where are cultivation and breakthrough manuals obtained, and can NPCs read them?
-39. Cultivation: Known: each breakthrough manual gives a different stat bonus. Open: must the manual match the character's element?
+31. Meditation: Stats.md lists meditation as a way to restore SP. How does meditation work, and how much SP does it restore?
+32. Breakthrough failure effects: Known: Starvation and Fatigue are defined (Status Effects.md). Open: what are the duration, stacking and penalty of the breakthrough failure effects?
+33. Breakthrough exp: Known: a breakthrough needs enough cultivation exp from manuals and an elemental breakthrough manual, with no other requirements. Open: how much cultivation exp does each tier need, and how much does a manual give?
+34. Breakthrough failure: which stats are permanently reduced, and by how much?
+35. Cultivation: what is each map's max SP, and how fast does map SP regenerate?
+36. Cultivation: what is element affinity from manuals, and how much does each reading give?
+37. Manuals: where are cultivation and breakthrough manuals obtained, and can NPCs read them?
+38. Cultivation: Known: each breakthrough manual gives a different stat bonus. Open: must the manual match the character's element?
 
 ## Offspring and Livestock Production
 
-40. Eggs: what percentage of eggs are fertilized, and how long does a fertilized egg take to hatch?
-41. Pasture: Known: each livestock consumes a fixed amount per day; a higher skill raises the success rate up to 50%. Open: how much pasture, and how much does each skill level raise the rate?
+39. Eggs: what percentage of eggs are fertilized, and how long does a fertilized egg take to hatch?
+40. Pasture: Known: each livestock consumes a fixed amount per day; a higher skill raises the success rate up to 50%. Open: how much pasture, and how much does each skill level raise the rate?
 
 ## Dungeons
 
-42. Dungeons: Known: several layers, higher Danger than wild maps, reset weekly. Open: how many layers (fixed or random), and does Danger rise per layer?
+41. Dungeons: Known: several layers, higher Danger than wild maps, reset weekly. Open: how many layers (fixed or random), and does Danger rise per layer?
+
+## Humiliation
+
+42. Humiliation growth from deaths: what is the exact increase per death after day 90?
 
 ## Minigames
 

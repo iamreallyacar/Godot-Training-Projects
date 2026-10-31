@@ -11,7 +11,7 @@ Proposal: these criteria are not decisions until the user accepts them.
 The requirements phase closes when all of these are true:
 
 - [ ] The first-version scope is written down: every system is marked as in the first version or deferred.
-	- Started: the deferred systems are listed in `README.md` under First-Version Scope; everything not listed is in scope. Still to confirm with the user: whether Humiliation is deferred (it holds challenge duels and Memory of Defeat, which pet recruitment and the NPC master route depend on).
+	- Started: the deferred systems are listed in `README.md` under First-Version Scope; everything not listed is in scope. The user has not yet confirmed that the remaining systems are all in scope.
 - [x] Turn order is settled.
 - [ ] The Still open items of Agent Task 1 are decided or marked deferred.
 - [ ] Every Incomplete Requirements and Clarifying question for an in-scope system is answered and written into the requirements. Questions for deferred systems are marked deferred.

@@ -1,5 +1,6 @@
 # Humiliation
 
+- Deferred: the Humiliation value and its subsections (Humiliation Debuff, Personality, Therapy) are not in the first version (see [[README#First-Version Scope]]); Challenge Duels and Memory of Defeat are in the first version
 - The Humiliation tag holds an object's Humiliation; every character has it (see [[Requirements/Characters]])
 - Humiliation ranges from 0 to 100
 - Humiliation starts at 0
@@ -49,7 +50,7 @@
 - A challenge duel ends when either fighter reaches 0 HP
 - Losing a challenge duel is not a death
 - Losing a challenge duel applies no death penalties
-- Losing a challenge duel adds 20 Humiliation to the loser
+- Losing a challenge duel adds 20 Humiliation to the loser (deferred with the Humiliation value, see [[README#First-Version Scope]])
 - A player who loses a challenge duel adds 1 stack of Memory of Defeat against that NPC
 - When a challenge duel ends, both fighters return to where they were
 - When a challenge duel ends, the NPC is Friendly to the player's group again

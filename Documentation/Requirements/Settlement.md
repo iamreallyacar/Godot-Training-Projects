@@ -198,6 +198,6 @@ NPC settlement sizes are in [[Requirements/World#Map Sizes]]. Weekly replacement
 - A Tavern Keeper sells food
 - A Tavern Keeper sells drink
 - A Pet Merchant sells pets
-- A Therapist treats Humiliation for Moni (see [[Requirements/Humiliation#Therapy]])
+- A Therapist treats Humiliation for Moni (see [[Requirements/Humiliation#Therapy]]); deferred with the Humiliation value
 - An Official sells Land Deeds (see [[Requirements/Settlement#Land Deeds]])
 - An Official sells Relocation Deeds (see [[Requirements/Settlement#Relocation Deeds]])

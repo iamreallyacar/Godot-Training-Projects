@@ -29,8 +29,8 @@
 
 - Day 90 is counted in days since the character was created, on the world calendar
 - Deaths in the first 90 days of a character have no penalties
-- A player's first death after day 90 adds 1 Humiliation (see [[Requirements/Humiliation]])
-- The Humiliation added by a death grows slightly with every further death
+- A player's first death after day 90 adds 1 Humiliation (deferred with the Humiliation value, see [[README#First-Version Scope]])
+- The Humiliation added by a death grows slightly with every further death (deferred with the Humiliation value, see [[README#First-Version Scope]])
 - Each death after day 90 lowers one random attribute by a random whole number of levels from 1 to 5
 - Every number from 1 to 5 is equally likely
 - The attribute is picked at random from STR, END, DEX, PER, LER, WIL, CHA and MAG

@@ -27,6 +27,7 @@ Deferred systems:
 - Livestock production (milk, eggs, pasture, the Lactation and Egg Laying skills): [[Requirements/Settlement Jobs#Livestock]]
 - Relocation Deeds: [[Requirements/Settlement#Relocation Deeds]]
 - Dungeons: [[Requirements/World#Dungeons]]
+- The Humiliation value (its debuff, the Humble and Brat traits, Therapy, and Humiliation from deaths and duels): [[Requirements/Humiliation#Humiliation]]; challenge duels and Memory of Defeat stay in the first version
 
 # Requirements
 

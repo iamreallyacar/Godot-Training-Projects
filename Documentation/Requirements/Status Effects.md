@@ -6,7 +6,7 @@
 
 ## Catalog
 
-- Humiliated (see [[Requirements/Humiliation]]); a removable tag
+- Humiliated (see [[Requirements/Humiliation]]); a removable tag; deferred with the Humiliation value
 - Memory of Defeat (see [[Requirements/Humiliation#Memory of Defeat]])
 - Breaking Through (see [[Requirements/Cultivation]])
 - Breakthrough failure effects (see [[Requirements/Cultivation#Failure Penalties]])
