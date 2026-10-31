@@ -30,6 +30,8 @@
 - The two chances are rolled separately
 - HP and SP never rise above their max
 - Sleeping restores all HP and SP
+- Sleeping restores all Sleep and Stamina
+- Sleeping passes 8 in-game hours
 
 ## Attributes
 

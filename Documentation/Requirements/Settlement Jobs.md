@@ -17,6 +17,9 @@ Resident status, livestock status and conversion are in [[Requirements/Companion
 - Residents work while the player is away
 - Work output is deposited into settlement storage
 - Working trains the NPC's assigned job skill each day
+- The Crafting job trains the Crafting skill
+- The Fishing job trains the Fishing skill
+- Which skill the Training job trains is not defined yet
 
 # Food
 

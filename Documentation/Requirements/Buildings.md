@@ -40,7 +40,7 @@ Production stations are used by production skills and the production queue (see 
 - Crafting at a production station uses and trains the station's production skill (for example the Crafting Station trains Crafting)
 - How much skill exp crafting gives is not defined yet
 - Any object can have the Station tag, including a character
-- Production stations exist for Crafting, Carpentry, Stonework, Blacksmithing and Cooking; the stations are content
+- Production stations exist for Crafting, Carpentry, Stonework, Blacksmithing, Cooking and Alchemy; the stations are content
 - A production station can be placed on any map
 - A production station does not need to be indoors
 - A production station can be picked up into the inventory again
@@ -56,3 +56,4 @@ This table is content, to be moved to content data.
 | **Stonework Station** | Stonework |
 | **Blacksmith Station** | Blacksmithing |
 | **Cooking Station** | Cooking |
+| **Alchemy Table** | Alchemy |

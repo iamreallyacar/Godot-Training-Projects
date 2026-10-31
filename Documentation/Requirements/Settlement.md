@@ -69,6 +69,7 @@
 - Settlements track max Population
 - Population counts objects with the Resident tag
 - Livestock do not count towards Population
+- NPC factions do not attack player settlements
 
 # Building
 
@@ -169,6 +170,16 @@
 - The chest below is content, to be moved to content data:
 	- A chest has 100 slots
 	- A chest is 10 slots wide and 10 slots tall
+
+# Shipping
+
+- Shipping is a tag that requires the Inventory tag; a shipping chest is an object with the Shipping tag
+- The Shipping tag has a filter that works like the Storage filter
+- Every day at 06:00, every shipping chest sells all the objects in it and empties
+- If time skips past 06:00 (for example by sleeping), the sale happens when it skips past, once per day
+- The Moni from a sale is split among all online player characters
+- How the Moni is split when it does not divide evenly is not defined yet
+- What price each object sells for is not defined yet
 
 # NPC Classes
 

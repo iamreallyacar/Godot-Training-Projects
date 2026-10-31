@@ -29,6 +29,7 @@
 - A melee weapon reaches only adjacent tiles
 - Ranged weapons use no ammunition
 - Wielding style is decided by the types and number of weapons wielded (see [[Requirements/Combat#Wielding Style]])
+- Equipment gives no values beyond a weapon's dice and the Protection and Dodge of armor and shields; there are no affixes and no durability
 
 ## Armor
 

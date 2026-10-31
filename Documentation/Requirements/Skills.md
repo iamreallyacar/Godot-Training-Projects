@@ -41,6 +41,7 @@
 - Wielding style skills are Two Handed, Dual Wield, Shield, Barehanded and Ranged
 - A wielding style skill is trained alongside the weapon skill
 - Wielding style is decided in [[Requirements/Combat#Wielding Style]]
+- Weapon skills do not unlock abilities
 - Armor skills are Heavy Armor and Light Armor
 
 ## Combat Skill Exp
@@ -82,7 +83,7 @@
 | **Crafting** | Production | DEX | Dismantle; craft at a Crafting Station; complete crafting queue item | Hammer to dismantle (see [[Requirements/Settlement]]); Crafting Station |
 | **Stonework** | Production | DEX | Craft at a Stonework Station; complete stonework queue item | Stonework Station |
 | **Blacksmithing** | Production | PER | Craft at a Blacksmith Station; complete smithing queue item | Blacksmith Station |
-| **Alchemy** | Production | LER | (not defined yet) | (not defined yet) |
+| **Alchemy** | Production | LER | Craft at an Alchemy Table; complete alchemy queue item | Alchemy Table |
 | **Cooking** | Production | LER | Prepare meal or food item | Cooking Station |
 | **Fishing** | Production | WIL | (not defined yet) | (not defined yet) |
 | **Lactation** | Livestock | END | Producing milk | Livestock status |

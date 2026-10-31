@@ -10,6 +10,8 @@
 
 - An object that comes back after defeat keeps its inventory and equipment: player characters, objects with a companion status and objects with the Respawns tag
 - Every other object is gone for good after defeat (such as ordinary enemies, named monsters, boss monsters, random NPCs and crates); it disappears and drops its inventory and equipment on its tile
+- Monsters have loot tables; which items a loot table holds is content
+- How a loot table is rolled is not defined yet
 
 ## Player Death
 

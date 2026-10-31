@@ -1,6 +1,12 @@
 # General
 
 - Player-facing text is English only; there are no translation keys
+- No accessibility options (such as colorblind modes or text scaling) are planned
+
+# Dialogue Window
+
+- Talking to an NPC opens a window listing all its dialogue options (for example Store or Humiliation Treatment)
+- There are no branching dialogue trees and no speech bubbles
 
 # Title Screen
 
