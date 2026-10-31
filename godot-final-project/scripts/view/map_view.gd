@@ -22,6 +22,7 @@ func show_client(new_client: GameClient) -> void:
 	client = new_client
 	client.map_received.connect(_on_map_received)
 	client.object_moved.connect(_on_object_moved)
+	client.object_removed.connect(_on_object_removed)
 
 
 # Moves the camera and redraws when a new map arrives
@@ -39,9 +40,14 @@ func _on_object_moved(_id: int) -> void:
 	queue_redraw()
 
 
+# Redraws when an object leaves the map
+func _on_object_removed(_id: int) -> void:
+	queue_redraw()
+
+
 # Keeps the camera on this client's player
 func _follow_player() -> void:
-	camera.position = _tile_center(client.player_tile())
+	camera.position = tile_center(client.player_tile())
 	camera.reset_smoothing()
 
 
@@ -59,8 +65,23 @@ func tile_texture(tile: Vector2i) -> Texture2D:
 	return SCATTER_TILE if hash(tile) % SCATTER_SPACING == 0 else GRASS_TILE
 
 
+# Returns the tile under the cursor
+func hovered_tile() -> Vector2i:
+	return _tile_at(get_global_mouse_position())
+
+
+# Returns the tile under a pixel of the screen, as a mouse event reports it
+func tile_on_screen(pixel: Vector2) -> Vector2i:
+	return _tile_at(get_canvas_transform().affine_inverse() * pixel)
+
+
+# Returns the tile under a pixel of the map
+func _tile_at(pixel: Vector2) -> Vector2i:
+	return Vector2i((pixel / TILE_SIZE).floor())
+
+
 # Returns the pixel at the middle of a tile
-func _tile_center(tile: Vector2i) -> Vector2:
+func tile_center(tile: Vector2i) -> Vector2:
 	return Vector2(tile * TILE_SIZE) + Vector2(TILE_SIZE, TILE_SIZE) / 2.0
 
 
@@ -79,4 +100,4 @@ func _draw() -> void:
 		var path: String = entry["sprite"]
 		var texture: Texture2D = sprite_texture(path)
 		var tile: Vector2i = entry["tile"]
-		draw_texture(texture, _tile_center(tile) - texture.get_size() / 2.0)
+		draw_texture(texture, tile_center(tile) - texture.get_size() / 2.0)

@@ -6,6 +6,7 @@
 - Karma is a property of the Character tag (see [[Requirements/Affinity and Karma#Karma]])
 - Each character has exactly one species tag (see [[Requirements/Species]])
 - Each character has exactly one class tag (see [[Requirements/Class]])
+- [Provisional] Characters have no class tag until classes exist
 - Each character has a name
 - Each character has a tool belt; it is used only while the character is controlled by a player (see [[Requirements/Inventory#Tool Belt]])
 - Monsters are characters

@@ -1,0 +1,68 @@
+{
+	"tags": [
+		{
+			"name": "Human",
+			"description": "A human.",
+			"requires": ["Character"],
+			"exclusive_group": "species",
+			"lifetime": "permanent",
+			"added_again": "nothing",
+			"works_in": ["everywhere"],
+			"properties": {
+				"name": "Human",
+				"sprite": "res://assets/characters/character_test_placeholder.png",
+				"max_hp_flat": 10,
+				"attr.STR": 7,
+				"attr.END": 8,
+				"attr.DEX": 8,
+				"attr.PER": 8,
+				"attr.LER": 12,
+				"attr.WIL": 7,
+				"attr.CHA": 0,
+				"attr.MAG": 0,
+				"attr.LUK": 0,
+				"attr.SPD": 100
+			},
+			"reacts_to": []
+		},
+		{
+			"name": "Slime",
+			"description": "A placeholder enemy that stands still.",
+			"requires": ["Character"],
+			"exclusive_group": "species",
+			"lifetime": "permanent",
+			"added_again": "nothing",
+			"works_in": ["everywhere"],
+			"properties": {
+				"name": "Slime",
+				"sprite": "res://assets/resources/resource_rock_placeholder.png",
+				"max_hp_flat": 0,
+				"attr.STR": 2,
+				"attr.END": 1,
+				"attr.DEX": 3,
+				"attr.PER": 6,
+				"attr.LER": 1,
+				"attr.WIL": 2,
+				"attr.CHA": 0,
+				"attr.MAG": 0,
+				"attr.LUK": 0,
+				"attr.SPD": 100
+			},
+			"reacts_to": []
+		}
+	],
+	"objects": {
+		"player_character": {
+			"tags": [
+				{"tag": "Human", "properties": {}, "values": {}},
+				{"tag": "Actor", "properties": {}, "values": {"group": "Player 1"}}
+			]
+		},
+		"slime": {
+			"tags": [
+				{"tag": "Slime", "properties": {}, "values": {}},
+				{"tag": "Actor", "properties": {}, "values": {"group": "Default Hostile"}}
+			]
+		}
+	}
+}

@@ -16,6 +16,7 @@
 
 - Each group of stats belongs to a tag: Health (HP), Spirit (SP), Stamina, Hunger, Sleep, Attributes, Skills, Progression and Cultivation
 - The Attributes tag holds every attribute's level, exp and Potential
+- [Provisional] A level is calculated: the starting levels and flat bonuses tags give, plus the levels gained or lost in play, which are all the Attributes tag stores for it
 - The Skills tag holds every skill's level, exp and Potential
 - The Progression tag holds the character level, character exp and trait points
 - The Cultivation tag holds the cultivation tier and cultivation exp

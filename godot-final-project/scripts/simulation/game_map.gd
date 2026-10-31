@@ -25,7 +25,29 @@ func place(object: GameObject, tile: Vector2i) -> void:
 	object.id = _next_id
 	_next_id += 1
 	object.tile = tile
+	object.location = _generated_location(object)
 	objects.append(object)
+
+
+# Takes an object off this map; its id is never given out again
+func remove(object: GameObject) -> void:
+	assert(objects.has(object), "Object %d is not on this map" % object.id)
+	objects.erase(object)
+	object.location = Location.Kind.UNPLACED
+
+
+# Returns the objects on a tile
+func objects_at(tile: Vector2i) -> Array[GameObject]:
+	var here: Array[GameObject] = []
+	for object: GameObject in objects:
+		if object.tile == tile:
+			here.append(object)
+	return here
+
+
+# Returns how a generated object is on its tile; Placeable and Item come before fixed once they exist
+func _generated_location(object: GameObject) -> Location.Kind:
+	return Location.Kind.STANDING if object.has_tag(CharacterTag.NAME) else Location.Kind.FIXED
 
 
 # Returns what clients are told about this map

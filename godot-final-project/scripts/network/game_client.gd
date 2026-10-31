@@ -4,6 +4,8 @@ extends RefCounted
 
 signal map_received
 signal object_moved(id: int)
+signal object_attacked(target_id: int, hit: bool, damage: int)
+signal object_removed(id: int)
 signal action_sent(action: Dictionary)
 
 var map_size: int = 0
@@ -44,6 +46,16 @@ func receive_result(result: Dictionary) -> void:
 		"moved":
 			_entry(id)["tile"] = result["tile"]
 			object_moved.emit(id)
+		"attacked":
+			var target_id: int = result["target"]
+			var hit: bool = result["hit"]
+			var damage: int = result["damage"]
+			object_attacked.emit(target_id, hit, damage)
+		"hp_changed":
+			_entry(id)["hp"] = result["hp"]
+		"removed":
+			objects.erase(_entry(id))
+			object_removed.emit(id)
 		"ready":
 			if id == player_id:
 				player_ready = true
@@ -53,8 +65,22 @@ func receive_result(result: Dictionary) -> void:
 
 # Returns the tile this player's character is on
 func player_tile() -> Vector2i:
-	var tile: Vector2i = _entry(player_id)["tile"]
+	return tile_of(player_id)
+
+
+# Returns the tile an object is on
+func tile_of(id: int) -> Vector2i:
+	var tile: Vector2i = _entry(id)["tile"]
 	return tile
+
+
+# Returns what this client knows about the object in focus on a tile, or nothing for an empty tile.
+# The player's own character is never in focus (see Requirements/Controls.md, Focus)
+func object_at(tile: Vector2i) -> Dictionary:
+	for entry: Dictionary in objects:
+		if entry["tile"] == tile and entry["id"] != player_id:
+			return entry
+	return {}
 
 
 # Returns what this client knows about an object

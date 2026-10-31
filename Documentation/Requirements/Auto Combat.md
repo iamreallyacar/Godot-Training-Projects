@@ -16,6 +16,8 @@ Relations (Enemy, Neutral, Friendly) are in [[Requirements/Teams]].
 - Left-clicking an Enemy out of range for the character's attack preference walks towards it and does not attack
 - Left-clicking a tile further away walks to that tile
 - Walking this way does not chase an Enemy that moves
+- [Provisional] Until attack preferences exist, an attack reaches the 8 tiles around the attacker
+- [Provisional] Each attack shows above its target for 0.8 seconds: its damage, 0 included, or "miss"
 - Every object with the Health tag that is not an Enemy offers Attack in its middle-click menu, including objects with no group (such as a training dummy or a crate)
 
 ## Auto Combat Preferences

@@ -78,8 +78,7 @@ func _act_player(player: GameObject, results: Array[Dictionary]) -> void:
 # Adds one turn to an object's Next Turn; SPD is read here, so a change applies from the next action
 func _add_turn(object: GameObject) -> void:
 	var actor: ActorTag = object.tag(ActorTag.NAME)
-	var attributes: AttributesTag = object.tag(AttributesTag.NAME)
-	actor.next_turn += TURN_LENGTH_TICKS_AT_ONE_SPD / attributes.spd
+	actor.next_turn += TURN_LENGTH_TICKS_AT_ONE_SPD / Stats.attribute(object, AttributesTag.SPD)
 
 
 # Returns whether any player needs time
@@ -94,8 +93,7 @@ func _time_moves() -> bool:
 func _ticks_per_second() -> float:
 	var total_spd: int = 0
 	for player: GameObject in _world.players():
-		var attributes: AttributesTag = player.tag(AttributesTag.NAME)
-		total_spd += attributes.spd
+		total_spd += Stats.attribute(player, AttributesTag.SPD)
 	var mean_spd: float = float(total_spd) / _world.players().size()
 	return TICK_RATE_AT_ONE_SPD / mean_spd
 
@@ -138,7 +136,7 @@ func _tell_ready(paying: Array[GameObject], results: Array[Dictionary]) -> void:
 func _actors() -> Array[GameObject]:
 	var actors: Array[GameObject] = []
 	for object: GameObject in _world.map.objects:
-		if object.has_tag(ActorTag.NAME):
+		if object.works(ActorTag.NAME):
 			actors.append(object)
 	return actors
 

@@ -17,7 +17,7 @@ var _turns: TurnCycle
 
 # Starts every test on a fresh world
 func before_test() -> void:
-	_world = GameWorld.new()
+	_world = NewGame.start()
 	_turns = TurnCycle.new(_world)
 
 
@@ -36,14 +36,15 @@ func _set_next_turn(object: GameObject, ticks: float) -> void:
 # Sets the SPD of an object
 func _set_spd(object: GameObject, spd: int) -> void:
 	var attributes: AttributesTag = object.tag(AttributesTag.NAME)
-	attributes.spd = spd
+	var from_tags: int = Stats.attribute(object, AttributesTag.SPD) - attributes.change(AttributesTag.SPD)
+	attributes.changes[AttributesTag.SPD] = spd - from_tags
 
 
 # Puts a computer-controlled Actor on the map
 func _place_npc(spd: int) -> GameObject:
-	var npc: GameObject = GameObject.new("x")
-	npc.add_tag(AttributesTag.new(spd))
-	npc.add_tag(ActorTag.new())
+	var npc: GameObject = GameObject.new()
+	npc.add_tag(AttributesTag.new({AttributesTag.SPD: spd}))
+	npc.add_tag(ActorTag.new(Relations.DEFAULT_HOSTILE))
 	_world.map.place(npc, Vector2i(1, 1))
 	return npc
 

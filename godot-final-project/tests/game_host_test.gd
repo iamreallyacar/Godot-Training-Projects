@@ -21,7 +21,7 @@ func test_client_receives_the_map_when_it_joins() -> void:
 	host.join(client)
 	assert_bool(client.has_map()).is_true()
 	assert_int(client.map_size).is_equal(50)
-	assert_int(client.objects.size()).is_equal(1)
+	assert_int(client.objects.size()).is_equal(2)
 
 
 func test_client_holds_a_copy_not_the_hosts_state() -> void:

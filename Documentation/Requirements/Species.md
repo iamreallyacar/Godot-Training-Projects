@@ -35,6 +35,8 @@ This table is being filled in. It is content, to be moved to content data.
 - The STR, END, DEX, PER, LER, WIL, CHA, MAG, SPD and LUK values are the species' starting attribute levels
 - There is no default starting attribute level; every species states its own
 - Each species gives the flat values of the derived maxima (Max HP, Max Stamina, Max Carry Weight); the table has no columns for them yet (see [[Requirements/Stats#Attributes]])
+- [Provisional] Human has a Max HP flat value of 10, CHA 0 and MAG 0
+- [Provisional] Slime is the placeholder enemy: Max HP flat value 0, STR 2, END 1, DEX 3, PER 6, LER 1, WIL 2, CHA 0, MAG 0, LUK 0, SPD 100
 
 | Species | MAX SP | MAX HGR | MAX SLP | STR | END | DEX | PER | LER | WIL | CHA | MAG | LUK | SPD |
 | --------- | ------ | ------- | ------- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |

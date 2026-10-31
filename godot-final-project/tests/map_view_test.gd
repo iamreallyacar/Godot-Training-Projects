@@ -2,11 +2,13 @@ extends GdUnitTestSuite
 # Checks that the view keeps what it draws alive and that the ground shows walking
 # Covers: Requirements/World#Wild Map Generation
 
+const SPRITE: String = "res://assets/characters/character_test_placeholder.png"
+
 
 func test_sprite_stays_loaded_after_first_use() -> void:
 	var view: MapView = auto_free(MapView.new())
-	var first: Texture2D = view.sprite_texture(GameWorld.PLAYER_SPRITE)
-	var second: Texture2D = view.sprite_texture(GameWorld.PLAYER_SPRITE)
+	var first: Texture2D = view.sprite_texture(SPRITE)
+	var second: Texture2D = view.sprite_texture(SPRITE)
 	assert_object(first).is_not_null()
 	assert_object(second).is_same(first)
 

@@ -2,7 +2,7 @@ class_name GameHost
 extends RefCounted
 # Owns the simulation and tells clients what happens (see Documentation/Architecture.md)
 
-var world: GameWorld = GameWorld.new()
+var world: GameWorld = NewGame.start()
 
 var _turns: TurnCycle = TurnCycle.new(world)
 var _clients: Array[GameClient] = []

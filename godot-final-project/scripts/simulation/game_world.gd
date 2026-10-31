@@ -1,24 +1,15 @@
 class_name GameWorld
 extends RefCounted
-# The game's state and the rules that change it (see Documentation/Architecture.md)
+# The game's state and the rules that change it (see Documentation/Architecture.md). NewGame fills it
 
 const WILD_MAP_SIZE: int = 50
-const PLAYER_SPRITE: String = "res://assets/characters/character_test_placeholder.png"
 
-# The Human value in Requirements/Species.md, until species are content data
-const PLAYER_SPD: int = 100
-
-var map: GameMap
+var map: GameMap = GameMap.new(WILD_MAP_SIZE)
+var catalog: TagCatalog = TagCatalog.new()
 var player: GameObject
 
-
-# Starts a new game
-func _init() -> void:
-	map = GameMap.new(WILD_MAP_SIZE)
-	player = GameObject.new(PLAYER_SPRITE)
-	player.add_tag(AttributesTag.new(PLAYER_SPD))
-	player.add_tag(ActorTag.new())
-	map.place(player, Vector2i(WILD_MAP_SIZE / 2, WILD_MAP_SIZE / 2))
+# The world's one source of random numbers; rules are handed it (see Documentation/Architecture.md)
+var rng: RandomNumberGenerator = RandomNumberGenerator.new()
 
 
 # Returns the player-controlled characters
@@ -28,7 +19,14 @@ func players() -> Array[GameObject]:
 
 # Returns whether an action would do anything
 func can_apply(actor: GameObject, action: Dictionary) -> bool:
-	return map.is_inside(actor.tile + _move_direction(action))
+	var action_type: String = action["type"]
+	match action_type:
+		"move":
+			return MoveAction.can_apply(self, actor, action)
+		"click":
+			return ClickAction.can_apply(self, actor, action)
+	assert(false, "Unknown action type %s" % action_type)
+	return false
 
 
 # Carries out an action and returns what clients are told about it
@@ -36,16 +34,20 @@ func apply_action(actor: GameObject, action: Dictionary) -> Array[Dictionary]:
 	if not can_apply(actor, action):
 		return []
 
-	# The step happened, so clients need to hear about it
-	actor.tile += _move_direction(action)
-	return [{"type": "moved", "id": actor.id, "tile": actor.tile}]
-
-
-# Returns the direction of a move action
-func _move_direction(action: Dictionary) -> Vector2i:
+	# The action does something, so clients need to hear about it and about all it sets off
+	var context: ActionContext = ActionContext.new(self)
 	var action_type: String = action["type"]
-	assert(action_type == "move", "Unknown action type %s" % action_type)
-	var direction: Vector2i = action["direction"]
-	var is_one_step: bool = direction != Vector2i.ZERO and absi(direction.x) <= 1 and absi(direction.y) <= 1
-	assert(is_one_step, "A move is one tile in one of 8 directions, got %s" % direction)
-	return direction
+	match action_type:
+		"move":
+			MoveAction.apply(context, actor, action)
+		"click":
+			ClickAction.apply(context, actor, action)
+		_:
+			assert(false, "Unknown action type %s" % action_type)
+	context.run()
+	return context.results
+
+
+# Takes an object out of the world
+func remove(object: GameObject) -> void:
+	map.remove(object)

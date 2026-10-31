@@ -98,6 +98,12 @@ Equations an agent constructed so the first version can be built. Each is marked
 
 ## Objects
 
+63. Attribute levels: the Attributes tag stores only levels gained or lost in play; a level is what tags give plus that (Stats.md, Stat Tags).
+64. Placeholder numbers: Human Max HP flat value 10, CHA 0 and MAG 0; the Slime's whole entry, which gives 6 HP and about 11 Barehanded attacks to defeat (Species.md, Base Stats).
+65. No class yet: characters have no class tag until classes exist (Characters.md).
+66. Slime's group and place: it starts in Default Hostile, 3 tiles right and 2 up from the player (Teams.md, Groups; `NewGame.ENEMY_OFFSET`).
+67. Attack reach: an attack reaches the 8 tiles around the attacker until attack preferences exist (Auto Combat.md, Single Attacks).
+68. Combat text: each attack shows its damage, 0 included, or "miss" above the target for 0.8 seconds (Auto Combat.md, Single Attacks).
 57. Unbuilt tags: the Character tag leaves out the tags of systems not built yet, and they are added when those systems are built (Characters.md).
 58. Unplanned tag combinations: any combination is possible, and one that reaches behaviour no requirement plans fails with an error until a rule is added (Game Design.md, Everything Is an Object with Tags).
 

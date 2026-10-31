@@ -16,7 +16,7 @@
 | AST-3 | res://assets/items/item_pickaxe_placeholder.png | Pickaxe tool icon (32x32) | Implemented |
 | AST-4 | res://assets/items/item_stone_placeholder.png | Stone material icon (32x32) | Implemented |
 | AST-5 | res://assets/items/item_sword_placeholder.png | Sword weapon icon (32x32) | Implemented |
-| AST-6 | res://assets/resources/resource_rock_placeholder.png | Harvestable rock natural resource sprite (48x48) | Implemented |
+| AST-6 | res://assets/resources/resource_rock_placeholder.png | Harvestable rock natural resource sprite (48x48); also stands in for the Slime enemy until it has its own sprite | Implemented |
 | AST-7 | res://assets/resources/resource_tree_placeholder.png | Harvestable tree natural resource sprite (48x48) | Implemented |
 | AST-8 | res://assets/structures/structure_door_front_closed_placeholder.png | Front-facing closed door boundary structure sprite (48x54) | Implemented |
 | AST-9 | res://assets/structures/structure_door_front_open_placeholder.png | Front-facing open door boundary structure sprite (48x54) | Implemented |

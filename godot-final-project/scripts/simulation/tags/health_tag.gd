@@ -1,0 +1,75 @@
+class_name HealthTag
+extends ObjectTag
+# Gives an object HP; only objects with this tag can be attacked (see Requirements/Stats.md)
+
+const NAME: StringName = &"Health"
+
+# Raised with an "amount" of damage above 0
+const DAMAGED: StringName = &"damaged"
+const DEFEATED: StringName = &"defeated"
+
+static var DEFINITION: TagDefinition = TagDefinition.from_data({
+	"name": NAME,
+	"description": "Has HP and can be attacked.",
+	"requires": [AttributesTag.NAME],
+	"exclusive_group": "",
+	"lifetime": "permanent",
+	"added_again": "nothing",
+	"works_in": [Location.EVERYWHERE],
+	"properties": {PropertyCatalog.INTERACTIONS: [AttackInteraction.NAME]},
+	"reacts_to": [DAMAGED, DEFEATED],
+})
+
+# Only the current value is stored; Max HP is calculated (see Stats.max_hp)
+var hp: int = 0
+
+
+# Makes the tag; ObjectBuilder fills the HP once the object has all its tags
+func _init() -> void:
+	super(DEFINITION)
+
+
+# Makes the tag from plain data; a new object has no HP to read until it is created
+static func from_values(values: Dictionary) -> ObjectTag:
+	var tag: HealthTag = HealthTag.new()
+	if values.has("hp"):
+		var read_hp: float = values["hp"]
+		tag.hp = int(read_hp)
+	return tag
+
+
+# Starts a new object at full HP
+func on_created(object: GameObject) -> void:
+	hp = Stats.max_hp(object)
+
+
+# Takes damage, or leaves the game when defeated
+func react(event_name: StringName, object: GameObject, data: Dictionary, context: ActionContext) -> void:
+	match event_name:
+		DAMAGED:
+			var amount: int = data["amount"]
+			_take_damage(object, amount, context)
+		DEFEATED:
+			DefeatRules.defeat(object, context)
+		_:
+			super(event_name, object, data, context)
+
+
+# Lowers HP; only reaching 0 defeats, so a second blow in the same action cannot defeat twice
+func _take_damage(object: GameObject, amount: int, context: ActionContext) -> void:
+	if hp == 0:
+		return
+	hp = maxi(hp - amount, 0)
+	context.tell({"type": "hp_changed", "id": object.id, "hp": hp})
+	if hp == 0:
+		context.raise(object, DEFEATED, {})
+
+
+# Returns this tag's own state as plain data
+func to_values() -> Dictionary:
+	return {"hp": hp}
+
+
+# Returns what clients are told about this tag
+func told_to_clients(object: GameObject) -> Dictionary:
+	return {"hp": hp, "max_hp": Stats.max_hp(object)}
