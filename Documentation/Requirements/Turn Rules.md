@@ -28,6 +28,7 @@ These rules describe how the turn system works. They were agreed with the user o
 
 - A player needs time while they have an action
 - A player also needs time while still paying off a multi-turn action, such as harvesting
+- [Provisional] A player also needs time while paying off a one-turn action, so time moves until their Next Turn reaches 0 and NPCs answer every step
 - Time moves on a map while a player on that map needs time and no player on that map is holding
 - Time does not move on any other map
 - A player's actions never move time on a map they are not on

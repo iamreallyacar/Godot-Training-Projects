@@ -102,8 +102,9 @@ Equations an agent constructed so the first version can be built. Each is marked
 
 ## Controls
 
-59. Held movement keys: the step repeats every 0.2 seconds (Controls.md, Controls).
+59. Held movement keys: the step repeats each time the player's turn comes; a press before then queues the step, and a release never does (Controls.md, Controls).
 60. Diagonal into a map edge: the step is blocked and does not slide along the edge (Controls.md, Controls).
+61. Paying off a one-turn action: time moves until the player's Next Turn reaches 0, as for a multi-turn action (Turn Rules.md, When Time Moves).
 
 # Deferred Questions
 

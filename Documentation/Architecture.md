@@ -22,10 +22,22 @@ Every feature follows these rules, including in single-player, which is a host w
 - A client sends actions to the host and never changes state itself
 - Actions and results are plain Dictionaries with a `type`, so they can go over a real connection later; `GameWorld.apply_action` takes an action and returns its results, and an action that does nothing returns none
 - `view/player_input.gd` turns held keys into actions; the client's `action_sent` signal carries them, so the client holds no reference to the host
+- The host gives an action to `TurnCycle`, which runs it when the player's turn comes; a `ready` result tells a client its player can act again
 - `GameClient` holds only what it was told; the view draws from that
 - The host's own player is an ordinary client of its own host
 
 The two are connected directly for now. A real network connection replaces that link, not the host or the client.
+
+## Turn Cycle
+
+`simulation/turn_cycle.gd` owns the rules in `Requirements/Turn Rules.md`, and only it adds to Next Turn.
+
+- `scripts/main.gd` calls `GameHost.advance` every frame with the real time that passed
+- `GameWorld.can_apply` says whether an action would do anything; the cycle cancels one that would not, then pays the cost before `GameWorld.apply_action` runs
+- Next Turn is a float, because `10,000 / SPD` is not always a whole number; a value under `READY_SNAP_TICKS` counts as 0, so rounding errors cannot split Actors ready on the same tick
+- A cancelled action leaves a ready player ready, and they are told, so a key held against the map edge resends its step every frame; a real connection will want that limited
+- An NPC's turn is a wait until NPC behaviour exists
+- The cycle assumes one map; several active maps come with the Framework Slice
 
 ## Where Things Go
 

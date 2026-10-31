@@ -4,7 +4,8 @@
 - WASD moves the character
 - The character can move diagonally
 - Holding two adjacent direction keys moves diagonally (for example W and D moves up-right)
-- [Provisional] Keeping direction keys pressed repeats the step every 0.2 seconds, the length of a turn at normal pace (see [[Requirements/Turn Rules#Pacing]])
+- [Provisional] Keeping direction keys pressed repeats the step each time the player's turn comes (see [[Requirements/Turn Rules#Pacing]])
+- [Provisional] Pressing a direction key before the player's turn comes queues the step; releasing a key never queues one
 - [Provisional] A diagonal step into the map edge is blocked; it does not slide along the edge
 - Keeping H pressed holds time (see [[Requirements/Turn Rules#Hold]])
 
