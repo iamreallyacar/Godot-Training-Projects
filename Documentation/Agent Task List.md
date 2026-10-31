@@ -35,9 +35,8 @@ These do not block closing the phase, but must be done before gameplay code: rew
 	- Still open (proposals are not decisions until the user accepts them):
 		- Materials and qualities, details (the user decides these later): whether spawned loot and other uncrafted items have a material and a quality; which materials and quality tiers exist and their numbers (proposal: Poor, Normal, Good, Excellent, Masterwork). The user's intention: a steel sword does a little more than a wooden sword.
 		- Personal crafting at a production station: how many turns it takes, and how much skill exp it gives (formula not written yet).
-		- Trading, details: its skill category and Needs column in the Skill Catalog, whether selling also gives exp, and the formula for how much exp a purchase gives. Which foods train CHA is content, not now.
+		- Trading, details: its skill category and Needs column in the Skill Catalog, and the formula for how much exp a purchase gives. Which foods train CHA is content, not now.
 		- Materials and qualities: the user would like spawned loot to have them too (intention, not yet a decision).
-		- Settlement Management Board tabs (very low priority): the board has several tabs for different functions; one tab is the production queue that assigns crafting jobs to residents. The other tabs are not listed yet.
 		- Formulas the user is still researching: item value (base value modified by material and quality) and the barehanded base roll (Max SP and Max Carry Weight are decided).
 		- Enemy groupings: the user will rethink them, including the Wanders and starting group cells of the NPC presets in `NPC AI.md`.
 		- Every missing formula or rule is marked "not defined yet" in the requirement files; search for that phrase to list them.
@@ -55,9 +54,6 @@ These do not block closing the phase, but must be done before gameplay code: rew
 		- Right-click actions are not paired with left-click ones: right click depends on the player's state (holding a tool, grabbing) and on how the object is on its tile, so pairs would need exceptions.
 		- The click rankings in `Objects.md` replace the old three click layers and the per-entry primary and secondary interaction. Interactions are added rarely, so the lists should stay manageable; watch for problems with this early. The user based the order on Elin.
 		- The weapon type tags were made category tags because the user expects them to help later when deciding which weapon categories fit which slots.
-	- Ideas raised, not decided:
-		- Dropping Quality later and letting the production skill add its bonus directly (materials and qualities option c).
-		- Placed objects could contribute to their map's properties (for example a spirit stone raising map max SP). This could become the base for feng shui, which `Game Design.md` says affects more than cultivation.
 	- Input for the new `Documentation/Architecture.md` (now empty, to be written from scratch once the tag model is decided; proposals from the legacy cleanup, not decisions):
 		- Folder layout, and where each kind of code goes
 		- Host and client rules every feature follows
