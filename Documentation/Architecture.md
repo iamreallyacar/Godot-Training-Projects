@@ -18,7 +18,7 @@ Three layers, in `godot-final-project/scripts/`. Each only talks to the one next
 
 Every feature follows these rules, including in single-player, which is a host with no remote clients.
 
-- Only `GameHost` owns the simulation; only the host decides what happens
+- Only `GameHost` owns the simulation; it passes actions in and sends results out, and the rules in `simulation/` decide what happens
 - A client sends actions to the host and never changes state itself
 - The host sends results to clients as plain Dictionaries, so they can go over a real connection later
 - `GameClient` holds only what it was told; the view draws from that
@@ -37,6 +37,10 @@ The two are connected directly for now. A real network connection replaces that 
 | A named thing such as a species or item | `godot-final-project/data/content/`, once content data exists |
 | A test | `tests/`, as `<name>_test.gd`, mirroring the script's name |
 
+## State
+
+Store each source value and calculate totals when they are needed. A total built from several tags, such as species plus class values or stat bonuses, is never stored, so adding or removing a tag cannot leave it out of date.
+
 ## Failures
 
 There are no fallbacks. A missing value, an impossible state or a bad argument stops with `assert` and a message that names the problem. Code never substitutes a default to keep going.
@@ -54,7 +58,21 @@ Rules take a `RandomNumberGenerator` as an argument and never use the global ran
 
 ## Tests
 
-- Tests use gdUnit4; run them with `godot-final-project/run_tests.sh`
+- Tests use gdUnit4; run them with `godot-final-project/run_tests.sh`, which also runs the requirement audit
 - Every task runs all tests
 - Check the test count in the summary: a script that fails to compile gives "no test cases" with exit code 0, not a failure
 - A test for a requirement changes only when that requirement changes
+
+## Tracking
+
+Implementation is tracked by requirement heading, not by line, so requirements need no IDs.
+
+- A test file cites each heading it checks, under its top comment: `# Covers: Requirements/Arithmetic#curve`
+- A test file that checks no requirement has no citation
+- Slice Status in `Documentation/Agent Task List.md` gives each heading the current slice needs a status and says what is missing
+- Status is Done, Partial or Not started
+- Done means the whole heading can be played in the real game, not only that a test passes
+- Code that passes its tests but is not used in play yet is Partial
+- Renaming a requirement heading means updating its citations and status row
+- `tools/audit_requirements.py` fails on a citation or status row that names a missing heading, a Done without a test, a Partial that does not say what is missing, and a Not started that a test cites; `--headings` lists every heading and its tests
+- The audit cannot see whether something is playable or whether a test checks every rule under a heading; the Missing column records that

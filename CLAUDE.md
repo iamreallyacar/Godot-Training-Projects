@@ -1,6 +1,6 @@
 # CLAUDE
 
-IMPORTANT: CLAUDE.MD IS BEING REWRITTEN, TAKE THE INSTRUCTIONS HERE LIGHTLY
+IMPORTANT: CLAUDE.MD IS BEING REWRITTEN. EVERY RULE HERE APPLIES IN FULL UNTIL IT IS CHANGED
 
 ## Methodology
 
@@ -10,13 +10,12 @@ IMPORTANT: CLAUDE.MD IS BEING REWRITTEN, TAKE THE INSTRUCTIONS HERE LIGHTLY
 
 ## Current Phase
 
-These rules apply in full, whatever the notice at the top of this file says.
-
 - The requirements phase is closed. The project is building the First Slice in `Documentation/Agent Task List.md`
 - Build only what the current slice needs
 - Requirements, open questions and `[Provisional]` items never block code
 - When something needed is missing, pick the simplest option that fits the requirements, write it into the requirements marked `[Provisional]`, list it under Provisional Equations in `Documentation/Questions.md`, and keep going
-- Stop and ask the user only when the work cannot continue without their answer
+- Build one visible step at a time, then stop so the user can look at it
+- Within a step, ask the user only when the work cannot continue without their answer
 - Never add anything silently: every invented rule, system or number is marked `[Provisional]`
 
 ## Design Philosophy
@@ -29,12 +28,8 @@ These rules apply in full, whatever the notice at the top of this file says.
 
 - Each file should be 300 lines at most
 - Each function should be 50 lines at most
-- Formulas should have easily adjustable constants injected into it for easy balancing
-
-## Questions Standards
-
-- Questions should only serve to resolve conflicts and fill information gap that blocks other requirements from working
-- Questions should never ask about future contents
+- Balance formulas use named constants that are easy to adjust; this never shapes or blocks a system's design (see Tunable Balance Formulas in `Documentation/Game Design.md`)
+- Fail loudly: a missing value, an impossible state or behaviour no requirement plans is an error, never a fallback or a default
 
 ## Communication
 
@@ -48,6 +43,7 @@ These rules apply in full, whatever the notice at the top of this file says.
 - Read relevant documents before responding to ensure that your response aligns with existing information
 - Questions for the user (`Documentation/Questions.md`) only point out contradictions or gaps: a missing formula, number, rule or decision that a planned requirement needs in order to function, or two documents that disagree. Never ask questions that explore possibilities of new content or features (for example "are there bosses?", "does Affinity decay?", "should species have special abilities?"). If a requirement works as written, there is no question to ask.
 - The same rule applies to the task list (`Documentation/Agent Task List.md`): tasks and their open items only cover gaps, contradictions and work the user asked for, never ideas that explore new content.
+- Track implementation against requirements by heading, as described under Tracking in `Documentation/Architecture.md`: tests cite the headings they check, and Slice Status in the task list is updated with every change.
 
 ## Key Instructions
 
@@ -75,8 +71,9 @@ These descriptions are pointers, not content. Open and read the relevant files; 
 - Documentation/Requirements/: requirement files
 - Documentation/Requirements/Turn Rules.md: the turn system's rules
 - Documentation/Requirements/Time.md: the world clock, calendar and weekly cycle
-- Documentation/Game Design.md: vision, pillars and design tests
+- Documentation/Game Design.md: design principles every new system must follow
 - Documentation/Agent Task List.md: current phase, next steps and backlog for agents
+- Documentation/User Task List.md: the user's own tasks
 - Documentation/Agent Notepad.md: notepad for agents to keep information that are important to bring to the next session but don't fit elsewhere
 - Documentation/Questions.md: open questions for the user
 - Documentation/Bug Tracker.md: track unresolved bugs
@@ -84,5 +81,5 @@ These descriptions are pointers, not content. Open and read the relevant files; 
 - Documentation/Asset List.md: used to track implementation of assets; tracks placeholder asset and whether it has been replaced with real assets
 - Documentation/Story/: game storyline; agents ignore
 - Documentation/Drafts/: user's brain dump and notes directory; agents ignore
-- godot-final-project/: the Godot project; the old code is gone, so there is no gameplay code yet
+- godot-final-project/: the Godot project; its structure is in `Documentation/Architecture.md`
 - godot-final-project/tools/: requirement audit, comment check and linter utilities

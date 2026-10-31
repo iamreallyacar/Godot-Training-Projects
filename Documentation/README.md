@@ -2,7 +2,7 @@
 
 ## Other Documents
 
-- [[Game Design]]: vision, pillars and design tests every feature should serve
+- [[Game Design]]: design principles every new system must follow, for agents and developers
 - [[Agent Task List]]: current phase, next steps and backlog
 - [[User Task List]]: the user's own tasks
 - [[Agent Notepad]]: notes agents keep between sessions
@@ -10,7 +10,7 @@
 - [[Architecture]]: where to add things, host and client, checks
 - [[Bug Tracker]]
 - [[Asset List]]: placeholder assets and whether they are replaced
-- [[IDEAS]]: ideas and undecided items, not requirements
+- [[IDEAS]]: the user's ideas and undecided items, not requirements; agents ignore it
 - `Story/`: the user's storyline writing
 
 # First-Version Scope
@@ -81,7 +81,7 @@ Deferred systems:
 
 ## Settlements
 
-- [[Requirements/Settlement]]: claiming, Home Settlement, building, storage, NPC roles
+- [[Requirements/Settlement]]: claiming, Home Settlement, building, storage, NPC classes
 - [[Requirements/Settlement Jobs]]: resident work, food, livestock
 - [[Requirements/Buildings]]: building parts and production stations
 
