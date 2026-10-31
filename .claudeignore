@@ -53,3 +53,8 @@ Thumbs.db
 
 # Version control
 .git/
+
+# Ignore Folder
+Notes/
+Art/
+

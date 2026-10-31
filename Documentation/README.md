@@ -10,7 +10,7 @@
 - [[Architecture]]: where to add things, host and client, checks
 - [[Bug Tracker]]
 - [[Asset List]]: placeholder assets and whether they are replaced
-- [[IDEAS]]: the user's ideas and undecided items, not requirements; agents ignore it
+- [[Ideas]]: the user's ideas and undecided items, not requirements; agents ignore it
 - `Story/`: the user's storyline writing
 
 # First-Version Scope

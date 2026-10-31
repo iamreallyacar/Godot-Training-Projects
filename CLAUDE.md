@@ -1,7 +1,5 @@
 # CLAUDE
 
-IMPORTANT: CLAUDE.MD IS BEING REWRITTEN. EVERY RULE HERE APPLIES IN FULL UNTIL IT IS CHANGED
-
 ## Methodology
 
 - Incremental Development
@@ -10,8 +8,8 @@ IMPORTANT: CLAUDE.MD IS BEING REWRITTEN. EVERY RULE HERE APPLIES IN FULL UNTIL I
 
 ## Current Phase
 
-- The requirements phase is closed. The project is building the First Slice in `Documentation/Agent Task List.md`, which is the framework every later feature builds on; the Second Slice follows it
-- Build only what the current slice needs. The First Slice is allowed to build a framework piece before any content needs it, but only a piece that meets its membership rule in the task list, and each with one minimal real user in the same slice
+- The requirements phase is closed. The project is building the First Slice in `Documentation/Agent Task List.md`, which is the framework every later feature builds on
+- Build what the current slice needs. The First Slice is allowed to build a framework piece before any content needs it, but only a piece that meets its membership rule in the task list, and each with one minimal real user in the same slice
 - Requirements, open questions and `[Provisional]` items never block code
 - When something needed is missing, pick the simplest option that fits the requirements, write it into the requirements marked `[Provisional]`, list it under Provisional Equations in `Documentation/Questions.md`, and keep going
 - Build one visible step at a time, then stop so the user can look at it
@@ -47,7 +45,7 @@ IMPORTANT: CLAUDE.MD IS BEING REWRITTEN. EVERY RULE HERE APPLIES IN FULL UNTIL I
 
 ## Key Instructions
 
-- Closing: if it's clear the user intends to close the session, ensure everything that needs to be remembered for the upcoming session is stashed away somewhere, the task list is updated, and everything is committed and pushed by the end of the session.
+- Closing: if it's clear the user intends to close the session, ensure that Agent Task List.md, Agent Notepad, and relevant Documentation are up to date. Irrelevant information should be cleaned up, and information relevant to future sessions should be stashed. Assume that the user will start a fresh session.
 
 ## Project Overview
 
@@ -66,20 +64,17 @@ Applied Insanity is a turn-based, sandbox, roguelike RPG with base building elem
 
 These descriptions are pointers, not content. Open and read the relevant files; never answer from these descriptions.
 
-- .claude/skills/: currently empty.
+- .claude/skills/: empty.
 - Documentation/README.md: table of contents for the requirement files
 - Documentation/Requirements/: requirement files
 - Documentation/Requirements/Turn Rules.md: the turn system's rules
 - Documentation/Requirements/Time.md: the world clock, calendar and weekly cycle
 - Documentation/Game Design.md: design principles every new system must follow
 - Documentation/Agent Task List.md: current phase, next steps and backlog for agents
-- Documentation/User Task List.md: the user's own tasks
 - Documentation/Agent Notepad.md: notepad for agents to keep information that are important to bring to the next session but don't fit elsewhere
 - Documentation/Questions.md: open questions for the user
 - Documentation/Bug Tracker.md: track unresolved bugs
 - Documentation/Architecture.md: structure of the code, where to add new code
 - Documentation/Asset List.md: used to track implementation of assets; tracks placeholder asset and whether it has been replaced with real assets
-- Documentation/Story/: game storyline; agents ignore
-- Documentation/Drafts/: user's brain dump and notes directory; agents ignore
 - godot-final-project/: the Godot project; its structure is in `Documentation/Architecture.md`
 - godot-final-project/tools/: requirement audit, comment check and linter utilities
