@@ -7,48 +7,36 @@ This directory contains standalone Python verification, code quality, and docume
 ## 1. Documentation & Requirements Tools
 
 ### `audit_requirements.py`
-Audits requirements documentation across `Documentation/Requirements/` and cross-references across `Documentation/` and `godot-final-project/`.
+Tracks implementation against requirements by heading, using the `# Covers:` citations in tests and Slice Status in `Documentation/Agent Task List.md`. The rules are under Tracking in `Documentation/Architecture.md`. `run_tests.sh` runs it after the tests.
 
 - **Checks performed**:
-  - Sequential contiguity ($1..N$) across all 75 requirement prefixes with zero gaps or duplicate IDs.
-  - Adherence to the **Dual Table Standard** (`| ID | Requirements | Priority |` with valid priority vocabulary).
-  - Preservation of immutable `Turn Rules.md` (`TR-` IDs).
-  - Validation of Entity Catalogs and matrix structures.
-  - Zero dangling citations in markdown documentation and GDScript source files.
+  - Requirement headings, citations and status rows all exist; finding none of them is a failure.
+  - Every citation and status row names a real heading, and no heading repeats within a file.
+  - A Done has a citing test and nothing missing, a Partial says what is missing, and a Not started has no citing test.
 - **Usage**:
   ```bash
-  python3 tools/audit_requirements.py
+  python3 tools/audit_requirements.py             # problems and overall numbers
+  python3 tools/audit_requirements.py --headings  # also every heading and its tests
+  python3 tools/audit_requirements_test.py        # the audit's own tests
   ```
-- **Exit code**: `0` on 100% pass, `1` if any errors detected.
+- **Exit code**: `0` when there are no problems, `1` otherwise.
 
 ### `attribute_usage.py`
 Lists every requirement line that mentions an attribute (STR, END, DEX, PER, LER, WIL, CHA, MAG), grouped by file, so all places and formulas using an attribute can be seen at a glance. Read-only; it keeps no copy of the facts.
 
 - **Usage**:
   ```bash
-  python3 tools/attribute_usage.py          # all six attributes
+  python3 tools/attribute_usage.py          # all eight attributes
   python3 tools/attribute_usage.py dex per  # only the named ones
   ```
 - **Exit code**: `0` on success, non-zero for an unknown attribute name.
-
-### `migrate_requirements.py`
-Performs atomic, single-pass regex replacement of requirement IDs across markdown documentation, GDScript code, and tests using an input JSON mapping file.
-
-- **Usage**:
-  ```bash
-  # Dry run (inspect proposed changes without writing)
-  python3 tools/migrate_requirements.py mapping.json
-
-  # Apply replacements across repository
-  python3 tools/migrate_requirements.py mapping.json --write
-  ```
 
 ---
 
 ## 2. Code Quality & Formatting Linters
 
 ### `check_comments.py`
-Ensures that all GDScript functions have a preceding docstring/comment explaining their purpose and are separated by two blank lines as required by project conventions in `CLAUDE.md`.
+Ensures that all GDScript functions have a preceding docstring/comment explaining their purpose and are separated by two blank lines as required by Code Style in `Documentation/Architecture.md`.
 
 - **Usage**:
   ```bash

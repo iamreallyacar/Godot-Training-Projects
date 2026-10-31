@@ -1,5 +1,8 @@
 extends GdUnitTestSuite
 # Checks map size, object placement and what a map tells clients
+# Covers: Requirements/World#Map Properties
+# Covers: Requirements/World#Map Sizes
+# Covers: Requirements/Objects#Location
 
 
 func test_wild_map_is_fifty_tiles_square() -> void:

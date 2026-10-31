@@ -1,5 +1,7 @@
 extends GdUnitTestSuite
 # Checks that a new game starts correctly and reaches a client only as results
+# Covers: Requirements/World#Map Sizes
+# Covers: Requirements/Turn Rules#Multiplayer and Defeat
 
 
 func test_new_game_is_one_wild_map() -> void:

@@ -1,5 +1,8 @@
 extends GdUnitTestSuite
 # Checks the shared functions in Requirements/Arithmetic.md
+# Covers: Requirements/Arithmetic#curve
+# Covers: Requirements/Arithmetic#rnd
+# Covers: Requirements/Arithmetic#roll
 
 
 # Makes a generator with a fixed seed so results repeat
