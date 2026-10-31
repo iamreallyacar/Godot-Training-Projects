@@ -1,6 +1,7 @@
 # Questions
 
 - Open questions for the user, sorted into five categories, then grouped by theme.
+- Nothing here blocks building. A question is answered when the system it belongs to is built, or after playing it.
 - A question only points out a contradiction or a gap: something a planned requirement needs in order to function. Questions that explore possibilities of new content or features do not belong here (see `CLAUDE.md`).
 - Partial answers are noted with Known: so only the open part remains.
 - Once answered, write the confirmed answer into the matching `Requirements/` file and remove the question here.
@@ -8,7 +9,7 @@
 
 # Incomplete Requirements
 
-An existing system or requirement is missing numbers, formulas, catalogs or rules needed to implement it. Answer these first.
+An existing system or requirement is missing numbers, formulas, catalogs or rules needed to implement it.
 
 ## Characters and Progression
 
@@ -47,7 +48,7 @@ Requirements contradict each other, or code, tests or other documents contradict
 
 # Provisional Equations
 
-Equations an agent constructed so the first version can be built. Each is marked `[Provisional]` in the file named here (see [[README#Provisional Equations]]). Confirm or replace each one; once confirmed, remove its `[Provisional]` markers and its entry here. These were not chosen by the user.
+Equations an agent constructed so the first version can be built. Each is marked `[Provisional]` in the file named here (see [[README#Provisional Equations]]). Confirm or replace each one after playing it; once confirmed, remove its `[Provisional]` markers and its entry here. These were not chosen by the user.
 
 ## Characters and Progression
 

@@ -3,11 +3,12 @@
 ## Other Documents
 
 - [[Game Design]]: vision, pillars and design tests every feature should serve
-- [[Agent Task List]]: agent and user tasks
+- [[Agent Task List]]: current phase, next steps and backlog
+- [[User Task List]]: the user's own tasks
+- [[Agent Notepad]]: notes agents keep between sessions
 - [[Questions]]: open questions for the user
 - [[Architecture]]: where to add things, host and client, checks
 - [[Bug Tracker]]
-- [[Test Instructions]]: steps and expected outcomes for test scenarios
 - [[Asset List]]: placeholder assets and whether they are replaced
 - [[IDEAS]]: ideas and undecided items, not requirements
 - `Story/`: the user's storyline writing

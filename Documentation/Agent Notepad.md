@@ -5,7 +5,7 @@
 
 ## Parked Ideas
 
-Ideas raised in earlier sessions that explore new content. They are not tasks and not questions: do not raise them during the requirements phase unless the user brings them up.
+Ideas raised in earlier sessions that explore new content. They are not tasks and not questions: do not raise them unless the user brings them up.
 
 - Dropping Quality later and letting the production skill add its bonus directly (materials and qualities option c).
 - Placed objects could contribute to their map's properties (for example a spirit stone raising map max SP). This could become the base for feng shui, which `Game Design.md` says affects more than cultivation.

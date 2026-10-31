@@ -8,6 +8,18 @@ IMPORTANT: CLAUDE.MD IS BEING REWRITTEN, TAKE THE INSTRUCTIONS HERE LIGHTLY
 - Spec Driven Development
 - Test Driven Development
 
+## Current Phase
+
+These rules apply in full, whatever the notice at the top of this file says.
+
+- The requirements phase is closed. The project is building the First Slice in `Documentation/Agent Task List.md`
+- Build only what the current slice needs
+- Requirements, open questions and `[Provisional]` items never block code
+- When something needed is missing, pick the simplest option that fits the requirements, write it into the requirements marked `[Provisional]`, list it under Provisional Equations in `Documentation/Questions.md`, and keep going
+- Stop and ask the user only when the work cannot continue without their answer
+- Never add anything silently: every invented rule, system or number is marked `[Provisional]`
+- Never ask what content will exist
+
 ## Design Philosophy
 
 ## Communication
@@ -50,7 +62,7 @@ These descriptions are pointers, not content. Open and read the relevant files; 
 - Documentation/Requirements/Turn Rules.md: the turn system's rules
 - Documentation/Requirements/Time.md: the world clock, calendar and weekly cycle
 - Documentation/Game Design.md: vision, pillars and design tests
-- Documentation/Agent Task List.md: task list for agents
+- Documentation/Agent Task List.md: current phase, next steps and backlog for agents
 - Documentation/Agent Notepad.md: notepad for agents to keep information that are important to bring to the next session but don't fit elsewhere
 - Documentation/Questions.md: open questions for the user
 - Documentation/Bug Tracker.md: track unresolved bugs
@@ -58,4 +70,5 @@ These descriptions are pointers, not content. Open and read the relevant files; 
 - Documentation/Asset List.md: used to track implementation of assets; tracks placeholder asset and whether it has been replaced with real assets
 - Documentation/Story/: game storyline; agents ignore
 - Documentation/Drafts/: user's brain dump and notes directory; agents ignore
+- godot-final-project/: the Godot project; the old code is gone, so there is no gameplay code yet
 - godot-final-project/tools/: requirement audit, comment check and linter utilities
