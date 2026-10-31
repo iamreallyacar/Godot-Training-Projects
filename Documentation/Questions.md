@@ -23,7 +23,8 @@ An existing system or requirement is missing numbers, formulas, catalogs or rule
 13. Breakthrough failure effects: Known: Starvation and Fatigue are defined (Status Effects.md). Open: what are the duration, stacking and penalty of the breakthrough failure effects?
 14. Hunger and Sleep: Known: at 0 they give Starvation and Fatigue (Status Effects.md). Open: how fast do Hunger and Sleep drain?
 16. Stats: what value range do the elements have?
-17. Carry weight: what happens when inventory weight exceeds Max Carry Weight?
+
+18. Overweight: how much damage does Overweight deal per turn, and can it defeat the character?
 
 ## Skills
 
@@ -68,9 +69,8 @@ An existing system or requirement is missing numbers, formulas, catalogs or rule
 ## Settlements and Jobs
 
 43. Max Population: what decides a settlement's max Population (beds, houses, food)?
-44. Starting settlement: where does it sit on the world map, and is it related to an NPC "starting town"?
+44. Starting settlement: Known: it is not related to any NPC settlement. Open: where does it sit on the world map?
 45. Healer cost: Known: based on the level of the characters revived. Open: the formula.
-46. Chest priority: what range does the priority slider have, and what breaks a tie?
 47. Job output: what and how much does each resident job (Farming, Lumber, Mining, Fishing, Training, Crafting) produce per day?
 48. Pasture: Known: each livestock consumes a fixed amount per day; a higher skill raises the success rate up to 50%. Open: how much pasture, and how much does each skill level raise the rate?
 

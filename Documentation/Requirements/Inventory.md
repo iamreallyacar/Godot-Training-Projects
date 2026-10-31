@@ -3,7 +3,8 @@
 - The Inventory tag gives an object an inventory
 - The Inventory tag is exclusive: an object has at most one
 - The inventory's slot count is set in content
-- Inventory weight is limited by Max Carry Weight, except that 0 Max Carry Weight means only the slots limit it (see [[Requirements/Stats#Attributes]])
+- Inventory weight can go over Max Carry Weight; a character over it is Overweight (see [[Requirements/Status Effects#Overweight]])
+- 0 Max Carry Weight means only the slots limit the inventory (see [[Requirements/Stats#Attributes]])
 - Picking up items merges into matching stacks before using empty slots
 - Moving items between inventory slots costs 0 turns
 - Moving items between equipment slots costs 0 turns

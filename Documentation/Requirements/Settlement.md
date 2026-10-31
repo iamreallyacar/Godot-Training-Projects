@@ -15,6 +15,8 @@
 - A new world starts with one player settlement
 - All players start in that settlement
 - Each player's Home Settlement is that settlement until they change it
+- The starting settlement is not related to any NPC settlement
+- Where the starting settlement sits on the world map is not defined yet
 
 # Claiming a Settlement
 
@@ -161,7 +163,9 @@
 - When no checkbox is ticked, a Storage object accepts every object that has no crossed-out category tag
 - Any object can be dumped into storage, characters included
 - Objects are dumped only into settlement storage
+- The priority slider ranges from 1 to 5
 - When items are dumped into storage, Storage objects with a higher priority are filled first
+- Among Storage objects with the same priority, the one nearest to the dumping character is filled first
 - The chest below is content, to be moved to content data:
 	- A chest has 100 slots
 	- A chest is 10 slots wide and 10 slots tall
