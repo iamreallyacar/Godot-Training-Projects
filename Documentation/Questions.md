@@ -5,7 +5,7 @@
 - A question only points out a contradiction or a gap: something a planned requirement needs in order to function. Questions that explore possibilities of new content or features do not belong here (see `CLAUDE.md`).
 - Partial answers are noted with Known: so only the open part remains.
 - Once answered, write the confirmed answer into the matching `Requirements/` file and remove the question here.
-- Questions are numbered in order with no gaps. When a question is removed, renumber the rest and update every reference to them.
+- A question keeps its number for good. A new question takes the next unused number, and the number of a removed question is not reused.
 
 # Incomplete Requirements
 
@@ -94,6 +94,11 @@ Equations an agent constructed so the first version can be built. Each is marked
 40. Crop growth: 3 days on the world clock (Tools.md, Farming).
 41. Fishing: 3 turns, and Catch Chance from 50% up to 95% (Tools.md, Fishing).
 42. First Slice start: one plain grass map, with the player on its center tile (World.md, Wild Map Generation).
+
+## Objects
+
+57. Unbuilt tags: the Character tag leaves out the tags of systems not built yet, and they are added when those systems are built (Characters.md).
+58. Unplanned tag combinations: any combination is possible, and one that reaches behaviour no requirement plans fails with an error until a rule is added (Game Design.md, Everything Is an Object with Tags).
 
 # Deferred Questions
 

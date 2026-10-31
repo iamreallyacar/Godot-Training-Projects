@@ -2,6 +2,7 @@
 
 - A character is an object with the Character tag (see [[Requirements/Objects]])
 - The Character tag requires the Actor, Health, Spirit, Stamina, Hunger, Sleep, Attributes, Skills, Progression, Cultivation, Body, Appearance, Humiliation, Inventory and Affinity tags
+- [Provisional] A tag whose system is not built yet is left out of the tags the Character tag requires, and is added when that system is built
 - Karma is a property of the Character tag (see [[Requirements/Affinity and Karma#Karma]])
 - Each character has exactly one species tag (see [[Requirements/Species]])
 - Each character has exactly one class tag (see [[Requirements/Class]])
