@@ -34,11 +34,9 @@ These do not block closing the phase, but must be done before gameplay code: rew
 		2. Replace the four 32 x 32 placeholder icons in `Asset List.md` with 48 x 48 placeholders (every object now has a 48 x 48 sprite; asset work).
 		3. Move the content to content data: every table or list marked "content, to be moved to content data" in the requirement files goes into the JSON files (see the data layout under Input for the new `Documentation/Architecture.md`), and is deleted from the requirement file only once it is in its new home. The user decided this stays a task to be done, not started yet.
 	- Still open (proposals are not decisions until the user accepts them):
-		- Materials and qualities, details (the user decides these later): whether spawned loot and other uncrafted items have a material and a quality; which materials and quality tiers exist and their numbers (proposal: Poor, Normal, Good, Excellent, Masterwork). The user's intention: a steel sword does a little more than a wooden sword.
 		- Personal crafting at a production station: how many turns it takes, and how much skill exp it gives (formula not written yet).
 		- Trading, details: its skill category and Needs column in the Skill Catalog, and the formula for how much exp a purchase gives. Which foods train CHA is content, not now.
-		- Materials and qualities: the user would like spawned loot to have them too (intention, not yet a decision).
-		- Formulas the user is still researching: item value (base value modified by material and quality) and the barehanded base roll (Max SP and Max Carry Weight are decided).
+		- Formulas the user is still researching: item value (base value modified by material and quality; see question 17) and the barehanded base roll (Max SP and Max Carry Weight are decided).
 		- Enemy groupings: the user will rethink them, including the Wanders and starting group cells of the NPC presets in `NPC AI.md`.
 		- Every missing formula or rule is marked "not defined yet" in the requirement files; search for that phrase to list them.
 	- Decisions and intentions not written into the requirements:

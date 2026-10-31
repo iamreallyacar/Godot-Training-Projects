@@ -30,8 +30,8 @@ Questions whose open part is a formula, an amount, a rate or a range. Each was m
 14. Trade price penalties: how large are the Disliked (severe) and Distrustful (minor) penalties?
 15. Healer cost: Known: based on the level of the characters revived. Open: the formula.
 16. Job output: what and how much does each resident job (Farming, Lumber, Mining, Fishing, Training, Crafting) produce per day?
-17. Item value: Known: calculated from type, material and quality. Open: the formula.
-18. Quality: Known: production skills raise quality. Open: how is quality calculated?
+17. Item value: Known: calculated from the base value, material and quality (Items.md). Open: the formula, and how a material changes an item's weight.
+18. Quality: Known: the tiers are Poor, Normal, Good, Excellent and Masterwork; production skills raise quality; uncrafted items roll quality with Normal most likely (Items.md). Open: how is a crafted item's quality calculated, and what are the odds of each tier for an uncrafted item?
 19. Shipping chest: Known: it sells its contents every day at 06:00 and splits the Moni among all online player characters (Settlement.md). Open: what price does each object sell for (its item value, or what a General Merchant would pay), and how is Moni split when it does not divide evenly?
 20. Throwing: Known: throw distance depends on STR; a thrown item that hits a character deals damage and drops on that character's tile (Controls.md). Open: the throw distance formula, how much damage a thrown item deals, and where a thrown character lands.
 

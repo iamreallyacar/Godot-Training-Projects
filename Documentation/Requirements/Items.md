@@ -12,12 +12,24 @@
 ## Material and Quality
 
 - The Item tag does not require the Material or Quality tags
-- A crafted item has a Material tag and a Quality tag
-- Whether items that are not crafted (for example spawned loot) have a material and a quality is not defined yet
-- A material gives the item small flat changes; which values it changes is not defined yet
-- Quality is a tier; each tier gives a small flat bonus
-- The quality tiers and their bonuses are not defined yet
-- Which materials exist is not defined yet
+- Each content entry lists the materials it can be made of; an entry that lists none has no Material or Quality tag
+- Every item whose content entry lists materials has a Material tag and a Quality tag, whether it is crafted or not
+- An item that is not crafted (for example spawned loot, a monster drop or merchant stock) rolls its material from the materials its content entry lists
+- An item that is not crafted rolls its quality; Normal is the most likely result, and the odds of each tier are not defined yet
+- A material adds a small flat amount to a weapon's Bonus, or to the Protection of armor or a shield
+- A material does not change Dice Count, Dice Sides or Dodge
+- A material changes the item's weight and value; how it changes the weight is not defined yet, and the value is in the item value formula
+- Which materials exist, and their amounts, is content
+- Quality is a tier; each tier adds a flat bonus to the same value the material changes
+
+| Quality | Bonus |
+| :--- | :--- |
+| **Poor** | -1 |
+| **Normal** | 0 |
+| **Good** | +1 |
+| **Excellent** | +2 |
+| **Masterwork** | +3 |
+
 - Pasture is a farmable crop consumed by livestock for production (deferred with livestock production, see [[Requirements/Settlement Jobs#Livestock]])
 - Every item takes one slot
 
