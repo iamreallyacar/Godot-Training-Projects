@@ -92,7 +92,7 @@ The world map connects all local maps. It has no fog of war and is fully visible
 - A world map tile's biome is one of the biomes in the Biomes table
 - A local map uses the biome of its world map tile
 - NPC settlements spawn on the world map at generated locations
-- Dungeons spawn on the world map at generated locations
+- Dungeons spawn on the world map at generated locations (deferred, see [[Requirements/World#Dungeons]])
 - Dungeons have higher Danger ratings than wild maps
 - A player settlement is a world map tile that has been claimed
 
@@ -129,6 +129,7 @@ The world map connects all local maps. It has no fog of war and is fully visible
 
 # Dungeons
 
+- Deferred: not in the first version (see [[README#First-Version Scope]])
 - Each dungeon has several layers
 - Each layer is a separate map
 - Each dungeon layer has a ladder up

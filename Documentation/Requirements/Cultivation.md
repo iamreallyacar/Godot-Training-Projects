@@ -1,5 +1,6 @@
 # Cultivation
 
+- Deferred: not in the first version (see [[README#First-Version Scope]])
 - Cultivating passively costs no SP
 - Reading a manual costs no SP
 

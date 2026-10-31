@@ -12,6 +12,22 @@
 - [[IDEAS]]: ideas and undecided items, not requirements
 - `Story/`: the user's storyline writing
 
+# First-Version Scope
+
+- Every system is in the first version unless it is listed here
+- A deferred system keeps its requirements, but it is not built in the first version
+- Rules in other files that refer to a deferred system apply only once that system is in scope
+- Open questions for deferred systems wait under Deferred Questions in [[Questions]]
+
+Deferred systems:
+
+- Cultivation: [[Requirements/Cultivation]]
+- Minigames: [[Requirements/Minigames]]
+- Offspring (mating, eggs, hatching): [[Requirements/Companions#Offspring]]
+- Livestock production (milk, eggs, pasture, the Lactation and Egg Laying skills): [[Requirements/Settlement Jobs#Livestock]]
+- Relocation Deeds: [[Requirements/Settlement#Relocation Deeds]]
+- Dungeons: [[Requirements/World#Dungeons]]
+
 # Requirements
 
 ## Objects

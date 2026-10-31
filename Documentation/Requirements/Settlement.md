@@ -42,14 +42,16 @@
 
 ## Relocation Deeds
 
+- Deferred: not in the first version (see [[README#First-Version Scope]])
 - Relocation Deeds can be bought from officials in NPC settlements
 - A Relocation Deed costs 100,000 Moni
 - The Relocation Deed price does not change
 - Using an item with the Relocation Deed tag moves a whole player settlement to another tile on the world map
 - The destination tile must have no map yet, or have a wild map
 - The destination tile cannot be an NPC settlement, a dungeon or another player settlement
-- The destination map is claimed as it is; its existing contents and the players on it stay
-- The destination map stops resetting
+- A Land Deed claims a new map with the contents it already has; a Relocation Deed instead moves a chosen settlement's whole map
+- The settlement's whole map, with everything on it, moves to the destination tile
+- The moved settlement fully replaces the destination tile's map
 - The old tile becomes an unclaimed wild map and resets like other wild maps (see [[Requirements/Time#Weekly Cycle]])
 
 # Home Settlement

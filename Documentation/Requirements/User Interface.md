@@ -198,7 +198,6 @@ On the world map, hovering over entities is disabled, and the Info Hub displays 
 - Inventory Button remains accessible on the World Map Screen
 - Hovering over a tile displays an enter prompt icon if the tile has a local map
 - Info Hub displays the Danger rating of the player's current tile
-- World Map Screen has a Minimap Toggle Button on the HUD
 - World Map Screen displays icons on tiles with settlements
 - World Map Screen displays icons on tiles with dungeons
 - World Map Screen displays icons on tiles with special locations

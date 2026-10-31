@@ -29,7 +29,7 @@
 
 ## Livestock Skills
 
-- Livestock skills are Lactation and Egg Laying (see [[Requirements/Settlement Jobs#Livestock]])
+- Livestock skills are Lactation and Egg Laying (deferred with livestock production, see [[Requirements/Settlement Jobs#Livestock]])
 - Lactation and Egg Laying train END when used
 
 ## Combat Skills

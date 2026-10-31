@@ -31,6 +31,8 @@ Resident status, livestock status and conversion are in [[Requirements/Companion
 
 # Livestock
 
+- Deferred: not in the first version (see [[README#First-Version Scope]])
+- Livestock as a companion status is in the first version (see [[Requirements/Companions#Residents and Livestock]]); their production below is deferred
 - Livestock attempt to produce once a day at 12:00
 - A production attempt produces nothing 50% of the time
 - A production attempt produces milk 25% of the time

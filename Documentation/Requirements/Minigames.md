@@ -1,5 +1,6 @@
 # Taiko Drum
 
+- Deferred: not in the first version (see [[README#First-Version Scope]])
 - Taiko Drum is a rhythm game
 - Taiko Drum has four ratings: Perfect, Good, Bad and Miss
 - Taiko Drum is used only for mating (see [[Requirements/Companions#Offspring]])

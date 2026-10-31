@@ -111,6 +111,7 @@ Party behavior is in [[Requirements/NPC AI#Party Member Behavior]].
 
 # Offspring
 
+- Deferred: not in the first version (see [[README#First-Version Scope]])
 - Talking to a nearby NPC whose Affinity towards the player is Loved or higher offers a mating option in the dialogue
 - Mating works regardless of species
 - Mating works regardless of gender

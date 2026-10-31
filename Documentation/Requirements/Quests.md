@@ -45,9 +45,9 @@
 
 ## Rewards
 
-- Town quests reward a quest currency
-- Each town quest type rewards its own currency
-- Quest currencies are not Moni (see [[Requirements/Items]])
+- Every town quest's base pay is Moni plus one other currency (see [[Requirements/Items#Currency]])
+- Which currency the base pay includes besides Moni is not defined yet
+- A town quest can also reward other currencies, depending on the quest
 - Each quest currency is an item with the Currency tag; which ones exist is content
 - Completing a town quest gives 10 Reputation
 

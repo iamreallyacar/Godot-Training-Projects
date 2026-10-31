@@ -11,11 +11,12 @@ Proposal: these criteria are not decisions until the user accepts them.
 The requirements phase closes when all of these are true:
 
 - [ ] The first-version scope is written down: every system is marked as in the first version or deferred.
+	- Started: the deferred systems are listed in `README.md` under First-Version Scope; everything not listed is in scope. Still to confirm with the user: whether Humiliation is deferred (it holds challenge duels and Memory of Defeat, which pet recruitment and the NPC master route depend on).
 - [x] Turn order is settled.
 - [ ] The Still open items of Agent Task 1 are decided or marked deferred.
 - [ ] Every Incomplete Requirements and Clarifying question for an in-scope system is answered and written into the requirements. Questions for deferred systems are marked deferred.
 - [ ] No in-scope requirement says "not defined yet". Each marker is replaced with a value or marked deferred.
-- [ ] No Contradiction Questions are open.
+- [x] No Contradiction Questions are open.
 - [ ] The user has reviewed every requirement file, and a consistency pass found no conflicts between files, no retired terms and no in-scope feature without defined multiplayer behaviour.
 - [ ] Requirement IDs and Priority are added, and `tools/audit_requirements.py` checks them (Agent Task 4).
 - [ ] `CLAUDE.md` is finished, and its references to skills and drafts match the files that exist.

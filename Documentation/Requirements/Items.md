@@ -18,7 +18,7 @@
 - Quality is a tier; each tier gives a small flat bonus
 - The quality tiers and their bonuses are not defined yet
 - Which materials exist is not defined yet
-- Pasture is a farmable crop consumed by livestock for production (see [[Requirements/Settlement Jobs#Livestock]])
+- Pasture is a farmable crop consumed by livestock for production (deferred with livestock production, see [[Requirements/Settlement Jobs#Livestock]])
 - Every item takes one slot
 
 ## Edible

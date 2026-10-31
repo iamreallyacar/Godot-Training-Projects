@@ -9,7 +9,7 @@
 ## Mouse Buttons
 
 - Left click and right click perform the interaction chosen by click resolution (see [[Requirements/Objects#Click Resolution]])
-- Middle click opens a context menu listing the outranked interactions of the object in focus (see [[Requirements/Objects#Click Resolution]])
+- Middle click opens a context menu listing every interaction of the object in focus that left click and right click do not perform, outranked interactions included (see [[Requirements/Objects#Click Resolution]])
 - Middle click while carrying furniture rotates it instead (see [[Requirements/Settlement#Carrying Furniture]])
 - Clicking an interaction in the context menu performs it
 - Hovering the cursor over a tile shows a tooltip for the object in focus (see [[Requirements/Controls#Focus]]), or for the tile when no object is in focus
@@ -63,6 +63,10 @@
 - Throwing an item grabbed as furniture throws it as an item
 - Throwing a grabbed character throws the character
 - Throwing takes one turn
+- How far an object can be thrown depends on STR; the formula is not defined yet
+- Where a thrown character lands is not defined yet
+- A thrown item that hits a character deals damage to it; the amount is not defined yet
+- A thrown item that hits a character drops on that character's tile
 - Placing a grabbed item or furniture takes one turn
 
 # Focus
