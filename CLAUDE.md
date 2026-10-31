@@ -18,9 +18,23 @@ These rules apply in full, whatever the notice at the top of this file says.
 - When something needed is missing, pick the simplest option that fits the requirements, write it into the requirements marked `[Provisional]`, list it under Provisional Equations in `Documentation/Questions.md`, and keep going
 - Stop and ask the user only when the work cannot continue without their answer
 - Never add anything silently: every invented rule, system or number is marked `[Provisional]`
-- Never ask what content will exist
 
 ## Design Philosophy
+
+- Modularity
+- Maintainability
+- Flexibility
+
+## Coding Standards
+
+- Each file should be 300 lines at most
+- Each function should be 50 lines at most
+- Formulas should have easily adjustable constants injected into it for easy balancing
+
+## Questions Standards
+
+- Questions should only serve to resolve conflicts and fill information gap that blocks other requirements from working
+- Questions should never ask about future contents
 
 ## Communication
 
