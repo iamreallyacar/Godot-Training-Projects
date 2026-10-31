@@ -2,4 +2,5 @@
 
 ## Design Principles
 
-- Modularit
+- Modularity:
+	- 
