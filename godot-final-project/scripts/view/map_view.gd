@@ -4,6 +4,10 @@ extends Node2D
 
 const TILE_SIZE: int = 48
 const GRASS_TILE: Texture2D = preload("res://assets/tiles/tile_grass_placeholder.png")
+const SCATTER_TILE: Texture2D = preload("res://assets/tiles/tile_forest_placeholder.png")
+
+# One tile in this many shows SCATTER_TILE (see Requirements/World.md, Wild Map Generation)
+const SCATTER_SPACING: int = 12
 
 var client: GameClient
 
@@ -50,6 +54,11 @@ func sprite_texture(path: String) -> Texture2D:
 	return _sprites[path]
 
 
+# Returns the ground drawn on a tile; it depends only on the tile, so every client draws the same
+func tile_texture(tile: Vector2i) -> Texture2D:
+	return SCATTER_TILE if hash(tile) % SCATTER_SPACING == 0 else GRASS_TILE
+
+
 # Returns the pixel at the middle of a tile
 func _tile_center(tile: Vector2i) -> Vector2:
 	return Vector2(tile * TILE_SIZE) + Vector2(TILE_SIZE, TILE_SIZE) / 2.0
@@ -60,10 +69,10 @@ func _draw() -> void:
 	if client == null or not client.has_map():
 		return
 
-	# The map is all grass until it has terrain
+	# The map is plain grass until it has terrain; identical tiles would hide every step
 	for y: int in client.map_size:
 		for x: int in client.map_size:
-			draw_texture(GRASS_TILE, Vector2(x, y) * TILE_SIZE)
+			draw_texture(tile_texture(Vector2i(x, y)), Vector2(x, y) * TILE_SIZE)
 
 	# Sprites sit in the middle of their tile, whatever their size
 	for entry: Dictionary in client.objects:

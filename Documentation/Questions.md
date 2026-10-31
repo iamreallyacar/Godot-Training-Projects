@@ -94,6 +94,7 @@ Equations an agent constructed so the first version can be built. Each is marked
 40. Crop growth: 3 days on the world clock (Tools.md, Farming).
 41. Fishing: 3 turns, and Catch Chance from 50% up to 95% (Tools.md, Fishing).
 42. First Slice start: one plain grass map, with the player on its center tile (World.md, Wild Map Generation).
+62. Placeholder ground: about 1 tile in 12 is drawn with a second placeholder tile so steps can be seen, with no effect on play, until maps have terrain (World.md, Wild Map Generation).
 
 ## Objects
 
