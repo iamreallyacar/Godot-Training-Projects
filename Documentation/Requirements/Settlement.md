@@ -69,6 +69,8 @@
 - NPC settlements have a Danger rating of 0
 - Settlements track current Population
 - Settlements track max Population
+- [Provisional] A player settlement's max Population is `Map Width / 5`, so 10 at 50 x 50 tiles and 20 at 100 x 100 tiles
+- [Provisional] A settlement at max Population cannot gain residents by buying or by recruiting; a master becoming a resident ignores the limit
 - Population counts objects with the Resident tag
 - Livestock do not count towards Population
 - NPC factions do not attack player settlements
@@ -180,8 +182,9 @@
 - Every day at 06:00, every shipping chest sells all the objects in it and empties
 - If time skips past 06:00 (for example by sleeping), the sale happens when it skips past, once per day
 - The Moni from a sale is split among all online player characters
-- How the Moni is split when it does not divide evenly is not defined yet
-- What price each object sells for is not defined yet
+- [Provisional] Each online player character gets `Total Moni / online player characters`
+- [Provisional] The remainder is given 1 Moni at a time to the online player characters in slot order
+- [Provisional] Each object sells for `Item Value × 25 / 100`, which is the Sell Price with no CHA Discount or Tier Penalty (see Trade Prices)
 
 # NPC Classes
 
@@ -191,6 +194,7 @@ NPC settlement sizes are in [[Requirements/World#Map Sizes]]. Weekly replacement
 - Every NPC settlement has at least one NPC of each class below
 - A Healer revives dead party members and residents (see [[Requirements/Death#Resident and Party Member Death]])
 - A Healer charges Moni based on the level of the characters revived
+- [Provisional] The cost per revived character is `10 × (50 + 30 × Level)`
 - A General Merchant buys general goods
 - A General Merchant sells general goods
 - A Slave Merchant sells slaves
@@ -201,3 +205,13 @@ NPC settlement sizes are in [[Requirements/World#Map Sizes]]. Weekly replacement
 - A Therapist treats Humiliation for Moni (see [[Requirements/Humiliation#Therapy]]); deferred with the Humiliation value
 - An Official sells Land Deeds (see [[Requirements/Settlement#Land Deeds]])
 - An Official sells Relocation Deeds (see [[Requirements/Settlement#Relocation Deeds]])
+
+# Trade Prices
+
+- [Provisional] CHA Discount is `CHA × 50 / (100 + CHA)`, using the CHA of the player character trading
+- [Provisional] Tier Penalty is 50 from a Disliked NPC, 15 from a Distrustful NPC and otherwise 0 (see [[Requirements/Affinity and Karma#Tier Effects]])
+- [Provisional] Buy Price is `max(1, Item Value × (100 - CHA Discount + Tier Penalty) / 100)`
+- [Provisional] Sell Price is `Item Value × (25 + CHA Discount / 2 - Tier Penalty / 4) / 100`
+- [Provisional] A price is per object, so a stack costs its price times its count
+- [Provisional] A slave or pet is priced from the base value of its content entry
+- [Provisional] Prices stated in other rules (Land Deeds, Relocation Deeds, Therapy, Healers) do not use these formulas

@@ -29,6 +29,13 @@ Deferred systems:
 - Dungeons: [[Requirements/World#Dungeons]]
 - The Humiliation value (its debuff, the Humble and Brat traits, Therapy, and Humiliation from deaths and duels): [[Requirements/Humiliation#Humiliation]]; challenge duels and Memory of Defeat stay in the first version
 
+# Provisional Equations
+
+- A line or table cell that starts with `[Provisional]` is an equation, number or supporting rule an agent constructed so the first version can be built
+- The user has not chosen it and may replace it at any time
+- It is built from the patterns of the existing equations
+- Every provisional item is listed for review under Provisional Equations in [[Questions]]
+
 # Requirements
 
 ## Objects

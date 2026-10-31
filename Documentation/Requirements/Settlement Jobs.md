@@ -17,6 +17,12 @@ Resident status, livestock status and conversion are in [[Requirements/Companion
 - Residents work while the player is away
 - Work output is deposited into settlement storage
 - Working trains the NPC's assigned job skill each day
+- [Provisional] Working gives 100 raw skill exp to the job skill each day
+- [Provisional] The Farming job trains the Farming skill, the Lumber job trains the Carpentry skill and the Mining job trains the Mining skill
+- [Provisional] Work Output is `1 + curve(Job Skill, 20, 10) / 5`
+- [Provisional] The Farming, Lumber, Mining and Fishing jobs deposit Work Output items each day; each is picked at random from the job's output list, which is content
+- [Provisional] The Crafting job completes up to Work Output queued orders each day, and skips orders whose materials are missing
+- [Provisional] The Training job deposits no items
 - The Crafting job trains the Crafting skill
 - The Fishing job trains the Fishing skill
 - Which skill the Training job trains is not defined yet

@@ -33,6 +33,26 @@
 - Sleeping restores all Sleep and Stamina
 - Sleeping passes 8 in-game hours
 
+## Hunger and Sleep Drain
+
+- [Provisional] A character on an active map loses 1 Hunger and 1 Sleep every 10 clock turns, which is 10 per clock hour (see [[Requirements/Time#World Clock]])
+- [Provisional] The drain follows the clock, not the character's turns, so SPD does not change it
+- [Provisional] A character on a frozen map does not drain
+- [Provisional] A world map step drains 30 of each, for its 3 hours (see [[Requirements/World#Movement]])
+- [Provisional] Hunger and Sleep never fall below 0
+- [Provisional] These rates are set for a Max Hunger and Max Sleep of 240, which is 24 clock hours from full to 0
+- [Provisional] A character is hungry while its Hunger is below `Max Hunger / 4`
+- [Provisional] A computer-controlled character eats when it is hungry and can reach food
+
+## Stamina Costs
+
+- [Provisional] Each step on a local map has a 1 in 100 chance to cost 1 Stamina: `rnd(100) == 0`
+- [Provisional] Each world map step costs 1 Stamina
+- [Provisional] Harvesting a natural resource, digging, tilling, harvesting a crop and fishing cost 1 Stamina per turn of the action, paid up front
+- [Provisional] Stamina never falls below 0
+- [Provisional] An action with a Stamina cost cannot start without enough Stamina; it does nothing and spends no turn
+- [Provisional] Walking is always allowed; at 0 Stamina a step costs nothing
+
 ## Attributes
 
 - The attributes are STR, END, DEX, PER, LER, WIL, CHA, MAG, SPD and LUK
@@ -42,6 +62,8 @@
 - Each attribute scales one or more stats in the Stat Catalog or is used directly in a formula
 - Which skills train each attribute is in [[Requirements/Skills#Skill Catalog]]
 - Each derived max is a flat value from content plus its formula
+- [Provisional] The flat value is added on top of the constants in the formulas (+15, +10, +50000); the constants do not replace it
+- [Provisional] Weight is measured in grams
 - Max HP is `flat value + 3 × END + STR + WIL / 2`
 - Max Stamina is `flat value + curve(END + sum of all skill levels, 30, 10, 60) + 15` (see [[Requirements/Arithmetic#curve]])
 - The sum of all skill levels counts every skill the character has; a skill the character does not have counts as 0

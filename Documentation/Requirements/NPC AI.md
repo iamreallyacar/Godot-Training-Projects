@@ -79,5 +79,7 @@ Party member and resident respawn is in [[Requirements/Death#Resident and Party 
 
 - NPCs eat food to gain attribute exp (see [[Requirements/Progression]])
 - NPCs level up on their own when they have enough exp
+- [Provisional] An NPC that spawns at level L adds `L - 1` to STR, END, DEX, PER, LER, WIL, CHA and MAG
+- [Provisional] An NPC that spawns at level L adds `2 × (L - 1)` to every skill its species and class start with
 - Levelling up awards +1 trait point (see [[Requirements/Traits#Trait Points]])
 - NPCs hold their trait points until they are given trait fruits

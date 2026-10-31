@@ -15,8 +15,9 @@ The requirements phase closes when all of these are true:
 - [x] Turn order is settled.
 - [ ] The Still open items of Agent Task 1 are decided or marked deferred.
 - [ ] Every Incomplete Requirements and Clarifying question for an in-scope system is answered and written into the requirements. Questions for deferred systems are marked deferred.
+- [ ] The user has confirmed or replaced every `[Provisional]` item (see Provisional Equations in `Questions.md`).
 - [ ] No in-scope requirement says "not defined yet". Each marker is replaced with a value or marked deferred.
-- [x] No Contradiction Questions are open.
+- [ ] No Contradiction Questions are open.
 - [ ] The user has reviewed every requirement file, and a consistency pass found no conflicts between files, no retired terms and no in-scope feature without defined multiplayer behaviour.
 - [ ] Requirement IDs and Priority are added, and `tools/audit_requirements.py` checks them (Agent Task 4).
 - [ ] `CLAUDE.md` is finished, and its references to skills and drafts match the files that exist.
@@ -34,9 +35,8 @@ These do not block closing the phase, but must be done before gameplay code: rew
 		2. Replace the four 32 x 32 placeholder icons in `Asset List.md` with 48 x 48 placeholders (every object now has a 48 x 48 sprite; asset work).
 		3. Move the content to content data: every table or list marked "content, to be moved to content data" in the requirement files goes into the JSON files (see the data layout under Input for the new `Documentation/Architecture.md`), and is deleted from the requirement file only once it is in its new home. The user decided this stays a task to be done, not started yet.
 	- Still open (proposals are not decisions until the user accepts them):
-		- Personal crafting at a production station: how many turns it takes, and how much skill exp it gives (formula not written yet).
-		- Trading, details: its skill category and Needs column in the Skill Catalog, and the formula for how much exp a purchase gives. Which foods train CHA is content, not now.
-		- Formulas the user is still researching: item value (base value modified by material and quality; see question 17) and the barehanded base roll (Max SP and Max Carry Weight are decided).
+		- Trading, details: its skill category and Needs column in the Skill Catalog. Which foods train CHA is content, not now.
+		- Item value and the barehanded base roll were being researched by the user; both now have `[Provisional]` equations the user may replace with the results of that research.
 		- Enemy groupings: the user will rethink them, including the Wanders and starting group cells of the NPC presets in `NPC AI.md`.
 		- Every missing formula or rule is marked "not defined yet" in the requirement files; search for that phrase to list them.
 	- Decisions and intentions not written into the requirements:

@@ -72,10 +72,14 @@ A master is an NPC that owns a player as a slave.
 - The Affinity gained is based on the item's value
 - A master equips equipment from the player's inventory that has better stats than their own
 - Equipment is compared by stats, not by value
+- [Provisional] A weapon's stat score is `Dice Count × (Dice Sides + 1) / 2 + Bonus`
+- [Provisional] An armor piece's or shield's stat score is `Protection + Dodge`
+- [Provisional] Equipment is better only if its stat score is higher
 - The player cannot unequip items equipped by the master
 - A master's replaced equipment is returned to the player's inventory
 - A master takes unequipped food from the player's inventory when the master is hungry
 - Food is chosen by its stats
+- [Provisional] The master takes the food with the highest Nutrition
 - The player can see the master's inventory
 - The player cannot change the master's inventory
 
@@ -89,6 +93,7 @@ A master is an NPC that owns a player as a slave.
 - A Trusted master takes 250 Moni
 - A Loved master takes 125 Moni
 - A Devoted master takes 0 Moni
+- [Provisional] A player who cannot pay the full amount pays all the Moni in their inventory; the rest is forgiven
 
 ### Becoming a Resident
 

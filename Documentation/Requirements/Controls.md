@@ -63,9 +63,14 @@
 - Throwing an item grabbed as furniture throws it as an item
 - Throwing a grabbed character throws the character
 - Throwing takes one turn
-- How far an object can be thrown depends on STR; the formula is not defined yet
-- Where a thrown character lands is not defined yet
-- A thrown item that hits a character deals damage to it; the amount is not defined yet
+- How far an object can be thrown depends on STR
+- [Provisional] Throw Range is `2 + STR / 4` tiles, a circle around the thrower like weapon range (see [[Requirements/Equipment#Weapons]])
+- [Provisional] A thrown object lands on the clicked tile if it is in range; otherwise it lands on the last tile in range on the line to the clicked tile
+- [Provisional] A thrown object stops on the last tile before anything that blocks movement
+- [Provisional] A thrown character lands on that tile, or on the nearest tile it can stand on, and takes no damage
+- [Provisional] A thrown item makes a ranged hit check against a character on its landing tile, with Weapon Skill 0, Parent Attribute STR and ToHitFix 0 (see [[Requirements/Hit Rules#Hit Check]])
+- A thrown item that hits a character deals damage to it
+- [Provisional] The damage uses the Damage Check with a base roll of `roll(1, curve(Item Weight / 1000, 10, 5) + 2, 0)`, Weapon Skill 0 and Parent Attribute STR (see [[Requirements/Hit Rules#Damage Check]])
 - A thrown item that hits a character drops on that character's tile
 - Placing a grabbed item or furniture takes one turn
 

@@ -7,7 +7,11 @@
 - Objects stack only when every tag value is identical
 - The Actor tag sets a stack limit of 1, so objects with the Actor tag never stack
 - Weight and base value are exclusive
-- Item value is a base value from the content entry, modified by the item's material and quality if it has them; the formula is not defined yet
+- Item value is a base value from the content entry, modified by the item's material and quality if it has them
+- [Provisional] Item Value is `Base Value × Material Value Percent × (100 + 25 × Quality Bonus) / 10000`
+- [Provisional] An item with a Base Value above 0 has an Item Value of at least 1
+- [Provisional] Item Weight is `Base Weight × Material Weight Percent / 100`
+- [Provisional] An item with no Material tag uses 100 for both percentages and 0 for its Quality Bonus
 
 ## Material and Quality
 
@@ -15,11 +19,12 @@
 - Each content entry lists the materials it can be made of; an entry that lists none has no Material or Quality tag
 - Every item whose content entry lists materials has a Material tag and a Quality tag, whether it is crafted or not
 - An item that is not crafted (for example spawned loot, a monster drop or merchant stock) rolls its material from the materials its content entry lists
-- An item that is not crafted rolls its quality; Normal is the most likely result, and the odds of each tier are not defined yet
+- An item that is not crafted rolls its quality; Normal is the most likely result (see Rolling Quality)
 - A material adds a small flat amount to a weapon's Bonus, or to the Protection of armor or a shield
 - A material does not change Dice Count, Dice Sides or Dodge
-- A material changes the item's weight and value; how it changes the weight is not defined yet, and the value is in the item value formula
+- A material changes the item's weight and value (see Item Value and Item Weight above)
 - Which materials exist, and their amounts, is content
+- [Provisional] Each material's content entry gives a Material Value Percent and a Material Weight Percent
 - Quality is a tier; each tier adds a flat bonus to the same value the material changes
 
 | Quality | Bonus |
@@ -30,6 +35,21 @@
 | **Excellent** | +2 |
 | **Masterwork** | +3 |
 
+### Rolling Quality
+
+- [Provisional] An item that is not crafted rolls `rnd(100)` and uses the Not Crafted column
+- [Provisional] A crafted item's Production Power is `curve(floor(Parent Attribute / 3) + Production Skill, 50, 25)`
+- [Provisional] Parent Attribute is the attribute that the production skill trains (see [[Requirements/Skills#Skill Catalog]])
+- [Provisional] A crafted item rolls `rnd(100) + Production Power` and uses the Crafted column
+
+| Quality | Not Crafted | Crafted |
+| :--- | :--- | :--- |
+| **Poor** | [Provisional] 0 to 19 | [Provisional] 0 to 19 |
+| **Normal** | [Provisional] 20 to 79 | [Provisional] 20 to 79 |
+| **Good** | [Provisional] 80 to 94 | [Provisional] 80 to 109 |
+| **Excellent** | [Provisional] 95 to 98 | [Provisional] 110 to 139 |
+| **Masterwork** | [Provisional] 99 | [Provisional] 140 or more |
+
 - Pasture is a farmable crop consumed by livestock for production (deferred with livestock production, see [[Requirements/Settlement Jobs#Livestock]])
 - Every item takes one slot
 
@@ -38,6 +58,12 @@
 - An object with the Edible tag can be eaten
 - Eating applies only the Edible tag and the food tags that go with it (such as Nutrition or food stat bonuses)
 - Eating gives exp to the food's related attribute (see [[Requirements/Progression#Attribute Exp]])
+- [Provisional] Nutrition is a value of the food tags; it uses add as its merge rule
+- [Provisional] Eating raises Hunger by Nutrition, up to Max Hunger
+- [Provisional] Raw Attribute Exp from eating equals the Hunger actually restored, so eating near full Hunger gives little exp
+- [Provisional] An object with Nutrition above 0 cannot be eaten at full Hunger; a refused object is not used up and no turn is spent
+- [Provisional] Heal and Heal Percent are values of the food tags and other healing tags; they use add as their merge rule
+- [Provisional] An object restores `Heal + Max HP × Heal Percent / 100` HP when eaten or used, up to Max HP
 - The eaten object disappears, including an eaten character
 - Nothing else happens when an object is eaten: no death, respawn or Karma rules apply
 

@@ -31,6 +31,13 @@
 - Harvesting a wild crop with a scythe gives only seeds
 - Harvesting a wild crop without a scythe gives the crop and no seeds
 - Harvesting a farmed crop with a scythe gives only seeds
+- [Provisional] A planted seed becomes a crop 3 days after planting, counted on the world clock even while its map is frozen
+
+## Fishing
+
+- [Provisional] Fishing a water tile takes 3 turns
+- [Provisional] Catch Chance is `min(95, 50 + curve(floor(WIL / 3) + Fishing Skill, 50, 25))`
+- [Provisional] The action catches something if `rnd(100) < Catch Chance`
 
 ## Tool Catalog
 

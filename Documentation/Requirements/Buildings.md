@@ -38,7 +38,9 @@ Production stations are used by production skills and the production queue (see 
 - Using a production station opens a recipe list for its production skill
 - The player crafts at the production station personally from that list
 - Crafting at a production station uses and trains the station's production skill (for example the Crafting Station trains Crafting)
-- How much skill exp crafting gives is not defined yet
+- [Provisional] Personal crafting takes 3 turns
+- [Provisional] Personal crafting gives 30 raw skill exp, which is 10 per turn (see [[Requirements/Skills#Production Skill Exp]])
+- [Provisional] An assigned NPC gets the same 30 raw skill exp for each queue item it completes
 - Any object can have the Station tag, including a character
 - Production stations exist for Crafting, Carpentry, Stonework, Blacksmithing, Cooking and Alchemy; the stations are content
 - A production station can be placed on any map

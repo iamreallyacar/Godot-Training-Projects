@@ -33,4 +33,5 @@
 - Overweight is a removable tag
 - Overweight is removed when the inventory weight is no longer over Max Carry Weight
 - A character with Overweight takes damage each turn it takes
-- How much damage Overweight deals is not defined yet
+- [Provisional] Overweight Damage is `1 + (Inventory Weight - Max Carry Weight) × 10 / Max Carry Weight`
+- [Provisional] Overweight does not kill: it never lowers HP below 1

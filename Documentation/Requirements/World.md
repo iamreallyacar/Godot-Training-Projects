@@ -59,6 +59,7 @@ This table is content, to be moved to content data.
 - Every whole number from -3 to +3 is equally likely
 - Enemy levels cannot fall below 1
 - Wild maps spawn at most 20 enemies
+- [Provisional] A wild map spawns `min(20, 5 + Danger Rating / 2 + rnd(6))` enemies
 - Which content entries spawn in each biome is content
 
 ## Fog of War

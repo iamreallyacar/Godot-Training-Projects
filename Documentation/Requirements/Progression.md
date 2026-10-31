@@ -16,6 +16,9 @@
 - Potential is a base part plus a temporary part
 - The temporary part drops every time the stat or skill levels up
 - The temporary part can be replenished
+- [Provisional] The temporary part starts at 0 and is never above 0
+- [Provisional] A level-up lowers the temporary part by `max(1, Potential / 10)`, using the Potential before the level-up
+- [Provisional] Each time a character sleeps, every temporary part below 0 rises by `max(1, -Temporary Part / 2)`
 
 # Skill Exp
 

@@ -32,6 +32,7 @@
 - A Disliked NPC applies a severe trade price penalty to the player
 - A Distrustful NPC is reluctant in dialogue with the player
 - A Distrustful NPC applies a minor trade price penalty to the player
+- [Provisional] The severe penalty is 50 and the minor penalty is 15 (see [[Requirements/Settlement#Trade Prices]])
 - A Neutral NPC offers standard dialogue and basic commerce to the player
 - A Friendly NPC offers the player a challenge duel (see [[Requirements/Humiliation#Challenge Duels]])
 - A Trusted pet allows the player to change its equipment
@@ -59,6 +60,10 @@
 - Failing a quest lowers Karma
 - Breaking things in an NPC settlement lowers Karma
 - Picking things up in an NPC settlement lowers Karma
+- [Provisional] Completing a quest raises Karma by 2
+- [Provisional] Failing a quest lowers Karma by 2
+- [Provisional] Breaking an object in an NPC settlement lowers Karma by 1
+- [Provisional] Picking up an object or stack in an NPC settlement lowers Karma by 1
 - Killing a Neutral NPC does not change Karma
 - A player with Karma below 0 is evil
 - Neutral NPCs are Enemies of an evil player's group

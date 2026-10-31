@@ -25,7 +25,11 @@
 ## Damage Check
 
 - A physical attack's base roll is `roll(Dice Count, Dice Sides, Bonus)` of its weapon (see [[Requirements/Equipment#Weapons]])
-- The base roll of an attack without a weapon (Barehanded) is not defined yet
+- [Provisional] The base roll of an attack without a weapon (Barehanded) is `roll(Barehanded Dice Count, Barehanded Dice Sides, 0)`
+- [Provisional] Barehanded Dice Base is `floor(Barehanded Skill / 4) + 4`
+- [Provisional] Barehanded Dice Count is `floor(Barehanded Dice Base / 10) + 1`
+- [Provisional] Barehanded Dice Sides is `floor(Barehanded Dice Base / Barehanded Dice Count) + 1`
+- [Provisional] For a Barehanded attack, Weapon Skill is the Barehanded skill, Parent Attribute is WIL and ToHitFix is 0
 - Parent Attribute and Weapon Skill are those of the weapon used (see [[Requirements/Hit Rules#Hit Check]])
 - Raw Damage is `base roll × (60 + 2 × Parent Attribute + Weapon Skill) / 100`
 - Effective Protection is `Protection + Armor Skill + DEX / 10`

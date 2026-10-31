@@ -63,7 +63,8 @@ These rules describe how the turn system works. They were agreed with the user o
 - The number of Actors does not change the rate
 - Sleeping fast-forwards only while no other player needs time
 - No other action fast-forwards
-- How fast sleeping fast-forwards is not defined yet
+- [Provisional] While sleeping fast-forwards, ticks pass at `2,000,000 / mean player SPD` per second, which is 40 times the normal rate (8 hours in 4 seconds at a mean SPD of 100)
+- [Provisional] If another player needs time during sleep, the rest of the 8 hours passes at the normal rate
 - Animations of different Actors can play at the same time
 
 ## Who Acts

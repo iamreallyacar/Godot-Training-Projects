@@ -1,6 +1,6 @@
 # Questions
 
-- Open questions for the user, sorted into four categories, then grouped by theme.
+- Open questions for the user, sorted into five categories, then grouped by theme.
 - A question only points out a contradiction or a gap: something a planned requirement needs in order to function. Questions that explore possibilities of new content or features do not belong here (see `CLAUDE.md`).
 - Partial answers are noted with Known: so only the open part remains.
 - Once answered, write the confirmed answer into the matching `Requirements/` file and remove the question here.
@@ -10,71 +10,88 @@
 
 An existing system or requirement is missing numbers, formulas, catalogs or rules needed to implement it. Answer these first.
 
-## Missing Formulas and Numbers
-
-Questions whose open part is a formula, an amount, a rate or a range. Each was moved here from its theme.
-
-1. Food attribute exp: Known: food gives raw attribute exp to its one related attribute. Open: how much raw attribute exp does food give, and what prevents infinite eating (hunger cap, cooldown)?
-2. Potential: what does the temporary part drop by per level-up, and how is it replenished?
-3. Flat values: Known: Max SP is `flat value + 3 × MAG + WIL + LER / 2 + 10` and Max Carry Weight is `flat value + 500 × STR + 250 × END + 50000`. Open: is the species' flat value added on top of the formula's own constants (+10, +50000), or do the constants replace it? What unit is weight in (the 50000 suggests grams)?
-4. HP restoration: Known: natural regeneration per turn and full restoration by sleeping are defined (Stats.md). Open: how much do food and items restore HP?
-5. Stamina: Known: consumed when performing actions (catalog: movement and harvesting), restored by sleeping. Open: which actions cost how much?
-6. Hunger and Sleep: Known: at 0 they give Starvation and Fatigue (Status Effects.md). Open: how fast do Hunger and Sleep drain?
-7. Stats: what value range do the elements have?
-8. Overweight: how much damage does Overweight deal per turn, and can it defeat the character?
-9. Ranged exp: Known: landing a ranged attack with a bow gives 10 raw exp to the Bow skill. Open: what gives Ranged style, Crossbow and Gun exp, and how much?
-10. Evasion skill exp: how much raw skill exp does the Evasion skill get each time an attack against the character misses, and does an attack that misses a Neutral or Friendly character count?
-11. Base roll of Barehanded attacks: it is undecided (shields have no dice; every weapon, ranged included, has its own dice). What does it roll?
-12. Karma amounts: how much do completing and failing quests, breaking things and picking things up change Karma?
-13. Affinity from quests: Known: expiring or abandoning a town quest lowers Affinity with the quest giver. Open: by how much?
-14. Trade price penalties: how large are the Disliked (severe) and Distrustful (minor) penalties?
-15. Healer cost: Known: based on the level of the characters revived. Open: the formula.
-16. Job output: what and how much does each resident job (Farming, Lumber, Mining, Fishing, Training, Crafting) produce per day?
-17. Item value: Known: calculated from the base value, material and quality (Items.md). Open: the formula, and how a material changes an item's weight.
-18. Quality: Known: the tiers are Poor, Normal, Good, Excellent and Masterwork; production skills raise quality; uncrafted items roll quality with Normal most likely (Items.md). Open: how is a crafted item's quality calculated, and what are the odds of each tier for an uncrafted item?
-19. Shipping chest: Known: it sells its contents every day at 06:00 and splits the Moni among all online player characters (Settlement.md). Open: what price does each object sell for (its item value, or what a General Merchant would pay), and how is Moni split when it does not divide evenly?
-20. Throwing: Known: throw distance depends on STR; a thrown item that hits a character deals damage and drops on that character's tile (Controls.md). Open: the throw distance formula, how much damage a thrown item deals, and where a thrown character lands.
-
 ## Characters and Progression
 
-21. MAG: Known: MAG is levelled by skills and food like the other core attributes and adds 3 per level to Max SP. Open: its full name (assumed Magic), which skills and foods train it, and the starting MAG and CHA of each species.
+1. MAG: Known: MAG is levelled by skills and food like the other core attributes and adds 3 per level to Max SP. Open: its full name (assumed Magic), which skills and foods train it, and the starting MAG and CHA of each species.
 
 ## Stats and Survival
 
-22. Sleeping: Known: it restores all HP, SP, Sleep and Stamina and passes 8 in-game hours. Open: how is sleeping started (does it need a bed?), how fast does it fast-forward time, and what happens to the 8 hours when another player needs time and the fast-forward stops?
+2. Sleeping: Known: it restores all HP, SP, Sleep and Stamina and passes 8 in-game hours. Open: how is sleeping started (does it need a bed?)
 
 ## Skills
 
-23. Job skills: Known: the Crafting job trains Crafting and the Fishing job trains Fishing. Open: which skill does the Training job train? Assumption to confirm: the Farming and Mining jobs train their namesake skills and the Lumber job trains Carpentry.
-24. Skill links: which attribute do the weapon skills (Sword, Mace, Spear, Dagger, Bow, Crossbow, Gun) and armor skills (Heavy Armor, Light Armor) train? Known: Lactation and Egg Laying train END.
+3. Job skills: Known: the Crafting job trains Crafting and the Fishing job trains Fishing. Open: which skill does the Training job train?
 
 ## Combat and Hit Rules
 
-25. Wielding style skills: Known: weapon skills feed ToHitBase and Raw Damage and unlock no abilities. Open: what do the levels of the style skills (Two Handed, Dual Wield, Shield, Barehanded, Ranged) do?
-26. Wielding style effects on the hit check are to be written later in a different area (your note). Parent Attribute is the weapon skill's attribute and still depends on question 24.
-
-## NPCs and Relationships
-
-27. Master Moni confiscation: what happens if the player cannot pay?
+4. Wielding style skills: Known: weapon skills feed ToHitBase and Raw Damage and unlock no abilities. Open: what do the levels of the style skills (Two Handed, Dual Wield, Shield, Barehanded, Ranged) do?
+5. Wielding style effects on the hit check are to be written later in a different area (your note).
+6. Dual Wield: the hit and damage checks use the Weapon Skill, dice and hit bonus of "the weapon", and a character can wield several. Which weapon does an attack use, and does one attack action swing once or once per weapon?
 
 ## Settlements and Jobs
 
-28. Max Population: what decides a settlement's max Population (beds, houses, food)?
-29. Starting settlement: Known: it is not related to any NPC settlement. Open: where does it sit on the world map?
+7. Starting settlement: Known: it is not related to any NPC settlement. Open: where does it sit on the world map?
+8. Settlement expansion: Known: player settlements start at 50 x 50 tiles and can expand up to 100 x 100 tiles. Open: how does a settlement expand, in what steps, and at what cost?
 
 # Clarifying Questions
 
 An existing requirement is ambiguous or incomplete, and its intended meaning needs confirming.
 
-## Items, Economy and Quests
-
-30. Loot tables: Known: monsters have loot tables (Death.md). Open: is a loot table rolled when the monster spawns (into its inventory) or when it is defeated, and does LUK affect the roll (Stats.md says LUK drives loot drops)?
+None open.
 
 # Contradiction Questions
 
 Requirements contradict each other, or code, tests or other documents contradict the requirements. These need a decision, not an answer.
 
-None open.
+9. Disliked trading: a Disliked NPC refuses dialogue, but it also applies a severe trade price penalty, and Store is a dialogue option. Does refusing dialogue leave the Store open, or does the penalty never apply?
+
+# Provisional Equations
+
+Equations an agent constructed so the first version can be built. Each is marked `[Provisional]` in the file named here (see [[README#Provisional Equations]]). Confirm or replace each one; once confirmed, remove its `[Provisional]` markers and its entry here. These were not chosen by the user.
+
+## Characters and Progression
+
+10. Food exp: raw attribute exp equals the Hunger restored, and food cannot be eaten at full Hunger (Items.md, Edible).
+11. Potential: a level-up lowers the temporary part by a tenth of Potential; sleeping restores half of the loss (Progression.md).
+12. Flat values: added on top of the formula constants; weight is in grams (Stats.md, Attributes).
+13. Healing: `Heal + Max HP × Heal Percent / 100` from food and items (Items.md, Edible).
+14. Stamina costs: a 1 in 100 chance per local step, 1 per world map step, 1 per turn of harvesting-type work; no work at 0 Stamina (Stats.md, Stamina Costs).
+15. Hunger and Sleep: 10 per clock hour; hungry below a quarter of Max Hunger. The rates assume Max Hunger and Max Sleep of 240, and those species cells are still empty content (Stats.md, Hunger and Sleep Drain).
+16. Overweight: damage grows with the excess weight; it cannot defeat the character (Status Effects.md).
+17. Sleep fast-forward: 40 times the normal rate; if another player needs time, the rest passes at the normal rate (Turn Rules.md, Pacing).
+18. NPC spawn scaling: nothing else makes a higher-level NPC stronger, because a level gives only a trait point. A level L NPC adds `L - 1` to attributes and `2 × (L - 1)` to its starting skills (NPC AI.md, Levelling).
+
+## Skills and Combat
+
+19. Skill links: Sword and Mace train STR, Spear and Heavy Armor train END, Dagger, Bow and Light Armor train DEX, Crossbow and Gun train PER. These decide Parent Attribute in the hit and damage checks (Skills.md, Skill Catalog).
+20. Combat exp: Crossbow, Gun, Ranged, Barehanded, Evasion and armor skills all give 10 raw exp per event; Evasion counts a miss whatever the relation (Skills.md, Combat Skill Exp).
+21. Production exp: 10 raw exp per turn of the action (Skills.md, Production Skill Exp).
+22. Barehanded base roll: the Armor Dice pattern applied to the Barehanded skill, from 1d5 at skill 0 to 2d8 at skill 40, with WIL as Parent Attribute (Hit Rules.md, Damage Check).
+23. Throwing: range is `2 + STR / 4`; a thrown item makes a ranged hit check and its damage comes from its weight (Controls.md, Throwing).
+
+## Items and Economy
+
+24. Item value and weight: Quality changes value by 25% per Bonus point; materials give a value and a weight percentage (Items.md).
+25. Quality rolls: uncrafted odds are 20/60/15/4/1%; crafted items add Production Power to the roll (Items.md, Rolling Quality).
+26. Loot tables: rolled on defeat; the killer's LUK multiplies each Drop Chance (Death.md, Defeat and Drops).
+27. Trade prices: CHA Discount tends towards 50, so Buy Price stays above Sell Price at any CHA. Disliked is +50 and Distrustful is +15 (Settlement.md, Trade Prices).
+28. Trading exp: `min(1 + Price / 100, 100)` raw exp per purchase (Skills.md, Trading).
+29. Shipping: each object sells at 25% of Item Value; the remainder of the split goes out in slot order (Settlement.md, Shipping).
+30. Healer cost: 10 times the character exp formula, so 800 Moni at level 1 and 3,500 at level 10 (Settlement.md, NPC Classes).
+31. Unpaid master: a player who cannot pay gives what they have, and the rest is forgiven (Companions.md, Moni Confiscation).
+32. Master comparisons: weapon and armor stat scores, and food by Nutrition (Companions.md, Confiscation).
+
+## World and Settlements
+
+33. Karma: quests are +2 and -2; breaking or picking up in an NPC settlement is -1. Karma below 0 is evil and Karma starts at 0, so a new player's first pick-up in an NPC settlement makes them evil (Affinity and Karma.md, Karma).
+34. Quest Affinity: expiring or abandoning a town quest costs 25 (Quests.md).
+35. Town quests: Quest Level, time limit of 12 to 48 hours, monster count and base pay (Quests.md).
+36. Job output: Work Output is `1 + curve(Job Skill, 20, 10) / 5`, 100 raw exp per day, and the Farming, Mining and Lumber job skills (Settlement Jobs.md, Work).
+37. Personal crafting: 3 turns and 30 raw exp (Buildings.md, Production Stations).
+38. Max Population: `Map Width / 5`; it blocks buying and recruiting only (Settlement.md, Settlement Attributes).
+39. Enemy count: `min(20, 5 + Danger Rating / 2 + rnd(6))` per wild map (World.md, Enemy Spawning).
+40. Crop growth: 3 days on the world clock (Tools.md, Farming).
+41. Fishing: 3 turns, and Catch Chance from 50% up to 95% (Tools.md, Fishing).
 
 # Deferred Questions
 
@@ -82,28 +99,29 @@ Questions for systems deferred from the first version (see [[README#First-Versio
 
 ## Cultivation
 
-31. Meditation: Stats.md lists meditation as a way to restore SP. How does meditation work, and how much SP does it restore?
-32. Breakthrough failure effects: Known: Starvation and Fatigue are defined (Status Effects.md). Open: what are the duration, stacking and penalty of the breakthrough failure effects?
-33. Breakthrough exp: Known: a breakthrough needs enough cultivation exp from manuals and an elemental breakthrough manual, with no other requirements. Open: how much cultivation exp does each tier need, and how much does a manual give?
-34. Breakthrough failure: which stats are permanently reduced, and by how much?
-35. Cultivation: what is each map's max SP, and how fast does map SP regenerate?
-36. Cultivation: what is element affinity from manuals, and how much does each reading give?
-37. Manuals: where are cultivation and breakthrough manuals obtained, and can NPCs read them?
-38. Cultivation: Known: each breakthrough manual gives a different stat bonus. Open: must the manual match the character's element?
+42. Elements: what value range do the elements have? Only cultivation tiers and breakthroughs raise them.
+43. Meditation: Stats.md lists meditation as a way to restore SP. How does meditation work, and how much SP does it restore?
+44. Breakthrough failure effects: Known: Starvation and Fatigue are defined (Status Effects.md). Open: what are the duration, stacking and penalty of the breakthrough failure effects?
+45. Breakthrough exp: Known: a breakthrough needs enough cultivation exp from manuals and an elemental breakthrough manual, with no other requirements. Open: how much cultivation exp does each tier need, and how much does a manual give?
+46. Breakthrough failure: which stats are permanently reduced, and by how much?
+47. Cultivation: what is each map's max SP, and how fast does map SP regenerate?
+48. Cultivation: what is element affinity from manuals, and how much does each reading give?
+49. Manuals: where are cultivation and breakthrough manuals obtained, and can NPCs read them?
+50. Cultivation: Known: each breakthrough manual gives a different stat bonus. Open: must the manual match the character's element?
 
 ## Offspring and Livestock Production
 
-39. Eggs: what percentage of eggs are fertilized, and how long does a fertilized egg take to hatch?
-40. Pasture: Known: each livestock consumes a fixed amount per day; a higher skill raises the success rate up to 50%. Open: how much pasture, and how much does each skill level raise the rate?
+51. Eggs: what percentage of eggs are fertilized, and how long does a fertilized egg take to hatch?
+52. Pasture: Known: each livestock consumes a fixed amount per day; a higher skill raises the success rate up to 50%. Open: how much pasture, and how much does each skill level raise the rate?
 
 ## Dungeons
 
-41. Dungeons: Known: several layers, higher Danger than wild maps, reset weekly. Open: how many layers (fixed or random), and does Danger rise per layer?
+53. Dungeons: Known: several layers, higher Danger than wild maps, reset weekly. Open: how many layers (fixed or random), and does Danger rise per layer?
 
 ## Humiliation
 
-42. Humiliation growth from deaths: what is the exact increase per death after day 90?
+54. Humiliation growth from deaths: what is the exact increase per death after day 90?
 
 ## Minigames
 
-43. Taiko Drum: what are the scoring rules and the target score?
+55. Taiko Drum: what are the scoring rules and the target score?
