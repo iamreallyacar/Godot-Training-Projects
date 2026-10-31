@@ -78,11 +78,14 @@ Questions whose open part is a formula, an amount, a rate or a range. Each was m
 
 39. Dungeons: Known: several layers, higher Danger than wild maps, reset weekly. Open: how many layers (fixed or random), and does Danger rise per layer?
 40. Minimap: what does the minimap show, given the world map has no fog?
+	- Minimap is unnecessary, remove any trace of a minimap
 
 ## Controls and User Interface
 
 41. Controls: how far can a grabbed item, furniture or character be thrown, and where does a thrown character land? (IDEAS.md has an old Atk-based idea; Atk no longer exists.)
+	- Throw distance will be affected by str. Formula not ready yet.
 42. Controls: what happens when a thrown item hits a character (damage, gift, nothing)?
+	- Damage. Item drops on the tile where the characters is hit
 
 ## Minigames
 
@@ -95,12 +98,13 @@ An existing requirement is ambiguous or incomplete, and its intended meaning nee
 ## Items, Economy and Quests
 
 44. Items: Known: the middle-click context menu has Grab and Drop. Which other actions does it have?
+	- Middle click menu should have all other possible interactions for the object in focus that aren't included in left and right click.
 45. Loot tables: Known: monsters have loot tables (Death.md). Open: is a loot table rolled when the monster spawns (into its inventory) or when it is defeated, and does LUK affect the roll (Stats.md says LUK drives loot drops)?
 
 ## Multiplayer
 
 46. Relocation Deed: Known: the destination map is claimed as it is and its contents stay; the old tile becomes an unclaimed wild map and resets. Open: do the old settlement's structures, items and residents move to the destination, or are they lost at the reset?
-
+	- Clarification: land claim deed claims a new land and the contents initially on the new land stays, land relocation deed moves a chosen claimed settlement to the world map tiles, the relocation deed moves the whole map across so the new area is fully replaced by the settlement that is moved, the old area will be reset to wild map
 # Contradiction Questions
 
 Requirements contradict each other, or code, tests or other documents contradict the requirements. These need a decision, not an answer.
@@ -108,3 +112,4 @@ Requirements contradict each other, or code, tests or other documents contradict
 ## Items, Economy and Quests
 
 47. Moni from town quests: your answer says town quests are currently the only source of Moni besides selling items and the shipping chest, but Quests.md says town quests reward their own quest currencies, not Moni. Do town quests reward Moni, quest currencies, or both?
+	- Town quest will reward a variety of currencies depending on the quest, the base pay will always be moni + an undecided currency.
