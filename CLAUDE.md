@@ -18,9 +18,7 @@
 
 ## Design Philosophy
 
-- Modularity
-- Maintainability
-- Flexibility
+See Integrated Systems, Modular Implementation in `Documentation/Game Design.md`.
 
 ## Coding Standards
 
@@ -37,7 +35,7 @@
 
 ## Guidelines
 
-- At the start of each session, clearly define the success criteria of the session so that the session can be carried out productively with an end goal in mind
+- When a request leaves the end goal open, state the goal you are working to before starting
 - Read relevant documents before responding to ensure that your response aligns with existing information
 - Questions for the user (`Documentation/Questions.md`) only point out contradictions or gaps: a missing formula, number, rule or decision that a planned requirement needs in order to function, or two documents that disagree. Never ask questions that explore possibilities of new content or features (for example "are there bosses?", "does Affinity decay?", "should species have special abilities?"). If a requirement works as written, there is no question to ask.
 - The same rule applies to the task list (`Documentation/Agent Task List.md`): tasks and their open items only cover gaps, contradictions and work the user asked for, never ideas that explore new content.
