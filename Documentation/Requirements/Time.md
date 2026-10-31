@@ -21,7 +21,7 @@ The turn system itself (Next Turn, who acts first, when time moves) is in [[Requ
 - A year has 12 months
 - Months have no names; they are counted from Month 1 to Month 12
 - Years are counted
-- A new world starts on Sunday, Day 1 of Month 1, Year 543
+- A new world starts at 06:00 on Sunday, Day 1 of Month 1, Year 543
 
 # Weekly Cycle
 
