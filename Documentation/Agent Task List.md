@@ -25,6 +25,20 @@ Done when the user can launch the game, walk up to the enemy, fight it and win o
 
 Not in the slice: settlements, inventory, equipment, crafting, quests, NPC recruitment, saving, the world map, a second player and any UI beyond what the fight needs.
 
+## Framework Slice
+
+Starts when the First Slice is done, before any content system such as inventory or settlements. The user chose this order on 2026-10-31. It completes the bare minimum framework the rest of the game builds on, including the parts that cost the most to add late.
+
+- The full tag engine (`Requirements/Objects.md`): properties, merge rules, required tags, lifetime, stacking, location rules and the events tags react to
+- Saving and loading with versioning (`Requirements/Save and Load.md`)
+- A real network connection with a second player (`Requirements/Multiplayer.md`), which also removes the host's assumption of one player
+- A second map, with several maps active at once (`Requirements/Turn Rules.md`, When Time Moves)
+- Content data loading with its checks, enough to define the enemy entirely in content data
+
+Done when two players can play together, save and reload, with the enemy defined entirely in content data.
+
+Give this slice its own status table, as Slice Status does for the First Slice, when it starts.
+
 ## Slice Status
 
 Update this with every change; the rules are under Tracking in `Documentation/Architecture.md`. Status covers the whole heading, so a heading the slice only needs part of stays Partial.
@@ -33,13 +47,13 @@ Update this with every change; the rules are under Tracking in `Documentation/Ar
 | :--- | :--- | :--- | :--- |
 | Map | [[Requirements/World#Map Properties]] | Partial | Biome and Danger rating |
 | Map | [[Requirements/World#Map Sizes]] | Partial | Only wild maps exist; the slice needs nothing more |
-| Walking | [[Requirements/Controls#Controls]] | Not started | |
+| Walking | [[Requirements/Controls#Controls]] | Partial | WASD walks, paced by a view timer until the turn system exists; no H hold |
 | Walking | [[Requirements/Controls#Pathfinding]] | Not started | |
 | Turn system | [[Requirements/Turn Rules#Next Turn]] | Not started | |
 | Turn system | [[Requirements/Turn Rules#When Time Moves]] | Not started | |
 | Turn system | [[Requirements/Turn Rules#Pacing]] | Not started | |
 | Turn system | [[Requirements/Turn Rules#Who Acts]] | Not started | |
-| Turn system | [[Requirements/Turn Rules#What a Turn Costs]] | Not started | |
+| Turn system | [[Requirements/Turn Rules#What a Turn Costs]] | Partial | Only a blocked move doing nothing; Next Turn does not exist yet |
 | Turn system | [[Requirements/Turn Rules#Player Actions Over Several Turns]] | Not started | |
 | Enemy | [[Requirements/NPC AI#Sight]] | Not started | |
 | Enemy | [[Requirements/NPC AI#Enemy Behavior]] | Not started | |
@@ -57,7 +71,7 @@ Update this with every change; the rules are under Tracking in `Documentation/Ar
 | Objects | [[Requirements/Objects#Tags]] | Not started | |
 | Objects | [[Requirements/Objects#Location]] | Partial | Only on a tile, and no location rules |
 | Objects | [[Requirements/Objects#Sprite]] | Partial | The player sprite is 32 x 48, not 48 x 48 |
-| Host and client | [[Requirements/Turn Rules#Multiplayer and Defeat]] | Partial | The host sends the map on join; no actions, turns or defeat yet |
+| Host and client | [[Requirements/Turn Rules#Multiplayer and Defeat]] | Partial | Clients send actions and get results; no turns or defeat yet |
 
 ## Agent Task
 
@@ -66,11 +80,12 @@ Update this with every change; the rules are under Tracking in `Documentation/Ar
 	- Decided: merged values are calculated, not saved.
 2. Build the First Slice, test first, using gdUnit4 (`godot-final-project/run_tests.sh`).
 	- Progress is in Slice Status above.
-	- Next step: walking, by mouse and WASD, as an action the client sends to the host.
-	- Move new-game setup from `GameHost` into `simulation/` when walking adds the first rule, so the host only coordinates (Host and Client in `Architecture.md`).
+	- Next step: the turn system, replacing the step timer in `view/player_input.gd`.
+	- After that: mouse pathfinding, because a path does one step per turn and has nothing to advance it until turns exist. Then the enemy.
 	- Put content the slice uses into content data as it is needed, not the whole catalog at once.
 	- Give the two uncatalogued values the slice needs placeholder numbers: Human Max HP flat value and the enemy's species entry.
-3. After the slice works, ask the user which system to build next.
+3. After the First Slice works, build the Framework Slice.
+4. After the Framework Slice works, ask the user which system to build next.
 
 ## Backlog
 

@@ -100,6 +100,11 @@ Equations an agent constructed so the first version can be built. Each is marked
 57. Unbuilt tags: the Character tag leaves out the tags of systems not built yet, and they are added when those systems are built (Characters.md).
 58. Unplanned tag combinations: any combination is possible, and one that reaches behaviour no requirement plans fails with an error until a rule is added (Game Design.md, Everything Is an Object with Tags).
 
+## Controls
+
+59. Held movement keys: the step repeats every 0.2 seconds (Controls.md, Controls).
+60. Diagonal into a map edge: the step is blocked and does not slide along the edge (Controls.md, Controls).
+
 # Deferred Questions
 
 Questions for systems deferred from the first version (see [[README#First-Version Scope]]). They wait until their system is brought into scope.

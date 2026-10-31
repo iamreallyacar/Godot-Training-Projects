@@ -18,9 +18,10 @@ Three layers, in `godot-final-project/scripts/`. Each only talks to the one next
 
 Every feature follows these rules, including in single-player, which is a host with no remote clients.
 
-- Only `GameHost` owns the simulation; it passes actions in and sends results out, and the rules in `simulation/` decide what happens
+- Only `GameHost` owns the simulation, a `GameWorld`; it passes actions in and sends results out, and the rules in `simulation/` decide what happens
 - A client sends actions to the host and never changes state itself
-- The host sends results to clients as plain Dictionaries, so they can go over a real connection later
+- Actions and results are plain Dictionaries with a `type`, so they can go over a real connection later; `GameWorld.apply_action` takes an action and returns its results, and an action that does nothing returns none
+- `view/player_input.gd` turns held keys into actions; the client's `action_sent` signal carries them, so the client holds no reference to the host
 - `GameClient` holds only what it was told; the view draws from that
 - The host's own player is an ordinary client of its own host
 
@@ -32,6 +33,7 @@ The two are connected directly for now. A real network connection replaces that 
 | :--- | :--- |
 | A rule, formula or piece of game state | `simulation/`, with a test first |
 | A shared formula from `Requirements/Arithmetic.md` | `simulation/arithmetic.gd` |
+| A new kind of action or result | `GameWorld.apply_action`, then `GameClient.receive_result` |
 | Something new players need to be told | The host's results, then `GameClient`, then the view |
 | Something drawn on screen | `view/` |
 | A named thing such as a species or item | `godot-final-project/data/content/`, once content data exists |
