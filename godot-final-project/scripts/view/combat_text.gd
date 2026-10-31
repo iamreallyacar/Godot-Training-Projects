@@ -19,8 +19,10 @@ static func text_for(hit: bool, damage: int) -> String:
 	return str(damage) if hit else MISS_TEXT
 
 
-# Starts showing the attacks a client hears about
+# Starts showing the attacks a client hears about, in place of any client shown before
 func show_client(new_client: GameClient, new_map_view: MapView) -> void:
+	if client != null:
+		client.object_attacked.disconnect(_on_object_attacked)
 	client = new_client
 	map_view = new_map_view
 	z_index = DRAW_ORDER

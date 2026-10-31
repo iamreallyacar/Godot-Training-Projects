@@ -1,0 +1,43 @@
+{
+	"tags": [
+		{
+			"name": "Slime",
+			"description": "A placeholder enemy that stands still.",
+			"requires": ["Character"],
+			"exclusive_group": "species",
+			"lifetime": "permanent",
+			"added_again": "nothing",
+			"works_in": ["everywhere"],
+			"properties": {
+				"name": "Slime",
+				"sprite": "res://assets/resources/resource_rock_placeholder.png",
+				"max_hp_flat": 0,
+				"attr.STR": 2,
+				"attr.END": 1,
+				"attr.DEX": 3,
+				"attr.PER": 6,
+				"attr.LER": 1,
+				"attr.WIL": 2,
+				"attr.CHA": 0,
+				"attr.MAG": 0,
+				"attr.LUK": 0,
+				"attr.SPD": 100
+			},
+			"reacts_to": []
+		}
+	],
+	"objects": [
+		{
+			"id": "slime",
+			"tags": [
+				{"tag": "Slime", "properties": {}, "values": {}},
+				{"tag": "Actor", "properties": {}, "values": {"group": "Default Hostile"}}
+			]
+		}
+	],
+	"new_game": [
+		{"entry": "slime", "map": 1, "offset": [3, -2]},
+		{"entry": "slime", "map": 2, "offset": [3, -2]}
+	],
+	"retired_ids": []
+}

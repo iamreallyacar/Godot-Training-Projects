@@ -16,8 +16,8 @@ var _enemy: GameObject
 func before_test() -> void:
 	_world = NewGame.start()
 	_turns = TurnCycle.new(_world)
-	_player = _world.player
-	_enemy = _world.map.objects[1]
+	_player = _world.player_in_slot(1)
+	_enemy = _world.start_map().objects[1]
 	_player.tile = _enemy.tile + Vector2i(1, 1)
 
 

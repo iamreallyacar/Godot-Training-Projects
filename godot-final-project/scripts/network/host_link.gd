@@ -1,0 +1,93 @@
+class_name HostLink
+extends RefCounted
+# The host's end of the real connection: turns ENet peers into clients of a GameHost. It decides no rules,
+# and it reads nothing from a peer except actions (see Documentation/Architecture.md, Host and Client)
+
+const SESSION_FULL: String = "This game session is full."
+const HOST_LOADED: String = "The host loaded a save."
+
+var _host: GameHost
+var _peer: ENetMultiplayerPeer = ENetMultiplayerPeer.new()
+
+# The clients connected here, by peer id
+var _clients: Dictionary[int, RemoteClient] = {}
+
+
+# Makes the link of a host
+func _init(host: GameHost) -> void:
+	_host = host
+	_host.client_dropped.connect(_on_client_dropped)
+
+
+# Opens the port for clients. ENet leaves a connection beyond its limit waiting with no reply, so the
+# limit is one above the 3 clients a session can have: a fourth client hears why it cannot join
+func open(port: int) -> Error:
+	var error: Error = _peer.create_server(port, GameWorld.MAX_PLAYERS)
+	if error == OK:
+		_peer.peer_connected.connect(_on_peer_connected)
+		_peer.peer_disconnected.connect(_on_peer_disconnected)
+	return error
+
+
+# Takes in what arrived since the last call; a game calls this every frame
+func poll() -> void:
+	_peer.poll()
+	while _peer.get_available_packet_count() > 0:
+		var sender: int = _peer.get_packet_peer()
+		_read_action(sender, _peer.get_var())
+
+
+# Closes the port, which every client sees as the host leaving
+func close() -> void:
+	_peer.close()
+
+
+# Gives a peer's action to its client. A peer can send anything, and objects are never decoded
+func _read_action(sender: int, value: Variant) -> void:
+	if not _clients.has(sender):
+		return
+	if not value is Dictionary:
+		push_error("Peer %d sent something that is not an action" % sender)
+		return
+	var action: Dictionary = value
+	_clients[sender].send_action(action)
+
+
+# Joins a new peer to the host, or tells it why not
+func _on_peer_connected(id: int) -> void:
+	if not _host.has_free_slot():
+		_send_away(id, SESSION_FULL)
+		return
+	var client: RemoteClient = RemoteClient.new(id, _send)
+	_clients[id] = client
+	_host.join(client)
+
+
+# Takes a peer's character out of the game. One already sent away is not in the list
+func _on_peer_disconnected(id: int) -> void:
+	if _clients.has(id):
+		_host.leave(_clients[id])
+		_clients.erase(id)
+
+
+# Sends away a client the host dropped; the host's own client has no peer
+func _on_client_dropped(client: GameClient) -> void:
+	var remote: RemoteClient = client as RemoteClient
+	if remote != null:
+		_clients.erase(remote.peer_id)
+		_send_away(remote.peer_id, HOST_LOADED)
+
+
+# Tells a peer why it is being disconnected. A disconnect waits for the message to arrive, because a client
+# drops whatever it has not read when the disconnect reaches it
+func _send_away(id: int, message: String) -> void:
+	_send(id, {"kind": LinkMessage.CLOSED, "message": message})
+	_peer.get_peer(id).peer_disconnect_later()
+
+
+# Sends a message to one peer
+func _send(id: int, message: Dictionary) -> void:
+	_peer.set_target_peer(id)
+	var error: Error = _peer.put_var(message)
+	if error != OK:
+		push_error("Could not send to peer %d: %s" % [id, error_string(error)])

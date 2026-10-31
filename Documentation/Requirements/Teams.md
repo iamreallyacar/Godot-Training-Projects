@@ -12,6 +12,7 @@ Which NPC presets start in which default group is in [[Requirements/NPC AI#NPC P
 - There are three default groups: Default Friendly, Default Neutral and Default Hostile
 - Pets and slaves that are not in a party belong to the Default Friendly group
 - A pet or slave is never an enemy of its own player
+- [Provisional] The `player_character` content entry is in the Default Friendly group, and taking a character slot moves it to that player's group
 
 # Relations
 
@@ -76,3 +77,4 @@ Which NPC presets start in which default group is in [[Requirements/NPC AI#NPC P
 - Names of objects with no group are white
 - Character names are colored this way in the world
 - Character names are colored this way in the UI labels
+- [Provisional] The shades are deep sky blue, lime green, tomato red and white

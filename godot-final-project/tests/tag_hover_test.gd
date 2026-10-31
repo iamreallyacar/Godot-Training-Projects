@@ -24,31 +24,38 @@ func test_an_object_without_hp_shows_no_hp_line() -> void:
 
 
 func test_a_client_finds_the_object_on_a_tile() -> void:
-	var host: GameHost = GameHost.new()
+	var host: GameHost = GameHost.new(NewGame.start())
 	var client: GameClient = GameClient.new()
 	host.join(client)
-	var enemy: GameObject = host.world.map.objects[1]
+	var enemy: GameObject = host.world.start_map().objects[1]
 	var entry: Dictionary = client.object_at(enemy.tile)
 	assert_int(entry["id"]).is_equal(enemy.id)
 
 
 func test_the_players_own_character_is_never_in_focus() -> void:
-	var host: GameHost = GameHost.new()
+	var host: GameHost = GameHost.new(NewGame.start())
 	var client: GameClient = GameClient.new()
 	host.join(client)
-	assert_dict(client.object_at(host.world.player.tile)).is_empty()
+	assert_dict(client.object_at(host.world.player_in_slot(1).tile)).is_empty()
 
 
 func test_an_empty_tile_has_no_object_in_focus() -> void:
-	var host: GameHost = GameHost.new()
+	var host: GameHost = GameHost.new(NewGame.start())
 	var client: GameClient = GameClient.new()
 	host.join(client)
 	assert_dict(client.object_at(Vector2i(0, 0))).is_empty()
 
 
+func test_the_tooltip_never_takes_a_click_meant_for_the_map() -> void:
+	var runner: GdUnitSceneRunner = scene_runner("res://scenes/main.tscn")
+	var hover: TagHover = runner.scene().get_node("Interface/TagHover")
+	assert_int(hover.mouse_filter).is_equal(Control.MOUSE_FILTER_IGNORE)
+
+
 func test_the_enemy_is_described_with_its_real_tags_in_the_scene() -> void:
 	var runner: GdUnitSceneRunner = scene_runner("res://scenes/main.tscn")
 	var scene: Node = runner.scene()
+	scene.call("start_game", false)
 	var client: GameClient = scene.get("client")
 	await runner.simulate_frames(1)
 	var enemy: Dictionary = client.objects[1]

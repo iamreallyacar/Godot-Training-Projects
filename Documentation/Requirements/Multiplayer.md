@@ -7,6 +7,8 @@
 - A game session has 1 host and up to 3 clients
 - Single-player is a host session with no clients
 - A joining client receives the game world state
+- [Provisional] A game session uses UDP port 7777
+- [Provisional] A client that joins a full session is told so and stays on the Title Screen
 
 # Character Slots
 
@@ -25,8 +27,11 @@
 - A character whose slot is not picked by an online player does not appear on the map
 - When a player disconnects, their character leaves the map
 - A disconnected player's character stays in its slot
+- [Provisional] A character that comes back stands on the tile and map it left, however long it was gone, and still owes the Next Turn it had
 - Slot characters are kept through saving and loading
 - Inventory, relationships, progression and quests belong to the character, not the player
+- [Provisional] Until joining clients can pick a slot, a joining client takes the lowest slot no online player has
+- [Provisional] Until character creation exists, an empty slot gets a new character from the `player_character` content entry, standing beside the map center, one tile to the right for each slot after the first
 
 ## Example
 
@@ -49,6 +54,7 @@
 
 - Only the host can save and load (see [[Requirements/Save and Load]])
 - Only the host can change gameplay settings (see [[Requirements/User Interface#Settings]])
+- [Provisional] The host checks the shape of everything a client sends; anything of the wrong shape is logged and ignored, and the client stays connected
 - When the host leaves, all clients are returned to the Title Screen
 - Those clients see a message saying the host left
 - The host sees a warning before quitting while clients are connected

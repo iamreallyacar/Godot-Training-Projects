@@ -6,7 +6,7 @@ The user closed the requirements phase on 2026-10-31. Building comes first now; 
 
 ## Next Session
 
-The tag engine and the minimal enemy are built: a player can hover the enemy, attack it with the real hit and damage rules, and defeat it. Next: continue Agent Task 2 with the next item in its order, content data loading with its checks.
+The First Slice's done condition is met. Two real game processes connect over ENet, one ticking Let Others Join and the other pressing Join Game, and on two maps each finds a Slime from content data and defeats it; the host saves and loads, the client returns to the Title Screen, joins again and sees the same state. The save and the load were also proved from an exported pack. The user has not played it yet. Next: the user plays it, then Agent Task 3, the Second Slice, which has no work started. Give it its own check against Slice Status first.
 
 ## First Slice
 
@@ -14,14 +14,14 @@ The user reorganized the slices on 2026-10-31: the First Slice is now only what 
 
 Membership rule: an item belongs here only if it fixes a data shape or a flow of control that every later feature touches and that costs much more to add later. Everything else goes to the Second Slice.
 
-Already built: the map, WASD walking, the turn cycle, the host and client structure for one player, and the first tags (Actor, Attributes with SPD).
+Already built: everything below. The First Slice is done.
 
 - The full tag engine (`Requirements/Objects.md`): properties, merge rules, required tags, lifetime, stacking, location rules and the events tags react to. Its user: the player's attack and the defeat of the enemy
 - Several active maps in `TurnCycle`, and a second map with one exit to it (`Requirements/Turn Rules.md`, When Time Moves)
 - More than one player in the host. Its user: a second client in the same process
 - Content data loading with its checks, with the enemy defined entirely in content data
 - Saving and loading with versioning, thin: the players, the enemy and the maps (`Requirements/Save and Load.md`)
-- A real network connection carrying the second player (`Requirements/Multiplayer.md`) `[Provisional]`: thin ENet link; moves to the Second Slice if it proves large
+- A real network connection carrying the second player (`Requirements/Multiplayer.md`): thin ENet link
 - A minimal enemy: it stands still, can be hit by the player's attack using the real hit and damage formulas (`Requirements/Hit Rules.md`, `Requirements/Arithmetic.md`), and leaves the map when defeated
 
 Done when two clients on two maps can find an enemy loaded from content data, hit it until it is defeated, save, reload, and see the same state, with tests passing.
@@ -60,27 +60,32 @@ Update this with every change; the rules are under Tracking in `Documentation/Ar
 | 1 · Tag engine    | [[Requirements/Stats#Stats]]                                  | Partial     | Only HP; no max value clamp                                                                        |
 | 1 · Tag engine    | [[Requirements/Stats#Stat Tags]]                              | Partial     | Only Health and Attributes; exp and Potential are not built                                        |
 | 1 · Tag engine    | [[Requirements/Stats#Attributes]]                             | Partial     | Only Max HP; no percentage modifiers; Max HP clamp is not built                                    |
-| 1 · Attacks       | [[Requirements/Teams#Groups]]                                 | Partial     | Only one player's group and Default Hostile are in play                                            |
+| 1 · Attacks       | [[Requirements/Teams#Groups]]                                 | Partial     | Only player groups and Default Hostile are in play; no parties                                     |
+| 1 · Players       | [[Requirements/Teams#Display]]                                | Partial     | Only the tooltip's name is coloured; no names in the world or Info Hub                             |
 | 1 · Attacks       | [[Requirements/Teams#Relations]]                              | Partial     | Default relations only; relations do not change yet                                                |
 | 1 · Attacks       | [[Requirements/Teams#Tiles]]                                  | Partial     | A player cannot step onto an enemy; the rest needs NPCs that move                                  |
-| 1 · Walking       | [[Requirements/Controls#Focus]]                               | Partial     | Hover and click take the first object; no order on a tile, no scroll; the tooltip is a fixed box   |
-| 1 · Content data  | [[Requirements/Objects#Content Entries]]                      | Partial | No load checks; no generated Markdown tables |
+| 1 · Walking       | [[Requirements/Controls#Focus]]                               | Partial     | Order on a tile is by relation only; no interaction rank or arrival ties, no scroll; the tooltip is a fixed box |
+| 1 · Content data  | [[Requirements/Objects#Content Entries]]                      | Partial | No generated Markdown tables |
 | 1 · Content data  | [[Requirements/Species#Base Stats]]                           | Partial | Only Human and Slime are content data; no Max Stamina or Max Carry Weight flat values |
-| 1 · Maps          | [[Requirements/World#Map Properties]]                         | Partial     | Biome and Danger rating                                                                            |
-| 1 · Maps          | [[Requirements/World#Map Sizes]]                              | Partial     | Only wild maps exist; several maps are not in play                                                 |
-| 1 · Maps          | [[Requirements/World#Entering and Leaving Maps]]              | Not started | Slice needs one exit to the second map                                                             |
-| 1 · Turn system   | [[Requirements/Turn Rules#Next Turn]]                         | Partial     | No saving or changing maps; an NPC only waits, and none is in play yet                             |
-| 1 · Turn system   | [[Requirements/Turn Rules#When Time Moves]]                   | Partial     | No clock, Hold, or several maps; cycle stops are not built                                         |
-| 1 · Turn system   | [[Requirements/Turn Rules#Pacing]]                            | Partial     | No sleep fast-forward; only one player; animations do not exist                                    |
-| 1 · Turn system   | [[Requirements/Turn Rules#Who Acts]]                          | Partial     | Only one player; order among Actors cannot be seen until the enemy exists                          |
+| 1 · Maps          | [[Requirements/World#Map Properties]]                         | Partial     | Danger rating; only the Field and Forest biomes, with no terrain                                   |
+| 1 · Maps          | [[Requirements/World#Map Sizes]]                              | Partial     | Only wild maps exist                                                                               |
+| 1 · Maps          | [[Requirements/World#Entering and Leaving Maps]]              | Partial     | No world map, so no entering by E or the enter icon, no walking off the edge and no party members; one exit tile between two maps stands in |
+| 1 · Turn system   | [[Requirements/Turn Rules#Next Turn]]                         | Partial     | An NPC only waits                                                                                  |
+| 1 · Turn system   | [[Requirements/Turn Rules#When Time Moves]]                   | Partial     | No clock or Hold; of the cycle stops, only loading a save is built                                 |
+| 1 · Turn system   | [[Requirements/Turn Rules#Pacing]]                            | Partial     | No sleep fast-forward; animations do not exist                                                     |
+| 1 · Turn system   | [[Requirements/Turn Rules#Who Acts]]                          | Done        |                                                                                                    |
 | 1 · Turn system   | [[Requirements/Turn Rules#What a Turn Costs]]                 | Partial     | An NPC only waits; no world map, drops or pickups                                                  |
-| 1 · Players       | [[Requirements/Turn Rules#Multiplayer and Defeat]]            | Partial     | Host decides turns for one player; only a defeated NPC exists                                      |
-| 1 · Players       | [[Requirements/Multiplayer#Joining]]                          | Not started |                                                                                                    |
-| 1 · Players       | [[Requirements/Multiplayer#Character Slots]]                  | Not started |                                                                                                    |
-| 1 · Players       | [[Requirements/Multiplayer#Shared World]]                     | Not started |                                                                                                    |
-| 1 · Save and load | [[Requirements/Save and Load#Saving]]                         | Not started |                                                                                                    |
-| 1 · Save and load | [[Requirements/Save and Load#Save Contents]]                  | Not started |                                                                                                    |
-| 1 · Save and load | [[Requirements/Save and Load#Loading]]                        | Not started |                                                                                                    |
+| 1 · Players       | [[Requirements/Turn Rules#Multiplayer and Defeat]]            | Partial     | Only a defeated NPC exists                                                                         |
+| 1 · Network       | [[Requirements/Multiplayer#Joining]]                          | Done        |                                                                                                    |
+| 1 · Players       | [[Requirements/Multiplayer#Character Slots]]                  | Partial     | No slot picking or character creation; a client takes the lowest free slot                         |
+| 1 · Players       | [[Requirements/Multiplayer#Shared World]]                     | Partial     | No parties, and no clock to share                                                                  |
+| 1 · Network       | [[Requirements/Multiplayer#Host Controls]]                    | Partial     | No gameplay settings; no warning before quitting, returning to the title or loading while clients are connected |
+| 1 · Network       | [[Requirements/User Interface#Title Screen]]                  | Partial     | Only New Game, Let Others Join, Address and Join Game; New Game starts at once as no Character Creation exists, and nothing leads back to it from the host's game |
+| 1 · Save and load | [[Requirements/Save and Load#Saving]]                         | Partial     | A game takes its number on its first save, as nothing creates a game; no Delete, so "not reused" has nothing to do. Autosave and Leaving are not built |
+| 1 · Save and load | [[Requirements/Save and Load#Save Contents]]                  | Partial     | No clock, items or inventories exist to save                                                       |
+| 1 · Save and load | [[Requirements/Save and Load#Loading]]                        | Partial     | No Resume or Load Game on the Title Screen, and no slot picking when clients reconnect; no warning before loading |
+| 1 · Save and load | [[Requirements/User Interface#Pause Menu]]                    | Partial     | Only Resume, Save Game and Load Game, the last two in the host's window; no Pause Button on the Game Screen |
+| 1 · Save and load | [[Requirements/User Interface#Save List]]                     | Partial     | Entries show only the name and date; no details on the side and no Delete                          |
 | 1 · Attacks       | [[Requirements/Auto Combat#Single Attacks]]                   | Partial     | No attack preferences, so reach is always 1 tile; out of range does nothing until pathfinding; no middle-click Attack |
 | 1 · Attacks       | [[Requirements/Hit Rules#Hit Check]]                          | Partial     | Barehanded melee only; skills and Dodge read 0                                                     |
 | 1 · Attacks       | [[Requirements/Hit Rules#Damage Check]]                       | Partial     | Barehanded only                                                                                    |
@@ -101,17 +106,13 @@ Update this with every change; the rules are under Tracking in `Documentation/Ar
 ## Agent Task
 
 1. Keep `Documentation/Architecture.md` current as the slice grows.
-	- Not written yet, needed when their systems are built: content data layout and load checks (JSON under `godot-final-project/data/content/`, ids unique and never reused, every check fails loudly), and save format and versioning.
 	- Decided: merged values are calculated, not saved.
 2. Build the First Slice, test first, using gdUnit4 (`godot-final-project/run_tests.sh`).
 	- Progress is in Slice Status above; rows marked 1 are this slice.
 	- Order, because each step builds on the one before: the tag engine with the player's attack and the enemy's defeat as its user; content data with the enemy defined in it; more than one player in the host; several maps in `TurnCycle` and the exit to the second one; saving and loading; the real network connection.
 	- Put content the slice uses into content data as it is needed, not the whole catalog at once.
 	- Deferred to the step they belong to, so they are not lost:
-		- More than one player: `TurnCycle` must check `can_apply` just before paying, or a player whose target another player has just defeated pays for nothing. Snapshots become per viewer, as Focus order and relation colours need.
-		- Several maps: ids move from `GameMap` to the world; a location gains a map id; `_actors` sorts by id explicitly.
-		- Saving and loading: `GameHost` takes its world as an argument; tags are saved as an ordered array, as add order decides event order; the world's random state is saved; decide how a tag's own properties are stored.
-		- Real network connection: client input is checked at the host and never reaches an `assert`; find out whether `assert` survives export builds; `data/content/*.json` must be included in exports.
+		- Real network connection: client input is checked at the host and never reaches an `assert`, including a fifth client at `GameHost.free_slot`; a disconnect takes the character off the map and frees its slot for picking, and such a character must still be saved, as `WorldSave` holds only what is on a map and stops on a slot's character that is not; only the host's window offers Save Game and Load Game; `GameHost.load_world` keeps clients connected, which a real connection replaces with returning them to the Title Screen; find out whether `assert` survives export builds, as `ContentFile.load_folder` stops bad content with one; `data/content/*.json` must be included in exports.
 		- First stat that can drop: the Max HP clamp in `Requirements/Stats.md`.
 		- First status effect: Lifetime in `Architecture.md`.
 3. After the First Slice works, build the Second Slice.

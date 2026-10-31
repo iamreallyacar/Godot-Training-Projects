@@ -19,7 +19,7 @@
 | AST-6 | res://assets/resources/resource_rock_placeholder.png | Harvestable rock natural resource sprite (48x48); also stands in for the Slime enemy until it has its own sprite | Implemented |
 | AST-7 | res://assets/resources/resource_tree_placeholder.png | Harvestable tree natural resource sprite (48x48) | Implemented |
 | AST-8 | res://assets/structures/structure_door_front_closed_placeholder.png | Front-facing closed door boundary structure sprite (48x54) | Implemented |
-| AST-9 | res://assets/structures/structure_door_front_open_placeholder.png | Front-facing open door boundary structure sprite (48x54) | Implemented |
+| AST-9 | res://assets/structures/structure_door_front_open_placeholder.png | Front-facing open door boundary structure sprite (48x54); also stands in for the Trail map exit until it has its own sprite | Implemented |
 | AST-10 | res://assets/structures/structure_door_side_closed_placeholder.png | Side-facing closed door boundary structure sprite (6x96) | Implemented |
 | AST-11 | res://assets/structures/structure_door_side_open_placeholder.png | Side-facing open door boundary structure sprite (6x96) | Implemented |
 | AST-12 | res://assets/structures/structure_wall_front_placeholder.png | Front-facing wall boundary structure sprite (48x54) | Implemented |

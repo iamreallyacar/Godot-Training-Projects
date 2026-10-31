@@ -7,6 +7,12 @@ var _definitions: Dictionary[StringName, TagDefinition] = {}
 # Makes a mechanic tag from its values, by tag name; a content tag has none
 var _factories: Dictionary[StringName, Callable] = {}
 
+# Says what is wrong with a tag's values in a content entry, by tag name, for a tag that takes any
+var _value_checks: Dictionary[StringName, Callable] = {}
+
+# Says what is wrong with a tag's values in a save, for a tag whose saved state differs from its content
+var _saved_value_checks: Dictionary[StringName, Callable] = {}
+
 
 # Makes a catalog that knows every mechanic tag
 func _init() -> void:
@@ -14,12 +20,50 @@ func _init() -> void:
 	_add_mechanic_tag(ActorTag.DEFINITION, ActorTag.from_values)
 	_add_mechanic_tag(HealthTag.DEFINITION, HealthTag.from_values)
 	_add_mechanic_tag(CharacterTag.DEFINITION, CharacterTag.from_values)
+	_add_mechanic_tag(MapExitTag.DEFINITION, MapExitTag.from_values)
+	_value_checks[AttributesTag.NAME] = AttributesTag.value_problems
+	_value_checks[ActorTag.NAME] = ActorTag.value_problems
+	_value_checks[MapExitTag.NAME] = MapExitTag.value_problems
+	_saved_value_checks[AttributesTag.NAME] = AttributesTag.saved_value_problems
+	_saved_value_checks[ActorTag.NAME] = ActorTag.saved_value_problems
+	_saved_value_checks[HealthTag.NAME] = HealthTag.saved_value_problems
 
 
 # Adds a tag that is plain data, such as a species
 func add_content_tag(definition: TagDefinition) -> void:
 	assert(not _definitions.has(definition.name), "Tag %s is declared twice" % definition.name)
 	_definitions[definition.name] = definition
+
+
+# Returns whether a tag exists
+func knows(tag_name: StringName) -> bool:
+	return _definitions.has(tag_name)
+
+
+# Returns a tag's declaration
+func definition(tag_name: StringName) -> TagDefinition:
+	assert(knows(tag_name), "No tag is called %s" % tag_name)
+	return _definitions[tag_name]
+
+
+# Returns what is wrong with a tag's values in a content entry; a new object's state is not content
+func value_problems(tag_name: StringName, values: Dictionary) -> Array[String]:
+	if _value_checks.has(tag_name):
+		var found: Array[String] = _value_checks[tag_name].call(values)
+		return found
+	if values.is_empty():
+		return []
+	if _factories.has(tag_name):
+		return ["%s takes no values from content data" % tag_name]
+	return ["Content tag %s keeps no values" % tag_name]
+
+
+# Returns what is wrong with a tag's values in a save
+func saved_value_problems(tag_name: StringName, values: Dictionary) -> Array[String]:
+	if _saved_value_checks.has(tag_name):
+		var found: Array[String] = _saved_value_checks[tag_name].call(values)
+		return found
+	return value_problems(tag_name, values)
 
 
 # Gives an object tags, each entry being {"tag", "properties", "values"}. A required tag comes from
@@ -34,6 +78,14 @@ func give(object: GameObject, entries: Array[Dictionary]) -> void:
 		by_name[tag_name] = entry
 	for tag_name: StringName in by_name:
 		_give_with_requirements(object, tag_name, by_name)
+
+
+# Gives an object its saved tags in their saved order, which is what decides event order. Unlike give,
+# nothing is brought along: a missing requirement fails, and on_created never runs
+func restore(object: GameObject, entries: Array[Dictionary]) -> void:
+	for entry: Dictionary in entries:
+		var tag_name: StringName = entry["tag"]
+		object.add_tag(_make(tag_name, entry))
 
 
 # Adds a mechanic tag and what makes it

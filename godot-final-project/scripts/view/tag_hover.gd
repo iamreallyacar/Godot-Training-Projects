@@ -1,6 +1,12 @@
 class_name TagHover
-extends Label
+extends RichTextLabel
 # Shows the object under the cursor and every tag it has (see Requirements/Objects.md, Tags)
+
+# [Provisional] The shades of the colours Requirements/Teams.md, Display names
+const PLAYER_COLOR: Color = Color.DEEP_SKY_BLUE
+const FRIENDLY_COLOR: Color = Color.LIME_GREEN
+const ENEMY_COLOR: Color = Color.TOMATO
+const NEUTRAL_COLOR: Color = Color.WHITE
 
 var client: GameClient
 var map_view: MapView
@@ -22,9 +28,28 @@ static func describe(entry: Dictionary) -> String:
 	return "\n".join(lines)
 
 
+# Returns the colour of an object's name for the player looking at it
+static func name_color(entry: Dictionary) -> Color:
+	if entry["is_player"]:
+		return PLAYER_COLOR
+	match entry["seen_as"]:
+		Relations.Seen.ENEMY:
+			return ENEMY_COLOR
+		Relations.Seen.FRIENDLY, Relations.Seen.OWN_GROUP:
+			return FRIENDLY_COLOR
+	return NEUTRAL_COLOR
+
+
+# Returns the shown text: the description with its first line, the name, in the name's colour
+static func rich_text(entry: Dictionary) -> String:
+	var lines: PackedStringArray = describe(entry).split("\n")
+	lines[0] = "[color=#%s]%s[/color]" % [name_color(entry).to_html(false), lines[0]]
+	return "\n".join(lines)
+
+
 # Follows the cursor to whatever object is on its tile
 func _process(_delta: float) -> void:
 	var entry: Dictionary = client.object_at(map_view.hovered_tile())
 	visible = not entry.is_empty()
 	if visible:
-		text = describe(entry)
+		text = rich_text(entry)

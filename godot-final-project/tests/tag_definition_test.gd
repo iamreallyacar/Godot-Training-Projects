@@ -51,6 +51,16 @@ func test_a_removable_tag_can_be_declared() -> void:
 	assert_int(definition.lifetime).is_equal(TagDefinition.Lifetime.REMOVABLE)
 
 
+func test_an_unknown_lifetime_fails() -> void:
+	await assert_error(func() -> void: TagDefinition.from_data(_data({"lifetime": "forever"}))) \
+		.is_runtime_error("Assertion failed: Tag Test has no lifetime called forever")
+
+
+func test_an_unknown_added_again_rule_fails() -> void:
+	await assert_error(func() -> void: TagDefinition.from_data(_data({"added_again": "explode"}))) \
+		.is_runtime_error("Assertion failed: Tag Test has no added again rule called explode")
+
+
 func test_a_declaration_missing_a_key_fails() -> void:
 	var data: Dictionary = _data()
 	data.erase("lifetime")

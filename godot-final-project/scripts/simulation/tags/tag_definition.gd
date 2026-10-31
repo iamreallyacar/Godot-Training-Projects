@@ -6,10 +6,19 @@ extends RefCounted
 enum Lifetime { PERMANENT, TEMPORARY, REMOVABLE }
 enum AddedAgain { NOTHING, RESET_DURATION, ADD_STACK }
 
-const DATA_KEYS: Array[String] = [
-	"name", "description", "requires", "exclusive_group", "lifetime", "added_again",
-	"works_in", "properties", "reacts_to",
-]
+
+# Every key a declaration has, with its type in plain data
+const DATA_TYPES: Dictionary[String, int] = {
+	"name": TYPE_STRING,
+	"description": TYPE_STRING,
+	"requires": TYPE_ARRAY,
+	"exclusive_group": TYPE_STRING,
+	"lifetime": TYPE_STRING,
+	"added_again": TYPE_STRING,
+	"works_in": TYPE_ARRAY,
+	"properties": TYPE_DICTIONARY,
+	"reacts_to": TYPE_ARRAY,
+}
 const LIFETIMES: Dictionary[String, Lifetime] = {
 	"permanent": Lifetime.PERMANENT,
 	"temporary": Lifetime.TEMPORARY,
@@ -36,10 +45,12 @@ var reacts_to: Array[StringName] = []
 
 # Makes a declaration from plain data; every key is required, as no value can be made up here
 static func from_data(data: Dictionary) -> TagDefinition:
-	for key: String in DATA_KEYS:
+	for key: String in DATA_TYPES:
 		assert(data.has(key), "Tag declaration is missing %s" % key)
 	for key: String in data:
-		assert(DATA_KEYS.has(key), "Tag declaration has unknown key %s" % key)
+		assert(DATA_TYPES.has(key), "Tag declaration has unknown key %s" % key)
+	var problems: Array[String] = data_problems(data)
+	assert(problems.is_empty(), "\n".join(problems))
 
 	# The plain values are read one by one, so a wrong type stops here
 	var definition: TagDefinition = TagDefinition.new()
@@ -53,8 +64,49 @@ static func from_data(data: Dictionary) -> TagDefinition:
 	definition.lifetime = LIFETIMES[lifetime_name]
 	definition.added_again = ADDED_AGAIN[added_again_name]
 	definition._read_lists(data)
-	definition._check()
 	return definition
+
+
+# Returns what stops a declaration that has every key. Content checks call this too, so they can
+# report a bad declaration instead of stopping. Lifetime and stacking are only declared until a
+# status effect needs them (see Lifetime in Documentation/Architecture.md)
+static func data_problems(data: Dictionary) -> Array[String]:
+	var tag_name: String = data["name"]
+	var lifetime_name: String = data["lifetime"]
+	var added_again_name: String = data["added_again"]
+	var description_text: String = data["description"]
+	var found: Array[String] = _list_problems(data)
+	if not found.is_empty():
+		return found
+	if description_text.is_empty():
+		found.append("Tag %s needs a description" % tag_name)
+	if not LIFETIMES.has(lifetime_name):
+		found.append("Tag %s has no lifetime called %s" % [tag_name, lifetime_name])
+	elif LIFETIMES[lifetime_name] == Lifetime.TEMPORARY:
+		found.append("Tag %s is temporary, which nothing needs yet" % tag_name)
+	if not ADDED_AGAIN.has(added_again_name):
+		found.append("Tag %s has no added again rule called %s" % [tag_name, added_again_name])
+	elif ADDED_AGAIN[added_again_name] != AddedAgain.NOTHING:
+		found.append("Tag %s resets or stacks when added again, which nothing needs yet" % tag_name)
+
+	# Where the tag works is the last thing to read
+	var locations: Array = data["works_in"]
+	if locations.is_empty():
+		found.append("Tag %s works in no location" % tag_name)
+	found.append_array(Location.problems(locations))
+	return found
+
+
+# Returns which of a declaration's lists hold anything but names
+static func _list_problems(data: Dictionary) -> Array[String]:
+	var found: Array[String] = []
+	for key: String in ["requires", "works_in", "reacts_to"]:
+		var list: Array = data[key]
+		for entry: Variant in list:
+			if not entry is String and not entry is StringName:
+				found.append("Tag %s: %s must be a list of text" % [data["name"], key])
+				break
+	return found
 
 
 # Reads the declared lists and properties
@@ -67,15 +119,3 @@ func _read_lists(data: Dictionary) -> void:
 	works_in = Location.parse(locations)
 	reacts_to.assign(events)
 	properties = PropertyCatalog.read_all(declared)
-
-
-# Stops on a declaration the game cannot use; lifetime and stacking are only declared until a
-# status effect needs them (see Lifetime in Documentation/Architecture.md)
-func _check() -> void:
-	assert(not description.is_empty(), "Tag %s needs a description" % name)
-	assert(not works_in.is_empty(), "Tag %s works in no location" % name)
-	assert(lifetime != Lifetime.TEMPORARY, "Tag %s is temporary, which nothing needs yet" % name)
-	assert(
-		added_again == AddedAgain.NOTHING,
-		"Tag %s resets or stacks when added again, which nothing needs yet" % name
-	)

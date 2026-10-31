@@ -61,16 +61,16 @@ func test_an_object_with_no_group_is_nobodys_enemy() -> void:
 
 func test_a_step_onto_an_enemy_character_is_blocked() -> void:
 	var world: GameWorld = NewGame.start()
-	var enemy: GameObject = world.map.objects[1]
-	world.player.tile = enemy.tile + Vector2i.LEFT
+	var enemy: GameObject = world.start_map().objects[1]
+	world.player_in_slot(1).tile = enemy.tile + Vector2i.LEFT
 	var step: Dictionary = {"type": "move", "direction": Vector2i.RIGHT}
-	assert_bool(world.can_apply(world.player, step)).is_false()
-	assert_array(world.apply_action(world.player, step)).is_empty()
-	assert_object(world.player.tile).is_equal(enemy.tile + Vector2i.LEFT)
+	assert_bool(world.can_apply(world.player_in_slot(1), step)).is_false()
+	assert_array(world.apply_action(world.player_in_slot(1), step)).is_empty()
+	assert_object(world.player_in_slot(1).tile).is_equal(enemy.tile + Vector2i.LEFT)
 
 
 func test_a_step_onto_a_tile_with_no_enemy_is_free() -> void:
 	var world: GameWorld = NewGame.start()
-	var enemy: GameObject = world.map.objects[1]
-	world.player.tile = enemy.tile + Vector2i.LEFT + Vector2i.LEFT
-	assert_bool(world.can_apply(world.player, {"type": "move", "direction": Vector2i.RIGHT})).is_true()
+	var enemy: GameObject = world.start_map().objects[1]
+	world.player_in_slot(1).tile = enemy.tile + Vector2i.LEFT + Vector2i.LEFT
+	assert_bool(world.can_apply(world.player_in_slot(1), {"type": "move", "direction": Vector2i.RIGHT})).is_true()

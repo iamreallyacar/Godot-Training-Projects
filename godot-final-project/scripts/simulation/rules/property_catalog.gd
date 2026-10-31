@@ -39,6 +39,62 @@ static func rule(property: StringName) -> MergeRule:
 	return _rules[property]
 
 
+# Returns the properties at most one working tag can give
+static func exclusive_properties() -> Array[StringName]:
+	var exclusive: Array[StringName] = []
+	for property: StringName in _rules:
+		if _rules[property] == MergeRule.EXCLUSIVE:
+			exclusive.append(property)
+	return exclusive
+
+
+# Returns whether plain data holds a whole number
+static func is_whole(value: Variant) -> bool:
+	if not value is float and not value is int:
+		return false
+	var number: float = value
+	return number == floorf(number)
+
+
+# Returns what is wrong with properties in plain data, each problem starting with their owner
+static func problems(owner: String, data: Dictionary) -> Array[String]:
+	var found: Array[String] = []
+	for property: StringName in data:
+		if not _rules.has(property):
+			found.append("%s: property %s states no merge rule" % [owner, property])
+		elif not _is_readable(property, data[property]):
+			found.append("%s: property %s must be %s" % [owner, property, _expected(property)])
+	return found
+
+
+# Returns whether a value has the type its property's rule needs
+static func _is_readable(property: StringName, value: Variant) -> bool:
+	match _rules[property]:
+		MergeRule.ADD, MergeRule.HIGHEST, MergeRule.LOWEST:
+			return is_whole(value)
+		MergeRule.COMBINE:
+			return _is_text_list(value)
+	return value is String
+
+
+# Returns whether a value is a list of text
+static func _is_text_list(value: Variant) -> bool:
+	if not value is Array:
+		return false
+	var list: Array = value
+	return list.all(func(entry: Variant) -> bool: return entry is String)
+
+
+# Returns what a property's rule needs, in words
+static func _expected(property: StringName) -> String:
+	match _rules[property]:
+		MergeRule.ADD, MergeRule.HIGHEST, MergeRule.LOWEST:
+			return "a whole number"
+		MergeRule.COMBINE:
+			return "a list of text"
+	return "text"
+
+
 # Returns properties from plain data as their rules need them
 static func read_all(data: Dictionary) -> Dictionary[StringName, Variant]:
 	var read: Dictionary[StringName, Variant] = {}

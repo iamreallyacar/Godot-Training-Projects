@@ -1,0 +1,174 @@
+class_name SaveChecks
+extends RefCounted
+# Checks a save before it becomes a world. Like content checks, these return every problem and do not stop
+
+const KEYS: Array[String] = ["maps", "next_object_id", "rng", "saved_at", "slots", "version"]
+const MAP_KEYS: Array[String] = ["biome", "id", "objects", "size"]
+const SLOT_KEYS: Array[String] = ["object", "slot"]
+
+
+# Returns what is wrong with a save. A save of another version is not looked at further, as its shape can differ
+static func problems(data: Variant, catalog: TagCatalog) -> Array[String]:
+	if not data is Dictionary:
+		return ["This file is not a save"]
+	var save: Dictionary = data
+	if not save.has("version") or not PropertyCatalog.is_whole(save["version"]):
+		return ["This save has no version"]
+	if whole(save["version"]) != WorldSave.VERSION:
+		return ["This save has version %d, and this game loads version %d" % [whole(save["version"]), WorldSave.VERSION]]
+
+	# Each stage relies on the one before it
+	var found: Array[String] = key_problems("The save", save, KEYS)
+	if found.is_empty():
+		found = _header_problems(save)
+	if found.is_empty():
+		found = _map_list_problems(save, catalog)
+	return found
+
+
+# Returns a problem unless a value is a Dictionary with exactly the given keys
+static func key_problems(owner: String, value: Variant, keys: Array[String]) -> Array[String]:
+	if not value is Dictionary:
+		return ["%s must have exactly the keys %s" % [owner, keys]]
+	var held: Dictionary = value
+	if held.size() != keys.size() or not held.has_all(keys):
+		return ["%s must have exactly the keys %s" % [owner, keys]]
+	return []
+
+
+# Returns a whole number from plain data, where JSON gives every number as a float
+static func whole(value: Variant) -> int:
+	var number: float = value
+	return int(number)
+
+
+# Returns whether a value is a whole number of at least some minimum
+static func is_whole_from(value: Variant, minimum: int) -> bool:
+	return PropertyCatalog.is_whole(value) and whole(value) >= minimum
+
+
+# Returns what is wrong with everything but the maps and slots
+static func _header_problems(save: Dictionary) -> Array[String]:
+	var found: Array[String] = []
+	if not save["saved_at"] is String:
+		found.append("The save's saved_at must be text")
+	if not _is_random_state(save["rng"]):
+		found.append("The save's random state must be two whole numbers in text")
+	if not is_whole_from(save["next_object_id"], 1):
+		found.append("The save's next_object_id must be a whole number of at least 1")
+	if not save["maps"] is Array or save["maps"] == []:
+		found.append("The save must list its maps")
+	if not save["slots"] is Array:
+		found.append("The save must list its slots")
+	return found
+
+
+# Returns whether a value is a seed and a state, in text because JSON numbers cannot hold them exactly
+static func _is_random_state(value: Variant) -> bool:
+	if not key_problems("", value, ["seed", "state"]).is_empty():
+		return false
+	var rng: Dictionary = value
+	return rng.values().all(func(part: Variant) -> bool: return part is String and str(part).is_valid_int())
+
+
+# Returns what is wrong with the maps, their objects and the slots that name those objects
+static func _map_list_problems(save: Dictionary, catalog: TagCatalog) -> Array[String]:
+	var found: Array[String] = []
+	var objects: Dictionary[int, Dictionary] = {}
+	var maps: Array = save["maps"]
+	for index: int in maps.size():
+		found.append_array(_map_problems(index + 1, maps[index], objects, catalog))
+	if not found.is_empty():
+		return found
+
+	# The world gives out ids from this number, so an object at or above it would share one
+	var next_id: int = whole(save["next_object_id"])
+	for id: int in objects:
+		if id >= next_id:
+			found.append("Object %d has an id the world would give out again" % id)
+	var slots: Array = save["slots"]
+	found.append_array(_slot_list_problems(slots, objects))
+	return found
+
+
+# Returns what is wrong with one map; each object it holds is added to the objects by id
+static func _map_problems(
+	position: int, value: Variant, objects: Dictionary[int, Dictionary], catalog: TagCatalog
+) -> Array[String]:
+	var found: Array[String] = key_problems("Map %d in the list" % position, value, MAP_KEYS)
+	if not found.is_empty():
+		return found
+	var map: Dictionary = value
+
+	# The world numbers its maps by how many it has, so a gap would make it repeat an id
+	if not PropertyCatalog.is_whole(map["id"]) or whole(map["id"]) != position:
+		found.append("Map %d in the list has id %s" % [position, map["id"]])
+	if not is_whole_from(map["size"], 1):
+		found.append("Map %d must have a size of at least 1" % position)
+	if not map["biome"] is String:
+		found.append("Map %d must name its biome" % position)
+	if not map["objects"] is Array:
+		found.append("Map %d must list its objects" % position)
+	if not found.is_empty():
+		return found
+
+	# Each object is checked on its own, then against those before it
+	var listed: Array = map["objects"]
+	for object: Variant in listed:
+		var object_problems: Array[String] = SaveObjectChecks.problems(object, whole(map["size"]), catalog)
+		found.append_array(object_problems)
+		if object_problems.is_empty():
+			found.append_array(_note_object(object, objects))
+	return found
+
+
+# Adds a checked object to those seen so far, unless its id is taken
+static func _note_object(value: Variant, objects: Dictionary[int, Dictionary]) -> Array[String]:
+	var object: Dictionary = value
+	var id: int = whole(object["id"])
+	if objects.has(id):
+		return ["Two objects have id %d" % id]
+	objects[id] = object
+	return []
+
+
+# Returns what is wrong with the slots
+static func _slot_list_problems(slots: Array, objects: Dictionary[int, Dictionary]) -> Array[String]:
+	var found: Array[String] = []
+	var seen_slots: Array[int] = []
+	var seen_objects: Array[int] = []
+	for value: Variant in slots:
+		var shape: Array[String] = key_problems("A slot", value, SLOT_KEYS)
+		if not shape.is_empty():
+			found.append_array(shape)
+			continue
+		var entry: Dictionary = value
+		if not is_whole_from(entry["slot"], 1) or not is_whole_from(entry["object"], 1):
+			found.append("A slot needs a whole slot number and object id")
+			continue
+		var slot: int = whole(entry["slot"])
+		var id: int = whole(entry["object"])
+		if seen_slots.has(slot):
+			found.append("Slot %d is listed twice" % slot)
+		if seen_objects.has(id):
+			found.append("Object %d is in two slots" % id)
+		seen_slots.append(slot)
+		seen_objects.append(id)
+		found.append_array(_slot_problems(slot, id, objects))
+	return found
+
+
+# Returns what is wrong with one slot's number and the character it holds
+static func _slot_problems(slot: int, id: int, objects: Dictionary[int, Dictionary]) -> Array[String]:
+	if slot > GameWorld.MAX_PLAYERS:
+		return ["There is no character slot %d" % slot]
+	if not objects.has(id):
+		return ["Slot %d names object %d, which is not in the save" % [slot, id]]
+
+	# Only the Actor tag holds a group
+	var group: StringName = Relations.player_group(slot)
+	var saved_tags: Array = objects[id]["tags"]
+	for saved_tag: Dictionary in saved_tags:
+		if saved_tag["tag"] == ActorTag.NAME and saved_tag["values"]["group"] == group:
+			return []
+	return ["Slot %d holds object %d, which is not in group %s" % [slot, id, group]]

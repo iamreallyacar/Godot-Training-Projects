@@ -2,7 +2,11 @@ class_name GameObject
 extends RefCounted
 # A thing in the game world (see Requirements/Objects.md). Tags are added when the slice needs them
 
+# What map_id holds for an object on no map; no map has this id
+const NO_MAP: int = 0
+
 var id: int = 0
+var map_id: int = NO_MAP
 var tile: Vector2i = Vector2i.ZERO
 var location: Location.Kind = Location.Kind.UNPLACED
 

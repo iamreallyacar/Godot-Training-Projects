@@ -45,6 +45,7 @@ None open.
 Requirements contradict each other, or code, tests or other documents contradict the requirements. These need a decision, not an answer.
 
 9. Disliked trading: a Disliked NPC refuses dialogue, but it also applies a severe trade price penalty, and Store is a dialogue option. Does refusing dialogue leave the Store open, or does the penalty never apply?
+84. Save numbers: "Each new game gets the highest existing save number plus one" reuses a deleted number when the deleted save was the highest, but "Deleted save numbers are not reused". Which rule wins? Nothing deletes a save yet, so the highest-plus-one rule is what is built (Save and Load.md, Saving).
 
 # Provisional Equations
 
@@ -93,19 +94,41 @@ Equations an agent constructed so the first version can be built. Each is marked
 39. Enemy count: `min(20, 5 + Danger Rating / 2 + rnd(6))` per wild map (World.md, Enemy Spawning).
 40. Crop growth: 3 days on the world clock (Tools.md, Farming).
 41. Fishing: 3 turns, and Catch Chance from 50% up to 95% (Tools.md, Fishing).
-42. First Slice start: one plain grass map, with the player on its center tile (World.md, Wild Map Generation).
+42. First Slice start: two wild maps, Field and Forest, with no terrain; the player starts on the center tile of the Field map (World.md, Wild Map Generation).
 62. Placeholder ground: about 1 tile in 12 is drawn with a second placeholder tile so steps can be seen, with no effect on play, until maps have terrain (World.md, Wild Map Generation).
+76. Map exit: until the world map exists, a Trail on each map joins the two; stepping on it arrives on the other Trail for the step's one turn, and an enemy on the far side blocks it (World.md, Entering and Leaving Maps).
+77. Second map contents: a second Slime stands 3 tiles right and 2 up from the Forest map's center, as on the Field map (`data/content/slime.json`).
+78. Biome ground: Field draws grass and Forest draws forest ground, each scattered with the other's tile (World.md, Map Properties).
 
 ## Objects
 
 63. Attribute levels: the Attributes tag stores only levels gained or lost in play; a level is what tags give plus that (Stats.md, Stat Tags).
 64. Placeholder numbers: Human Max HP flat value 10, CHA 0 and MAG 0; the Slime's whole entry, which gives 6 HP and about 11 Barehanded attacks to defeat (Species.md, Base Stats).
 65. No class yet: characters have no class tag until classes exist (Characters.md).
-66. Slime's group and place: it starts in Default Hostile, 3 tiles right and 2 up from the player (Teams.md, Groups; `NewGame.ENEMY_OFFSET`).
+66. Slime's group and place: it starts in Default Hostile, 3 tiles right and 2 up from the player (Teams.md, Groups; `data/content/slime.json`).
 67. Attack reach: an attack reaches the 8 tiles around the attacker until attack preferences exist (Auto Combat.md, Single Attacks).
 68. Combat text: each attack shows its damage, 0 included, or "miss" above the target for 0.8 seconds (Auto Combat.md, Single Attacks).
+69. Content files: every JSON file in one folder is read as one; ids stay unique across files, and a removed id goes on a retired list so it is never reused; a new game's placements are content data, by offset from the map center (Objects.md, Content Entries).
+70. Content load checks: any problem stops the load and closes the game after a dialog listing them all, a content entry cannot set HP, and a content tag cannot react to events (Objects.md, Content Entries).
+71. Exclusive properties at load: only tags working in the same location clash, and an object needs a name and a sprite in every location it can be (Objects.md, Combining Tags and Sprite).
 57. Unbuilt tags: the Character tag leaves out the tags of systems not built yet, and they are added when those systems are built (Characters.md).
 58. Unplanned tag combinations: any combination is possible, and one that reaches behaviour no requirement plans fails with an error until a rule is added (Game Design.md, Everything Is an Object with Tags).
+
+## Players
+
+72. Joining stand-ins: a joining client takes the lowest free slot, and an empty slot gets a new `player_character` beside the map center, one tile right per slot, until slot picking and character creation exist (Multiplayer.md, Character Slots).
+74. Player character group: the content entry is in Default Friendly and a slot moves it to that player's group (Teams.md, Groups).
+75. Name colours: deep sky blue, lime green, tomato red and white (Teams.md, Display).
+85. Game port: a session uses UDP port 7777, with no way to change it in the game (Multiplayer.md, Joining).
+86. Full session: a client beyond the fourth player is told the session is full and stays on the Title Screen (Multiplayer.md, Joining).
+87. Coming back: a character returns to the map and tile it left, and still owes its Next Turn; a save stores it there, as a load takes it off the map again (Multiplayer.md, Character Slots; Save and Load.md, Save Contents).
+88. Bad client input: anything of the wrong shape is logged and ignored, and the client stays connected (Multiplayer.md, Host Controls).
+89. Title Screen New Game: it starts the game at once until Character Creation exists. While connecting, New Game and Join Game wait, and an unanswered address ends after about 30 seconds, which is the connection's own timeout (User Interface.md, Title Screen).
+90. Message after a load: clients see "The host loaded a save." (Save and Load.md, Loading).
+79. Save number: a game takes its number on its first save, until Character Creation exists (Save and Load.md, Saving).
+80. Save version: a save carries a number and only that exact number loads; there is no upgrading of old saves (Save and Load.md, Loading).
+81. Refused saves: the current game goes on, and the Save List shows the reasons (Save and Load.md, Loading).
+83. Tag properties in a save: only what a copy has on top of its declaration, so changed content data reaches existing saves (Save and Load.md, Save Contents). The Pause Menu shows a save's result as one line (User Interface.md, Pause Menu).
 
 ## Controls
 

@@ -13,7 +13,7 @@ var _context: ActionContext
 # Starts every test on a fresh world with the enemy at full HP
 func before_test() -> void:
 	_world = NewGame.start()
-	_enemy = _world.map.objects[1]
+	_enemy = _world.start_map().objects[1]
 	_context = ActionContext.new(_world)
 
 
@@ -52,13 +52,13 @@ func test_damage_below_0_hp_leaves_0() -> void:
 
 func test_an_object_above_0_hp_stays_on_the_map() -> void:
 	_damage(_enemy, 5)
-	assert_array(_world.map.objects).contains([_enemy])
+	assert_array(_world.start_map().objects).contains([_enemy])
 
 
 func test_reaching_0_hp_removes_the_object_after_clients_hear_the_hp() -> void:
 	var results: Array[Dictionary] = _damage(_enemy, 6)
 	assert_array(_types(results)).is_equal(["hp_changed", "removed"])
-	assert_array(_world.map.objects).not_contains([_enemy])
+	assert_array(_world.start_map().objects).not_contains([_enemy])
 	assert_int(_enemy.location).is_equal(Location.Kind.UNPLACED)
 
 
@@ -73,24 +73,24 @@ func test_a_defeated_object_no_longer_takes_turns() -> void:
 	var turns: TurnCycle = TurnCycle.new(_world)
 	var enemy_actor: ActorTag = _enemy.tag(ActorTag.NAME)
 	_damage(_enemy, 6)
-	turns.set_action(_world.player, {"type": "move", "direction": Vector2i.DOWN})
+	turns.set_action(_world.player_in_slot(1), {"type": "move", "direction": Vector2i.DOWN})
 	turns.advance(1.0)
 	assert_float(enemy_actor.next_turn).is_equal(0.0)
 
 
 func test_removing_an_object_not_on_the_map_fails() -> void:
-	_world.map.remove(_enemy)
-	await assert_error(func() -> void: _world.map.remove(_enemy)) \
+	_world.start_map().remove(_enemy)
+	await assert_error(func() -> void: _world.start_map().remove(_enemy)) \
 		.is_runtime_error("Assertion failed: Object %d is not on this map" % _enemy.id)
 
 
 func test_a_defeated_player_fails_until_player_defeat_exists() -> void:
-	await assert_error(func() -> void: DefeatRules.defeat(_world.player, _context)) \
+	await assert_error(func() -> void: DefeatRules.defeat(_world.player_in_slot(1), _context)) \
 		.is_runtime_error("Assertion failed: Player defeat is not built, and nothing can defeat a player yet")
 
 
 func test_a_client_tracks_hp_and_forgets_a_removed_object() -> void:
-	var host: GameHost = GameHost.new()
+	var host: GameHost = GameHost.new(NewGame.start())
 	var client: GameClient = GameClient.new()
 	var removed: Array[int] = []
 	host.join(client)
@@ -99,5 +99,5 @@ func test_a_client_tracks_hp_and_forgets_a_removed_object() -> void:
 	client.receive_result({"type": "hp_changed", "id": enemy_id, "hp": 2})
 	assert_int(client.objects[1]["hp"]).is_equal(2)
 	client.receive_result({"type": "removed", "id": enemy_id})
-	assert_int(client.objects.size()).is_equal(1)
+	assert_int(client.objects.size()).is_equal(2)
 	assert_array(removed).is_equal([enemy_id])

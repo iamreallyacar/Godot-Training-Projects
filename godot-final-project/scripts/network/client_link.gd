@@ -1,0 +1,84 @@
+class_name ClientLink
+extends RefCounted
+# A joining client's end of the real connection: carries its actions to the host and what the host says
+# back to its GameClient, which works as it does in the host's own window
+
+# Says the first map has arrived, so the game can be shown
+signal joined
+
+# Says the connection is over, and why
+signal closed(message: String)
+
+const HOST_LEFT: String = "The host left the game."
+const LOCALHOST: String = "127.0.0.1"
+
+var client: GameClient = GameClient.new()
+
+var _peer: ENetMultiplayerPeer = ENetMultiplayerPeer.new()
+var _address: String = ""
+var _is_open: bool = false
+
+
+# Starts connecting to a host; a blank address means this machine. An address that cannot be used
+# returns its error, and an unanswered one ends in closed
+func open(address: String, port: int) -> Error:
+	_address = LOCALHOST if address.strip_edges().is_empty() else address.strip_edges()
+	var error: Error = _peer.create_client(_address, port)
+	if error != OK:
+		return error
+	_is_open = true
+	_peer.set_target_peer(MultiplayerPeer.TARGET_PEER_SERVER)
+	client.action_sent.connect(_send_action)
+	client.map_received.connect(func() -> void: joined.emit(), CONNECT_ONE_SHOT)
+	return OK
+
+
+# Takes in what arrived since the last call; a game calls this every frame
+func poll() -> void:
+	if not _is_open:
+		return
+	_peer.poll()
+	while _is_open and _peer.get_available_packet_count() > 0:
+		var message: Dictionary = _peer.get_var()
+		_read(message)
+	if _is_open and _peer.get_connection_status() == MultiplayerPeer.CONNECTION_DISCONNECTED:
+		_end(HOST_LEFT if client.has_map() else "Could not reach %s." % _address)
+
+
+# Leaves the game, which the host sees as a disconnect
+func close() -> void:
+	_is_open = false
+	_peer.close()
+
+
+# Passes on what the host said
+func _read(message: Dictionary) -> void:
+	var kind: String = message["kind"]
+	match kind:
+		LinkMessage.PLAYER:
+			var id: int = message["id"]
+			client.receive_player(id)
+		LinkMessage.MAP:
+			var snapshot: Dictionary = message["snapshot"]
+			client.receive_map(snapshot)
+		LinkMessage.RESULT:
+			var result: Dictionary = message["result"]
+			client.receive_result(result)
+		LinkMessage.CLOSED:
+			var reason: String = message["message"]
+			_end(reason)
+		_:
+			assert(false, "Unknown message kind %s" % kind)
+
+
+# Ends the connection and says why
+func _end(message: String) -> void:
+	close()
+	closed.emit(message)
+
+
+# Sends an action to the host
+func _send_action(action: Dictionary) -> void:
+	var error: Error = _peer.put_var(action)
+	if error != OK:
+		push_error("Could not send an action: %s" % error_string(error))

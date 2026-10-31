@@ -40,6 +40,13 @@
 - Content entries are content data, not requirements
 - Content data is written in JSON
 - Read-only Markdown tables are generated from content data for reviewing and balancing; they are never edited by hand
+- [Provisional] Content data is every JSON file in one folder, read as one
+- [Provisional] A tag name or object id names one thing for good: it is used once across all files, and a removed id is listed as retired and never used again
+- [Provisional] Content data lists what a new game places, by map and offset from the center of that map
+- [Provisional] Content data is checked when it loads, and any problem stops the load; nothing is skipped or corrected
+- [Provisional] Bad content shows a dialog listing every problem, then closes the game, in exported games too
+- [Provisional] A content entry cannot set state that creating an object fills, such as HP
+- [Provisional] Only a mechanic tag reacts to events; a content tag has no behaviour of its own to react with
 
 ## Combining Tags
 
@@ -51,6 +58,7 @@ Behaviour that no requirement plans is an error; it never produces a silent resu
 - The name and the sprite are exclusive
 - Interactions combine lists
 - Two tags giving the same exclusive property is an error, both when content loads and when it happens during play
+- [Provisional] When content loads, this counts only tags that work in the same location, as during play, so one tag can name an object on the ground and another when it is worn
 - A tag is added to an exclusive group only by a rule that says what happens to the tag the object already has in that group (for example, paying off a master swaps Master for Pet); any other addition is an error
 
 ## Location
@@ -142,3 +150,4 @@ Right-clicking an item in the player's inventory follows the same rules as the r
 - An object that does not fit one tile also has a map sprite of its own size (for example Edge Placed walls and doors, or a tree taller than a tile)
 - Every sprite and portrait is a placeholder until its art is made
 - A missing sprite or portrait is an error; it is never replaced by another image
+- [Provisional] When content loads, an object with no working name or sprite in any location it can be is an error

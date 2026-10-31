@@ -45,13 +45,13 @@ func _place_npc(spd: int) -> GameObject:
 	var npc: GameObject = GameObject.new()
 	npc.add_tag(AttributesTag.new({AttributesTag.SPD: spd}))
 	npc.add_tag(ActorTag.new(Relations.DEFAULT_HOSTILE))
-	_world.map.place(npc, Vector2i(1, 1))
+	_world.place(npc, GameWorld.START_MAP, Vector2i(1, 1))
 	return npc
 
 
 # Gives the player an action and runs the cycle without letting time pass
 func _act(action: Dictionary) -> Array[Dictionary]:
-	_turns.set_action(_world.player, action)
+	_turns.set_action(_world.player_in_slot(1), action)
 	return _turns.advance(0.0)
 
 
@@ -66,44 +66,44 @@ func _count(results: Array[Dictionary], result_type: String) -> int:
 
 func test_a_turn_lasts_ten_thousand_over_spd_ticks() -> void:
 	_act(STEP)
-	assert_float(_next_turn(_world.player)).is_equal(100.0)
+	assert_float(_next_turn(_world.player_in_slot(1))).is_equal(100.0)
 
 
 func test_a_turn_length_is_not_rounded() -> void:
-	_set_spd(_world.player, 30)
+	_set_spd(_world.player_in_slot(1), 30)
 	_act(STEP)
-	assert_float(_next_turn(_world.player)).is_equal_approx(10000.0 / 30.0, 0.000001)
+	assert_float(_next_turn(_world.player_in_slot(1))).is_equal_approx(10000.0 / 30.0, 0.000001)
 
 
 func test_a_ready_player_acts_at_once() -> void:
 	_act(STEP)
-	assert_object(_world.player.tile).is_equal(Vector2i(26, 25))
+	assert_object(_world.player_in_slot(1).tile).is_equal(Vector2i(26, 25))
 
 
 func test_a_change_of_spd_applies_from_the_next_action() -> void:
 	_act(STEP)
-	_set_spd(_world.player, 50)
-	assert_float(_next_turn(_world.player)).is_equal(100.0)
+	_set_spd(_world.player_in_slot(1), 50)
+	assert_float(_next_turn(_world.player_in_slot(1))).is_equal(100.0)
 	_turns.advance(ONE_TURN_SECONDS)
 	_act(STEP)
-	assert_float(_next_turn(_world.player)).is_equal(200.0)
+	assert_float(_next_turn(_world.player_in_slot(1))).is_equal(200.0)
 
 
 func test_next_turn_counts_down_and_stops_at_zero() -> void:
 	_act(STEP)
 	_turns.advance(ONE_TURN_SECONDS / 2.0)
-	assert_float(_next_turn(_world.player)).is_equal_approx(50.0, 0.000001)
+	assert_float(_next_turn(_world.player_in_slot(1))).is_equal_approx(50.0, 0.000001)
 	_turns.advance(ONE_TURN_SECONDS * 10.0)
-	assert_float(_next_turn(_world.player)).is_equal(0.0)
+	assert_float(_next_turn(_world.player_in_slot(1))).is_equal(0.0)
 
 
 func test_one_turn_at_mean_player_spd_takes_a_fifth_of_a_second() -> void:
-	_set_spd(_world.player, 50)
+	_set_spd(_world.player_in_slot(1), 50)
 	_act(STEP)
 	_turns.advance(ONE_TURN_SECONDS * 0.99)
-	assert_float(_next_turn(_world.player)).is_greater(0.0)
+	assert_float(_next_turn(_world.player_in_slot(1))).is_greater(0.0)
 	_turns.advance(ONE_TURN_SECONDS * 0.01)
-	assert_float(_next_turn(_world.player)).is_equal(0.0)
+	assert_float(_next_turn(_world.player_in_slot(1))).is_equal(0.0)
 
 
 func test_the_number_of_actors_does_not_change_the_rate() -> void:
@@ -111,15 +111,15 @@ func test_the_number_of_actors_does_not_change_the_rate() -> void:
 	_place_npc(300)
 	_act(STEP)
 	_turns.advance(ONE_TURN_SECONDS / 2.0)
-	assert_float(_next_turn(_world.player)).is_equal_approx(50.0, 0.000001)
+	assert_float(_next_turn(_world.player_in_slot(1))).is_equal_approx(50.0, 0.000001)
 
 
 func test_a_queued_action_waits_for_the_players_turn() -> void:
 	_act(STEP)
 	_act(STEP)
-	assert_object(_world.player.tile).is_equal(Vector2i(26, 25))
+	assert_object(_world.player_in_slot(1).tile).is_equal(Vector2i(26, 25))
 	_turns.advance(ONE_TURN_SECONDS)
-	assert_object(_world.player.tile).is_equal(Vector2i(27, 25))
+	assert_object(_world.player_in_slot(1).tile).is_equal(Vector2i(27, 25))
 
 
 func test_a_new_action_replaces_the_queued_one() -> void:
@@ -127,18 +127,18 @@ func test_a_new_action_replaces_the_queued_one() -> void:
 	_act({"type": "move", "direction": Vector2i(1, 0)})
 	_act({"type": "move", "direction": Vector2i(0, 1)})
 	_turns.advance(ONE_TURN_SECONDS)
-	assert_object(_world.player.tile).is_equal(Vector2i(26, 26))
+	assert_object(_world.player_in_slot(1).tile).is_equal(Vector2i(26, 26))
 
 
 func test_a_blocked_action_costs_nothing() -> void:
-	_world.player.tile = Vector2i(0, 25)
+	_world.player_in_slot(1).tile = Vector2i(0, 25)
 	_act(BLOCKED_STEP)
-	assert_float(_next_turn(_world.player)).is_equal(0.0)
+	assert_float(_next_turn(_world.player_in_slot(1))).is_equal(0.0)
 
 
 func test_a_blocked_action_is_cancelled_before_time_passes() -> void:
 	var npc: GameObject = _place_npc(100)
-	_world.player.tile = Vector2i(0, 25)
+	_world.player_in_slot(1).tile = Vector2i(0, 25)
 	_act(BLOCKED_STEP)
 	_turns.advance(1.0)
 	assert_float(_next_turn(npc)).is_equal(0.0)
@@ -168,10 +168,10 @@ func test_time_stops_once_the_turn_is_paid_off() -> void:
 
 
 func test_time_moves_for_a_queued_action_until_it_runs() -> void:
-	_set_next_turn(_world.player, 100.0)
+	_set_next_turn(_world.player_in_slot(1), 100.0)
 	_act(STEP)
 	_turns.advance(ONE_TURN_SECONDS)
-	assert_object(_world.player.tile).is_equal(Vector2i(26, 25))
+	assert_object(_world.player_in_slot(1).tile).is_equal(Vector2i(26, 25))
 
 
 func test_an_npc_turn_costs_one_turn() -> void:
@@ -182,9 +182,9 @@ func test_an_npc_turn_costs_one_turn() -> void:
 
 func test_a_player_acts_before_an_npc_ready_on_the_same_tick() -> void:
 	var npc: GameObject = _place_npc(100)
-	_set_next_turn(_world.player, 100.0)
+	_set_next_turn(_world.player_in_slot(1), 100.0)
 	_set_next_turn(npc, 100.0)
-	_turns.set_action(_world.player, STEP)
+	_turns.set_action(_world.player_in_slot(1), STEP)
 	var results: Array[Dictionary] = _turns.advance(ONE_TURN_SECONDS)
 	assert_str(results[0]["type"]).is_equal("moved")
 	assert_float(_next_turn(npc)).is_equal(100.0)
@@ -210,7 +210,7 @@ func test_an_npc_cannot_use_up_an_idle_players_turn() -> void:
 	var npc: GameObject = _place_npc(200)
 	_act(STEP)
 	_turns.advance(ONE_TURN_SECONDS)
-	assert_float(_next_turn(_world.player)).is_equal(0.0)
+	assert_float(_next_turn(_world.player_in_slot(1))).is_equal(0.0)
 	assert_float(_next_turn(npc)).is_greater(0.0)
 
 
@@ -218,18 +218,18 @@ func test_a_player_who_finishes_paying_is_told_once_they_are_ready() -> void:
 	_act(STEP)
 	var results: Array[Dictionary] = _turns.advance(ONE_TURN_SECONDS)
 	assert_int(_count(results, "ready")).is_equal(1)
-	assert_int(results[0]["id"]).is_equal(_world.player.id)
+	assert_int(results[0]["id"]).is_equal(_world.player_in_slot(1).id)
 	assert_array(_turns.advance(ONE_TURN_SECONDS)).is_empty()
 
 
 func test_a_ready_player_whose_action_is_cancelled_is_told_they_are_still_ready() -> void:
-	_world.player.tile = Vector2i(0, 25)
+	_world.player_in_slot(1).tile = Vector2i(0, 25)
 	assert_int(_count(_act(BLOCKED_STEP), "ready")).is_equal(1)
 
 
 func test_a_cancelled_action_while_paying_tells_ready_once_when_paid() -> void:
 	_act(STEP)
-	_world.player.tile = Vector2i(0, 25)
+	_world.player_in_slot(1).tile = Vector2i(0, 25)
 	assert_int(_count(_act(BLOCKED_STEP), "ready")).is_equal(0)
 	assert_int(_count(_turns.advance(ONE_TURN_SECONDS), "ready")).is_equal(1)
 

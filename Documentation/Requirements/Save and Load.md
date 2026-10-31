@@ -12,6 +12,7 @@
 - The host can save in dungeons
 - The host can save during combat
 - Save files cannot be duplicated or copied in-game
+- [Provisional] Until Character Creation exists, a game takes its save number the first time it is saved
 
 ## Autosave
 
@@ -41,6 +42,8 @@
 - A save stores every Actor's Next Turn
 - A save stores every object with its tags and each tag's own values
 - Totals (such as species plus class values, or stat bonuses from several tags) are calculated, not saved
+- [Provisional] A character whose player has left is stored on the map and tile it left
+- [Provisional] Of a tag's properties, a save stores only those its own copy has on top of what the tag declares, so a change to content data reaches objects in existing saves
 
 # Loading
 
@@ -49,5 +52,9 @@
 - Loading a save clears all movement paths
 - Loading a save clears all queued actions
 - A save from an incompatible version cannot be loaded
+- [Provisional] A save carries a version number, and only a game with exactly that number can load it
+- [Provisional] A save that cannot be loaded leaves the current game as it is, and the Save List says why
 - Loading a save returns all clients to the Title Screen
 - Those clients can reconnect and pick a slot
+- [Provisional] Those clients see a message saying the host loaded a save
+- Characters whose slot no online player has picked are off the map after a load, including every character but the host's

@@ -18,16 +18,38 @@ const NAMES: Dictionary[String, Kind] = {
 }
 
 
-# Returns the kinds a list of location names means
-static func parse(names: Array) -> Array[Kind]:
-	var kinds: Array[Kind] = []
+# Returns what is wrong with a list of location names
+static func problems(names: Array) -> Array[String]:
+	var found: Array[String] = []
 	if names.has(EVERYWHERE):
-		assert(names.size() == 1, "Everywhere already covers %s" % [names])
-		kinds.assign(Kind.values())
-		return kinds
+		if names.size() > 1:
+			found.append("Everywhere already covers %s" % [names])
+		return found
 
 	# Each name must be one a requirement knows
 	for location_name: String in names:
-		assert(NAMES.has(location_name), "There is no location %s" % location_name)
+		if not NAMES.has(location_name):
+			found.append("There is no location %s" % location_name)
+	return found
+
+
+# Returns the name of a place an object can be in the world
+static func name_of(kind: Kind) -> String:
+	assert(NAMES.values().has(kind), "Location %s has no name" % Kind.find_key(kind))
+	var found: String = NAMES.find_key(kind)
+	return found
+
+
+# Returns the kinds a list of location names means
+static func parse(names: Array) -> Array[Kind]:
+	var found: Array[String] = problems(names)
+	assert(found.is_empty(), "\n".join(found))
+	var kinds: Array[Kind] = []
+	if names.has(EVERYWHERE):
+		kinds.assign(Kind.values())
+		return kinds
+
+	# The names are all known here
+	for location_name: String in names:
 		kinds.append(NAMES[location_name])
 	return kinds

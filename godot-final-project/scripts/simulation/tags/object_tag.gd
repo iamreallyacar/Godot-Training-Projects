@@ -10,6 +10,10 @@ var required_tags: Array[StringName]
 # What this tag gives its object: the declared properties, with this copy's own on top
 var properties: Dictionary[StringName, Variant]
 
+# The properties this copy has on top of the declared ones; a save holds only these, so what a tag
+# declares always comes from content data
+var own_properties: Dictionary[StringName, Variant] = {}
+
 
 # Makes a tag from its declaration
 func _init(new_definition: TagDefinition) -> void:
@@ -21,6 +25,7 @@ func _init(new_definition: TagDefinition) -> void:
 
 # Puts this copy's own property values on top of the declared ones
 func give_properties(own: Dictionary[StringName, Variant]) -> void:
+	own_properties = own
 	properties = definition.properties.merged(own, true)
 
 

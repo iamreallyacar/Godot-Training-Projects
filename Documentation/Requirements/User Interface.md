@@ -30,6 +30,8 @@
 - Title Screen has a Quit Button
 - Quit Button closes the game
 - Title Screen displays a message dialog when disconnected from a game session
+- [Provisional] Until Character Creation exists, the New Game Button starts the game at once
+- [Provisional] Join Game shows that it is connecting, and New Game and Join Game wait until it ends; an address that does not answer ends it after about 30 seconds with a message
 
 # Pause Menu
 
@@ -37,9 +39,10 @@
 - Pause Menu does not pause game
 - Pause Menu has a Resume Button
 - Resume Button closes the Pause Menu
-- Pause Menu has a Save Game Button
+- Pause Menu has a Save Game Button, shown only in the host's window
 - Save Button saves the current game
-- Pause Menu has a Load Game Button
+- [Provisional] The Pause Menu shows the result of saving as a line of text
+- Pause Menu has a Load Game Button, shown only in the host's window
 - Load Game Button opens the Save List
 - Pause Menu has a Settings Button
 - Settings Button opens the Settings Screen

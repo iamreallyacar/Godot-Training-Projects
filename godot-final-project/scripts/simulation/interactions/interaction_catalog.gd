@@ -11,6 +11,11 @@ static var _interactions: Dictionary[StringName, Interaction] = {
 }
 
 
+# Returns whether an interaction exists
+static func exists(interaction_name: StringName) -> bool:
+	return _interactions.has(interaction_name)
+
+
 # Returns the interaction with a name
 static func find(interaction_name: StringName) -> Interaction:
 	assert(_interactions.has(interaction_name), "There is no interaction %s" % interaction_name)

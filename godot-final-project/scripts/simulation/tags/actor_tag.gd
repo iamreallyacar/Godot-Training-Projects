@@ -38,6 +38,30 @@ static func from_values(values: Dictionary) -> ObjectTag:
 	return tag
 
 
+# Returns what is wrong with this tag's values in a content entry: a new Actor has only its group
+static func value_problems(values: Dictionary) -> Array[String]:
+	if values.keys() != ["group"]:
+		return ["Actor needs a group and nothing else"]
+	var group_name: String = str(values["group"])
+	if not values["group"] is String or not Relations.exists(group_name):
+		return ["there is no group %s" % group_name]
+	return []
+
+
+# Returns what is wrong with this tag's values in a save
+static func saved_value_problems(values: Dictionary) -> Array[String]:
+	if values.size() != 2 or not values.has_all(["next_turn", "group"]):
+		return ["Actor needs a next_turn and a group and nothing else"]
+	var found: Array[String] = []
+	var read_turn: Variant = values["next_turn"]
+	if not read_turn is float and not read_turn is int or read_turn < 0.0:
+		found.append("next_turn must be a number of at least 0")
+	var group_name: String = str(values["group"])
+	if not values["group"] is String or not Relations.exists(group_name):
+		found.append("there is no group %s" % group_name)
+	return found
+
+
 # Returns this tag's own state as plain data
 func to_values() -> Dictionary:
 	return {"next_turn": next_turn, "group": group}

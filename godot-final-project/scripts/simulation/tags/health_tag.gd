@@ -38,6 +38,15 @@ static func from_values(values: Dictionary) -> ObjectTag:
 	return tag
 
 
+# Returns what is wrong with this tag's values in a save
+static func saved_value_problems(values: Dictionary) -> Array[String]:
+	if values.keys() != ["hp"]:
+		return ["Health needs hp and nothing else"]
+	if not SaveChecks.is_whole_from(values["hp"], 0):
+		return ["hp must be a whole number of at least 0"]
+	return []
+
+
 # Starts a new object at full HP
 func on_created(object: GameObject) -> void:
 	hp = Stats.max_hp(object)

@@ -8,6 +8,7 @@ A map is any explorable area. A local map is a map that is entered from the worl
 - Maps are square, with equal width and height
 - Each map has a biome
 - Each map has a Danger rating
+- [Provisional] Until biomes have terrain and content data, a Field map shows grass and a Forest map shows forest ground
 - A settlement is any map claimed by a faction (see [[Requirements/Settlement]])
 - Settlements have a Danger rating of 0
 
@@ -38,7 +39,7 @@ This table is content, to be moved to content data.
 
 ## Wild Map Generation
 
-- [Provisional] In the First Slice, a new game is one wild map of plain grass and the player starts on its center tile
+- [Provisional] In the First Slice, a new game is two wild maps with no terrain, a Field map and a Forest map, and the player starts on the center tile of the Field map
 - [Provisional] Until maps have terrain, about 1 tile in 12 is drawn with a second placeholder tile, fixed per tile, so walking can be seen; it has no effect on play
 - Wild maps place trees, rocks and water using noise
 - A wild map is generated from its tile's biome
@@ -129,6 +130,10 @@ The world map connects all local maps. It has no fog of war and is fully visible
 - Walking off the edge of a local map moves the player to that map's tile on the world map
 - Party members leave the local map together with their player
 - Party formation is kept when entering or leaving a local map
+- [Provisional] Until the world map exists, the two First Slice maps are joined by a Trail: one fixed object on each map, 3 tiles left and 2 down from the Field map's center and on the Forest map's center
+- [Provisional] Stepping onto a Trail moves the character to the Trail on the other map, as a building ladder does (see [[Requirements/Settlement#Ladders]]); arriving on a Trail does not take it
+- [Provisional] Taking a Trail is an ordinary step and costs its one turn
+- [Provisional] A Trail with an enemy character on its far side blocks the step
 
 # Dungeons
 

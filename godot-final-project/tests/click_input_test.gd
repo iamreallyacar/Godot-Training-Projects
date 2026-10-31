@@ -22,10 +22,11 @@ var _enemy: GameObject
 func before_test() -> void:
 	_runner = scene_runner("res://scenes/main.tscn")
 	var scene: Node = _runner.scene()
+	scene.call("start_game", false)
 	_host = scene.get("host")
 	_client = scene.get("client")
 	_view = scene.get_node("MapView")
-	_enemy = _host.world.map.objects[1]
+	_enemy = _host.world.start_map().objects[1]
 	await _runner.simulate_frames(1)
 	for i: int in 2:
 		_client.send_action({"type": "move", "direction": TO_ENEMY})
@@ -49,7 +50,7 @@ func _click(tile: Vector2i, button: MouseButton) -> void:
 
 # Returns the Next Turn of the player
 func _next_turn() -> float:
-	var actor: ActorTag = _host.world.player.tag(ActorTag.NAME)
+	var actor: ActorTag = _host.world.player_in_slot(1).tag(ActorTag.NAME)
 	return actor.next_turn
 
 
@@ -74,8 +75,8 @@ func test_clicking_the_enemy_until_it_is_defeated_takes_it_off_the_map() -> void
 		_host.advance(ONE_TURN_SECONDS)
 
 	# The enemy is gone everywhere, and the tile has nothing left to click
-	assert_int(_client.objects.size()).is_equal(1)
-	assert_array(_host.world.map.objects).not_contains([_enemy])
+	assert_int(_client.objects.size()).is_equal(2)
+	assert_array(_host.world.start_map().objects).not_contains([_enemy])
 	await _click(tile, MOUSE_BUTTON_LEFT)
 	assert_float(_next_turn()).is_equal(0.0)
 

@@ -12,8 +12,8 @@ var _enemy: GameObject
 # Starts every test with the new game's player and enemy
 func before_test() -> void:
 	var world: GameWorld = NewGame.start()
-	_player = world.player
-	_enemy = world.map.objects[1]
+	_player = world.player_in_slot(1)
+	_enemy = world.start_map().objects[1]
 
 
 # Returns what the checks give for the Human player attacking the Slime with these random numbers

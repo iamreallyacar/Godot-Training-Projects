@@ -54,6 +54,31 @@ static func from_values(values: Dictionary) -> ObjectTag:
 	return tag
 
 
+# Returns what is wrong with this tag's values in a content entry
+static func value_problems(values: Dictionary) -> Array[String]:
+	var found: Array[String] = []
+	if values.is_empty():
+		return found
+	if values.keys() != ["changes"] or not values["changes"] is Dictionary:
+		return ["Attributes takes only changes"]
+
+	# Each change must be one from_values can read
+	var read: Dictionary = values["changes"]
+	for attribute: StringName in read:
+		if not ALL.has(attribute):
+			found.append("there is no attribute %s" % attribute)
+		elif not PropertyCatalog.is_whole(read[attribute]):
+			found.append("attribute change %s must be a whole number" % attribute)
+	return found
+
+
+# Returns what is wrong with this tag's values in a save, which always lists its changes
+static func saved_value_problems(values: Dictionary) -> Array[String]:
+	if values.is_empty():
+		return ["Attributes needs its changes"]
+	return value_problems(values)
+
+
 # Returns how far an attribute has moved from what tags give
 func change(attribute: StringName) -> int:
 	return changes.get(attribute, 0)
