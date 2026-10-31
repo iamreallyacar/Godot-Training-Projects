@@ -46,16 +46,22 @@ Questions whose open part is a formula, an amount, a rate or a range. Each was m
 ## Stats and Survival
 
 27. Sleeping: Known: it restores all HP and SP. Open: how does sleeping work (bed interaction, duration, how much Sleep/Stamina it restores, how turns pass, and how fast does sleeping fast-forward time)?
+	- Sleep pass 8 hours
+	- Sleep restores all sleep and stamina
 
 ## Skills
 
 28. Skills: which skill do the Settlement Jobs (Training, Crafting, Fishing) train?
+	- Crafting trains the crafting skill
+	- Fishing trains the fishing skill
 29. Skill links: which attribute do the weapon skills (Sword, Mace, Spear, Dagger, Bow, Crossbow, Gun) and armor skills (Heavy Armor, Light Armor) train? Known: Lactation and Egg Laying train END.
 30. Alchemy: does it need a station, and what gives Alchemy exp?
+	- Alchemy table is the station. Successful production at the alchemy station will give alchemy exp.
 
 ## Combat and Hit Rules
 
 31. Skill level benefits: Known: weapon skill feeds ToHitBase and Raw Damage. Open: do weapon skills unlock abilities? What specific combat bonuses do the Two Handed, Dual Wield, Shield, Barehanded and Ranged styles grant?
+	- No, weapon skill does not unlock abilities
 32. Wielding style effects on the hit check are to be written later in a different area (your note). Parent Attribute is the weapon skill's attribute and still depends on question 29.
 
 ## Magic and Cultivation
@@ -124,17 +130,25 @@ Open-ended questions about systems or content that no requirement describes yet.
 
 50. Exploration teams: how are they directed, what do they gather per biome, do they face danger, and when is their output calculated?
 51. Settlement threats: can NPC factions attack player settlements?
+	- No
 
 ## World, Time and Maps
 
 52. Seasons and weather: do they exist, and do they affect crops or visibility?
+	- Currently no plans for season or weather, so no effect
 
 ## Items, Economy and Quests
 
 53. Equipment: what do equipment pieces give beyond base stats (affixes, traits, durability)? Do monsters have loot tables?
+	- Currently weapon has those dice rolls numbers, armor and shield has protection and dodge values
+	- Monsters have loot table
 54. Moni sources: where does Moni come from besides selling items (taxes, chests, bounties)?
+	- I don't remember using the word "bounty" but I guess that's town quests, currently the only source of moni
+	- Also add a new shipping chest that auto sells all the items in it, same filter as storage container, every day at 6:00 (or if something skips past 6:00 for the first time that day), shipping chest empties and moni is split among all online player characters
 
 ## Controls and User Interface
 
 55. Dialogue presentation: branching dialogue trees, speech bubbles or simple prompts?
+	- Just an open window with all the dialogue options, e.g. "shop", "treatment"
 56. Accessibility: are colorblind or text-scaling options planned?
+	- Not on the plan
