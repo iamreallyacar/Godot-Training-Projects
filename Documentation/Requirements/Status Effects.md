@@ -19,8 +19,8 @@
 - A character whose Hunger reaches 0 gets the Starvation status effect (see [[Requirements/Stats#Stat Catalog]])
 - A character whose Sleep reaches 0 gets the Fatigue status effect
 - Starvation and Fatigue apply to every character, NPCs included
-- Starvation lowers STR, END, DEX, PER, LER, WIL and CHA by 50%
-- Fatigue lowers STR, END, DEX, PER, LER, WIL and CHA by 50%
+- Starvation lowers STR, END, DEX, PER, LER, WIL, CHA and MAG by 50%
+- Fatigue lowers STR, END, DEX, PER, LER, WIL, CHA and MAG by 50%
 - Both are percentage modifiers and add with each other and with the Humiliation debuff (see [[Requirements/Arithmetic#Percentage Modifiers]])
 - Neither Starvation nor Fatigue kills
 - Starvation and Fatigue are removable tags

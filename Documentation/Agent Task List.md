@@ -38,7 +38,7 @@ These do not block closing the phase, but must be done before gameplay code: rew
 		- Trading, details: its skill category and Needs column in the Skill Catalog, whether selling also gives exp, and the formula for how much exp a purchase gives. Which foods train CHA is content, not now.
 		- Materials and qualities: the user would like spawned loot to have them too (intention, not yet a decision).
 		- Settlement Management Board tabs (very low priority): the board has several tabs for different functions; one tab is the production queue that assigns crafting jobs to residents. The other tabs are not listed yet.
-		- Formulas the user is still researching: item value (base value modified by material and quality), Max SP (LER and WIL), the STR part of Max Carry Weight, and the barehanded base roll.
+		- Formulas the user is still researching: item value (base value modified by material and quality) and the barehanded base roll (Max SP and Max Carry Weight are decided).
 		- Enemy groupings: the user will rethink them, including the Wanders and starting group cells of the NPC presets in `NPC AI.md`.
 		- Every missing formula or rule is marked "not defined yet" in the requirement files; search for that phrase to list them.
 	- Decisions and intentions not written into the requirements:

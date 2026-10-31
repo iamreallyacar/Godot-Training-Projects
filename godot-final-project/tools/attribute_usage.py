@@ -1,8 +1,8 @@
 # Lists every line in the requirements that mentions an attribute, grouped by attribute and file
-# Usage: python3 tools/attribute_usage.py [STR END DEX PER LER WIL]   (no arguments lists all six)
+# Usage: python3 tools/attribute_usage.py [STR END DEX PER LER WIL CHA MAG]   (no arguments lists all eight)
 import sys, re, glob, os
 
-ATTRIBUTES = ['STR', 'END', 'DEX', 'PER', 'LER', 'WIL']
+ATTRIBUTES = ['STR', 'END', 'DEX', 'PER', 'LER', 'WIL', 'CHA', 'MAG']
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'Documentation')
 
 

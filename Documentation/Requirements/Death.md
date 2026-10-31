@@ -31,7 +31,7 @@
 - The Humiliation added by a death grows slightly with every further death
 - Each death after day 90 lowers one random attribute by a random whole number of levels from 1 to 5
 - Every number from 1 to 5 is equally likely
-- The attribute is picked at random from STR, END, DEX, PER, LER, WIL and CHA
+- The attribute is picked at random from STR, END, DEX, PER, LER, WIL, CHA and MAG
 - SPD and LUK are never picked
 - The lowered attribute level can fall below its starting level
 - The lowered attribute level never falls below 0

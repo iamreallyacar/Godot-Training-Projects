@@ -25,8 +25,8 @@
 
 ## Attributes
 
-- The attributes are STR, END, DEX, PER, LER, WIL, CHA, SPD and LUK
-- STR, END, DEX, PER, LER, WIL and CHA are levelled by skills and food (see [[Requirements/Progression#Attribute Exp]])
+- The attributes are STR, END, DEX, PER, LER, WIL, CHA, MAG, SPD and LUK
+- STR, END, DEX, PER, LER, WIL, CHA and MAG are levelled by skills and food (see [[Requirements/Progression#Attribute Exp]])
 - SPD and LUK have Potential like every attribute, but skills and food do not raise them
 - SPD never falls below 10, whatever lowers it
 - Each attribute scales one or more stats in the Stat Catalog or is used directly in a formula
@@ -35,19 +35,20 @@
 - Max HP is `flat value + 3 × END + STR + WIL / 2`
 - Max Stamina is `flat value + curve(END + sum of all skill levels, 30, 10, 60) + 15` (see [[Requirements/Arithmetic#curve]])
 - The sum of all skill levels counts every skill the character has; a skill the character does not have counts as 0
-- Max SP is a flat value plus an amount based on LER and WIL; that formula is not defined yet
-- Max Carry Weight is a flat value plus an amount based on STR; that formula is not defined yet
+- Max SP is `flat value + 3 × MAG + WIL + LER / 2 + 10`
+- Max Carry Weight is `flat value + 500 × STR + 250 × END + 50000`
 - An inventory with 0 Max Carry Weight is limited only by its slots
 
 | Attribute | Name       | Scales                                           | Raised By |
 | :-------- | :--------- | :----------------------------------------------- | :--- |
 | **STR**   | Strength   | Max Carry Weight, Max HP                         | Skills, food |
-| **END**   | Endurance  | Max Stamina, Max HP                              | Skills, food |
+| **END**   | Endurance  | Max Stamina, Max HP, Max Carry Weight            | Skills, food |
 | **DEX**   | Dexterity  | ToHit (see [[Requirements/Hit Rules#Hit Check]]) | Skills, food |
 | **PER**   | Perception | ToEva (see [[Requirements/Hit Rules#Hit Check]]) | Skills, food |
 | **LER**   | Learning   | Max SP                                           | Skills, food |
 | **WIL**   | Will       | Max HP, Max SP                                   | Skills, food |
 | **CHA**   | Charisma   | Merchant trade prices, such as at the Slave Merchant and the Pet Merchant | Trading skill, food (which foods is not defined yet) |
+| **MAG**   | Magic      | Max SP                                           | Skills, food (which skills and foods is not defined yet) |
 | **SPD**   | Speed      | How long the character's turns last (see [[Requirements/Turn Rules#Next Turn]]) | Breakthrough, cultivation |
 | **LUK**   | Luck       | Luck-based events, such as loot drops            | Breakthrough, traits, gear |
 
@@ -58,7 +59,7 @@
 | Stat | Key | Purpose | Scaled By | Restored / Raised By |
 | :--- | :--- | :--- | :--- | :--- |
 | **Health** | HP / Max HP | Life pool; reaching 0 defeats the character | END, STR, WIL | Restored by rest, food, items |
-| **Spirit** | SP / Max SP | Consumed by cultivation breakthroughs (see [[Requirements/Cultivation]]) | LER, WIL | Restored by sleep, meditation |
+| **Spirit** | SP / Max SP | Consumed by cultivation breakthroughs (see [[Requirements/Cultivation]]) | MAG, WIL, LER | Restored by sleep, meditation |
 | **Stamina** | Stamina / Max Stamina | Spent when performing actions | END, all skills | Restored by sleeping |
 | **Hunger** | Hunger / Max Hunger | Drains over time | | Restored by eating food |
 | **Sleep** | Sleep / Max Sleep | Drains over time | | Restored by sleeping |
@@ -67,7 +68,7 @@
 
 | Stat | Key | Purpose | Scaled By | Restored / Raised By |
 | :--- | :--- | :--- | :--- | :--- |
-| **Carry Weight** | Max Carry Weight | Maximum weight the inventory can hold (see [[Requirements/Inventory]]) | STR | |
+| **Carry Weight** | Max Carry Weight | Maximum weight the inventory can hold (see [[Requirements/Inventory]]) | STR, END | |
 
 ### Armor
 

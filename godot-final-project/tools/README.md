@@ -22,7 +22,7 @@ Audits requirements documentation across `Documentation/Requirements/` and cross
 - **Exit code**: `0` on 100% pass, `1` if any errors detected.
 
 ### `attribute_usage.py`
-Lists every requirement line that mentions an attribute (STR, END, DEX, PER, LER, WIL), grouped by file, so all places and formulas using an attribute can be seen at a glance. Read-only; it keeps no copy of the facts.
+Lists every requirement line that mentions an attribute (STR, END, DEX, PER, LER, WIL, CHA, MAG), grouped by file, so all places and formulas using an attribute can be seen at a glance. Read-only; it keeps no copy of the facts.
 
 - **Usage**:
   ```bash
