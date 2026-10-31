@@ -2,24 +2,29 @@ class_name PlayerInput
 extends Node
 # Turns held movement keys into move actions (see Requirements/Controls.md)
 
-# One turn at the normal pace (see Requirements/Turn Rules.md, Pacing); the turn system replaces this
-const STEP_SECONDS: float = 0.2
-
 var client: GameClient
 
-var _cooldown: float = 0.0
+var _last_direction: Vector2i = Vector2i.ZERO
 
 
-# Sends a step for the held keys once the last step's interval is over
-func _process(delta: float) -> void:
-	_cooldown = maxf(_cooldown - delta, 0.0)
+# Sends a step for a newly pressed key, or for a held key once the player's turn comes
+func _process(_delta: float) -> void:
 	var direction: Vector2i = _held_direction()
-	if direction == Vector2i.ZERO or _cooldown > 0.0:
+	var is_new_press: bool = _adds_a_key(direction)
+	_last_direction = direction
+	if direction == Vector2i.ZERO or not (is_new_press or client.player_ready):
 		return
 
-	# The next step waits for the interval, however the host answers
+	# The host decides when the step happens
 	client.send_action({"type": "move", "direction": direction})
-	_cooldown = STEP_SECONDS
+
+
+# Returns whether a direction points somewhere the last one did not, which only a key press does;
+# releasing one of two keys must not queue a step, or stopping would take an extra step
+func _adds_a_key(direction: Vector2i) -> bool:
+	var adds_x: bool = direction.x != 0 and direction.x != _last_direction.x
+	var adds_y: bool = direction.y != 0 and direction.y != _last_direction.y
+	return adds_x or adds_y
 
 
 # Returns the direction the held keys point in; opposite keys cancel out

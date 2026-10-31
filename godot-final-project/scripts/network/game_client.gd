@@ -8,6 +8,7 @@ signal action_sent(action: Dictionary)
 
 var map_size: int = 0
 var player_id: int = 0
+var player_ready: bool = false
 var objects: Array[Dictionary] = []
 
 
@@ -18,6 +19,7 @@ func has_map() -> bool:
 
 # Sends an action to the host; what it changes comes back as a result
 func send_action(action: Dictionary) -> void:
+	player_ready = false
 	action_sent.emit(action)
 
 
@@ -37,10 +39,16 @@ func receive_map(snapshot: Dictionary) -> void:
 # Updates what this client knows from a result the host sent
 func receive_result(result: Dictionary) -> void:
 	var result_type: String = result["type"]
-	assert(result_type == "moved", "Unknown result type %s" % result_type)
 	var id: int = result["id"]
-	_entry(id)["tile"] = result["tile"]
-	object_moved.emit(id)
+	match result_type:
+		"moved":
+			_entry(id)["tile"] = result["tile"]
+			object_moved.emit(id)
+		"ready":
+			if id == player_id:
+				player_ready = true
+		_:
+			assert(false, "Unknown result type %s" % result_type)
 
 
 # Returns the tile this player's character is on

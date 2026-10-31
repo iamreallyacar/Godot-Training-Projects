@@ -4,6 +4,7 @@ extends RefCounted
 
 var world: GameWorld = GameWorld.new()
 
+var _turns: TurnCycle = TurnCycle.new(world)
 var _clients: Array[GameClient] = []
 
 
@@ -15,8 +16,14 @@ func join(client: GameClient) -> void:
 	client.receive_map(world.map.snapshot())
 
 
-# Passes an action to the rules and sends every client the results
-func _on_action_sent(action: Dictionary) -> void:
-	for result: Dictionary in world.apply_action(world.player, action):
+# Lets real time pass in the turn cycle and sends every client the results
+func advance(seconds: float) -> void:
+	for result: Dictionary in _turns.advance(seconds):
 		for client: GameClient in _clients:
 			client.receive_result(result)
+
+
+# Gives the player the action; if they are ready it runs at once, with no time passing
+func _on_action_sent(action: Dictionary) -> void:
+	_turns.set_action(world.player, action)
+	advance(0.0)

@@ -63,3 +63,14 @@ func test_diagonal_into_an_edge_is_blocked_without_sliding() -> void:
 	var results: Array[Dictionary] = world.apply_action(world.player, _move(Vector2i(1, -1)))
 	assert_array(results).is_empty()
 	assert_object(world.player.tile).is_equal(Vector2i(25, 0))
+
+
+func test_a_move_onto_the_map_can_be_applied() -> void:
+	var world: GameWorld = GameWorld.new()
+	assert_bool(world.can_apply(world.player, _move(Vector2i(1, 0)))).is_true()
+
+
+func test_a_move_off_the_map_cannot_be_applied() -> void:
+	var world: GameWorld = GameWorld.new()
+	world.player.tile = Vector2i(0, 25)
+	assert_bool(world.can_apply(world.player, _move(Vector2i(-1, 0)))).is_false()

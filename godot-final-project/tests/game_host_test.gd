@@ -64,3 +64,44 @@ func test_a_blocked_move_sends_the_client_nothing() -> void:
 	client.object_moved.connect(moves.append)
 	client.send_action({"type": "move", "direction": Vector2i(-1, 0)})
 	assert_array(moves).is_empty()
+
+
+func test_an_action_sent_too_early_waits_for_the_host() -> void:
+	var host: GameHost = GameHost.new()
+	var client: GameClient = _joined_client(host)
+	client.send_action({"type": "move", "direction": Vector2i(1, 0)})
+	client.send_action({"type": "move", "direction": Vector2i(1, 0)})
+	assert_object(client.player_tile()).is_equal(Vector2i(26, 25))
+	host.advance(0.2)
+	assert_object(client.player_tile()).is_equal(Vector2i(27, 25))
+
+
+func test_client_is_told_when_its_player_is_ready() -> void:
+	var host: GameHost = GameHost.new()
+	var client: GameClient = _joined_client(host)
+	client.send_action({"type": "move", "direction": Vector2i(1, 0)})
+	assert_bool(client.player_ready).is_false()
+	host.advance(0.2)
+	assert_bool(client.player_ready).is_true()
+
+
+func test_a_blocked_move_leaves_the_client_ready() -> void:
+	var host: GameHost = GameHost.new()
+	var client: GameClient = _joined_client(host)
+	host.world.player.tile = Vector2i(0, 25)
+	client.send_action({"type": "move", "direction": Vector2i(-1, 0)})
+	assert_bool(client.player_ready).is_true()
+
+
+func test_sending_an_action_uses_up_ready() -> void:
+	var client: GameClient = GameClient.new()
+	client.player_ready = true
+	client.send_action({"type": "move", "direction": Vector2i(1, 0)})
+	assert_bool(client.player_ready).is_false()
+
+
+func test_client_ignores_another_players_ready() -> void:
+	var client: GameClient = GameClient.new()
+	client.receive_player(1)
+	client.receive_result({"type": "ready", "id": 2})
+	assert_bool(client.player_ready).is_false()

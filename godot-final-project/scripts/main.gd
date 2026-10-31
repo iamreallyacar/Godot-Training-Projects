@@ -15,3 +15,8 @@ func _ready() -> void:
 	map_view.show_client(client)
 	player_input.client = client
 	host.join(client)
+
+
+# Lets real time pass in the game
+func _process(delta: float) -> void:
+	host.advance(delta)
