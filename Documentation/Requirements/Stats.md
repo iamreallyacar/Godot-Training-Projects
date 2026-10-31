@@ -23,6 +23,14 @@
 - A tag with a stat derived from attributes (such as Max HP, Max Stamina or Max Carry Weight) requires the Attributes tag
 - An object with a derived stat has the Attributes tag, even if every attribute is 0
 
+## Regeneration
+
+- Each time a character takes a turn, it has a 1 in 20 chance to heal 1 HP: `rnd(20) == 0` (see [[Requirements/Arithmetic#rnd]])
+- Each time a character takes a turn, it has a 1 in 10 chance to heal 1 SP: `rnd(10) == 0`
+- The two chances are rolled separately
+- HP and SP never rise above their max
+- Sleeping restores all HP and SP
+
 ## Attributes
 
 - The attributes are STR, END, DEX, PER, LER, WIL, CHA, MAG, SPD and LUK
@@ -58,8 +66,8 @@
 
 | Stat | Key | Purpose | Scaled By | Restored / Raised By |
 | :--- | :--- | :--- | :--- | :--- |
-| **Health** | HP / Max HP | Life pool; reaching 0 defeats the character | END, STR, WIL | Restored by rest, food, items |
-| **Spirit** | SP / Max SP | Consumed by cultivation breakthroughs (see [[Requirements/Cultivation]]) | MAG, WIL, LER | Restored by sleep, meditation |
+| **Health** | HP / Max HP | Life pool; reaching 0 defeats the character | END, STR, WIL | Natural regeneration each turn, sleeping, food, items |
+| **Spirit** | SP / Max SP | Consumed by cultivation breakthroughs (see [[Requirements/Cultivation]]) | MAG, WIL, LER | Natural regeneration each turn, sleeping, meditation |
 | **Stamina** | Stamina / Max Stamina | Spent when performing actions | END, all skills | Restored by sleeping |
 | **Hunger** | Hunger / Max Hunger | Drains over time | | Restored by eating food |
 | **Sleep** | Sleep / Max Sleep | Drains over time | | Restored by sleeping |
