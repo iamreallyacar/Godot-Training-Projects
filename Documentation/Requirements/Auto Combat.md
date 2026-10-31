@@ -12,7 +12,8 @@ Relations (Enemy, Neutral, Friendly) are in [[Requirements/Teams]].
 
 ## Single Attacks
 
-- Left-clicking an Enemy attacks it once
+- Left-clicking an Enemy in range for the character's attack preference attacks it once, as that preference decides (see Auto Combat Preferences)
+- Left-clicking an Enemy out of range for the character's attack preference walks towards it and does not attack
 - Left-clicking a tile further away walks to that tile
 - Walking this way does not chase an Enemy that moves
 - Every object with the Health tag that is not an Enemy offers Attack in its middle-click menu, including objects with no group (such as a training dummy or a crate)

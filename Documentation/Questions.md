@@ -40,10 +40,6 @@ An existing system or requirement is missing numbers, formulas, catalogs or rule
 26. Wielding style effects on the hit check are to be written later in a different area (your note). Parent Attribute is the weapon skill's attribute and still depends on question 20.
 27. Base roll of Barehanded attacks: it is undecided (shields have no dice; every weapon, ranged included, has its own dice). What does it roll?
 
-## Auto Combat
-
-28. Auto Combat: should a left-click on a distant Enemy walk in and melee, or attack with the ranged weapon at once? You are undecided; could be a game setting.
-
 ## Death
 
 29. Humiliation growth from deaths: what is the exact increase per death after day 90?
