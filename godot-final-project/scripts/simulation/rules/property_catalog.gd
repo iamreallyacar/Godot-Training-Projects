@@ -8,7 +8,13 @@ const NAME: StringName = &"name"
 const SPRITE: StringName = &"sprite"
 const INTERACTIONS: StringName = &"interactions"
 const MAX_HP_FLAT: StringName = &"max_hp_flat"
+const PROTECTION: StringName = &"protection"
+const DODGE: StringName = &"dodge"
 const ATTRIBUTE_PREFIX: String = "attr."
+
+# [Provisional] What an equipped object gives its wearer; all else stays its own, as equipment gives nothing
+# beyond these (see Requirements/Equipment.md)
+const WORN_PROPERTIES: Array[StringName] = [PROTECTION, DODGE]
 
 static var _rules: Dictionary[StringName, MergeRule] = _make_rules()
 
@@ -20,6 +26,8 @@ static func _make_rules() -> Dictionary[StringName, MergeRule]:
 		SPRITE: MergeRule.EXCLUSIVE,
 		INTERACTIONS: MergeRule.COMBINE,
 		MAX_HP_FLAT: MergeRule.ADD,
+		PROTECTION: MergeRule.ADD,
+		DODGE: MergeRule.ADD,
 	}
 
 	# Starting levels and flat bonuses both add (see Requirements/Stats.md)

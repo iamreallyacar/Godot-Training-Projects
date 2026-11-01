@@ -20,8 +20,14 @@ func before_test() -> void:
 
 # Returns the save data of the slot 1 player
 func _player() -> Dictionary:
-	var player: Dictionary = _save["maps"][0]["objects"][0]
+	var player: Dictionary = _save["objects"][0]
 	return player
+
+
+# Returns the save data of the object after the slot 1 player
+func _next_object() -> Dictionary:
+	var object: Dictionary = _save["objects"][1]
+	return object
 
 
 # Returns the slot 1 player's saved tags
@@ -91,17 +97,102 @@ func test_map_ids_must_run_from_one_in_order() -> void:
 
 
 func test_an_object_off_its_map_is_refused() -> void:
-	_player()["tile"] = [GameWorld.WILD_MAP_SIZE, 0]
+	_player()["place"]["tile"] = [GameWorld.WILD_MAP_SIZE, 0]
 	_assert_only_problem("Object 1: its tile is not on its map")
 
 
 func test_an_unknown_location_is_refused() -> void:
-	_player()["location"] = "floating"
-	_assert_only_problem("Object 1: there is no location floating")
+	_player()["place"]["location"] = "floating"
+	_assert_only_problem("Object 1: it cannot be here as floating")
+
+
+func test_an_object_on_a_map_cannot_be_equipped() -> void:
+	_player()["place"]["location"] = "equipped"
+	_assert_only_problem("Object 1: it cannot be here as equipped")
+
+
+func test_a_place_with_no_kind_is_refused() -> void:
+	_player()["place"] = {"tile": [0, 0]}
+	_assert_only_problem("Object 1: its place has no kind this game knows")
+
+
+func test_a_place_that_is_not_a_dictionary_is_refused() -> void:
+	_player()["place"] = "here"
+	_assert_only_problem("Object 1: its place has no kind this game knows")
+
+
+func test_an_unknown_kind_of_place_is_refused() -> void:
+	_player()["place"]["kind"] = "limbo"
+	_assert_only_problem("Object 1: its place has no kind this game knows")
+
+
+func test_a_kind_of_place_needs_its_own_keys() -> void:
+	_player()["place"]["kind"] = "nowhere"
+	_assert_has_problem("The place of object 1 must have exactly the keys [\"kind\", \"returns_to\"]")
+
+
+func test_a_place_on_a_map_the_save_does_not_have_is_refused() -> void:
+	_player()["place"]["map"] = 9
+	_assert_only_problem("Object 1: its map 9 is not in the save")
+
+
+func test_a_floor_that_does_not_exist_is_refused() -> void:
+	_player()["place"]["floor"] = 2
+	_assert_only_problem("Object 1: there is no floor 2")
+
+
+func test_an_edge_that_does_not_exist_is_refused() -> void:
+	_player()["place"]["edge"] = "corner"
+	_assert_only_problem("Object 1: there is no edge corner")
+
+
+func test_a_container_the_save_does_not_have_is_refused() -> void:
+	_next_object()["place"] = {"kind": "container", "container": 99, "slot": 0, "location": "container"}
+	_assert_only_problem("Object 2: its container 99 is not in the save")
+
+
+func test_a_container_slot_must_be_a_whole_number() -> void:
+	_next_object()["place"] = {"kind": "container", "container": 1, "slot": 0.5, "location": "container"}
+	_assert_only_problem("Object 2: its slot must be a whole number")
+
+
+func test_an_object_in_a_container_cannot_be_standing() -> void:
+	_next_object()["place"] = {"kind": "container", "container": 1, "slot": 0, "location": "standing"}
+	_assert_only_problem("Object 2: it cannot be here as standing")
+
+
+func test_containers_cannot_go_round_in_a_loop() -> void:
+	var third: Dictionary = _save["objects"][2]
+	_next_object()["place"] = {"kind": "container", "container": third["id"], "slot": 0, "location": "container"}
+	third["place"] = {"kind": "container", "container": 2, "slot": 0, "location": "container"}
+	_assert_has_problem("Object 2: its containers go round in a loop")
+
+
+func test_nowhere_cannot_lead_back_to_nowhere() -> void:
+	_next_object()["place"] = {"kind": "nowhere", "returns_to": {"kind": "nowhere", "returns_to": null}}
+	_assert_only_problem("Object 2: nowhere cannot lead back to nowhere")
+
+
+func test_where_nowhere_leads_back_to_must_be_a_good_place() -> void:
+	var place: Dictionary = _next_object()["place"]
+	var back: Dictionary = place.duplicate()
+	back["map"] = 9
+	_next_object()["place"] = {"kind": "nowhere", "returns_to": back}
+	_assert_only_problem("Object 2: its map 9 is not in the save")
+
+
+func test_a_slots_character_must_be_able_to_come_to_a_map() -> void:
+	_player()["place"] = {"kind": "nowhere", "returns_to": null}
+	_assert_has_problem("Slot 1 holds object 1, which cannot come to a map")
+
+
+func test_a_slots_character_cannot_be_in_a_container() -> void:
+	_player()["place"] = {"kind": "container", "container": 2, "slot": 0, "location": "equipped"}
+	_assert_has_problem("Slot 1 holds object 1, which cannot come to a map")
 
 
 func test_two_objects_with_one_id_are_refused() -> void:
-	_save["maps"][0]["objects"][1]["id"] = 1
+	_next_object()["id"] = 1
 	_assert_has_problem("Two objects have id 1")
 
 

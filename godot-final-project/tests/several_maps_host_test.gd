@@ -46,14 +46,14 @@ func _set_next_turn(character: GameObject, ticks: float) -> void:
 
 # Takes a client's player through the exit and lets it finish paying
 func _take_exit(client: GameClient, slot: int) -> void:
-	_character(slot).tile = _exit_tile + Vector2i.LEFT
+	_host.world.move(_character(slot), _character(slot).place.at_tile(_exit_tile + Vector2i.LEFT))
 	client.send_action(STEP_RIGHT)
 	_host.advance(ONE_TURN_SECONDS)
 
 
 # Queues a step through the exit for a character, to happen when time next passes
 func _queue_exit(client: GameClient, slot: int) -> void:
-	_character(slot).tile = _exit_tile + Vector2i.LEFT
+	_host.world.move(_character(slot), _character(slot).place.at_tile(_exit_tile + Vector2i.LEFT))
 	_set_next_turn(_character(slot), 100.0)
 	client.send_action(STEP_RIGHT)
 
@@ -154,7 +154,7 @@ func test_a_player_arriving_just_before_an_enemy_falls_hears_it_fall() -> void:
 	var health: HealthTag = enemy.tag(HealthTag.NAME)
 	health.hp = 1
 	_take_exit(_second, 2)
-	_character(2).tile = enemy.tile + Vector2i.LEFT
+	_host.world.move(_character(2), _character(2).place.at_tile(enemy.tile + Vector2i.LEFT))
 	_queue_exit(_first, 1)
 	_set_next_turn(_character(2), 100.0)
 	_make_next_attack_hit(_character(2), enemy)

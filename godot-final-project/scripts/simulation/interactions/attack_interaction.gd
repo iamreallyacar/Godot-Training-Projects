@@ -21,6 +21,12 @@ func is_active(click: Click) -> bool:
 	return Relations.is_enemy(click.actor, click.target)
 
 
+# Returns whether the middle-click menu offers an attack: on anything with Health, Enemy or not (see
+# Requirements/Auto Combat.md, Single Attacks), except what only harvesting works on
+func in_menu(click: Click) -> bool:
+	return click.target != null and click.target.location != Location.Kind.FIXED
+
+
 # Returns whether the target is in reach; walking towards it comes with pathfinding
 func can_perform(click: Click) -> bool:
 	var distance: Vector2i = (click.target.tile - click.actor.tile).abs()
@@ -31,12 +37,13 @@ func can_perform(click: Click) -> bool:
 func perform(click: Click, context: ActionContext) -> void:
 	var attack: Dictionary = AttackRules.attack(click.actor, click.target, click.world.rng)
 	var damage: int = attack["damage"]
-	context.tell({
+	var result: Dictionary = {
 		"type": "attacked",
 		"id": click.actor.id,
 		"target": click.target.id,
 		"hit": attack["hit"],
 		"damage": damage,
-	})
+	}
+	context.tell(result, Audience.on_map(click.world, click.target.map_id))
 	if damage > 0:
-		context.raise(click.target, HealthTag.DAMAGED, {"amount": damage})
+		context.raise(click.target, HealthTag.DAMAGED, {"amount": damage}, click.actor)

@@ -2,8 +2,8 @@ class_name SaveChecks
 extends RefCounted
 # Checks a save before it becomes a world. Like content checks, these return every problem and do not stop
 
-const KEYS: Array[String] = ["maps", "next_object_id", "rng", "saved_at", "slots", "version"]
-const MAP_KEYS: Array[String] = ["biome", "id", "objects", "size"]
+const KEYS: Array[String] = ["maps", "next_object_id", "objects", "rng", "saved_at", "slots", "version"]
+const MAP_KEYS: Array[String] = ["biome", "id", "size"]
 const SLOT_KEYS: Array[String] = ["object", "slot"]
 
 
@@ -21,8 +21,11 @@ static func problems(data: Variant, catalog: TagCatalog) -> Array[String]:
 	var found: Array[String] = key_problems("The save", save, KEYS)
 	if found.is_empty():
 		found = _header_problems(save)
+	var map_sizes: Dictionary[int, int] = {}
 	if found.is_empty():
-		found = _map_list_problems(save, catalog)
+		found = _map_list_problems(save, map_sizes)
+	if found.is_empty():
+		found = _object_list_problems(save, map_sizes, catalog)
 	return found
 
 
@@ -47,7 +50,7 @@ static func is_whole_from(value: Variant, minimum: int) -> bool:
 	return PropertyCatalog.is_whole(value) and whole(value) >= minimum
 
 
-# Returns what is wrong with everything but the maps and slots
+# Returns what is wrong with everything but the maps, objects and slots
 static func _header_problems(save: Dictionary) -> Array[String]:
 	var found: Array[String] = []
 	if not save["saved_at"] is String:
@@ -58,6 +61,8 @@ static func _header_problems(save: Dictionary) -> Array[String]:
 		found.append("The save's next_object_id must be a whole number of at least 1")
 	if not save["maps"] is Array or save["maps"] == []:
 		found.append("The save must list its maps")
+	if not save["objects"] is Array:
+		found.append("The save must list its objects")
 	if not save["slots"] is Array:
 		found.append("The save must list its slots")
 	return found
@@ -71,30 +76,21 @@ static func _is_random_state(value: Variant) -> bool:
 	return rng.values().all(func(part: Variant) -> bool: return part is String and str(part).is_valid_int())
 
 
-# Returns what is wrong with the maps, their objects and the slots that name those objects
-static func _map_list_problems(save: Dictionary, catalog: TagCatalog) -> Array[String]:
+# Returns what is wrong with the maps; each map's size is added to map_sizes by id
+static func _map_list_problems(save: Dictionary, map_sizes: Dictionary[int, int]) -> Array[String]:
 	var found: Array[String] = []
-	var objects: Dictionary[int, Dictionary] = {}
 	var maps: Array = save["maps"]
 	for index: int in maps.size():
-		found.append_array(_map_problems(index + 1, maps[index], objects, catalog))
-	if not found.is_empty():
-		return found
-
-	# The world gives out ids from this number, so an object at or above it would share one
-	var next_id: int = whole(save["next_object_id"])
-	for id: int in objects:
-		if id >= next_id:
-			found.append("Object %d has an id the world would give out again" % id)
-	var slots: Array = save["slots"]
-	found.append_array(_slot_list_problems(slots, objects))
+		var map_problems: Array[String] = _map_problems(index + 1, maps[index])
+		found.append_array(map_problems)
+		if map_problems.is_empty():
+			var map: Dictionary = maps[index]
+			map_sizes[whole(map["id"])] = whole(map["size"])
 	return found
 
 
-# Returns what is wrong with one map; each object it holds is added to the objects by id
-static func _map_problems(
-	position: int, value: Variant, objects: Dictionary[int, Dictionary], catalog: TagCatalog
-) -> Array[String]:
+# Returns what is wrong with one map
+static func _map_problems(position: int, value: Variant) -> Array[String]:
 	var found: Array[String] = key_problems("Map %d in the list" % position, value, MAP_KEYS)
 	if not found.is_empty():
 		return found
@@ -107,18 +103,34 @@ static func _map_problems(
 		found.append("Map %d must have a size of at least 1" % position)
 	if not map["biome"] is String:
 		found.append("Map %d must name its biome" % position)
-	if not map["objects"] is Array:
-		found.append("Map %d must list its objects" % position)
+	return found
+
+
+# Returns what is wrong with the objects, then with what names them
+static func _object_list_problems(
+	save: Dictionary, map_sizes: Dictionary[int, int], catalog: TagCatalog
+) -> Array[String]:
+	var found: Array[String] = []
+	var objects: Dictionary[int, Dictionary] = {}
+
+	# Each object is checked on its own, then against those before it
+	var listed: Array = save["objects"]
+	for value: Variant in listed:
+		var object_problems: Array[String] = SaveObjectChecks.problems(value, map_sizes, catalog)
+		found.append_array(object_problems)
+		if object_problems.is_empty():
+			found.append_array(_note_object(value, objects))
 	if not found.is_empty():
 		return found
 
-	# Each object is checked on its own, then against those before it
-	var listed: Array = map["objects"]
-	for object: Variant in listed:
-		var object_problems: Array[String] = SaveObjectChecks.problems(object, whole(map["size"]), catalog)
-		found.append_array(object_problems)
-		if object_problems.is_empty():
-			found.append_array(_note_object(object, objects))
+	# The world gives out ids from this number, so an object at or above it would share one
+	var next_id: int = whole(save["next_object_id"])
+	for id: int in objects:
+		if id >= next_id:
+			found.append("Object %d has an id the world would give out again" % id)
+	found.append_array(SavePlaceChecks.container_problems(objects))
+	var slots: Array = save["slots"]
+	found.append_array(_slot_list_problems(slots, objects))
 	return found
 
 
@@ -164,6 +176,9 @@ static func _slot_problems(slot: int, id: int, objects: Dictionary[int, Dictiona
 		return ["There is no character slot %d" % slot]
 	if not objects.has(id):
 		return ["Slot %d names object %d, which is not in the save" % [slot, id]]
+	var place: Dictionary = objects[id]["place"]
+	if not SavePlaceChecks.can_come_to_a_map(place):
+		return ["Slot %d holds object %d, which cannot come to a map" % [slot, id]]
 
 	# Only the Actor tag holds a group
 	var group: StringName = Relations.player_group(slot)

@@ -42,7 +42,7 @@
 - A save stores every Actor's Next Turn
 - A save stores every object with its tags and each tag's own values
 - Totals (such as species plus class values, or stat bonuses from several tags) are calculated, not saved
-- [Provisional] A character whose player has left is stored on the map and tile it left
+- [Provisional] An object that exists in no location is stored as nowhere, with where it comes back to if anything says, so a character whose player has left is stored with the map and tile it left
 - [Provisional] Of a tag's properties, a save stores only those its own copy has on top of what the tag declares, so a change to content data reaches objects in existing saves
 
 # Loading

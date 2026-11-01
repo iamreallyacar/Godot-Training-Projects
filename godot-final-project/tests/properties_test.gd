@@ -103,7 +103,56 @@ func test_a_tag_that_does_not_work_here_gives_nothing() -> void:
 	var object: GameObject = GameObject.new()
 	object.add_tag(_tag("Worn Only", {"attr.STR": 2}, ["equipped"]))
 	object.add_tag(_tag("Anywhere", {"attr.STR": 5}))
-	object.location = Location.Kind.STANDING
+	object.place = Place.on_map(1, Vector2i.ZERO, Location.Kind.STANDING)
 	assert_int(Properties.int_value(object, &"attr.STR")).is_equal(5)
-	object.location = Location.Kind.EQUIPPED
+	object.place = Place.in_container(1, 0, Location.Kind.EQUIPPED)
 	assert_int(Properties.int_value(object, &"attr.STR")).is_equal(7)
+
+
+# Returns a world holding a wearer and an object in its reach, each with the given tags
+func _wearing(wearer_tags: Array[ObjectTag], worn_tags: Array[ObjectTag]) -> Array[GameObject]:
+	var world: GameWorld = GameWorld.new()
+	world.add_map("Field")
+	var wearer: GameObject = GameObject.new()
+	var worn: GameObject = GameObject.new()
+	for tag: ObjectTag in wearer_tags:
+		wearer.add_tag(tag)
+	for tag: ObjectTag in worn_tags:
+		worn.add_tag(tag)
+	world.place(wearer, 1, Vector2i.ZERO)
+	world.place(worn, 1, Vector2i.ZERO)
+	world.move(worn, Place.in_container(wearer.id, 0, Location.Kind.EQUIPPED))
+	return [wearer, worn]
+
+
+func test_an_equipped_object_gives_its_wearer_protection_and_dodge() -> void:
+	var armor: ObjectTag = _tag("Armor", {"protection": 3, "dodge": 2}, ["equipped"])
+	var wearer: GameObject = _wearing([], [armor])[0]
+	assert_int(Properties.int_value(wearer, PropertyCatalog.PROTECTION)).is_equal(3)
+	assert_int(Properties.int_value(wearer, PropertyCatalog.DODGE)).is_equal(2)
+
+
+func test_what_is_worn_adds_up() -> void:
+	var own: ObjectTag = _tag("Skin", {"protection": 1})
+	var armor: ObjectTag = _tag("Armor", {"protection": 3}, ["equipped"])
+	assert_int(Properties.int_value(_wearing([own], [armor])[0], PropertyCatalog.PROTECTION)).is_equal(4)
+
+
+func test_a_tag_that_does_not_work_when_worn_gives_the_wearer_nothing() -> void:
+	var on_a_shelf: ObjectTag = _tag("Shelf Armor", {"protection": 3}, ["furniture"])
+	assert_int(Properties.int_value(_wearing([], [on_a_shelf])[0], PropertyCatalog.PROTECTION)).is_equal(0)
+
+
+func test_what_is_only_carried_gives_the_wearer_nothing() -> void:
+	var armor: ObjectTag = _tag("Armor", {"protection": 3}, ["everywhere"])
+	var pair: Array[GameObject] = _wearing([], [armor])
+	pair[1].place = Place.in_container(pair[0].id, 0, Location.Kind.INVENTORY)
+	assert_int(Properties.int_value(pair[0], PropertyCatalog.PROTECTION)).is_equal(0)
+
+
+func test_a_worn_objects_name_stays_its_own() -> void:
+	var person: ObjectTag = _tag("Person", {"name": "Ada"})
+	var armor: ObjectTag = _tag("Armor", {"name": "Plate", "attr.STR": 5}, ["equipped"])
+	var wearer: GameObject = _wearing([person], [armor])[0]
+	assert_str(Properties.string_value(wearer, PropertyCatalog.NAME)).is_equal("Ada")
+	assert_int(Properties.int_value(wearer, &"attr.STR")).is_equal(0)

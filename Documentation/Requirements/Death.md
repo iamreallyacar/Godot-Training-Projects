@@ -14,6 +14,8 @@
 - [Provisional] A loot table is rolled once, when the monster is defeated, and its results drop on the monster's tile
 - [Provisional] Each entry has a Drop Chance from content and drops if `rnd(100) < Drop Chance × (100 + LUK) / 100`
 - [Provisional] LUK is the LUK of the character whose attack defeated the monster
+- [Provisional] A rule can stop a defeat before it takes effect; the object stays on its tile at 0 HP, and the next blow that lands tries to defeat it again
+- [Provisional] A defeated object leaves its tile last in the action, after everything its defeat sets off, so all of that still finds it there
 
 ## Player Death
 

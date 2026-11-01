@@ -76,7 +76,7 @@ func test_clicking_the_enemy_until_it_is_defeated_takes_it_off_the_map() -> void
 
 	# The enemy is gone everywhere, and the tile has nothing left to click
 	assert_int(_client.objects.size()).is_equal(2)
-	assert_array(_host.world.start_map().objects).not_contains([_enemy])
+	assert_bool(_host.world.start_map().objects.has(_enemy)).is_false()
 	await _click(tile, MOUSE_BUTTON_LEFT)
 	assert_float(_next_turn()).is_equal(0.0)
 

@@ -23,7 +23,7 @@ func before_test() -> void:
 	_turns = TurnCycle.new(_world)
 	_first = _world.player_in_slot(1)
 	_second = NewGame.add_player(_world, 2)
-	_world.move_to_map(_second, SECOND_MAP, FAR_TILE)
+	_world.move(_second, Place.on_map(SECOND_MAP, FAR_TILE, _second.location))
 
 
 # Returns the Next Turn of an object
@@ -54,7 +54,7 @@ func _npc_on(map_id: int) -> GameObject:
 
 # Gives a player an action and runs the cycle without letting time pass
 func _act(player: GameObject) -> void:
-	_turns.set_action(player, STEP)
+	_turns.set_action(player, ActionCatalog.make(STEP))
 	_turns.advance(0.0)
 
 
@@ -69,7 +69,7 @@ func _exit() -> GameObject:
 
 # Takes the first player through the start map's exit
 func _take_exit() -> void:
-	_first.tile = _exit().tile + Vector2i.LEFT
+	_world.move(_first, _first.place.at_tile(_exit().tile + Vector2i.LEFT))
 	_act(_first)
 
 
@@ -183,8 +183,8 @@ func test_the_rate_changes_when_a_map_stops_during_an_advance() -> void:
 func test_players_on_different_maps_share_the_turn_order() -> void:
 	_set_next_turn(_first, 100.0)
 	_set_next_turn(_second, 100.0)
-	_turns.set_action(_second, STEP)
-	_turns.set_action(_first, STEP)
+	_turns.set_action(_second, ActionCatalog.make(STEP))
+	_turns.set_action(_first, ActionCatalog.make(STEP))
 	var results: Array[Dictionary] = _turns.advance(ONE_TURN_SECONDS)
 	assert_int(results[0]["id"]).is_equal(_first.id)
 	assert_int(results[1]["id"]).is_equal(_second.id)
@@ -201,8 +201,8 @@ func test_npcs_act_by_map_then_by_id_whatever_order_they_arrived_in() -> void:
 	var first_id: GameObject = _npc_on(SECOND_MAP)
 	var second_id: GameObject = _npc_on(SECOND_MAP)
 	var third_id: GameObject = _npc_on(GameWorld.START_MAP)
-	_world.move_to_map(first_id, GameWorld.START_MAP, Vector2i(2, 2))
-	_world.move_to_map(first_id, SECOND_MAP, Vector2i(2, 2))
+	_world.move(first_id, Place.on_map(GameWorld.START_MAP, Vector2i(2, 2), first_id.location))
+	_world.move(first_id, Place.on_map(SECOND_MAP, Vector2i(2, 2), first_id.location))
 	var order: Array[GameObject] = _turns.actors_on([SECOND_MAP, GameWorld.START_MAP])
 	assert_int(order.find(third_id)).is_less(order.find(_second))
 	assert_array(order.slice(-3)).contains_exactly([_second, first_id, second_id])

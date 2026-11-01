@@ -28,3 +28,8 @@ func receive_map(snapshot: Dictionary) -> void:
 # Passes on a result
 func receive_result(result: Dictionary) -> void:
 	_send.call(peer_id, {"kind": LinkMessage.RESULT, "result": result})
+
+
+# Passes on a reply to a request
+func receive_reply(reply: Dictionary) -> void:
+	_send.call(peer_id, {"kind": LinkMessage.REPLY, "reply": reply})

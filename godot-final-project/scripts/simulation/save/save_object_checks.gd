@@ -2,12 +2,12 @@ class_name SaveObjectChecks
 extends RefCounted
 # Checks one saved object: it must be one the game can place and run, as a content entry must
 
-const KEYS: Array[String] = ["id", "location", "tags", "tile"]
+const KEYS: Array[String] = ["id", "place", "tags"]
 const TAG_KEYS: Array[String] = ["properties", "tag", "values"]
 
 
-# Returns what is wrong with a saved object on a map of some size
-static func problems(value: Variant, map_size: int, catalog: TagCatalog) -> Array[String]:
+# Returns what is wrong with a saved object; map_sizes holds each map's size by id
+static func problems(value: Variant, map_sizes: Dictionary[int, int], catalog: TagCatalog) -> Array[String]:
 	var found: Array[String] = SaveChecks.key_problems("An object", value, KEYS)
 	if not found.is_empty():
 		return found
@@ -15,29 +15,9 @@ static func problems(value: Variant, map_size: int, catalog: TagCatalog) -> Arra
 	if not SaveChecks.is_whole_from(object["id"], 1):
 		return ["An object needs a whole id of at least 1"]
 	var id: String = str(SaveChecks.whole(object["id"]))
-	found.append_array(_place_problems(id, object, map_size))
+	found.append_array(SavePlaceChecks.problems(id, object["place"], map_sizes))
 	found.append_array(_tag_list_problems(id, object["tags"], catalog))
 	return found
-
-
-# Returns what is wrong with where an object is
-static func _place_problems(id: String, object: Dictionary, map_size: int) -> Array[String]:
-	var found: Array[String] = []
-	if not _is_tile(object["tile"], map_size):
-		found.append("Object %s: its tile is not on its map" % id)
-	if not object["location"] is String or not Location.NAMES.has(object["location"]):
-		found.append("Object %s: there is no location %s" % [id, object["location"]])
-	return found
-
-
-# Returns whether a value is two whole numbers inside a map
-static func _is_tile(value: Variant, map_size: int) -> bool:
-	if not value is Array:
-		return false
-	var numbers: Array = value
-	return numbers.size() == 2 and numbers.all(func(number: Variant) -> bool:
-		return SaveChecks.is_whole_from(number, 0) and SaveChecks.whole(number) < map_size
-	)
 
 
 # Returns what is wrong with an object's tags; each stage relies on the one before it

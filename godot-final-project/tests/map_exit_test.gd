@@ -21,7 +21,7 @@ func before_test() -> void:
 	_world = NewGame.start()
 	_player = _world.player_in_slot(1)
 	_exit = _exit_on(_world.start_map())
-	_player.tile = _exit.tile + Vector2i.LEFT
+	_world.move(_player, _player.place.at_tile(_exit.tile + Vector2i.LEFT))
 
 
 # Returns the one exit on a map
@@ -78,7 +78,7 @@ func test_the_second_map_has_an_enemy_from_content_data() -> void:
 
 
 func test_stepping_onto_an_exit_moves_the_player_to_where_it_leads() -> void:
-	_world.apply_action(_player, STEP_RIGHT)
+	TestActions.apply(_world, _player, STEP_RIGHT)
 	assert_int(_player.map_id).is_equal(SECOND_MAP)
 	assert_object(_player.tile).is_equal(_exit_tag(_exit).tile)
 	assert_array(_world.map_with_id(SECOND_MAP).objects).contains([_player])
@@ -86,15 +86,15 @@ func test_stepping_onto_an_exit_moves_the_player_to_where_it_leads() -> void:
 
 
 func test_arriving_on_an_exit_does_not_take_it() -> void:
-	_world.apply_action(_player, STEP_RIGHT)
-	_world.apply_action(_player, STEP_RIGHT)
+	TestActions.apply(_world, _player, STEP_RIGHT)
+	TestActions.apply(_world, _player, STEP_RIGHT)
 	assert_int(_player.map_id).is_equal(SECOND_MAP)
 
 
 func test_stepping_back_onto_the_second_maps_exit_returns_to_the_start_map() -> void:
-	_world.apply_action(_player, STEP_RIGHT)
-	_world.apply_action(_player, STEP_RIGHT)
-	_world.apply_action(_player, STEP_LEFT)
+	TestActions.apply(_world, _player, STEP_RIGHT)
+	TestActions.apply(_world, _player, STEP_RIGHT)
+	TestActions.apply(_world, _player, STEP_LEFT)
 	assert_int(_player.map_id).is_equal(GameWorld.START_MAP)
 	assert_object(_player.tile).is_equal(_exit.tile)
 
@@ -102,7 +102,7 @@ func test_stepping_back_onto_the_second_maps_exit_returns_to_the_start_map() -> 
 func test_taking_an_exit_costs_the_one_turn_of_the_step_and_keeps_next_turn() -> void:
 	var turns: TurnCycle = TurnCycle.new(_world)
 	var actor: ActorTag = _player.tag(ActorTag.NAME)
-	turns.set_action(_player, STEP_RIGHT)
+	turns.set_action(_player, ActionCatalog.make(STEP_RIGHT))
 	turns.advance(0.0)
 	assert_int(_player.map_id).is_equal(SECOND_MAP)
 	assert_float(actor.next_turn).is_equal(100.0)
@@ -110,35 +110,33 @@ func test_taking_an_exit_costs_the_one_turn_of_the_step_and_keeps_next_turn() ->
 
 func test_an_enemy_on_the_far_side_blocks_the_exit() -> void:
 	var enemy: GameObject = _world.start_map().objects[1]
-	_world.move_to_map(enemy, SECOND_MAP, _exit_tag(_exit).tile)
-	assert_bool(_world.can_apply(_player, STEP_RIGHT)).is_false()
+	_world.move(enemy, Place.on_map(SECOND_MAP, _exit_tag(_exit).tile, enemy.location))
+	assert_bool(TestActions.can_apply(_world, _player, STEP_RIGHT)).is_false()
 
 
-func test_taking_an_exit_reports_the_map_left_and_the_new_map_as_the_player_sees_it() -> void:
-	var results: Array[Dictionary] = _world.apply_action(_player, STEP_RIGHT)
-	assert_int(results.size()).is_equal(1)
+func test_taking_an_exit_tells_the_player_the_new_map_as_they_see_it() -> void:
+	var results: Array[Dictionary] = TestActions.apply(_world, _player, STEP_RIGHT)
 	assert_str(results[0]["type"]).is_equal("changed_map")
 	assert_int(results[0]["id"]).is_equal(_player.id)
-	assert_int(results[0]["map"]).is_equal(GameWorld.START_MAP)
-	assert_int(results[0]["to"]).is_equal(SECOND_MAP)
+	assert_bool(TestActions.hears(results[0], _player)).is_true()
 	assert_int(results[0]["snapshot"]["map_id"]).is_equal(SECOND_MAP)
 
 
-func test_a_result_names_the_map_it_happened_on() -> void:
-	_player.tile = Vector2i(1, 1)
-	var results: Array[Dictionary] = _world.apply_action(_player, STEP_RIGHT)
-	assert_int(results[0]["map"]).is_equal(GameWorld.START_MAP)
+func test_a_step_is_told_to_the_players_on_its_map() -> void:
+	_world.move(_player, _player.place.at_tile(Vector2i(1, 1)))
+	var results: Array[Dictionary] = TestActions.apply(_world, _player, STEP_RIGHT)
+	assert_bool(TestActions.hears(results[0], _player)).is_true()
 
 
 func test_an_object_on_another_map_cannot_be_clicked() -> void:
 	var enemy: GameObject = _world.start_map().objects[1]
-	_world.move_to_map(_player, SECOND_MAP, enemy.tile + Vector2i.LEFT)
+	_world.move(_player, Place.on_map(SECOND_MAP, enemy.tile + Vector2i.LEFT, _player.location))
 	var click: Dictionary = {"type": "click", "button": Interaction.LEFT, "tile": enemy.tile, "focus": enemy.id}
-	assert_bool(_world.can_apply(_player, click)).is_false()
+	assert_bool(TestActions.can_apply(_world, _player, click)).is_false()
 
 
 func test_a_snapshot_tells_the_viewers_own_map() -> void:
-	_world.move_to_map(_player, SECOND_MAP, Vector2i(1, 1))
+	_world.move(_player, Place.on_map(SECOND_MAP, Vector2i(1, 1), _player.location))
 	var snapshot: Dictionary = _world.snapshot_for(_player)
 	assert_int(snapshot["map_id"]).is_equal(SECOND_MAP)
 	assert_str(snapshot["biome"]).is_equal(_world.map_with_id(SECOND_MAP).biome)

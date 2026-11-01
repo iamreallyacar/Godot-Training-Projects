@@ -37,7 +37,7 @@ func _joined_client() -> GameClient:
 # Returns the object on a map with a tag that is no player
 func _with_tag(map_id: int, tag_name: StringName) -> GameObject:
 	for object: GameObject in _host.world.map_with_id(map_id).objects:
-		if object.has_tag(tag_name) and not _host.world.players().has(object):
+		if object.has_tag(tag_name) and not _host.world.is_player(object):
 			return object
 	assert(false, "Map %d has no object with tag %s" % [map_id, tag_name])
 	return null
@@ -46,7 +46,7 @@ func _with_tag(map_id: int, tag_name: StringName) -> GameObject:
 # Takes a client's player through the start map's exit and lets it finish paying
 func _take_exit(client: GameClient, slot: int) -> void:
 	var character: GameObject = _host.world.player_in_slot(slot)
-	character.tile = _with_tag(GameWorld.START_MAP, MapExitTag.NAME).tile + Vector2i.LEFT
+	_host.world.move(character, character.place.at_tile(_with_tag(GameWorld.START_MAP, MapExitTag.NAME).tile + Vector2i.LEFT))
 	client.send_action(STEP_RIGHT)
 	_host.advance(ONE_TURN_SECONDS)
 
@@ -118,10 +118,10 @@ func test_loading_sends_away_every_client_but_the_hosts_own() -> void:
 
 func test_a_client_sent_away_by_a_load_controls_nothing() -> void:
 	_load(_save())
-	var tile: Vector2i = _host.world.player_in_slot(2).tile
+	var tile: Vector2i = _host.world.player_in_slot(2).place.returns_to.tile
 	_second.send_action(STEP_RIGHT)
 	_host.advance(ONE_TURN_SECONDS)
-	assert_object(_host.world.player_in_slot(2).tile).is_equal(tile)
+	assert_object(_host.world.player_in_slot(2).place.returns_to.tile).is_equal(tile)
 
 
 func test_a_character_with_no_online_player_is_off_the_map_after_a_load() -> void:

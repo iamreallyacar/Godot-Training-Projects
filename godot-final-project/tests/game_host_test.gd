@@ -28,7 +28,7 @@ func test_client_holds_a_copy_not_the_hosts_state() -> void:
 	var host: GameHost = GameHost.new(NewGame.start())
 	var client: GameClient = GameClient.new()
 	host.join(client)
-	host.world.player_in_slot(1).tile = Vector2i(1, 1)
+	host.world.move(host.world.player_in_slot(1), host.world.player_in_slot(1).place.at_tile(Vector2i(1, 1)))
 	var entry: Dictionary = client.objects[0]
 	assert_object(entry["tile"]).is_equal(Vector2i(25, 25))
 
@@ -59,7 +59,7 @@ func test_client_does_not_move_itself_before_the_host_answers() -> void:
 func test_a_blocked_move_sends_the_client_nothing() -> void:
 	var host: GameHost = GameHost.new(NewGame.start())
 	var client: GameClient = _joined_client(host)
-	host.world.player_in_slot(1).tile = Vector2i(0, 25)
+	host.world.move(host.world.player_in_slot(1), host.world.player_in_slot(1).place.at_tile(Vector2i(0, 25)))
 	var moves: Array[int] = []
 	client.object_moved.connect(moves.append)
 	client.send_action({"type": "move", "direction": Vector2i(-1, 0)})
@@ -88,7 +88,7 @@ func test_client_is_told_when_its_player_is_ready() -> void:
 func test_a_blocked_move_leaves_the_client_ready() -> void:
 	var host: GameHost = GameHost.new(NewGame.start())
 	var client: GameClient = _joined_client(host)
-	host.world.player_in_slot(1).tile = Vector2i(0, 25)
+	host.world.move(host.world.player_in_slot(1), host.world.player_in_slot(1).place.at_tile(Vector2i(0, 25)))
 	client.send_action({"type": "move", "direction": Vector2i(-1, 0)})
 	assert_bool(client.player_ready).is_true()
 

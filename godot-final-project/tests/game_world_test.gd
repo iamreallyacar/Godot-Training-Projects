@@ -32,7 +32,7 @@ func test_changing_maps_keeps_the_objects_id() -> void:
 	var player: GameObject = world.player_in_slot(1)
 	var id: int = player.id
 	var second: GameMap = world.add_map("Forest")
-	world.move_to_map(player, second.id, Vector2i(2, 3))
+	world.move(player, Place.on_map(second.id, Vector2i(2, 3), player.location))
 	assert_int(player.id).is_equal(id)
 	assert_object(player.tile).is_equal(Vector2i(2, 3))
 	assert_array(second.objects).contains([player])
@@ -64,13 +64,13 @@ func test_player_can_step_in_all_eight_directions() -> void:
 	]
 	for direction: Vector2i in directions:
 		var world: GameWorld = NewGame.start()
-		world.apply_action(world.player_in_slot(1), _move(direction))
+		TestActions.apply(world, world.player_in_slot(1), _move(direction))
 		assert_object(world.player_in_slot(1).tile).is_equal(Vector2i(25, 25) + direction)
 
 
 func test_a_step_reports_the_new_tile() -> void:
 	var world: GameWorld = NewGame.start()
-	var results: Array[Dictionary] = world.apply_action(world.player_in_slot(1), _move(Vector2i(1, 0)))
+	var results: Array[Dictionary] = TestActions.apply(world, world.player_in_slot(1), _move(Vector2i(1, 0)))
 	assert_int(results.size()).is_equal(1)
 	assert_str(results[0]["type"]).is_equal("moved")
 	assert_int(results[0]["id"]).is_equal(world.player_in_slot(1).id)
@@ -88,26 +88,26 @@ func test_each_map_edge_blocks_a_step_off_it() -> void:
 		var world: GameWorld = NewGame.start()
 		var start: Vector2i = edge_case[0]
 		var direction: Vector2i = edge_case[1]
-		world.player_in_slot(1).tile = start
-		var results: Array[Dictionary] = world.apply_action(world.player_in_slot(1), _move(direction))
+		world.move(world.player_in_slot(1), world.player_in_slot(1).place.at_tile(start))
+		var results: Array[Dictionary] = TestActions.apply(world, world.player_in_slot(1), _move(direction))
 		assert_array(results).is_empty()
 		assert_object(world.player_in_slot(1).tile).is_equal(start)
 
 
 func test_diagonal_into_an_edge_is_blocked_without_sliding() -> void:
 	var world: GameWorld = NewGame.start()
-	world.player_in_slot(1).tile = Vector2i(25, 0)
-	var results: Array[Dictionary] = world.apply_action(world.player_in_slot(1), _move(Vector2i(1, -1)))
+	world.move(world.player_in_slot(1), world.player_in_slot(1).place.at_tile(Vector2i(25, 0)))
+	var results: Array[Dictionary] = TestActions.apply(world, world.player_in_slot(1), _move(Vector2i(1, -1)))
 	assert_array(results).is_empty()
 	assert_object(world.player_in_slot(1).tile).is_equal(Vector2i(25, 0))
 
 
 func test_a_move_onto_the_map_can_be_applied() -> void:
 	var world: GameWorld = NewGame.start()
-	assert_bool(world.can_apply(world.player_in_slot(1), _move(Vector2i(1, 0)))).is_true()
+	assert_bool(TestActions.can_apply(world, world.player_in_slot(1), _move(Vector2i(1, 0)))).is_true()
 
 
 func test_a_move_off_the_map_cannot_be_applied() -> void:
 	var world: GameWorld = NewGame.start()
-	world.player_in_slot(1).tile = Vector2i(0, 25)
-	assert_bool(world.can_apply(world.player_in_slot(1), _move(Vector2i(-1, 0)))).is_false()
+	world.move(world.player_in_slot(1), world.player_in_slot(1).place.at_tile(Vector2i(0, 25)))
+	assert_bool(TestActions.can_apply(world, world.player_in_slot(1), _move(Vector2i(-1, 0)))).is_false()

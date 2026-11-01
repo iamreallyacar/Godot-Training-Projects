@@ -17,6 +17,7 @@
 - Clicking an interaction in the context menu performs it
 - Hovering the cursor over a tile shows a tooltip for the object in focus (see [[Requirements/Controls#Focus]]), or for the tile when no object is in focus
 - The tooltip shows the left click, right click and middle click interactions
+- [Provisional] The tooltip's last lines name each button that has something to do, in the order left, right, middle, and a button with nothing to do has no line
 - Inventory clicks are in [[Requirements/Inventory#Mouse Controls]]
 
 ## Terminology

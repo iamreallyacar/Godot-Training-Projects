@@ -2,8 +2,12 @@ class_name Location
 extends RefCounted
 # The kinds of place an object can be (see Requirements/Objects.md, Location)
 
-# UNPLACED is an object that is not in the world: not placed yet, or gone
+# UNPLACED is an object in no location: not placed yet, gone, or nowhere (see Place)
 enum Kind { UNPLACED, STANDING, ITEM, FURNITURE, FIXED, INVENTORY, EQUIPPED, HELD, CONTAINER }
+
+# How an object can be on a tile, and how it can be in a container
+const ON_A_TILE: Array[Kind] = [Kind.STANDING, Kind.ITEM, Kind.FURNITURE, Kind.FIXED]
+const IN_A_CONTAINER: Array[Kind] = [Kind.INVENTORY, Kind.EQUIPPED, Kind.HELD, Kind.CONTAINER]
 
 const EVERYWHERE: String = "everywhere"
 const NAMES: Dictionary[String, Kind] = {

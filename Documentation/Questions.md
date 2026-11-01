@@ -100,6 +100,8 @@ Equations an agent constructed so the first version can be built. Each is marked
 77. Second map contents: a second Slime stands 3 tiles right and 2 up from the Forest map's center, as on the Field map (`data/content/slime.json`).
 78. Biome ground: Field draws grass and Forest draws forest ground, each scattered with the other's tile (World.md, Map Properties).
 
+94. 0-turn actions: one runs at once even while its player pays off a turn, skips the queue, does not replace the action waiting or under way, and never continues. An action taken on a turn costs at least one turn, and a cost is read when it is paid (Turn Rules.md, What a Turn Costs).
+
 ## Objects
 
 63. Attribute levels: the Attributes tag stores only levels gained or lost in play; a level is what tags give plus that (Stats.md, Stat Tags).
@@ -113,6 +115,11 @@ Equations an agent constructed so the first version can be built. Each is marked
 71. Exclusive properties at load: only tags working in the same location clash, and an object needs a name and a sprite in every location it can be (Objects.md, Combining Tags and Sprite).
 57. Unbuilt tags: the Character tag leaves out the tags of systems not built yet, and they are added when those systems are built (Characters.md).
 58. Unplanned tag combinations: any combination is possible, and one that reaches behaviour no requirement plans fails with an error until a rule is added (Game Design.md, Everything Is an Object with Tags).
+91. Nowhere: an object can exist in no location, such as a character whose player left or an NPC waiting to respawn, and it holds where it comes back to (Save and Load.md, Save Contents).
+92. Worn properties: of an equipped object's working tags, only Protection and Dodge reach the wearer (Equipment.md, Weapons).
+93. Tile edges: each tile owns the edge along its top and the edge along its left (Buildings.md).
+95. Events: an event names who caused it, or none; each tag and subscribed system can stop it before it takes effect (Objects.md, Tags).
+96. Stopped defeat: the object stays on its tile at 0 HP and the next blow that lands tries again; a defeated object leaves its tile last in the action (Death.md, Defeat and Drops).
 
 ## Players
 
@@ -135,6 +142,7 @@ Equations an agent constructed so the first version can be built. Each is marked
 59. Held movement keys: the step repeats each time the player's turn comes; a press before then queues the step, and a release never does (Controls.md, Controls).
 60. Diagonal into a map edge: the step is blocked and does not slide along the edge (Controls.md, Controls).
 61. Paying off a one-turn action: time moves until the player's Next Turn reaches 0, as for a multi-turn action (Turn Rules.md, When Time Moves).
+97. Tooltip's interaction lines: they come last, one line for each button that has something to do, in the order left, right, middle (Controls.md, Mouse Buttons).
 
 # Deferred Questions
 

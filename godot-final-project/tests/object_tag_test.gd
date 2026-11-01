@@ -79,10 +79,10 @@ func test_tags_in_different_exclusive_groups_can_share_an_object() -> void:
 func test_a_tag_works_only_where_it_applies() -> void:
 	var object: GameObject = GameObject.new()
 	object.add_tag(_tag("Armor", "", ["equipped"]))
-	object.location = Location.Kind.STANDING
+	object.place = Place.on_map(1, Vector2i.ZERO, Location.Kind.STANDING)
 	assert_bool(object.has_tag(&"Armor")).is_true()
 	assert_bool(object.works(&"Armor")).is_false()
-	object.location = Location.Kind.EQUIPPED
+	object.place = Place.in_container(1, 0, Location.Kind.EQUIPPED)
 	assert_bool(object.works(&"Armor")).is_true()
 
 
@@ -94,8 +94,8 @@ func test_an_actor_takes_turns_standing_or_fixed_only() -> void:
 	var object: GameObject = GameObject.new()
 	object.add_tag(AttributesTag.new())
 	object.add_tag(ActorTag.new(Relations.DEFAULT_HOSTILE))
-	for location: Location.Kind in Location.Kind.values():
-		object.location = location
+	for location: Location.Kind in Location.ON_A_TILE + Location.IN_A_CONTAINER:
+		object.place = Place.on_map(1, Vector2i.ZERO, location) if Location.ON_A_TILE.has(location) else Place.in_container(1, 0, location)
 		var takes_turns: bool = location == Location.Kind.STANDING or location == Location.Kind.FIXED
 		assert_bool(object.works(ActorTag.NAME)).is_equal(takes_turns)
 

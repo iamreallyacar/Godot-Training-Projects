@@ -1,5 +1,5 @@
 class_name ObjectTag
-extends RefCounted
+extends EventListener
 # One object's copy of a tag (see Requirements/Objects.md). A mechanic tag extends this with its own
 # state; a content tag is this class alone, so a species or trait needs no code
 
@@ -39,9 +39,9 @@ func on_created(_object: GameObject) -> void:
 	pass
 
 
-# Reacts to an event this tag declares in reacts_to; every such tag says how
-func react(event_name: StringName, _object: GameObject, _data: Dictionary, _context: ActionContext) -> void:
-	assert(false, "Tag %s declares event %s but does not react to it" % [tag_name, event_name])
+# Reacts to an event this tag declares in reacts_to; every such tag says how, even one that only stops it
+func react(event: GameEvent, _context: ActionContext) -> void:
+	assert(false, "Tag %s declares event %s but does not react to it" % [tag_name, event.name])
 
 
 # Returns what clients are told about this tag, beyond its name and description

@@ -5,10 +5,35 @@ extends RefCounted
 # What map_id holds for an object on no map; no map has this id
 const NO_MAP: int = 0
 
+const PLACE_IS_READ_ONLY: String = "Only GameWorld.move changes a place"
+
 var id: int = 0
-var map_id: int = NO_MAP
-var tile: Vector2i = Vector2i.ZERO
-var location: Location.Kind = Location.Kind.UNPLACED
+
+# Where this object is; only GameWorld.move writes it
+var place: Place = Place.nowhere()
+
+# The objects inside this one; only GameWorld.move changes it
+var contents: Array[GameObject] = []
+
+# What place says, for reading; each fails on writing, as a write here would pass the map's indexes by
+var map_id: int:
+	get:
+		return place.map_id
+	set(_value):
+		assert(false, PLACE_IS_READ_ONLY)
+
+var tile: Vector2i:
+	get:
+		assert(place.is_on_map(), "Object %d is on no tile" % id)
+		return place.tile
+	set(_value):
+		assert(false, PLACE_IS_READ_ONLY)
+
+var location: Location.Kind:
+	get:
+		return place.location
+	set(_value):
+		assert(false, PLACE_IS_READ_ONLY)
 
 var _tags: Dictionary[StringName, ObjectTag] = {}
 
@@ -53,6 +78,15 @@ func tag(tag_name: StringName) -> ObjectTag:
 	return _tags[tag_name]
 
 
+# Returns the objects equipped on this object
+func equipped() -> Array[GameObject]:
+	var worn: Array[GameObject] = []
+	for held: GameObject in contents:
+		if held.location == Location.Kind.EQUIPPED:
+			worn.append(held)
+	return worn
+
+
 # Returns what clients are told about this object
 func snapshot() -> Dictionary:
 	var told: Dictionary = {
@@ -62,11 +96,16 @@ func snapshot() -> Dictionary:
 		"sprite": Properties.string_value(self, PropertyCatalog.SPRITE),
 		"tags": _tag_snapshots(),
 	}
-
-	# Each working tag adds what it wants clients to know
-	for working: ObjectTag in working_tags():
-		told.merge(working.told_to_clients(self))
+	told.merge(told_fields())
 	return told
+
+
+# Returns what each working tag wants clients to know; these are what can change while a client watches
+func told_fields() -> Dictionary:
+	var fields: Dictionary = {}
+	for working: ObjectTag in working_tags():
+		fields.merge(working.told_to_clients(self))
+	return fields
 
 
 # Returns every tag's name and description; players can see all of them

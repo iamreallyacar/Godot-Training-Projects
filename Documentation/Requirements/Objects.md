@@ -19,6 +19,8 @@
 - Species and class are exclusive groups: an object has at most one species tag and at most one class tag
 - Traits, status effects, species and classes are tags
 - Players can see every tag an object has and its description in game
+- [Provisional] An event names the object that caused it, or none when nothing did
+- [Provisional] Before an event takes effect, each tag that reacts to it and each system subscribed to it can stop it; a stopped event has no effect
 
 ### Lifetime
 

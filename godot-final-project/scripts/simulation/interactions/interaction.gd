@@ -24,6 +24,11 @@ func is_active(_click: Click) -> bool:
 	return false
 
 
+# Returns whether the middle-click menu offers this when no button performs it
+func in_menu(click: Click) -> bool:
+	return is_active(click)
+
+
 # Returns whether an active interaction can happen now; if not, the click does nothing and costs nothing
 func can_perform(_click: Click) -> bool:
 	return true

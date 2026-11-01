@@ -1,7 +1,7 @@
 class_name HostLink
 extends RefCounted
 # The host's end of the real connection: turns ENet peers into clients of a GameHost. It decides no rules,
-# and it reads nothing from a peer except actions (see Documentation/Architecture.md, Host and Client)
+# and it reads nothing from a peer except actions and requests (see Documentation/Architecture.md, Host and Client)
 
 const SESSION_FULL: String = "This game session is full."
 const HOST_LOADED: String = "The host loaded a save."
@@ -34,7 +34,7 @@ func poll() -> void:
 	_peer.poll()
 	while _peer.get_available_packet_count() > 0:
 		var sender: int = _peer.get_packet_peer()
-		_read_action(sender, _peer.get_var())
+		_read_message(sender, _peer.get_var())
 
 
 # Closes the port, which every client sees as the host leaving
@@ -42,15 +42,21 @@ func close() -> void:
 	_peer.close()
 
 
-# Gives a peer's action to its client. A peer can send anything, and objects are never decoded
-func _read_action(sender: int, value: Variant) -> void:
+# Gives a peer's action or request to its client. A peer can send anything, and objects are never decoded
+func _read_message(sender: int, value: Variant) -> void:
 	if not _clients.has(sender):
 		return
-	if not value is Dictionary:
-		push_error("Peer %d sent something that is not an action" % sender)
+	var problem: String = LinkMessage.problem(value)
+	if not problem.is_empty():
+		push_error("Peer %d sent a bad message: %s" % [sender, problem])
 		return
-	var action: Dictionary = value
-	_clients[sender].send_action(action)
+	var message: Dictionary = value
+	if message["kind"] == LinkMessage.ACTION:
+		var action: Dictionary = message[LinkMessage.ACTION]
+		_clients[sender].send_action(action)
+	else:
+		var request: Dictionary = message[LinkMessage.REQUEST]
+		_clients[sender].send_request(request)
 
 
 # Joins a new peer to the host, or tells it why not

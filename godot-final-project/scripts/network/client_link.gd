@@ -28,7 +28,8 @@ func open(address: String, port: int) -> Error:
 		return error
 	_is_open = true
 	_peer.set_target_peer(MultiplayerPeer.TARGET_PEER_SERVER)
-	client.action_sent.connect(_send_action)
+	client.action_sent.connect(_send.bind(LinkMessage.ACTION))
+	client.request_sent.connect(_send.bind(LinkMessage.REQUEST))
 	client.map_received.connect(func() -> void: joined.emit(), CONNECT_ONE_SHOT)
 	return OK
 
@@ -64,6 +65,9 @@ func _read(message: Dictionary) -> void:
 		LinkMessage.RESULT:
 			var result: Dictionary = message["result"]
 			client.receive_result(result)
+		LinkMessage.REPLY:
+			var reply: Dictionary = message["reply"]
+			client.receive_reply(reply)
 		LinkMessage.CLOSED:
 			var reason: String = message["message"]
 			_end(reason)
@@ -77,8 +81,8 @@ func _end(message: String) -> void:
 	closed.emit(message)
 
 
-# Sends an action to the host
-func _send_action(action: Dictionary) -> void:
-	var error: Error = _peer.put_var(action)
+# Sends the host an action or a request
+func _send(carried: Dictionary, kind: String) -> void:
+	var error: Error = _peer.put_var({"kind": kind, kind: carried})
 	if error != OK:
-		push_error("Could not send an action: %s" % error_string(error))
+		push_error("Could not send a message of kind %s: %s" % [kind, error_string(error)])

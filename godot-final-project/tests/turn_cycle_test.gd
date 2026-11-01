@@ -51,7 +51,7 @@ func _place_npc(spd: int) -> GameObject:
 
 # Gives the player an action and runs the cycle without letting time pass
 func _act(action: Dictionary) -> Array[Dictionary]:
-	_turns.set_action(_world.player_in_slot(1), action)
+	_turns.set_action(_world.player_in_slot(1), ActionCatalog.make(action))
 	return _turns.advance(0.0)
 
 
@@ -131,14 +131,14 @@ func test_a_new_action_replaces_the_queued_one() -> void:
 
 
 func test_a_blocked_action_costs_nothing() -> void:
-	_world.player_in_slot(1).tile = Vector2i(0, 25)
+	_world.move(_world.player_in_slot(1), _world.player_in_slot(1).place.at_tile(Vector2i(0, 25)))
 	_act(BLOCKED_STEP)
 	assert_float(_next_turn(_world.player_in_slot(1))).is_equal(0.0)
 
 
 func test_a_blocked_action_is_cancelled_before_time_passes() -> void:
 	var npc: GameObject = _place_npc(100)
-	_world.player_in_slot(1).tile = Vector2i(0, 25)
+	_world.move(_world.player_in_slot(1), _world.player_in_slot(1).place.at_tile(Vector2i(0, 25)))
 	_act(BLOCKED_STEP)
 	_turns.advance(1.0)
 	assert_float(_next_turn(npc)).is_equal(0.0)
@@ -184,7 +184,7 @@ func test_a_player_acts_before_an_npc_ready_on_the_same_tick() -> void:
 	var npc: GameObject = _place_npc(100)
 	_set_next_turn(_world.player_in_slot(1), 100.0)
 	_set_next_turn(npc, 100.0)
-	_turns.set_action(_world.player_in_slot(1), STEP)
+	_turns.set_action(_world.player_in_slot(1), ActionCatalog.make(STEP))
 	var results: Array[Dictionary] = _turns.advance(ONE_TURN_SECONDS)
 	assert_str(results[0]["type"]).is_equal("moved")
 	assert_float(_next_turn(npc)).is_equal(100.0)
@@ -223,13 +223,13 @@ func test_a_player_who_finishes_paying_is_told_once_they_are_ready() -> void:
 
 
 func test_a_ready_player_whose_action_is_cancelled_is_told_they_are_still_ready() -> void:
-	_world.player_in_slot(1).tile = Vector2i(0, 25)
+	_world.move(_world.player_in_slot(1), _world.player_in_slot(1).place.at_tile(Vector2i(0, 25)))
 	assert_int(_count(_act(BLOCKED_STEP), "ready")).is_equal(1)
 
 
 func test_a_cancelled_action_while_paying_tells_ready_once_when_paid() -> void:
 	_act(STEP)
-	_world.player_in_slot(1).tile = Vector2i(0, 25)
+	_world.move(_world.player_in_slot(1), _world.player_in_slot(1).place.at_tile(Vector2i(0, 25)))
 	assert_int(_count(_act(BLOCKED_STEP), "ready")).is_equal(0)
 	assert_int(_count(_turns.advance(ONE_TURN_SECONDS), "ready")).is_equal(1)
 

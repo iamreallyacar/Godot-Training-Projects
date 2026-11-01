@@ -5,9 +5,11 @@ extends RefCounted
 signal map_received
 signal object_added(id: int)
 signal object_moved(id: int)
+signal object_changed(id: int)
 signal object_attacked(target_id: int, hit: bool, damage: int)
 signal object_removed(id: int)
 signal action_sent(action: Dictionary)
+signal request_sent(request: Dictionary)
 
 var map_id: int = 0
 var map_size: int = 0
@@ -15,6 +17,12 @@ var map_biome: String = ""
 var player_id: int = 0
 var player_ready: bool = false
 var objects: Array[Dictionary] = []
+
+# The number of the last request this client made
+var _last_request: int = 0
+
+# What runs when each request is answered, by its number
+var _waiting: Dictionary[int, Callable] = {}
 
 
 # Returns whether the host has sent a map yet
@@ -26,6 +34,27 @@ func has_map() -> bool:
 func send_action(action: Dictionary) -> void:
 	player_ready = false
 	action_sent.emit(action)
+
+
+# Asks the host something; this spends no time, and on_reply gets the answer when it comes
+func ask(request: Dictionary, on_reply: Callable) -> void:
+	_last_request += 1
+	_waiting[_last_request] = on_reply
+	send_request(request.merged({"number": _last_request}))
+
+
+# Sends a numbered request to the host
+func send_request(request: Dictionary) -> void:
+	request_sent.emit(request)
+
+
+# Hands the host's answer to whoever asked
+func receive_reply(reply: Dictionary) -> void:
+	var number: int = reply["number"]
+	assert(_waiting.has(number), "The host answered request %d, which this client never made" % number)
+	var on_reply: Callable = _waiting[number]
+	_waiting.erase(number)
+	on_reply.call(reply)
 
 
 # Remembers which object is this player's; a ready result says when it can act
@@ -61,8 +90,13 @@ func receive_result(result: Dictionary) -> void:
 			var hit: bool = result["hit"]
 			var damage: int = result["damage"]
 			object_attacked.emit(target_id, hit, damage)
-		"hp_changed":
-			_entry(id)["hp"] = result["hp"]
+		"object_changed":
+			var fields: Dictionary = result["fields"]
+			_entry(id).merge(fields, true)
+			object_changed.emit(id)
+		"changed_map":
+			var snapshot: Dictionary = result["snapshot"]
+			receive_map(snapshot)
 		"removed":
 			objects.erase(_entry(id))
 			object_removed.emit(id)

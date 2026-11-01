@@ -3,6 +3,7 @@
 - Walls, doors and ladders are built from mechanic tags: Edge Placed, Blocks Movement, Blocks Vision, Door and Ladder
 - Specific walls, doors and ladders are content
 - An object with the Edge Placed tag is placed on the boundary edge between two adjacent tiles
+- [Provisional] Each tile owns the edge along its top and the edge along its left, so every boundary has one owner
 - An Edge Placed object does not occupy a full tile
 - The Blocks Movement tag blocks movement across the object's tile edge
 - The Blocks Vision tag blocks vision across the object's tile edge

@@ -6,6 +6,7 @@ extends RefCounted
 
 # Takes a defeated object out of the game
 static func defeat(object: GameObject, context: ActionContext) -> void:
-	assert(not context.world.players().has(object), "Player defeat is not built, and nothing can defeat a player yet")
+	assert(not context.world.is_player(object), "Player defeat is not built, and nothing can defeat a player yet")
+	var audience: Audience = Audience.on_map(context.world, object.map_id)
 	context.world.remove(object)
-	context.tell({"type": "removed", "id": object.id})
+	context.tell({"type": "removed", "id": object.id}, audience)

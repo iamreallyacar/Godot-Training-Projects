@@ -21,7 +21,7 @@ func before_test() -> void:
 	_content = ContentFile.load_folder(ContentFile.FOLDER)
 	_world = NewGame.from_content(_content)
 	NewGame.add_player(_world, 2)
-	_world.move_to_map(_world.player_in_slot(2), SECOND_MAP, FOREST_TILE)
+	_world.move(_world.player_in_slot(2), Place.on_map(SECOND_MAP, FOREST_TILE, _world.player_in_slot(2).location))
 
 
 # Returns a world as a save file would bring it back
@@ -156,7 +156,7 @@ func test_tags_keep_the_order_they_were_added_in() -> void:
 
 func test_the_save_lists_tags_in_order_as_an_array() -> void:
 	var data: Dictionary = WorldSave.to_data(_world, SAVED_AT)
-	var first_object: Dictionary = data["maps"][0]["objects"][0]
+	var first_object: Dictionary = data["objects"][0]
 	var first_tag: Dictionary = first_object["tags"][0]
 	assert_str(first_tag["tag"]).is_equal(_tag_names(_world.start_map().objects[0])[0])
 
@@ -185,7 +185,7 @@ func test_only_a_tags_own_properties_are_saved() -> void:
 	var species: ObjectTag = enemy.tag(&"Slime")
 	species.give_properties({PropertyCatalog.NAME: "Big Slime"})
 	var data: Dictionary = WorldSave.to_data(_world, SAVED_AT)
-	var saved_enemy: Dictionary = data["maps"][0]["objects"][1]
+	var saved_enemy: Dictionary = data["objects"][1]
 	for saved_tag: Dictionary in saved_enemy["tags"]:
 		var own: Dictionary = saved_tag["properties"]
 		var expected: Array = [PropertyCatalog.NAME] if saved_tag["tag"] == "Slime" else []
@@ -211,3 +211,59 @@ func test_a_loaded_world_can_still_build_a_new_character() -> void:
 func test_a_player_with_no_slot_fails() -> void:
 	await assert_error(func() -> void: _world.slot_of(_world.start_map().objects[1])) \
 		.is_runtime_error("Assertion failed: Object %d has no slot" % _world.start_map().objects[1].id)
+
+
+func test_the_save_lists_every_object_flat_with_its_place() -> void:
+	var data: Dictionary = WorldSave.to_data(_world, SAVED_AT)
+	var objects: Array = data["objects"]
+	var map: Dictionary = data["maps"][0]
+	assert_int(objects.size()).is_equal(_world.objects().size())
+	assert_bool(map.has("objects")).is_false()
+	var player: Dictionary = objects[0]
+	assert_str(player["place"]["kind"]).is_equal("map")
+	assert_str(player["place"]["location"]).is_equal("standing")
+
+
+func test_each_map_keeps_its_arrival_order() -> void:
+	var enemy: GameObject = _with_tag(_world, 1, HealthTag.NAME)
+	_world.move(enemy, Place.on_map(SECOND_MAP, FOREST_TILE, enemy.location))
+	_world.move(enemy, Place.on_map(GameWorld.START_MAP, enemy.tile, enemy.location))
+	var ids: Array = _world.start_map().objects.map(func(object: GameObject) -> int: return object.id)
+	var loaded: GameMap = _reloaded(_world).start_map()
+	assert_array(loaded.objects.map(func(object: GameObject) -> int: return object.id)).is_equal(ids)
+
+
+func test_the_indexes_are_built_again_on_loading() -> void:
+	var enemy: GameObject = _with_tag(_world, 1, HealthTag.NAME)
+	var loaded: GameWorld = _reloaded(_world)
+	var map: GameMap = loaded.start_map()
+	assert_array(map.objects_at(enemy.tile)).contains([_object(loaded, enemy.id)])
+	assert_array(map.actors()).contains([_object(loaded, enemy.id)])
+
+
+func test_an_object_in_a_container_comes_back_in_it() -> void:
+	var trail: GameObject = _with_tag(_world, 1, MapExitTag.NAME)
+	var enemy: GameObject = _with_tag(_world, 1, HealthTag.NAME)
+	_world.move(trail, Place.in_container(enemy.id, 2, Location.Kind.EQUIPPED))
+	var loaded: GameWorld = _reloaded(_world)
+	var holder: GameObject = _object(loaded, enemy.id)
+	assert_array(holder.equipped()).contains([loaded.object_with_id(trail.id)])
+	assert_int(loaded.object_with_id(trail.id).place.slot).is_equal(2)
+
+
+func test_an_object_nowhere_stays_nowhere_and_keeps_where_it_comes_back_to() -> void:
+	var enemy: GameObject = _with_tag(_world, 1, HealthTag.NAME)
+	var tile: Vector2i = enemy.tile
+	_world.move(enemy, Place.nowhere(enemy.place))
+	var loaded: GameObject = _reloaded(_world).object_with_id(enemy.id)
+	assert_bool(loaded.place.is_nowhere()).is_true()
+	assert_object(loaded.place.returns_to.tile).is_equal(tile)
+
+
+func test_a_floor_and_an_edge_are_saved() -> void:
+	var enemy: GameObject = _with_tag(_world, 1, HealthTag.NAME)
+	var wall_place: Place = Place.on_map(enemy.map_id, enemy.tile, Location.Kind.FIXED, Place.FIRST_FLOOR, Place.Edge.VERTICAL)
+	_world.move(enemy, wall_place)
+	var loaded: Place = _object(_reloaded(_world), enemy.id).place
+	assert_int(loaded.floor_number).is_equal(Place.FIRST_FLOOR)
+	assert_int(loaded.edge).is_equal(Place.Edge.VERTICAL)

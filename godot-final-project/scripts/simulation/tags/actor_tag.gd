@@ -21,6 +21,9 @@ var next_turn: float = 0.0
 # Every Actor belongs to exactly one group (see Requirements/Teams.md)
 var group: StringName
 
+# What supplies this Actor's actions; it is not saved, as queued actions are not, and a slot makes it a player's
+var controller: Controller = ComputerControl.new()
+
 
 # Makes the tag for an Actor in a group that can act at once
 func _init(new_group: StringName) -> void:

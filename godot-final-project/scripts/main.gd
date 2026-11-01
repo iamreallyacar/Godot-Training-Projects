@@ -165,8 +165,7 @@ func _show_client(shown: GameClient) -> void:
 	player_input.client = client
 	click_input.client = client
 	click_input.map_view = map_view
-	tag_hover.client = client
-	tag_hover.map_view = map_view
+	tag_hover.show_client(client, map_view)
 	title_screen.hide()
 	_run_game_nodes(true)
 

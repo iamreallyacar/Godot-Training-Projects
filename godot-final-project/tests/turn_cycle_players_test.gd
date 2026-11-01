@@ -40,7 +40,7 @@ func _set_spd(object: GameObject, spd: int) -> void:
 
 # Gives the slot 1 player an action and runs the cycle without letting time pass
 func _act(action: Dictionary) -> Array[Dictionary]:
-	_turns.set_action(_world.player_in_slot(1), action)
+	_turns.set_action(_world.player_in_slot(1), ActionCatalog.make(action))
 	return _turns.advance(0.0)
 
 
@@ -50,8 +50,8 @@ func _two_players_beside_a_weak_enemy() -> GameObject:
 	var health: HealthTag = enemy.tag(HealthTag.NAME)
 	health.hp = 1
 	var second: GameObject = NewGame.add_player(_world, 2)
-	_world.player_in_slot(1).tile = enemy.tile + Vector2i.LEFT
-	second.tile = enemy.tile + Vector2i.DOWN
+	_world.move(_world.player_in_slot(1), _world.player_in_slot(1).place.at_tile(enemy.tile + Vector2i.LEFT))
+	_world.move(second, second.place.at_tile(enemy.tile + Vector2i.DOWN))
 	return second
 
 
@@ -86,8 +86,8 @@ func test_players_ready_on_the_same_tick_act_in_slot_order() -> void:
 	var second: GameObject = NewGame.add_player(_world, 2)
 	_set_next_turn(_world.player_in_slot(1), 100.0)
 	_set_next_turn(second, 100.0)
-	_turns.set_action(second, STEP)
-	_turns.set_action(_world.player_in_slot(1), STEP)
+	_turns.set_action(second, ActionCatalog.make(STEP))
+	_turns.set_action(_world.player_in_slot(1), ActionCatalog.make(STEP))
 	var results: Array[Dictionary] = _turns.advance(ONE_TURN_SECONDS)
 	assert_int(results[0]["id"]).is_equal(_world.player_in_slot(1).id)
 	assert_int(results[1]["id"]).is_equal(second.id)
@@ -97,7 +97,7 @@ func test_two_players_act_at_once_when_both_are_ready() -> void:
 	var second: GameObject = NewGame.add_player(_world, 2)
 	var start: Vector2i = second.tile
 	_act(STEP)
-	_turns.set_action(second, STEP)
+	_turns.set_action(second, ActionCatalog.make(STEP))
 	_turns.advance(0.0)
 	assert_object(second.tile).is_equal(start + Vector2i(1, 0))
 
@@ -122,10 +122,10 @@ func test_a_player_whose_target_was_just_defeated_pays_nothing() -> void:
 	var second: GameObject = _two_players_beside_a_weak_enemy()
 	var enemy: GameObject = _world.start_map().objects[1]
 	_make_next_attack_hit(_world.player_in_slot(1), enemy)
-	_turns.set_action(_world.player_in_slot(1), _attack(enemy))
-	_turns.set_action(second, _attack(enemy))
+	_turns.set_action(_world.player_in_slot(1), ActionCatalog.make(_attack(enemy)))
+	_turns.set_action(second, ActionCatalog.make(_attack(enemy)))
 	var results: Array[Dictionary] = _turns.advance(0.0)
-	assert_array(_world.start_map().objects).not_contains([enemy])
+	assert_bool(_world.start_map().objects.has(enemy)).is_false()
 	assert_float(_next_turn(_world.player_in_slot(1))).is_equal(100.0)
 	assert_float(_next_turn(second)).is_equal(0.0)
 	assert_int(_count(results, "attacked")).is_equal(1)
@@ -135,8 +135,8 @@ func test_a_player_whose_target_was_just_defeated_is_told_they_are_still_ready()
 	var second: GameObject = _two_players_beside_a_weak_enemy()
 	var enemy: GameObject = _world.start_map().objects[1]
 	_make_next_attack_hit(_world.player_in_slot(1), enemy)
-	_turns.set_action(_world.player_in_slot(1), _attack(enemy))
-	_turns.set_action(second, _attack(enemy))
+	_turns.set_action(_world.player_in_slot(1), ActionCatalog.make(_attack(enemy)))
+	_turns.set_action(second, ActionCatalog.make(_attack(enemy)))
 	var results: Array[Dictionary] = _turns.advance(0.0)
 	assert_int(_count(results, "ready")).is_equal(1)
 	assert_int(results[results.size() - 1]["id"]).is_equal(second.id)
@@ -148,8 +148,8 @@ func test_a_player_ready_on_the_tick_their_target_falls_is_told_once() -> void:
 	_set_next_turn(_world.player_in_slot(1), 100.0)
 	_set_next_turn(second, 100.0)
 	_make_next_attack_hit(_world.player_in_slot(1), enemy)
-	_turns.set_action(_world.player_in_slot(1), _attack(enemy))
-	_turns.set_action(second, _attack(enemy))
+	_turns.set_action(_world.player_in_slot(1), ActionCatalog.make(_attack(enemy)))
+	_turns.set_action(second, ActionCatalog.make(_attack(enemy)))
 	var results: Array[Dictionary] = _turns.advance(ONE_TURN_SECONDS)
 	assert_float(_next_turn(second)).is_equal(0.0)
 	assert_int(_count(results, "ready")).is_equal(1)

@@ -41,8 +41,17 @@ static func merge(rule: PropertyCatalog.MergeRule, property: StringName, values:
 	return values[0]
 
 
-# Returns what each working tag gives for a property, in the order the tags were added
+# Returns what each working tag gives for a property, then what the objects equipped on it give
 static func _given(object: GameObject, property: StringName) -> Array:
+	var given: Array = _given_by(object, property)
+	if PropertyCatalog.WORN_PROPERTIES.has(property):
+		for worn: GameObject in object.equipped():
+			given.append_array(_given_by(worn, property))
+	return given
+
+
+# Returns what each of an object's own working tags gives for a property, in the order they were added
+static func _given_by(object: GameObject, property: StringName) -> Array:
 	var given: Array = []
 	for tag: ObjectTag in object.working_tags():
 		if tag.properties.has(property):

@@ -9,9 +9,6 @@ static func problems(action: Dictionary) -> Array[String]:
 	if not action.has("type") or not action["type"] is String:
 		return ["An action needs a type"]
 	var action_type: String = action["type"]
-	match action_type:
-		"move":
-			return MoveAction.problems(action)
-		"click":
-			return ClickAction.problems(action)
-	return ["Unknown action type %s" % action_type]
+	if not ActionCatalog.exists(action_type):
+		return ["Unknown action type %s" % action_type]
+	return ActionCatalog.problems(action)

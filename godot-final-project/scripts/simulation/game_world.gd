@@ -25,8 +25,17 @@ var _slots: Dictionary[int, GameObject] = {}
 # Every map, by map id
 var _maps: Dictionary[int, GameMap] = {}
 
-# Where each character taken off the maps left from: its "map" and its "location"
-var _left_from: Dictionary[GameObject, Dictionary] = {}
+# The slot of each character in one
+var _slot_numbers: Dictionary[GameObject, int] = {}
+
+# The characters in slot order
+var _players: Array[GameObject] = []
+
+# Every object in the world, wherever it is, by id
+var _objects: Dictionary[int, GameObject] = {}
+
+# Who is subscribed to each event, by event name; code subscribes, so this is not saved
+var _listeners: Dictionary[StringName, Array] = {}
 
 
 # Makes a new wild map and returns it
@@ -36,7 +45,7 @@ func add_map(biome: String) -> GameMap:
 	return map
 
 
-# Adds a map from a save, with its id and its objects
+# Adds a map from a save, with its id
 func add_loaded_map(map: GameMap) -> void:
 	assert(not _maps.has(map.id), "There already is a map %d" % map.id)
 	_maps[map.id] = map
@@ -66,63 +75,111 @@ func start_map() -> GameMap:
 	return map_with_id(START_MAP)
 
 
-# Puts a new object on a tile of a map and gives it its id; an id is never given out again
+# Returns whether an object with an id is in the world
+func has_object(id: int) -> bool:
+	return _objects.has(id)
+
+
+# Returns the object with an id
+func object_with_id(id: int) -> GameObject:
+	assert(_objects.has(id), "No object has id %d" % id)
+	return _objects[id]
+
+
+# Returns every object in the world, wherever it is
+func objects() -> Array[GameObject]:
+	var all: Array[GameObject] = []
+	all.assign(_objects.values())
+	return all
+
+
+# Puts a new object on a tile of a map in the location generation gives it
 func place(object: GameObject, map_id: int, tile: Vector2i) -> void:
+	add(object)
+	move(object, Place.generated(object, map_id, tile))
+
+
+# Gives a new object its id and takes it into the world, nowhere yet; an id is never given out again
+func add(object: GameObject) -> void:
+	assert(object.id == 0, "Object %d is in a world already" % object.id)
 	object.id = next_object_id
 	next_object_id += 1
-	map_with_id(map_id).place(object, tile)
+	_objects[object.id] = object
 
 
-# Moves an object in the world to a tile of a map; it stays the same object, with its Next Turn
-func move_to_map(object: GameObject, map_id: int, tile: Vector2i) -> void:
-	map_of(object).remove(object)
-	map_with_id(map_id).place(object, tile)
+# Takes in an object from a save, with its id, nowhere yet
+func add_loaded(object: GameObject) -> void:
+	assert(not _objects.has(object.id), "There already is an object %d" % object.id)
+	_objects[object.id] = object
 
 
-# Takes a character off the map until it comes back; it remembers its tile, and this where it was
-func take_off_map(character: GameObject) -> void:
-	_left_from[character] = {"map": character.map_id, "location": character.location}
-	map_of(character).remove(character)
+# Gives an object a new place. This is the only way a place changes, so the maps' indexes and the
+# containers' contents always agree with it. A bad place stops here, with nothing changed
+func move(object: GameObject, where: Place) -> void:
+	var problem: String = _move_problem(object, where)
+	assert(problem.is_empty(), problem)
+	var from: Place = object.place
+
+	# A step on one map keeps the object's arrival, which leaving and coming back would lose
+	if from.is_on_map() and where.is_on_map() and from.map_id == where.map_id:
+		object.place = where
+		map_with_id(where.map_id).shift(object, from)
+		return
+
+	# Anything else leaves one place and arrives in another
+	_leave(object)
+	object.place = where
+	if where.is_on_map():
+		map_with_id(where.map_id).arrive(object)
+	elif where.is_in_container():
+		object_with_id(where.container_id).contents.append(object)
 
 
-# Puts a character taken off the maps back where it left
-func put_back(character: GameObject) -> void:
-	assert(_left_from.has(character), "Object %d was not taken off a map" % character.id)
-	var left: Dictionary = _left_from[character]
-	var map_id: int = left["map"]
-	var location: Location.Kind = left["location"]
-	_left_from.erase(character)
-	map_with_id(map_id).restore(character, character.tile, location)
+# Takes an object out of the world; what it holds must have gone somewhere first
+func remove(object: GameObject) -> void:
+	assert(object.contents.is_empty(), "Object %d still holds objects, and nothing says where they go" % object.id)
+	move(object, Place.nowhere())
+	_objects.erase(object.id)
 
 
-# Returns the characters that left a map and are not back
-func left_from(map_id: int) -> Array[GameObject]:
-	var left: Array[GameObject] = []
-	for character: GameObject in _left_from:
-		if _left_from[character]["map"] == map_id:
-			left.append(character)
-	return left
+# Has a listener hear an event from every object, after that object's tags
+func subscribe(event_name: StringName, listener: EventListener) -> void:
+	assert(not listeners_of(event_name).has(listener), "A listener is already subscribed to %s" % event_name)
+	if not _listeners.has(event_name):
+		_listeners[event_name] = []
+	_listeners[event_name].append(listener)
 
 
-# Returns how a character taken off the maps stood on its tile
-func location_left(character: GameObject) -> Location.Kind:
-	var location: Location.Kind = _left_from[character]["location"]
-	return location
+# Returns who is subscribed to an event, in the order they subscribed
+func listeners_of(event_name: StringName) -> Array[EventListener]:
+	var listeners: Array[EventListener] = []
+	if _listeners.has(event_name):
+		listeners.assign(_listeners[event_name])
+	return listeners
 
 
 # Returns the player-controlled characters in slot order
 func players() -> Array[GameObject]:
-	var slots: Array[int] = _slots.keys()
-	slots.sort()
-	var in_order: Array[GameObject] = []
-	for slot: int in slots:
-		in_order.append(_slots[slot])
-	return in_order
+	return _players.duplicate()
 
 
 # Returns the player-controlled characters that are on a map, in slot order
 func players_on_maps() -> Array[GameObject]:
-	return players().filter(func(player: GameObject) -> bool: return player.map_id != GameObject.NO_MAP)
+	var on_maps: Array[GameObject] = []
+	for player: GameObject in _players:
+		if player.map_id != GameObject.NO_MAP:
+			on_maps.append(player)
+	return on_maps
+
+
+# Returns the player-controlled characters on a map, in slot order
+func players_on(map_id: int) -> Array[GameObject]:
+	return players_on_maps().filter(func(player: GameObject) -> bool: return player.map_id == map_id)
+
+
+# Returns whether a character is in a slot
+func is_player(object: GameObject) -> bool:
+	return _slot_numbers.has(object)
 
 
 # Returns whether a character slot holds a character
@@ -142,23 +199,17 @@ func assign_slot(slot: int, character: GameObject) -> void:
 	assert(not has_player(slot), "Slot %d already has a character" % slot)
 	var actor: ActorTag = character.tag(ActorTag.NAME)
 	actor.group = Relations.player_group(slot)
+	actor.controller = PlayerControl.new()
 	_slots[slot] = character
+	_slot_numbers[character] = slot
+	_players.append(character)
+	_players.sort_custom(func(first: GameObject, second: GameObject) -> bool: return slot_of(first) < slot_of(second))
 
 
 # Returns the slot a character is in
 func slot_of(character: GameObject) -> int:
-	assert(_slots.values().has(character), "Object %d has no slot" % character.id)
-	var slot: int = _slots.find_key(character)
-	return slot
-
-
-# Returns the player in the character slots with an object id
-func player_with_id(id: int) -> GameObject:
-	for player: GameObject in players():
-		if player.id == id:
-			return player
-	assert(false, "Object %d is no player" % id)
-	return null
+	assert(_slot_numbers.has(character), "Object %d has no slot" % character.id)
+	return _slot_numbers[character]
 
 
 # Returns what a player is told about the map they are on
@@ -173,47 +224,55 @@ func snapshot_for(viewer: GameObject) -> Dictionary:
 # Returns what a player is told about an object, which depends on who is looking
 func object_snapshot(viewer: GameObject, object: GameObject) -> Dictionary:
 	var told: Dictionary = object.snapshot()
-	told["seen_as"] = Relations.seen_by(viewer, object)
-	told["is_player"] = players().has(object)
+	told.merge(_viewer_fields(viewer, object))
 	return told
 
 
-# Returns whether an action would do anything
-func can_apply(actor: GameObject, action: Dictionary) -> bool:
-	var action_type: String = action["type"]
-	match action_type:
-		"move":
-			return MoveAction.can_apply(self, actor, action)
-		"click":
-			return ClickAction.can_apply(self, actor, action)
-	assert(false, "Unknown action type %s" % action_type)
-	return false
+# Returns the fields of an object that can change while a player watches, as that player sees it
+func told_fields(viewer: GameObject, object: GameObject) -> Dictionary:
+	var fields: Dictionary = object.told_fields()
+	fields.merge(_viewer_fields(viewer, object))
+	return fields
 
 
-# Carries out an action and returns what clients are told about it
-func apply_action(actor: GameObject, action: Dictionary) -> Array[Dictionary]:
-	if not can_apply(actor, action):
-		return []
-
-	# The action does something, so clients need to hear about it and about all it sets off
-	var map_id: int = actor.map_id
-	var context: ActionContext = ActionContext.new(self)
-	var action_type: String = action["type"]
-	match action_type:
-		"move":
-			MoveAction.apply(context, actor, action)
-		"click":
-			ClickAction.apply(context, actor, action)
-		_:
-			assert(false, "Unknown action type %s" % action_type)
-	context.run()
-
-	# Only clients on the map it happened on hear it
-	for result: Dictionary in context.results:
-		result["map"] = map_id
-	return context.results
+# Returns what a player is told about an object that depends on who is looking
+func _viewer_fields(viewer: GameObject, object: GameObject) -> Dictionary:
+	return {"seen_as": Relations.seen_by(viewer, object), "is_player": is_player(object)}
 
 
-# Takes an object out of the world
-func remove(object: GameObject) -> void:
-	map_of(object).remove(object)
+# Returns why an object cannot go to a place, or nothing if it can
+func _move_problem(object: GameObject, where: Place) -> String:
+	if _objects.get(object.id) != object:
+		return "Object %d is not in this world" % object.id
+	if where.is_in_container():
+		return _container_problem(object, where)
+	if not where.is_on_map():
+		return ""
+
+	# The tile must be on the map
+	if not _maps.has(where.map_id):
+		return "There is no map %d" % where.map_id
+	var map: GameMap = _maps[where.map_id]
+	return "" if map.is_inside(where.tile) else "Tile %s is outside a %d x %d map" % [where.tile, map.size, map.size]
+
+
+# Returns why an object cannot go in a container, walking outwards: it must not end up inside itself
+func _container_problem(object: GameObject, where: Place) -> String:
+	var around: Place = where
+	while around.is_in_container():
+		if not _objects.has(around.container_id):
+			return "No object has id %d" % around.container_id
+		var container: GameObject = _objects[around.container_id]
+		if container == object:
+			return "Object %d would end up inside itself" % object.id
+		around = container.place
+	return ""
+
+
+# Takes an object out of the map or the container it is in
+func _leave(object: GameObject) -> void:
+	var from: Place = object.place
+	if from.is_on_map():
+		map_with_id(from.map_id).depart(object)
+	elif from.is_in_container():
+		object_with_id(from.container_id).contents.erase(object)

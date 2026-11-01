@@ -52,26 +52,27 @@ func on_created(object: GameObject) -> void:
 	hp = Stats.max_hp(object)
 
 
-# Takes damage, or leaves the game when defeated
-func react(event_name: StringName, object: GameObject, data: Dictionary, context: ActionContext) -> void:
-	match event_name:
+# Takes damage, or leaves the game once everything a defeat sets off has heard the object on its tile
+func react(event: GameEvent, context: ActionContext) -> void:
+	match event.name:
 		DAMAGED:
-			var amount: int = data["amount"]
-			_take_damage(object, amount, context)
+			_take_damage(event, context)
 		DEFEATED:
-			DefeatRules.defeat(object, context)
+			context.run_last(DefeatRules.defeat.bind(event.object, context))
 		_:
-			super(event_name, object, data, context)
+			super(event, context)
 
 
-# Lowers HP; only reaching 0 defeats, so a second blow in the same action cannot defeat twice
-func _take_damage(object: GameObject, amount: int, context: ActionContext) -> void:
-	if hp == 0:
-		return
+# Lowers HP and tries to defeat the object at 0. A second blow in the same action cannot defeat twice,
+# and one after a stopped defeat tries again
+func _take_damage(event: GameEvent, context: ActionContext) -> void:
+	var amount: int = event.data["amount"]
+	var before: int = hp
 	hp = maxi(hp - amount, 0)
-	context.tell({"type": "hp_changed", "id": object.id, "hp": hp})
+	if hp != before:
+		context.tell_changed(event.object)
 	if hp == 0:
-		context.raise(object, DEFEATED, {})
+		context.raise_once(event.object, DEFEATED, {}, event.source)
 
 
 # Returns this tag's own state as plain data

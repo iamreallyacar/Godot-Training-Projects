@@ -29,11 +29,13 @@ func show_client(new_client: GameClient) -> void:
 		client.map_received.disconnect(_on_map_received)
 		client.object_added.disconnect(_on_object_added)
 		client.object_moved.disconnect(_on_object_moved)
+		client.object_changed.disconnect(_on_object_changed)
 		client.object_removed.disconnect(_on_object_removed)
 	client = new_client
 	client.map_received.connect(_on_map_received)
 	client.object_added.connect(_on_object_added)
 	client.object_moved.connect(_on_object_moved)
+	client.object_changed.connect(_on_object_changed)
 	client.object_removed.connect(_on_object_removed)
 
 	# A client that has already joined will not be sent its map again
@@ -58,6 +60,11 @@ func _on_object_added(_id: int) -> void:
 # Redraws when an object moves
 func _on_object_moved(_id: int) -> void:
 	_follow_player()
+	queue_redraw()
+
+
+# Redraws when what the client knows of an object changes, as how it is seen decides the draw order
+func _on_object_changed(_id: int) -> void:
 	queue_redraw()
 
 

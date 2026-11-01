@@ -43,10 +43,10 @@ func _ids(client: GameClient) -> Array:
 func _send_second_to_forest() -> void:
 	for object: GameObject in _host.world.start_map().objects:
 		if object.has_tag(MapExitTag.NAME):
-			_character.tile = object.tile + Vector2i.LEFT
+			_host.world.move(_character, _character.place.at_tile(object.tile + Vector2i.LEFT))
 	_second.send_action(STEP_RIGHT)
 	_host.advance(ONE_TURN_SECONDS)
-	_character.tile = FOREST_TILE
+	_host.world.move(_character, _character.place.at_tile(FOREST_TILE))
 
 
 # Sets the Next Turn of a character
@@ -115,7 +115,7 @@ func test_a_client_that_left_no_longer_controls_anything() -> void:
 	_host.leave(_second)
 	_second.send_action(STEP_RIGHT)
 	_host.advance(ONE_TURN_SECONDS)
-	assert_object(_character.tile).is_equal(tile)
+	assert_object(_character.place.returns_to.tile).is_equal(tile)
 
 
 func test_a_client_that_left_hears_nothing_more() -> void:
@@ -182,13 +182,32 @@ func test_a_character_off_the_map_is_saved_where_it_left() -> void:
 	var saved: Variant = JSON.parse_string(SaveFolder.text(WorldSave.to_data(_host.world, SAVED_AT)))
 	assert_array(WorldSave.problems(saved, _content)).is_empty()
 	var loaded: GameWorld = WorldSave.from_data(saved, _content)
-	var character: GameObject = loaded.player_in_slot(2)
-	assert_int(character.map_id).is_equal(SECOND_MAP)
-	assert_object(character.tile).is_equal(FOREST_TILE)
-	assert_int(character.location).is_equal(Location.Kind.STANDING)
+	var back: Place = loaded.player_in_slot(2).place.returns_to
+	assert_int(back.map_id).is_equal(SECOND_MAP)
+	assert_object(back.tile).is_equal(FOREST_TILE)
+	assert_int(back.location).is_equal(Location.Kind.STANDING)
 
 
 func test_saving_leaves_a_character_off_the_map_off_it() -> void:
 	_host.leave(_second)
 	WorldSave.to_data(_host.world, SAVED_AT)
 	assert_int(_character.map_id).is_equal(GameObject.NO_MAP)
+
+
+func test_a_character_saved_off_the_map_comes_back_on_joining_a_loaded_world() -> void:
+	_send_second_to_forest()
+	_host.leave(_second)
+	var saved: Variant = JSON.parse_string(SaveFolder.text(WorldSave.to_data(_host.world, SAVED_AT)))
+	var host: GameHost = GameHost.new(WorldSave.from_data(saved, _content))
+	host.join(GameClient.new())
+	var next: GameClient = GameClient.new()
+	host.join(next)
+	assert_int(next.map_id).is_equal(SECOND_MAP)
+	assert_object(next.player_tile()).is_equal(FOREST_TILE)
+
+
+func test_the_hosts_character_is_on_its_map_after_a_load_even_if_saved_off_it() -> void:
+	_host.leave(_first)
+	var saved: Variant = JSON.parse_string(SaveFolder.text(WorldSave.to_data(_host.world, SAVED_AT)))
+	var host: GameHost = GameHost.new(WorldSave.from_data(saved, _content))
+	assert_int(host.world.player_in_slot(1).map_id).is_equal(GameWorld.START_MAP)

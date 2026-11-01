@@ -1,6 +1,7 @@
 class_name TurnCycle
 extends RefCounted
-# Decides who acts and when (see Requirements/Turn Rules.md). Only this adds to Next Turn
+# Decides who acts and when (see Requirements/Turn Rules.md). Only this adds to Next Turn. What each Actor
+# does comes from its controller, so players and NPCs take the same path through _take_turn
 
 const TURN_LENGTH_TICKS_AT_ONE_SPD: float = 10000.0
 const TICK_RATE_AT_ONE_SPD: float = 50000.0
@@ -8,10 +9,10 @@ const TICK_RATE_AT_ONE_SPD: float = 50000.0
 # Keeps rounding errors in float ticks from splitting Actors who are ready on the same tick
 const READY_SNAP_TICKS: float = 0.000001
 
-var _world: GameWorld
+# [Provisional] The fewest turns an action taken as a turn can cost; only one that skips the queue costs none
+const FEWEST_TURNS: int = 1
 
-# The action each player has waiting, by object id
-var _actions: Dictionary[int, Dictionary] = {}
+var _world: GameWorld
 
 
 # Makes the turn cycle of a world
@@ -19,14 +20,20 @@ func _init(world: GameWorld) -> void:
 	_world = world
 
 
-# Gives a player their action, replacing the one they had
-func set_action(player: GameObject, action: Dictionary) -> void:
-	_actions[player.id] = action
+# Gives a player an action and returns what clients are told at once. It replaces the one they had, which
+# may be under way. One that costs no turn runs now instead, so it leaves that one alone
+func set_action(player: GameObject, action: Action) -> Array[Dictionary]:
+	var turns: int = action.cost(_world, player)
+	assert(turns >= 0, "An action cannot cost %d turns" % turns)
+	if turns == 0:
+		return _act_at_once(player, action)
+	_controller(player).action = action
+	return []
 
 
 # Takes back a player's action, for a player who is leaving
 func drop_action(player: GameObject) -> void:
-	_actions.erase(player.id)
+	_controller(player).action = null
 
 
 # Returns whether a player can act at once
@@ -42,77 +49,101 @@ func advance(seconds: float) -> Array[Dictionary]:
 	# Each pass stops at the next Actor to get ready, so no tick is skipped over. A map can start or
 	# stop between passes, and the rate with it, so what is left is kept in seconds
 	var seconds_left: float = seconds
-	while seconds_left > 0.0 and not _active_maps().is_empty():
-		var active: Array[int] = _active_maps()
+	var active: Array[int] = _active_maps()
+	while seconds_left > 0.0 and not active.is_empty():
 		var paying: Array[GameObject] = _players_paying()
 		var ticks_left: float = seconds_left * _ticks_per_second(active)
-		var ticks: float = minf(ticks_left, _ticks_to_next_ready(active))
-		_count_down(ticks, active)
+		var actors: Array[GameObject] = actors_on(active)
+		var ticks: float = minf(ticks_left, _ticks_to_next_ready(actors))
+		_count_down(ticks, actors)
 		seconds_left *= 1.0 - ticks / ticks_left
 		_act_ready(active, results)
 		_tell_ready(paying, results)
+		active = _active_maps()
 	return results
 
 
-# Returns the Actors on some maps: by map, then by id, as NPCs act (see Requirements/Turn Rules.md, Who Acts)
+# Returns the Actors on some maps: by map, then by id, as NPCs act (see Requirements/Turn Rules.md, Who
+# Acts). Each map's list is in id order already, and a map named twice counts once
 func actors_on(map_ids: Array[int]) -> Array[GameObject]:
+	var in_order: Array[int] = map_ids.duplicate()
+	in_order.sort()
 	var actors: Array[GameObject] = []
-	for map_id: int in _world.map_ids():
-		if not map_ids.has(map_id):
-			continue
-		for object: GameObject in _world.map_with_id(map_id).objects:
-			if object.works(ActorTag.NAME):
-				actors.append(object)
-	actors.sort_custom(_acts_first)
+	var last_map: int = GameObject.NO_MAP
+	for map_id: int in in_order:
+		if map_id != last_map:
+			actors.append_array(_world.map_with_id(map_id).actors())
+		last_map = map_id
 	return actors
 
 
 # Lets ready Actors act: players first, then NPCs by map and id. NPCs act on the maps where time just
 # moved and those active now, so one ready when time stops on its map still takes its turn
 func _act_ready(moved_maps: Array[int], results: Array[Dictionary]) -> void:
-	_cancel_blocked_actions(not moved_maps.is_empty(), results)
+	var time_moved: bool = not moved_maps.is_empty()
+	_cancel_blocked_actions(time_moved, results)
 	var acting_maps: Array[int] = moved_maps + _active_maps()
 	for player: GameObject in _world.players_on_maps():
-		if _next_turn(player) == 0.0 and _actions.has(player.id):
-			_act_player(player, not moved_maps.is_empty(), results)
+		if _next_turn(player) == 0.0:
+			_take_turn(player, time_moved, results)
 
 	# A player who just acted may have made a map active
 	for object: GameObject in actors_on(acting_maps + _active_maps()):
-		if _next_turn(object) == 0.0 and not _world.players().has(object):
-			_add_turn(object)
+		if _next_turn(object) == 0.0 and not _world.is_player(object):
+			_take_turn(object, time_moved, results)
 
 
 # Drops player actions that cannot make progress before any time passes
 func _cancel_blocked_actions(time_moved: bool, results: Array[Dictionary]) -> void:
 	for player: GameObject in _world.players_on_maps():
-		if _actions.has(player.id) and not _world.can_apply(player, _actions[player.id]):
+		var action: Action = _controller(player).action
+		if action != null and not action.can_apply(_world, player):
 			_cancel_action(player, time_moved, results)
 
 
 # Drops a player's action, which costs nothing. A player left ready is told so they can try something
 # else; after time moved, _tell_ready covers them
 func _cancel_action(player: GameObject, time_moved: bool, results: Array[Dictionary]) -> void:
-	_actions.erase(player.id)
+	_controller(player).action = null
 	if not time_moved and _next_turn(player) == 0.0:
-		results.append({"type": "ready", "id": player.id})
+		results.append(_ready_result(player))
 
 
-# Pays for a player's action, then carries it out; a player who acted just before may have taken its
-# target away, so it is checked again here
-func _act_player(player: GameObject, time_moved: bool, results: Array[Dictionary]) -> void:
-	var action: Dictionary = _actions[player.id]
-	if not _world.can_apply(player, action):
-		_cancel_action(player, time_moved, results)
+# Takes a ready Actor's turn. The lists of a pass are made before it, so whoever acted earlier may have taken
+# this Actor away. They may also have taken an action's target away, so the action is checked again here.
+# The cost is paid first, and an action that continues stays with the controller
+func _take_turn(object: GameObject, time_moved: bool, results: Array[Dictionary]) -> void:
+	if not object.works(ActorTag.NAME):
 		return
-	_actions.erase(player.id)
-	_add_turn(player)
-	results.append_array(_world.apply_action(player, action))
+	var controller: Controller = _controller(object)
+	var action: Action = controller.next_action(_world, object)
+	if action == null:
+		return
+	if not action.can_apply(_world, object):
+		_cancel_action(object, time_moved, results)
+		return
+	_add_turns(object, maxi(action.cost(_world, object), FEWEST_TURNS))
+	var context: ActionContext = ActionContext.new(_world)
+	if not context.perform(action, object):
+		controller.action = null
+	results.append_array(context.results)
 
 
-# Adds one turn to an object's Next Turn; SPD is read here, so a change applies from the next action
-func _add_turn(object: GameObject) -> void:
+# Runs an action that costs no turn, whatever the player is paying, and tells a ready player they still are
+func _act_at_once(player: GameObject, action: Action) -> Array[Dictionary]:
+	var context: ActionContext = ActionContext.new(_world)
+	if action.can_apply(_world, player):
+		var continues: bool = context.perform(action, player)
+		assert(not continues, "An action that costs no turn cannot continue, as nothing would run its next step")
+	if not _needs_time(player):
+		context.results.append(_ready_result(player))
+	return context.results
+
+
+# Adds turns to an object's Next Turn; SPD is read here, so a change applies from the next action
+func _add_turns(object: GameObject, turns: int) -> void:
 	var actor: ActorTag = object.tag(ActorTag.NAME)
-	actor.next_turn += TURN_LENGTH_TICKS_AT_ONE_SPD / Stats.attribute(object, AttributesTag.SPD)
+	actor.next_turn += turns * TURN_LENGTH_TICKS_AT_ONE_SPD / Stats.attribute(object, AttributesTag.SPD)
 
 
 # Returns the maps time is moving on: those of the players who need it
@@ -126,7 +157,7 @@ func _active_maps() -> Array[int]:
 
 # Returns whether a player needs time
 func _needs_time(player: GameObject) -> bool:
-	return _actions.has(player.id) or _next_turn(player) > 0.0
+	return _controller(player).action != null or _next_turn(player) > 0.0
 
 
 # Returns how many ticks pass each second at the mean SPD of the players on active maps
@@ -142,18 +173,18 @@ func _ticks_per_second(active: Array[int]) -> float:
 
 
 # Returns the ticks until the soonest Actor that is still counting down is ready
-func _ticks_to_next_ready(active: Array[int]) -> float:
+func _ticks_to_next_ready(actors: Array[GameObject]) -> float:
 	var soonest: float = INF
-	for object: GameObject in actors_on(active):
+	for object: GameObject in actors:
 		if _next_turn(object) > 0.0:
 			soonest = minf(soonest, _next_turn(object))
 	assert(soonest < INF, "Time is moving, but no Actor is counting down")
 	return soonest
 
 
-# Counts down every Actor on the active maps; Next Turn never goes below 0
-func _count_down(ticks: float, active: Array[int]) -> void:
-	for object: GameObject in actors_on(active):
+# Counts down some Actors; Next Turn never goes below 0
+func _count_down(ticks: float, actors: Array[GameObject]) -> void:
+	for object: GameObject in actors:
 		var actor: ActorTag = object.tag(ActorTag.NAME)
 		var left: float = actor.next_turn - ticks
 		actor.next_turn = 0.0 if left < READY_SNAP_TICKS else left
@@ -171,15 +202,19 @@ func _players_paying() -> Array[GameObject]:
 # Tells each player who just finished paying and has nothing queued that they can act
 func _tell_ready(paying: Array[GameObject], results: Array[Dictionary]) -> void:
 	for player: GameObject in paying:
-		if _next_turn(player) == 0.0 and not _actions.has(player.id):
-			results.append({"type": "ready", "id": player.id})
+		if not _needs_time(player):
+			results.append(_ready_result(player))
 
 
-# Returns whether one Actor comes before another in the turn order
-func _acts_first(first: GameObject, second: GameObject) -> bool:
-	if first.map_id != second.map_id:
-		return first.map_id < second.map_id
-	return first.id < second.id
+# Returns what tells a player they can act
+func _ready_result(player: GameObject) -> Dictionary:
+	return {"type": "ready", "id": player.id, "audience": Audience.player(player)}
+
+
+# Returns what supplies an Actor's actions
+func _controller(object: GameObject) -> Controller:
+	var actor: ActorTag = object.tag(ActorTag.NAME)
+	return actor.controller
 
 
 # Returns the Next Turn of an object

@@ -3,20 +3,21 @@ extends RefCounted
 # Turns a world into a save's plain data and back (see Documentation/Architecture.md, Saving)
 
 # [Provisional] Raised whenever the save's shape changes; only this exact version loads
-const VERSION: int = 1
+const VERSION: int = 2
 
 
 # Returns a world as plain data. Only source values go in: totals are calculated again after loading
 static func to_data(world: GameWorld, saved_at: String) -> Dictionary:
 	var maps: Array[Dictionary] = []
 	for map_id: int in world.map_ids():
-		maps.append(_map_data(world, world.map_with_id(map_id)))
+		maps.append(_map_data(world.map_with_id(map_id)))
 	return {
 		"version": VERSION,
 		"saved_at": saved_at,
 		"rng": {"seed": str(world.rng.seed), "state": str(world.rng.state)},
 		"next_object_id": world.next_object_id,
 		"maps": maps,
+		"objects": _objects_data(world),
 		"slots": _slots_data(world),
 	}
 
@@ -46,37 +47,47 @@ static func from_data(data: Variant, content: Dictionary) -> GameWorld:
 	world.next_object_id = SaveChecks.whole(save["next_object_id"])
 	var maps: Array = save["maps"]
 	for map_data: Dictionary in maps:
-		world.add_loaded_map(_map_from(map_data, world.catalog))
+		world.add_loaded_map(_map_from(map_data))
 
-	# Every object is on its map by now, so a slot can find its character
+	# Every object exists before any goes to its place, as a place can name a container
+	var objects: Array = save["objects"]
+	for object_data: Dictionary in objects:
+		world.add_loaded(_object_from(object_data, world.catalog))
+	for object_data: Dictionary in objects:
+		var place: Dictionary = object_data["place"]
+		world.move(world.object_with_id(SaveChecks.whole(object_data["id"])), Place.from_data(place))
+
+	# Every object is in the world by now, so a slot can find its character
 	var slots: Array = save["slots"]
 	for slot_data: Dictionary in slots:
-		world.assign_slot(SaveChecks.whole(slot_data["slot"]), _object_with_id(world, SaveChecks.whole(slot_data["object"])))
+		world.assign_slot(SaveChecks.whole(slot_data["slot"]), world.object_with_id(SaveChecks.whole(slot_data["object"])))
 	return world
 
 
-# Returns one map and its objects as plain data; objects stay in arrival order. A character whose player
-# left is saved where it stood, as nothing else in a save says where it comes back
-static func _map_data(world: GameWorld, map: GameMap) -> Dictionary:
-	var objects: Array[Dictionary] = []
-	for object: GameObject in map.objects:
-		objects.append(_object_data(object, object.location))
-	for character: GameObject in world.left_from(map.id):
-		objects.append(_object_data(character, world.location_left(character)))
-	return {"id": map.id, "size": map.size, "biome": map.biome, "objects": objects}
+# Returns one map as plain data; its objects are in the object list
+static func _map_data(map: GameMap) -> Dictionary:
+	return {"id": map.id, "size": map.size, "biome": map.biome}
+
+
+# Returns every object as plain data. Each map's objects come in arrival order, which the load keeps, and
+# those on no map follow
+static func _objects_data(world: GameWorld) -> Array[Dictionary]:
+	var saved: Array[Dictionary] = []
+	for map_id: int in world.map_ids():
+		for object: GameObject in world.map_with_id(map_id).objects:
+			saved.append(_object_data(object))
+	for object: GameObject in world.objects():
+		if object.map_id == GameObject.NO_MAP:
+			saved.append(_object_data(object))
+	return saved
 
 
 # Returns one object as plain data. Its tags are an array, as add order decides event order
-static func _object_data(object: GameObject, location: Location.Kind) -> Dictionary:
+static func _object_data(object: GameObject) -> Dictionary:
 	var saved_tags: Array[Dictionary] = []
 	for held: ObjectTag in object.tags():
 		saved_tags.append({"tag": held.tag_name, "properties": held.own_properties, "values": held.to_values()})
-	return {
-		"id": object.id,
-		"tile": [object.tile.x, object.tile.y],
-		"location": Location.name_of(location),
-		"tags": saved_tags,
-	}
+	return {"id": object.id, "place": object.place.to_data(), "tags": saved_tags}
 
 
 # Returns the slots as plain data
@@ -87,34 +98,18 @@ static func _slots_data(world: GameWorld) -> Array[Dictionary]:
 	return slots
 
 
-# Returns a map and its objects from plain data
-static func _map_from(data: Dictionary, catalog: TagCatalog) -> GameMap:
+# Returns a map from plain data
+static func _map_from(data: Dictionary) -> GameMap:
 	var biome: String = data["biome"]
-	var map: GameMap = GameMap.new(SaveChecks.whole(data["id"]), SaveChecks.whole(data["size"]), biome)
-	var objects: Array = data["objects"]
-	for object_data: Dictionary in objects:
-		_restore_object(object_data, map, catalog)
-	return map
+	return GameMap.new(SaveChecks.whole(data["id"]), SaveChecks.whole(data["size"]), biome)
 
 
-# Puts an object back on its map as it was
-static func _restore_object(data: Dictionary, map: GameMap, catalog: TagCatalog) -> void:
+# Returns an object as it was, not in any place yet
+static func _object_from(data: Dictionary, catalog: TagCatalog) -> GameObject:
 	var object: GameObject = GameObject.new()
 	object.id = SaveChecks.whole(data["id"])
 	var tag_entries: Array[Dictionary] = []
 	var saved_tags: Array = data["tags"]
 	tag_entries.assign(saved_tags)
 	catalog.restore(object, tag_entries)
-	var tile: Array = data["tile"]
-	var location: String = data["location"]
-	map.restore(object, Vector2i(SaveChecks.whole(tile[0]), SaveChecks.whole(tile[1])), Location.NAMES[location])
-
-
-# Returns the object on the world's maps with an id
-static func _object_with_id(world: GameWorld, id: int) -> GameObject:
-	for map_id: int in world.map_ids():
-		for object: GameObject in world.map_with_id(map_id).objects:
-			if object.id == id:
-				return object
-	assert(false, "No object has id %d" % id)
-	return null
+	return object

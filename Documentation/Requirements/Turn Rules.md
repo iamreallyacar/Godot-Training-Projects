@@ -102,6 +102,11 @@ These rules describe how the turn system works. They were agreed with the user o
 - An NPC action that cannot happen becomes a wait
 - Walking onto items picks them up as part of the step
 - Picking up items costs nothing extra
+- [Provisional] An action that costs 0 turns runs at once, even while its player is paying off a turn
+- [Provisional] An action that costs 0 turns skips the queue, so it does not replace the action waiting or under way
+- [Provisional] An action that costs 0 turns has one step and never continues
+- [Provisional] An action taken on a turn costs at least one turn, so only an action that skips the queue costs 0
+- [Provisional] An action's cost is read when it is paid, so each step of an action that continues pays what it costs then
 
 ## Player Actions Over Several Turns
 

@@ -11,6 +11,16 @@ const STEP_RIGHT: Dictionary = {"type": "move", "direction": Vector2i(1, 0)}
 const ONE_TURN_SECONDS: float = 0.2
 const MAX_FRAMES: int = 300
 const SAVED_AT: String = "2026-11-01 12:00:00"
+const TILE_REQUEST: Dictionary = {"type": "interactions", "tile": Vector2i(0, 0), "focus": 0}
+const BAD_MESSAGES: Array[Dictionary] = [
+	{},
+	{"kind": 5},
+	{"kind": "shout"},
+	{"kind": "action"},
+	{"kind": "action", "action": "not a dictionary"},
+	{"kind": "request", "request": ["not", "a", "dictionary"]},
+	{"kind": "request", "request": {}, "extra": 1},
+]
 
 var _content: Dictionary
 var _host: GameHost
@@ -129,6 +139,73 @@ func test_bytes_no_game_would_send_change_nothing_and_the_game_goes_on() -> void
 	var joiner: ClientLink = await _joined()
 	assert_bool(joiner.client.has_map()).is_true()
 	rogue.close()
+
+
+func test_messages_of_the_wrong_shape_change_nothing_and_the_game_goes_on() -> void:
+	var rogue: ENetMultiplayerPeer = await _rogue_with_a_slot()
+	for bad: Dictionary in BAD_MESSAGES:
+		rogue.put_var(bad)
+	rogue.poll()
+	var joiner: ClientLink = await _joined()
+	var replied: Array[Dictionary] = []
+	joiner.client.ask(TILE_REQUEST, replied.append)
+	await _until(func() -> bool: return not replied.is_empty())
+	rogue.close()
+
+
+func test_a_request_is_answered_over_a_real_connection() -> void:
+	var joiner: ClientLink = await _joined()
+	var enemy: GameObject = _host.world.start_map().objects[1]
+	var replied: Array[Dictionary] = []
+	var request: Dictionary = {"type": "interactions", "tile": enemy.tile, "focus": enemy.id}
+	joiner.client.ask(request, replied.append)
+	await _until(func() -> bool: return not replied.is_empty())
+	assert_array(replied[0]["left"]).is_equal(["Attack"])
+
+
+func test_a_bad_request_over_the_connection_changes_nothing_and_the_game_goes_on() -> void:
+	var joiner: ClientLink = await _joined()
+	var replied: Array[Dictionary] = []
+	joiner.client.send_request({"type": "interactions", "tile": "here", "focus": 0, "number": 1})
+	joiner.client.send_request({"type": "shout", "number": 2})
+	joiner.client.ask(TILE_REQUEST, replied.append)
+	await _until(func() -> bool: return not replied.is_empty())
+
+
+func test_an_npc_changing_maps_reaches_a_client_over_the_connection() -> void:
+	var joiner: ClientLink = await _joined()
+	var enemy: GameObject = _host.world.start_map().objects[1]
+	var map_id: int = joiner.client.map_id
+	var traveller: ActorTag = enemy.tag(ActorTag.NAME)
+	var exit: GameObject = _exit_on_start_map()
+	_host.world.move(enemy, enemy.place.at_tile(exit.tile + Vector2i.LEFT))
+	traveller.controller = TestActions.Trying.new(MoveAction.new(Vector2i.RIGHT))
+	joiner.client.send_action(STEP_RIGHT)
+	await _until(func() -> bool:
+		return not joiner.client.objects.any(func(entry: Dictionary) -> bool: return entry["id"] == enemy.id)
+	)
+	assert_int(joiner.client.map_id).is_equal(map_id)
+
+
+# Returns the exit on the start map
+func _exit_on_start_map() -> GameObject:
+	for object: GameObject in _host.world.start_map().objects:
+		if object.has_tag(MapExitTag.NAME):
+			return object
+	assert(false, "The start map has no exit")
+	return null
+
+
+# Returns a peer that has connected and sends whatever a test gives it
+func _rogue_with_a_slot() -> ENetMultiplayerPeer:
+	var rogue: ENetMultiplayerPeer = ENetMultiplayerPeer.new()
+	assert_int(rogue.create_client("127.0.0.1", PORT)).is_equal(OK)
+	await _until(func() -> bool:
+		rogue.poll()
+		return rogue.get_connection_status() == MultiplayerPeer.CONNECTION_CONNECTED
+	)
+	rogue.set_target_peer(MultiplayerPeer.TARGET_PEER_SERVER)
+	return rogue
 
 
 func test_a_fifth_player_is_told_the_game_is_full_and_nobody_stops() -> void:
