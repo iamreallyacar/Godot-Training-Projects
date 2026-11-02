@@ -1,6 +1,6 @@
 # Developer & Verification Tools
 
-This directory contains standalone Python verification, code quality, and documentation audit utilities for the project.
+This directory contains verification, code quality, documentation audit and game capture utilities for the project.
 
 ---
 
@@ -35,20 +35,12 @@ Lists every requirement line that mentions an attribute (STR, END, DEX, PER, LER
 
 ## 2. Code Quality & Formatting Linters
 
-### `check_comments.py`
-Ensures that all GDScript functions have a preceding docstring/comment explaining their purpose and are separated by two blank lines as required by Code Style in `Documentation/Architecture.md`.
+### `check_spacing.py`
+Lists GDScript functions not separated by two blank lines, as required by Code Style in `Documentation/Architecture.md`.
 
 - **Usage**:
   ```bash
-  python3 tools/check_comments.py
-  ```
-
-### `check_blocks.py`
-Lists code blocks inside functions that follow a blank line but lack a preceding block explanation comment.
-
-- **Usage**:
-  ```bash
-  python3 tools/check_blocks.py
+  python3 tools/check_spacing.py
   ```
 
 ### `check_warnings.py`
@@ -58,3 +50,32 @@ Connects to Godot Language Server Protocol (port 6005) when the Godot editor is 
   ```bash
   python3 tools/check_warnings.py .
   ```
+
+---
+
+## 3. Seeing the Real Game
+
+### `capture.gd`
+Plays the real game in a window from a list of steps and saves frames as PNGs no wider than 1280. It opens on the Title Screen, keeps its saves in `user://capture_saves`, and needs a display, so it fails under `--headless`.
+
+- **Usage** (from the repository root):
+  ```bash
+  godot --path godot-final-project -s res://tools/capture.gd -- <output folder> <step>...
+  godot --path godot-final-project -s res://tools/capture.gd -- /tmp/frames shot=title new-game press=move_right hover=28,23 shot=tooltip
+  ```
+- **Steps**:
+
+  | Step | What it does |
+  | :--- | :--- |
+  | `new-game` | Starts a game alone |
+  | `host-game` | Starts a game others can join |
+  | `join=ADDRESS` | Joins a host |
+  | `click=X,Y` | Left-clicks a point in 1280 x 720 game coordinates, so a tiled window does not change them; New Game is `640,308` |
+  | `press=ACTION` | Holds an input action, such as `move_right`, for a moment |
+  | `hover=X,Y` | Shows the tooltip for a map tile. It stops following the mouse, as a capture cannot move the real one, and your own character shows nothing |
+  | `wait=FRAMES` | Lets frames pass |
+  | `shot=NAME` | Saves `NAME.png` |
+
+- **Two players**: start a host with a long wait, such as `host-game wait=900 shot=host`, then a few seconds later start a second capture with `join=127.0.0.1 wait=300 shot=join`. Joining can take more than a second, so a short wait shows "Connecting...".
+- **Tiled windows**: frames take the window's shape, so they may not be 16:9 or exactly 1280 wide.
+- **Exit code**: `1` for a bad step or a frame that cannot be saved. A script error inside the game does not change the exit code, so also read the output for `SCRIPT ERROR`.

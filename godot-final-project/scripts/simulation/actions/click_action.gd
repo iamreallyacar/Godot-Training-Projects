@@ -11,6 +11,10 @@ var _button: String
 var _tile: Vector2i
 var _focus: int
 
+# What the click started, once it turns out to be something that continues over turns; it keeps its own
+# progress, so the click is not resolved again each turn
+var _continuing: Action
+
 
 # Makes a click on a tile, naming the object in focus
 func _init(button: String, tile: Vector2i, focus: int) -> void:
@@ -43,15 +47,23 @@ static func from_message(message: Dictionary) -> Action:
 
 # Returns whether the click would do anything
 func can_apply(world: GameWorld, actor: GameObject) -> bool:
-	var click: Click = Click.read(world, actor, _button, _tile, _focus)
-	if click == null:
-		return false
-	var interaction: Interaction = InteractionCatalog.chosen(click)
-	return interaction != null and interaction.can_perform(click)
+	if _continuing == null:
+		var click: Click = Click.read(world, actor, _button, _tile, _focus)
+		if click == null:
+			return false
+		var interaction: Interaction = InteractionCatalog.chosen(click)
+		if interaction == null:
+			return false
+		_continuing = interaction.continuing_action(click)
+		if _continuing == null:
+			return true
+	return _continuing.can_apply(world, actor)
 
 
 # Performs what the click chose
 func step(context: ActionContext, actor: GameObject) -> bool:
+	if _continuing != null:
+		return _continuing.step(context, actor)
 	var click: Click = Click.read(context.world, actor, _button, _tile, _focus)
 	InteractionCatalog.chosen(click).perform(click, context)
 	return false

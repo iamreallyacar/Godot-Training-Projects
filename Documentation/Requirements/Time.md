@@ -10,6 +10,7 @@ The turn system itself (Next Turn, who acts first, when time moves) is in [[Requ
 - 24 clock hours make 1 day
 - The clock advances only while time is moving, or by a world map step (see [[Requirements/Turn Rules#When Time Moves]])
 - A map where time is not moving is frozen and does not simulate (see [[Requirements/Turn Rules#When Time Moves]])
+- [Provisional] Something scheduled for a tick happens on exactly that tick, before any Actor ready on it acts; several on one tick happen in the order they were scheduled
 
 # Calendar
 

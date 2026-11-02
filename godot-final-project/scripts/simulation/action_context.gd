@@ -40,6 +40,16 @@ func tell_changed(object: GameObject) -> void:
 		tell({"type": "object_changed", "id": object.id, "fields": fields}, Audience.player(viewer))
 
 
+# Changes a relation and tells players how they see both groups now
+func change_relation(first: StringName, second: StringName, relation: Relations.Relation) -> void:
+	world.relations.change(first, second, relation)
+	for object: GameObject in world.objects():
+		if object.has_tag(ActorTag.NAME):
+			var actor: ActorTag = object.tag(ActorTag.NAME)
+			if actor.group == first or actor.group == second:
+				tell_changed(object)
+
+
 # Tells each other player on an object's map that it is new there, as that player sees it. The object may be
 # gone by the time clients hear this, so what they are told is built now
 func tell_added(object: GameObject) -> void:

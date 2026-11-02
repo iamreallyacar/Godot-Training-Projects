@@ -10,6 +10,9 @@ const START_MAP: int = 1
 
 var catalog: TagCatalog = TagCatalog.new()
 
+var relations: Relations = Relations.new()
+var clock: WorldClock = WorldClock.new()
+
 # Makes objects from content data; NewGame gives it to the world
 var builder: ObjectBuilder
 
@@ -36,6 +39,28 @@ var _objects: Dictionary[int, GameObject] = {}
 
 # Who is subscribed to each event, by event name; code subscribes, so this is not saved
 var _listeners: Dictionary[StringName, Array] = {}
+
+# In the order they were added, by save key
+var _systems: Dictionary[String, WorldSystem] = {}
+
+
+func _init() -> void:
+	add_system(relations)
+	add_system(clock)
+
+
+func add_system(system: WorldSystem) -> void:
+	var key: String = system.save_key()
+	assert(not _systems.has(key), "There already is a world system %s" % key)
+	_systems[key] = system
+	for event_name: StringName in system.heard_events():
+		subscribe(event_name, system)
+
+
+func systems() -> Array[WorldSystem]:
+	var all: Array[WorldSystem] = []
+	all.assign(_systems.values())
+	return all
 
 
 # Makes a new wild map and returns it
@@ -237,7 +262,7 @@ func told_fields(viewer: GameObject, object: GameObject) -> Dictionary:
 
 # Returns what a player is told about an object that depends on who is looking
 func _viewer_fields(viewer: GameObject, object: GameObject) -> Dictionary:
-	return {"seen_as": Relations.seen_by(viewer, object), "is_player": is_player(object)}
+	return {"seen_as": relations.seen_by(viewer, object), "is_player": is_player(object)}
 
 
 # Returns why an object cannot go to a place, or nothing if it can

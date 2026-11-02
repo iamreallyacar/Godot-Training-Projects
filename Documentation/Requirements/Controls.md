@@ -44,6 +44,8 @@
 - Performing another interaction interrupts Auto Combat
 - Left-clicking outside the map from far away pathfinds to the nearest map edge
 - Left-clicking outside the map exits to the world map when the player is standing 1 tile from the map edge
+- [Provisional] The nearest reachable tile is the one fewest steps from the destination, as if nothing stood between them; of several, the one the character reaches in the fewest turns
+- [Provisional] A walk steps onto a map exit only if that exit's tile is its destination; otherwise it goes around
 - Invalid moves cost no turn
 - Most interactions cost one turn unless stated otherwise
 

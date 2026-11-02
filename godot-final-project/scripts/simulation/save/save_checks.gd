@@ -2,13 +2,13 @@ class_name SaveChecks
 extends RefCounted
 # Checks a save before it becomes a world. Like content checks, these return every problem and do not stop
 
-const KEYS: Array[String] = ["maps", "next_object_id", "objects", "rng", "saved_at", "slots", "version"]
+const KEYS: Array[String] = ["maps", "next_object_id", "objects", "rng", "saved_at", "slots", "systems", "version"]
 const MAP_KEYS: Array[String] = ["biome", "id", "size"]
 const SLOT_KEYS: Array[String] = ["object", "slot"]
 
 
 # Returns what is wrong with a save. A save of another version is not looked at further, as its shape can differ
-static func problems(data: Variant, catalog: TagCatalog) -> Array[String]:
+static func problems(data: Variant, catalog: TagCatalog, systems: Array[WorldSystem]) -> Array[String]:
 	if not data is Dictionary:
 		return ["This file is not a save"]
 	var save: Dictionary = data
@@ -26,6 +26,8 @@ static func problems(data: Variant, catalog: TagCatalog) -> Array[String]:
 		found = _map_list_problems(save, map_sizes)
 	if found.is_empty():
 		found = _object_list_problems(save, map_sizes, catalog)
+	if found.is_empty():
+		found = _system_problems(save["systems"], systems)
 	return found
 
 
@@ -50,7 +52,21 @@ static func is_whole_from(value: Variant, minimum: int) -> bool:
 	return PropertyCatalog.is_whole(value) and whole(value) >= minimum
 
 
-# Returns what is wrong with everything but the maps, objects and slots
+# Each system knows the shape of its own data
+static func _system_problems(saved: Variant, systems: Array[WorldSystem]) -> Array[String]:
+	var keys: Array[String] = []
+	for system: WorldSystem in systems:
+		keys.append(system.save_key())
+	var found: Array[String] = key_problems("The save's systems", saved, keys)
+	if not found.is_empty():
+		return found
+	var data: Dictionary = saved
+	for system: WorldSystem in systems:
+		found.append_array(system.data_problems(data[system.save_key()]))
+	return found
+
+
+# Returns what is wrong with everything but the maps, objects, slots and systems
 static func _header_problems(save: Dictionary) -> Array[String]:
 	var found: Array[String] = []
 	if not save["saved_at"] is String:

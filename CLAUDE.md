@@ -8,8 +8,8 @@
 
 ## Current Phase
 
-- The requirements phase is closed. The project is building the First Slice in `Documentation/Agent Task List.md`, which is the framework every later feature builds on
-- Build what the current slice needs. The First Slice is allowed to build a framework piece before any content needs it, but only a piece that meets its membership rule in the task list, and each with one minimal real user in the same slice
+- The requirements phase is closed and the First Slice, the framework, is done. The project alternates between the Hardening Slice and the Second Slice in `Documentation/Agent Task List.md`
+- Build what the current slice needs
 - Requirements, open questions and `[Provisional]` items never block code
 - When something needed is missing, pick the simplest option that fits the requirements, write it into the requirements marked `[Provisional]`, list it under Provisional Equations in `Documentation/Questions.md`, and keep going
 - Build one visible step at a time, then stop so the user can look at it
@@ -22,10 +22,22 @@ See Integrated Systems, Modular Implementation in `Documentation/Game Design.md`
 
 ## Coding Standards
 
-- Each file should be 300 lines at most
-- Each function should be 50 lines at most
+- Strict typing: every variable, argument and return value declares its type, and the project treats untyped code as a compile error. A value from a Dictionary, an Array or a `Variant` goes into a typed local before it is passed on or called: `var first: StringName = pair[0]`, not `String(pair[0])`. This applies to tests too. A compile failure can leave an old test report and a passing audit, so check the test count after every run
+- A function does one job at one level of detail
+- Split out code when the piece is a concept with its own name, or is reused or tested alone. Never split only to reduce length
+- Long linear code, such as a `match` or a list of checks, may stay long
+- Past about 60 lines in a function or 400 in a file, stop and review: split it if a real concept is hiding inside, otherwise leave it. These numbers prompt a review; they are not limits
+- Names are specific and easy to search: `save_problems`, not `problems`
+- Comment only what code cannot say: why it works this way, what must stay true, engine workarounds. If a comment explains what code does, rename or restructure the code instead
+- Every file keeps a one-line comment at the top saying what it is for, and test files keep their `# Covers:` lines
+- Existing code is cleaned up to these rules when a task touches it, not in a dedicated pass
 - Balance formulas use named constants that are easy to adjust; this never shapes or blocks a system's design (see Tunable Balance Formulas in `Documentation/Game Design.md`)
 - Fail loudly: a missing value, an impossible state or behaviour no requirement plans is an error, never a fallback or a default
+
+## Verification
+
+- Run the headless tests on every change
+- Take 1 to 3 frames per visible step with `godot-final-project/tools/capture.gd` and look at them; do not use computer use
 
 ## Communication
 
@@ -75,4 +87,4 @@ These descriptions are pointers, not content. Open and read the relevant files; 
 - Documentation/Architecture.md: structure of the code, where to add new code
 - Documentation/Asset List.md: used to track implementation of assets; tracks placeholder asset and whether it has been replaced with real assets
 - godot-final-project/: the Godot project; its structure is in `Documentation/Architecture.md`
-- godot-final-project/tools/: requirement audit, comment check and linter utilities
+- godot-final-project/tools/: game capture, requirement audit and code checks. `tools/README.md` says what each script does and how to run it; check it before writing a helper script

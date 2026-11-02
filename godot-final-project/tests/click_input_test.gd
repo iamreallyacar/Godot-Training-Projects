@@ -74,11 +74,8 @@ func test_clicking_the_enemy_until_it_is_defeated_takes_it_off_the_map() -> void
 		await _click(tile, MOUSE_BUTTON_LEFT)
 		_host.advance(ONE_TURN_SECONDS)
 
-	# The enemy is gone everywhere, and the tile has nothing left to click
 	assert_int(_client.objects.size()).is_equal(2)
 	assert_bool(_host.world.start_map().objects.has(_enemy)).is_false()
-	await _click(tile, MOUSE_BUTTON_LEFT)
-	assert_float(_next_turn()).is_equal(0.0)
 
 
 func test_left_clicking_your_own_tile_waits() -> void:
@@ -93,7 +90,8 @@ func test_right_clicking_the_enemy_does_nothing_yet() -> void:
 	assert_float(_next_turn()).is_equal(0.0)
 
 
-func test_clicking_an_empty_tile_leaves_the_player_ready() -> void:
-	await _click(_client.player_tile() + Vector2i(-2, 2), MOUSE_BUTTON_LEFT)
-	assert_float(_next_turn()).is_equal(0.0)
-	assert_bool(_client.player_ready).is_true()
+func test_left_clicking_an_empty_tile_starts_walking_there() -> void:
+	var start: Vector2i = _client.player_tile()
+	await _click(start + Vector2i(-2, 2), MOUSE_BUTTON_LEFT)
+	assert_vector(_client.player_tile()).is_not_equal(start)
+	assert_float(_next_turn()).is_greater(0.0)

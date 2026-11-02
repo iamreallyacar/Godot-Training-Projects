@@ -37,14 +37,14 @@ func _client_with(entries: Array[Dictionary]) -> GameClient:
 
 func test_a_viewer_sees_groups_by_relation() -> void:
 	var viewer: GameObject = _member(&"Player 1")
-	assert_int(Relations.seen_by(viewer, _member(&"Default Hostile"))).is_equal(SEEN["enemy"])
-	assert_int(Relations.seen_by(viewer, _member(&"Default Neutral"))).is_equal(SEEN["neutral"])
-	assert_int(Relations.seen_by(viewer, _member(&"Player 2"))).is_equal(SEEN["friendly"])
-	assert_int(Relations.seen_by(viewer, _member(&"Player 1"))).is_equal(SEEN["own"])
+	assert_int(Relations.new().seen_by(viewer, _member(&"Default Hostile"))).is_equal(SEEN["enemy"])
+	assert_int(Relations.new().seen_by(viewer, _member(&"Default Neutral"))).is_equal(SEEN["neutral"])
+	assert_int(Relations.new().seen_by(viewer, _member(&"Player 2"))).is_equal(SEEN["friendly"])
+	assert_int(Relations.new().seen_by(viewer, _member(&"Player 1"))).is_equal(SEEN["own"])
 
 
 func test_a_viewer_sees_no_group_on_an_object_with_none() -> void:
-	assert_int(Relations.seen_by(_member(&"Player 1"), GameObject.new())).is_equal(SEEN["none"])
+	assert_int(Relations.new().seen_by(_member(&"Player 1"), GameObject.new())).is_equal(SEEN["none"])
 
 
 func test_a_player_group_is_named_by_its_slot() -> void:

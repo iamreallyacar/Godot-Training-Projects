@@ -35,14 +35,18 @@ static func from_message(message: Dictionary) -> Action:
 
 # Returns whether the step would do anything
 func can_apply(world: GameWorld, actor: GameObject) -> bool:
+	return can_enter(world, actor, actor.tile + _direction)
+
+
+# Returns whether the actor may stand on a tile of its map
+static func can_enter(world: GameWorld, actor: GameObject, tile: Vector2i) -> bool:
 	var map: GameMap = world.map_of(actor)
-	var tile: Vector2i = actor.tile + _direction
-	if not map.is_inside(tile) or _has_enemy_character(map, actor, tile):
+	if not map.is_inside(tile) or _has_enemy_character(world, map, actor, tile):
 		return false
 
 	# An exit's far side counts as where the step ends
 	var exit: MapExitTag = MapExits.exit_at(map, tile)
-	return exit == null or not _has_enemy_character(world.map_with_id(exit.map_id), actor, exit.tile)
+	return exit == null or not _has_enemy_character(world, world.map_with_id(exit.map_id), actor, exit.tile)
 
 
 # Takes the step; a step onto an exit ends on its far side, so this map only sees the actor leave
@@ -58,9 +62,9 @@ func step(context: ActionContext, actor: GameObject) -> bool:
 
 
 # Returns whether a character on a tile is an enemy of the actor (see Requirements/Teams.md, Tiles)
-static func _has_enemy_character(map: GameMap, actor: GameObject, tile: Vector2i) -> bool:
+static func _has_enemy_character(world: GameWorld, map: GameMap, actor: GameObject, tile: Vector2i) -> bool:
 	for object: GameObject in map.objects_at(tile):
-		if object.has_tag(CharacterTag.NAME) and Relations.is_enemy(actor, object):
+		if object.has_tag(CharacterTag.NAME) and world.relations.is_enemy(actor, object):
 			return true
 	return false
 

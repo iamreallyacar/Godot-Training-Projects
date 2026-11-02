@@ -34,6 +34,7 @@
 
 - A save stores the entire game world
 - A save stores the world clock time
+- [Provisional] A save stores everything scheduled and not yet due
 - A save stores all characters
 - A save stores all items
 - A save stores all positions
@@ -41,6 +42,7 @@
 - A save stores all inventories
 - A save stores every Actor's Next Turn
 - A save stores every object with its tags and each tag's own values
+- [Provisional] A save stores the relations that differ from their defaults, so a default that changes in the rules reaches existing saves
 - Totals (such as species plus class values, or stat bonuses from several tags) are calculated, not saved
 - [Provisional] An object that exists in no location is stored as nowhere, with where it comes back to if anything says, so a character whose player has left is stored with the map and tile it left
 - [Provisional] Of a tag's properties, a save stores only those its own copy has on top of what the tag declares, so a change to content data reaches objects in existing saves

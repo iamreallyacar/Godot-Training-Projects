@@ -72,7 +72,7 @@ func test_an_exit_is_fixed_to_its_tile() -> void:
 func test_the_second_map_has_an_enemy_from_content_data() -> void:
 	var enemies: int = 0
 	for object: GameObject in _world.map_with_id(SECOND_MAP).objects:
-		if object.has_tag(CharacterTag.NAME) and Relations.is_enemy(_player, object):
+		if object.has_tag(CharacterTag.NAME) and _world.relations.is_enemy(_player, object):
 			enemies += 1
 	assert_int(enemies).is_equal(1)
 

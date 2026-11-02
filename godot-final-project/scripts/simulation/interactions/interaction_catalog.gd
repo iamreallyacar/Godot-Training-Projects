@@ -3,11 +3,12 @@ extends RefCounted
 # Knows every interaction by the name tags list them under, and which one a click performs
 
 # What the ranking tables say "The player" contributes
-const PLAYER_INTERACTIONS: Array[StringName] = [WaitInteraction.NAME]
+const PLAYER_INTERACTIONS: Array[StringName] = [WaitInteraction.NAME, WalkInteraction.NAME]
 
 static var _interactions: Dictionary[StringName, Interaction] = {
 	AttackInteraction.NAME: AttackInteraction.new(),
 	WaitInteraction.NAME: WaitInteraction.new(),
+	WalkInteraction.NAME: WalkInteraction.new(),
 }
 
 

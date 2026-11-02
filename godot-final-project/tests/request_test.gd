@@ -45,13 +45,13 @@ func test_an_enemy_lists_attack_on_left_click() -> void:
 	var reply: Dictionary = _listed(_enemy.tile, _enemy.id)
 	assert_array(reply["left"]).is_equal(["Attack"])
 	assert_array(reply["right"]).is_empty()
-	assert_array(reply["middle"]).is_empty()
+	assert_array(reply["middle"]).is_equal(["Walk"])
 
 
 func test_an_object_with_health_that_is_no_enemy_lists_attack_on_middle_click() -> void:
 	var friend: GameObject = _host.world.player_in_slot(2)
 	var reply: Dictionary = _listed(friend.tile, friend.id)
-	assert_array(reply["left"]).is_empty()
+	assert_array(reply["left"]).is_equal(["Walk"])
 	assert_array(reply["middle"]).is_equal(["Attack"])
 
 
@@ -60,7 +60,7 @@ func test_a_fixed_object_lists_no_attack() -> void:
 	_host.world.add(fixed)
 	_host.world.move(fixed, Place.on_map(GameWorld.START_MAP, Vector2i(2, 2), Location.Kind.FIXED))
 	var reply: Dictionary = _listed(Vector2i(2, 2), fixed.id)
-	assert_array(reply["left"]).is_empty()
+	assert_array(reply["left"]).is_equal(["Walk"])
 	assert_array(reply["middle"]).is_empty()
 
 

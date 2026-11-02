@@ -3,7 +3,7 @@ extends RefCounted
 # Turns a world into a save's plain data and back (see Documentation/Architecture.md, Saving)
 
 # [Provisional] Raised whenever the save's shape changes; only this exact version loads
-const VERSION: int = 2
+const VERSION: int = 4
 
 
 # Returns a world as plain data. Only source values go in: totals are calculated again after loading
@@ -19,6 +19,7 @@ static func to_data(world: GameWorld, saved_at: String) -> Dictionary:
 		"maps": maps,
 		"objects": _objects_data(world),
 		"slots": _slots_data(world),
+		"systems": _systems_data(world),
 	}
 
 
@@ -26,7 +27,7 @@ static func to_data(world: GameWorld, saved_at: String) -> Dictionary:
 static func problems(data: Variant, content: Dictionary) -> Array[String]:
 	var catalog: TagCatalog = TagCatalog.new()
 	ObjectBuilder.new(catalog, content)
-	return SaveChecks.problems(data, catalog)
+	return SaveChecks.problems(data, catalog, GameWorld.new().systems())
 
 
 # Returns the world a save holds, or stops if it cannot be loaded. Nothing goes through ObjectBuilder.build,
@@ -34,7 +35,7 @@ static func problems(data: Variant, content: Dictionary) -> Array[String]:
 static func from_data(data: Variant, content: Dictionary) -> GameWorld:
 	var world: GameWorld = GameWorld.new()
 	world.builder = ObjectBuilder.new(world.catalog, content)
-	var found: Array[String] = SaveChecks.problems(data, world.catalog)
+	var found: Array[String] = SaveChecks.problems(data, world.catalog, world.systems())
 	assert(found.is_empty(), "This save cannot be loaded:\n%s" % "\n".join(found))
 
 	# The seed goes first, as setting it resets the state
@@ -61,6 +62,10 @@ static func from_data(data: Variant, content: Dictionary) -> GameWorld:
 	var slots: Array = save["slots"]
 	for slot_data: Dictionary in slots:
 		world.assign_slot(SaveChecks.whole(slot_data["slot"]), world.object_with_id(SaveChecks.whole(slot_data["object"])))
+	var systems_data: Dictionary = save["systems"]
+	for system: WorldSystem in world.systems():
+		var system_data: Dictionary = systems_data[system.save_key()]
+		system.load_data(system_data)
 	return world
 
 
@@ -96,6 +101,13 @@ static func _slots_data(world: GameWorld) -> Array[Dictionary]:
 	for player: GameObject in world.players():
 		slots.append({"slot": world.slot_of(player), "object": player.id})
 	return slots
+
+
+static func _systems_data(world: GameWorld) -> Dictionary:
+	var saved: Dictionary = {}
+	for system: WorldSystem in world.systems():
+		saved[system.save_key()] = system.to_data()
+	return saved
 
 
 # Returns a map from plain data

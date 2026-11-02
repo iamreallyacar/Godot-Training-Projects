@@ -4,6 +4,9 @@ extends ObjectTag
 
 const NAME: StringName = &"Actor"
 
+# Raised on an Actor once its turn is paid and before its action runs, so per-turn effects can stop the action
+const TURN_STARTED: StringName = &"turn_started"
+
 static var DEFINITION: TagDefinition = TagDefinition.from_data({
 	"name": NAME,
 	"description": "Takes turns.",

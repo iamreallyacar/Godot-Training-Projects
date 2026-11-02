@@ -29,9 +29,9 @@ func in_menu(click: Click) -> bool:
 	return is_active(click)
 
 
-# Returns whether an active interaction can happen now; if not, the click does nothing and costs nothing
-func can_perform(_click: Click) -> bool:
-	return true
+# Returns the action a click starts instead of performing this, for what continues over turns
+func continuing_action(_click: Click) -> Action:
+	return null
 
 
 # Carries out the interaction, telling clients through the action's context

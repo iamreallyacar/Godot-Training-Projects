@@ -78,6 +78,10 @@ Every feature follows these rules, including in single-player, which is a host w
 - A map is active while a player on it needs time; `_active_maps` is worked out afresh each pass. Only Actors on active maps count down or act
 - NPCs act on the maps where time just moved as well as those active now, so one ready when its map stops, or when the player leaves, still takes its turn
 - `advance` keeps what is left in seconds, not ticks, because the rate is the mean SPD of players on active maps and can change between passes
+- `WorldClock` counts `ticks` from the start of the first year, so the calendar is arithmetic on one number. Only `advance` moves it, one `WorldClock.advance` for each pass, so it moves once however many maps are active
+- `advance` also stops each pass at the next scheduled effect, so one runs on its exact tick. `WorldClock.advance` lands exactly on that tick, past any rounding. `_run_due_effects` runs before `_act_ready`, each effect with its own `ActionContext`, which is what an effect outside an action uses. Only `_act_ready` runs Actors, so an effect sees them before they act
+- A scheduled effect is an entry of `at`, `kind` and `data`, so it can be saved; `kind` names a Callable in `WorldClock._effects`. `WeeklyCycle` is the first, and it schedules the next week, so the schedule is never empty and `next_due_tick` needs no check
+- `_take_turn` raises `ActorTag.TURN_STARTED` on the Actor after paying and before `perform`, and checks again afterwards, as the turn's start can defeat the Actor or take away what its action needs. An event on any Actor costs about 10 microseconds
 - `actors_on` joins each map's `actors()`, which `GameMap` keeps in id order, so it needs no sort and never looks at an object with no turns
 
 ## Maps
@@ -127,7 +131,10 @@ Every feature follows these rules, including in single-player, which is a host w
 - `Interaction` is the base class, and each one is a class in `interactions/` with its button and its rank from the ranking tables. A new one is added to `InteractionCatalog`
 - `InteractionCatalog.listed` says what each button has for a client to show: what left and right click perform, and for middle click everything offered that neither performs and whose `in_menu` holds. `in_menu` is `is_active` unless an interaction says otherwise, as Attack does for an object with Health that is no Enemy
 - `Click.read` turns what a client named into a `Click`, for a click and for a question about one, with `Click.NO_BUTTON` for the latter. It is null if the object has left the tile
-- `is_active` is the ranking row's condition and decides which interaction a click chooses. `can_perform` is whether the chosen one can happen now: Attack stays chosen for an Enemy out of range, and only costs nothing because walking there does not exist yet
+- `is_active` is the ranking row's condition and decides which interaction a click chooses
+- An interaction that continues over turns returns an `Action` from `continuing_action`, and `ClickAction` hands over to it for good. `WalkInteraction` always does; `AttackInteraction` does for a target out of reach, so the tooltip still says Attack there
+- `WalkAction` keeps its path and only calls `Pathfinding.path_towards` when it has none or the next tile is blocked, as `TurnCycle` calls `can_apply` every frame. An empty path means it cannot get nearer, so the action is cancelled and costs nothing
+- `Pathfinding` is a breadth-first search, as every step costs one turn. `MoveAction.can_enter` is the one rule for who may stand on a tile. Its worst case is a click that searches the whole map: 23 ms on a 50 x 50 map with 300 objects in a debug build, once per click or block
 - `Stats.skill`, `dodge`, `protection` and `armor_skill` read 0 until their systems exist; each is the one function that system changes
 
 ### Events
@@ -138,7 +145,7 @@ Every feature follows these rules, including in single-player, which is a host w
 - An event's hearers are the object's working tags that list it in `reacts_to`, in the order the tags were added, then the listeners subscribed to it on the world, in the order they subscribed
 - An event has two stages. Every hearer first gets `before_event`, and may call `GameEvent.cancel`: that ends it there, and no one reacts. Then `GameEvent.take_effect` closes that stage, so a late `cancel` fails, and every hearer gets `react`
 - `ObjectTag` and a subscriber are both an `EventListener`, so `_dispatch` has one list of hearers. Every hearer overrides `react`: one that does not fails, so a tag that lists an event only to stop it has a `react` that does nothing
-- `GameWorld.subscribe` takes an event name and an `EventListener`, which then hears that event from every object. It is the point step 4's `WorldSystem` adopts. Subscribing is done by code, so it is not saved, and a loaded world has none until something subscribes again
+- `GameWorld.subscribe` takes an event name and an `EventListener`, which then hears that event from every object. Subscribing is done by code, so it is not saved; a `WorldSystem` lists its events in `heard_events`, and `GameWorld.add_system` subscribes it, so a loaded world's systems hear them too
 - `run_last` holds a step until no event is left, and that is how removal runs: `HealthTag` reacts to `defeated` by asking for `DefeatRules.defeat`, so every tag and subscriber hears `defeated`, and anything raised while they do runs, with the object on its tile. What it tells clients comes before `removed`
 - `raise_once` queues an event unless this context raised it on that object and no one stopped it. `HealthTag` raises `defeated` with it each time a blow leaves HP at 0, so two blows in one action defeat once, and after a stopped defeat the next blow tries again. A hit for 0 raises nothing
 - Nothing here needs an action: `raise` and `run` work on any `ActionContext`, and only `perform` knows of an `Action`
@@ -197,6 +204,7 @@ Every tag declares its lifetime and what happens when it is added again, so the 
 | `maps` | In id order: `id`, `size` and `biome` |
 | `objects` | Every object, as below |
 | `slots` | `slot` and `object`, an object id |
+| `systems` | Each `WorldSystem`'s `to_data`, under its `save_key`. `relations` holds `changed`, a list of `first`, `second` and `relation`. `clock` holds `ticks` and `schedule`, a list of `at`, `kind` and `data` in the order they are due |
 
 Each object has `id`, `place` and `tags`. `place` is `Place.to_data`, with a `kind` that decides its other keys:
 
@@ -234,7 +242,11 @@ Each object has `id`, `place` and `tags`. `place` is `Place.to_data`, with a `ki
 | A shared formula from `Requirements/Arithmetic.md` | `simulation/rules/arithmetic.gd` |
 | A new mechanic tag | One class in `simulation/tags/`, added to `TagCatalog._init`, with `value_problems` if content gives it values |
 | A new property | `PropertyCatalog`, with its merge rule |
-| New saved state | A tag's `to_values`, `from_values` and `saved_value_problems`; anything outside tags goes in `WorldSave` and `SaveChecks`. Either raises `WorldSave.VERSION` |
+| New saved state | On an object: a tag's `to_values`, `from_values` and `saved_value_problems`. Belonging to no object: a `WorldSystem`. Either raises `WorldSave.VERSION` |
+| A new world system | A class extending `WorldSystem` with `save_key`, `to_data`, `data_problems`, `load_data` and any `heard_events`, a typed variable on `GameWorld`, and `add_system` in `GameWorld._init`. `WorldSave` and `SaveChecks` need no change |
+| Something that happens at a time | A static function taking an `ActionContext` and a Dictionary, added to `WorldClock._effects` under a kind, then `clock.schedule_at`. Its data must be plain, as it is saved |
+| Something that happens on each of an Actor's turns | A tag that lists `ActorTag.TURN_STARTED` in `reacts_to` |
+| A rule that changes a relation | `ActionContext.change_relation`, which tells clients. `Relations.change` alone is for loading |
 | A new way to change where an object is | A `Place` passed to `GameWorld.move`, never a new write to `place` |
 | A new kind of place data | `Place`, with its `to_data` and `from_data`, and `SavePlaceChecks`; this raises `WorldSave.VERSION` |
 | A property equipped objects give their wearer | `PropertyCatalog.WORN_PROPERTIES` |
@@ -281,9 +293,8 @@ An `assert` is compiled out of a release build (the `assert` entry in the GDScri
 ## Code Style
 
 - Every variable, argument and return value has a type; the project treats untyped code as an error
-- Each function has a comment above it, except tests, whose names say what they check; functions are separated by two blank lines
-- A block of code after a blank line inside a function starts with a comment
-- `tools/check_comments.py` and `tools/check_blocks.py` check the last two
+- Functions are separated by two blank lines; `tools/check_spacing.py` checks this
+- Function size, naming and comments follow Coding Standards in `CLAUDE.md`
 
 ## Tests
 

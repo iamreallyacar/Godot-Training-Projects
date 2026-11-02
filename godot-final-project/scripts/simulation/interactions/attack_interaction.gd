@@ -18,7 +18,7 @@ func _init() -> void:
 func is_active(click: Click) -> bool:
 	if click.target == null or click.target.location == Location.Kind.FIXED:
 		return false
-	return Relations.is_enemy(click.actor, click.target)
+	return click.world.relations.is_enemy(click.actor, click.target)
 
 
 # Returns whether the middle-click menu offers an attack: on anything with Health, Enemy or not (see
@@ -27,10 +27,11 @@ func in_menu(click: Click) -> bool:
 	return click.target != null and click.target.location != Location.Kind.FIXED
 
 
-# Returns whether the target is in reach; walking towards it comes with pathfinding
-func can_perform(click: Click) -> bool:
-	var distance: Vector2i = (click.target.tile - click.actor.tile).abs()
-	return maxi(distance.x, distance.y) <= RANGE_TILES
+# A target out of reach is walked towards, and not chased (see Requirements/Auto Combat.md, Single Attacks)
+func continuing_action(click: Click) -> Action:
+	if Pathfinding.tiles_apart(click.target.tile, click.actor.tile) <= RANGE_TILES:
+		return null
+	return WalkAction.new(click.tile)
 
 
 # Attacks once; clients hear about the attack before what it does to the target

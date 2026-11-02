@@ -142,6 +142,11 @@ Equations an agent constructed so the first version can be built. Each is marked
 59. Held movement keys: the step repeats each time the player's turn comes; a press before then queues the step, and a release never does (Controls.md, Controls).
 60. Diagonal into a map edge: the step is blocked and does not slide along the edge (Controls.md, Controls).
 61. Paying off a one-turn action: time moves until the player's Next Turn reaches 0, as for a multi-turn action (Turn Rules.md, When Time Moves).
+100. Group relations: a group's relation with itself cannot change (Teams.md, Relations), and a save stores only the relations that differ from their defaults (Save and Load.md, Save Contents).
+101. Scheduled effects: one happens on exactly its tick, before Actors ready on that tick, and several on one tick happen in the order they were scheduled (Time.md, World Clock). A save stores what is not yet due (Save and Load.md, Save Contents).
+102. Start of a turn: it comes after paying and before the action; if it defeats the Actor or makes the action impossible, the action is dropped and the turn stays spent (Turn Rules.md, What a Turn Costs).
+98. Nearest reachable tile: measured in steps as if the map were open, with ties going to the tile reached in the fewest turns (Controls.md, Pathfinding).
+99. Exits on a walk: a walk steps onto a map exit only when that tile is its destination, so it never leaves the map by passing through (Controls.md, Pathfinding).
 97. Tooltip's interaction lines: they come last, one line for each button that has something to do, in the order left, right, middle (Controls.md, Mouse Buttons).
 
 # Deferred Questions

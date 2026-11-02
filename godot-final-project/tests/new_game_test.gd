@@ -48,7 +48,7 @@ func test_the_species_tag_gives_name_and_sprite() -> void:
 
 
 func test_the_enemy_is_the_players_enemy() -> void:
-	assert_bool(Relations.is_enemy(_world.player_in_slot(1), _enemy)).is_true()
+	assert_bool(_world.relations.is_enemy(_world.player_in_slot(1), _enemy)).is_true()
 
 
 func test_the_enemy_is_not_in_the_players_way() -> void:
@@ -77,4 +77,4 @@ func test_a_new_enemy_needs_only_content_data() -> void:
 	var center: Vector2i = world.player_in_slot(1).tile
 	assert_int(Stats.max_hp(big_slime)).is_equal(26)
 	assert_that(big_slime.tile).is_equal(center + Vector2i(-2, 1))
-	assert_bool(Relations.is_enemy(world.player_in_slot(1), big_slime)).is_true()
+	assert_bool(world.relations.is_enemy(world.player_in_slot(1), big_slime)).is_true()

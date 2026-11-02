@@ -54,8 +54,10 @@ func advance(seconds: float) -> Array[Dictionary]:
 		var paying: Array[GameObject] = _players_paying()
 		var ticks_left: float = seconds_left * _ticks_per_second(active)
 		var actors: Array[GameObject] = actors_on(active)
-		var ticks: float = minf(ticks_left, _ticks_to_next_ready(actors))
+		var ticks: float = minf(minf(ticks_left, _ticks_to_next_ready(actors)), _world.clock.ticks_until_next_effect())
 		_count_down(ticks, actors)
+		_world.clock.advance(ticks)
+		_run_due_effects(results)
 		seconds_left *= 1.0 - ticks / ticks_left
 		_act_ready(active, results)
 		_tell_ready(paying, results)
@@ -75,6 +77,15 @@ func actors_on(map_ids: Array[int]) -> Array[GameObject]:
 			actors.append_array(_world.map_with_id(map_id).actors())
 		last_map = map_id
 	return actors
+
+
+# Effects run before the Actors ready on the same tick, so a turn sees what they changed
+func _run_due_effects(results: Array[Dictionary]) -> void:
+	for effect: Callable in _world.clock.take_due_effects():
+		var context: ActionContext = ActionContext.new(_world)
+		effect.call(context)
+		context.run()
+		results.append_array(context.results)
 
 
 # Lets ready Actors act: players first, then NPCs by map and id. NPCs act on the maps where time just
@@ -124,7 +135,12 @@ func _take_turn(object: GameObject, time_moved: bool, results: Array[Dictionary]
 		return
 	_add_turns(object, maxi(action.cost(_world, object), FEWEST_TURNS))
 	var context: ActionContext = ActionContext.new(_world)
-	if not context.perform(action, object):
+	context.raise(object, ActorTag.TURN_STARTED, {}, null)
+	context.run()
+
+	# The turn's start can defeat the Actor or take away what its action needs, and the turn stays spent
+	var can_still_act: bool = object.works(ActorTag.NAME) and action.can_apply(_world, object)
+	if not can_still_act or not context.perform(action, object):
 		controller.action = null
 	results.append_array(context.results)
 

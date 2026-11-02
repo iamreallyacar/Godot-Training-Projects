@@ -87,22 +87,10 @@ func test_a_hit_for_damage_lowers_the_targets_hp_and_a_miss_does_not() -> void:
 	fail("No attack did any damage")
 
 
-func test_an_enemy_out_of_range_costs_nothing() -> void:
-	_world.move(_player, _player.place.at_tile(_enemy.tile + Vector2i(2, 0)))
-	var results: Array[Dictionary] = _act(_click(_enemy.tile, _enemy.id))
-	assert_float(_next_turn()).is_equal(0.0)
-	assert_str(results[0]["type"]).is_equal("ready")
-
-
 func test_clicking_your_own_tile_waits_one_turn() -> void:
 	var results: Array[Dictionary] = _act(_click(_player.tile, 0))
 	assert_array(results).is_empty()
 	assert_float(_next_turn()).is_greater(0.0)
-
-
-func test_clicking_an_empty_tile_costs_nothing() -> void:
-	_act(_click(Vector2i(0, 0), 0))
-	assert_float(_next_turn()).is_equal(0.0)
 
 
 func test_a_click_on_an_object_no_longer_there_costs_nothing() -> void:
@@ -122,7 +110,8 @@ func test_the_players_own_character_cannot_be_the_focus() -> void:
 func test_a_friendly_object_with_health_is_not_attacked_by_left_click() -> void:
 	var actor: ActorTag = _enemy.tag(ActorTag.NAME)
 	actor.group = Relations.DEFAULT_FRIENDLY
-	assert_bool(TestActions.can_apply(_world, _player, _click(_enemy.tile, _enemy.id))).is_false()
+	for result: Dictionary in _act(_click(_enemy.tile, _enemy.id)):
+		assert_str(result["type"]).is_not_equal("attacked")
 
 
 func test_a_fixed_enemy_cannot_be_attacked() -> void:

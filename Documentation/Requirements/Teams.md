@@ -27,6 +27,7 @@ Which NPC presets start in which default group is in [[Requirements/NPC AI#NPC P
 - The Default Hostile group and the Default Friendly group are Enemies
 - The Default Neutral group is nobody's enemy
 - The Default Hostile group is not an enemy of itself
+- [Provisional] A group's relation with itself cannot change
 
 ## Tiles
 
