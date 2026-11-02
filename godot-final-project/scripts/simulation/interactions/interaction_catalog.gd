@@ -7,6 +7,7 @@ const PLAYER_INTERACTIONS: Array[StringName] = [WaitInteraction.NAME, WalkIntera
 
 static var _interactions: Dictionary[StringName, Interaction] = {
 	AttackInteraction.NAME: AttackInteraction.new(),
+	AutoCombatInteraction.NAME: AutoCombatInteraction.new(),
 	WaitInteraction.NAME: WaitInteraction.new(),
 	WalkInteraction.NAME: WalkInteraction.new(),
 }

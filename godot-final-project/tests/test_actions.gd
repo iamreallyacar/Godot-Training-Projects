@@ -86,3 +86,10 @@ class Trying:
 		var picked: Action = chosen
 		chosen = null
 		return super(world, actor) if picked == null else picked
+
+
+# Takes every computer-controlled Actor off the maps, for a test that counts what its players' turns tell clients
+static func remove_npcs(world: GameWorld) -> void:
+	for object: GameObject in world.objects():
+		if object.has_tag(ActorTag.NAME) and not world.is_player(object):
+			world.remove(object)

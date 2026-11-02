@@ -26,6 +26,11 @@ func _click(tile: Vector2i, focus: int) -> Dictionary:
 	return {"type": "click", "button": Interaction.LEFT, "tile": tile, "focus": focus}
 
 
+# Returns the attacks the player made among some results; the enemy answers on its own turn
+func _player_attacks(results: Array[Dictionary]) -> Array[Dictionary]:
+	return results.filter(func(result: Dictionary) -> bool: return result["type"] == "attacked" and result["id"] == _player.id)
+
+
 # Sends the player a click and returns the results
 func _act(action: Dictionary) -> Array[Dictionary]:
 	_turns.set_action(_player, ActionCatalog.make(action))
@@ -89,7 +94,7 @@ func test_a_hit_for_damage_lowers_the_targets_hp_and_a_miss_does_not() -> void:
 
 func test_clicking_your_own_tile_waits_one_turn() -> void:
 	var results: Array[Dictionary] = _act(_click(_player.tile, 0))
-	assert_array(results).is_empty()
+	assert_array(_player_attacks(results)).is_empty()
 	assert_float(_next_turn()).is_greater(0.0)
 
 
@@ -125,8 +130,8 @@ func test_an_enemy_that_no_tag_gives_attack_cannot_be_attacked() -> void:
 	assert_bool(TestActions.can_apply(_world, _player, _click(_enemy.tile, _enemy.id))).is_false()
 
 
-func test_a_right_click_has_nothing_to_do_yet() -> void:
-	var click: Dictionary = _click(_enemy.tile, _enemy.id)
+func test_a_right_click_on_no_object_has_nothing_to_do() -> void:
+	var click: Dictionary = _click(_player.tile + Vector2i.LEFT, 0)
 	click["button"] = Interaction.RIGHT
 	assert_bool(TestActions.can_apply(_world, _player, click)).is_false()
 
@@ -134,7 +139,7 @@ func test_a_right_click_has_nothing_to_do_yet() -> void:
 func test_the_highest_ranked_active_interaction_wins() -> void:
 	var enemy_here: Dictionary = _click(_player.tile, _enemy.id)
 	_world.move(_enemy, _enemy.place.at_tile(_player.tile))
-	assert_array(_act(enemy_here)).is_empty()
+	assert_array(_player_attacks(_act(enemy_here))).is_empty()
 
 
 func test_an_interaction_nothing_defines_fails() -> void:

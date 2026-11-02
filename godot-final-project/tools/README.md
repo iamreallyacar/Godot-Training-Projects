@@ -17,6 +17,7 @@ Tracks implementation against requirements by heading, using the `# Covers:` cit
   ```bash
   python3 tools/audit_requirements.py             # problems and overall numbers
   python3 tools/audit_requirements.py --headings  # also every heading and its tests
+  python3 tools/audit_requirements.py --open      # also every [?], [Conflict] and [Provisional] line
   python3 tools/audit_requirements_test.py        # the audit's own tests
   ```
 - **Exit code**: `0` when there are no problems, `1` otherwise.
@@ -71,6 +72,7 @@ Plays the real game in a window from a list of steps and saves frames as PNGs no
   | `host-game` | Starts a game others can join |
   | `join=ADDRESS` | Joins a host |
   | `click=X,Y` | Left-clicks a point in 1280 x 720 game coordinates, so a tiled window does not change them; New Game is `640,308` |
+  | `right-click=X,Y` | Right-clicks a point, in the same coordinates |
   | `press=ACTION` | Holds an input action, such as `move_right`, for a moment |
   | `hover=X,Y` | Shows the tooltip for a map tile. It stops following the mouse, as a capture cannot move the real one, and your own character shows nothing |
   | `wait=FRAMES` | Lets frames pass |

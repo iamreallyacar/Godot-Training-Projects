@@ -30,6 +30,7 @@
 - A Hated NPC is an Enemy of the player's group
 - A Disliked NPC refuses dialogue with the player
 - A Disliked NPC applies a severe trade price penalty to the player
+- [Conflict] A Disliked NPC refuses dialogue, but Store is a dialogue option and the penalty applies to trade: does refusal leave Store open, or does the penalty never apply?
 - A Distrustful NPC is reluctant in dialogue with the player
 - A Distrustful NPC applies a minor trade price penalty to the player
 - [Provisional] The severe penalty is 50 and the minor penalty is 15 (see [[Requirements/Settlement#Trade Prices]])
@@ -63,7 +64,7 @@
 - [Provisional] Completing a quest raises Karma by 2
 - [Provisional] Failing a quest lowers Karma by 2
 - [Provisional] Breaking an object in an NPC settlement lowers Karma by 1
-- [Provisional] Picking up an object or stack in an NPC settlement lowers Karma by 1
+- [Provisional] Picking up an object or stack in an NPC settlement lowers Karma by 1, so with Karma starting at 0 a new player's first pick-up there makes them evil
 - Killing a Neutral NPC does not change Karma
 - A player with Karma below 0 is evil
 - Neutral NPCs are Enemies of an evil player's group

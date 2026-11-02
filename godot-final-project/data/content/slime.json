@@ -2,7 +2,7 @@
 	"tags": [
 		{
 			"name": "Slime",
-			"description": "A placeholder enemy that stands still.",
+			"description": "A placeholder enemy.",
 			"requires": ["Character"],
 			"exclusive_group": "species",
 			"lifetime": "permanent",
@@ -10,8 +10,9 @@
 			"works_in": ["everywhere"],
 			"properties": {
 				"name": "Slime",
-				"sprite": "res://assets/resources/resource_rock_placeholder.png",
+				"sprite": "res://assets/characters/slime_placeholder.png",
 				"max_hp_flat": 0,
+				"sight_range": 6,
 				"attr.STR": 2,
 				"attr.END": 1,
 				"attr.DEX": 3,

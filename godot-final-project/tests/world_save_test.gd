@@ -170,6 +170,14 @@ func test_random_numbers_carry_on_from_where_they_were() -> void:
 		assert_int(loaded.rng.randi()).is_equal(_world.rng.randi())
 
 
+func test_the_world_seed_and_next_map_id_come_back() -> void:
+	_world.world_seed = 123456789
+	_world.next_map_id = 9
+	var loaded: GameWorld = _reloaded(_world)
+	assert_int(loaded.world_seed).is_equal(123456789)
+	assert_int(loaded.next_map_id).is_equal(9)
+
+
 func test_a_tag_keeps_its_own_properties() -> void:
 	var enemy: GameObject = _with_tag(_world, 1, HealthTag.NAME)
 	var species: ObjectTag = enemy.tag(&"Slime")

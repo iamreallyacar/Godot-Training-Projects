@@ -10,16 +10,26 @@ const INTERACTIONS: StringName = &"interactions"
 const MAX_HP_FLAT: StringName = &"max_hp_flat"
 const PROTECTION: StringName = &"protection"
 const DODGE: StringName = &"dodge"
+const SIGHT_RANGE: StringName = &"sight_range"
 const ATTRIBUTE_PREFIX: String = "attr."
 
 # [Provisional] What an equipped object gives its wearer; all else stays its own, as equipment gives nothing
 # beyond these (see Requirements/Equipment.md)
 const WORN_PROPERTIES: Array[StringName] = [PROTECTION, DODGE]
 
-static var _rules: Dictionary[StringName, MergeRule] = _make_rules()
+# Built on first use, not in a static initializer: tags read it from their own static initializers, and
+# the engine can run those first, depending on which script loads first
+static var _rules: Dictionary[StringName, MergeRule] = {}
 
 
-# Returns the merge rule of each property
+# Returns the merge rule of each property, building them on first use
+static func _all_rules() -> Dictionary[StringName, MergeRule]:
+	if _rules.is_empty():
+		_rules = _make_rules()
+	return _rules
+
+
+# Makes the merge rule of each property
 static func _make_rules() -> Dictionary[StringName, MergeRule]:
 	var rules: Dictionary[StringName, MergeRule] = {
 		NAME: MergeRule.EXCLUSIVE,
@@ -28,6 +38,7 @@ static func _make_rules() -> Dictionary[StringName, MergeRule]:
 		MAX_HP_FLAT: MergeRule.ADD,
 		PROTECTION: MergeRule.ADD,
 		DODGE: MergeRule.ADD,
+		SIGHT_RANGE: MergeRule.ADD,
 	}
 
 	# Starting levels and flat bonuses both add (see Requirements/Stats.md)
@@ -43,15 +54,15 @@ static func attribute_property(attribute: StringName) -> StringName:
 
 # Returns a property's merge rule
 static func rule(property: StringName) -> MergeRule:
-	assert(_rules.has(property), "Property %s states no merge rule" % property)
-	return _rules[property]
+	assert(_all_rules().has(property), "Property %s states no merge rule" % property)
+	return _all_rules()[property]
 
 
 # Returns the properties at most one working tag can give
 static func exclusive_properties() -> Array[StringName]:
 	var exclusive: Array[StringName] = []
-	for property: StringName in _rules:
-		if _rules[property] == MergeRule.EXCLUSIVE:
+	for property: StringName in _all_rules():
+		if _all_rules()[property] == MergeRule.EXCLUSIVE:
 			exclusive.append(property)
 	return exclusive
 
@@ -68,7 +79,7 @@ static func is_whole(value: Variant) -> bool:
 static func problems(owner: String, data: Dictionary) -> Array[String]:
 	var found: Array[String] = []
 	for property: StringName in data:
-		if not _rules.has(property):
+		if not _all_rules().has(property):
 			found.append("%s: property %s states no merge rule" % [owner, property])
 		elif not _is_readable(property, data[property]):
 			found.append("%s: property %s must be %s" % [owner, property, _expected(property)])
@@ -77,7 +88,7 @@ static func problems(owner: String, data: Dictionary) -> Array[String]:
 
 # Returns whether a value has the type its property's rule needs
 static func _is_readable(property: StringName, value: Variant) -> bool:
-	match _rules[property]:
+	match _all_rules()[property]:
 		MergeRule.ADD, MergeRule.HIGHEST, MergeRule.LOWEST:
 			return is_whole(value)
 		MergeRule.COMBINE:
@@ -95,7 +106,7 @@ static func _is_text_list(value: Variant) -> bool:
 
 # Returns what a property's rule needs, in words
 static func _expected(property: StringName) -> String:
-	match _rules[property]:
+	match _all_rules()[property]:
 		MergeRule.ADD, MergeRule.HIGHEST, MergeRule.LOWEST:
 			return "a whole number"
 		MergeRule.COMBINE:

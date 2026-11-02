@@ -13,6 +13,7 @@
 - ToHitBase is `curve(floor(DEX / 4) + floor(Parent Attribute / 3) + Weapon Skill, 50, 25) + 50`
 - Parent Attribute is the attribute that the weapon's skill trains (see [[Requirements/Skills#Skill Catalog]])
 - ToHitFix is the weapon's hit bonus
+- Weapon an attack uses when several are wielded: [?]; swings per attack action: [?]
 - ToEva is `curve(floor(Target PER / 3) + Target Evasion Skill, 50, 10) + Target Dodge + 25`
 - Dodge is the Target's Dodge: the sum from its worn armor and shields, or 0 without equipment (see [[Requirements/Equipment#Armor]])
 - EvaMultiplier is 150 for ranged attacks and 125 for melee attacks

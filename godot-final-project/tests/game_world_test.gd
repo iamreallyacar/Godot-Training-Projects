@@ -27,6 +27,23 @@ func test_ids_are_unique_across_every_map() -> void:
 	assert_int(there.map_id).is_equal(second.id)
 
 
+func test_a_map_id_is_never_given_out_again() -> void:
+	var world: GameWorld = GameWorld.new()
+	world.add_map("Field")
+	world.add_map("Forest")
+	world.next_map_id = 7
+	assert_int(world.add_map("Field").id).is_equal(7)
+	assert_int(world.next_map_id).is_equal(8)
+
+
+func test_a_new_game_has_a_world_seed_apart_from_its_random_numbers() -> void:
+	var world: GameWorld = NewGame.start()
+	assert_int(world.world_seed).is_not_equal(world.rng.seed)
+	var state: int = world.rng.state
+	world.world_seed += 1
+	assert_int(world.rng.state).is_equal(state)
+
+
 func test_changing_maps_keeps_the_objects_id() -> void:
 	var world: GameWorld = NewGame.start()
 	var player: GameObject = world.player_in_slot(1)

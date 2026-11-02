@@ -31,7 +31,7 @@ func _entry(id: int, seen: Relations.Seen) -> Dictionary:
 func _client_with(entries: Array[Dictionary]) -> GameClient:
 	var client: GameClient = GameClient.new()
 	client.receive_player(1)
-	client.receive_map({"map_id": 1, "size": 50, "biome": "Field", "objects": entries})
+	client.receive_map({"map_id": 1, "size": 50, "biome": "Field", "terrain": PackedByteArray(), "objects": entries})
 	return client
 
 

@@ -138,7 +138,7 @@ func test_a_client_says_when_an_object_changed() -> void:
 func test_a_change_leaves_what_it_does_not_name_alone() -> void:
 	var client: GameClient = GameClient.new()
 	client.receive_player(1)
-	client.receive_map({"map_id": 1, "size": 50, "biome": "Field", "objects": [{"id": 2, "tile": Vector2i(1, 1), "hp": 5}]})
+	client.receive_map({"map_id": 1, "size": 50, "biome": "Field", "terrain": PackedByteArray(), "objects": [{"id": 2, "tile": Vector2i(1, 1), "hp": 5}]})
 	client.receive_result({"type": "object_changed", "id": 2, "fields": {"hp": 3}})
 	assert_object(client.tile_of(2)).is_equal(Vector2i(1, 1))
 	assert_int(client.objects[0]["hp"]).is_equal(3)

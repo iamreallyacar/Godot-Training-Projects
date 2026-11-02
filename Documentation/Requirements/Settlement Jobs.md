@@ -25,7 +25,7 @@ Resident status, livestock status and conversion are in [[Requirements/Companion
 - [Provisional] The Training job deposits no items
 - The Crafting job trains the Crafting skill
 - The Fishing job trains the Fishing skill
-- Which skill the Training job trains is not defined yet
+- Training job trains [?]
 
 # Food
 
@@ -47,6 +47,7 @@ Resident status, livestock status and conversion are in [[Requirements/Companion
 - Produced items are deposited into settlement storage automatically
 - Livestock only attempt to produce when pasture is available in the settlement
 - Each livestock consumes a fixed amount of pasture per day
+- Pasture per livestock per day: [?]
 - Livestock take pasture from any container they can access
 - Livestock can access shared containers
 - Pasture is a plant that can be planted and harvested on wild maps
@@ -58,6 +59,7 @@ Resident status, livestock status and conversion are in [[Requirements/Companion
 - Producing milk or eggs trains the Lactation or Egg Laying skill
 - Each successful production trains the associated skill
 - A higher skill raises the daily success rate up to 50% milk and 50% egg
+- Success rate gained per skill level: [?]
 - Lactation and Egg Laying train END when used (see [[Requirements/Skills]])
 - An NPC keeps its Lactation and Egg Laying skill levels when it becomes a resident
 - Player characters can have Lactation and Egg Laying skills

@@ -16,7 +16,7 @@ static var DEFINITION: TagDefinition = TagDefinition.from_data({
 	"lifetime": "permanent",
 	"added_again": "nothing",
 	"works_in": [Location.EVERYWHERE],
-	"properties": {PropertyCatalog.INTERACTIONS: [AttackInteraction.NAME]},
+	"properties": {PropertyCatalog.INTERACTIONS: [AttackInteraction.NAME, AutoCombatInteraction.NAME]},
 	"reacts_to": [DAMAGED, DEFEATED],
 })
 

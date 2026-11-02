@@ -41,10 +41,10 @@ func _with(key: String, value: Variant) -> Dictionary:
 	return message
 
 
-func test_an_enemy_lists_attack_on_left_click() -> void:
+func test_an_enemy_lists_attack_on_left_click_and_auto_combat_on_right_click() -> void:
 	var reply: Dictionary = _listed(_enemy.tile, _enemy.id)
 	assert_array(reply["left"]).is_equal(["Attack"])
-	assert_array(reply["right"]).is_empty()
+	assert_array(reply["right"]).is_equal(["Auto Combat"])
 	assert_array(reply["middle"]).is_equal(["Walk"])
 
 

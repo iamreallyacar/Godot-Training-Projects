@@ -83,6 +83,7 @@ func _count(results: Array[Dictionary], result_type: String) -> int:
 
 
 func test_players_ready_on_the_same_tick_act_in_slot_order() -> void:
+	TestActions.remove_npcs(_world)
 	var second: GameObject = NewGame.add_player(_world, 2)
 	_set_next_turn(_world.player_in_slot(1), 100.0)
 	_set_next_turn(second, 100.0)
@@ -147,6 +148,9 @@ func test_a_player_ready_on_the_tick_their_target_falls_is_told_once() -> void:
 	var enemy: GameObject = _world.start_map().objects[1]
 	_set_next_turn(_world.player_in_slot(1), 100.0)
 	_set_next_turn(second, 100.0)
+
+	# An attack of the enemy's own would use up the roll
+	_set_next_turn(enemy, 1000.0)
 	_make_next_attack_hit(_world.player_in_slot(1), enemy)
 	_turns.set_action(_world.player_in_slot(1), ActionCatalog.make(_attack(enemy)))
 	_turns.set_action(second, ActionCatalog.make(_attack(enemy)))

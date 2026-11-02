@@ -21,6 +21,7 @@ func _init() -> void:
 	_add_mechanic_tag(HealthTag.DEFINITION, HealthTag.from_values)
 	_add_mechanic_tag(CharacterTag.DEFINITION, CharacterTag.from_values)
 	_add_mechanic_tag(MapExitTag.DEFINITION, MapExitTag.from_values)
+	_add_mechanic_tag(ObstacleTag.DEFINITION, ObstacleTag.from_values)
 	_value_checks[AttributesTag.NAME] = AttributesTag.value_problems
 	_value_checks[ActorTag.NAME] = ActorTag.value_problems
 	_value_checks[MapExitTag.NAME] = MapExitTag.value_problems

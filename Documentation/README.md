@@ -6,7 +6,6 @@
 - [[Agent Task List]]: current phase, next steps and backlog
 - [[User Task List]]: the user's own tasks
 - [[Agent Notepad]]: notes agents keep between sessions
-- [[Questions]]: open questions for the user
 - [[Architecture]]: where to add things, host and client, checks
 - [[Bug Tracker]]
 - [[Asset List]]: placeholder assets and whether they are replaced
@@ -18,7 +17,7 @@
 - Every system is in the first version unless it is listed here
 - A deferred system keeps its requirements, but it is not built in the first version
 - Rules in other files that refer to a deferred system apply only once that system is in scope
-- Open questions for deferred systems wait under Deferred Questions in [[Questions]]
+- Open items in a deferred system wait until it is brought into scope
 
 Deferred systems:
 
@@ -30,12 +29,16 @@ Deferred systems:
 - Dungeons: [[Requirements/World#Dungeons]]
 - The Humiliation value (its debuff, the Humble and Brat traits, Therapy, and Humiliation from deaths and duels): [[Requirements/Humiliation#Humiliation]]; challenge duels and Memory of Defeat stay in the first version
 
-# Provisional Equations
+# Open Items
 
-- A line or table cell that starts with `[Provisional]` is an equation, number or supporting rule an agent constructed so the first version can be built
-- The user has not chosen it and may replace it at any time
-- It is built from the patterns of the existing equations
-- Every provisional item is listed for review under Provisional Equations in [[Questions]]
+Each is tagged on the line it belongs to; `python3 godot-final-project/tools/audit_requirements.py --open` lists them all.
+
+- `[?]` marks a blank: a value or rule a planned requirement needs that nobody has decided; it sits where the value goes
+- `[Provisional]` starts a line or table cell an agent constructed from the patterns of existing equations so the game can be built; the user may replace it at any time
+- `All [Provisional]` on the first line under a heading tags that whole section
+- `[Conflict]` starts a line stating two rules that disagree, or code that disagrees with a rule, and asks which wins
+- An untagged line is the user's decision
+- Filling a blank, confirming a provisional value or settling a conflict means editing the line and removing the tag
 
 # Requirements
 

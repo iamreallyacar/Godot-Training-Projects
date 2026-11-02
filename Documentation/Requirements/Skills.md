@@ -41,6 +41,7 @@
 - Wielding style skills are Two Handed, Dual Wield, Shield, Barehanded and Ranged
 - A wielding style skill is trained alongside the weapon skill
 - Wielding style is decided in [[Requirements/Combat#Wielding Style]]
+- What wielding style skill levels do: [?]
 - Weapon skills do not unlock abilities
 - Armor skills are Heavy Armor and Light Armor
 
@@ -92,7 +93,7 @@
 | **Light Armor** | Combat (Armor) | [Provisional] DEX | Evade or take damage while equipped | Light armor equipped |
 | **Mining** | Production | STR | Mine rock or ore deposit (3 turns) | Requires Pickaxe in hand |
 | **Digging** | Production | STR | Dig dirt/ground tile (3 turns) | Requires Shovel in hand |
-| **Farming** | Production | END | Till dirt; plant seed; harvest crop | (not defined yet) |
+| **Farming** | Production | END | Till dirt; plant seed; harvest crop | [?] |
 | **Carpentry** | Production | END | Chop tree down (3 turns); craft at a Carpentry Station; complete carpentry queue item | Axe in hand to chop; Carpentry Station |
 | **Crafting** | Production | DEX | Dismantle; craft at a Crafting Station; complete crafting queue item | Hammer to dismantle (see [[Requirements/Settlement]]); Crafting Station |
 | **Stonework** | Production | DEX | Craft at a Stonework Station; complete stonework queue item | Stonework Station |
@@ -102,4 +103,4 @@
 | **Fishing** | Production | WIL | [Provisional] Fish a water tile (3 turns) | [Provisional] Fishing Rod in hand |
 | **Lactation** | Livestock | END | Producing milk | Livestock status |
 | **Egg Laying** | Livestock | END | Producing an egg | Livestock status |
-| **Trading** | (not defined yet) | CHA | Buy from any NPC shop or merchant | (not defined yet) |
+| **Trading** | [?] | CHA | Buy from any NPC shop or merchant | [?] |

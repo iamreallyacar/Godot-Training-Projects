@@ -8,6 +8,7 @@
 - Wielding styles are Dual Wield, Shield, Two Handed, Barehanded and Ranged
 - An attack with a ranged weapon uses the Ranged style
 - Ranged is independent of the melee wielding styles
+- Wielding style effects on the hit check: [?]
 
 ### Melee Wielding Style
 

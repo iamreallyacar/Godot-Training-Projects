@@ -8,6 +8,8 @@ Relations (Enemy, Neutral, Friendly) are in [[Requirements/Teams]].
 - Auto Combat follows the Auto Combat Preferences
 - Auto Combat stops when the target is defeated
 - Auto Combat stops when the character is defeated
+- [Provisional] Until preferences exist, every character fights as Adaptive, Closest and Chase do
+- [Provisional] Auto Combat's chase never takes a map exit, as an NPC's does not (see [[Requirements/NPC AI#Enemy Behavior]])
 - Attacking a Neutral NPC makes it an Enemy of the attacker's group (see [[Requirements/Teams#Attacking]])
 
 ## Single Attacks

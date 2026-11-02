@@ -23,13 +23,13 @@ Party member and resident respawn is in [[Requirements/Death#Resident and Party 
 
 | Preset | Consistent | Respawns | Replaced | Wanders | Starting Group |
 | :--- | :---: | :---: | :---: | :---: | :--- |
-| Unique NPC | Yes | Yes | No | Not defined yet | Not defined yet |
-| Persistent generated NPC | No | Yes | No | Not defined yet | Not defined yet |
-| Fixed-class NPC | No | No | Yes | Not defined yet | Default Friendly |
+| Unique NPC | Yes | Yes | No | [?] | [?] |
+| Persistent generated NPC | No | Yes | No | [?] | [?] |
+| Fixed-class NPC | No | No | Yes | [?] | Default Friendly |
 | Random NPC | No | No | No | Yes | Default Neutral |
-| Boss monster | Yes | No | No | Not defined yet | Not defined yet |
-| Named monster | No | No | No | Not defined yet | Not defined yet |
-| Ordinary enemy | No | No | No | Not defined yet | Not defined yet |
+| Boss monster | Yes | No | No | [?] | [?] |
+| Named monster | No | No | No | [?] | [?] |
+| Ordinary enemy | No | No | No | [?] | [?] |
 
 - Unique NPCs are the same in every playthrough
 - Fixed-class NPCs are the NPCs of the classes in [[Requirements/Settlement#NPC Classes]]
@@ -44,15 +44,25 @@ Party member and resident respawn is in [[Requirements/Death#Resident and Party 
 
 - Every character has a sight range
 - Sight range is a circle; its radius in tiles is set per species in content
+- [Provisional] Sight range: Human 8, Slime 6, Troll 7
 - Raises to the sight range from other mechanics add to the species sight range
 - A character sees an enemy that is inside its sight range
 
 ## Enemy Behavior
 
 - A character next to an Enemy attacks it
+- [Provisional] Of several Enemies next to it, a character attacks the one with the lowest id
+- [Provisional] A player's character does none of this on its own; its player decides
+- [Provisional] An Actor that is not a character does not fight
+- [Provisional] An Enemy with no Health is not attacked
 - A character chases an Enemy it sees
+- [Provisional] Of several Enemies it sees, a character goes for the one fewest steps away, then the lowest id
+- [Provisional] A chase is one ordinary step on each of the character's turns
+- [Provisional] A chase never takes a map exit; a character chasing towards one stops beside it
+- [Provisional] A character with no way to get nearer stops where it is; its search on one turn looks at up to 12 tiles plus 6 for each step away, so a detour wider than that also counts as no way
 - A character that loses sight of the Enemy walks to the last tile where it saw it
 - A character that reaches that tile and does not see the Enemy stops chasing
+- [Provisional] Loading a save ends every chase, as it clears movement paths
 
 ## Wandering
 

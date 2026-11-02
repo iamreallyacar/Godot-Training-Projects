@@ -9,6 +9,7 @@
 - Tools do not break or degrade from use
 - Natural resources are trees, rocks and ore deposits
 - Natural resources are objects with the Harvestable and Obstacle tags
+- [Provisional] Nothing can stand on the tile of an object with the Obstacle tag
 - The Harvestable tag names the tool kind it needs and its output
 - Natural resources cannot be picked up by hand
 - Natural resources need the matching tool to be harvested
@@ -50,5 +51,5 @@ The Target and Output columns are content, to be moved to content data.
 | **Shovel** | Soil, mud, sand tiles | Dirt, clay, sand | Digging |
 | **Hoe** | Dirt tiles | Tilled ground | Farming |
 | **Scythe** | Wild and farmed crops | Seeds | Farming |
-| **Fishing Rod** | Water tiles | Not defined yet | Fishing |
+| **Fishing Rod** | Water tiles | [?] | Fishing |
 | **Hammer** | Placed furniture, walls and doors | Component materials (see [[Requirements/Settlement#Retrieving Structures]]) | None |

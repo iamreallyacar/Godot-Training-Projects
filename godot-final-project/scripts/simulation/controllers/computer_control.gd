@@ -3,6 +3,10 @@ extends Controller
 # Decides for an NPC. Each turn it has an action, as an NPC's turn costs at least one turn (see Requirements/Turn
 # Rules.md, What a Turn Costs). Only this differs from a player: what cannot happen becomes a wait, not a cancel
 
+# Where this NPC last saw the Enemy it is chasing, or null when it is chasing no one. A controller is not
+# saved, so loading ends a chase as it clears a walk (see Requirements/Save and Load.md, Loading)
+var last_seen: Place
+
 
 # Returns the action under way or a new one; one that cannot happen becomes a wait
 func next_action(world: GameWorld, actor: GameObject) -> Action:
@@ -13,6 +17,7 @@ func next_action(world: GameWorld, actor: GameObject) -> Action:
 	return action
 
 
-# Returns what the NPC decides to do; it only waits until NPC behaviour exists
-func choose(_world: GameWorld, _actor: GameObject) -> Action:
-	return WaitAction.new()
+# Returns what the NPC decides to do: it fights or chases if it can, and otherwise waits
+func choose(world: GameWorld, actor: GameObject) -> Action:
+	var fight: Action = EnemyBehavior.action_for(world, actor, self)
+	return WaitAction.new() if fight == null else fight

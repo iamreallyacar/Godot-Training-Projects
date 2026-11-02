@@ -3,7 +3,7 @@
 Which NPC presets start in which default group is in [[Requirements/NPC AI#NPC Presets]].
 
 - Every object with the Actor tag belongs to exactly one group
-- [Provisional] Slime starts in the Default Hostile group
+- [Provisional] Slime and Troll start in the Default Hostile group
 - Objects without the Actor tag have no group
 - Each player has a group
 - A player's group consists of the player and their party members

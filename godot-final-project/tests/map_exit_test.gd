@@ -74,7 +74,7 @@ func test_the_second_map_has_an_enemy_from_content_data() -> void:
 	for object: GameObject in _world.map_with_id(SECOND_MAP).objects:
 		if object.has_tag(CharacterTag.NAME) and _world.relations.is_enemy(_player, object):
 			enemies += 1
-	assert_int(enemies).is_equal(1)
+	assert_int(enemies).is_greater(0)
 
 
 func test_stepping_onto_an_exit_moves_the_player_to_where_it_leads() -> void:

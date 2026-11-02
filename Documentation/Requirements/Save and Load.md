@@ -5,6 +5,7 @@
 - Save files are named in sequence: save_1, save_2 and so on
 - Each new game gets the highest existing save number plus one
 - Deleted save numbers are not reused
+- [Conflict] Highest-plus-one reuses a deleted number when the deleted save was the highest, which contradicts "not reused": which wins? Nothing deletes a save yet, so highest-plus-one is built
 - The Pause Menu Save Game Button is the only save command (see [[Requirements/User Interface#Pause Menu]])
 - There is no quicksave
 - Saving overwrites the current game's save file
@@ -33,6 +34,7 @@
 # Save Contents
 
 - A save stores the entire game world
+- [Provisional] A save stores the world seed, apart from the random numbers of play, and the next map id, so a map's id is never used again
 - A save stores the world clock time
 - [Provisional] A save stores everything scheduled and not yet due
 - A save stores all characters

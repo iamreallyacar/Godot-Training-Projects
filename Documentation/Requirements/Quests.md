@@ -52,7 +52,7 @@
 ## Rewards
 
 - Every town quest's base pay is Moni plus one other currency (see [[Requirements/Items#Currency]])
-- Which currency the base pay includes besides Moni is not defined yet
+- Base pay currency besides Moni: [?]
 - [Provisional] The base pay is `5 × (50 + 30 × Quest Level)` Moni
 - [Provisional] The base pay also gives `1 + Quest Level / 10` of the other currency
 - A town quest can also reward other currencies, depending on the quest

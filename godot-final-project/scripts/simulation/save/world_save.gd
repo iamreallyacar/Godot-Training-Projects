@@ -3,7 +3,7 @@ extends RefCounted
 # Turns a world into a save's plain data and back (see Documentation/Architecture.md, Saving)
 
 # [Provisional] Raised whenever the save's shape changes; only this exact version loads
-const VERSION: int = 4
+const VERSION: int = 5
 
 
 # Returns a world as plain data. Only source values go in: totals are calculated again after loading
@@ -15,6 +15,8 @@ static func to_data(world: GameWorld, saved_at: String) -> Dictionary:
 		"version": VERSION,
 		"saved_at": saved_at,
 		"rng": {"seed": str(world.rng.seed), "state": str(world.rng.state)},
+		"world_seed": str(world.world_seed),
+		"next_map_id": world.next_map_id,
 		"next_object_id": world.next_object_id,
 		"maps": maps,
 		"objects": _objects_data(world),
@@ -45,6 +47,9 @@ static func from_data(data: Variant, content: Dictionary) -> GameWorld:
 	var saved_state: String = rng["state"]
 	world.rng.seed = saved_seed.to_int()
 	world.rng.state = saved_state.to_int()
+	var world_seed: String = save["world_seed"]
+	world.world_seed = world_seed.to_int()
+	world.next_map_id = SaveChecks.whole(save["next_map_id"])
 	world.next_object_id = SaveChecks.whole(save["next_object_id"])
 	var maps: Array = save["maps"]
 	for map_data: Dictionary in maps:
@@ -71,7 +76,7 @@ static func from_data(data: Variant, content: Dictionary) -> GameWorld:
 
 # Returns one map as plain data; its objects are in the object list
 static func _map_data(map: GameMap) -> Dictionary:
-	return {"id": map.id, "size": map.size, "biome": map.biome}
+	return {"id": map.id, "size": map.size, "biome": map.biome, "terrain": map.terrain.hex_encode()}
 
 
 # Returns every object as plain data. Each map's objects come in arrival order, which the load keeps, and
@@ -113,7 +118,10 @@ static func _systems_data(world: GameWorld) -> Dictionary:
 # Returns a map from plain data
 static func _map_from(data: Dictionary) -> GameMap:
 	var biome: String = data["biome"]
-	return GameMap.new(SaveChecks.whole(data["id"]), SaveChecks.whole(data["size"]), biome)
+	var terrain: String = data["terrain"]
+	var map: GameMap = GameMap.new(SaveChecks.whole(data["id"]), SaveChecks.whole(data["size"]), biome)
+	map.terrain = terrain.hex_decode()
+	return map
 
 
 # Returns an object as it was, not in any place yet

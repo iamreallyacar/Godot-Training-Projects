@@ -175,11 +175,6 @@ func test_removing_an_object_not_in_the_world_fails() -> void:
 		.is_runtime_error("Assertion failed: Object %d is not in this world" % _enemy.id)
 
 
-func test_a_defeated_player_fails_until_player_defeat_exists() -> void:
-	await assert_error(func() -> void: DefeatRules.defeat(_world.player_in_slot(1), _context)) \
-		.is_runtime_error("Assertion failed: Player defeat is not built, and nothing can defeat a player yet")
-
-
 func test_a_client_tracks_hp_and_forgets_a_removed_object() -> void:
 	var host: GameHost = GameHost.new(NewGame.start())
 	var client: GameClient = GameClient.new()

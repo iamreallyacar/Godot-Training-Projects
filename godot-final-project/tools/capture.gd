@@ -63,7 +63,9 @@ func _run_step(step: String) -> String:
 			await _press(value)
 			return ""
 		"click":
-			_click(_pair(value))
+			_click(_pair(value), MOUSE_BUTTON_LEFT)
+		"right-click":
+			_click(_pair(value), MOUSE_BUTTON_RIGHT)
 		"hover":
 			if _main.get("client") == null:
 				return "there is no game on screen to hover over"
@@ -96,10 +98,10 @@ func _pair(value: String) -> Vector2:
 
 # The window manager may have resized the window, so the click goes through the window's own mapping.
 # push_input(event, true) would skip that mapping
-func _click(viewport_position: Vector2) -> void:
+func _click(viewport_position: Vector2, button: MouseButton) -> void:
 	for pressed: bool in [true, false]:
 		var event: InputEventMouseButton = InputEventMouseButton.new()
-		event.button_index = MOUSE_BUTTON_LEFT
+		event.button_index = button
 		event.pressed = pressed
 		event.position = root.get_final_transform() * viewport_position
 		root.push_input(event)

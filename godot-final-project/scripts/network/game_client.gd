@@ -14,6 +14,7 @@ signal request_sent(request: Dictionary)
 var map_id: int = 0
 var map_size: int = 0
 var map_biome: String = ""
+var map_terrain: PackedByteArray = PackedByteArray()
 var player_id: int = 0
 var player_ready: bool = false
 var objects: Array[Dictionary] = []
@@ -28,6 +29,11 @@ var _waiting: Dictionary[int, Callable] = {}
 # Returns whether the host has sent a map yet
 func has_map() -> bool:
 	return map_size > 0
+
+
+# Returns the ground of a tile of this map
+func ground_at(tile: Vector2i) -> int:
+	return map_terrain[tile.y * map_size + tile.x]
 
 
 # Sends an action to the host; what it changes comes back as a result
@@ -68,6 +74,7 @@ func receive_map(snapshot: Dictionary) -> void:
 	map_id = snapshot["map_id"]
 	map_size = snapshot["size"]
 	map_biome = snapshot["biome"]
+	map_terrain = snapshot["terrain"]
 	var received: Array = snapshot["objects"]
 	objects.assign(received)
 	map_received.emit()
@@ -105,6 +112,11 @@ func receive_result(result: Dictionary) -> void:
 				player_ready = true
 		_:
 			assert(false, "Unknown result type %s" % result_type)
+
+
+# Returns what this client knows about its player's character
+func player_entry() -> Dictionary:
+	return _entry(player_id)
 
 
 # Returns the tile this player's character is on

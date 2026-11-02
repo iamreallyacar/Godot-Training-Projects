@@ -8,7 +8,6 @@ A map is any explorable area. A local map is a map that is entered from the worl
 - Maps are square, with equal width and height
 - Each map has a biome
 - Each map has a Danger rating
-- [Provisional] Until biomes have terrain and content data, a Field map shows grass and a Forest map shows forest ground
 - A settlement is any map claimed by a faction (see [[Requirements/Settlement]])
 - Settlements have a Danger rating of 0
 
@@ -19,6 +18,14 @@ A map is any explorable area. A local map is a map that is entered from the worl
 - NPC settlements are hand-designed maps with a fixed size each
 - Player settlements start at 50 x 50 tiles
 - Player settlements can expand up to 100 x 100 tiles
+- Player settlement expansion: method [?], steps [?], cost [?]
+
+## Terrain
+
+- Every tile has a ground
+- [Provisional] The grounds are grass, forest floor and water
+- [Provisional] Nothing can stand on water
+- [Provisional] A map's ground is kept in the save, as it is not worked out again from the seed: rules can change it
 
 ## Biomes
 
@@ -39,9 +46,16 @@ This table is content, to be moved to content data.
 
 ## Wild Map Generation
 
-- [Provisional] In the First Slice, a new game is two wild maps with no terrain, a Field map and a Forest map, and the player starts on the center tile of the Field map
-- [Provisional] Until maps have terrain, about 1 tile in 12 is drawn with a second placeholder tile, fixed per tile, so walking can be seen; it has no effect on play
+- [Provisional] Until the world map exists, a new game is two wild maps, a Field map and a Forest map, and the player starts on the center tile of the Field map
+- [Provisional] A Slime stands 3 tiles right and 2 up from the center of each First Slice map
+- [Provisional] A Troll stands 5 tiles left and 3 up from the center of the Forest map
 - Wild maps place trees, rocks and water using noise
+- [Provisional] A wild map is generated from the world seed and its map id, so the same seed gives the same map; the random numbers of play are separate
+- [Provisional] A map's ground is noise-shaped patches of its biome's two tile textures: Field is mostly grass and Forest mostly forest floor, standing in for the table's Dirt until a dirt tile exists
+- [Provisional] Trees grow on 1 tile in 2 of noise-shaped groves, which comes to about 1 tile in 18 of a Field and 1 tile in 3 of a Forest
+- [Provisional] Of the tiles with no tree or water, a rock lies on 1 in 67 of a Field and 1 in 33 of a Forest
+- [Provisional] Water fills the top of a noise layer, about 1 tile in 18 of either biome
+- [Provisional] Nothing is generated within 4 tiles of the center, nor on a straight line from the center to each object content places, so a player can always reach the Trail and the enemies
 - A wild map is generated from its tile's biome
 - A wild map is generated from its tile's Danger rating
 
@@ -139,6 +153,7 @@ The world map connects all local maps. It has no fog of war and is fully visible
 
 - Deferred: not in the first version (see [[README#First-Version Scope]])
 - Each dungeon has several layers
+- Layers per dungeon, fixed or random: [?]; Danger rises per layer: [?]
 - Each layer is a separate map
 - Each dungeon layer has a ladder up
 - Each dungeon layer except the deepest has a ladder down

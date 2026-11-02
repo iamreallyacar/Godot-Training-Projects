@@ -12,6 +12,7 @@
 				"name": "Human",
 				"sprite": "res://assets/characters/character_test_placeholder.png",
 				"max_hp_flat": 10,
+				"sight_range": 8,
 				"attr.STR": 7,
 				"attr.END": 8,
 				"attr.DEX": 8,

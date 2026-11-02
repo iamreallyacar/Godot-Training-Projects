@@ -215,6 +215,7 @@ func test_an_npc_cannot_use_up_an_idle_players_turn() -> void:
 
 
 func test_a_player_who_finishes_paying_is_told_once_they_are_ready() -> void:
+	TestActions.remove_npcs(_world)
 	_act(STEP)
 	var results: Array[Dictionary] = _turns.advance(ONE_TURN_SECONDS)
 	assert_int(_count(results, "ready")).is_equal(1)

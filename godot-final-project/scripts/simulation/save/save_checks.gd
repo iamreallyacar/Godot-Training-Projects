@@ -2,8 +2,10 @@ class_name SaveChecks
 extends RefCounted
 # Checks a save before it becomes a world. Like content checks, these return every problem and do not stop
 
-const KEYS: Array[String] = ["maps", "next_object_id", "objects", "rng", "saved_at", "slots", "systems", "version"]
-const MAP_KEYS: Array[String] = ["biome", "id", "size"]
+const KEYS: Array[String] = [
+	"maps", "next_map_id", "next_object_id", "objects", "rng", "saved_at", "slots", "systems", "version", "world_seed",
+]
+const MAP_KEYS: Array[String] = ["biome", "id", "size", "terrain"]
 const SLOT_KEYS: Array[String] = ["object", "slot"]
 
 
@@ -73,6 +75,10 @@ static func _header_problems(save: Dictionary) -> Array[String]:
 		found.append("The save's saved_at must be text")
 	if not _is_random_state(save["rng"]):
 		found.append("The save's random state must be two whole numbers in text")
+	if not save["world_seed"] is String or not str(save["world_seed"]).is_valid_int():
+		found.append("The save's world_seed must be a whole number in text")
+	if not is_whole_from(save["next_map_id"], 1):
+		found.append("The save's next_map_id must be a whole number of at least 1")
 	if not is_whole_from(save["next_object_id"], 1):
 		found.append("The save's next_object_id must be a whole number of at least 1")
 	if not save["maps"] is Array or save["maps"] == []:
@@ -99,9 +105,17 @@ static func _map_list_problems(save: Dictionary, map_sizes: Dictionary[int, int]
 	for index: int in maps.size():
 		var map_problems: Array[String] = _map_problems(index + 1, maps[index])
 		found.append_array(map_problems)
-		if map_problems.is_empty():
-			var map: Dictionary = maps[index]
-			map_sizes[whole(map["id"])] = whole(map["size"])
+		if not map_problems.is_empty():
+			continue
+		var map: Dictionary = maps[index]
+		var id: int = whole(map["id"])
+		if map_sizes.has(id):
+			found.append("Two maps have id %d" % id)
+
+		# The world gives out ids from this number, so a map at or above it would share one
+		if id >= whole(save["next_map_id"]):
+			found.append("Map %d has an id the world would give out again" % id)
+		map_sizes[id] = whole(map["size"])
 	return found
 
 
@@ -111,15 +125,25 @@ static func _map_problems(position: int, value: Variant) -> Array[String]:
 	if not found.is_empty():
 		return found
 	var map: Dictionary = value
-
-	# The world numbers its maps by how many it has, so a gap would make it repeat an id
-	if not PropertyCatalog.is_whole(map["id"]) or whole(map["id"]) != position:
+	if not is_whole_from(map["id"], 1):
 		found.append("Map %d in the list has id %s" % [position, map["id"]])
-	if not is_whole_from(map["size"], 1):
-		found.append("Map %d must have a size of at least 1" % position)
 	if not map["biome"] is String:
 		found.append("Map %d must name its biome" % position)
+	if not is_whole_from(map["size"], 1):
+		found.append("Map %d must have a size of at least 1" % position)
+	elif not _is_terrain(map["terrain"], whole(map["size"])):
+		found.append("Map %d must have a known ground for each tile, in hexadecimal text" % position)
 	return found
+
+
+# Returns whether a value is the ground of every tile of a map of a size
+static func _is_terrain(value: Variant, map_size: int) -> bool:
+	if not value is String:
+		return false
+	var text: String = value
+	if text.length() != map_size * map_size * 2 or not text.is_valid_hex_number(false):
+		return false
+	return Array(text.hex_decode()).all(Terrain.is_ground)
 
 
 # Returns what is wrong with the objects, then with what names them

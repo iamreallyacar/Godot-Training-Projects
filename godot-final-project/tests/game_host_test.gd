@@ -51,7 +51,7 @@ func test_a_sent_action_changes_the_host_and_comes_back_as_a_result() -> void:
 func test_client_does_not_move_itself_before_the_host_answers() -> void:
 	var client: GameClient = GameClient.new()
 	client.receive_player(1)
-	client.receive_map({"map_id": 1, "size": 50, "biome": "Field", "objects": [{"id": 1, "tile": Vector2i(25, 25), "sprite": "x"}]})
+	client.receive_map({"map_id": 1, "size": 50, "biome": "Field", "terrain": PackedByteArray(), "objects": [{"id": 1, "tile": Vector2i(25, 25), "sprite": "x"}]})
 	client.send_action({"type": "move", "direction": Vector2i(1, 0)})
 	assert_object(client.player_tile()).is_equal(Vector2i(25, 25))
 

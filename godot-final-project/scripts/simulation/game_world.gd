@@ -19,6 +19,12 @@ var builder: ObjectBuilder
 # The world's one source of random numbers; rules are handed it (see Documentation/Architecture.md)
 var rng: RandomNumberGenerator = RandomNumberGenerator.new()
 
+# What the map generator starts from, apart from rng, so play cannot change what is generated
+var world_seed: int = 0
+
+# The id the next new map gets; a save keeps it, so an id is never used again
+var next_map_id: int = 1
+
 # The id the next new object gets; a save keeps it, so the id of a defeated object is never used again
 var next_object_id: int = 1
 
@@ -65,7 +71,8 @@ func systems() -> Array[WorldSystem]:
 
 # Makes a new wild map and returns it
 func add_map(biome: String) -> GameMap:
-	var map: GameMap = GameMap.new(_maps.size() + 1, WILD_MAP_SIZE, biome)
+	var map: GameMap = GameMap.new(next_map_id, WILD_MAP_SIZE, biome)
+	next_map_id += 1
 	_maps[map.id] = map
 	return map
 
@@ -243,7 +250,7 @@ func snapshot_for(viewer: GameObject) -> Dictionary:
 	var object_snapshots: Array[Dictionary] = []
 	for object: GameObject in map.objects:
 		object_snapshots.append(object_snapshot(viewer, object))
-	return {"map_id": map.id, "size": map.size, "biome": map.biome, "objects": object_snapshots}
+	return {"map_id": map.id, "size": map.size, "biome": map.biome, "terrain": map.terrain, "objects": object_snapshots}
 
 
 # Returns what a player is told about an object, which depends on who is looking

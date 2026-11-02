@@ -28,6 +28,7 @@ var _save_name: String = ""
 @onready var player_input: PlayerInput = $PlayerInput
 @onready var click_input: ClickInput = $ClickInput
 @onready var tag_hover: TagHover = $Interface/TagHover
+@onready var hud: Hud = $Interface/Hud
 @onready var pause_menu: PauseMenu = $Interface/PauseMenu
 @onready var title_screen: TitleScreen = $Interface/TitleScreen
 
@@ -69,7 +70,7 @@ func _exit_tree() -> void:
 
 # Starts a new game. With others allowed to join, a port that cannot be opened keeps the Title Screen
 func start_game(let_others_join: bool) -> void:
-	var new_host: GameHost = GameHost.new(NewGame.from_content(_content))
+	var new_host: GameHost = GameHost.new(NewGame.generated(_content))
 	if let_others_join:
 		var link: HostLink = HostLink.new(new_host)
 		var error: Error = link.open(port)
@@ -166,6 +167,7 @@ func _show_client(shown: GameClient) -> void:
 	click_input.client = client
 	click_input.map_view = map_view
 	tag_hover.show_client(client, map_view)
+	hud.show_client(client)
 	title_screen.hide()
 	_run_game_nodes(true)
 
@@ -175,6 +177,7 @@ func _run_game_nodes(running: bool) -> void:
 	for node: Node in [map_view, player_input, click_input, tag_hover, pause_menu]:
 		node.process_mode = Node.PROCESS_MODE_INHERIT if running else Node.PROCESS_MODE_DISABLED
 	map_view.visible = running
+	hud.visible = running
 	if not running:
 		tag_hover.hide()
 		pause_menu.close()

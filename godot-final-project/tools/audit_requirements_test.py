@@ -59,6 +59,23 @@ class ParseStatusRows(unittest.TestCase):
             audit.parse_status_rows(self.table('| Attacks | curve | Partial | Not in play |'))
 
 
+class ParseOpenItems(unittest.TestCase):
+    def test_finds_each_tag_under_its_heading(self):
+        text = '# One\n- Sleeping starts by [?]\n## Two\n- [Provisional] A rule\n- [Conflict] A or B?\n'
+        self.assertEqual(audit.parse_open_items(text), [
+            {'heading': 'One', 'line': '- Sleeping starts by [?]'},
+            {'heading': 'Two', 'line': '- [Provisional] A rule'},
+            {'heading': 'Two', 'line': '- [Conflict] A or B?'},
+        ])
+
+    def test_finds_a_tag_in_a_table_cell_once(self):
+        items = audit.parse_open_items('# One\n| Poor | [Provisional] 0 | [Provisional] 1 |\n')
+        self.assertEqual(len(items), 1)
+
+    def test_skips_lines_with_no_tag_and_code_fences(self):
+        self.assertEqual(audit.parse_open_items('# One\n- A settled rule\n```\n- [?] an example\n```\n'), [])
+
+
 class Check(unittest.TestCase):
     def errors(self, headings=HEADINGS, citations={CURVE: [TEST_FILE]}, rows=[row(CURVE, 'Partial', 'Not in play')]):
         return audit.check(headings, citations, rows)

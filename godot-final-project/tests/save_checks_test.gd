@@ -5,6 +5,7 @@ extends GdUnitTestSuite
 
 const SAVED_AT: String = "2026-11-01 12:00:00"
 const PLAYER_ACTOR_TAG: int = 1
+const TERRAIN_PROBLEM: String = "Map 1 must have a known ground for each tile, in hexadecimal text"
 
 var _content: Dictionary
 var _save: Dictionary
@@ -91,9 +92,55 @@ func test_random_state_must_be_whole_numbers_in_text() -> void:
 	_assert_only_problem("The save's random state must be two whole numbers in text")
 
 
-func test_map_ids_must_run_from_one_in_order() -> void:
+func test_a_map_id_must_be_a_whole_number_from_one() -> void:
+	_save["maps"][1]["id"] = 0
+	_assert_has_problem("Map 2 in the list has id 0")
+
+
+func test_map_ids_can_have_gaps() -> void:
 	_save["maps"][1]["id"] = 5
-	_assert_has_problem("Map 2 in the list has id 5")
+	_save["next_map_id"] = 6
+	for object: Dictionary in _save["objects"]:
+		if object["place"]["kind"] == "map" and object["place"]["map"] == 2.0:
+			object["place"]["map"] = 5.0
+	assert_array(WorldSave.problems(_save, _content)).is_empty()
+
+
+func test_two_maps_cannot_share_an_id() -> void:
+	_save["maps"][1]["id"] = 1
+	_assert_has_problem("Two maps have id 1")
+
+
+func test_a_map_id_the_world_would_give_out_again_is_refused() -> void:
+	_save["next_map_id"] = 2
+	_assert_has_problem("Map 2 has an id the world would give out again")
+
+
+func test_the_next_map_id_must_be_whole() -> void:
+	_save["next_map_id"] = "two"
+	_assert_only_problem("The save's next_map_id must be a whole number of at least 1")
+
+
+func test_the_world_seed_must_be_a_whole_number_in_text() -> void:
+	_save["world_seed"] = 12.0
+	_assert_only_problem("The save's world_seed must be a whole number in text")
+
+
+func test_terrain_must_cover_every_tile() -> void:
+	_save["maps"][0]["terrain"] = "00"
+	_assert_has_problem(TERRAIN_PROBLEM)
+
+
+func test_terrain_must_be_hexadecimal_text() -> void:
+	var terrain: String = _save["maps"][0]["terrain"]
+	_save["maps"][0]["terrain"] = "z".repeat(terrain.length())
+	_assert_has_problem(TERRAIN_PROBLEM)
+
+
+func test_terrain_must_hold_known_grounds() -> void:
+	var terrain: String = _save["maps"][0]["terrain"]
+	_save["maps"][0]["terrain"] = "ff".repeat(terrain.length() / 2)
+	_assert_has_problem(TERRAIN_PROBLEM)
 
 
 func test_an_object_off_its_map_is_refused() -> void:

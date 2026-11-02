@@ -138,8 +138,9 @@ func _take_turn(object: GameObject, time_moved: bool, results: Array[Dictionary]
 	context.raise(object, ActorTag.TURN_STARTED, {}, null)
 	context.run()
 
-	# The turn's start can defeat the Actor or take away what its action needs, and the turn stays spent
-	var can_still_act: bool = object.works(ActorTag.NAME) and action.can_apply(_world, object)
+	# The turn's start can defeat the Actor or take away what its action needs, and the turn stays spent. A
+	# player who dies is still an Actor on a map, but their action is gone
+	var can_still_act: bool = controller.action == action and object.works(ActorTag.NAME) and action.can_apply(_world, object)
 	if not can_still_act or not context.perform(action, object):
 		controller.action = null
 	results.append_array(context.results)

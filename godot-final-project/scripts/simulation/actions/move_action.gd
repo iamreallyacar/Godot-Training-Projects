@@ -41,12 +41,17 @@ func can_apply(world: GameWorld, actor: GameObject) -> bool:
 # Returns whether the actor may stand on a tile of its map
 static func can_enter(world: GameWorld, actor: GameObject, tile: Vector2i) -> bool:
 	var map: GameMap = world.map_of(actor)
-	if not map.is_inside(tile) or _has_enemy_character(world, map, actor, tile):
+	if not can_stand_on(world, map, actor, tile):
 		return false
 
 	# An exit's far side counts as where the step ends
 	var exit: MapExitTag = MapExits.exit_at(map, tile)
-	return exit == null or not _has_enemy_character(world, world.map_with_id(exit.map_id), actor, exit.tile)
+	return exit == null or can_stand_on(world, world.map_with_id(exit.map_id), actor, exit.tile)
+
+
+# Returns whether the actor could stand on a tile of a map, whatever map it is on now
+static func can_stand_on(world: GameWorld, map: GameMap, actor: GameObject, tile: Vector2i) -> bool:
+	return map.is_inside(tile) and not _is_blocked(world, map, actor, tile)
 
 
 # Takes the step; a step onto an exit ends on its far side, so this map only sees the actor leave
@@ -61,12 +66,28 @@ func step(context: ActionContext, actor: GameObject) -> bool:
 	return false
 
 
-# Returns whether a character on a tile is an enemy of the actor (see Requirements/Teams.md, Tiles)
-static func _has_enemy_character(world: GameWorld, map: GameMap, actor: GameObject, tile: Vector2i) -> bool:
+# Returns whether the tile's ground, an obstacle or an enemy character there keeps the actor off it (see
+# Requirements/Teams.md, Tiles)
+static func _is_blocked(world: GameWorld, map: GameMap, actor: GameObject, tile: Vector2i) -> bool:
+	if not Terrain.is_walkable(map.ground_at(tile)):
+		return true
+	if not map.has_objects_at(tile):
+		return false
 	for object: GameObject in map.objects_at(tile):
-		if object.has_tag(CharacterTag.NAME) and world.relations.is_enemy(actor, object):
+		if object.works(ObstacleTag.NAME):
+			return true
+		if object != actor and object.has_tag(CharacterTag.NAME) and _cannot_share(world, actor, object):
 			return true
 	return false
+
+
+# Returns whether two characters are kept off each other's tile (see Requirements/Teams.md, Tiles)
+static func _cannot_share(world: GameWorld, actor: GameObject, other: GameObject) -> bool:
+	if world.relations.is_enemy(actor, other):
+		return true
+	var actor_tag: ActorTag = actor.tag(ActorTag.NAME)
+	var other_tag: ActorTag = other.tag(ActorTag.NAME)
+	return actor_tag.group == Relations.DEFAULT_HOSTILE and other_tag.group == Relations.DEFAULT_HOSTILE
 
 
 # Returns whether a direction is one tile in one of 8 directions

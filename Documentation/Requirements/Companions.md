@@ -127,11 +127,11 @@ Party behavior is in [[Requirements/NPC AI#Party Member Behavior]].
 - The minigame score does not change the offspring's potential
 - A player can mate with each NPC at most once per week
 - An egg is either fertilized or unfertilized
-- A small percentage of eggs are fertilized
+- Percentage of eggs fertilized: [?]
 - Eggs have the Food category tag
 - An egg is placed as furniture
 - A fertilized egg has the Hatches tag
-- A fertilized egg hatches automatically after a period of time
+- A fertilized egg hatches automatically after [?]
 - Hatching removes the egg and creates a new object; the egg does not become the creature
 - An unfertilized egg never hatches
 - Only a player can start mating

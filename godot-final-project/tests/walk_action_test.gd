@@ -106,7 +106,7 @@ func test_a_walk_goes_around_an_enemy_character() -> void:
 
 func test_an_unreachable_tile_walks_to_the_nearest_reachable_tile() -> void:
 	var destination: Vector2i = START + Vector2i(4, 0)
-	_enemy_at(destination)
+	_map.set_ground(destination, Terrain.Ground.WATER)
 	_click(destination)
 	_finish_walking()
 	assert_int(maxi(absi(_player.tile.x - destination.x), absi(_player.tile.y - destination.y))).is_equal(1)
@@ -189,9 +189,12 @@ func test_a_walk_to_an_exit_takes_it_and_ends() -> void:
 func test_clicking_an_enemy_out_of_reach_walks_beside_it_and_does_not_attack() -> void:
 	var enemy: GameObject = _enemy_at(START + Vector2i(4, 0))
 	var results: Array[Dictionary] = _click(enemy.tile, enemy.id) + _finish_walking()
-	assert_int(enemy.tile.x - _player.tile.x).is_equal(1)
-	for result: Dictionary in results:
-		assert_str(result["type"]).is_not_equal("attacked")
+
+	# The enemy comes to meet the player, so where they meet depends on who moved
+	assert_int(Pathfinding.tiles_apart(enemy.tile, _player.tile)).is_equal(1)
+	var player_attacks: Array[Dictionary] = results.filter(func(result: Dictionary) -> bool:
+		return result["type"] == "attacked" and result["id"] == _player.id)
+	assert_array(player_attacks).is_empty()
 
 
 func test_walking_at_an_enemy_does_not_chase_it_when_it_moves() -> void:

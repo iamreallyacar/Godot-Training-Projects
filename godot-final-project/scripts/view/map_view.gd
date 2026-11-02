@@ -5,15 +5,14 @@ extends Node2D
 const TILE_SIZE: int = 48
 const GRASS_TILE: Texture2D = preload("res://assets/tiles/tile_grass_placeholder.png")
 const FOREST_TILE: Texture2D = preload("res://assets/tiles/tile_forest_placeholder.png")
+const WATER_TILE: Texture2D = preload("res://assets/tiles/tile_ocean_placeholder.png")
 
-# [Provisional] Each biome's ground and the tile scattered on it, until biomes come from content data
-const BIOME_TILES: Dictionary[String, Array] = {
-	"Field": [GRASS_TILE, FOREST_TILE],
-	"Forest": [FOREST_TILE, GRASS_TILE],
+# What each Terrain.Ground looks like
+const GROUND_TILES: Dictionary[int, Texture2D] = {
+	Terrain.Ground.GRASS: GRASS_TILE,
+	Terrain.Ground.FOREST_FLOOR: FOREST_TILE,
+	Terrain.Ground.WATER: WATER_TILE,
 }
-
-# One tile in this many shows the scattered tile (see Requirements/World.md, Wild Map Generation)
-const SCATTER_SPACING: int = 12
 
 var client: GameClient
 
@@ -88,13 +87,10 @@ func sprite_texture(path: String) -> Texture2D:
 	return _sprites[path]
 
 
-# Returns the ground drawn on a tile; it depends only on the biome and tile, so every client draws the same
-func tile_texture(biome: String, tile: Vector2i) -> Texture2D:
-	assert(BIOME_TILES.has(biome), "No ground is drawn for biome %s" % biome)
-	var tiles: Array = BIOME_TILES[biome]
-	var ground: Texture2D = tiles[0]
-	var scattered: Texture2D = tiles[1]
-	return scattered if hash(tile) % SCATTER_SPACING == 0 else ground
+# Returns what a ground looks like
+func tile_texture(ground: int) -> Texture2D:
+	assert(GROUND_TILES.has(ground), "No tile is drawn for ground %d" % ground)
+	return GROUND_TILES[ground]
 
 
 # Returns the tile under the cursor
@@ -122,10 +118,9 @@ func _draw() -> void:
 	if client == null or not client.has_map():
 		return
 
-	# The map is plain grass until it has terrain; identical tiles would hide every step
 	for y: int in client.map_size:
 		for x: int in client.map_size:
-			draw_texture(tile_texture(client.map_biome, Vector2i(x, y)), Vector2(x, y) * TILE_SIZE)
+			draw_texture(tile_texture(client.ground_at(Vector2i(x, y))), Vector2(x, y) * TILE_SIZE)
 
 	# Sprites sit in the middle of their tile, whatever their size
 	for entry: Dictionary in client.objects_in_draw_order():

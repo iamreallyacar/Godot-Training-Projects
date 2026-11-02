@@ -16,7 +16,7 @@
 - All players start in that settlement
 - Each player's Home Settlement is that settlement until they change it
 - The starting settlement is not related to any NPC settlement
-- Where the starting settlement sits on the world map is not defined yet
+- Starting settlement world map tile: [?]
 
 # Claiming a Settlement
 

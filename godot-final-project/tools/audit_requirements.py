@@ -1,16 +1,18 @@
 # Tracks implementation against requirements by heading (see Tracking in Documentation/Architecture.md)
 # Fails if a citation or status row is wrong, or if there is nothing to check. Exit code 0 means no problems
-# Usage: python3 tools/audit_requirements.py [--headings]   (--headings lists every heading and its tests)
+# Usage: python3 tools/audit_requirements.py [--headings] [--open]   (--headings lists every heading and its tests, --open lists every line tagged [?], [Conflict] or [Provisional])
 import glob, os, re, sys
 
 TOOLS_DIR = os.path.dirname(os.path.abspath(__file__))
 GODOT_DIR = os.path.dirname(TOOLS_DIR)
 DOCS_DIR = os.path.join(os.path.dirname(GODOT_DIR), 'Documentation')
 TASK_LIST = os.path.join(DOCS_DIR, 'Agent Task List.md')
+GAME_DESIGN = os.path.join(DOCS_DIR, 'Game Design.md')
 
 STATUS_SECTION = '## Slice Status'
 STATUSES = ['Done', 'Partial', 'Not started']
 ROW_CELLS = 4
+OPEN_TAGS = ['[?]', '[Conflict]', '[Provisional]']
 LINK = re.compile(r'^\[\[(.+#.+)\]\]$')
 CITATION = re.compile(r'^\s*#\s*Covers:\s*(.+?)\s*$', re.M)
 
@@ -25,6 +27,21 @@ def parse_headings(text):
         elif not in_fence and re.match(r'#{1,6} ', line):
             headings.append(line.lstrip('#').strip())
     return headings
+
+
+# Returns each tagged line of a Markdown text with the heading it is under
+def parse_open_items(text):
+    items = []
+    heading = ''
+    in_fence = False
+    for line in text.split('\n'):
+        if line.startswith('```'):
+            in_fence = not in_fence
+        elif not in_fence and re.match(r'#{1,6} ', line):
+            heading = line.lstrip('#').strip()
+        elif not in_fence and any(tag in line for tag in OPEN_TAGS):
+            items.append({'heading': heading, 'line': line.strip()})
+    return items
 
 
 # Returns every requirement heading a test file cites
@@ -147,6 +164,21 @@ def print_headings(headings, citations):
             print(f'   [{"x" if files else " "}] {heading}  {", ".join(files)}')
 
 
+# Prints every open item in the requirements and Game Design, by file
+def print_open_items():
+    paths = sorted(glob.glob(os.path.join(DOCS_DIR, 'Requirements', '*.md'))) + [GAME_DESIGN]
+    counts = dict.fromkeys(OPEN_TAGS, 0)
+    for path in paths:
+        items = parse_open_items(read_text(path))
+        if items:
+            print(f'-- {os.path.basename(path)[:-3]}')
+        for item in items:
+            print(f'   {item["heading"]}: {item["line"]}')
+            for tag in OPEN_TAGS:
+                counts[tag] += tag in item['line']
+    print('Open items: ' + ' | '.join(f'{count} lines with {tag}' for tag, count in counts.items()))
+
+
 # Prints the overall numbers
 def print_summary(headings, citations, uncited, rows):
     total = sum(len(found) for found in headings.values())
@@ -167,6 +199,8 @@ def main():
 
     if '--headings' in sys.argv:
         print_headings(headings, citations)
+    if '--open' in sys.argv:
+        print_open_items()
     print_summary(headings, citations, uncited, rows)
     problems = check(headings, citations, rows)
     if problems:

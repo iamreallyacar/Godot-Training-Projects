@@ -142,9 +142,9 @@ func test_what_an_npc_does_reaches_the_cycles_results() -> void:
 		context.tell({"type": "note", "id": 0}, Audience.on_map(_world, GameWorld.START_MAP))
 	_place_npc(Vector2i(1, 1), action)
 	_turns.set_action(_player, ActionCatalog.make(STEP))
-	var results: Array[Dictionary] = _turns.advance(0.0)
-	assert_str(results[1]["type"]).is_equal("note")
-	assert_bool(TestActions.hears(results[1], _player)).is_true()
+	var notes: Array[Dictionary] = _turns.advance(0.0).filter(func(result: Dictionary) -> bool: return result["type"] == "note")
+	assert_int(notes.size()).is_equal(1)
+	assert_bool(TestActions.hears(notes[0], _player)).is_true()
 
 
 func test_an_npc_defeated_earlier_in_a_pass_does_not_act() -> void:

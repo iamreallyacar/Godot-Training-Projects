@@ -181,6 +181,7 @@ func test_the_rate_changes_when_a_map_stops_during_an_advance() -> void:
 
 
 func test_players_on_different_maps_share_the_turn_order() -> void:
+	TestActions.remove_npcs(_world)
 	_set_next_turn(_first, 100.0)
 	_set_next_turn(_second, 100.0)
 	_turns.set_action(_second, ActionCatalog.make(STEP))
@@ -191,6 +192,7 @@ func test_players_on_different_maps_share_the_turn_order() -> void:
 
 
 func test_a_player_with_no_action_on_a_frozen_map_is_not_told_they_are_ready() -> void:
+	TestActions.remove_npcs(_world)
 	_act(_first)
 	var results: Array[Dictionary] = _turns.advance(ONE_TURN_SECONDS)
 	assert_int(results.size()).is_equal(1)

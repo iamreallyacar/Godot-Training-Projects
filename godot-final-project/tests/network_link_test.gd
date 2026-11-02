@@ -5,6 +5,7 @@ extends GdUnitTestSuite
 # Covers: Requirements/Multiplayer#Shared World
 # Covers: Requirements/Multiplayer#Host Controls
 # Covers: Requirements/Save and Load#Loading
+# Covers: Requirements/World#Terrain
 
 const PORT: int = 27760
 const STEP_RIGHT: Dictionary = {"type": "move", "direction": Vector2i(1, 0)}
@@ -272,3 +273,12 @@ func test_a_port_in_use_is_reported_not_stopped_on() -> void:
 func test_an_address_that_cannot_be_used_is_reported_not_stopped_on() -> void:
 	var joiner: ClientLink = ClientLink.new()
 	assert_int(joiner.open("no.such.host.invalid", PORT)).is_not_equal(OK)
+
+
+func test_a_generated_map_reaches_a_joiner_whole() -> void:
+	var world: GameWorld = NewGame.generated(_content)
+	_host.load_world(world)
+	var joiner: ClientLink = _connect()
+	await _until(func() -> bool: return joiner.client.has_map())
+	assert_array(joiner.client.map_terrain).is_equal(world.start_map().terrain)
+	assert_int(joiner.client.objects.size()).is_equal(world.start_map().objects.size())

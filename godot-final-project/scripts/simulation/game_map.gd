@@ -7,6 +7,9 @@ var id: int
 var size: int
 var biome: String
 
+# The Terrain.Ground of every tile, row by row. Bytes, so a map's terrain is small in snapshots and saves
+var terrain: PackedByteArray = PackedByteArray()
+
 # Every object on this map, in arrival order
 var objects: Array[GameObject] = []
 
@@ -17,17 +20,32 @@ var _on_tile: Dictionary[Vector3i, Array] = {}
 var _actors: Array[GameObject] = []
 
 
-# Makes an empty map of size x size tiles
+# Makes an empty map of size x size tiles, all of them grass until something generates it
 func _init(new_id: int, map_size: int, map_biome: String) -> void:
 	assert(map_size > 0, "A map needs a size above 0, got %d" % map_size)
 	id = new_id
 	size = map_size
 	biome = map_biome
+	terrain.resize(size * size)
+	terrain.fill(Terrain.Ground.GRASS)
 
 
 # Returns whether a tile is on this map
 func is_inside(tile: Vector2i) -> bool:
 	return tile.x >= 0 and tile.y >= 0 and tile.x < size and tile.y < size
+
+
+# Returns the ground of a tile on this map
+func ground_at(tile: Vector2i) -> int:
+	assert(is_inside(tile), "Tile %s is outside a %d x %d map" % [tile, size, size])
+	return terrain[tile.y * size + tile.x]
+
+
+# Gives a tile on this map a ground
+func set_ground(tile: Vector2i, ground: int) -> void:
+	assert(is_inside(tile), "Tile %s is outside a %d x %d map" % [tile, size, size])
+	assert(Terrain.is_ground(ground), "There is no ground %d" % ground)
+	terrain[tile.y * size + tile.x] = ground
 
 
 # Takes in an object whose place is already on this map
@@ -62,6 +80,12 @@ func objects_at(tile: Vector2i, floor_number: int = Place.GROUND_FLOOR) -> Array
 		return []
 	var here: Array[GameObject] = _on_tile[key]
 	return here.duplicate()
+
+
+# Returns whether a tile of a floor has any object. It costs less than objects_at, which searches ask too often
+# to pay for a copy of nothing
+func has_objects_at(tile: Vector2i, floor_number: int = Place.GROUND_FLOOR) -> bool:
+	return _on_tile.has(_tile_key(tile, floor_number))
 
 
 # Returns the objects here whose Actor tag works, in id order. Callers only read it

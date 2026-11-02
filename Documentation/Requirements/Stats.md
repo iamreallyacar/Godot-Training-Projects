@@ -33,6 +33,7 @@
 - Sleeping restores all HP and SP
 - Sleeping restores all Sleep and Stamina
 - Sleeping passes 8 in-game hours
+- Sleeping starts by [?]; needs a bed: [?]
 
 ## Hunger and Sleep Drain
 
@@ -81,7 +82,7 @@
 | **LER**   | Learning   | Max SP                                           | Skills, food |
 | **WIL**   | Will       | Max HP, Max SP                                   | Skills, food |
 | **CHA**   | Charisma   | Merchant trade prices, such as at the Slave Merchant and the Pet Merchant | Trading skill, food (which foods is not defined yet) |
-| **MAG**   | Magic      | Max SP                                           | Skills, food (which skills and foods is not defined yet) |
+| **MAG**   | Magic      | Max SP                                           | Skills [?], food [?] |
 | **SPD**   | Speed      | How long the character's turns last (see [[Requirements/Turn Rules#Next Turn]]) | Breakthrough, cultivation |
 | **LUK**   | Luck       | Luck-based events, such as loot drops            | Breakthrough, traits, gear |
 
@@ -111,6 +112,8 @@
 | **Dodge** | Dodge | Evade value used in the hit check (see [[Requirements/Hit Rules#Hit Check]]) | | Worn armor (see [[Requirements/Equipment#Armor]]) |
 
 ### Elements
+
+- Element value range: [?]
 
 | Stat | Key | Purpose | Scaled By | Restored / Raised By |
 | :--- | :--- | :--- | :--- | :--- |

@@ -23,10 +23,18 @@ static func text_for(hit: bool, damage: int) -> String:
 func show_client(new_client: GameClient, new_map_view: MapView) -> void:
 	if client != null:
 		client.object_attacked.disconnect(_on_object_attacked)
+		client.map_received.disconnect(_clear)
 	client = new_client
 	map_view = new_map_view
 	z_index = DRAW_ORDER
 	client.object_attacked.connect(_on_object_attacked)
+	client.map_received.connect(_clear)
+
+
+# Takes away what is showing, which belongs to the map the client just left
+func _clear() -> void:
+	for label: Node in get_children():
+		label.queue_free()
 
 
 # Floats a text up from the top of the target's tile, then removes it

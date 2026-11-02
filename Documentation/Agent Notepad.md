@@ -8,7 +8,9 @@
 Start of next session: read `Documentation/Agent Task List.md` and `Documentation/Architecture.md`, then continue from Next Session there.
 
 - Verify after each step by looking at the real game, not only tests, with `tools/capture.gd`; `tools/README.md` has its steps. For something it cannot do, extend it rather than writing a throwaway script.
-- Tests take `world.start_map().objects[1]` as the enemy: content files load in name order, so `slime.json` must stay ahead of `trail.json`.
+- Tests take `world.start_map().objects[1]` as the enemy: content files load in name order, so `slime.json` must stay ahead of `trail.json`, and any new placement on map 1 goes in a file sorting after `slime.json`. Tests also count what is on map 1, so a placement there changes those counts; that is why the Troll is on map 2.
+- `NewGame.start` and `from_content` give open ground and `generated` is what the game plays, so a test of the real scene runs on a random map. Enemies now chase, so a test that lets time pass near one uses `TestActions.remove_npcs` or a controller of its own.
+- In a capture, screen positions go stale: the camera follows the player, and enemies move whenever time passes. Take a frame before aiming a click after a walk.
 - `./run_tests.sh -c` keeps going after a failure; without it, gdUnit stops at the first failing test in a suite, so the summary hides the rest.
 - Run `godot --headless --editor --quit --path godot-final-project` after adding a new `class_name`, so tests can find it.
 - Bad content opens a real dialog through zenity and the game waits on it, even with `--headless`. A script testing this has to close the dialog, or it hangs.

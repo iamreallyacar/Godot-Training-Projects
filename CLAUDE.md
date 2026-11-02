@@ -10,8 +10,8 @@
 
 - The requirements phase is closed and the First Slice, the framework, is done. The project alternates between the Hardening Slice and the Second Slice in `Documentation/Agent Task List.md`
 - Build what the current slice needs
-- Requirements, open questions and `[Provisional]` items never block code
-- When something needed is missing, pick the simplest option that fits the requirements, write it into the requirements marked `[Provisional]`, list it under Provisional Equations in `Documentation/Questions.md`, and keep going
+- Requirements and open items (`[?]`, `[Conflict]`, `[Provisional]`) never block code
+- When something needed is missing, pick the simplest option that fits the requirements, write it into the requirements marked `[Provisional]`, and keep going
 - Build one visible step at a time, then stop so the user can look at it
 - Within a step, ask the user only when the work cannot continue without their answer
 - Never add anything silently: every invented rule, system or number is marked `[Provisional]`
@@ -34,6 +34,32 @@ See Integrated Systems, Modular Implementation in `Documentation/Game Design.md`
 - Balance formulas use named constants that are easy to adjust; this never shapes or blocks a system's design (see Tunable Balance Formulas in `Documentation/Game Design.md`)
 - Fail loudly: a missing value, an impossible state or behaviour no requirement plans is an error, never a fallback or a default
 
+## Writing Requirements
+
+Applies to new text and to existing lines when a task touches them; no dedicated rewrite pass.
+
+- Combine lines into one bullet only when they share a subject and a trigger; split a bullet that needs a second "if"
+- State each fact once, in the file that owns it
+- Use `Label: value` for numbers and short facts
+- Keep correct grammar; fragments are fine. Drop a word only if the line still has one meaning
+- Link only when the rule depends on the target, as `[[File#Heading]]`
+- Use a table only for a grid of data, with no padding spaces; content tables move to `data/`
+- Mark gaps and contradictions with the tags under Open Items in `Documentation/README.md`, never in a separate list
+- Keep headings stable: tests and Slice Status cite them
+
+## Agent Document Upkeep
+
+`Documentation/Architecture.md` and `Documentation/Agent Task List.md` are trimmed as part of every update, so they never need a cleanup pass. Replace outdated text in the same edit; do not append beside it.
+
+- Architecture.md says how the code is now and where new code goes: structure, reasons, what must stay true, engine workarounds, and measured limits that still affect decisions. A fresh agent must be able to place new code correctly from it
+- It holds no history, dates, plans, session notes, test results, or detail the code already shows
+- The task list holds only what is left to do and Slice Status. A fresh agent must be able to pick up the next step from it
+- A finished step or slice is deleted, keeping only what it leaves open; how it works goes in Architecture.md
+- Next Session is overwritten each session and holds only what that session needs
+- Slice Status keeps every Partial and Not started row with its Missing cell, as short as it can be; Done rows are deleted when their slice finishes
+- A decision that is settled moves to where it applies, and its task list line goes
+- Past about 30,000 characters in Architecture.md or 15,000 in the task list, stop and review what no longer earns its place. These numbers prompt a review; they are not limits
+
 ## Verification
 
 - Run the headless tests on every change
@@ -49,7 +75,7 @@ See Integrated Systems, Modular Implementation in `Documentation/Game Design.md`
 
 - When a request leaves the end goal open, state the goal you are working to before starting
 - Read relevant documents before responding to ensure that your response aligns with existing information
-- Questions for the user (`Documentation/Questions.md`) only point out contradictions or gaps: a missing formula, number, rule or decision that a planned requirement needs in order to function, or two documents that disagree. Never ask questions that explore possibilities of new content or features (for example "are there bosses?", "does Affinity decay?", "should species have special abilities?"). If a requirement works as written, there is no question to ask.
+- Open items (see Open Items in `Documentation/README.md`) only point out contradictions or gaps, on the line they belong to: a missing formula, number, rule or decision that a planned requirement needs in order to function, or two documents that disagree. Never add open items or ask questions that explore possibilities of new content or features (for example "are there bosses?", "does Affinity decay?", "should species have special abilities?"). If a requirement works as written, there is no question to ask.
 - The same rule applies to the task list (`Documentation/Agent Task List.md`): tasks and their open items only cover gaps, contradictions and work the user asked for, never ideas that explore new content.
 - Track implementation against requirements by heading, as described under Tracking in `Documentation/Architecture.md`: tests cite the headings they check, and Slice Status in the task list is updated with every change.
 
@@ -75,14 +101,13 @@ Applied Insanity is a turn-based, sandbox, roguelike RPG with base building elem
 These descriptions are pointers, not content. Open and read the relevant files; never answer from these descriptions.
 
 - .claude/skills/: empty.
-- Documentation/README.md: table of contents for the requirement files
+- Documentation/README.md: table of contents for the requirement files, and the open item tags
 - Documentation/Requirements/: requirement files
 - Documentation/Requirements/Turn Rules.md: the turn system's rules
 - Documentation/Requirements/Time.md: the world clock, calendar and weekly cycle
 - Documentation/Game Design.md: design principles every new system must follow
 - Documentation/Agent Task List.md: current phase, next steps and backlog for agents
 - Documentation/Agent Notepad.md: notepad for agents to keep information that are important to bring to the next session but don't fit elsewhere
-- Documentation/Questions.md: open questions for the user
 - Documentation/Bug Tracker.md: track unresolved bugs
 - Documentation/Architecture.md: structure of the code, where to add new code
 - Documentation/Asset List.md: used to track implementation of assets; tracks placeholder asset and whether it has been replaced with real assets

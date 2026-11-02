@@ -20,9 +20,12 @@
 ## Player Death
 
 - A player who dies wakes up at once at their Home Settlement (see [[Requirements/Settlement#Home Settlement]])
+- [Provisional] Until Home Settlements exist, a player who dies wakes up on the tile they start a new game on
+- [Provisional] If that tile cannot be stood on, for example because an enemy is there, the player wakes up on the nearest tile that can, and never on a map exit
 - A player who dies wakes up with full HP
 - A player who dies can act at once (see [[Requirements/Turn Rules#Next Turn]])
 - Death ends the fight
+- [Provisional] An enemy that sees the woken player can start a new fight; nothing protects them on waking, and a chaser left on the map they left goes to where it last saw them and stops
 - Death clears the player's queued actions
 - A player who dies never loses items
 - Living party members return to the Home Settlement with the player
@@ -35,6 +38,7 @@
 - Deaths in the first 90 days of a character have no penalties
 - A player's first death after day 90 adds 1 Humiliation (deferred with the Humiliation value, see [[README#First-Version Scope]])
 - The Humiliation added by a death grows slightly with every further death (deferred with the Humiliation value, see [[README#First-Version Scope]])
+- Increase per death after day 90: [?]
 - Each death after day 90 lowers one random attribute by a random whole number of levels from 1 to 5
 - Every number from 1 to 5 is equally likely
 - The attribute is picked at random from STR, END, DEX, PER, LER, WIL, CHA and MAG

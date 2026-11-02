@@ -30,6 +30,8 @@ These values will become named constants so they can be tweaked.
 - Each map has its own SP
 - Each map has a max SP
 - A map's SP regenerates slowly up to its max SP
+- Max SP per map: [?]; map SP regeneration rate: [?]
+- How meditation works and the SP it restores: [?]
 
 # Breakthrough
 
@@ -38,6 +40,7 @@ These values will become named constants so they can be tweaked.
 ## Requirements
 
 - A breakthrough requires enough cultivation exp from manuals (see [[Requirements/Cultivation#Manuals]])
+- Cultivation exp per tier: [?]; exp per manual: [?]
 - A breakthrough requires an elemental breakthrough manual
 - The breakthrough manual is consumed when the breakthrough starts
 - A breakthrough has no other requirements
@@ -58,15 +61,20 @@ These values will become named constants so they can be tweaked.
 ## Failure Penalties
 
 - A failed breakthrough gives negative status effects lasting several days (see [[Requirements/Status Effects]])
+- Failure effects: duration [?], stacking [?], penalty [?]
 - A failed breakthrough permanently reduces stats
+- Stats reduced and by how much: [?]
 
 # Manuals
 
 - A manual is an item with the Readable tag; reading it applies its effects, as eating applies an Edible item's effects
+- Where manuals are obtained: [?]; NPCs can read them: [?]
 - A cultivation manual is used up when read
 - There is one cultivation manual for each element: Fire, Water, Earth, Metal and Wood
 - Reading a cultivation manual gives cultivation exp
 - Reading a cultivation manual gives element affinity in its element
+- What element affinity is: [?]; gained per reading: [?]
 - Every cultivation manual gives the same cultivation exp
 - There is one breakthrough manual for each element
 - Each breakthrough manual gives a different stat bonus on success
+- Breakthrough manual must match the character's element: [?]
