@@ -7,27 +7,18 @@ var _definitions: Dictionary[StringName, TagDefinition] = {}
 # Makes a mechanic tag from its values, by tag name; a content tag has none
 var _factories: Dictionary[StringName, Callable] = {}
 
-# Says what is wrong with a tag's values in a content entry, by tag name, for a tag that takes any
-var _value_checks: Dictionary[StringName, Callable] = {}
-
-# Says what is wrong with a tag's values in a save, for a tag whose saved state differs from its content
-var _saved_value_checks: Dictionary[StringName, Callable] = {}
+# What values a mechanic tag has, by tag name; they are checked and read from this
+var _shapes: Dictionary[StringName, ValueShape] = {}
 
 
 # Makes a catalog that knows every mechanic tag
 func _init() -> void:
-	_add_mechanic_tag(AttributesTag.DEFINITION, AttributesTag.from_values)
-	_add_mechanic_tag(ActorTag.DEFINITION, ActorTag.from_values)
-	_add_mechanic_tag(HealthTag.DEFINITION, HealthTag.from_values)
-	_add_mechanic_tag(CharacterTag.DEFINITION, CharacterTag.from_values)
-	_add_mechanic_tag(MapExitTag.DEFINITION, MapExitTag.from_values)
-	_add_mechanic_tag(ObstacleTag.DEFINITION, ObstacleTag.from_values)
-	_value_checks[AttributesTag.NAME] = AttributesTag.value_problems
-	_value_checks[ActorTag.NAME] = ActorTag.value_problems
-	_value_checks[MapExitTag.NAME] = MapExitTag.value_problems
-	_saved_value_checks[AttributesTag.NAME] = AttributesTag.saved_value_problems
-	_saved_value_checks[ActorTag.NAME] = ActorTag.saved_value_problems
-	_saved_value_checks[HealthTag.NAME] = HealthTag.saved_value_problems
+	_add_mechanic_tag(AttributesTag.DEFINITION, AttributesTag.VALUES, AttributesTag.from_values)
+	_add_mechanic_tag(ActorTag.DEFINITION, ActorTag.VALUES, ActorTag.from_values)
+	_add_mechanic_tag(HealthTag.DEFINITION, HealthTag.VALUES, HealthTag.from_values)
+	_add_mechanic_tag(CharacterTag.DEFINITION, CharacterTag.VALUES, CharacterTag.from_values)
+	_add_mechanic_tag(MapExitTag.DEFINITION, MapExitTag.VALUES, MapExitTag.from_values)
+	_add_mechanic_tag(ObstacleTag.DEFINITION, ObstacleTag.VALUES, ObstacleTag.from_values)
 
 
 # Adds a tag that is plain data, such as a species
@@ -49,22 +40,12 @@ func definition(tag_name: StringName) -> TagDefinition:
 
 # Returns what is wrong with a tag's values in a content entry; a new object's state is not content
 func value_problems(tag_name: StringName, values: Dictionary) -> Array[String]:
-	if _value_checks.has(tag_name):
-		var found: Array[String] = _value_checks[tag_name].call(values)
-		return found
-	if values.is_empty():
-		return []
-	if _factories.has(tag_name):
-		return ["%s takes no values from content data" % tag_name]
-	return ["Content tag %s keeps no values" % tag_name]
+	return _value_problems(tag_name, values, false)
 
 
 # Returns what is wrong with a tag's values in a save
 func saved_value_problems(tag_name: StringName, values: Dictionary) -> Array[String]:
-	if _saved_value_checks.has(tag_name):
-		var found: Array[String] = _saved_value_checks[tag_name].call(values)
-		return found
-	return value_problems(tag_name, values)
+	return _value_problems(tag_name, values, true)
 
 
 # Gives an object tags, each entry being {"tag", "properties", "values"}. A required tag comes from
@@ -89,10 +70,20 @@ func restore(object: GameObject, entries: Array[Dictionary]) -> void:
 		object.add_tag(_make(tag_name, entry))
 
 
-# Adds a mechanic tag and what makes it
-func _add_mechanic_tag(definition: TagDefinition, factory: Callable) -> void:
+# Adds a mechanic tag, the shape of its values and what makes it
+func _add_mechanic_tag(definition: TagDefinition, shape: ValueShape, factory: Callable) -> void:
 	add_content_tag(definition)
+	_shapes[definition.name] = shape
 	_factories[definition.name] = factory
+
+
+# Returns what is wrong with a tag's values; a content tag has none
+func _value_problems(tag_name: StringName, values: Dictionary, saved: bool) -> Array[String]:
+	if _shapes.has(tag_name):
+		return _shapes[tag_name].problems(tag_name, values, saved)
+	if values.is_empty():
+		return []
+	return ["Content tag %s keeps no values" % tag_name]
 
 
 # Gives one tag, after the tags it requires

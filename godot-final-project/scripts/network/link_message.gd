@@ -14,7 +14,9 @@ const RESULT: String = "result"
 const REPLY: String = "reply"
 const CLOSED: String = "closed"
 
-# Client to host: an action or a request. Each holds what it carries under a key of the same name
+# Client to host: its identity to join with, an action, or a request. Each holds what it carries under a key
+# of the same name
+const HELLO: String = "hello"
 const ACTION: String = "action"
 const REQUEST: String = "request"
 
@@ -27,7 +29,7 @@ static func problem(value: Variant) -> String:
 	if message.size() != 2 or not message.has("kind"):
 		return "It must have only a kind and what that kind carries"
 	var kind: Variant = message["kind"]
-	if not kind is String or not [ACTION, REQUEST].has(kind):
+	if not kind is String or not [HELLO, ACTION, REQUEST].has(kind):
 		return "It has no kind a peer can send"
 	if not message.has(kind) or not message[kind] is Dictionary:
 		return "A message of kind %s must carry a Dictionary" % kind

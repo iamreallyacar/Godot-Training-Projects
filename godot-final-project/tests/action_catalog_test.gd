@@ -25,14 +25,14 @@ func test_a_message_makes_the_action_of_its_type() -> void:
 
 
 func test_a_step_and_a_click_cost_one_turn() -> void:
-	var world: GameWorld = NewGame.start()
+	var world: GameWorld = TestContent.world()
 	var player: GameObject = world.player_in_slot(1)
 	assert_int(ActionCatalog.make(MOVE).cost(world, player)).is_equal(1)
 	assert_int(ActionCatalog.make(CLICK).cost(world, player)).is_equal(1)
 
 
 func test_a_step_and_a_click_end_after_one_step() -> void:
-	var world: GameWorld = NewGame.start()
+	var world: GameWorld = TestContent.world()
 	var player: GameObject = world.player_in_slot(1)
 	assert_bool(ActionCatalog.make(MOVE).step(ActionContext.new(world), player)).is_false()
 	var own_tile: Dictionary = {"type": "click", "button": Interaction.LEFT, "tile": player.tile, "focus": 0}

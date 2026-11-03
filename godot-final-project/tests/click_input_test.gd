@@ -22,6 +22,7 @@ var _enemy: GameObject
 func before_test() -> void:
 	_runner = scene_runner("res://scenes/main.tscn")
 	var scene: Node = _runner.scene()
+	TestContent.use_in(scene)
 	scene.call("start_game", false)
 	_host = scene.get("host")
 	_client = scene.get("client")

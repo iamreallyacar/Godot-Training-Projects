@@ -32,7 +32,7 @@ class HearingSystem:
 
 
 func before_test() -> void:
-	_content = ContentFile.load_folder(ContentFile.FOLDER)
+	_content = TestContent.content()
 	_world = NewGame.from_content(_content)
 	_player = _world.player_in_slot(1)
 	_enemy = _world.start_map().objects[1]

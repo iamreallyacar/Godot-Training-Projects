@@ -5,6 +5,7 @@ extends RefCounted
 const FOLDER: String = "user://saves"
 const NAME_PREFIX: String = "save_"
 const FILE_EXTENSION: String = ".json"
+const TEMPORARY_EXTENSION: String = ".tmp"
 
 var _folder: String
 
@@ -28,15 +29,20 @@ func next_name() -> String:
 	return NAME_PREFIX + str(highest + 1)
 
 
-# Writes a save, replacing one of that name, and returns whether that worked
+# Writes a save, replacing one of that name, and returns whether that worked. The text goes to a temporary
+# file that is renamed over the old save, so a crash while writing leaves the old save whole
 func write(save_name: String, data: Dictionary) -> Error:
-	var file: FileAccess = FileAccess.open(_path(save_name), FileAccess.WRITE)
+	var temporary: String = _path(save_name) + TEMPORARY_EXTENSION
+	var file: FileAccess = FileAccess.open(temporary, FileAccess.WRITE)
 	if file == null:
 		return FileAccess.get_open_error()
 	file.store_string(text(data))
 	var error: Error = file.get_error()
 	file.close()
-	return error
+	if error != OK:
+		DirAccess.remove_absolute(temporary)
+		return error
+	return DirAccess.rename_absolute(temporary, _path(save_name))
 
 
 # Returns what a save file holds, or null for a file that is not JSON; WorldSave.problems decides the rest

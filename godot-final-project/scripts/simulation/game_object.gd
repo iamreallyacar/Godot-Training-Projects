@@ -38,7 +38,8 @@ var location: Location.Kind:
 var _tags: Dictionary[StringName, ObjectTag] = {}
 
 
-# Gives this object a tag. Required tags must be here already; TagCatalog.give brings them along
+# Gives this object a tag, with no hooks: this is for creating and loading. A rule in play uses
+# GameWorld.gain_tag. Required tags must be here already; TagCatalog.give brings them along
 func add_tag(new_tag: ObjectTag) -> void:
 	if has_tag(new_tag.tag_name):
 		return
@@ -46,6 +47,17 @@ func add_tag(new_tag: ObjectTag) -> void:
 		assert(has_tag(required), "Tag %s requires tag %s" % [new_tag.tag_name, required])
 	_check_exclusive_group(new_tag)
 	_tags[new_tag.tag_name] = new_tag
+
+
+# Takes a tag away, with no hooks; a rule in play uses GameWorld.lose_tag
+func remove_tag(tag_name: StringName) -> void:
+	assert(has_tag(tag_name), "Object has no tag %s" % tag_name)
+	for held: ObjectTag in _tags.values():
+		assert(
+			not held.required_tags.has(tag_name),
+			"Tag %s requires tag %s, so %s cannot be lost" % [held.tag_name, tag_name, tag_name]
+		)
+	_tags.erase(tag_name)
 
 
 # Returns whether this object has a tag

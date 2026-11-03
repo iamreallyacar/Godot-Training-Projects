@@ -27,7 +27,7 @@ class Listening:
 
 # Starts every test with two clients on the start map
 func before_test() -> void:
-	_host = GameHost.new(NewGame.start())
+	_host = GameHost.new(TestContent.world())
 	_first = Listening.new()
 	_second = Listening.new()
 	_host.join(_first)

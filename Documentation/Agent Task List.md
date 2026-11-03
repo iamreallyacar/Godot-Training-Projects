@@ -1,35 +1,40 @@
 # Agent Task List
 
-## Current Phase: Hardening and Second Slice, Alternating
+## Current Phase: Hardening After Each Feature Slice
 
-The Hardening Slice improves the code and the Second Slice adds features; they take turns. The working rules are under Current Phase in `CLAUDE.md`. Put content a slice uses into content data as it is needed, not the whole catalog at once. After both slices work, ask the user which system to build next.
+A Hardening Slice follows every feature slice: it fixes what the feature slice showed and adds no player-facing content. A hardening step is built only when it fixes a risk that exists now; anything waiting on a system or a measured problem goes to Deferred Hardening. The working rules are under Current Phase in `CLAUDE.md`. Put content a slice uses into content data as it is needed, not the whole catalog at once. After the Hardening Slice, ask the user which system to build next.
 
 ## Next Session
 
-- The Second Slice is built and waiting for the user to look at it
-- The next step is Tag lifecycle (Hardening step 7), then the Hardening Slice in order
-- The user has not played the game yet
-- `Documentation/Architecture.md` is at about 36,000 characters: review it against its 30,000 mark early next session
+- The Second Slice and the Hardening Slice are built; the user tests the game, then says which system comes next
+- `tools/audit_requirements.py` fails from the user's own requirement edits, not from code: `Teams#Relations` no longer exists (cited by `relations_test.gd`, `viewer_snapshot_test.gd`, `world_system_test.gd`, and a Slice Status row), and `export_preset_test.gd` has no citation. Fix them when the user finishes vetting those files
+- `Documentation/Architecture.md` is at about 37,000 characters: review it against its 30,000 mark early next session
 
 ## Hardening Slice
 
-Makes the framework fit the planned game and adds no player-facing content. In build order, as each step relies on those before it; numbers are kept because other notes cite them.
+Steps 12, 14, 16 and 17 are built. Captured so far: a new game and walk, a save and load, and a client joining a host. Not yet run: the fights on both maps, a client leaving and joining again, and an exported pack.
 
-7. Tag lifecycle: `on_added`, `on_removed`, a per-copy `property_value`, and a tags-changed hook that clamps current values and refreshes `GameMap`'s Actor list, which only `GameWorld.move` updates so far. Lifetime rules still wait for the first status effect
-9. Tag value shapes: each tag declares its values once; parsing and checks come from that, and actions share it
-10. Open content kinds: a registry of content sections in place of the four fixed lists
-12. Save safety and size: write to a temp file and rename, a save per map with a small header, and a Save List that reads only headers
-13. Content entry on objects: objects save their entry id, and `build` takes options such as level and RNG
-14. Lighter snapshots and a handshake: tag names only in snapshots, and a version and content hash check on joining
-15. Smaller fixes: `MapView` on `TileMapLayer` and sprite nodes, slot rules moved from `GameHost` to `simulation/`, and a stop that works in release builds
-16. Tests and remote pacing: a fixture content folder for tests, and the client sends its next step early
+The slice is done when this flow holds in the real game: two game processes connect over ENet, on two maps each finds a Slime from content data and defeats it, the host saves and loads, and the client returns to the Title Screen, joins again and sees the same state, also from an exported pack.
+
+## Deferred Hardening
+
+For the Hardening Slice after the next feature slice, or sooner if a measurement or a new system needs one.
+
+- Save size: a save per map with a small header, and a Save List that reads only headers. The largest save is about 29 KB
+- Content entry on objects: objects save their entry id, and `build` takes options such as level and RNG. Wait for enemy spawning
+- Lighter snapshots: tag names only in snapshots
+- `MapView` on `TileMapLayer` and sprite nodes, if drawing proves slow
+- Slot rules moved from `GameHost` to `simulation/`
+- A stop that works in release builds
+- Remote pacing: the client sends its next step early
+- Content sections: the content files still list all four sections, though each may now leave out what it does not use
+- Join timeout: a peer that connects and never sends its hello stays unadmitted and holds an ENet peer slot
+- Test content: `tests/fixtures/content/` is a full copy of `data/content/`; trim it to what tests need once the shipped content grows apart from it
 
 Left open by built steps:
 
 - 4 maps of 60 waiting NPCs take about 26 ms, as each ready Actor is its own pass over all Actors, which is over the 16.6 ms frame budget. Crowds of chasers cost more: see Turn Cycle in `Documentation/Architecture.md`
-- Test users only until the Second Slice: multi-turn costs, changing a relation, `TURN_STARTED`, event subscribers and stopping an event, `Audience.everyone`, and objects made by rules
-
-Done when every step above is built with tests passing, `Documentation/Architecture.md` matches, and this flow still holds in the real game: two game processes connect over ENet, on two maps each finds a Slime from content data and defeats it, the host saves and loads, and the client returns to the Title Screen, joins again and sees the same state, also from an exported pack.
+- Test users only so far: multi-turn costs, changing a relation, `TURN_STARTED`, event subscribers and stopping an event, `Audience.everyone`, objects made by rules, and `GameWorld.gain_tag` and `lose_tag`
 
 ## Second Slice
 
@@ -48,7 +53,7 @@ Update this with every change; the rules are under Tracking in `Documentation/Ar
 | Slice and item | Requirement | Status | Missing |
 | --- | --- | --- | --- |
 | 1 · Tag engine | [[Requirements/Objects#Tags]] | Partial | Only Actor, Attributes, Health and Character are mechanic tags; no stat modifiers beyond properties; subscribers, stopping an event and an event's source have test users only |
-| 1 · Tag engine | [[Requirements/Objects#Lifetime]] | Partial | Declared only: temporary tags fail until a status effect needs them, and nothing removes a tag |
+| 1 · Tag engine | [[Requirements/Objects#Lifetime]] | Partial | Declared only: temporary tags fail until a status effect needs them, and no rule removes a tag |
 | 1 · Tag engine | [[Requirements/Objects#Adding a Tag Again]] | Partial | Only "nothing" works; resetting and stacking fail until a status effect needs them |
 | 1 · Tag engine | [[Requirements/Objects#Combining Tags]] | Partial | Only name, sprite, interactions, Max HP flat value and attributes are in play; no rule swaps a tag in an exclusive group |
 | 1 · Tag engine | [[Requirements/Objects#Location]] | Partial | Only standing can happen in play, as nothing puts an object in a container; generated order lacks Placeable and Item; no location rules beyond Actor |

@@ -1,0 +1,43 @@
+{
+	"tags": [
+		{
+			"name": "Troll",
+			"description": "A placeholder enemy, strong enough to kill a player.",
+			"requires": ["Character"],
+			"exclusive_group": "species",
+			"lifetime": "permanent",
+			"added_again": "nothing",
+			"works_in": ["everywhere"],
+			"properties": {
+				"name": "Troll",
+				"sprite": "res://assets/characters/troll_placeholder.png",
+				"max_hp_flat": 0,
+				"sight_range": 7,
+				"attr.STR": 3,
+				"attr.END": 1,
+				"attr.DEX": 8,
+				"attr.PER": 6,
+				"attr.LER": 1,
+				"attr.WIL": 24,
+				"attr.CHA": 0,
+				"attr.MAG": 0,
+				"attr.LUK": 0,
+				"attr.SPD": 100
+			},
+			"reacts_to": []
+		}
+	],
+	"objects": [
+		{
+			"id": "troll",
+			"tags": [
+				{"tag": "Troll", "properties": {}, "values": {}},
+				{"tag": "Actor", "properties": {}, "values": {"group": "Default Hostile"}}
+			]
+		}
+	],
+	"new_game": [
+		{"entry": "troll", "map": 2, "offset": [-5, -3]}
+	],
+	"retired_ids": []
+}

@@ -12,7 +12,7 @@ var _context: ActionContext
 
 # Starts every test on a fresh world with the enemy at full HP
 func before_test() -> void:
-	_world = NewGame.start()
+	_world = TestContent.world()
 	_enemy = _world.start_map().objects[1]
 	_context = ActionContext.new(_world)
 
@@ -176,7 +176,7 @@ func test_removing_an_object_not_in_the_world_fails() -> void:
 
 
 func test_a_client_tracks_hp_and_forgets_a_removed_object() -> void:
-	var host: GameHost = GameHost.new(NewGame.start())
+	var host: GameHost = GameHost.new(TestContent.world())
 	var client: GameClient = GameClient.new()
 	var removed: Array[int] = []
 	host.join(client)

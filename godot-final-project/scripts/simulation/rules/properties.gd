@@ -54,8 +54,8 @@ static func _given(object: GameObject, property: StringName) -> Array:
 static func _given_by(object: GameObject, property: StringName) -> Array:
 	var given: Array = []
 	for tag: ObjectTag in object.working_tags():
-		if tag.properties.has(property):
-			given.append(tag.properties[property])
+		if tag.gives(property):
+			given.append(tag.property_value(property))
 	return given
 
 

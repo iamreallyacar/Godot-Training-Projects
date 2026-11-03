@@ -1,7 +1,7 @@
 class_name GameMap
 extends RefCounted
 # A square map of tiles and the objects on it (see Requirements/World.md). GameWorld.move alone calls
-# arrive, depart and shift, so the tile index and the Actor list stay true
+# arrive, depart and shift, so the tile index and the Actor list stay true (refresh_actor too, after a tag change)
 
 var id: int
 var size: int
@@ -68,8 +68,14 @@ func shift(object: GameObject, from: Place) -> void:
 	_drop_from_tile(object, from)
 	_add_to_tile(object)
 	if object.location != from.location:
-		_actors.erase(object)
-		_add_if_actor(object)
+		refresh_actor(object)
+
+
+# Sets whether an object is on the Actor list to whether its Actor tag works, after its tags or location changed
+func refresh_actor(object: GameObject) -> void:
+	assert(objects.has(object), "Object %d is not on this map" % object.id)
+	_actors.erase(object)
+	_add_if_actor(object)
 
 
 # Returns the objects on a tile of a floor, in the order they came to it. It is a copy, so a caller can

@@ -8,7 +8,7 @@ extends GdUnitTestSuite
 const SEEDS_TO_TRY: int = 12
 const SEED: int = 7
 
-var _content: Dictionary = ContentFile.load_folder(ContentFile.FOLDER)
+var _content: Dictionary = TestContent.content()
 
 
 # Returns a world generated from a seed

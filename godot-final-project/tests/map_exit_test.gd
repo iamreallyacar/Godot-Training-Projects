@@ -18,7 +18,7 @@ var _exit: GameObject
 
 # Starts every test with the player one step left of the start map's exit
 func before_test() -> void:
-	_world = NewGame.start()
+	_world = TestContent.world()
 	_player = _world.player_in_slot(1)
 	_exit = _exit_on(_world.start_map())
 	_world.move(_player, _player.place.at_tile(_exit.tile + Vector2i.LEFT))
@@ -142,24 +142,29 @@ func test_a_snapshot_tells_the_viewers_own_map() -> void:
 	assert_str(snapshot["biome"]).is_equal(_world.map_with_id(SECOND_MAP).biome)
 
 
+# Returns what is wrong with the values of an exit in content data
+func _exit_problems(values: Dictionary) -> Array[String]:
+	return MapExitTag.VALUES.problems("an exit", values, false)
+
+
 func test_exit_values_are_a_map_and_a_tile() -> void:
-	assert_array(MapExitTag.value_problems(_values_with("map", 2.0))).is_empty()
+	assert_array(_exit_problems(_values_with("map", 2.0))).is_empty()
 
 
 func test_an_exit_must_lead_to_a_map_a_new_game_has() -> void:
-	assert_array(MapExitTag.value_problems(_values_with("map", 9.0))) \
-		.is_equal(["an exit needs a map a new game has, got 9.0"])
+	assert_array(_exit_problems(_values_with("map", 9.0))) \
+		.is_equal(["an exit's map must be a map a new game has"])
 
 
 func test_an_exit_must_lead_to_a_tile_on_the_map() -> void:
-	assert_array(MapExitTag.value_problems(_values_with("tile", [50.0, 0.0]))) \
-		.is_equal(["an exit needs a tile on a wild map"])
-	assert_array(MapExitTag.value_problems(_values_with("tile", [1.5, 0.0]))) \
-		.is_equal(["an exit needs a tile on a wild map"])
+	assert_array(_exit_problems(_values_with("tile", [50.0, 0.0]))) \
+		.is_equal(["an exit's tile must be two whole numbers from 0 to 49"])
+	assert_array(_exit_problems(_values_with("tile", [1.5, 0.0]))) \
+		.is_equal(["an exit's tile must be two whole numbers from 0 to 49"])
 
 
 func test_an_exit_needs_exactly_a_map_and_a_tile() -> void:
-	assert_array(MapExitTag.value_problems({"map": 1.0})).is_equal(["an exit needs a map and a tile and nothing else"])
+	assert_array(_exit_problems({"map": 1.0})).is_equal(["an exit needs the value tile"])
 
 
 func test_exit_values_keep_their_shape() -> void:

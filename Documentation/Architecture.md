@@ -46,7 +46,7 @@ Every feature follows these rules, including in single-player, which is a host w
 
 - ENet, reading packets directly from `ENetMultiplayerPeer` with `put_var` and `get_var`, not `@rpc`. Actions and results are already Dictionaries, this needs no node paths matching in both windows, and two links can run in one process, which is how the tests use a real connection
 - `HostLink` makes a `RemoteClient` for each peer, a `GameClient` whose `receive_` functions send a message, so `GameHost` tells every client alike. `ClientLink` is the joining end. `scripts/main.gd` polls both each frame
-- `LinkMessage` is a Dictionary with a `kind`. A peer's message holds what it carries under a key of that name, so an action and a request cannot be mistaken for each other
+- A peer gets a client only after its `hello` message: `JoinCheck.identity` (project `application/config/version` and a hash of the parsed content data) must equal the host's, or `HostLink._admit` sends it away with the reason, which `ClientLink.closed` carries to the Title Screen. A project version bump is what makes older builds refuse each other. `LinkMessage` is a Dictionary with a `kind`. A peer's message holds what it carries under a key of that name, so an action and a request cannot be mistaken for each other
 - A peer can send anything. Objects are never decoded, and `LinkMessage.problem`, `ActionChecks` and `RequestCatalog.problems` drop what is bad. Drops log with `push_error` and the client stays connected
 - The port's limit is `GameWorld.MAX_PLAYERS`, one above the 3 clients a session can have, so one extra client can be told the session is full. ENet leaves any connection beyond the limit waiting until it times out
 - `HostLink._send_away` uses `peer_disconnect_later`, because a disconnect makes `ENetMultiplayerPeer` drop what the client has not read, and the message saying why would go with it
@@ -88,7 +88,7 @@ Every feature follows these rules, including in single-player, which is a host w
 - `GameWorld.move` is the only way to change a place. A place that cannot be stops at `move`'s one `assert`, before anything has changed, so its checks return a text instead of asserting
 - `GameObject.map_id`, `tile` and `location` read `place` and fail on writing. `tile` also fails on an object on no map, so a rule cannot read a stale tile
 - Only `move` keeps the indexes, by calling `GameMap.arrive`, `depart` and `shift`, and `GameObject.contents`. A test checks that no other script writes a `place`; a test of one rule may set it on an object in no world
-- `GameMap.objects` is in arrival order and `objects_at` returns a copy, so a caller can move what it walks; a search asks `has_objects_at` first, to skip that copy. `GameMap.actors` is in id order, read only: `location` can change it through `move`, but a tag added to an object already on a map would not, so whatever first adds one must refresh the list
+- `GameMap.objects` is in arrival order and `objects_at` returns a copy, so a caller can move what it walks; a search asks `has_objects_at` first, to skip that copy. `GameMap.actors` is in id order, read only: `move` and `GameWorld.gain_tag` and `lose_tag` refresh it through `GameMap.refresh_actor`
 - Floors, edges and slots are data only so far. An object on an edge is listed on its tile. Nothing yet decides what a slot number means or stops two objects sharing one
 - `GameWorld.remove` takes an object out of the world and fails if it still holds objects, as nothing says where they go
 - A defeated object is gone, except a player: `DefeatRules.defeat` hands them to `PlayerDeath.wake`, which keeps them in the world and sends them to their start tile. A dead NPC waiting to respawn will be nowhere, not removed
@@ -97,7 +97,7 @@ Every feature follows these rules, including in single-player, which is a host w
 - `GameWorld.next_map_id` gives out map ids, and a save keeps it, so ids can have gaps and none is used again
 - `GameMap.terrain` is one `Terrain.Ground` byte per tile, row by row. Those numbers are in saves, as hexadecimal text, and in snapshots, so a number never changes meaning. Nothing changes a ground in play yet, so no result tells clients of one
 - `WildMapGeneration.fill` runs once per map, after content has placed its objects, so it can keep them reachable: no tile within `OPEN_RADIUS` of the center is touched, nor a straight line from the center to each object. That needs no check of the finished map. Trees and rocks are ordinary objects from content data, and water is ground
-- `NewGame.from_content`, and `start` for the game's content, give open ground, so a test that walks does not depend on a seed. `NewGame.generated` is what `scripts/main.gd` plays, so a test of the real scene is on generated maps: it must stay within `OPEN_RADIUS` of the center, on what content placed, or set up its own tiles
+- `NewGame.from_content` gives open ground, so a test that walks does not depend on a seed. Tests build worlds and content from the fixture folder `tests/fixtures/content/` through `TestContent` (`TestContent.use_in` gives it to a real scene's `content`), never from `data/content/`, except the tests that check the shipped files. A change to the content format must be copied to the fixture `NewGame.generated` is what `scripts/main.gd` plays, so a test of the real scene is on generated maps: it must stay within `OPEN_RADIUS` of the center, on what content placed, or set up its own tiles
 - A generated world costs about 50 ms to make. With about 900 objects on two maps, a Forest snapshot is about 88 KB and a save about 210 KB, which is what Hardening steps 12 and 14 are for
 - An exit is an object with the `MapExitTag` mechanic tag, whose values name a map and a tile. `MoveAction` asks `MapExits.exit_at` about the tile it steps to
 
@@ -107,10 +107,10 @@ Every feature follows these rules, including in single-player, which is a host w
 - `ObjectTag` is one object's copy of a tag. A mechanic tag is one class in `tags/`, with a `static var DEFINITION` and its own typed state. A content tag, such as a species, is a plain `ObjectTag`, so it needs no code
 - Tags are composed and never inherit from each other, so any combination stays possible
 - `TagCatalog` knows every tag and belongs to the world. `give` adds required tags: from the same list if it has them, otherwise with no values, and a tag that cannot go without a value fails
-- `GameObject.add_tag` is the checked low-level step: requirements present, exclusive group free
-- A tag's values have one shape for content data and saves: `from_values` reads what `to_values` writes. JSON gives every number as a float, so `from_values` turns them back. Godot writes a float exactly but parses it up to a few 1e-12 away, far below `READY_SNAP_TICKS`
+- `GameObject.add_tag` and `remove_tag` are the checked low-level steps, with no hooks, for creating and loading: requirements present, exclusive group free, and nothing else requires the tag going. A rule in play calls `GameWorld.gain_tag` or `lose_tag`: they run `on_added` or `on_removed`, then `on_tags_changed` on every tag left (`HealthTag` clamps HP to Max HP), then refresh the map's Actor list. They tell no one, so the rule calls `ActionContext.tell_changed` after. Adding a tag the object has does nothing
+- A mechanic tag declares its values once, as a static `VALUES` `ValueShape` (`rules/value_shape.gd`): each key's kind and limits (a problem reads "<owner>'s <key> must be ..."), and whether it is in content data, in saves only, or optional in content. `TagCatalog` checks content entries and saves from it, and `from_values` reads with it, so checking and parsing cannot disagree. Client messages and requests declare a `SHAPE` the same way. A check that needs the game (a group or map exists) is an `accepting` Callable on the field. A tag's values have one shape for content data and saves: `from_values` reads what `to_values` writes. JSON gives every number as a float, so `from_values` turns them back. Godot writes a float exactly but parses it up to a few 1e-12 away, far below `READY_SNAP_TICKS`
 - `ObjectBuilder` calls `on_created` once every tag is on a new object, so tag order in an entry does not matter. Loading a save does not go through it: `TagCatalog.restore` adds saved tags in saved order and brings nothing along
-- A property is anything a tag gives its object: name, sprite, interactions, attribute levels. `PropertyCatalog` states each one's merge rule, and `Properties` works out the result from the working tags
+- A property is anything a tag gives its object: name, sprite, interactions, attribute levels. `PropertyCatalog` states each one's merge rule, and `Properties` works out the result from the working tags, reading each through `ObjectTag.gives` and `property_value`, which a tag overrides when its value depends on its own state
 - [Provisional] `PropertyCatalog.WORN_PROPERTIES`, Protection and Dodge, also read the working tags of `GameObject.equipped`; others do not, or a worn object's name would clash with its wearer's
 - `GameObject.works` is whether a tag works where the object is now. Rules ask this; `has_tag` is only for what an object owns
 - `told_to_clients` is how a tag adds to the object's snapshot, so `GameObject` knows no tag by name
@@ -144,12 +144,12 @@ Every feature follows these rules, including in single-player, which is a host w
 
 ### Lifetime
 
-Every tag declares its lifetime and what happens when it is added again, so the data shape is fixed. The user decided the rest waits for the first status effect that needs it: temporary tags, resetting and stacking stop at `TagDefinition.data_problems`, and nothing removes a tag yet.
+Every tag declares its lifetime and what happens when it is added again, so the data shape is fixed. The user decided the rest waits for the first status effect that needs it: temporary tags, resetting and stacking stop at `TagDefinition.data_problems`, and no rule removes a tag yet, though `GameWorld.lose_tag` can.
 
 ## Content Data
 
 - `godot-final-project/data/content/` holds it. Every file there must be JSON, and all of them are read as one, in file name order. A file holds what belongs together: `slime.json` is everything the enemy is, so a new enemy is a new file and no code
-- Every file has exactly four lists:
+- A file holds any of the sections in `ContentSections`, and none else; a section a file leaves out is empty. Each `ContentSection` names its key, how its items read in problems, its shape check (`ContentShapeChecks`) and whether the merged content holds it by id. The four so far:
 
 | Key | Holds |
 | --- | --- |
@@ -163,14 +163,14 @@ Every tag declares its lifetime and what happens when it is added again, so the 
 - A check returns problems and does not stop, so whoever edits content sees all of them at once. `scripts/main.gd` asks `ContentFile.problems` first; bad content shows a dialog, logs the list and closes the game with exit code 1. `load_folder` also asserts on it
 - The checks run in stages, each relying on the one before, and any problem ends the load: `ContentShapeChecks`, `ContentIdChecks`, `ContentTagChecks`, `ContentEntryChecks`
 - An entry is checked as `TagCatalog.give` will make it, so required tags count
-- A mechanic tag that takes values from content has a `value_problems`, named in `TagCatalog._init`; any other tag takes none. Health takes none because creating an object fills its HP, and a value there would be silently lost
+- A content tag takes no values. A mechanic tag takes the keys of its `VALUES` that are not saved-only; Health's HP is saved-only because creating an object fills it, and a value there would be silently lost
 - `TagDefinition.data_problems` and `Location.problems` are what `from_data` and `parse` assert on, so code and content share one set of rules
 - Off-map placements stop at `GameWorld.move`, as checks do not know the map size. `NewGame.PLAYER_ENTRY` stops at `ObjectBuilder.build`
 - `GameWorld.builder` keeps the content's `ObjectBuilder`, because a player can join after the world is made; a loaded world gets it from content data too
 
 ## Saving
 
-- `WorldSave.to_data` turns a world into plain data and `from_data` turns it back. `SaveFolder` is the only thing that touches files: JSON at `user://saves/save_<number>.json`. `scripts/main.gd` connects them to the Pause Menu
+- `WorldSave.to_data` turns a world into plain data and `from_data` turns it back. `SaveFolder` is the only thing that touches files: JSON at `user://saves/save_<number>.json`, written to a `.tmp` file and renamed over the old save, so a crash while writing keeps the old one. `scripts/main.gd` connects them to the Pause Menu
 - A save holds source values only. Merged properties and totals such as Max HP are calculated again after loading
 - `objects` is one flat list, each object with its place, so an object in a container or nowhere saves like any other. Each map's objects come in arrival order and those on no map follow. A load makes every object first and then moves each to its place, as a place can name a container later in the list
 - Queued actions are not saved, and nothing of `TurnCycle` is: Next Turn lives on `ActorTag`, and `to_values` leaves out `controller`
@@ -179,7 +179,7 @@ Every tag declares its lifetime and what happens when it is added again, so the 
 - `systems` holds each `WorldSystem`'s `to_data` under its `save_key`
 - An object's `tags` is an array, because add order decides event order
 - `properties` is only what this copy has on top of the declaration, `ObjectTag.own_properties`. What a tag declares always comes from content data, so a balance change reaches existing saves. A save names tags, so a tag gone from content data makes the save fail its checks
-- `values` is `to_values`. A mechanic tag whose saved values differ from its content values has a `saved_value_problems`, named in `TagCatalog._init`
+- `values` is `to_values`, checked against the tag's `VALUES` with saved-only keys required
 
 ### Versioning
 
@@ -203,9 +203,9 @@ Every tag declares its lifetime and what happens when it is added again, so the 
 | A new ground | `Terrain.Ground`, with the next unused number, and a `MapView.GROUND_TILES` row |
 | Something new a map generates | `WildMapGeneration.fill`, from the world seed and never `GameWorld.rng` |
 | A shared formula from `Requirements/Arithmetic.md` | `simulation/rules/arithmetic.gd` |
-| A new mechanic tag | One class in `simulation/tags/`, added to `TagCatalog._init`, with `value_problems` if content gives it values |
+| A new mechanic tag | One class in `simulation/tags/`, added to `TagCatalog._init` with its `VALUES` shape |
 | A new property | `PropertyCatalog`, with its merge rule |
-| New saved state | On an object: a tag's `to_values`, `from_values` and `saved_value_problems`. Belonging to no object: a `WorldSystem`. Either raises `WorldSave.VERSION` |
+| New saved state | On an object: a tag's `to_values`, `from_values` and the keys of its `VALUES`. Belonging to no object: a `WorldSystem`. Either raises `WorldSave.VERSION` |
 | A new world system | A class extending `WorldSystem` with `save_key`, `to_data`, `data_problems`, `load_data` and any `heard_events`, a typed variable on `GameWorld`, and `add_system` in `GameWorld._init`. `WorldSave` and `SaveChecks` need no change |
 | Something that happens at a time | A static function taking an `ActionContext` and a Dictionary, added to `WorldClock._effects` under a kind, then `clock.schedule_at`. Its data must be plain, as it is saved |
 | Something that happens on each of an Actor's turns | A tag that lists `ActorTag.TURN_STARTED` in `reacts_to` |
@@ -214,7 +214,7 @@ Every tag declares its lifetime and what happens when it is added again, so the 
 | A new kind of place data | `Place`, with its `to_data` and `from_data`, and `SavePlaceChecks`; this raises `WorldSave.VERSION` |
 | A property equipped objects give their wearer | `PropertyCatalog.WORN_PROPERTIES` |
 | A new interaction | One class in `simulation/interactions/`, added to `InteractionCatalog`, named in the `interactions` property of the tag that contributes it |
-| A new kind of action | A class in `simulation/actions/` extending `Action`. If a client can send it, a static `problems` and `from_message` and its row in `ActionCatalog`. It says what it costs in `cost` and whether it continues in `step` |
+| A new kind of action | A class in `simulation/actions/` extending `Action`. If a client can send it, a `SHAPE`, a static `problems` that asks it, a `from_message` that reads with it, and its row in `ActionCatalog`. It says what it costs in `cost` and whether it continues in `step` |
 | A new kind of result | The rule that tells it, naming its `Audience`, then `GameClient.receive_result`. A new value on an object is not one: see the next row |
 | A value clients know about an object | The tag's `told_to_clients`. The rule that changes it calls `ActionContext.tell_changed`, with no new result type |
 | A new group of players to tell | A function in `Audience` that makes the list when the result is told |
@@ -231,6 +231,7 @@ Every tag declares its lifetime and what happens when it is added again, so the 
 | Something new players need to be told | The host's results, then `GameClient`, then the view |
 | Something drawn on screen | `view/`. A node that follows the map or a value connects to `GameClient`'s signals in its `show_client`, is called from `scripts/main.gd`'s `_show_client`, and disconnects them when given another client |
 | A named thing such as a species or item | A file in `godot-final-project/data/content/` (see Content Data) |
+| A new kind of content | A `ContentSection` row in `ContentSections`, its item shape check in `ContentShapeChecks`, and a stage in `ContentChecks` for what its items mean |
 | A test | `tests/`, as `<name>_test.gd`, mirroring the script's name |
 
 ## State

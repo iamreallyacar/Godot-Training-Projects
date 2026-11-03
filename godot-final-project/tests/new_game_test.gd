@@ -12,7 +12,7 @@ var _enemy: GameObject
 
 # Starts every test on a new game
 func before_test() -> void:
-	_world = NewGame.start()
+	_world = TestContent.world()
 	_enemy = _world.start_map().objects[1]
 
 
@@ -62,8 +62,14 @@ func test_the_game_content_passes_every_check() -> void:
 	)
 
 
+func test_the_shipped_content_builds_a_new_game() -> void:
+	var world: GameWorld = NewGame.from_content(ContentFile.load_folder(ContentFile.FOLDER))
+	assert_object(world.player_in_slot(1)).is_not_null()
+	assert_int(world.start_map().objects.size()).is_greater(1)
+
+
 func test_a_new_enemy_needs_only_content_data() -> void:
-	var content: Dictionary = ContentFile.load_folder(ContentFile.FOLDER)
+	var content: Dictionary = TestContent.content()
 	content["objects"]["big_slime"] = {"tags": [
 		{"tag": "Slime", "properties": {"max_hp_flat": 20.0}, "values": {}},
 		{"tag": "Actor", "properties": {}, "values": {"group": "Default Hostile"}},

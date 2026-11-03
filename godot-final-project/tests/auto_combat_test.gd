@@ -19,7 +19,7 @@ var _control: Controller
 
 # Starts every test with the player alone on open ground
 func before_test() -> void:
-	_world = NewGame.start()
+	_world = TestContent.world()
 	_turns = TurnCycle.new(_world)
 	TestActions.remove_npcs(_world)
 	_player = _world.player_in_slot(1)

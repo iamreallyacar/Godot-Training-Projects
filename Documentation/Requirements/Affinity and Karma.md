@@ -44,16 +44,14 @@
 - Each character has its own Karma
 - Karma ranges from -100 to +100
 - Karma starts at 0
-- Completing a quest raises Karma
-- Failing a quest lowers Karma
-- Breaking things in an NPC settlement lowers Karma
-- Picking things up in an NPC settlement lowers Karma
-- [Provisional] Completing a quest raises Karma by 2
-- [Provisional] Failing a quest lowers Karma by 2
-- [Provisional] Breaking an object in an NPC settlement lowers Karma by 1
-- [Provisional] Picking up an object or stack in an NPC settlement lowers Karma by 1, so with Karma starting at 0 a new player's first pick-up there makes them evil
-- Killing a Neutral NPC does not change Karma
-- A player with Karma below 0 is evil
-- Neutral NPCs are Enemies of an evil player's group
-- Every NPC in an NPC settlement is an Enemy of an evil player's group
-- NPCs in a player settlement do not become Enemies because of Karma
+- Completing a quest raises Karma by 1
+- Failing a quest lowers Karma by 1
+- Breaking things in an NPC settlement lowers Karma by 1 (per complete action)
+- Picking things up in an NPC settlement lowers Karma by 1 (per complete action)
+- A player with Karma <= 100 is virtues
+- A player with Karma <= 89 is neutral
+- A player with Karma <= 10 is scoundrel
+- A player with Karma < 0 is criminal
+- A player with karma <= -80 is evil
+- NPC shop and service dialogues will be greyed out for criminal and below
+- Killing a (originally) friendly NPC reduces Karma by 5

@@ -29,6 +29,8 @@ static var DEFINITION: TagDefinition = TagDefinition.from_data({
 	"reacts_to": [],
 })
 
+static var VALUES: ValueShape = ValueShape.new({"changes": ValueShape.whole_by_name(ALL).optional_in_content()})
+
 # Levels gained or lost in play, by attribute; negative once a level falls below its start
 var changes: Dictionary[StringName, int] = {}
 
@@ -42,41 +44,11 @@ func _init(new_changes: Dictionary[StringName, int] = {}) -> void:
 # Makes the tag from plain data, where JSON gives every number as a float
 static func from_values(values: Dictionary) -> ObjectTag:
 	var tag: AttributesTag = AttributesTag.new()
-	if not values.has("changes"):
-		return tag
-
-	# Each change is read one by one, so an unknown attribute stops here
-	var read: Dictionary = values["changes"]
-	for attribute: StringName in read:
-		assert(ALL.has(attribute), "There is no attribute %s" % attribute)
-		var change_value: float = read[attribute]
-		tag.changes[attribute] = int(change_value)
+	var read: Dictionary = VALUES.read(values)
+	if read.has("changes"):
+		var read_changes: Dictionary[StringName, int] = read["changes"]
+		tag.changes = read_changes
 	return tag
-
-
-# Returns what is wrong with this tag's values in a content entry
-static func value_problems(values: Dictionary) -> Array[String]:
-	var found: Array[String] = []
-	if values.is_empty():
-		return found
-	if values.keys() != ["changes"] or not values["changes"] is Dictionary:
-		return ["Attributes takes only changes"]
-
-	# Each change must be one from_values can read
-	var read: Dictionary = values["changes"]
-	for attribute: StringName in read:
-		if not ALL.has(attribute):
-			found.append("there is no attribute %s" % attribute)
-		elif not PropertyCatalog.is_whole(read[attribute]):
-			found.append("attribute change %s must be a whole number" % attribute)
-	return found
-
-
-# Returns what is wrong with this tag's values in a save, which always lists its changes
-static func saved_value_problems(values: Dictionary) -> Array[String]:
-	if values.is_empty():
-		return ["Attributes needs its changes"]
-	return value_problems(values)
 
 
 # Returns how far an attribute has moved from what tags give

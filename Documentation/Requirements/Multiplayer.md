@@ -8,6 +8,7 @@
 - Single-player is a host session with no clients
 - A joining client receives the game world state
 - [Provisional] A game session uses UDP port 7777
+- [Provisional] A client joins by telling the host its game version and a hash of its content data; the host refuses a mismatch, the client stays on the Title Screen and sees why
 - [Provisional] A client that joins a full session is told so and stays on the Title Screen
 
 # Character Slots

@@ -1,72 +1,42 @@
 # Groups
 
-Which NPC presets start in which default group is in [[Requirements/NPC AI#NPC Presets]].
+- Every object with the Actor tag may belong to a party or be unaffiliated
+- Players belong to their own party by default and is the leader of their own party
+- Players' parties include themselves and their party members
+- Parties are treated as one in terms of relation, and any change in relation applies to the whole party
+- NPCs may spawn in a party
+- Parties can have up to 8 members maximum
 
-- Every object with the Actor tag belongs to exactly one group
-- [Provisional] Slime and Troll start in the Default Hostile group
-- Objects without the Actor tag have no group
-- Each player has a group
-- A player's group consists of the player and their party members
-- A character joins a player's group when it joins that player's party
-- A character that leaves a party joins the Default Friendly group
-- There are three default groups: Default Friendly, Default Neutral and Default Hostile
-- Pets and slaves that are not in a party belong to the Default Friendly group
-- A pet or slave is never an enemy of its own player
-- [Provisional] The `player_character` content entry is in the Default Friendly group, and taking a character slot moves it to that player's group
+# Relation
 
-# Relations
+- Each object with the Actor tag has a default relation and a current relation
+- Relations can be friendly, neutral, hostile
 
-- Each pair of groups has a relation
-- A relation is Friendly, Neutral or Enemy
-- An individual NPC can have a different relation towards a group than the NPC's own group has
-- Changing one group's relation does not change any other group's relation
-- Players in different groups are Friendly to each other by default
-- A player group and the Default Friendly group are Friendly by default
-- A player group and the Default Neutral group are Neutral by default
-- A player group and the Default Hostile group are Enemies by default
-- The Default Hostile group and the Default Friendly group are Enemies
-- The Default Neutral group is nobody's enemy
-- The Default Hostile group is not an enemy of itself
-- [Provisional] A group's relation with itself cannot change
+# Default Relation
 
-## Tiles
+- Residents/livestocks/pet/slaves/recruited masters have default relation set to friendly
+- NPC with default relation set to friendly will be hostile with NPC with default relation set to hostile
+- Player and their parties have default relation set to friendly
+- Which NPC presets start with which default relation is in [[Requirements/NPC AI#NPC Presets]].
 
-- A character cannot share a tile with an enemy
-- Characters of the Default Hostile group cannot share a tile with each other
-- Player group members and Default Friendly characters can share a tile
+# Current Relation
 
-## Fighting
+- Current relation applies individually
+- Current relation is initially set based on the character's default relation compared to the target's default relation
 
-- Characters cannot attack members of their own group
-- Party members automatically fight their group's enemies without waiting for the player
-- Default Friendly characters automatically fight Default Hostile characters
-- Characters of other groups can watch a fight
-- Characters of other groups can join either side of a fight
+| Character\Target | Default Friendly | Default Neutral | Default Hostile |
+| ---------------- | ---------------- | --------------- | --------------- |
+| Default Friendly | Friendly         | Neutral         | Hostile         |
+| Default Neutral  | Neutral          | Neutral         | Neutral         |
+| Default Hostile  | Hostile          | Neutral         | Friendly        |
 
-# Attacking
-
-- A player group can attack Friendly or Neutral characters
-- A player group can attack another player's group
-- A Neutral or Friendly character is attacked by middle-clicking it and selecting Attack (see [[Requirements/Auto Combat#Single Attacks]])
-- Attacking a Neutral NPC makes that NPC an Enemy of the attacker's group
-- A miss counts as an attack
-- Attacking a Default Friendly NPC makes every Default Friendly NPC on that map an Enemy of the attacker's group
-- Attacking another player's group makes that group an Enemy of the attacker's group
-- An attack changes only the attacker's group relation
-- Other players' relations are unchanged by an attack
-
-## Resetting Relations
-
-- A relation caused by an attack on a map resets when the attacker leaves that map
-- After leaving and re-entering a map, the Default Friendly NPCs on it are Friendly again
-- After leaving and re-entering a map, the attacked Neutral NPCs on it are Neutral again
-- Relations caused by Affinity or Karma are not reset by leaving a map
-
-## Evil Players
-
-- When an evil player enters a map, Neutral NPCs on it become Enemies of the player's group at once (see [[Requirements/Affinity and Karma#Karma]])
-- When an evil player enters a map, NPCs in an NPC settlement become Enemies of the player's group at once
-- NPCs in a player settlement do not become Enemies because of Karma
+- Current relation can change:
+- If a character is directly attacked by another character that had neutral relation to them, they become hostile to each other
+- If a character is directly attacked by another character that had friendly relation to them, they become hostile to each other
+- Directly attack means any form of attack intentionally targetted at, whether the attack deals damage, hits, or miss does not matter, and excludes AOE attacks that aren't targetted at
+- A player group can attack another player's group which will make them hostile to each other
+- A Neutral or Friendly character is attacked directly by middle-clicking it and selecting Attack (see [[Requirements/Auto Combat#Single Attacks]])
+- Resetting current relation: [?]
 
 # Display
 
@@ -75,7 +45,11 @@ Which NPC presets start in which default group is in [[Requirements/NPC AI#NPC P
 - Names of Friendly characters are green, including the viewer's party members
 - Names of Enemies are red
 - Names of Neutral characters are white
-- Names of objects with no group are white
-- Character names are colored this way in the world
-- Character names are colored this way in the UI labels
-- [Provisional] The shades are deep sky blue, lime green, tomato red and white
+
+# Tiles
+
+- Characters can share tiles with other characters who are not hostile to them
+
+# Fighting
+
+- NPCs automatically fight whoever is hostile to them

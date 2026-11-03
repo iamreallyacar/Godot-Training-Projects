@@ -11,7 +11,7 @@ var _client: GameClient
 
 # Starts every test with one client
 func before_test() -> void:
-	_host = GameHost.new(NewGame.start())
+	_host = GameHost.new(TestContent.world())
 	_client = GameClient.new()
 	_host.join(_client)
 

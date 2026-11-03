@@ -20,7 +20,7 @@ var _map: GameMap
 
 
 func before_test() -> void:
-	_world = NewGame.start()
+	_world = TestContent.world()
 	_turns = TurnCycle.new(_world)
 	_player = _world.player_in_slot(1)
 	_map = _world.start_map()

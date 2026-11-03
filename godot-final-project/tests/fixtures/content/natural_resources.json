@@ -1,0 +1,48 @@
+{
+	"tags": [
+		{
+			"name": "Tree",
+			"description": "A tree, in the way of anyone walking.",
+			"requires": ["Obstacle"],
+			"exclusive_group": "",
+			"lifetime": "permanent",
+			"added_again": "nothing",
+			"works_in": ["everywhere"],
+			"properties": {
+				"name": "Tree",
+				"sprite": "res://assets/resources/resource_tree_placeholder.png"
+			},
+			"reacts_to": []
+		},
+		{
+			"name": "Rock",
+			"description": "A rock, in the way of anyone walking.",
+			"requires": ["Obstacle"],
+			"exclusive_group": "",
+			"lifetime": "permanent",
+			"added_again": "nothing",
+			"works_in": ["everywhere"],
+			"properties": {
+				"name": "Rock",
+				"sprite": "res://assets/resources/resource_rock_placeholder.png"
+			},
+			"reacts_to": []
+		}
+	],
+	"objects": [
+		{
+			"id": "tree",
+			"tags": [
+				{"tag": "Tree", "properties": {}, "values": {}}
+			]
+		},
+		{
+			"id": "rock",
+			"tags": [
+				{"tag": "Rock", "properties": {}, "values": {}}
+			]
+		}
+	],
+	"new_game": [],
+	"retired_ids": []
+}

@@ -15,7 +15,7 @@ var _map: GameMap
 
 # Starts every test with the player on open ground, a step from TILE
 func before_test() -> void:
-	_host = GameHost.new(NewGame.start())
+	_host = GameHost.new(TestContent.world())
 	_world = _host.world
 	_client = GameClient.new()
 	_host.join(_client)
@@ -106,7 +106,7 @@ func test_trees_come_back_from_a_save_still_in_the_way() -> void:
 
 
 func test_a_generated_world_comes_back_from_a_save_the_same() -> void:
-	var generated: GameWorld = NewGame.generated(ContentFile.load_folder(ContentFile.FOLDER))
+	var generated: GameWorld = NewGame.generated(TestContent.content())
 	_world = generated
 	var loaded: GameWorld = _saved_and_loaded()
 	assert_int(loaded.world_seed).is_equal(generated.world_seed)
@@ -131,5 +131,5 @@ func test_a_click_on_a_tree_walks_up_to_it() -> void:
 
 func _saved_and_loaded() -> GameWorld:
 	var data: Dictionary = WorldSave.to_data(_world, "2026-11-02 12:00:00")
-	var content: Dictionary = ContentFile.load_folder(ContentFile.FOLDER)
+	var content: Dictionary = TestContent.content()
 	return WorldSave.from_data(JSON.parse_string(JSON.stringify(data)), content)

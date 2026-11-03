@@ -1,0 +1,39 @@
+{
+	"tags": [
+		{
+			"name": "Trail",
+			"description": "A placeholder way between two maps.",
+			"requires": ["Map Exit"],
+			"exclusive_group": "",
+			"lifetime": "permanent",
+			"added_again": "nothing",
+			"works_in": ["everywhere"],
+			"properties": {
+				"name": "Trail",
+				"sprite": "res://assets/structures/structure_door_front_open_placeholder.png"
+			},
+			"reacts_to": []
+		}
+	],
+	"objects": [
+		{
+			"id": "trail_to_forest",
+			"tags": [
+				{"tag": "Trail", "properties": {}, "values": {}},
+				{"tag": "Map Exit", "properties": {}, "values": {"map": 2, "tile": [25, 25]}}
+			]
+		},
+		{
+			"id": "trail_to_field",
+			"tags": [
+				{"tag": "Trail", "properties": {}, "values": {}},
+				{"tag": "Map Exit", "properties": {}, "values": {"map": 1, "tile": [22, 27]}}
+			]
+		}
+	],
+	"new_game": [
+		{"entry": "trail_to_forest", "map": 1, "offset": [-3, 2]},
+		{"entry": "trail_to_field", "map": 2, "offset": [0, 0]}
+	],
+	"retired_ids": []
+}

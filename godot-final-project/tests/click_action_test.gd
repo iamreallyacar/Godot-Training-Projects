@@ -14,7 +14,7 @@ var _enemy: GameObject
 
 # Starts every test on a fresh world, with the player one tile from the enemy
 func before_test() -> void:
-	_world = NewGame.start()
+	_world = TestContent.world()
 	_turns = TurnCycle.new(_world)
 	_player = _world.player_in_slot(1)
 	_enemy = _world.start_map().objects[1]

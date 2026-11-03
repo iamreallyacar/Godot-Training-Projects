@@ -18,7 +18,7 @@ var _world: GameWorld
 
 # Starts every test with a player on each of two maps
 func before_test() -> void:
-	_content = ContentFile.load_folder(ContentFile.FOLDER)
+	_content = TestContent.content()
 	_world = NewGame.from_content(_content)
 	NewGame.add_player(_world, 2)
 	_world.move(_world.player_in_slot(2), Place.on_map(SECOND_MAP, FOREST_TILE, _world.player_in_slot(2).location))

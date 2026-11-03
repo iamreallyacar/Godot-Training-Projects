@@ -29,6 +29,18 @@ func give_properties(own: Dictionary[StringName, Variant]) -> void:
 	properties = definition.properties.merged(own, true)
 
 
+# Returns whether this tag gives its object a property
+func gives(property: StringName) -> bool:
+	return properties.has(property)
+
+
+# Returns what this copy of the tag gives for a property. A tag whose value depends on its own state, such as
+# stacks, overrides this, so Properties never reads the declaration directly
+func property_value(property: StringName) -> Variant:
+	assert(gives(property), "Tag %s gives no property %s" % [tag_name, property])
+	return properties[property]
+
+
 # Returns whether this tag works in a location
 func works_at(location: Location.Kind) -> bool:
 	return definition.works_in.has(location)
@@ -36,6 +48,22 @@ func works_at(location: Location.Kind) -> bool:
 
 # Fills this tag's values when a new object is created, once it has all its tags; never on loading
 func on_created(_object: GameObject) -> void:
+	pass
+
+
+# Runs when a rule adds this tag to an object already in play; creating and loading never run it
+func on_added(_object: GameObject) -> void:
+	pass
+
+
+# Runs when a rule removes this tag from an object in play, after it has gone from the object
+func on_removed(_object: GameObject) -> void:
+	pass
+
+
+# Runs on every tag left on an object after a rule added or removed one, so a current value can be clamped to
+# a limit the change moved. It cannot tell clients: whoever changed the tags calls ActionContext.tell_changed
+func on_tags_changed(_object: GameObject) -> void:
 	pass
 
 

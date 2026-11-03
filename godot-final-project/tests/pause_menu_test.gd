@@ -19,6 +19,7 @@ func before_test() -> void:
 	_path = create_temp_dir("menu_saves")
 	_runner = scene_runner("res://scenes/main.tscn")
 	_scene = _runner.scene()
+	TestContent.use_in(_scene)
 	_scene.set("saves", SaveFolder.new(_path))
 	_scene.call("start_game", false)
 	_menu = _scene.get_node("Interface/PauseMenu")

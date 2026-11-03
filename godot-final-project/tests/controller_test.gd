@@ -15,7 +15,7 @@ var _player: GameObject
 
 # Starts every test on a fresh world
 func before_test() -> void:
-	_world = NewGame.start()
+	_world = TestContent.world()
 	_turns = TurnCycle.new(_world)
 	_player = _world.player_in_slot(1)
 
@@ -56,7 +56,7 @@ func test_a_character_in_a_slot_is_under_player_control() -> void:
 
 func test_a_loaded_character_is_under_player_control() -> void:
 	var saved: Variant = JSON.parse_string(SaveFolder.text(WorldSave.to_data(_world, "2026-11-01 00:00:00")))
-	var loaded: GameWorld = WorldSave.from_data(saved, ContentFile.load_folder(ContentFile.FOLDER))
+	var loaded: GameWorld = WorldSave.from_data(saved, TestContent.content())
 	var actor: ActorTag = loaded.player_in_slot(1).tag(ActorTag.NAME)
 	assert_bool(actor.controller is PlayerControl).is_true()
 

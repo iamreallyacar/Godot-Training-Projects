@@ -54,15 +54,24 @@ static func _read(path: String, found: Array[String]) -> Variant:
 static func all(files: Dictionary, key: String) -> Array:
 	var gathered: Array = []
 	for file: Dictionary in files.values():
-		var part: Array = file[key]
+		var part: Array = file.get(key, [])
 		gathered.append_array(part)
 	return gathered
 
 
-# Returns checked files as one. Ids are a field in the files because the JSON parser keeps only
-# the last of two equal keys, which would hide a repeated id
+# Returns checked files as one, with a list for every section. Ids are a field in the files because the JSON
+# parser keeps only the last of two equal keys, which would hide a repeated id
 static func _merged(files: Dictionary) -> Dictionary:
-	var objects: Dictionary = {}
-	for object: Dictionary in all(files, "objects"):
-		objects[object["id"]] = object
-	return {"tags": all(files, "tags"), "objects": objects, "new_game": all(files, "new_game")}
+	var merged: Dictionary = {}
+	for section: ContentSection in ContentSections.all():
+		var items: Array = all(files, section.key)
+		merged[section.key] = _by_id(items) if section.by_id else items
+	return merged
+
+
+# Returns items that have an id by that id
+static func _by_id(items: Array) -> Dictionary:
+	var by_id: Dictionary = {}
+	for item: Dictionary in items:
+		by_id[item["id"]] = item
+	return by_id

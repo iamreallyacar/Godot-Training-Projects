@@ -20,6 +20,9 @@ static var DEFINITION: TagDefinition = TagDefinition.from_data({
 	"reacts_to": [DAMAGED, DEFEATED],
 })
 
+# HP is the one value, and a new object makes it itself (see on_created)
+static var VALUES: ValueShape = ValueShape.new({"hp": ValueShape.whole().at_least(0).saved_only()})
+
 # Only the current value is stored; Max HP is calculated (see Stats.max_hp)
 var hp: int = 0
 
@@ -32,24 +35,20 @@ func _init() -> void:
 # Makes the tag from plain data; a new object has no HP to read until it is created
 static func from_values(values: Dictionary) -> ObjectTag:
 	var tag: HealthTag = HealthTag.new()
-	if values.has("hp"):
-		var read_hp: float = values["hp"]
-		tag.hp = int(read_hp)
+	var read: Dictionary = VALUES.read(values)
+	if read.has("hp"):
+		tag.hp = read["hp"]
 	return tag
-
-
-# Returns what is wrong with this tag's values in a save
-static func saved_value_problems(values: Dictionary) -> Array[String]:
-	if values.keys() != ["hp"]:
-		return ["Health needs hp and nothing else"]
-	if not SaveChecks.is_whole_from(values["hp"], 0):
-		return ["hp must be a whole number of at least 0"]
-	return []
 
 
 # Starts a new object at full HP
 func on_created(object: GameObject) -> void:
 	hp = Stats.max_hp(object)
+
+
+# Keeps HP within Max HP when a tag that raised it goes
+func on_tags_changed(object: GameObject) -> void:
+	hp = mini(hp, Stats.max_hp(object))
 
 
 # Takes damage, or leaves the game once everything a defeat sets off has heard the object on its tile

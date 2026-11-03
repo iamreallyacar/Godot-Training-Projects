@@ -19,7 +19,7 @@ var _second: GameObject
 
 # Starts every test with a player on each map
 func before_test() -> void:
-	_world = NewGame.start()
+	_world = TestContent.world()
 	_turns = TurnCycle.new(_world)
 	_first = _world.player_in_slot(1)
 	_second = NewGame.add_player(_world, 2)

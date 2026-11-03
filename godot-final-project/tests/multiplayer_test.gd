@@ -16,7 +16,7 @@ var _second: GameClient
 
 # Starts every test with two clients in one host
 func before_test() -> void:
-	_host = GameHost.new(NewGame.start())
+	_host = GameHost.new(TestContent.world())
 	_first = _joined_client()
 	_second = _joined_client()
 
@@ -117,13 +117,13 @@ func test_there_is_no_fifth_slot() -> void:
 
 
 func test_asking_for_an_empty_slot_fails() -> void:
-	var world: GameWorld = NewGame.start()
+	var world: GameWorld = TestContent.world()
 	await assert_error(func() -> void: world.player_in_slot(2)) \
 		.is_runtime_error("Assertion failed: Slot 2 has no character")
 
 
 func test_players_come_in_slot_order_whatever_order_they_joined() -> void:
-	var world: GameWorld = NewGame.start()
+	var world: GameWorld = TestContent.world()
 	var third: GameObject = NewGame.add_player(world, 3)
 	var second: GameObject = NewGame.add_player(world, 2)
 	assert_array(world.players()).contains_exactly([world.player_in_slot(1), second, third])

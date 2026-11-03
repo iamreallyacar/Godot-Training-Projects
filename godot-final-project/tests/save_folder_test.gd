@@ -92,3 +92,18 @@ func test_a_folder_that_does_not_exist_yet_is_made() -> void:
 	assert_array(SaveFolder.new(nested).entries()).is_empty()
 	assert_bool(DirAccess.dir_exists_absolute(nested)).is_true()
 	DirAccess.remove_absolute(nested)
+
+
+func test_saving_leaves_no_temporary_file() -> void:
+	_write("save_1", FIRST_SAVED)
+	_write("save_1", LATER_SAVED)
+	assert_array(Array(DirAccess.get_files_at(_path))).is_equal(["save_1.json"])
+
+
+func test_a_failed_write_keeps_the_old_save() -> void:
+	_write("save_1", FIRST_SAVED)
+	var blocker: String = _path.path_join("save_1.json" + SaveFolder.TEMPORARY_EXTENSION)
+	DirAccess.make_dir_absolute(blocker)
+	assert_int(_folder.write("save_1", {"saved_at": LATER_SAVED})).is_not_equal(OK)
+	assert_dict(_folder.read("save_1")).is_equal({"saved_at": FIRST_SAVED})
+	DirAccess.remove_absolute(blocker)

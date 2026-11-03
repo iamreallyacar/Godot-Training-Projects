@@ -14,7 +14,7 @@ var _cycle: TurnCycle
 
 # Starts every test with a new game's two maps
 func before_test() -> void:
-	_world = NewGame.start()
+	_world = TestContent.world()
 	_map = _world.start_map()
 	_cycle = TurnCycle.new(_world)
 

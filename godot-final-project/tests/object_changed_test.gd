@@ -42,7 +42,7 @@ class Glowing:
 
 # Starts every test with two clients on the start map, beside the enemy
 func before_test() -> void:
-	_host = GameHost.new(NewGame.start())
+	_host = GameHost.new(TestContent.world())
 	_first = GameClient.new()
 	_second = GameClient.new()
 	_host.join(_first)
@@ -147,6 +147,7 @@ func test_a_change_leaves_what_it_does_not_name_alone() -> void:
 func test_the_map_redraws_for_a_change() -> void:
 	var runner: GdUnitSceneRunner = scene_runner("res://scenes/main.tscn")
 	var scene: Node = runner.scene()
+	TestContent.use_in(scene)
 	scene.call("start_game", false)
 	var client: GameClient = scene.get("client")
 	var map_view: MapView = scene.get("map_view")

@@ -140,7 +140,7 @@ func test_an_object_nowhere_is_still_in_the_world() -> void:
 
 
 func test_an_object_nowhere_comes_back_with_its_location() -> void:
-	var world: GameWorld = NewGame.start()
+	var world: GameWorld = TestContent.world()
 	var character: GameObject = world.player_in_slot(1)
 	var tile: Vector2i = character.tile
 	world.move(character, Place.nowhere(character.place))
@@ -180,7 +180,7 @@ func test_only_the_world_writes_a_place() -> void:
 
 
 func test_a_slot_finds_its_character_without_asking_the_others() -> void:
-	var world: GameWorld = NewGame.start()
+	var world: GameWorld = TestContent.world()
 	var character: GameObject = world.player_in_slot(1)
 	assert_int(world.slot_of(character)).is_equal(1)
 	assert_bool(world.is_player(character)).is_true()

@@ -123,11 +123,11 @@ func test_new_game_starts_a_game_with_the_host_in_slot_1() -> void:
 
 func test_without_let_others_join_no_port_is_opened() -> void:
 	_press(_hosting, "NewGame")
-	assert_int(HostLink.new(GameHost.new(NewGame.start())).open(PORT)).is_equal(OK)
+	assert_int(HostLink.new(GameHost.new(TestContent.world()), {}).open(PORT)).is_equal(OK)
 
 
 func test_a_port_in_use_keeps_the_title_screen_and_says_so() -> void:
-	var taken: HostLink = HostLink.new(GameHost.new(NewGame.start()))
+	var taken: HostLink = HostLink.new(GameHost.new(TestContent.world()), {})
 	assert_int(taken.open(PORT)).is_equal(OK)
 	await _host_game()
 	assert_bool(_title(_hosting).visible).is_true()

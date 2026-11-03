@@ -19,6 +19,11 @@ static var DEFINITION: TagDefinition = TagDefinition.from_data({
 	"reacts_to": [],
 })
 
+static var VALUES: ValueShape = ValueShape.new({
+	"group": ValueShape.text().accepting(ActorTag._is_group, "the name of a group"),
+	"next_turn": ValueShape.number().at_least(0.0).saved_only(),
+})
+
 var next_turn: float = 0.0
 
 # Every Actor belongs to exactly one group (see Requirements/Teams.md)
@@ -37,35 +42,18 @@ func _init(new_group: StringName) -> void:
 # Makes the tag from plain data; a new Actor has no Next Turn to read, but must have a group
 static func from_values(values: Dictionary) -> ObjectTag:
 	assert(values.has("group"), "Every Actor belongs to a group")
-	var read_group: String = values["group"]
+	var read: Dictionary = VALUES.read(values)
+	var read_group: String = read["group"]
 	var tag: ActorTag = ActorTag.new(read_group)
-	if values.has("next_turn"):
-		tag.next_turn = values["next_turn"]
+	if read.has("next_turn"):
+		tag.next_turn = read["next_turn"]
 	return tag
 
 
-# Returns what is wrong with this tag's values in a content entry: a new Actor has only its group
-static func value_problems(values: Dictionary) -> Array[String]:
-	if values.keys() != ["group"]:
-		return ["Actor needs a group and nothing else"]
-	var group_name: String = str(values["group"])
-	if not values["group"] is String or not Relations.exists(group_name):
-		return ["there is no group %s" % group_name]
-	return []
-
-
-# Returns what is wrong with this tag's values in a save
-static func saved_value_problems(values: Dictionary) -> Array[String]:
-	if values.size() != 2 or not values.has_all(["next_turn", "group"]):
-		return ["Actor needs a next_turn and a group and nothing else"]
-	var found: Array[String] = []
-	var read_turn: Variant = values["next_turn"]
-	if not read_turn is float and not read_turn is int or read_turn < 0.0:
-		found.append("next_turn must be a number of at least 0")
-	var group_name: String = str(values["group"])
-	if not values["group"] is String or not Relations.exists(group_name):
-		found.append("there is no group %s" % group_name)
-	return found
+# Returns whether a value names a group
+static func _is_group(value: Variant) -> bool:
+	var group_name: String = value
+	return Relations.exists(group_name)
 
 
 # Returns this tag's own state as plain data

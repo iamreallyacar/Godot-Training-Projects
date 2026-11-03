@@ -17,8 +17,8 @@ var port: int = LinkMessage.PORT
 var _host_link: HostLink
 var _client_link: ClientLink
 
-# The content data, which every world is built against, new or loaded
-var _content: Dictionary
+# The content data, which every world is built against, new or loaded; tests replace it with their own
+var content: Dictionary
 
 # The save this game writes to; a game not saved yet takes its number on its first save
 var _save_name: String = ""
@@ -40,7 +40,7 @@ func _ready() -> void:
 	if not problems.is_empty():
 		_stop_on_bad_content(problems)
 		return
-	_content = ContentFile.load_folder(ContentFile.FOLDER)
+	content = ContentFile.load_folder(ContentFile.FOLDER)
 	pause_menu.save_pressed.connect(_save_game)
 	pause_menu.load_pressed.connect(_show_saves)
 	pause_menu.save_picked.connect(_load_game)
@@ -70,9 +70,9 @@ func _exit_tree() -> void:
 
 # Starts a new game. With others allowed to join, a port that cannot be opened keeps the Title Screen
 func start_game(let_others_join: bool) -> void:
-	var new_host: GameHost = GameHost.new(NewGame.generated(_content))
+	var new_host: GameHost = GameHost.new(NewGame.generated(content))
 	if let_others_join:
-		var link: HostLink = HostLink.new(new_host)
+		var link: HostLink = HostLink.new(new_host, JoinCheck.identity(content))
 		var error: Error = link.open(port)
 		if error != OK:
 			title_screen.show_message("Could not open port %d: %s" % [port, error_string(error)])
@@ -89,7 +89,7 @@ func start_game(let_others_join: bool) -> void:
 # Connects to a host at an address; the game shows once the first map arrives
 func join_game(address: String) -> void:
 	var link: ClientLink = ClientLink.new()
-	var error: Error = link.open(address, port)
+	var error: Error = link.open(address, port, JoinCheck.identity(content))
 	if error != OK:
 		title_screen.show_message("Could not connect to %s: %s" % [address, error_string(error)])
 		return
@@ -141,12 +141,12 @@ func _show_saves() -> void:
 # Loads a save, which this game then writes to. One that cannot be loaded changes nothing and says why
 func _load_game(save_name: String) -> void:
 	var data: Variant = saves.read(save_name)
-	var problems: Array[String] = WorldSave.problems(data, _content)
+	var problems: Array[String] = WorldSave.problems(data, content)
 	if not problems.is_empty():
 		push_error("%s cannot be loaded:\n%s" % [save_name, "\n".join(problems)])
 		pause_menu.show_load_problems(save_name, problems)
 		return
-	host.load_world(WorldSave.from_data(data, _content))
+	host.load_world(WorldSave.from_data(data, content))
 	_save_name = save_name
 	pause_menu.close()
 

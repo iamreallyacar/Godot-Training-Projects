@@ -11,7 +11,7 @@ var _walker: GameObject
 
 # Starts every test with a character on open ground
 func before_test() -> void:
-	_world = NewGame.start()
+	_world = TestContent.world()
 	_map = _world.start_map()
 	_walker = _world.builder.build("slime")
 	_world.place(_walker, _map.id, FROM)

@@ -71,6 +71,7 @@ Plays the real game in a window from a list of steps and saves frames as PNGs no
   | `new-game` | Starts a game alone |
   | `host-game` | Starts a game others can join |
   | `join=ADDRESS` | Joins a host |
+  | `tap=ACTION` | Sends one press of an action as an event, such as `pause_menu` to open the Pause Menu |
   | `click=X,Y` | Left-clicks a point in 1280 x 720 game coordinates, so a tiled window does not change them; New Game is `640,308` |
   | `right-click=X,Y` | Right-clicks a point, in the same coordinates |
   | `press=ACTION` | Holds an input action, such as `move_right`, for a moment |

@@ -14,6 +14,7 @@ var _client: GameClient
 func before_test() -> void:
 	_runner = scene_runner("res://scenes/main.tscn")
 	_scene = _runner.scene()
+	TestContent.use_in(_scene)
 	_scene.call("start_game", false)
 	_hud = _scene.get_node("Interface/Hud")
 	_client = _scene.get("client")

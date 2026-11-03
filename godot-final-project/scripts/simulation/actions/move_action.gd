@@ -3,7 +3,10 @@ extends Action
 # One step in one of 8 directions (see Requirements/Controls.md)
 
 const TYPE: String = "move"
-const KEYS: Array[String] = ["direction", "type"]
+static var SHAPE: ValueShape = ValueShape.new({
+	"type": ValueShape.text([TYPE]),
+	"direction": ValueShape.vector2i().accepting(MoveAction._is_one_step, "one tile in one of 8 directions"),
+})
 
 var _direction: Vector2i
 
@@ -16,20 +19,12 @@ func _init(direction: Vector2i) -> void:
 
 # Returns what is wrong with an action's shape. Actions come from clients, who are not trusted
 static func problems(message: Dictionary) -> Array[String]:
-	var found: Array[String] = SaveChecks.key_problems("A move", message, KEYS)
-	if not found.is_empty():
-		return found
-	if not message["direction"] is Vector2i:
-		return ["A move's direction must be a Vector2i"]
-	var direction: Vector2i = message["direction"]
-	if not _is_one_step(direction):
-		return ["A move is one tile in one of 8 directions"]
-	return []
+	return SHAPE.problems("A move", message, false)
 
 
 # Makes the action of a checked message
 static func from_message(message: Dictionary) -> Action:
-	var direction: Vector2i = message["direction"]
+	var direction: Vector2i = SHAPE.read(message)["direction"]
 	return MoveAction.new(direction)
 
 
@@ -91,5 +86,6 @@ static func _cannot_share(world: GameWorld, actor: GameObject, other: GameObject
 
 
 # Returns whether a direction is one tile in one of 8 directions
-static func _is_one_step(direction: Vector2i) -> bool:
+static func _is_one_step(value: Variant) -> bool:
+	var direction: Vector2i = value
 	return direction != Vector2i.ZERO and absi(direction.x) <= 1 and absi(direction.y) <= 1

@@ -10,6 +10,7 @@ const FRAMES_TO_SETTLE: int = 3
 func _check_key_steps(key: Key, direction: Vector2i) -> void:
 	var runner: GdUnitSceneRunner = scene_runner("res://scenes/main.tscn")
 	var scene: Node = runner.scene()
+	TestContent.use_in(scene)
 	scene.call("start_game", false)
 	var client: GameClient = scene.get("client")
 	var view: MapView = scene.get_node("MapView")

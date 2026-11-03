@@ -17,7 +17,7 @@ var _player: GameObject
 
 # Starts every test with one client whose player stands far from the fixed spot
 func before_test() -> void:
-	_host = GameHost.new(NewGame.start())
+	_host = GameHost.new(TestContent.world())
 	_world = _host.world
 	_client = GameClient.new()
 	_host.join(_client)
@@ -200,7 +200,7 @@ func test_a_defeated_npc_still_leaves_the_game() -> void:
 func test_a_save_after_a_death_loads_with_the_player_on_the_fixed_spot() -> void:
 	_kill(_player)
 	var data: Dictionary = WorldSave.to_data(_world, "2026-11-02 12:00:00")
-	var content: Dictionary = ContentFile.load_folder(ContentFile.FOLDER)
+	var content: Dictionary = TestContent.content()
 	var loaded: GameWorld = WorldSave.from_data(JSON.parse_string(JSON.stringify(data)), content)
 	assert_object(loaded.player_in_slot(1).tile).is_equal(_start_tile(1))
 

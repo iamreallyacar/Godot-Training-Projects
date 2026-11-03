@@ -17,7 +17,7 @@ var _turns: TurnCycle
 
 # Starts every test on a fresh world
 func before_test() -> void:
-	_world = NewGame.start()
+	_world = TestContent.world()
 	_turns = TurnCycle.new(_world)
 
 

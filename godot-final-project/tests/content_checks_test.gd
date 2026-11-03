@@ -53,10 +53,13 @@ func test_a_file_that_is_not_a_json_object_is_a_problem() -> void:
 	assert_array(_problems(null)).contains_exactly(["res://test.json: is not a JSON object"])
 
 
-func test_a_missing_key_is_a_problem() -> void:
-	var file: Dictionary = _file()
-	file.erase("retired_ids")
-	assert_array(_problems(file)).contains_exactly(["res://test.json: is missing retired_ids"])
+func test_a_file_may_hold_only_the_sections_it_needs() -> void:
+	assert_array(_problems({"retired_ids": []})).is_empty()
+	assert_array(_problems({})).is_empty()
+
+
+func test_every_section_is_in_the_registry() -> void:
+	assert_array(ContentSections.keys()).contains_exactly(["tags", "objects", "new_game", "retired_ids"])
 
 
 func test_an_unknown_key_is_a_problem() -> void:
@@ -103,7 +106,7 @@ func test_an_offset_must_be_two_whole_numbers() -> void:
 func test_a_retired_id_must_be_text() -> void:
 	var file: Dictionary = _file()
 	file["retired_ids"] = [1]
-	assert_array(_problems(file)).contains_exactly(["res://test.json: retired id 1 is not text"])
+	assert_array(_problems(file)).contains_exactly(["res://test.json, retired id 0: is not text"])
 
 
 func test_an_empty_id_is_a_problem() -> void:

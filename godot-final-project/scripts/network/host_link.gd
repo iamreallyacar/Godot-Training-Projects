@@ -1,21 +1,25 @@
 class_name HostLink
 extends RefCounted
 # The host's end of the real connection: turns ENet peers into clients of a GameHost. It decides no rules,
-# and it reads nothing from a peer except actions and requests (see Documentation/Architecture.md, Host and Client)
+# and it reads nothing from a peer except its hello, actions and requests (see Documentation/Architecture.md, Host and Client)
 
 const SESSION_FULL: String = "This game session is full."
 const HOST_LOADED: String = "The host loaded a save."
 
 var _host: GameHost
+
+# What a client must match to join (see JoinCheck)
+var _identity: Dictionary
 var _peer: ENetMultiplayerPeer = ENetMultiplayerPeer.new()
 
 # The clients connected here, by peer id
 var _clients: Dictionary[int, RemoteClient] = {}
 
 
-# Makes the link of a host
-func _init(host: GameHost) -> void:
+# Makes the link of a host that lets in only clients with the identity given
+func _init(host: GameHost, identity: Dictionary) -> void:
 	_host = host
+	_identity = identity
 	_host.client_dropped.connect(_on_client_dropped)
 
 
@@ -24,7 +28,6 @@ func _init(host: GameHost) -> void:
 func open(port: int) -> Error:
 	var error: Error = _peer.create_server(port, GameWorld.MAX_PLAYERS)
 	if error == OK:
-		_peer.peer_connected.connect(_on_peer_connected)
 		_peer.peer_disconnected.connect(_on_peer_disconnected)
 	return error
 
@@ -42,31 +45,38 @@ func close() -> void:
 	_peer.close()
 
 
-# Gives a peer's action or request to its client. A peer can send anything, and objects are never decoded
+# Gives a peer's action or request to its client. A peer can send anything, and objects are never decoded.
+# A peer with no client yet is waiting for its hello
 func _read_message(sender: int, value: Variant) -> void:
-	if not _clients.has(sender):
-		return
 	var problem: String = LinkMessage.problem(value)
 	if not problem.is_empty():
 		push_error("Peer %d sent a bad message: %s" % [sender, problem])
 		return
 	var message: Dictionary = value
-	if message["kind"] == LinkMessage.ACTION:
-		var action: Dictionary = message[LinkMessage.ACTION]
+	var kind: String = message["kind"]
+	if _clients.has(sender) == (kind == LinkMessage.HELLO):
+		push_error("Peer %d sent a message of kind %s at the wrong time" % [sender, kind])
+	elif kind == LinkMessage.HELLO:
+		_admit(sender, message[kind])
+	elif kind == LinkMessage.ACTION:
+		var action: Dictionary = message[kind]
 		_clients[sender].send_action(action)
 	else:
-		var request: Dictionary = message[LinkMessage.REQUEST]
+		var request: Dictionary = message[kind]
 		_clients[sender].send_request(request)
 
 
-# Joins a new peer to the host, or tells it why not
-func _on_peer_connected(id: int) -> void:
-	if not _host.has_free_slot():
+# Joins a peer that said hello to the host, or tells it why not
+func _admit(id: int, sent: Variant) -> void:
+	var refusal: String = JoinCheck.refusal(sent, _identity)
+	if not refusal.is_empty():
+		_send_away(id, refusal)
+	elif not _host.has_free_slot():
 		_send_away(id, SESSION_FULL)
-		return
-	var client: RemoteClient = RemoteClient.new(id, _send)
-	_clients[id] = client
-	_host.join(client)
+	else:
+		var client: RemoteClient = RemoteClient.new(id, _send)
+		_clients[id] = client
+		_host.join(client)
 
 
 # Takes a peer's character out of the game. One already sent away is not in the list

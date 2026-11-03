@@ -17,7 +17,7 @@ var _player: GameObject
 
 # Starts every test with the player alone in a corner of the start map, away from the content's enemies
 func before_test() -> void:
-	_world = NewGame.start()
+	_world = TestContent.world()
 	_turns = TurnCycle.new(_world)
 	_player = _world.player_in_slot(1)
 	_world.move(_player, _player.place.at_tile(PLAYER_TILE))

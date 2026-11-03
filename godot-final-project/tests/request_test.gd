@@ -17,7 +17,7 @@ var _player: GameObject
 
 # Starts every test with two players and the enemy on the start map
 func before_test() -> void:
-	_host = GameHost.new(NewGame.start())
+	_host = GameHost.new(TestContent.world())
 	_client = GameClient.new()
 	_friend = GameClient.new()
 	_host.join(_client)
@@ -152,6 +152,7 @@ func test_the_tooltip_says_nothing_of_a_reply_that_lists_nothing() -> void:
 func test_the_tooltip_shows_the_list_the_host_gave() -> void:
 	var runner: GdUnitSceneRunner = scene_runner("res://scenes/main.tscn")
 	var scene: Node = runner.scene()
+	TestContent.use_in(scene)
 	scene.call("start_game", false)
 	var hover: TagHover = scene.get("tag_hover")
 	var client: GameClient = scene.get("client")

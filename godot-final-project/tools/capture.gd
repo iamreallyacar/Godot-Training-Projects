@@ -62,6 +62,8 @@ func _run_step(step: String) -> String:
 		"press":
 			await _press(value)
 			return ""
+		"tap":
+			_tap(value)
 		"click":
 			_click(_pair(value), MOUSE_BUTTON_LEFT)
 		"right-click":
@@ -88,6 +90,15 @@ func _press(action: String) -> void:
 	await _wait(FRAMES_TO_HOLD_KEY)
 	Input.action_release(action)
 	await _wait(FRAMES_TO_SETTLE)
+
+
+# Sends one press of an action as an input event, for what reacts to events and not to a held action
+func _tap(action: String) -> void:
+	for pressed: bool in [true, false]:
+		var event: InputEventAction = InputEventAction.new()
+		event.action = action
+		event.pressed = pressed
+		Input.parse_input_event(event)
 
 
 func _pair(value: String) -> Vector2:

@@ -24,6 +24,7 @@ const BAD_MESSAGES: Array[Dictionary] = [
 ]
 
 var _content: Dictionary
+var _identity: Dictionary
 var _host: GameHost
 var _link: HostLink
 var _own: GameClient
@@ -33,11 +34,12 @@ var _closed: Array[String] = []
 
 # Starts every test with a host open for joining, with the host's own client in slot 1
 func before_test() -> void:
-	_content = ContentFile.load_folder(ContentFile.FOLDER)
+	_content = TestContent.content()
+	_identity = JoinCheck.identity(_content)
 	_host = GameHost.new(NewGame.from_content(_content))
 	_own = GameClient.new()
 	_host.join(_own)
-	_link = HostLink.new(_host)
+	_link = HostLink.new(_host, _identity)
 	assert_int(_link.open(PORT)).is_equal(OK)
 	_joiners.clear()
 	_closed.clear()
@@ -51,10 +53,10 @@ func after_test() -> void:
 
 
 # Starts connecting a new client
-func _connect() -> ClientLink:
+func _connect(identity: Dictionary = _identity) -> ClientLink:
 	var joiner: ClientLink = ClientLink.new()
 	joiner.closed.connect(_closed.append)
-	assert_int(joiner.open("", PORT)).is_equal(OK)
+	assert_int(joiner.open("", PORT, identity)).is_equal(OK)
 	_joiners.append(joiner)
 	return joiner
 
@@ -209,6 +211,34 @@ func _rogue_with_a_slot() -> ENetMultiplayerPeer:
 	return rogue
 
 
+func test_a_client_with_another_game_version_is_refused_with_a_message() -> void:
+	var other: Dictionary = _identity.duplicate()
+	other["version"] = "0.0.0-other"
+	var joiner: ClientLink = _connect(other)
+	await _until(func() -> bool: return not _closed.is_empty())
+	var version: String = _identity["version"]
+	assert_str(_closed[0]).contains("0.0.0-other").contains(version)
+	assert_bool(joiner.client.has_map()).is_false()
+	assert_bool(_host.world.has_player(2)).is_false()
+
+
+func test_a_client_with_other_content_data_is_refused_with_a_message() -> void:
+	var other: Dictionary = _identity.duplicate()
+	other["content_hash"] = "not the same"
+	var joiner: ClientLink = _connect(other)
+	await _until(func() -> bool: return not _closed.is_empty())
+	assert_str(_closed[0]).contains("content data")
+	assert_bool(joiner.client.has_map()).is_false()
+	assert_bool(_host.world.has_player(2)).is_false()
+
+
+func test_a_refused_client_does_not_use_a_slot() -> void:
+	_connect({"version": "0.0.0-other", "content_hash": ""})
+	await _until(func() -> bool: return not _closed.is_empty())
+	await _joined()
+	assert_int(_host.world.player_in_slot(2).id).is_greater(0)
+
+
 func test_a_fifth_player_is_told_the_game_is_full_and_nobody_stops() -> void:
 	for client: int in 3:
 		await _joined()
@@ -267,12 +297,12 @@ func test_when_the_host_leaves_clients_are_told() -> void:
 
 
 func test_a_port_in_use_is_reported_not_stopped_on() -> void:
-	assert_int(HostLink.new(_host).open(PORT)).is_not_equal(OK)
+	assert_int(HostLink.new(_host, _identity).open(PORT)).is_not_equal(OK)
 
 
 func test_an_address_that_cannot_be_used_is_reported_not_stopped_on() -> void:
 	var joiner: ClientLink = ClientLink.new()
-	assert_int(joiner.open("no.such.host.invalid", PORT)).is_not_equal(OK)
+	assert_int(joiner.open("no.such.host.invalid", PORT, _identity)).is_not_equal(OK)
 
 
 func test_a_generated_map_reaches_a_joiner_whole() -> void:

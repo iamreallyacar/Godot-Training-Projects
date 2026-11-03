@@ -20,7 +20,7 @@ var _second: GameClient
 
 # Starts every test with two clients, the second on the Forest map
 func before_test() -> void:
-	_content = ContentFile.load_folder(ContentFile.FOLDER)
+	_content = TestContent.content()
 	_host = GameHost.new(NewGame.from_content(_content))
 	_first = _joined_client()
 	_second = _joined_client()

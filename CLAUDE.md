@@ -8,13 +8,15 @@
 
 ## Current Phase
 
-- The requirements phase is closed and the First Slice, the framework, is done. The project alternates between the Hardening Slice and the Second Slice in `Documentation/Agent Task List.md`
+- The requirements phase is closed and the First Slice, the framework, is done. Every feature slice is followed by a Hardening Slice; the current one is in `Documentation/Agent Task List.md`
 - Build what the current slice needs
 - Requirements and open items (`[?]`, `[Conflict]`, `[Provisional]`) never block code
 - When something needed is missing, pick the simplest option that fits the requirements, write it into the requirements marked `[Provisional]`, and keep going
 - Build one visible step at a time, then stop so the user can look at it
 - Within a step, ask the user only when the work cannot continue without their answer
 - Never add anything silently: every invented rule, system or number is marked `[Provisional]`
+- Note: user is manually vetting requirement files and simplifying requirements to streamline focus
+- Vetted: affinity and karma, appearance, arithmetic, teams
 
 ## Design Philosophy
 

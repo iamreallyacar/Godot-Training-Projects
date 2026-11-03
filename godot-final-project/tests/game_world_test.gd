@@ -11,7 +11,7 @@ func _move(direction: Vector2i) -> Dictionary:
 
 
 func test_the_map_a_new_game_starts_on_is_wild() -> void:
-	var world: GameWorld = NewGame.start()
+	var world: GameWorld = TestContent.world()
 	assert_int(world.start_map().size).is_equal(50)
 
 
@@ -37,7 +37,7 @@ func test_a_map_id_is_never_given_out_again() -> void:
 
 
 func test_a_new_game_has_a_world_seed_apart_from_its_random_numbers() -> void:
-	var world: GameWorld = NewGame.start()
+	var world: GameWorld = TestContent.world()
 	assert_int(world.world_seed).is_not_equal(world.rng.seed)
 	var state: int = world.rng.state
 	world.world_seed += 1
@@ -45,7 +45,7 @@ func test_a_new_game_has_a_world_seed_apart_from_its_random_numbers() -> void:
 
 
 func test_changing_maps_keeps_the_objects_id() -> void:
-	var world: GameWorld = NewGame.start()
+	var world: GameWorld = TestContent.world()
 	var player: GameObject = world.player_in_slot(1)
 	var id: int = player.id
 	var second: GameMap = world.add_map("Forest")
@@ -70,7 +70,7 @@ func test_asking_for_the_map_of_an_object_on_none_fails() -> void:
 
 
 func test_player_starts_at_the_center_of_the_map() -> void:
-	var world: GameWorld = NewGame.start()
+	var world: GameWorld = TestContent.world()
 	assert_object(world.player_in_slot(1).tile).is_equal(Vector2i(25, 25))
 
 
@@ -80,13 +80,13 @@ func test_player_can_step_in_all_eight_directions() -> void:
 		Vector2i(0, 1), Vector2i(-1, 1), Vector2i(-1, 0), Vector2i(-1, -1),
 	]
 	for direction: Vector2i in directions:
-		var world: GameWorld = NewGame.start()
+		var world: GameWorld = TestContent.world()
 		TestActions.apply(world, world.player_in_slot(1), _move(direction))
 		assert_object(world.player_in_slot(1).tile).is_equal(Vector2i(25, 25) + direction)
 
 
 func test_a_step_reports_the_new_tile() -> void:
-	var world: GameWorld = NewGame.start()
+	var world: GameWorld = TestContent.world()
 	var results: Array[Dictionary] = TestActions.apply(world, world.player_in_slot(1), _move(Vector2i(1, 0)))
 	assert_int(results.size()).is_equal(1)
 	assert_str(results[0]["type"]).is_equal("moved")
@@ -102,7 +102,7 @@ func test_each_map_edge_blocks_a_step_off_it() -> void:
 		[Vector2i(25, 49), Vector2i(0, 1)],
 	]
 	for edge_case: Array in cases:
-		var world: GameWorld = NewGame.start()
+		var world: GameWorld = TestContent.world()
 		var start: Vector2i = edge_case[0]
 		var direction: Vector2i = edge_case[1]
 		world.move(world.player_in_slot(1), world.player_in_slot(1).place.at_tile(start))
@@ -112,7 +112,7 @@ func test_each_map_edge_blocks_a_step_off_it() -> void:
 
 
 func test_diagonal_into_an_edge_is_blocked_without_sliding() -> void:
-	var world: GameWorld = NewGame.start()
+	var world: GameWorld = TestContent.world()
 	world.move(world.player_in_slot(1), world.player_in_slot(1).place.at_tile(Vector2i(25, 0)))
 	var results: Array[Dictionary] = TestActions.apply(world, world.player_in_slot(1), _move(Vector2i(1, -1)))
 	assert_array(results).is_empty()
@@ -120,11 +120,11 @@ func test_diagonal_into_an_edge_is_blocked_without_sliding() -> void:
 
 
 func test_a_move_onto_the_map_can_be_applied() -> void:
-	var world: GameWorld = NewGame.start()
+	var world: GameWorld = TestContent.world()
 	assert_bool(TestActions.can_apply(world, world.player_in_slot(1), _move(Vector2i(1, 0)))).is_true()
 
 
 func test_a_move_off_the_map_cannot_be_applied() -> void:
-	var world: GameWorld = NewGame.start()
+	var world: GameWorld = TestContent.world()
 	world.move(world.player_in_slot(1), world.player_in_slot(1).place.at_tile(Vector2i(0, 25)))
 	assert_bool(TestActions.can_apply(world, world.player_in_slot(1), _move(Vector2i(-1, 0)))).is_false()

@@ -13,7 +13,7 @@ var _save: Dictionary
 
 # Starts every test with a good save, as it is read from a file
 func before_test() -> void:
-	_content = ContentFile.load_folder(ContentFile.FOLDER)
+	_content = TestContent.content()
 	var world: GameWorld = NewGame.from_content(_content)
 	NewGame.add_player(world, 2)
 	_save = JSON.parse_string(SaveFolder.text(WorldSave.to_data(world, SAVED_AT)))
@@ -275,33 +275,33 @@ func test_a_saved_own_property_must_be_right() -> void:
 
 func test_a_tag_missing_its_saved_value_is_refused() -> void:
 	_player_tag("Health")["values"] = {}
-	_assert_only_problem("Object 1: Health needs hp and nothing else")
+	_assert_only_problem("Object 1: Health needs the value hp")
 
 
 func test_negative_hp_is_refused() -> void:
 	_player_tag("Health")["values"]["hp"] = -1
-	_assert_only_problem("Object 1: hp must be a whole number of at least 0")
+	_assert_only_problem("Object 1: Health's hp must be a whole number of at least 0")
 
 
 func test_an_actor_missing_next_turn_is_refused() -> void:
 	var values: Dictionary = _player_tag("Actor")["values"]
 	values.erase("next_turn")
-	_assert_only_problem("Object 1: Actor needs a next_turn and a group and nothing else")
+	_assert_only_problem("Object 1: Actor needs the value next_turn")
 
 
 func test_negative_next_turn_is_refused() -> void:
 	_player_tag("Actor")["values"]["next_turn"] = -1.0
-	_assert_only_problem("Object 1: next_turn must be a number of at least 0")
+	_assert_only_problem("Object 1: Actor's next_turn must be a number of at least 0")
 
 
 func test_an_unknown_group_is_refused() -> void:
 	_player_tag("Actor")["values"]["group"] = "Nobody"
-	_assert_has_problem("Object 1: there is no group Nobody")
+	_assert_has_problem("Object 1: Actor's group must be the name of a group")
 
 
 func test_attributes_must_list_their_changes() -> void:
 	_player_tag("Attributes")["values"] = {}
-	_assert_only_problem("Object 1: Attributes needs its changes")
+	_assert_only_problem("Object 1: Attributes needs the value changes")
 
 
 func test_a_slot_outside_the_game_is_refused() -> void:

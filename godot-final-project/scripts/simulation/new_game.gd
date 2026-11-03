@@ -14,11 +14,6 @@ static func has_map(map_id: int) -> bool:
 	return map_id >= 1 and map_id <= MAP_BIOMES.size()
 
 
-# Returns a world from the game's content data, on open ground
-static func start() -> GameWorld:
-	return from_content(ContentFile.load_folder(ContentFile.FOLDER))
-
-
 # Returns the world a game is played in: from_content's, with its maps generated from the world seed. What
 # content places comes first, so the generator can keep it reachable
 static func generated(content: Dictionary) -> GameWorld:

@@ -52,7 +52,7 @@ func test_a_player_group_is_named_by_its_slot() -> void:
 
 
 func test_a_snapshot_holds_size_and_objects() -> void:
-	var world: GameWorld = NewGame.start()
+	var world: GameWorld = TestContent.world()
 	var player: GameObject = world.player_in_slot(1)
 	var snapshot: Dictionary = world.snapshot_for(player)
 	var objects: Array = snapshot["objects"]
@@ -64,7 +64,7 @@ func test_a_snapshot_holds_size_and_objects() -> void:
 
 
 func test_each_client_is_told_its_own_view_of_the_same_object() -> void:
-	var host: GameHost = GameHost.new(NewGame.start())
+	var host: GameHost = GameHost.new(TestContent.world())
 	var first: GameClient = GameClient.new()
 	var second: GameClient = GameClient.new()
 	host.join(first)
@@ -76,7 +76,7 @@ func test_each_client_is_told_its_own_view_of_the_same_object() -> void:
 
 
 func test_the_map_a_client_receives_is_seen_by_its_own_player() -> void:
-	var host: GameHost = GameHost.new(NewGame.start())
+	var host: GameHost = GameHost.new(TestContent.world())
 	var client: GameClient = GameClient.new()
 	host.join(client)
 	assert_int(client.objects[0]["seen_as"]).is_equal(SEEN["own"])
@@ -84,7 +84,7 @@ func test_the_map_a_client_receives_is_seen_by_its_own_player() -> void:
 
 
 func test_a_client_is_told_which_objects_are_players() -> void:
-	var host: GameHost = GameHost.new(NewGame.start())
+	var host: GameHost = GameHost.new(TestContent.world())
 	var client: GameClient = GameClient.new()
 	host.join(client)
 	assert_bool(client.objects[0]["is_player"]).is_true()

@@ -13,7 +13,7 @@ var _hearing: TestEvents.Hearing
 
 
 func before_test() -> void:
-	_world = NewGame.start()
+	_world = TestContent.world()
 	_turns = TurnCycle.new(_world)
 	_player = _world.player_in_slot(1)
 	_world.move(_player, _player.place.at_tile(Vector2i(5, 5)))

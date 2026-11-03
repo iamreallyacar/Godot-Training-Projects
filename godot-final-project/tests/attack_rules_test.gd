@@ -11,7 +11,7 @@ var _enemy: GameObject
 
 # Starts every test with the new game's player and enemy
 func before_test() -> void:
-	var world: GameWorld = NewGame.start()
+	var world: GameWorld = TestContent.world()
 	_player = world.player_in_slot(1)
 	_enemy = world.start_map().objects[1]
 

@@ -75,48 +75,48 @@ func test_a_content_tag_cannot_have_values() -> void:
 
 func test_an_actor_needs_a_group() -> void:
 	assert_array(_problems([_entry("Blob"), _entry("Actor")])).contains_exactly(
-		["Object blob: Actor needs a group and nothing else"]
+		["Object blob: Actor needs the value group"]
 	)
 
 
 func test_a_required_actor_needs_a_group_too() -> void:
 	var tags: Array = [_tag("Blob", {"properties": NAMED, "requires": ["Actor"]})]
 	assert_array(_problems([_entry("Blob")], tags)).contains_exactly(
-		["Object blob: Actor needs a group and nothing else"]
+		["Object blob: Actor needs the value group"]
 	)
 
 
 func test_an_actor_group_must_exist() -> void:
 	assert_array(_problems([_entry("Blob"), _entry("Actor", {}, {"group": "Pirates"})])).contains_exactly(
-		["Object blob: there is no group Pirates"]
+		["Object blob: Actor's group must be the name of a group"]
 	)
 
 
 func test_an_actor_group_must_be_text() -> void:
 	assert_array(_problems([_entry("Blob"), _entry("Actor", {}, {"group": 1.0})])).contains_exactly(
-		["Object blob: there is no group 1.0"]
+		["Object blob: Actor's group must be the name of a group"]
 	)
 
 
 func test_a_new_object_cannot_be_given_hp() -> void:
 	assert_array(_problems([_entry("Blob"), _entry("Health", {}, {"hp": 3.0})])).contains_exactly(
-		["Object blob: Health takes no values from content data"]
+		["Object blob: Health keeps hp in a save only"]
 	)
 
 
 func test_an_attribute_change_must_name_an_attribute() -> void:
 	assert_array(_problems([_entry("Blob"), _entry("Attributes", {}, {"changes": {"XYZ": 1.0}})])) \
-		.contains_exactly(["Object blob: there is no attribute XYZ"])
+		.contains_exactly(["Object blob: Attributes's changes has no entry XYZ"])
 
 
 func test_an_attribute_change_must_be_whole() -> void:
 	assert_array(_problems([_entry("Blob"), _entry("Attributes", {}, {"changes": {"STR": 1.5}})])) \
-		.contains_exactly(["Object blob: attribute change STR must be a whole number"])
+		.contains_exactly(["Object blob: Attributes's changes entry STR must be a whole number"])
 
 
 func test_attribute_values_hold_only_changes() -> void:
 	assert_array(_problems([_entry("Blob"), _entry("Attributes", {}, {"level": 1.0})])).contains_exactly(
-		["Object blob: Attributes takes only changes"]
+		["Object blob: Attributes has no value level"]
 	)
 
 

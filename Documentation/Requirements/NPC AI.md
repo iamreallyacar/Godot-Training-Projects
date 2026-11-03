@@ -10,43 +10,52 @@ Party member and resident respawn is in [[Requirements/Death#Resident and Party 
 - Consistent, Respawns and Replaced are tags
 - A Consistent NPC is the same character in every playthrough
 - A Respawning NPC returns 7 days after death
-- A Replaced NPC leaves a place in its NPC settlement that is refilled by a new NPC of the same class on the weekly cycle (see [[Requirements/Time#Weekly Cycle]])
+- A Replaced NPC who is dead leaves a place in its NPC settlement that is refilled by a new NPC of the same class on the weekly cycle (see [[Requirements/Time#Weekly Cycle]])
 - The new NPC is not the dead NPC
 - A recruited NPC respawns 7 days after death, whatever its tags
-- A resident, livestock and party member counts as recruited
+- A resident and livestocks counts as recruited
 - A Healer revives a dead party member or resident immediately (see [[Requirements/Settlement#NPC Classes]])
 
 ## NPC Presets
 
-- The NPC kinds are content presets: named bundles of the Consistent, Respawns, Replaced and Wanders tags and a starting group
+- The NPC kinds are content presets: named bundles of the Consistent, Respawns, and Replaced tags and a starting group
 - This table is content, to be moved to content data
 
-| Preset | Consistent | Respawns | Replaced | Wanders | Starting Group |
-| :--- | :---: | :---: | :---: | :---: | :--- |
-| Unique NPC | Yes | Yes | No | [?] | [?] |
-| Persistent generated NPC | No | Yes | No | [?] | [?] |
-| Fixed-class NPC | No | No | Yes | [?] | Default Friendly |
-| Random NPC | No | No | No | Yes | Default Neutral |
-| Boss monster | Yes | No | No | [?] | [?] |
-| Named monster | No | No | No | [?] | [?] |
-| Ordinary enemy | No | No | No | [?] | [?] |
+| Preset              | Consistent | Respawns | Replaced | Default Relation |
+| :------------------ | :--------: | :------: | :------: | :--------------- |
+| Story Unique NPC    |    Yes     |   Yes    |    No    | Friendly         |
+| Town Profession NPC |     No     |    No    |   Yes    | Friendly         |
+| Named NPC           |     No     |    No    |    No    | Neutral          |
+| Random NPC          |     No     |    No    |    No    | Neutral          |
+| Story boss monster  |    Yes     |    No    |    No    | Hostile          |
+| Random boss monster |     No     |    No    |    No    | Hostile          |
+| Ordinary monster    |     No     |    No    |    No    | Hostile          |
 
-- Unique NPCs are the same in every playthrough
-- Fixed-class NPCs are the NPCs of the classes in [[Requirements/Settlement#NPC Classes]]
-- Boss monsters are the same in every playthrough
-- Named monsters are strong monsters that spawn randomly, for example in random dungeons
+- Story Unique NPCs and Story Boss Monsters are the same in every playthrough
+- Town Profession NPCs are the NPCs of the classes in [[Requirements/Settlement#NPC Classes]]
+- Named NPCs are neutral strong NPCs that spawn randomly
+- Random NPCs are regular neutral NPCs that spawn randomly
 
 # Behavior
 
-- AI behaviours are tags on computer-controlled Actors: Wanders, Party Follower and Selfish
+- AI behaviours are tags on computer-controlled actors
+- AI behaviours affect the character's choice of objectives
+- Behaviour: stray, party member, resident, livestock, unrecruited master
+
+# Objectives
+
+- Idle is triggered when none of the other objectives are triggered
+- Combat is triggered when party member or the character is attacked, or when another npc who is hostile to the character is within sight.
+- Escape is triggered in place of combat if character is an unrecruited master.
+- Sleep is triggered when resident or livestock, and sleep is 0.
+- Eat is triggered when resident or livestock, and hunger is 0.
 
 ## Sight
 
-- Every character has a sight range
+- Every character's sight range is 8
 - Sight range is a circle; its radius in tiles is set per species in content
-- [Provisional] Sight range: Human 8, Slime 6, Troll 7
-- Raises to the sight range from other mechanics add to the species sight range
-- A character sees an enemy that is inside its sight range
+
+---
 
 ## Enemy Behavior
 
@@ -63,11 +72,6 @@ Party member and resident respawn is in [[Requirements/Death#Resident and Party 
 - A character that loses sight of the Enemy walks to the last tile where it saw it
 - A character that reaches that tile and does not see the Enemy stops chasing
 - [Provisional] Loading a save ends every chase, as it clears movement paths
-
-## Wandering
-
-- An NPC with the Wanders tag wanders across the map
-- The Random NPC preset has the Wanders tag
 
 ## Party Member Behavior
 

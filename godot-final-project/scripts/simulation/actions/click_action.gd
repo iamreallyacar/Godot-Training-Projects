@@ -4,8 +4,13 @@ extends Action
 # the click does (see Requirements/Objects.md, Click Resolution)
 
 const TYPE: String = "click"
-const KEYS: Array[String] = ["button", "focus", "tile", "type"]
 const BUTTONS: Array[String] = [Interaction.LEFT, Interaction.RIGHT]
+static var SHAPE: ValueShape = ValueShape.new({
+	"type": ValueShape.text([TYPE]),
+	"button": ValueShape.text(BUTTONS),
+	"tile": ValueShape.vector2i(),
+	"focus": ValueShape.integer(),
+})
 
 var _button: String
 var _tile: Vector2i
@@ -25,23 +30,15 @@ func _init(button: String, tile: Vector2i, focus: int) -> void:
 
 # Returns what is wrong with an action's shape. Actions come from clients, who are not trusted
 static func problems(message: Dictionary) -> Array[String]:
-	var found: Array[String] = SaveChecks.key_problems("A click", message, KEYS)
-	if not found.is_empty():
-		return found
-	if not BUTTONS.has(message["button"]):
-		found.append("A click's button must be one of %s" % [BUTTONS])
-	if not message["tile"] is Vector2i:
-		found.append("A click's tile must be a Vector2i")
-	if not message["focus"] is int:
-		found.append("A click's focus must be an object id")
-	return found
+	return SHAPE.problems("A click", message, false)
 
 
 # Makes the action of a checked message
 static func from_message(message: Dictionary) -> Action:
-	var button: String = message["button"]
-	var tile: Vector2i = message["tile"]
-	var focus: int = message["focus"]
+	var read: Dictionary = SHAPE.read(message)
+	var button: String = read["button"]
+	var tile: Vector2i = read["tile"]
+	var focus: int = read["focus"]
 	return ClickAction.new(button, tile, focus)
 
 

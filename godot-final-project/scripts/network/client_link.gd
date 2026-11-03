@@ -18,10 +18,16 @@ var _peer: ENetMultiplayerPeer = ENetMultiplayerPeer.new()
 var _address: String = ""
 var _is_open: bool = false
 
+# What this client tells the host to join; sent once the connection is up
+var _identity: Dictionary = {}
+var _has_said_hello: bool = false
+
 
 # Starts connecting to a host; a blank address means this machine. An address that cannot be used
-# returns its error, and an unanswered one ends in closed
-func open(address: String, port: int) -> Error:
+# returns its error, and an unanswered one ends in closed. The host refuses a client whose identity (see
+# JoinCheck) differs from its own, which ends in closed with the reason
+func open(address: String, port: int, identity: Dictionary) -> Error:
+	_identity = identity
 	_address = LOCALHOST if address.strip_edges().is_empty() else address.strip_edges()
 	var error: Error = _peer.create_client(_address, port)
 	if error != OK:
@@ -39,6 +45,7 @@ func poll() -> void:
 	if not _is_open:
 		return
 	_peer.poll()
+	_say_hello_once()
 	while _is_open and _peer.get_available_packet_count() > 0:
 		var message: Dictionary = _peer.get_var()
 		_read(message)
@@ -50,6 +57,14 @@ func poll() -> void:
 func close() -> void:
 	_is_open = false
 	_peer.close()
+
+
+# Tells the host who this client is, as soon as there is a connection to tell it through
+func _say_hello_once() -> void:
+	if _has_said_hello or _peer.get_connection_status() != MultiplayerPeer.CONNECTION_CONNECTED:
+		return
+	_has_said_hello = true
+	_send(_identity, LinkMessage.HELLO)
 
 
 # Passes on what the host said

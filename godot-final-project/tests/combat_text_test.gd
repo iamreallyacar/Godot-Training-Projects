@@ -5,7 +5,7 @@ extends GdUnitTestSuite
 
 # Returns a client that knows the new game, and the host it joined
 func _joined_client() -> GameClient:
-	var host: GameHost = GameHost.new(NewGame.start())
+	var host: GameHost = GameHost.new(TestContent.world())
 	var client: GameClient = GameClient.new()
 	host.join(client)
 	return client

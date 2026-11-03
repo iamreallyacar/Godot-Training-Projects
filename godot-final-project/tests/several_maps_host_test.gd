@@ -18,7 +18,7 @@ var _exit_tile: Vector2i
 
 # Starts every test with two clients on the start map
 func before_test() -> void:
-	_host = GameHost.new(NewGame.start())
+	_host = GameHost.new(TestContent.world())
 	_first = _joined_client()
 	_second = _joined_client()
 	for object: GameObject in _host.world.start_map().objects:

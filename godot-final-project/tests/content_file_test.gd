@@ -46,6 +46,14 @@ func _write(file_name: String, text: String) -> void:
 	file.close()
 
 
+func test_a_section_no_file_holds_comes_back_empty() -> void:
+	_write("a.json", JSON.stringify({"retired_ids": ["old"]}))
+	var content: Dictionary = ContentFile.load_folder(FOLDER)
+	assert_array(content["tags"]).is_empty()
+	assert_dict(content["objects"]).is_empty()
+	assert_array(content["retired_ids"]).is_equal(["old"])
+
+
 func test_every_file_in_the_folder_is_read_as_one() -> void:
 	_write("a.json", JSON.stringify(GOOD))
 	_write("b.json", JSON.stringify(EMPTY))

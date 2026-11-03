@@ -19,7 +19,7 @@ var _ran: Array[Dictionary] = []
 
 
 func before_test() -> void:
-	_content = ContentFile.load_folder(ContentFile.FOLDER)
+	_content = TestContent.content()
 	_world = NewGame.from_content(_content)
 	_clock = _world.clock
 	_turns = TurnCycle.new(_world)

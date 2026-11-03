@@ -2,12 +2,6 @@ class_name ContentShapeChecks
 extends RefCounted
 # Checks that content files have the keys and types the other checks and the game read
 
-const FILE_TYPES: Dictionary[String, int] = {
-	"tags": TYPE_ARRAY,
-	"objects": TYPE_ARRAY,
-	"new_game": TYPE_ARRAY,
-	"retired_ids": TYPE_ARRAY,
-}
 const OBJECT_TYPES: Dictionary[String, int] = {"id": TYPE_STRING, "tags": TYPE_ARRAY}
 const TAG_ENTRY_TYPES: Dictionary[String, int] = {
 	"tag": TYPE_STRING,
@@ -29,24 +23,35 @@ static func problems(files: Dictionary) -> Array[String]:
 	return found
 
 
-# Returns what is wrong with the shape of one file
+# Returns what is wrong with the shape of one file. A file holds the sections it needs and no others
 static func _file_problems(path: String, file: Variant) -> Array[String]:
 	if not file is Dictionary:
 		return ["%s: is not a JSON object" % path]
 	var read: Dictionary = file
-	var found: Array[String] = _key_problems(path, read, FILE_TYPES)
+	var found: Array[String] = []
+	for key: String in read:
+		if not ContentSections.has(key):
+			found.append("%s: has unknown key %s" % [path, key])
+		elif not read[key] is Array:
+			found.append("%s: %s has the wrong type" % [path, key])
 	if not found.is_empty():
 		return found
 
-	# The lists are there, so what is in them can be looked at
-	var tags: Array = read["tags"]
-	var objects: Array = read["objects"]
-	var placements: Array = read["new_game"]
-	var retired_ids: Array = read["retired_ids"]
-	found.append_array(_tag_problems(path, tags))
-	found.append_array(_object_problems(path, objects))
-	found.append_array(_placement_problems(path, placements))
-	found.append_array(_retired_problems(path, retired_ids))
+	# Every section there is a list, so its items can be looked at
+	for section: ContentSection in ContentSections.all():
+		if read.has(section.key):
+			var items: Array = read[section.key]
+			found.append_array(_section_problems(path, section, items))
+	return found
+
+
+# Returns what is wrong with the items of one section
+static func _section_problems(path: String, section: ContentSection, items: Array) -> Array[String]:
+	var found: Array[String] = []
+	for index: int in items.size():
+		var where: String = "%s, %s %d" % [path, section.item_name, index]
+		var item_problems: Array[String] = section.item_problems.call(where, items[index])
+		found.append_array(item_problems)
 	return found
 
 
@@ -72,34 +77,25 @@ static func _item_problems(where: String, item: Variant, types: Dictionary[Strin
 	return _key_problems(where, read, types)
 
 
-# Returns what is wrong with the tag declarations; TagDefinition says what a declaration has
-static func _tag_problems(path: String, tags: Array) -> Array[String]:
-	var found: Array[String] = []
-	for index: int in tags.size():
-		var where: String = "%s, tag %d" % [path, index]
-		var item_problems: Array[String] = _item_problems(where, tags[index], TagDefinition.DATA_TYPES)
-		found.append_array(item_problems)
-		if item_problems.is_empty() and tags[index]["name"] == "":
-			found.append("%s: has an empty name" % where)
+# Returns what is wrong with a tag declaration; TagDefinition says what one has
+static func tag_problems(where: String, tag: Variant) -> Array[String]:
+	var found: Array[String] = _item_problems(where, tag, TagDefinition.DATA_TYPES)
+	if found.is_empty() and tag["name"] == "":
+		found.append("%s: has an empty name" % where)
 	return found
 
 
-# Returns what is wrong with the objects and the tags they list
-static func _object_problems(path: String, objects: Array) -> Array[String]:
-	var found: Array[String] = []
-	for index: int in objects.size():
-		var where: String = "%s, object %d" % [path, index]
-		var item_problems: Array[String] = _item_problems(where, objects[index], OBJECT_TYPES)
-		found.append_array(item_problems)
-		if not item_problems.is_empty():
-			continue
+# Returns what is wrong with an object and the tags it lists
+static func object_problems(where: String, object: Variant) -> Array[String]:
+	var found: Array[String] = _item_problems(where, object, OBJECT_TYPES)
+	if not found.is_empty():
+		return found
 
-		# The object has the right keys, so its own fields can be read
-		var object: Dictionary = objects[index]
-		var tag_entries: Array = object["tags"]
-		if object["id"] == "":
-			found.append("%s: has an empty id" % where)
-		found.append_array(_tag_entry_problems(where, tag_entries))
+	# The object has the right keys, so its own fields can be read
+	var tag_entries: Array = object["tags"]
+	if object["id"] == "":
+		found.append("%s: has an empty id" % where)
+	found.append_array(_tag_entry_problems(where, tag_entries))
 	return found
 
 
@@ -111,23 +107,19 @@ static func _tag_entry_problems(where: String, tag_entries: Array) -> Array[Stri
 	return found
 
 
-# Returns what is wrong with the objects a new game places
-static func _placement_problems(path: String, placements: Array) -> Array[String]:
-	var found: Array[String] = []
-	for index: int in placements.size():
-		var where: String = "%s, placement %d" % [path, index]
-		var item_problems: Array[String] = _item_problems(where, placements[index], PLACEMENT_TYPES)
-		found.append_array(item_problems)
-		if not item_problems.is_empty():
-			continue
+# Returns what is wrong with an object a new game places
+static func placement_problems(where: String, placement: Variant) -> Array[String]:
+	var found: Array[String] = _item_problems(where, placement, PLACEMENT_TYPES)
+	if not found.is_empty():
+		return found
 
-		# The placement has the right keys, so its fields can be read
-		var offset: Array = placements[index]["offset"]
-		var map: float = placements[index]["map"]
-		if not _is_offset(offset):
-			found.append("%s: offset must be two whole numbers" % where)
-		if not PropertyCatalog.is_whole(map) or not NewGame.has_map(int(map)):
-			found.append("%s: there is no map %s" % [where, map])
+	# The placement has the right keys, so its fields can be read
+	var offset: Array = placement["offset"]
+	var map: float = placement["map"]
+	if not _is_offset(offset):
+		found.append("%s: offset must be two whole numbers" % where)
+	if not PropertyCatalog.is_whole(map) or not NewGame.has_map(int(map)):
+		found.append("%s: there is no map %s" % [where, map])
 	return found
 
 
@@ -136,10 +128,8 @@ static func _is_offset(value: Array) -> bool:
 	return value.size() == 2 and PropertyCatalog.is_whole(value[0]) and PropertyCatalog.is_whole(value[1])
 
 
-# Returns what is wrong with the list of retired ids
-static func _retired_problems(path: String, retired_ids: Array) -> Array[String]:
-	var found: Array[String] = []
-	for retired: Variant in retired_ids:
-		if not retired is String:
-			found.append("%s: retired id %s is not text" % [path, retired])
-	return found
+# Returns what is wrong with a retired id
+static func retired_problems(where: String, retired: Variant) -> Array[String]:
+	if not retired is String:
+		return ["%s: is not text" % where]
+	return []

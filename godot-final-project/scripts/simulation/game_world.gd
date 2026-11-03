@@ -167,6 +167,24 @@ func move(object: GameObject, where: Place) -> void:
 		object_with_id(where.container_id).contents.append(object)
 
 
+# Adds a tag to an object in the world, as a rule in play does. Does nothing if the object has it. Whoever calls
+# this tells clients of what changed, as no result is made here
+func gain_tag(object: GameObject, new_tag: ObjectTag) -> void:
+	if object.has_tag(new_tag.tag_name):
+		return
+	object.add_tag(new_tag)
+	new_tag.on_added(object)
+	_tags_changed(object)
+
+
+# Takes a tag from an object in the world, as a rule in play does. Whoever calls this tells clients too
+func lose_tag(object: GameObject, tag_name: StringName) -> void:
+	var lost: ObjectTag = object.tag(tag_name)
+	object.remove_tag(tag_name)
+	lost.on_removed(object)
+	_tags_changed(object)
+
+
 # Takes an object out of the world; what it holds must have gone somewhere first
 func remove(object: GameObject) -> void:
 	assert(object.contents.is_empty(), "Object %d still holds objects, and nothing says where they go" % object.id)
@@ -308,3 +326,11 @@ func _leave(object: GameObject) -> void:
 		map_with_id(from.map_id).depart(object)
 	elif from.is_in_container():
 		object_with_id(from.container_id).contents.erase(object)
+
+
+# Tells an object's tags that the set changed, and its map to check its Actor tag
+func _tags_changed(object: GameObject) -> void:
+	for held: ObjectTag in object.tags():
+		held.on_tags_changed(object)
+	if object.place.is_on_map():
+		map_with_id(object.map_id).refresh_actor(object)

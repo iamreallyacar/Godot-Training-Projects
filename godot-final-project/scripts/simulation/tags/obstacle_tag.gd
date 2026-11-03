@@ -17,6 +17,10 @@ static var DEFINITION: TagDefinition = TagDefinition.from_data({
 })
 
 
+# It has no values
+static var VALUES: ValueShape = ValueShape.new()
+
+
 # Makes the tag
 func _init() -> void:
 	super(DEFINITION)
