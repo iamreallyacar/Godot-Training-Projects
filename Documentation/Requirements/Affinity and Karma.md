@@ -12,42 +12,29 @@
 
 ## Tiers
 
-- Nemesis: Affinity of -500 or below
-- Hated: Affinity from -499 to -250
-- Disliked: Affinity from -249 to -100
-- Distrustful: Affinity from -99 to -1
-- Neutral: Affinity from 0 to 99
-- Friendly: Affinity from 100 to 249
-- Trusted: Affinity from 250 to 499
-- Loved: Affinity from 500 to 749
-- Devoted: Affinity of 750 or above
+- Enmity: Affinity of -51 or below
+- Hate: Affinity from -50 to -31
+- Dislike: Affinity from -30 to -11
+- Neutral: Affinity from -10 to 24
+- Approved: Affinity from 25 to 49
+- Friendly: Affinity from 50 to 74
+- Respected: Affinity from 75 to 99
+- Intimate: Affinity from 100 to 149
+- Fond: Affinity from 150 to 199
+- Love: Affinity from 200 to 499
+- LoveLove: Affinity from 500 to 999
+- LoveLoveLove: Affinity from 1000 and above
 
 ## Tier Effects
 
-- A Nemesis NPC has every Hated tier effect
-- A Nemesis NPC chases the player while both are on the same map
-- A Nemesis NPC chases the player even when it cannot see the player
-- A Hated NPC is an Enemy of the player's group
-- A Disliked NPC refuses dialogue with the player
-- A Disliked NPC applies a severe trade price penalty to the player
-- [Conflict] A Disliked NPC refuses dialogue, but Store is a dialogue option and the penalty applies to trade: does refusal leave Store open, or does the penalty never apply?
-- A Distrustful NPC is reluctant in dialogue with the player
-- A Distrustful NPC applies a minor trade price penalty to the player
-- [Provisional] The severe penalty is 50 and the minor penalty is 15 (see [[Requirements/Settlement#Trade Prices]])
-- A Neutral NPC offers standard dialogue and basic commerce to the player
-- A Friendly NPC offers the player a challenge duel (see [[Requirements/Humiliation#Challenge Duels]])
-- A Trusted pet allows the player to change its equipment
-- A Loved NPC offers intimate dialogue to the player
-- A Devoted master becomes a resident (see [[Requirements/Companions#NPC Master]])
-- Negative tier effects do not apply to the player's slaves
-- Negative tier effects do not apply to the player's pets
-- A hostile tier effect applies only to the group of the player whose Affinity caused it
+- Respected: Non recruited NPC allows challenge duel, NPC pet allows directly interacting with their equipment slot
+- Love: allows NPC masters to be recruited into as resident
+- Other tiers have no planned effect yet
 
 ## Changing Affinity
 
 - Gifting an item to an NPC raises its Affinity towards the player
-- The Affinity gained from a gift is based on the item's value
-- Enemy NPCs cannot be gifted
+- Affinity Gain = [?]
 - A master's Affinity changes are in [[Requirements/Companions#NPC Master]]
 
 # Karma

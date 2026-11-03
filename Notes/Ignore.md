@@ -1,8 +1,10 @@
 # Ignore
 
+Current blockers: no fast way to get information
+
 ## List of inspected files:
 
-1. Affinity and Karma
+1. Affinity and Karma - read
 2. Appearance
 3. Auto Combat
 4. Buildings
