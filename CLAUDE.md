@@ -111,6 +111,7 @@ These descriptions are pointers, not content. Open and read the relevant files; 
 - Documentation/Agent Task List.md: current phase, next steps and backlog for agents
 - Documentation/Agent Notepad.md: notepad for agents to keep information that are important to bring to the next session but don't fit elsewhere
 - Documentation/Bug Tracker.md: track unresolved bugs
+- Documentation/Test Manual.md: the user's manual playtest checks; update it whenever what is playable changes
 - Documentation/Architecture.md: structure of the code, where to add new code
 - Documentation/Asset List.md: used to track implementation of assets; tracks placeholder asset and whether it has been replaced with real assets
 - godot-final-project/: the Godot project; its structure is in `Documentation/Architecture.md`

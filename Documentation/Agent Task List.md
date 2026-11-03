@@ -6,7 +6,7 @@ A Hardening Slice follows every feature slice: it fixes what the feature slice s
 
 ## Next Session
 
-- The Second Slice and the Hardening Slice are built; the user tests the game, then says which system comes next
+- The Second Slice and the Hardening Slice are built; the user tests the game with `Documentation/Test Manual.md`, then says which system comes next. Its checks stay in step with what is playable
 - `tools/audit_requirements.py` fails from the user's own requirement edits, not from code: `Teams#Relations` no longer exists (cited by `relations_test.gd`, `viewer_snapshot_test.gd`, `world_system_test.gd`, and a Slice Status row), and `export_preset_test.gd` has no citation. Fix them when the user finishes vetting those files
 - `Documentation/Architecture.md` is at about 37,000 characters: review it against its 30,000 mark early next session
 

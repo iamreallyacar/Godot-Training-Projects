@@ -1,7 +1,5 @@
 # Ignore
 
-Current blockers: no fast way to get information
-
 ## List of inspected files:
 
 1. Affinity and Karma - read, audited 1,
@@ -23,7 +21,7 @@ Current blockers: no fast way to get information
 17. Magic
 18. Minigames
 19. Multiplayer
-20. NPC AI
+20. NPC AI - in progress
 21. Progression
 22. Quests
 23. Save and Load

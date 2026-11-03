@@ -8,6 +8,7 @@
 - [[Agent Notepad]]: notes agents keep between sessions
 - [[Architecture]]: where to add things, host and client, checks
 - [[Bug Tracker]]
+- [[Test Manual]]: manual playtest checks for what is built now
 - [[Asset List]]: placeholder assets and whether they are replaced
 - [[Ideas]]: the user's ideas and undecided items, not requirements; agents ignore it
 - `Story/`: the user's storyline writing
