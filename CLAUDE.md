@@ -46,9 +46,9 @@
 - Use `Label: value` for numbers and short facts
 - Keep correct grammar; fragments are fine; drop a word only if the line still has one meaning
 - Link only when the rule depends on the target, as `[[File#Heading]]`
-- Use a table only for a grid of data, with no padding spaces; content tables move to `godot-final-project/data/`
+- Use a table only for a grid of data, with no padding spaces; content tables move to `godot-final-project/data/content/`
 - Keep headings stable: tests and Slice Status cite them
-- Replace outdated text in the same edit; never append beside it, and keep no history, dates or session notes
+- Replace outdated text in the same edit; never append beside it. Agent documents (the task list and Architecture) keep no history, dates or session notes
 - These rules apply to new text and to existing lines when a task touches them; there is no dedicated rewrite pass
 
 ## VERIFICATION

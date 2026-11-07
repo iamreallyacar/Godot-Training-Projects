@@ -15,7 +15,7 @@ A Hardening Slice follows every feature slice: it fixes what the feature slice s
 - The documentation is being reorganized: documents move to the repository root one at a time, each with a single job, and no fact is written in two places. Done so far: `README.md` (scope, design principles, requirement index), `CLAUDE.md` and `Requirements/`. Still in `Documentation/`: this task list, Architecture, Bug Tracker, Test Manual and Asset List. `OLD CLAUDE.md` is kept for reference until the reorganization ends
 - The Second Slice and the Hardening Slice are built; the user tests the game with `Documentation/Test Manual.md`, then says which system comes next. Its checks stay in step with what is playable
 - `tools/audit_requirements.py` fails from the user's own requirement edits, not from code: `Teams#Relations` no longer exists (cited by `relations_test.gd`, `viewer_snapshot_test.gd`, `world_system_test.gd`, and a Slice Status row), and `export_preset_test.gd` has no citation. Fix them when the user finishes vetting those files
-- `Documentation/Architecture.md` is at about 37,000 characters: review it against its 30,000 mark early next session
+- `Documentation/Architecture.md` is at about 40,000 characters: review it against its 30,000 mark early next session
 
 ## Hardening Slice
 
