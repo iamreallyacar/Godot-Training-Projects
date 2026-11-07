@@ -289,7 +289,7 @@ Implementation is tracked by requirement heading, not by line, so requirements n
 
 - A test file cites each heading it checks, under its top comment: `# Covers: Requirements/Arithmetic#curve`
 - A test file that checks no requirement has no citation
-- Slice Status in `Documentation/Agent Task List.md` gives each heading the current slice needs a status and says what is missing
+- Slice Status in `TASKS.md` gives each heading the current slice needs a status and says what is missing
 - Status is Done, Partial or Not started
 - Done means the whole heading can be played in the real game, not only that a test passes
 - Code that passes its tests but is not used in play yet is Partial

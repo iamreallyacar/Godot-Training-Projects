@@ -1,15 +1,17 @@
-# General
+# User Interface
+
+## General
 
 - Screen: 1280 x 720
 - Player-facing text is English only; there are no translation keys
 - No accessibility options (such as colorblind modes or text scaling) are planned
 
-# Dialogue Window
+## Dialogue Window
 
 - Talking to an NPC opens a window listing all its dialogue options (for example Store or Humiliation Treatment)
 - There are no branching dialogue trees and no speech bubbles
 
-# Title Screen
+## Title Screen
 
 - Title Screen has a New Game Button
 - New Game Button opens the Character Creation Screen
@@ -34,7 +36,7 @@
 - [Provisional] Until Character Creation exists, the New Game Button starts the game at once
 - [Provisional] Join Game shows that it is connecting, and New Game and Join Game wait until it ends; an address that does not answer ends it after about 30 seconds with a message
 
-# Pause Menu
+## Pause Menu
 
 - Pressing Esc toggles the Pause Menu open and closed
 - Pause Menu does not pause game
@@ -51,7 +53,7 @@
 - Exit to Title Button quits the game and switches to the Title Screen
 - Exit to Desktop Button closes the game
 
-# Character Creation
+## Character Creation
 
 - Character Creation screen has an Appearance Editor taking up the right half
 - Character Creation screen has a Character Editor taking up the left half
@@ -67,7 +69,7 @@
 - Character Editor has a Create Button
 - Create Button confirms the creation of a new save and starts the game
 
-# Save List
+## Save List
 
 - Save List shows a list of all Save Entries with the most recently saved at the top
 - Save Entries show the save file name, Character Name, Time Played, and Last Saved Date and Time
@@ -81,7 +83,7 @@
 - Save List has a Back Button
 - Back Button returns to the previous screen
 
-# Settings
+## Settings
 
 - Settings Screen has a Back Button
 - Back Button returns to the previous screen
@@ -94,7 +96,7 @@
 - Settings Screen has a Game Settings Tab if in game
 - Game Settings Tab has Auto Attack Settings Section
 
-# Game Screen
+## Game Screen
 
 - Camera follows the Player Character
 - Game Screen has a Tool Belt on the Bottom Center
@@ -110,7 +112,7 @@
 - Game Screen has an Announcement Log on the top left, below the Clock
 - Game Screen has an Event Log on the top left, below the Announcement Log
 
-## Clock
+### Clock
 
 - Clock shows the current time
 - Clock shows the current day of the week
@@ -118,16 +120,16 @@
 - Clock shows when time is held on the player's map (see [[Requirements/Turn Rules#Hold]])
 - Clock shows who is holding
 
-## Announcement Log
+### Announcement Log
 
 - Announcement Log displays world announcements
 
-## Event Log
+### Event Log
 
 - Event Log displays combat events
 - Event Log displays dialogues
 
-## Tool Belt
+### Tool Belt
 
 - Left-clicking a tool onto a Tool Belt slot assigns it to that slot
 - Right-clicking an inactive tool on the Tool Belt slot holds that tool
@@ -135,7 +137,7 @@
 - Right-clicking a different tool slot in the Tool Belt switches to holding that tool
 - Right-clicking a tool inside the Inventory directly holds that tool
 
-## HUD
+### HUD
 
 - HUD has a HP bar
 - HP bar displays HP and Max HP
@@ -144,7 +146,7 @@
 - HUD has a HGR bar
 - HUD has a SLP bar
 
-## Inventory
+### Inventory
 
 - Inventory Window shows the slot count of the player character's Inventory (set in content)
 - Pressing I toggles the Inventory Window open and closed
@@ -157,7 +159,7 @@
 - Closing the Inventory Window puts held items back into the inventory
 - Grabbing an item or furniture does not close the Inventory Window
 
-### Left Click
+#### Left Click
 
 - Left-clicking an occupied inventory slot picks up the item onto the cursor
 - Left-clicking an empty slot while holding an item places the item in that slot
@@ -169,18 +171,18 @@
 - Clicking outside the Inventory Window drops the held item onto the player's tile
 - Dropping an item takes one turn
 
-### Right Click
+#### Right Click
 
 - Right-clicking an item in the inventory follows the Inventory Right-Click Ranking (see [[Requirements/Objects#Inventory Right-Click Ranking]])
 
-### Middle Click
+#### Middle Click
 
 - Middle-clicking an item in the inventory opens a Context Menu with its outranked interactions and the actions not handled by left or right click (see [[Requirements/Inventory#Mouse Controls]])
 - Context Menu for food has an option to grab it as a carried item for gifting
 - Context Menu for building parts has an option to grab them as a carried item
 - Context Menu for furniture has an option to grab it as a carried item
 
-## Info Hub
+### Info Hub
 
 - Info Hub shows the object in focus, whatever its tags (see [[Requirements/Controls#Focus]])
 - Info Hub disappears completely when no object is in focus
@@ -191,7 +193,7 @@
 - Info Hub Row 2 shows the HP, SP, STA, HGR and SLP the object has
 - When a tile has other objects the player can see, Info Hub shows a count of them (e.g. "+2 more")
 
-# World Map Screen
+## World Map Screen
 
 On the world map, hovering over entities is disabled, and the Info Hub displays the Danger rating of the player's current tile.
 

@@ -37,7 +37,7 @@
 - Gifting to an NPC is capped at once per in-game day per NPC
 - Each 100 Moni of item value from a gift or master confiscation gives 1 Affinity
 
-# Ground Items
+## Ground Items
 
 - Items on the ground sit on a map tile with a stack count
 - Walking onto a tile picks up the objects on it that have no Actor tag automatically

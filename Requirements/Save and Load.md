@@ -1,4 +1,6 @@
-# Saving
+# Save and Load
+
+## Saving
 
 - Only the host can save and load (see [[Requirements/Multiplayer#Host Controls]])
 - Each save file records when it was saved
@@ -15,7 +17,7 @@
 - Save files cannot be duplicated or copied in-game
 - [Provisional] Until Character Creation exists, a game takes its save number the first time it is saved
 
-## Autosave
+### Autosave
 
 - Autosaves write to the current game's save file
 - The game autosaves when the host changes maps
@@ -23,7 +25,7 @@
 - Client actions never trigger an autosave
 - Client map changes never trigger an autosave
 
-## Leaving
+### Leaving
 
 - Loading, returning to the title, quitting or closing the window warns if there are unsaved changes
 - There is no warning when there are no unsaved changes
@@ -31,7 +33,7 @@
 - The unsaved-changes warning has a "Don't ask again" option
 - The multiplayer host warning is in [[Requirements/Multiplayer#Host Controls]]
 
-# Save Contents
+## Save Contents
 
 - A save stores the entire game world
 - [Provisional] A save stores the world seed, apart from the random numbers of play, and the next map id, so a map's id is never used again
@@ -49,7 +51,7 @@
 - [Provisional] An object that exists in no location is stored as nowhere, with where it comes back to if anything says, so a character whose player has left is stored with the map and tile it left
 - [Provisional] Of a tag's properties, a save stores only those its own copy has on top of what the tag declares, so a change to content data reaches objects in existing saves
 
-# Loading
+## Loading
 
 - The Save List lets the host pick any save (see [[Requirements/User Interface#Save List]])
 - The Title Screen Resume Button loads the most recent save (see [[Requirements/User Interface#Title Screen]])

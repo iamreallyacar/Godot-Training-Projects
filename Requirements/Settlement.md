@@ -1,4 +1,6 @@
-# Terminology
+# Settlement
+
+## Terminology
 
 - A settlement is any map claimed by a faction
 - A player settlement is a settlement claimed by the player faction
@@ -10,7 +12,7 @@
 - A Settlement Management Board can only be used in player settlements
 - Using a Settlement Management Board opens its window
 
-# Starting Settlement
+## Starting Settlement
 
 - A new world starts with one player settlement
 - All players start in that settlement
@@ -18,7 +20,7 @@
 - The starting settlement is not related to any NPC settlement
 - Starting settlement world map tile: [?]
 
-# Claiming a Settlement
+## Claiming a Settlement
 
 - Any wild map can be claimed
 - A dungeon cannot be claimed
@@ -32,7 +34,7 @@
 - Settlements cannot be abandoned
 - Settlements do not reset on the weekly cycle (see [[Requirements/Time#Weekly Cycle]])
 
-## Land Deeds
+### Land Deeds
 
 - Land Deed and Relocation Deed are use-effect tags on items, like Edible and Readable (see [[Requirements/Items]])
 - Land Deeds can be bought from officials in NPC settlements
@@ -40,7 +42,7 @@
 - The price of Land Deeds doubles after every Land Deed purchase
 - The Land Deed price is shared by all players
 
-## Relocation Deeds
+### Relocation Deeds
 
 - Deferred: not in the first version (see [[README#First-Version Scope]])
 - Relocation Deeds can be bought from officials in NPC settlements
@@ -54,7 +56,7 @@
 - The moved settlement fully replaces the destination tile's map
 - The old tile becomes an unclaimed wild map and resets like other wild maps (see [[Requirements/Time#Weekly Cycle]])
 
-# Home Settlement
+## Home Settlement
 
 - Each player has exactly one Home Settlement
 - Each player chooses their own Home Settlement
@@ -63,7 +65,7 @@
 - Several players can have the same Home Settlement
 - Players who die wake up at their Home Settlement (see [[Requirements/Death#Player Death]])
 
-# Settlement Attributes
+## Settlement Attributes
 
 - Player settlements have a Danger rating of 0
 - NPC settlements have a Danger rating of 0
@@ -75,7 +77,7 @@
 - Livestock do not count towards Population
 - NPC factions do not attack player settlements
 
-# Building
+## Building
 
 - Players can build on any map
 - Players can build in player settlements
@@ -84,7 +86,7 @@
 - Structures built on wild maps are deleted on the weekly reset (see [[Requirements/Time#Weekly Cycle]])
 - Structures built in settlements are kept permanently
 
-## Carrying Furniture
+### Carrying Furniture
 
 - Carrying, placing and retrieving furniture, walls and doors are mechanics of the Placeable tag
 - Grabbing a building part or furniture makes the character carry it
@@ -98,7 +100,7 @@
 - Moving this way does not cancel the carried furniture
 - Left-clicking the player character while carrying furniture puts it away (see [[Requirements/Controls#Terminology]])
 
-## Retrieving Structures
+### Retrieving Structures
 
 - Right-clicking placed furniture with empty hands grabs it as carried furniture
 - Right-clicking placed walls with empty hands grabs them as carried furniture
@@ -113,7 +115,7 @@
 - Retrieving structures works the same in wild maps, player settlements and NPC settlements
 - Retrieving structures in an NPC settlement lowers the player's Karma (see [[Requirements/Affinity and Karma#Karma]])
 
-# Ladders
+## Ladders
 
 - Ladders can be bought
 - Ladders can be crafted
@@ -137,7 +139,7 @@
 - Clicking a ladder tile while standing on it toggles between the Ground Floor and the First Floor
 - Pathfinding between floors routes characters through the ladder
 
-# Production Queue
+## Production Queue
 
 - The Settlement Management Board has a production queue for crafting orders
 - A player can assign an NPC resident to a production station through the Settlement Management Board
@@ -145,7 +147,7 @@
 - Crafting orders consume materials from settlement storage
 - Finished items are deposited into settlement storage
 
-# Storage
+## Storage
 
 - Storage is a tag that requires the Inventory tag; any object can have it
 - The Storage tag holds a shared toggle, a filter and a priority slider
@@ -175,7 +177,7 @@
 	- A chest has 100 slots
 	- A chest is 10 slots wide and 10 slots tall
 
-# Shipping
+## Shipping
 
 - Shipping is a tag that requires the Inventory tag; a shipping chest is an object with the Shipping tag
 - The Shipping tag has a filter that works like the Storage filter
@@ -186,7 +188,7 @@
 - [Provisional] The remainder is given 1 Moni at a time to the online player characters in slot order
 - [Provisional] Each object sells for `Item Value × 25 / 100`, which is the Sell Price with no CHA Discount or Tier Penalty (see Trade Prices)
 
-# NPC Classes
+## NPC Classes
 
 NPC settlement sizes are in [[Requirements/World#Map Sizes]]. Weekly replacement of dead Fixed-class NPCs is in [[Requirements/Time#Weekly Cycle]].
 
@@ -206,7 +208,7 @@ NPC settlement sizes are in [[Requirements/World#Map Sizes]]. Weekly replacement
 - An Official sells Land Deeds (see [[Requirements/Settlement#Land Deeds]])
 - An Official sells Relocation Deeds (see [[Requirements/Settlement#Relocation Deeds]])
 
-# Trade Prices
+## Trade Prices
 
 - [Provisional] CHA Discount is `CHA × 50 / (100 + CHA)`, using the CHA of the player character trading
 - [Provisional] Tier Penalty is 50 from a Disliked NPC, 15 from a Distrustful NPC and otherwise 0 (see [[Requirements/Affinity and Karma#Tier Effects]])

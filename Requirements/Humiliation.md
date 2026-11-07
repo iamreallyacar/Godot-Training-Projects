@@ -38,7 +38,7 @@
 - If the player has enough Moni in their inventory, the cost is deducted and Humiliation is set to 0
 - If the player does not have enough Moni, nothing is deducted and Humiliation is set to 100
 
-# Challenge Duels
+## Challenge Duels
 
 - Challenge duels can be fought against any NPC
 - Only objects with the Character tag offer a challenge
@@ -61,7 +61,7 @@
 - A recruited NPC becomes the player's pet (see [[Requirements/Companions#Pets]])
 - A recruited NPC becomes a resident
 
-# Memory of Defeat
+## Memory of Defeat
 
 - Memory of Defeat applies only to players
 - Memory of Defeat applies only in challenge duels

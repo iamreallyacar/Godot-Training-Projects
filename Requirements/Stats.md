@@ -75,16 +75,16 @@
 
 | Attribute | Name       | Scales                                           | Raised By |
 | :-------- | :--------- | :----------------------------------------------- | :--- |
-| **STR**   | Strength   | Max Carry Weight, Max HP                         | Skills, food |
-| **END**   | Endurance  | Max Stamina, Max HP, Max Carry Weight            | Skills, food |
-| **DEX**   | Dexterity  | ToHit (see [[Requirements/Hit Rules#Hit Check]]) | Skills, food |
-| **PER**   | Perception | ToEva (see [[Requirements/Hit Rules#Hit Check]]) | Skills, food |
-| **LER**   | Learning   | Max SP                                           | Skills, food |
-| **WIL**   | Will       | Max HP, Max SP                                   | Skills, food |
-| **CHA**   | Charisma   | Merchant trade prices, such as at the Slave Merchant and the Pet Merchant | Trading skill, food (which foods is not defined yet) |
-| **MAG**   | Magic      | Max SP                                           | Skills [?], food [?] |
-| **SPD**   | Speed      | How long the character's turns last (see [[Requirements/Turn Rules#Next Turn]]) | Breakthrough, cultivation |
-| **LUK**   | Luck       | Luck-based events, such as loot drops            | Breakthrough, traits, gear |
+| STR   | Strength   | Max Carry Weight, Max HP                         | Skills, food |
+| END   | Endurance  | Max Stamina, Max HP, Max Carry Weight            | Skills, food |
+| DEX   | Dexterity  | ToHit (see [[Requirements/Hit Rules#Hit Check]]) | Skills, food |
+| PER   | Perception | ToEva (see [[Requirements/Hit Rules#Hit Check]]) | Skills, food |
+| LER   | Learning   | Max SP                                           | Skills, food |
+| WIL   | Will       | Max HP, Max SP                                   | Skills, food |
+| CHA   | Charisma   | Merchant trade prices, such as at the Slave Merchant and the Pet Merchant | Trading skill, food (which foods is not defined yet) |
+| MAG   | Magic      | Max SP                                           | Skills [?], food [?] |
+| SPD   | Speed      | How long the character's turns last (see [[Requirements/Turn Rules#Next Turn]]) | Breakthrough, cultivation |
+| LUK   | Luck       | Luck-based events, such as loot drops            | Breakthrough, traits, gear |
 
 ## Stat Catalog
 
@@ -92,24 +92,24 @@
 
 | Stat | Key | Purpose | Scaled By | Restored / Raised By |
 | :--- | :--- | :--- | :--- | :--- |
-| **Health** | HP / Max HP | Life pool; reaching 0 defeats the character | END, STR, WIL | Natural regeneration each turn, sleeping, food, items |
-| **Spirit** | SP / Max SP | Consumed by cultivation breakthroughs (see [[Requirements/Cultivation]]) | MAG, WIL, LER | Natural regeneration each turn, sleeping, meditation |
-| **Stamina** | Stamina / Max Stamina | Spent when performing actions | END, all skills | Restored by sleeping |
-| **Hunger** | Hunger / Max Hunger | Drains over time | | Restored by eating food |
-| **Sleep** | Sleep / Max Sleep | Drains over time | | Restored by sleeping |
+| Health | HP / Max HP | Life pool; reaching 0 defeats the character | END, STR, WIL | Natural regeneration each turn, sleeping, food, items |
+| Spirit | SP / Max SP | Consumed by cultivation breakthroughs (see [[Requirements/Cultivation]]) | MAG, WIL, LER | Natural regeneration each turn, sleeping, meditation |
+| Stamina | Stamina / Max Stamina | Spent when performing actions | END, all skills | Restored by sleeping |
+| Hunger | Hunger / Max Hunger | Drains over time | | Restored by eating food |
+| Sleep | Sleep / Max Sleep | Drains over time | | Restored by sleeping |
 
 ### Carry Weight
 
 | Stat | Key | Purpose | Scaled By | Restored / Raised By |
 | :--- | :--- | :--- | :--- | :--- |
-| **Carry Weight** | Max Carry Weight | Maximum weight the inventory can hold (see [[Requirements/Inventory]]) | STR, END | |
+| Carry Weight | Max Carry Weight | Maximum weight the inventory can hold (see [[Requirements/Inventory]]) | STR, END | |
 
 ### Armor
 
 | Stat | Key | Purpose | Scaled By | Restored / Raised By |
 | :--- | :--- | :--- | :--- | :--- |
-| **Protection** | Protection | Defence value that reduces physical damage (see [[Requirements/Hit Rules#Protection Reduction]]) | | Worn armor (see [[Requirements/Equipment#Armor]]) |
-| **Dodge** | Dodge | Evade value used in the hit check (see [[Requirements/Hit Rules#Hit Check]]) | | Worn armor (see [[Requirements/Equipment#Armor]]) |
+| Protection | Protection | Defence value that reduces physical damage (see [[Requirements/Hit Rules#Protection Reduction]]) | | Worn armor (see [[Requirements/Equipment#Armor]]) |
+| Dodge | Dodge | Evade value used in the hit check (see [[Requirements/Hit Rules#Hit Check]]) | | Worn armor (see [[Requirements/Equipment#Armor]]) |
 
 ### Elements
 
@@ -117,4 +117,4 @@
 
 | Stat | Key | Purpose | Scaled By | Restored / Raised By |
 | :--- | :--- | :--- | :--- | :--- |
-| **Fire, Water, Earth, Metal, Wood** | Elements | Element damage, technique scaling and resistance | | Cultivation tiers, breakthroughs |
+| Fire, Water, Earth, Metal, Wood | Elements | Element damage, technique scaling and resistance | | Cultivation tiers, breakthroughs |

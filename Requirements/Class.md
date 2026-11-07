@@ -18,15 +18,15 @@ This table is content, to be moved to content data.
 
 | Class | Starting Stat Modifiers | Starting Skills | Starting Traits |
 | :--- | :--- | :--- | :--- |
-| **Farmer** | | | |
-| **Warrior** | | | |
-| **Archer** | | | |
-| **Cultivator** | | | |
-| **Healer** | | | |
-| **General Merchant** | | | |
-| **Slave Merchant** | | | |
-| **Blacksmith** | | | |
-| **Tavern Keeper** | | | |
-| **Pet Merchant** | | | |
-| **Therapist** | | | |
-| **Official** | | | |
+| Farmer | | | |
+| Warrior | | | |
+| Archer | | | |
+| Cultivator | | | |
+| Healer | | | |
+| General Merchant | | | |
+| Slave Merchant | | | |
+| Blacksmith | | | |
+| Tavern Keeper | | | |
+| Pet Merchant | | | |
+| Therapist | | | |
+| Official | | | |

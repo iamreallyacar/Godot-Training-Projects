@@ -5,9 +5,9 @@ import glob, os, re, sys
 
 TOOLS_DIR = os.path.dirname(os.path.abspath(__file__))
 GODOT_DIR = os.path.dirname(TOOLS_DIR)
-DOCS_DIR = os.path.join(os.path.dirname(GODOT_DIR), 'Documentation')
-REQUIREMENTS_DIR = os.path.join(os.path.dirname(GODOT_DIR), 'Requirements')
-TASK_LIST = os.path.join(DOCS_DIR, 'Agent Task List.md')
+REPOSITORY_DIR = os.path.dirname(GODOT_DIR)
+REQUIREMENTS_DIR = os.path.join(REPOSITORY_DIR, 'Requirements')
+TASK_LIST = os.path.join(REPOSITORY_DIR, 'TASKS.md')
 
 STATUS_SECTION = '## Slice Status'
 STATUSES = ['Done', 'Partial', 'Not started']

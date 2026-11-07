@@ -29,11 +29,11 @@
 
 | Quality | Bonus |
 | :--- | :--- |
-| **Poor** | -1 |
-| **Normal** | 0 |
-| **Good** | +1 |
-| **Excellent** | +2 |
-| **Masterwork** | +3 |
+| Poor | -1 |
+| Normal | 0 |
+| Good | +1 |
+| Excellent | +2 |
+| Masterwork | +3 |
 
 ### Rolling Quality
 
@@ -44,11 +44,11 @@
 
 | Quality | Not Crafted | Crafted |
 | :--- | :--- | :--- |
-| **Poor** | [Provisional] 0 to 19 | [Provisional] 0 to 19 |
-| **Normal** | [Provisional] 20 to 79 | [Provisional] 20 to 79 |
-| **Good** | [Provisional] 80 to 94 | [Provisional] 80 to 109 |
-| **Excellent** | [Provisional] 95 to 98 | [Provisional] 110 to 139 |
-| **Masterwork** | [Provisional] 99 | [Provisional] 140 or more |
+| Poor | [Provisional] 0 to 19 | [Provisional] 0 to 19 |
+| Normal | [Provisional] 20 to 79 | [Provisional] 20 to 79 |
+| Good | [Provisional] 80 to 94 | [Provisional] 80 to 109 |
+| Excellent | [Provisional] 95 to 98 | [Provisional] 110 to 139 |
+| Masterwork | [Provisional] 99 | [Provisional] 140 or more |
 
 - Pasture is a farmable crop consumed by livestock for production (deferred with livestock production, see [[Requirements/Settlement Jobs#Livestock]])
 - Every item takes one slot

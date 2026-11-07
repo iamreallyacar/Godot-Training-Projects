@@ -1,4 +1,6 @@
-# Affinity
+# Affinity and Karma
+
+## Affinity
 
 - Affinity is a tag; the Character tag includes it (see [[Requirements/Characters]])
 - Only objects with the Affinity tag can be gifted and have Affinity tiers
@@ -10,7 +12,7 @@
 - Affinity is divided into 9 tiers
 - Each NPC's tier towards a player is decided by its Affinity towards that player
 
-## Tiers
+### Tiers
 
 - Enmity: Affinity of -51 or below
 - Hate: Affinity from -50 to -31
@@ -25,19 +27,19 @@
 - LoveLove: Affinity from 500 to 999
 - LoveLoveLove: Affinity from 1000 and above
 
-## Tier Effects
+### Tier Effects
 
 - Respected: Non recruited NPC allows challenge duel, NPC pet allows directly interacting with their equipment slot
 - Love: allows NPC masters to be recruited into as resident
 - Other tiers have no planned effect yet
 
-## Changing Affinity
+### Changing Affinity
 
 - Gifting an item to an NPC raises its Affinity towards the player
 - Affinity Gain = [?]
 - A master's Affinity changes are in [[Requirements/Companions#NPC Master]]
 
-# Karma
+## Karma
 
 - Karma is a property of the Character tag
 - Karma changes only while the character is controlled by a player

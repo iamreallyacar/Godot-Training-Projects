@@ -41,12 +41,12 @@ Relations (Enemy, Neutral, Friendly) are in [[Requirements/Teams]].
 
 | Category | Option | Behavior |
 | :--- | :--- | :--- |
-| **Attack** | Melee | Always engages adjacent targets using equipped melee weapons |
-| **Attack** | Ranged | Attacks targets from a distance using the ranged slot weapon |
-| **Attack** | Adaptive | Uses melee when the target is adjacent, ranged when far |
-| **Targeting** | Closest | Selects the Enemy with the smallest tile distance |
-| **Targeting** | Lowest HP | Selects the Enemy with the lowest absolute HP |
-| **Targeting** | Lowest HP percentage | Selects the Enemy with the lowest percentage of max HP |
-| **Chase** | Chase | Keeps walking towards the target until adjacent or in range |
-| **Chase** | Switch Target | Retargets to the next priority Enemy if the current one runs away |
-| **Chase** | Stop | Cancels Auto Combat if the target moves out of immediate engagement |
+| Attack | Melee | Always engages adjacent targets using equipped melee weapons |
+| Attack | Ranged | Attacks targets from a distance using the ranged slot weapon |
+| Attack | Adaptive | Uses melee when the target is adjacent, ranged when far |
+| Targeting | Closest | Selects the Enemy with the smallest tile distance |
+| Targeting | Lowest HP | Selects the Enemy with the lowest absolute HP |
+| Targeting | Lowest HP percentage | Selects the Enemy with the lowest percentage of max HP |
+| Chase | Chase | Keeps walking towards the target until adjacent or in range |
+| Chase | Switch Target | Retargets to the next priority Enemy if the current one runs away |
+| Chase | Stop | Cancels Auto Combat if the target moves out of immediate engagement |

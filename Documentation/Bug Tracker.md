@@ -1,4 +1,6 @@
-# Open
+# Bug Tracker
+
+## Open
 
 - `BUG-8` A combat text from just before a client is sent to the Title Screen shows again when it rejoins - Low
 	- Symptoms: after a load sent the client away within 0.8 seconds of its last attack, a faded "1" stood over the empty tile once it joined again

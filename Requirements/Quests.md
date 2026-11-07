@@ -4,7 +4,7 @@
 - Quest types are main quests and town quests
 - Completing or failing a quest changes Karma (see [[Requirements/Affinity and Karma#Karma]])
 
-# Main Quests
+## Main Quests
 
 - All players share main quest progress
 - Players can ignore the main quest
@@ -17,7 +17,7 @@
 - Main quest progress does not lock settlement growth
 - Main quests reward items and equipment
 
-# Town Quests
+## Town Quests
 
 - Town quests are side quests
 - Town quests are independent of the main quest
@@ -40,7 +40,7 @@
 - The town quest types are Monster Extermination and Item Delivery
 - An Item Delivery quest is turned in by giving the item to the quest giver NPC or at the quest board directly
 
-## Monster Extermination
+### Monster Extermination
 
 - An extermination quest moves the party to an instanced map with target monsters
 - Defeating all monsters on the map wins the quest
@@ -49,7 +49,7 @@
 - [Provisional] The quest map spawns `min(20, 3 + Quest Level / 5)` target monsters at the Quest Level
 - Stepping off the edge of the quest map retreats and fails the quest
 
-## Rewards
+### Rewards
 
 - Every town quest's base pay is Moni plus one other currency (see [[Requirements/Items#Currency]])
 - Base pay currency besides Moni: [?]
@@ -59,7 +59,7 @@
 - Each quest currency is an item with the Currency tag; which ones exist is content
 - Completing a town quest gives 10 Reputation
 
-# Reputation
+## Reputation
 
 - Reputation is tracked for each player character
 - NPCs do not have Reputation

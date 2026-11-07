@@ -4,7 +4,7 @@
 - Cultivating passively costs no SP
 - Reading a manual costs no SP
 
-# Tiers
+## Tiers
 
 - The cultivation tiers are Mortal, Refining and Foundation
 - A new player character starts at Mortal
@@ -15,17 +15,17 @@
 - The Potential bonus raises the base Potential of every attribute (see [[Requirements/Progression#Potential]])
 - The Potential bonus does not raise skill Potential
 
-## Tier Catalog
+### Tier Catalog
 
 These values will become named constants so they can be tweaked.
 
 | Tier | Rank | Potential bonus | Spd bonus | Total Potential bonus | Total Spd bonus |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Mortal** | 0 | +0 | +0 | +0 | +0 |
-| **Refining** | 1 | +25 | +10 | +25 | +10 |
-| **Foundation** | 2 | +25 | +10 | +50 | +20 |
+| Mortal | 0 | +0 | +0 | +0 | +0 |
+| Refining | 1 | +25 | +10 | +25 | +10 |
+| Foundation | 2 | +25 | +10 | +50 | +20 |
 
-# Map SP
+## Map SP
 
 - Each map has its own SP
 - Each map has a max SP
@@ -33,11 +33,11 @@ These values will become named constants so they can be tweaked.
 - Max SP per map: [?]; map SP regeneration rate: [?]
 - How meditation works and the SP it restores: [?]
 
-# Breakthrough
+## Breakthrough
 
 - A breakthrough advances a character to the next tier
 
-## Requirements
+### Requirements
 
 - A breakthrough requires enough cultivation exp from manuals (see [[Requirements/Cultivation#Manuals]])
 - Cultivation exp per tier: [?]; exp per manual: [?]
@@ -45,7 +45,7 @@ These values will become named constants so they can be tweaked.
 - The breakthrough manual is consumed when the breakthrough starts
 - A breakthrough has no other requirements
 
-## Process
+### Process
 
 - A breakthrough takes 100 turns (1 in-game hour)
 - During a breakthrough the character has the Breaking Through status effect, which stops it moving or acting; it ends when the breakthrough ends
@@ -58,14 +58,14 @@ These values will become named constants so they can be tweaked.
 - If the map's SP and the character's SP are both used up before the 100 turns end, the breakthrough fails
 - A successful breakthrough advances the character to the next tier
 
-## Failure Penalties
+### Failure Penalties
 
 - A failed breakthrough gives negative status effects lasting several days (see [[Requirements/Status Effects]])
 - Failure effects: duration [?], stacking [?], penalty [?]
 - A failed breakthrough permanently reduces stats
 - Stats reduced and by how much: [?]
 
-# Manuals
+## Manuals
 
 - A manual is an item with the Readable tag; reading it applies its effects, as eating applies an Edible item's effects
 - Where manuals are obtained: [?]; NPCs can read them: [?]

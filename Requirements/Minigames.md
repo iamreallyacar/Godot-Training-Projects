@@ -1,4 +1,6 @@
-# Taiko Drum
+# Minigames
+
+## Taiko Drum
 
 - Deferred: not in the first version (see [[README#First-Version Scope]])
 - Taiko Drum is a rhythm game

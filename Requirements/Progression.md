@@ -1,11 +1,13 @@
-# Terminology
+# Progression
+
+## Terminology
 
 - An attribute is a stat with its own level, exp and Potential (see [[Requirements/Stats#Attributes]])
 - STR, END, DEX, PER, LER, WIL, CHA and MAG can be levelled by skills and food
 - SPD, LUK, Max HP, Max SP, Max Stamina, Max Carry Weight and the elements cannot be levelled by skills or food (see [[Requirements/Stats#Stat Catalog]])
 - Raw exp is exp before Potential is applied
 
-# Potential
+## Potential
 
 - Each attribute has its own Potential
 - Each skill has its own Potential
@@ -20,7 +22,7 @@
 - [Provisional] A level-up lowers the temporary part by `max(1, Potential / 10)`, using the Potential before the level-up
 - [Provisional] Each time a character sleeps, every temporary part below 0 rises by `max(1, -Temporary Part / 2)`
 
-# Skill Exp
+## Skill Exp
 
 - Performing an action gives raw skill exp
 - Skill exp is `Raw Skill Exp × (max(Potential, 10) / (100 + 25 × Skill Level))`
@@ -30,7 +32,7 @@
 - Each skill level-up gives the character 10 character exp
 - There is no skill level cap
 
-# Attribute Exp
+## Attribute Exp
 
 - Each skill trains one attribute (see [[Requirements/Skills#Skill Catalog]])
 - Raw attribute exp from a skill equals the skill exp gained
@@ -43,7 +45,7 @@
 - How attributes scale stats is in [[Requirements/Stats#Attributes]]
 - There is no attribute level cap
 
-# Character Exp
+## Character Exp
 
 - A character levels up when it reaches the character exp for its next level
 - Character exp for the next level is `50 + 30 × Character Level`
@@ -52,7 +54,7 @@
 - A character level-up gives +1 trait point and nothing else
 - There is no character level cap
 
-# Starting Levels
+## Starting Levels
 
 - Each species tag adds its starting attribute and skill levels (see [[Requirements/Species]])
 - Each class tag then adds its modifiers (see [[Requirements/Class]])

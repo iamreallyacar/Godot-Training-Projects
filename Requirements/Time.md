@@ -1,4 +1,6 @@
-# World Clock
+# Time
+
+## World Clock
 
 The turn system itself (Next Turn, who acts first, when time moves) is in [[Requirements/Turn Rules]]. This file covers how the clock and calendar are counted.
 
@@ -12,7 +14,7 @@ The turn system itself (Next Turn, who acts first, when time moves) is in [[Requ
 - A map where time is not moving is frozen and does not simulate (see [[Requirements/Turn Rules#When Time Moves]])
 - [Provisional] Something scheduled for a tick happens on exactly that tick, before any Actor ready on it acts; several on one tick happen in the order they were scheduled
 
-# Calendar
+## Calendar
 
 - A week has 7 days
 - The days of the week are Sunday, Monday, Tuesday, Wednesday, Thursday, Friday and Saturday, in that order
@@ -25,11 +27,11 @@ The turn system itself (Next Turn, who acts first, when time moves) is in [[Requ
 - A new world starts at 06:00 on Sunday, Day 1 of Month 1, Year 543
 - There are no seasons and no weather
 
-# Weekly Cycle
+## Weekly Cycle
 
 The weekly cycle happens at the start of each week, on Sunday at 00:00.
 
-## Map Reset
+### Map Reset
 
 - Every map that is not a settlement resets
 - A reset map regenerates its terrain
@@ -45,7 +47,7 @@ The weekly cycle happens at the start of each week, on Sunday at 00:00.
 - A moved object with no settlement goes back to where it spawned
 - Settlements do not reset (see [[Requirements/Settlement]])
 
-## Other Weekly Events
+### Other Weekly Events
 
 - Every character's Humiliation drops by 1 (deferred with the Humiliation value, see [[README#First-Version Scope]])
 - Dead Fixed-class NPCs in NPC settlements are replaced by new NPCs

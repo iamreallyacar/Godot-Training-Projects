@@ -1,8 +1,10 @@
-# Maps
+# World
+
+## Maps
 
 A map is any explorable area. A local map is a map that is entered from the world map.
 
-## Map Properties
+### Map Properties
 
 - Maps use a square tile grid, not isometric
 - Tiles: 48 x 48
@@ -12,7 +14,7 @@ A map is any explorable area. A local map is a map that is entered from the worl
 - A settlement is any map claimed by a faction (see [[Requirements/Settlement]])
 - Settlements have a Danger rating of 0
 
-## Map Sizes
+### Map Sizes
 
 - Wild maps are 50 x 50 tiles
 - Dungeon layers are 50 x 50 tiles
@@ -21,14 +23,14 @@ A map is any explorable area. A local map is a map that is entered from the worl
 - Player settlements can expand up to 100 x 100 tiles
 - Player settlement expansion: method [?], steps [?], cost [?]
 
-## Terrain
+### Terrain
 
 - Every tile has a ground
 - [Provisional] The grounds are grass, forest floor and water
 - [Provisional] Nothing can stand on water
 - [Provisional] A map's ground is kept in the save, as it is not worked out again from the seed: rules can change it
 
-## Biomes
+### Biomes
 
 Biomes use placeholder tile art until dedicated art is provided. A settlement is not a biome.
 
@@ -36,16 +38,16 @@ This table is content, to be moved to content data.
 
 | Biome | Tile Texture | Terrain Features | Typical Resources |
 | :--- | :--- | :--- | :--- |
-| **Field** | Grass / Dirt | Open flatlands, plains | Wild herbs, seeds |
-| **Forest** | Grass / Forest | Dense tree groves | Wood logs, branches |
-| **Mountain** | Mountain stone | Rocky hills, stone ridges | Stone, ore deposits |
-| **Cave** | Cave floor / wall | Enclosed subterranean caverns | Deep minerals, gems |
-| **Beach** | Sand / Beach tile | Coastal sandy shoreline | Sand, clay, shells |
-| **Ocean** | Ocean water | Water barriers, islands | Water, fish |
+| Field | Grass / Dirt | Open flatlands, plains | Wild herbs, seeds |
+| Forest | Grass / Forest | Dense tree groves | Wood logs, branches |
+| Mountain | Mountain stone | Rocky hills, stone ridges | Stone, ore deposits |
+| Cave | Cave floor / wall | Enclosed subterranean caverns | Deep minerals, gems |
+| Beach | Sand / Beach tile | Coastal sandy shoreline | Sand, clay, shells |
+| Ocean | Ocean water | Water barriers, islands | Water, fish |
 
 - NPC settlements have a biome
 
-## Wild Map Generation
+### Wild Map Generation
 
 - [Provisional] Until the world map exists, a new game is two wild maps, a Field map and a Forest map, and the player starts on the center tile of the Field map
 - [Provisional] A Slime stands 3 tiles right and 2 up from the center of each First Slice map
@@ -60,7 +62,7 @@ This table is content, to be moved to content data.
 - A wild map is generated from its tile's biome
 - A wild map is generated from its tile's Danger rating
 
-## Danger
+### Danger
 
 - The overall danger level is 1 plus the lowest Reputation among player characters in play, divided by 100 and rounded down
 - A wild map's Danger rating is the overall danger level plus a random whole number from -5 to +5
@@ -71,7 +73,7 @@ This table is content, to be moved to content data.
 - After a reset, a map's Danger rating is generated again when a player next walks onto its world map tile
 - Reputation rules are in [[Requirements/Quests#Reputation]]
 
-## Enemy Spawning
+### Enemy Spawning
 
 - Enemy levels on a map are the map's Danger rating plus a random whole number from -3 to +3
 - Every whole number from -3 to +3 is equally likely
@@ -80,7 +82,7 @@ This table is content, to be moved to content data.
 - [Provisional] A wild map spawns `min(20, 5 + Danger Rating / 2 + rnd(6))` enemies
 - Which content entries spawn in each biome is content
 
-## Fog of War
+### Fog of War
 
 - Fog of war applies to local maps only
 - Each player has their own fog of war
@@ -88,7 +90,7 @@ This table is content, to be moved to content data.
 - Tiles a player sees become explored for that player only
 - Fog of war is cleared when a map resets (see [[Requirements/Time#Weekly Cycle]])
 
-### Tile Vision
+#### Tile Vision
 
 - Each tile is in one of three states for each player: Visible, Explored but not visible, or Not explored
 - Visible tiles are bright
@@ -98,11 +100,11 @@ This table is content, to be moved to content data.
 - Explored but not visible tiles do not show real-time updates until they become Visible again
 - Not explored tiles are covered in grey mist
 
-# World Map
+## World Map
 
 The world map connects all local maps. It has no fog of war and is fully visible.
 
-## Layout
+### Layout
 
 - The world map is an infinite grid of square tiles
 - The world map is generated procedurally using Simplex noise
@@ -115,14 +117,14 @@ The world map connects all local maps. It has no fog of war and is fully visible
 - Dungeons have higher Danger ratings than wild maps
 - A player settlement is a world map tile that has been claimed
 
-## Roads
+### Roads
 
 - Roads are generated on the world map
 - Roads connect only NPC settlements
 - Roads look different from other world map tiles
 - Roads have no gameplay effect
 
-## Movement
+### Movement
 
 - A world map step is fast in map time and advances the clock by a large amount
 - A world map step costs 1 turn (see [[Requirements/Turn Rules#What a Turn Costs]])
@@ -136,7 +138,7 @@ The world map connects all local maps. It has no fog of war and is fully visible
 - Party members move with their player as a single unit
 - Party members are NPCs that a player has allowed to follow them
 
-## Entering and Leaving Maps
+### Entering and Leaving Maps
 
 - A player enters a local map by clicking the enter icon above their tile or pressing E
 - Entering a local map costs 0 turns
@@ -150,7 +152,7 @@ The world map connects all local maps. It has no fog of war and is fully visible
 - [Provisional] Taking a Trail is an ordinary step and costs its one turn
 - [Provisional] A Trail with an enemy character on its far side blocks the step
 
-# Dungeons
+## Dungeons
 
 - Deferred: not in the first version (see [[README#First-Version Scope]])
 - Each dungeon has several layers

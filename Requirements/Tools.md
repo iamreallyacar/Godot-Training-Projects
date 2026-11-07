@@ -46,10 +46,10 @@ The Target and Output columns are content, to be moved to content data.
 
 | Tool | Target | Output | Trained Skill |
 | :--- | :--- | :--- | :--- |
-| **Axe** | Trees, wooden stumps | Wood logs, branches | Carpentry |
-| **Pickaxe** | Rocks, stone walls, ore veins | Stone, ore, minerals | Mining |
-| **Shovel** | Soil, mud, sand tiles | Dirt, clay, sand | Digging |
-| **Hoe** | Dirt tiles | Tilled ground | Farming |
-| **Scythe** | Wild and farmed crops | Seeds | Farming |
-| **Fishing Rod** | Water tiles | [?] | Fishing |
-| **Hammer** | Placed furniture, walls and doors | Component materials (see [[Requirements/Settlement#Retrieving Structures]]) | None |
+| Axe | Trees, wooden stumps | Wood logs, branches | Carpentry |
+| Pickaxe | Rocks, stone walls, ore veins | Stone, ore, minerals | Mining |
+| Shovel | Soil, mud, sand tiles | Dirt, clay, sand | Digging |
+| Hoe | Dirt tiles | Tilled ground | Farming |
+| Scythe | Wild and farmed crops | Seeds | Farming |
+| Fishing Rod | Water tiles | [?] | Fishing |
+| Hammer | Placed furniture, walls and doors | Component materials (see [[Requirements/Settlement#Retrieving Structures]]) | None |

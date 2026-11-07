@@ -59,15 +59,15 @@ This table is content, to be moved to content data.
 
 | Equipment | Category | Slot | Associated Skill |
 | :--- | :--- | :--- | :--- |
-| **Sword** | Melee weapon | Hand | Sword |
-| **Mace** | Melee weapon | Hand | Mace |
-| **Spear** | Melee weapon | Hand | Spear |
-| **Dagger** | Melee weapon | Hand | Dagger |
-| **Bow** | Ranged weapon | Ranged | Bow |
-| **Crossbow** | Ranged weapon | Ranged | Crossbow |
-| **Gun** | Ranged weapon | Ranged | Gun |
-| **Shield** | Shield | Hand | Shield |
-| **Helmet** | Armor | Head | Light Armor or Heavy Armor |
-| **Chestplate** | Armor | Body | Light Armor or Heavy Armor |
-| **Leggings** | Armor | Legs | Light Armor or Heavy Armor |
-| **Boots** | Armor | Feet | Light Armor or Heavy Armor |
+| Sword | Melee weapon | Hand | Sword |
+| Mace | Melee weapon | Hand | Mace |
+| Spear | Melee weapon | Hand | Spear |
+| Dagger | Melee weapon | Hand | Dagger |
+| Bow | Ranged weapon | Ranged | Bow |
+| Crossbow | Ranged weapon | Ranged | Crossbow |
+| Gun | Ranged weapon | Ranged | Gun |
+| Shield | Shield | Hand | Shield |
+| Helmet | Armor | Head | Light Armor or Heavy Armor |
+| Chestplate | Armor | Body | Light Armor or Heavy Armor |
+| Leggings | Armor | Legs | Light Armor or Heavy Armor |
+| Boots | Armor | Feet | Light Armor or Heavy Armor |

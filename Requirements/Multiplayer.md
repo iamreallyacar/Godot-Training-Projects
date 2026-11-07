@@ -1,4 +1,6 @@
-# Joining
+# Multiplayer
+
+## Joining
 
 - A player can host a game session for others to join
 - A client joins by entering the host's IP address
@@ -11,7 +13,7 @@
 - [Provisional] A client joins by telling the host its game version and a hash of its content data; the host refuses a mismatch, the client stays on the Title Screen and sees why
 - [Provisional] A client that joins a full session is told so and stays on the Title Screen
 
-# Character Slots
+## Character Slots
 
 - Each save has 4 character slots
 - Each slot holds at most one player character
@@ -34,7 +36,7 @@
 - [Provisional] Until joining clients can pick a slot, a joining client takes the lowest slot no online player has
 - [Provisional] Until character creation exists, an empty slot gets a new character from the `player_character` content entry, standing beside the map center, one tile to the right for each slot after the first
 
-## Example
+### Example
 
 - The host H1 plays P1 in slot 1
 - Client H2 creates P2
@@ -42,7 +44,7 @@
 - In a later session, H2 joins first and picks P3
 - When H3 joins, H3 can pick P2 or create P4 in an empty slot
 
-# Shared World
+## Shared World
 
 - Turn rules are in [[Requirements/Turn Rules]]
 - The world clock is in [[Requirements/Time#World Clock]]
@@ -51,7 +53,7 @@
 - Entity movement and actions are shown to all connected clients
 - Players can be on different maps at the same time
 
-# Host Controls
+## Host Controls
 
 - Only the host can save and load (see [[Requirements/Save and Load]])
 - Only the host can change gameplay settings (see [[Requirements/User Interface#Settings]])

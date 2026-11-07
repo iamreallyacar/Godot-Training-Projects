@@ -1,4 +1,6 @@
-# Residents
+# Settlement Jobs
+
+## Residents
 
 Resident status, livestock status and conversion are in [[Requirements/Companions#Residents and Livestock]]. Storage is in [[Requirements/Settlement#Storage]].
 
@@ -9,7 +11,7 @@ Resident status, livestock status and conversion are in [[Requirements/Companion
 - A resident assigned to the party keeps their resident status
 - A resident assigned to the party counts towards Population
 
-# Work
+## Work
 
 - Work output is calculated once a day at 12:00
 - Work is abstract
@@ -27,7 +29,7 @@ Resident status, livestock status and conversion are in [[Requirements/Companion
 - The Fishing job trains the Fishing skill
 - Training job trains [?]
 
-# Food
+## Food
 
 - Storage objects can be shared or private (see [[Requirements/Settlement#Storage]])
 - Residents and livestock can use shared containers
@@ -35,7 +37,7 @@ Resident status, livestock status and conversion are in [[Requirements/Companion
 - Residents take food from a shared container where they find it
 - A resident that cannot find food does not die of starvation
 
-# Livestock
+## Livestock
 
 - Deferred: not in the first version (see [[README#First-Version Scope]])
 - Livestock as a companion status is in the first version (see [[Requirements/Companions#Residents and Livestock]]); their production below is deferred

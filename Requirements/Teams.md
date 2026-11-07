@@ -1,4 +1,6 @@
-# Groups
+# Teams
+
+## Groups
 
 - Every object with the Actor tag may belong to a party or be unaffiliated
 - Players belong to their own party by default and is the leader of their own party
@@ -7,19 +9,19 @@
 - NPCs may spawn in a party
 - Parties can have up to 8 members maximum
 
-# Relation
+## Relation
 
 - Each object with the Actor tag has a default relation and a current relation
 - Relations can be friendly, neutral, hostile
 
-# Default Relation
+## Default Relation
 
 - Residents/livestocks/pet/slaves/recruited masters have default relation set to friendly
 - NPC with default relation set to friendly will be hostile with NPC with default relation set to hostile
 - Player and their parties have default relation set to friendly
 - Which NPC presets start with which default relation is in [[Requirements/NPC AI#NPC Presets]].
 
-# Current Relation
+## Current Relation
 
 - Current relation applies individually
 - Current relation is initially set based on the character's default relation compared to the target's default relation
@@ -38,7 +40,7 @@
 - A Neutral or Friendly character is attacked directly by middle-clicking it and selecting Attack (see [[Requirements/Auto Combat#Single Attacks]])
 - Resetting current relation: [?]
 
-# Display
+## Display
 
 - Character names are colored by the viewing player's relation to the character
 - Names of player characters are blue, the viewer's own and other players'
@@ -46,10 +48,10 @@
 - Names of Enemies are red
 - Names of Neutral characters are white
 
-# Tiles
+## Tiles
 
 - Characters can share tiles with other characters who are not hostile to them
 
-# Fighting
+## Fighting
 
 - NPCs automatically fight whoever is hostile to them

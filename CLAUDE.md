@@ -15,7 +15,7 @@
 - Provisional: when a small piece that is easy to swap out later is missing, such as a formula or a number, put in the simplest option that fits and mark it `[Provisional]` so work continues; when the missing decision shapes future code, is hard to reverse, or other features or requirements will depend on it, stop and ask instead
 - Nothing silent: every rule, system or number you invent is marked `[Provisional]`
 - Open items and tasks: they only cover gaps, contradictions and work the user asked for, never ideas for new content (such as "are there bosses?" or "does Affinity decay?"); if a requirement works as written, there is no question to ask
-- Closing: when the user ends the session, update Next Session in the task list and every file the session's work changed; assume the next session starts fresh
+- Closing: when the user ends the session, update Next Session in `TASKS.md` and every file the session's work changed; assume the next session starts fresh
 
 ## CODING STYLE GUIDE
 
@@ -48,7 +48,7 @@
 - Link only when the rule depends on the target, as `[[File#Heading]]`
 - Use a table only for a grid of data, with no padding spaces; content tables move to `godot-final-project/data/content/`
 - Keep headings stable: tests and Slice Status cite them
-- Replace outdated text in the same edit; never append beside it. Agent documents (the task list and Architecture) keep no history, dates or session notes
+- Replace outdated text in the same edit; never append beside it. Agent documents (`TASKS.md` and Architecture) keep no history, dates or session notes
 - These rules apply to new text and to existing lines when a task touches them; there is no dedicated rewrite pass
 
 ## VERIFICATION
@@ -60,13 +60,13 @@
 ## PROJECT OVERVIEW
 
 - Title: Applied Insanity
-- Description: a turn-based, sandbox, roguelike RPG with base building elements. Heavily inspired by Elin, but with first-class multiplayer support and cultivation elements like in Amazing Cultivation Simulator
+- Description: under Description in `README.md`
 - Stack: Godot 4.7.2 with the Compatibility Renderer, GDScript, gdUnit4 for tests, Python for the tools in `godot-final-project/tools/`
 
 ## DIRECTORY
 
-- `README.md`: first-version scope, design principles, the requirement index and the open item tags
-- `Documentation/Agent Task List.md`: task list
+- `README.md`: the game's description, first-version scope, design principles, the requirement index and the open item tags
+- `TASKS.md`: task list
 - `Documentation/Architecture.md`: code architecture
 - `Requirements/`: requirement folder
 - `Documentation/Bug Tracker.md`: unresolved bugs

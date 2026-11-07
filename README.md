@@ -1,6 +1,8 @@
-# Applied Insanity
+# README
 
-The game's purpose and scope: what is in the first version, the design principles every system follows, and the index of the requirement files. The game's description and stack are under Project Overview in `CLAUDE.md`.
+## Description
+
+Applied Insanity is a turn-based, sandbox, roguelike RPG with base building elements. It is heavily inspired by Elin, but has first-class multiplayer support and cultivation elements like in Amazing Cultivation Simulator.
 
 ## First-Version Scope
 

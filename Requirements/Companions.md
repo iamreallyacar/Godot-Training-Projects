@@ -105,7 +105,7 @@ A master is an NPC that owns a player as a slave.
 - Paying a master off does not remove the NPC
 - A master cannot be paid off before they are a resident
 
-# Party
+## Party
 
 Party behavior is in [[Requirements/NPC AI#Party Member Behavior]].
 
@@ -114,7 +114,7 @@ Party behavior is in [[Requirements/NPC AI#Party Member Behavior]].
 - Pets, slaves and masters in the party all count towards the limit
 - Party members can be assigned from a settlement's residents
 
-# Offspring
+## Offspring
 
 - Deferred: not in the first version (see [[README#First-Version Scope]])
 - Talking to a nearby NPC whose Affinity towards the player is Loved or higher offers a mating option in the dialogue

@@ -1,9 +1,11 @@
-# NPC Design Principle
+# NPC AI
+
+## NPC Design Principle
 
 - NPCs follow the object model: what an NPC has and does comes from its tags (see [[Requirements/Objects]])
 - Any NPC can be recruited (see [[Requirements/Humiliation#Challenge Duels]] and [[Requirements/Companions#NPC Master]])
 
-# Death and Replacement
+## Death and Replacement
 
 Party member and resident respawn is in [[Requirements/Death#Resident and Party Member Death]].
 
@@ -16,7 +18,7 @@ Party member and resident respawn is in [[Requirements/Death#Resident and Party 
 - A resident and livestocks counts as recruited
 - A Healer revives a dead party member or resident immediately (see [[Requirements/Settlement#NPC Classes]])
 
-## NPC Presets
+### NPC Presets
 
 - The NPC kinds are content presets: named bundles of the Consistent, Respawns, and Replaced tags and a starting group
 - This table is content, to be moved to content data
@@ -36,13 +38,13 @@ Party member and resident respawn is in [[Requirements/Death#Resident and Party 
 - Named NPCs are neutral strong NPCs that spawn randomly
 - Random NPCs are regular neutral NPCs that spawn randomly
 
-# Behavior
+## Behavior
 
 - AI behaviours are tags on computer-controlled actors
 - AI behaviours affect the character's choice of objectives
 - Behaviour: stray, party member, resident, livestock, unrecruited master
 
-# Objectives
+## Objectives
 
 - Idle is triggered when none of the other objectives are triggered
 - Combat is triggered when party member or the character is attacked, or when another npc who is hostile to the character is within sight.
@@ -50,14 +52,12 @@ Party member and resident respawn is in [[Requirements/Death#Resident and Party 
 - Sleep is triggered when resident or livestock, and sleep is 0.
 - Eat is triggered when resident or livestock, and hunger is 0.
 
-## Sight
+### Sight
 
 - Every character's sight range is 8
 - Sight range is a circle; its radius in tiles is set per species in content
 
----
-
-## Enemy Behavior
+### Enemy Behavior
 
 - A character next to an Enemy attacks it
 - [Provisional] Of several Enemies next to it, a character attacks the one with the lowest id
@@ -73,7 +73,7 @@ Party member and resident respawn is in [[Requirements/Death#Resident and Party 
 - A character that reaches that tile and does not see the Enemy stops chasing
 - [Provisional] Loading a save ends every chase, as it clears movement paths
 
-## Party Member Behavior
+### Party Member Behavior
 
 - Party members have the Party Follower tag
 - Party members follow the player instead of wandering
@@ -83,13 +83,13 @@ Party member and resident respawn is in [[Requirements/Death#Resident and Party 
 - AI settings decide whether the party member fights enemies on its own
 - Each party member has its own combat preference
 
-## Selfish AI
+### Selfish AI
 
 - A master that is not yet a resident has the Selfish tag and fights using Selfish AI (see [[Requirements/Companions#NPC Master]])
 - Selfish AI does not help the player
 - Selfish AI only defends the master itself
 
-# Levelling
+## Levelling
 
 - NPCs eat food to gain attribute exp (see [[Requirements/Progression]])
 - NPCs level up on their own when they have enough exp

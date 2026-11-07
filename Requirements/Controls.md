@@ -33,7 +33,7 @@
 - Put Away: the grabbed item or furniture returns to the inventory
 - A character cannot hold a tool and grab at the same time
 
-# Pathfinding
+## Pathfinding
 
 - Left-clicking a tile pathfinds to it
 - If the destination is unreachable, pathfinding goes to the nearest reachable tile
@@ -49,7 +49,7 @@
 - Invalid moves cost no turn
 - Most interactions cost one turn unless stated otherwise
 
-# Field Interactions
+## Field Interactions
 
 - Clicks on tiles and objects follow click resolution (see [[Requirements/Objects#Click Resolution]])
 - Left-clicking outside the map follows [[Requirements/Controls#Pathfinding]]
@@ -57,13 +57,13 @@
 - Auto Combat and single attacks are in [[Requirements/Auto Combat]]
 - Attacking a Neutral or Friendly character is in [[Requirements/Teams#Attacking]]
 
-## Gifts
+### Gifts
 
 - Right-clicking a Friendly or Neutral character while grabbing an item gives it as a gift
 - The target must be within 1 tile
 - Gift rules are in [[Requirements/Inventory#Gifts]]
 
-## Throwing
+### Throwing
 
 - Throwing an item grabbed as an item throws it as an item
 - Throwing an item grabbed as furniture throws it as an item
@@ -80,7 +80,7 @@
 - A thrown item that hits a character drops on that character's tile
 - Placing a grabbed item or furniture takes one turn
 
-# Focus
+## Focus
 
 - Each tile has one object in focus
 - The tooltip, the Info Hub, left click, right click and middle click apply to the object in focus
@@ -100,7 +100,7 @@
 - Objects the player cannot see are skipped
 - The player's own character is never in focus; clicking the player's own tile uses the player's own interactions (see [[Requirements/Objects#Click Resolution]])
 
-## Edge Placed Objects
+### Edge Placed Objects
 
 - An 8-pixel border runs along each tile edge that has an Edge Placed object (see [[Requirements/Buildings]])
 - The cursor in that border puts the Edge Placed object in focus

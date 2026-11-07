@@ -1,4 +1,6 @@
-# Building Parts
+# Buildings
+
+## Building Parts
 
 - Walls, doors and ladders are built from mechanic tags: Edge Placed, Blocks Movement, Blocks Vision, Door and Ladder
 - Specific walls, doors and ladders are content
@@ -19,19 +21,19 @@
 - A door shows a closed visual when no character is on an adjacent tile
 - Ladders connect floors (see [[Requirements/Settlement#Ladders]])
 
-## Building Parts Catalog
+### Building Parts Catalog
 
 This table is content, to be moved to content data.
 
 | Structure | Placement | Blocks Movement | Blocks Vision |
 | :--- | :--- | :--- | :--- |
-| **Wall (Front)** | Horizontal tile edge | Yes | Yes |
-| **Wall (Side)** | Vertical tile edge | Yes | Yes |
-| **Door (Front)** | Horizontal tile edge | No, opens on pass | Yes when closed |
-| **Door (Side)** | Vertical tile edge | No, opens on pass | Yes when closed |
-| **Ladder** | Tile surface | No | No |
+| Wall (Front) | Horizontal tile edge | Yes | Yes |
+| Wall (Side) | Vertical tile edge | Yes | Yes |
+| Door (Front) | Horizontal tile edge | No, opens on pass | Yes when closed |
+| Door (Side) | Vertical tile edge | No, opens on pass | Yes when closed |
+| Ladder | Tile surface | No | No |
 
-# Production Stations
+## Production Stations
 
 Production stations are used by production skills and the production queue (see [[Requirements/Settlement#Production Queue]]).
 
@@ -54,9 +56,9 @@ This table is content, to be moved to content data.
 
 | Station | Production Skill |
 | :--- | :--- |
-| **Crafting Station** | Crafting |
-| **Carpentry Station** | Carpentry |
-| **Stonework Station** | Stonework |
-| **Blacksmith Station** | Blacksmithing |
-| **Cooking Station** | Cooking |
-| **Alchemy Table** | Alchemy |
+| Crafting Station | Crafting |
+| Carpentry Station | Carpentry |
+| Stonework Station | Stonework |
+| Blacksmith Station | Blacksmithing |
+| Cooking Station | Cooking |
+| Alchemy Table | Alchemy |
