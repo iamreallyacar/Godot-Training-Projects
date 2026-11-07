@@ -12,8 +12,7 @@ A Hardening Slice follows every feature slice: it fixes what the feature slice s
 
 ## Next Session
 
-- The documentation is being reorganized: documents move to the repository root one at a time, each with a single job, and no fact is written in two places. Done so far: `README.md`, `CLAUDE.md`, `TASKS.md`, `ARCHITECTURE.md` and `Requirements/`. Still in `Documentation/`: Bug Tracker, Test Manual and Asset List.
-- The Second Slice and the Hardening Slice are built; the user tests the game with `Documentation/Test Manual.md`, then says which system comes next. Its checks stay in step with what is playable
+- The Second Slice and the Hardening Slice are built; the user tests the game with `PLAYTEST.md`, then says which system comes next
 - `tools/audit_requirements.py` fails from the user's own requirement edits, not from code: `Teams#Relations` no longer exists (cited by `relations_test.gd`, `viewer_snapshot_test.gd`, `world_system_test.gd`, and a Slice Status row), and `export_preset_test.gd` has no citation. Fix them when the user finishes vetting those files
 
 ## Hardening Slice
@@ -122,8 +121,8 @@ None of this blocks building. Pick an item up only when the system it belongs to
 
 - Open items (`[?]`, `[Conflict]` and `[Provisional]`, see [[README#Open Items]]), which the user settles after playing them
 - Trading: its skill category and Needs column in the Skill Catalog
-- Enemy groupings: the user will rethink them, including the Wanders and starting group cells of the NPC presets in `NPC AI.md`
-- Replace the four 32 x 32 placeholder icons and the 32 x 48 character sprite in `Asset List.md` with 48 x 48 placeholders
+- Enemy groupings: the user will rethink them, including the Wanders and starting group cells of the NPC presets in `Requirements/NPC AI.md`
+- Replace the four 32 x 32 placeholder icons and the 32 x 48 character sprite in `ASSETS.md` with 48 x 48 placeholders
 - Move the remaining tables marked "content, to be moved to content data" into JSON when their systems are built; delete them from the requirement file only once they are in their new home
 - Rethink the weekly reset: world map steps advance the clock by 3 hours, so a week (56 steps) passes quickly, and the user expects the weekly cycle in `Requirements/Time.md` has to change
 - Research game design planning for the user, if they ask

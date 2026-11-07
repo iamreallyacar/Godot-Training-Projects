@@ -1,4 +1,4 @@
-# Test Manual
+# PLAYTEST
 
 Manual playtest checks for what is built now, played on a normal New Game. Each check names the requirement heading it checks, so a failure points to a rule. Agents add, change or remove checks whenever what is playable changes.
 
@@ -6,10 +6,10 @@ Manual playtest checks for what is built now, played on a normal New Game. Each 
 
 - Run the game from the editor, or with `godot --path godot-final-project` from the repository root. A second window for multiplayer is a second run of the same command
 - Keep the Output panel or the terminal visible. Any red error or `SCRIPT ERROR` fails the check you were doing, even if the game looks fine. Known: `BUG-7` (an X11 `BadWindow` line)
-- Maps are generated anew each game, so no check depends on a tile. What is fixed: the area around each map's center is always open; on the Field you start beside the center, a Slime starts 3 tiles right and 2 up, and the Trail is 3 left and 2 down; on the Forest you arrive on the Trail at the center, with a Slime 3 right and 2 up and a Troll 5 left and 3 up
+- Maps are generated anew each game, so no check depends on a tile. The area around each map's center is always open, and you start beside the Field's center. Where the Slime, the Troll and the Trail start is the `new_game` section of their files in `godot-final-project/data/content/`
 - Time moves only while a player acts, so an enemy moves only when you do
-- Sight ranges: Human 8, Troll 7, Slime 6 tiles
-- A failure goes in `Documentation/Bug Tracker.md`, or tell an agent the check's id and what happened instead
+- Sight ranges are the `sight_range` values in `human.json`, `slime.json` and `troll.json` in the same folder
+- A failure goes in `BUGS.md`, or tell an agent the check's id and what happened instead
 - Copy the checkboxes into a note for each run if you want a record
 
 ## Title Screen
@@ -55,14 +55,14 @@ Manual playtest checks for what is built now, played on a normal New Game. Each 
 - [ ] W1 Step onto the Field's Trail. Expect: you arrive on the Forest's Trail, at its center, and are not sent straight back. ([[Requirements/World#Entering and Leaving Maps]])
 - [ ] W2 Step off the Forest's Trail and back on. Expect: you return to the Field, beside its Trail. ([[Requirements/World#Entering and Leaving Maps]])
 - [ ] W3 Look at both maps. Expect: the Field is mostly grass and the Forest mostly forest floor with more trees; both have water, trees and rocks, and look different in each new game. ([[Requirements/World#Wild Map Generation]])
-- [ ] W4 In the Forest, fight the Slime and the Troll. Expect: both come at you. You will usually lose; that is the known balance item, not a bug. ([[Requirements/Teams#Fighting]])
+- [ ] W4 In the Forest, fight the Slime and the Troll. Expect: both come at you. You will usually lose; that is the known balance item under Second Slice in `TASKS.md`, not a bug. ([[Requirements/Teams#Fighting]])
 - [ ] W5 Leave the Field's Slime next to the Trail, spend many turns in the Forest, then return. Expect: the Field's Slime has not moved since you left. ([[Requirements/Turn Rules#When Time Moves]])
 
 ## Death
 
 - [ ] D1 Die, for example in the Forest. Expect: you wake at once on the Field's start tile with full HP and can act at once. ([[Requirements/Death#Player Death]])
 - [ ] D2 Die during Auto Combat or a walk. Expect: it does not continue after you wake. ([[Requirements/Death#Player Death]])
-- [ ] D3 Die with the Field's Slime still near the start tile. Expect: it may start a new fight; nothing protects you on waking, which is known. ([[Requirements/Death#Player Death]])
+- [ ] D3 Die with the Field's Slime still near the start tile. Expect: it may start a new fight; nothing protects you on waking, a known item under Second Slice in `TASKS.md`. ([[Requirements/Death#Player Death]])
 
 ## Save and Load
 
@@ -91,7 +91,7 @@ Two windows on one computer: window A hosts, window B joins.
 
 ## Exported Pack
 
-- [ ] X1 From `godot-final-project/`, run `godot --headless --path . --export-pack "Linux" /tmp/ai_pack/applied_insanity.pck`, then `godot --main-pack /tmp/ai_pack/applied_insanity.pck`. Repeat T2, C3, S2, S3, and N1 with the pack as one window and the editor run as the other. Expect: all pass as before. (Hardening Slice)
+- [ ] X1 From `godot-final-project/`, run `godot --headless --path . --export-pack "Linux" /tmp/ai_pack/applied_insanity.pck`, then `godot --main-pack /tmp/ai_pack/applied_insanity.pck`. Repeat T2, C3, S2, S3, and N1 with the pack as one window and the editor run as the other. Expect: all pass as before. (No requirement: this checks the exported pack)
 
 ## Not Built Yet
 

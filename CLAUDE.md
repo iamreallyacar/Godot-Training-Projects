@@ -70,9 +70,9 @@
 - `TASKS.md`: task list
 - `ARCHITECTURE.md`: code architecture
 - `Requirements/`: requirement folder
-- `Documentation/Bug Tracker.md`: unresolved bugs
-- `Documentation/Test Manual.md`: the user's manual playtest checks; update it whenever what is playable changes
-- `Documentation/Asset List.md`: placeholder assets and whether they have been replaced
+- `BUGS.md`: unresolved bugs
+- `PLAYTEST.md`: the user's manual playtest checks
+- `ASSETS.md`: every asset and whether it is still a placeholder
 - `Notes/`: the user's own notes, ideas and story writing; agents ignore `Notes/Ideas.md`, which holds undecided ideas, not requirements
 - `godot-final-project/`: the Godot project; its structure is in `ARCHITECTURE.md`
 - `godot-final-project/tools/`: game capture, requirement audit and code checks; `tools/README.md` says what each script does and how to run it, so check it before writing a helper script
