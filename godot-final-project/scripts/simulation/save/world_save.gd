@@ -1,6 +1,6 @@
 class_name WorldSave
 extends RefCounted
-# Turns a world into a save's plain data and back (see Documentation/Architecture.md, Saving)
+# Turns a world into a save's plain data and back (see ARCHITECTURE.md, Saving)
 
 # [Provisional] Raised whenever the save's shape changes; only this exact version loads
 const VERSION: int = 5

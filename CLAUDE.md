@@ -67,12 +67,11 @@
 
 - `README.md`: the game's description, first-version scope, design principles, the requirement index and the open item tags
 - `TASKS.md`: task list
-- `Documentation/Architecture.md`: code architecture
+- `ARCHITECTURE.md`: code architecture
 - `Requirements/`: requirement folder
 - `Documentation/Bug Tracker.md`: unresolved bugs
 - `Documentation/Test Manual.md`: the user's manual playtest checks; update it whenever what is playable changes
 - `Documentation/Asset List.md`: placeholder assets and whether they have been replaced
 - `Notes/`: the user's own notes, ideas and story writing; agents ignore `Notes/Ideas.md`, which holds undecided ideas, not requirements
-- `OLD CLAUDE.md`: the previous CLAUDE.md, kept for reference during the documentation reorganization; it is not instructions
-- `godot-final-project/`: the Godot project; its structure is in `Documentation/Architecture.md`
+- `godot-final-project/`: the Godot project; its structure is in `ARCHITECTURE.md`
 - `godot-final-project/tools/`: game capture, requirement audit and code checks; `tools/README.md` says what each script does and how to run it, so check it before writing a helper script

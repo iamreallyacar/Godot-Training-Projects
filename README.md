@@ -42,7 +42,7 @@ The rules are in [[Requirements/Objects]]; this is how to design with them.
 - A new system connects to what already exists; a system that connects to nothing is a design problem
 - Systems act on the same objects, tags, stats, tiles and turns, never on a private version of their own
 - Shared rules stay shared: Humiliation, Starvation and Fatigue are separate systems, but all lower attributes through [[Requirements/Arithmetic#Percentage Modifiers]]
-- Connection is what the player feels, not a reason to couple the code; how the code stays modular is under Layers in `Documentation/Architecture.md`
+- Connection is what the player feels, not a reason to couple the code; how the code stays modular is under Layers in `ARCHITECTURE.md`
 
 ### Checklist for a New System
 

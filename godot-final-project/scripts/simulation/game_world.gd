@@ -1,6 +1,6 @@
 class_name GameWorld
 extends RefCounted
-# The game's state and the rules that change it (see Documentation/Architecture.md). NewGame fills it
+# The game's state and the rules that change it (see ARCHITECTURE.md). NewGame fills it
 
 const WILD_MAP_SIZE: int = 50
 const MAX_PLAYERS: int = 4
@@ -16,7 +16,7 @@ var clock: WorldClock = WorldClock.new()
 # Makes objects from content data; NewGame gives it to the world
 var builder: ObjectBuilder
 
-# The world's one source of random numbers; rules are handed it (see Documentation/Architecture.md)
+# The world's one source of random numbers; rules are handed it (see ARCHITECTURE.md)
 var rng: RandomNumberGenerator = RandomNumberGenerator.new()
 
 # What the map generator starts from, apart from rng, so play cannot change what is generated

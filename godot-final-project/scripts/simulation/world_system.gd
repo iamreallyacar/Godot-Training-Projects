@@ -2,7 +2,7 @@ class_name WorldSystem
 extends EventListener
 # State of the world that belongs to no object, saved and checked by the system that owns it. GameWorld
 # subscribes each system to its events, so a loaded world's systems hear them like a new world's. To add a
-# system see Documentation/Architecture.md, Where Things Go
+# system see ARCHITECTURE.md, Where Things Go
 
 
 # Returns the key this system's data is under in a save, which names the system

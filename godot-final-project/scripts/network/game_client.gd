@@ -1,6 +1,6 @@
 class_name GameClient
 extends RefCounted
-# Holds only what the host has told this player (see Documentation/Architecture.md)
+# Holds only what the host has told this player (see ARCHITECTURE.md)
 
 signal map_received
 signal object_added(id: int)

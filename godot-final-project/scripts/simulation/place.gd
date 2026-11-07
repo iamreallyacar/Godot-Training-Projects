@@ -1,6 +1,6 @@
 class_name Place
 extends RefCounted
-# Where one object is: on a map, inside a container object, or nowhere (see Documentation/Architecture.md,
+# Where one object is: on a map, inside a container object, or nowhere (see ARCHITECTURE.md,
 # Maps). A Place never changes; GameWorld.move gives an object a new one
 
 enum Kind { NOWHERE, MAP, CONTAINER }

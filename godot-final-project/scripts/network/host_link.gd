@@ -1,7 +1,7 @@
 class_name HostLink
 extends RefCounted
 # The host's end of the real connection: turns ENet peers into clients of a GameHost. It decides no rules,
-# and it reads nothing from a peer except its hello, actions and requests (see Documentation/Architecture.md, Host and Client)
+# and it reads nothing from a peer except its hello, actions and requests (see ARCHITECTURE.md, Host and Client)
 
 const SESSION_FULL: String = "This game session is full."
 const HOST_LOADED: String = "The host loaded a save."

@@ -1,6 +1,6 @@
 class_name GameHost
 extends RefCounted
-# Owns the simulation and tells clients what happens (see Documentation/Architecture.md)
+# Owns the simulation and tells clients what happens (see ARCHITECTURE.md)
 
 # Says a client is no longer in the game because the host loaded a save
 signal client_dropped(client: GameClient)

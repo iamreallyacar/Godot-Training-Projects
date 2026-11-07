@@ -1,4 +1,4 @@
-# Tracks implementation against requirements by heading (see Tracking in Documentation/Architecture.md)
+# Tracks implementation against requirements by heading (see Tracking in ARCHITECTURE.md)
 # Fails if a citation or status row is wrong, or if there is nothing to check. Exit code 0 means no problems
 # Usage: python3 tools/audit_requirements.py [--headings] [--open]   (--headings lists every heading and its tests, --open lists every line tagged [?], [Conflict] or [Provisional])
 import glob, os, re, sys

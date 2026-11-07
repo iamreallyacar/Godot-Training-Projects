@@ -1,7 +1,7 @@
 # TASKS
 
 - Holds: only what is left to do, and Slice Status; a fresh agent must be able to pick up the next step from it
-- A finished step or slice is deleted, keeping only what it leaves open; how it works goes in `Documentation/Architecture.md`
+- A finished step or slice is deleted, keeping only what it leaves open; how it works goes in `ARCHITECTURE.md`
 - A settled decision moves to the file where it applies, and its line here goes
 - Next Session is overwritten each session and holds only what that session needs
 - Size: past about 15,000 characters, stop and review what no longer earns its place; this prompts a review, it is not a limit
@@ -12,10 +12,10 @@ A Hardening Slice follows every feature slice: it fixes what the feature slice s
 
 ## Next Session
 
-- The documentation is being reorganized: documents move to the repository root one at a time, each with a single job, and no fact is written in two places. Done so far: `README.md`, `CLAUDE.md`, `TASKS.md` and `Requirements/`. Still in `Documentation/`: Architecture, Bug Tracker, Test Manual and Asset List. `OLD CLAUDE.md` is kept for reference until the reorganization ends
+- The documentation is being reorganized: documents move to the repository root one at a time, each with a single job, and no fact is written in two places. Done so far: `README.md`, `CLAUDE.md`, `TASKS.md`, `ARCHITECTURE.md` and `Requirements/`. Still in `Documentation/`: Bug Tracker, Test Manual and Asset List.
 - The Second Slice and the Hardening Slice are built; the user tests the game with `Documentation/Test Manual.md`, then says which system comes next. Its checks stay in step with what is playable
 - `tools/audit_requirements.py` fails from the user's own requirement edits, not from code: `Teams#Relations` no longer exists (cited by `relations_test.gd`, `viewer_snapshot_test.gd`, `world_system_test.gd`, and a Slice Status row), and `export_preset_test.gd` has no citation. Fix them when the user finishes vetting those files
-- `Documentation/Architecture.md` is at about 40,000 characters: review it against its 30,000 mark early next session
+- `ARCHITECTURE.md` is at about 40,000 characters: review it against its 30,000 mark early next session
 
 ## Hardening Slice
 
@@ -40,7 +40,7 @@ For the Hardening Slice after the next feature slice, or sooner if a measurement
 
 Left open by built steps:
 
-- 4 maps of 60 waiting NPCs take about 26 ms, as each ready Actor is its own pass over all Actors, which is over the 16.6 ms frame budget. Crowds of chasers cost more: see Turn Cycle in `Documentation/Architecture.md`
+- 4 maps of 60 waiting NPCs take about 26 ms, as each ready Actor is its own pass over all Actors, which is over the 16.6 ms frame budget. Crowds of chasers cost more: see Turn Cycle in `ARCHITECTURE.md`
 - Test users only so far: multi-turn costs, changing a relation, `TURN_STARTED`, event subscribers and stopping an event, `Audience.everyone`, objects made by rules, and `GameWorld.gain_tag` and `lose_tag`
 
 ## Second Slice
@@ -55,7 +55,7 @@ Left open by it:
 
 ## Slice Status
 
-Update this with every change; the rules are under Tracking in `Documentation/Architecture.md`. Status covers the whole heading, so a heading the slice only needs part of stays Partial. Every Partial and Not started row keeps its Missing cell, as short as it can be; Done rows are deleted when their slice finishes.
+Update this with every change; the rules are under Tracking in `ARCHITECTURE.md`. Status covers the whole heading, so a heading the slice only needs part of stays Partial. Every Partial and Not started row keeps its Missing cell, as short as it can be; Done rows are deleted when their slice finishes.
 
 | Slice and item | Requirement | Status | Missing |
 | --- | --- | --- | --- |

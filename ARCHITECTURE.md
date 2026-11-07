@@ -1,4 +1,4 @@
-# Architecture
+# ARCHITECTURE
 
 How the code works now and where new code goes. The rules are in `Requirements/`; this says how the code carries them out.
 
