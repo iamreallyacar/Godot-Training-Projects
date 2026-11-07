@@ -1,7 +1,7 @@
 class_name ClickAction
 extends Action
 # A click on a tile. The client names the object it had in focus, 0 for none, and the host decides what
-# the click does (see Requirements/Objects.md, Click Resolution)
+# the click does (see [[Requirements/Objects#Click Resolution]])
 
 const TYPE: String = "click"
 const BUTTONS: Array[String] = [Interaction.LEFT, Interaction.RIGHT]

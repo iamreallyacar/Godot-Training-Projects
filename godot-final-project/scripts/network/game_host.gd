@@ -5,7 +5,7 @@ extends RefCounted
 # Says a client is no longer in the game because the host loaded a save
 signal client_dropped(client: GameClient)
 
-# The slot the host's own player always has (see Requirements/Multiplayer.md, Character Slots)
+# The slot the host's own player always has (see [[Requirements/Multiplayer#Character Slots]])
 const HOST_SLOT: int = 1
 
 var world: GameWorld
@@ -53,7 +53,7 @@ func leave(client: GameClient) -> void:
 
 
 # Swaps in a loaded world, which stops the old cycle; what was queued goes with the old world's Actors. Only
-# the host's own player stays; the others can join again (see Requirements/Save and Load.md, Loading)
+# the host's own player stays; the others can join again (see [[Requirements/Save and Load#Loading]])
 func load_world(loaded: GameWorld) -> void:
 	var dropped: Array[GameClient] = []
 	for client: GameClient in _characters.keys():
@@ -79,7 +79,7 @@ func has_free_slot() -> bool:
 
 
 # Returns the slot the next client takes. [Provisional] The lowest one no client plays, until joining
-# clients can pick a slot (see Requirements/Multiplayer.md, Character Slots). A remote client is asked
+# clients can pick a slot (see [[Requirements/Multiplayer#Character Slots]]). A remote client is asked
 # about has_free_slot first, so only a mistake in this code reaches the assert
 func free_slot() -> int:
 	for slot: int in range(1, GameWorld.MAX_PLAYERS + 1):
@@ -137,7 +137,7 @@ func _forget(client: GameClient) -> void:
 
 
 # Takes off the maps every slot's character but the host's, whose place stays or comes back: a character no
-# online player has picked does not appear on a map (see Requirements/Multiplayer.md, Character Slots)
+# online player has picked does not appear on a map (see [[Requirements/Multiplayer#Character Slots]])
 func _take_unplayed_off_maps() -> void:
 	for character: GameObject in world.players():
 		var on_map: bool = character.map_id != GameObject.NO_MAP

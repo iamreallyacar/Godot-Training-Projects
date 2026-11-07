@@ -1,6 +1,6 @@
 class_name Interaction
 extends RefCounted
-# Something a click can do (see Requirements/Objects.md, Click Resolution). Each one is a class in this
+# Something a click can do (see [[Requirements/Objects#Click Resolution]]). Each one is a class in this
 # folder, added to InteractionCatalog. Interactions hold no state, so one copy serves every object
 
 const LEFT: String = "left"

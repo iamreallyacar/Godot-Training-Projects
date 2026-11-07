@@ -1,6 +1,6 @@
 class_name Pathfinding
 extends RefCounted
-# Finds the tiles a character walks through (see Requirements/Controls.md, Pathfinding)
+# Finds the tiles a character walks through (see [[Requirements/Controls#Pathfinding]])
 
 # Straight steps come first so that, of paths equally short, one with fewer diagonals wins
 const STEPS: Array[Vector2i] = [

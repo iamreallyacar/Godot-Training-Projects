@@ -1,6 +1,6 @@
 class_name ObstacleTag
 extends ObjectTag
-# Keeps everyone off its object's tile (see Requirements/Tools.md)
+# Keeps everyone off its object's tile (see [[Requirements/Tools]])
 
 const NAME: StringName = &"Obstacle"
 

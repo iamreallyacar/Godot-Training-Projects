@@ -1,7 +1,7 @@
 class_name JoinCheck
 extends RefCounted
 # What a joining client tells the host about its game, and the host's refusal if it differs (see
-# Requirements/Multiplayer.md, Joining)
+# [[Requirements/Multiplayer#Joining]])
 
 
 # Returns what this game says about itself when joining: its version and a hash of its content data. The hash

@@ -12,7 +12,7 @@
 - Language: responses should be written in easy to understand high school level language where possible
 - Small steps: build one visible step at a time, then stop so the user can look at it
 - Questions: ask the user only when the work cannot continue without their answer, and keep replies short
-- Provisional: when a small piece that is easy to swap out later is missing, such as a formula or a number, put in the simplest option that fits and mark it `[Provisional]` so work continues; when the missing decision shapes future code, is hard to reverse, or other features or requirements will depend on it, stop and ask instead
+- Provisional: the open item tags are under Open Items in `README.md`. When a small piece that is easy to swap out later is missing, such as a formula or a number, put in the simplest option that fits and mark it `[Provisional]` so work continues; when the missing decision shapes future code, is hard to reverse, or other features or requirements will depend on it, stop and ask instead
 - Nothing silent: every rule, system or number you invent is marked `[Provisional]`
 - Open items and tasks: they only cover gaps, contradictions and work the user asked for, never ideas for new content (such as "are there bosses?" or "does Affinity decay?"); if a requirement works as written, there is no question to ask
 - Closing: when the user ends the session, update Next Session in `TASKS.md` and every file the session's work changed; assume the next session starts fresh
@@ -30,7 +30,7 @@
 - Long linear code, such as a `match` or a list of checks, may stay long
 - Past about 60 lines in a function or 400 in a file, stop and review: split it if a real concept is hiding inside, otherwise leave it; these numbers prompt a review, they are not limits
 - Every file keeps a one-line comment at the top saying what it is for, and test files keep their `# Covers:` lines
-- Balance formulas use named constants that are easy to adjust
+- Config in this project: the tuning numbers of balance formulas. In `damage = a × ATK`, `a` is a named constant at the top of the rule script that owns the formula, named for what it means (such as `MELEE_EVA_MULTIPLIER`), never a literal number inside the formula
 - GDScript functions are separated by two blank lines; `godot-final-project/tools/check_spacing.py` checks this
 
 ## DOCUMENTATION STYLE GUIDE
@@ -40,6 +40,7 @@
 - Line break before and after each heading except for the first
 - Line break before and after bullet lists
 - Headings, plain text, bullet points, and tables
+- Checkboxes (`- [ ]`) only in `PLAYTEST.md`, where the user ticks off checks
 - No bold, italics, underline, or strike through
 - Bullet points should be combined if they share a subject and trigger
 - Split a bullet that needs a second "if"
@@ -47,9 +48,9 @@
 - Use `Label: value` for numbers and short facts
 - Keep correct grammar; fragments are fine; drop a word only if the line still has one meaning
 - Link only when the rule depends on the target, as `[[File#Heading]]`
-- Use a table only for a grid of data, with no padding spaces; content tables move to `godot-final-project/data/content/`
-- Keep headings stable: tests and Slice Status cite them
-- Replace outdated text in the same edit; never append beside it. Agent documents (`TASKS.md` and `ARCHITECTURE.md`) keep no history, dates or session notes
+- Use a table only for a grid of data, with no padding spaces; content tables move to content data
+- Keep requirement headings stable: tests, code comments and Slice Status cite them (see Tracking in `ARCHITECTURE.md`)
+- Replace outdated text in the same edit; never append beside it
 - These rules apply to new text and to existing lines when a task touches them; there is no dedicated rewrite pass
 
 ## VERIFICATION
@@ -67,7 +68,7 @@
 ## DIRECTORY
 
 - `README.md`: the game's description, first-version scope, design principles, the requirement index and the open item tags
-- `TASKS.md`: task list
+- `TASKS.md`: task list, the current phase and Slice Status
 - `ARCHITECTURE.md`: code architecture
 - `Requirements/`: requirement folder
 - `BUGS.md`: unresolved bugs

@@ -1,6 +1,6 @@
 class_name PauseMenu
 extends Control
-# The Pause Menu and the Save List it opens (see Requirements/User Interface.md). It only says what the
+# The Pause Menu and the Save List it opens (see [[Requirements/User Interface]]). It only says what the
 # player chose; scripts/main.gd carries that out. The game does not pause behind it
 
 signal save_pressed
@@ -24,7 +24,7 @@ func _ready() -> void:
 	save_list.save_picked.connect(func(save_name: String) -> void: save_picked.emit(save_name))
 
 
-# Shows Save Game and Load Game in the host's window only (see Requirements/Multiplayer.md, Host Controls)
+# Shows Save Game and Load Game in the host's window only (see [[Requirements/Multiplayer#Host Controls]])
 func offer_saving(can_save: bool) -> void:
 	_save_button.visible = can_save
 	_load_button.visible = can_save

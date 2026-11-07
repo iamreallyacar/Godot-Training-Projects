@@ -1,6 +1,6 @@
 class_name TurnCycle
 extends RefCounted
-# Decides who acts and when (see Requirements/Turn Rules.md). Only this adds to Next Turn. What each Actor
+# Decides who acts and when (see [[Requirements/Turn Rules]]). Only this adds to Next Turn. What each Actor
 # does comes from its controller, so players and NPCs take the same path through _take_turn
 
 const TURN_LENGTH_TICKS_AT_ONE_SPD: float = 10000.0
@@ -66,8 +66,8 @@ func advance(seconds: float) -> Array[Dictionary]:
 	return results
 
 
-# Returns the Actors on some maps: by map, then by id, as NPCs act (see Requirements/Turn Rules.md, Who
-# Acts). Each map's list is in id order already, and a map named twice counts once
+# Returns the Actors on some maps: by map, then by id, as NPCs act (see
+# [[Requirements/Turn Rules#Who Acts]]). Each map's list is in id order already, and a map named twice counts once
 func actors_on(map_ids: Array[int]) -> Array[GameObject]:
 	var in_order: Array[int] = map_ids.duplicate()
 	in_order.sort()

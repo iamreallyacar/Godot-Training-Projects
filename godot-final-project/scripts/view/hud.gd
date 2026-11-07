@@ -1,6 +1,6 @@
 class_name Hud
 extends ProgressBar
-# Shows this player's HP (see Requirements/User Interface.md, HUD); the other bars wait for their stats
+# Shows this player's HP (see [[Requirements/User Interface#HUD]]); the other bars wait for their stats
 
 var client: GameClient
 

@@ -1,6 +1,6 @@
 class_name DefeatRules
 extends RefCounted
-# What happens to a defeated object (see Requirements/Death.md, Defeat and Drops). Nothing has an
+# What happens to a defeated object (see [[Requirements/Death#Defeat and Drops]]). Nothing has an
 # inventory, equipment or a way to come back yet except players, so every other defeated object is simply gone
 
 

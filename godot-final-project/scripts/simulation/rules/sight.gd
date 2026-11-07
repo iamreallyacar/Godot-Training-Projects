@@ -1,6 +1,6 @@
 class_name Sight
 extends RefCounted
-# What a character sees (see Requirements/NPC AI.md, Sight)
+# What a character sees (see [[Requirements/NPC AI#Sight]])
 
 
 # Returns whether a character sees another object: on its map and inside its sight range

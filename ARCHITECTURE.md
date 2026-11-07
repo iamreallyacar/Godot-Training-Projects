@@ -39,7 +39,7 @@ Every feature follows these rules, including in single-player, which is a host w
 
 - `simulation/turn_cycle.gd` owns the turn rules, and only it adds to Next Turn. `scripts/main.gd` calls `GameHost.advance` every frame with the real time that passed
 - Every Actor has a `Controller` on `ActorTag.controller`, so players and NPCs take one path through the cycle: `PlayerControl` for a player, `ComputerControl` for an NPC
-- Measured, debug build, 4 generated maps with 20 enemies on each: about 11 ms a turn spread out, about 32 ms and at worst 46 ms when all 80 crowd round the players. 60 on each map in a crowd takes about 200 ms, as `Pathfinding.step_towards` runs for each chaser and one boxed in searches to its limit
+- Measured, debug build: 4 maps of 60 waiting NPCs take about 26 ms a turn, over the 16.6 ms frame budget, as each ready Actor is its own pass over all Actors. With 20 enemies on each of 4 generated maps: about 11 ms a turn spread out, about 32 ms and at worst 46 ms when all 80 crowd round the players. 60 on each map in a crowd takes about 200 ms, as `Pathfinding.step_towards` runs for each chaser and one boxed in searches to its limit
 
 ## Maps
 
@@ -160,5 +160,6 @@ Implementation is tracked by requirement heading, not by line, so requirements n
 - A test file cites each heading it checks, under its top comment: `# Covers: Requirements/Arithmetic#curve`. A test file that checks no requirement has no citation
 - Slice Status in `TASKS.md` gives each heading the current slice needs a status: Done, Partial or Not started
 - Done means the whole heading can be played in the real game, not only that a test passes; code that passes its tests but is not used in play yet is Partial
-- Renaming a requirement heading means updating its citations and status row
-- `tools/audit_requirements.py` fails on a citation or status row that names a missing heading, a Done without a test, a Partial that does not say what is missing, and a Not started that a test cites. It cannot see whether something is playable or whether a test checks every rule under a heading; the Missing column records that
+- Code comments and Markdown files link to a requirement as `[[Requirements/File#Heading]]`, or `[[Requirements/File]]` for a whole file
+- Renaming a requirement heading means updating its citations, links and status row
+- `tools/audit_requirements.py` fails on a citation or status row that names a missing heading, a Done without a test, a Partial that does not say what is missing, and a Not started that a test cites, and on a `[[Requirements/...]]` link to a missing file or heading. It cannot see whether something is playable or whether a test checks every rule under a heading; the Missing column records that

@@ -1,6 +1,6 @@
 class_name GameObject
 extends RefCounted
-# A thing in the game world (see Requirements/Objects.md). Tags are added when the slice needs them
+# A thing in the game world (see [[Requirements/Objects]]). Tags are added when the slice needs them
 
 # What map_id holds for an object on no map; no map has this id
 const NO_MAP: int = 0

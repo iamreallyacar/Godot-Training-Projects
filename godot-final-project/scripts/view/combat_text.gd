@@ -1,6 +1,6 @@
 class_name CombatText
 extends Node2D
-# Shows each attack above its target (see Requirements/Hit Rules.md). Each text is a child of this node
+# Shows each attack above its target (see [[Requirements/Hit Rules]]). Each text is a child of this node
 
 const MISS_TEXT: String = "miss"
 

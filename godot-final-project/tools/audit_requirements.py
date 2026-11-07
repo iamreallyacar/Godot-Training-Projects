@@ -1,5 +1,6 @@
 # Tracks implementation against requirements by heading (see Tracking in ARCHITECTURE.md)
-# Fails if a citation or status row is wrong, or if there is nothing to check. Exit code 0 means no problems
+# Fails if a citation, status row or [[Requirements/...]] link is wrong, or if there is nothing to check. Exit code 0
+# means no problems
 # Usage: python3 tools/audit_requirements.py [--headings] [--open]   (--headings lists every heading and its tests, --open lists every line tagged [?], [Conflict] or [Provisional])
 import glob, os, re, sys
 
@@ -15,6 +16,10 @@ ROW_CELLS = 4
 OPEN_TAGS = ['[?]', '[Conflict]', '[Provisional]']
 LINK = re.compile(r'^\[\[(.+#.+)\]\]$')
 CITATION = re.compile(r'^\s*#\s*Covers:\s*(.+?)\s*$', re.M)
+CODE_SPAN = re.compile(r'`[^`\n]*`')
+REQUIREMENT_LINK = re.compile(r'\[\[(Requirements/[^\]#]+)(?:#([^\]]+))?\]\]')
+# The folders under the Godot project that hold no files of ours
+SKIPPED_FOLDERS = {'addons', '.godot'}
 
 
 # Returns every heading in a Markdown text, without its hashes
@@ -42,6 +47,12 @@ def parse_open_items(text):
         elif not in_fence and any(tag in line for tag in OPEN_TAGS):
             items.append({'heading': heading, 'line': line.strip()})
     return items
+
+
+# Returns every [[Requirements/File#Heading]] or [[Requirements/File]] link in a text, as (file, heading);
+# the heading is empty for a link to a whole file. A link inside a code span is an example, not a link
+def parse_links(text):
+    return [(name, heading) for name, heading in REQUIREMENT_LINK.findall(CODE_SPAN.sub('', text))]
 
 
 # Returns every requirement heading a test file cites
@@ -114,6 +125,19 @@ def check_row(row, targets, citations):
     return []
 
 
+# Returns a problem for each link to a requirement file or heading that does not exist; links maps a path to
+# what it links to
+def check_links(headings, links):
+    problems = []
+    for path, found in links.items():
+        for name, heading in found:
+            if name not in headings:
+                problems.append(f'{path}: links to missing file {name}')
+            elif heading and heading not in headings[name]:
+                problems.append(f'{path}: links to missing heading {name}#{heading}')
+    return problems
+
+
 # Returns every problem found; headings maps a file to its headings, citations maps a heading to its test files
 def check(headings, citations, rows):
     targets = {f'{name}#{heading}' for name, found in headings.items() for heading in found}
@@ -153,6 +177,24 @@ def read_citations():
         for target in found:
             citations.setdefault(target, []).append(name)
     return citations, uncited
+
+
+# Returns the requirement links in every Markdown file and GDScript file of ours, by path. The task list is
+# left out, as its status rows are checked on their own
+def read_links():
+    paths = glob.glob(os.path.join(REPOSITORY_DIR, '*.md')) + glob.glob(os.path.join(REQUIREMENTS_DIR, '*.md'))
+    for pattern in ('*.gd', '*.md'):
+        for path in glob.glob(os.path.join(GODOT_DIR, '**', pattern), recursive=True):
+            if not SKIPPED_FOLDERS & set(os.path.relpath(path, GODOT_DIR).split(os.sep)):
+                paths.append(path)
+    links = {}
+    for path in sorted(paths):
+        if os.path.samefile(path, TASK_LIST):
+            continue
+        found = parse_links(read_text(path))
+        if found:
+            links[os.path.relpath(path, REPOSITORY_DIR)] = found
+    return links
 
 
 # Prints every heading and the tests that cite it
@@ -202,7 +244,7 @@ def main():
     if '--open' in sys.argv:
         print_open_items()
     print_summary(headings, citations, uncited, rows)
-    problems = check(headings, citations, rows)
+    problems = check(headings, citations, rows) + check_links(headings, read_links())
     if problems:
         print('\n'.join(f'  {problem}' for problem in problems))
         sys.exit(f'AUDIT FAILED: {len(problems)} problem(s)')

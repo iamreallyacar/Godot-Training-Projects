@@ -1,6 +1,6 @@
 class_name TagDefinition
 extends RefCounted
-# What a tag declares, shared by every object that has it (see Requirements/Objects.md, Tags).
+# What a tag declares, shared by every object that has it (see [[Requirements/Objects#Tags]]).
 # Code tags and content tags are both read by from_data, so both pass the same checks
 
 enum Lifetime { PERMANENT, TEMPORARY, REMOVABLE }
@@ -69,7 +69,7 @@ static func from_data(data: Dictionary) -> TagDefinition:
 
 # Returns what stops a declaration that has every key. Content checks call this too, so they can
 # report a bad declaration instead of stopping. Lifetime and stacking are only declared: temporary tags,
-# resetting and stacking stop here until a status effect needs them (see Requirements/Objects.md, Lifetime)
+# resetting and stacking stop here until a status effect needs them (see [[Requirements/Objects#Lifetime]])
 static func data_problems(data: Dictionary) -> Array[String]:
 	var tag_name: String = data["name"]
 	var lifetime_name: String = data["lifetime"]

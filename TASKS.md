@@ -4,6 +4,7 @@
 - A finished step or slice is deleted, keeping only what it leaves open; how it works goes in `ARCHITECTURE.md` or in the code's comments
 - A settled decision moves to the file where it applies, and its line here goes
 - Next Session is overwritten each session and holds only what that session needs
+- Never holds: history, dates or session notes
 - Size: past about 15,000 characters, stop and review what no longer earns its place; this prompts a review, it is not a limit
 
 ## Current Phase: Hardening After Each Feature Slice
@@ -13,11 +14,11 @@ A Hardening Slice follows every feature slice: it fixes what the feature slice s
 ## Next Session
 
 - The Second Slice and the Hardening Slice are built; the user tests the game with `PLAYTEST.md`, then says which system comes next
-- `tools/audit_requirements.py` fails from the user's own requirement edits, not from code: `Teams#Relations` no longer exists (cited by `relations_test.gd`, `viewer_snapshot_test.gd`, `world_system_test.gd`, and a Slice Status row), and `export_preset_test.gd` has no citation. Fix them when the user finishes vetting those files
+- `tools/audit_requirements.py` fails from the user's own requirement edits, not from code: `Teams#Relations` no longer exists (cited by `relations_test.gd`, `viewer_snapshot_test.gd`, `world_system_test.gd`, and a Slice Status row), `Teams#Attacking` no longer exists (linked from `Requirements/Auto Combat.md` and `Requirements/Controls.md`), and `export_preset_test.gd` has no citation. Fix them when the user finishes vetting those files
 
 ## Hardening Slice
 
-Steps 12, 14, 16 and 17 are built. Captured so far: a new game and walk, a save and load, and a client joining a host. Not yet run: the fights on both maps, a client leaving and joining again, and an exported pack.
+Every step is built. Still to check in the real game: the fights on both maps, a client leaving and joining again, and an exported pack.
 
 The slice is done when this flow holds in the real game: two game processes connect over ENet, on two maps each finds a Slime from content data and defeats it, the host saves and loads, and the client returns to the Title Screen, joins again and sees the same state, also from an exported pack.
 
@@ -38,8 +39,8 @@ For the Hardening Slice after the next feature slice, or sooner if a measurement
 
 Left open by built steps:
 
-- 4 maps of 60 waiting NPCs take about 26 ms, as each ready Actor is its own pass over all Actors, which is over the 16.6 ms frame budget. Crowds of chasers cost more: see Turn Cycle in `ARCHITECTURE.md`
-- Test users only so far: multi-turn costs, changing a relation, `TURN_STARTED`, event subscribers and stopping an event, `Audience.everyone`, objects made by rules, and `GameWorld.gain_tag` and `lose_tag`
+- NPC turns go over the 16.6 ms frame budget on crowded maps; the measurements are under Turn Cycle in `ARCHITECTURE.md`
+- Test users only so far: multi-turn costs, changing a relation, `TURN_STARTED`, `Audience.everyone`, objects made by rules, and `GameWorld.gain_tag` and `lose_tag`; event subscribers and stopping an event are in the `Objects#Tags` row
 
 ## Second Slice
 
@@ -62,7 +63,7 @@ Update this with every change; the rules are under Tracking in `ARCHITECTURE.md`
 | 1 · Tag engine | [[Requirements/Objects#Adding a Tag Again]] | Partial | Only "nothing" works; resetting and stacking fail until a status effect needs them |
 | 1 · Tag engine | [[Requirements/Objects#Combining Tags]] | Partial | Only name, sprite, interactions, Max HP flat value and attributes are in play; no rule swaps a tag in an exclusive group |
 | 1 · Tag engine | [[Requirements/Objects#Location]] | Partial | Only standing can happen in play, as nothing puts an object in a container; generated order lacks Placeable and Item; no location rules beyond Actor |
-| 1 · Tag engine | [[Requirements/Objects#Sprite]] | Partial | The player sprite is 32 x 48, not 48 x 48 |
+| 1 · Tag engine | [[Requirements/Objects#Sprite]] | Partial | The player sprite and four item icons are smaller than 48 x 48; their sizes are in `ASSETS.md` |
 | 1 · Attacks | [[Requirements/Objects#Click Resolution]] | Partial | Only Attack, Wait and Walk exist; no right-click interactions, no content overrides, no middle-click menu, though the tooltip lists what it would hold |
 | 1 · Attacks | [[Requirements/Controls#Mouse Buttons]] | Partial | No middle click or context menu; the tooltip for a tile with no object is not built |
 | 1 · Tag engine | [[Requirements/Characters#Characters]] | Partial | Character requires only Actor, Health and Attributes; no class, tool belt or Karma |
@@ -77,9 +78,6 @@ Update this with every change; the rules are under Tracking in `ARCHITECTURE.md`
 | 1 · Content data | [[Requirements/Objects#Content Entries]] | Partial | No generated Markdown tables |
 | 1 · Content data | [[Requirements/Species#Base Stats]] | Partial | Only Human, Slime and Troll are content data; no Max Stamina or Max Carry Weight flat values |
 | 1 · Maps | [[Requirements/World#Map Properties]] | Partial | Danger rating; only the Field and Forest biomes |
-| 2 · Terrain | [[Requirements/World#Terrain]] | Partial | Only three grounds, with no dirt, and no rule changes a ground in play |
-| 2 · Terrain | [[Requirements/World#Wild Map Generation]] | Partial | Generated once, with no Danger rating, no enemy spawning and no world map tile behind it |
-| 2 · Terrain | [[Requirements/Tools#Tools]] | Partial | Only the Obstacle tag on trees and rocks: no tools, no Harvestable tag and no ore deposits |
 | 1 · Maps | [[Requirements/World#Map Sizes]] | Partial | Only wild maps exist |
 | 1 · Maps | [[Requirements/World#Entering and Leaving Maps]] | Partial | No world map, so no entering by E or the enter icon, no walking off the edge and no party members; one exit tile between two maps stands in; an NPC can take one, but only a test has one do so |
 | 1 · Turn system | [[Requirements/Turn Rules#When Time Moves]] | Partial | No Hold or world map step; of the cycle stops, only loading a save is built |
@@ -107,6 +105,9 @@ Update this with every change; the rules are under Tracking in `ARCHITECTURE.md`
 | 1 · Death | [[Requirements/Death#Terminology]] | Partial | No challenge duels |
 | 1 · Death | [[Requirements/Death#Defeat and Drops]] | Partial | Every defeated object but a player is gone for good; no respawns, drops or loot tables; nothing stops a defeat in play |
 | 1 · Walking | [[Requirements/Controls#Controls]] | Partial | No H hold |
+| 2 · Terrain | [[Requirements/World#Terrain]] | Partial | Only three grounds, with no dirt, and no rule changes a ground in play |
+| 2 · Terrain | [[Requirements/World#Wild Map Generation]] | Partial | Generated once, with no Danger rating, no enemy spawning and no world map tile behind it |
+| 2 · Terrain | [[Requirements/Tools#Tools]] | Partial | Only the Obstacle tag on trees and rocks: no tools, no Harvestable tag and no ore deposits |
 | 2 · Walking | [[Requirements/Controls#Pathfinding]] | Partial | No world map, so a click outside the map from the edge does nothing |
 | 2 · Attacks | [[Requirements/Auto Combat#Auto Combat]] | Partial | Only an Enemy can be right-clicked, so attacking a Neutral NPC cannot happen; computer control does not act through it |
 | 2 · Attacks | [[Requirements/Auto Combat#Auto Combat Preferences]] | Partial | No preferences are held or set; every character fights as Adaptive, Closest and Chase |
@@ -119,10 +120,8 @@ Update this with every change; the rules are under Tracking in `ARCHITECTURE.md`
 
 None of this blocks building. Pick an item up only when the system it belongs to is being built, or when the user asks.
 
-- Open items (`[?]`, `[Conflict]` and `[Provisional]`, see [[README#Open Items]]), which the user settles after playing them
 - Trading: its skill category and Needs column in the Skill Catalog
 - Enemy groupings: the user will rethink them, including the Wanders and starting group cells of the NPC presets in `Requirements/NPC AI.md`
-- Replace the four 32 x 32 placeholder icons and the 32 x 48 character sprite in `ASSETS.md` with 48 x 48 placeholders
 - Move the remaining tables marked "content, to be moved to content data" into JSON when their systems are built; delete them from the requirement file only once they are in their new home
 - Rethink the weekly reset: world map steps advance the clock by 3 hours, so a week (56 steps) passes quickly, and the user expects the weekly cycle in `Requirements/Time.md` has to change
 - Research game design planning for the user, if they ask

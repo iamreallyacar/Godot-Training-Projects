@@ -1,6 +1,6 @@
 class_name WeeklyCycle
 extends RefCounted
-# What happens at the start of each week (see Requirements/Time.md, Weekly Cycle). Map resets and the other
+# What happens at the start of each week (see [[Requirements/Time#Weekly Cycle]]). Map resets and the other
 # weekly events are not built; each joins run when its system exists
 
 const KIND: String = "weekly_cycle"

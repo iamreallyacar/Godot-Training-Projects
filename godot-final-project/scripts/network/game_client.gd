@@ -132,7 +132,7 @@ func tile_of(id: int) -> Vector2i:
 
 
 # Returns what this client knows about the object in focus on a tile, or nothing for an empty tile.
-# The player's own character is never in focus (see Requirements/Controls.md, Focus)
+# The player's own character is never in focus (see [[Requirements/Controls#Focus]])
 func object_at(tile: Vector2i) -> Dictionary:
 	for entry: Dictionary in _in_focus_order():
 		if entry["tile"] == tile and entry["id"] != player_id:

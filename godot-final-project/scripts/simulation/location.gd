@@ -1,6 +1,6 @@
 class_name Location
 extends RefCounted
-# The kinds of place an object can be (see Requirements/Objects.md, Location)
+# The kinds of place an object can be (see [[Requirements/Objects#Location]])
 
 # UNPLACED is an object in no location: not placed yet, gone, or nowhere (see Place)
 enum Kind { UNPLACED, STANDING, ITEM, FURNITURE, FIXED, INVENTORY, EQUIPPED, HELD, CONTAINER }

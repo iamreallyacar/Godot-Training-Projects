@@ -1,6 +1,6 @@
 class_name WildMapGeneration
 extends RefCounted
-# Fills a wild map from the world seed (see Requirements/World.md, Wild Map Generation). Its random numbers
+# Fills a wild map from the world seed (see [[Requirements/World#Wild Map Generation]]). Its random numbers
 # come from that seed alone, so generating a map does not touch GameWorld.rng
 
 # [Provisional] How far from the center nothing is generated, so every slot's start tile is free

@@ -57,12 +57,12 @@ The rules are in [[Requirements/Objects]]; this is how to design with them.
 The requirement files are in `Requirements/`.
 
 - A requirement file holds what a rule refers to by name: stats, skills, slot kinds, tiers, and status effects and traits with rules of their own
-- A named thing no rule refers to, such as a specific species, item, class or flat-bonus trait, is content and goes in `godot-final-project/data/content/`
+- A named thing no rule refers to, such as a specific species, item, class or flat-bonus trait, is content and goes in content data, not in a requirement file
 - Tuning numbers of mechanics stay in the requirements
 
 ### Open Items
 
-Each is tagged on the line it belongs to, never in a separate list; `python3 godot-final-project/tools/audit_requirements.py --open` lists them all.
+Each is tagged on the line it belongs to, never in a separate list; `tools/audit_requirements.py --open` lists them all (see `godot-final-project/tools/README.md`).
 
 - `[?]` marks a blank: a value or rule a planned requirement needs that nobody has decided; it sits where the value goes
 - `[Provisional]` starts a line or table cell an agent filled in so work could continue; the user may replace it at any time
@@ -73,61 +73,61 @@ Each is tagged on the line it belongs to, never in a separate list; `python3 god
 
 ### Objects
 
-- [[Requirements/Objects]]: objects, tags, content entries, combining tags, location, control, click resolution, sprites
+- [[Requirements/Objects]]
 
 ### Characters
 
-- [[Requirements/Characters]]: what every character has
-- [[Requirements/Species]]: equipment slots and base stats per species
-- [[Requirements/Class]]: starting classes
-- [[Requirements/Appearance]]: appearance components and portrait
-- [[Requirements/Stats]]: stat catalog
-- [[Requirements/Progression]]: attributes, Potential, skill, attribute and character exp
-- [[Requirements/Skills]]: skill rules and skill catalog
-- [[Requirements/Traits]]: trait points and trait fruits
-- [[Requirements/Status Effects]]: status effect catalog
-- [[Requirements/Death]]: player death, death penalties, resident and party member respawn
+- [[Requirements/Characters]]
+- [[Requirements/Species]]
+- [[Requirements/Class]]
+- [[Requirements/Appearance]]
+- [[Requirements/Stats]]
+- [[Requirements/Progression]]
+- [[Requirements/Skills]]
+- [[Requirements/Traits]]
+- [[Requirements/Status Effects]]
+- [[Requirements/Death]]
 
 ### Combat and Magic
 
-- [[Requirements/Combat]]: wielding style
-- [[Requirements/Arithmetic]]: integer division, curve, rnd and roll
-- [[Requirements/Hit Rules]]: hit check
-- [[Requirements/Auto Combat]]: single attacks and Auto Combat preferences
-- [[Requirements/Cultivation]]: tiers, map SP, breakthrough, manuals
+- [[Requirements/Combat]]
+- [[Requirements/Arithmetic]]
+- [[Requirements/Hit Rules]]
+- [[Requirements/Auto Combat]]
+- [[Requirements/Cultivation]]
 
 ### Items
 
-- [[Requirements/Items]]: categories and currency
-- [[Requirements/Inventory]]: inventory, tool belt, gifts, ground items
-- [[Requirements/Equipment]]: weapons, armor and equipment catalog
-- [[Requirements/Tools]]: tools, harvesting and tool catalog
+- [[Requirements/Items]]
+- [[Requirements/Inventory]]
+- [[Requirements/Equipment]]
+- [[Requirements/Tools]]
 
 ### NPCs and Relationships
 
-- [[Requirements/NPC AI]]: NPC kinds, respawn and replacement, behavior, levelling
-- [[Requirements/Teams]]: groups, relations, attacking
-- [[Requirements/Affinity and Karma]]: Affinity tiers and Karma
-- [[Requirements/Companions]]: residents, livestock, pets, slaves, masters, party, offspring
-- [[Requirements/Humiliation]]: Humiliation, challenge duels, Memory of Defeat
+- [[Requirements/NPC AI]]
+- [[Requirements/Teams]]
+- [[Requirements/Affinity and Karma]]
+- [[Requirements/Companions]]
+- [[Requirements/Humiliation]]
 
 ### Settlements
 
-- [[Requirements/Settlement]]: claiming, Home Settlement, building, storage, NPC classes
-- [[Requirements/Settlement Jobs]]: resident work, food, livestock
-- [[Requirements/Buildings]]: building parts and production stations
+- [[Requirements/Settlement]]
+- [[Requirements/Settlement Jobs]]
+- [[Requirements/Buildings]]
 
 ### World
 
-- [[Requirements/World]]: maps, Danger, enemy spawning, world map, dungeons
-- [[Requirements/Time]]: world clock, calendar, weekly cycle
-- [[Requirements/Turn Rules]]: energy, when time moves, turn order and costs
-- [[Requirements/Quests]]: main quests, town quests, Reputation
-- [[Requirements/Minigames]]: Taiko Drum
+- [[Requirements/World]]
+- [[Requirements/Time]]
+- [[Requirements/Turn Rules]]
+- [[Requirements/Quests]]
+- [[Requirements/Minigames]]
 
 ### Interface and Sessions
 
-- [[Requirements/Controls]]: mouse buttons, pathfinding, field interactions, gifts, throwing
-- [[Requirements/User Interface]]: screens, menus, HUD, Info Hub
-- [[Requirements/Multiplayer]]: joining, character slots, host controls
-- [[Requirements/Save and Load]]: saving, autosave, loading
+- [[Requirements/Controls]]
+- [[Requirements/User Interface]]
+- [[Requirements/Multiplayer]]
+- [[Requirements/Save and Load]]

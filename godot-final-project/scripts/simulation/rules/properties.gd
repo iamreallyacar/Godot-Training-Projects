@@ -1,6 +1,6 @@
 class_name Properties
 extends RefCounted
-# Works out a property from an object's working tags (see Requirements/Objects.md, Combining Tags).
+# Works out a property from an object's working tags (see [[Requirements/Objects#Combining Tags]]).
 # Nothing here is stored, so adding or removing a tag cannot leave a value out of date
 
 

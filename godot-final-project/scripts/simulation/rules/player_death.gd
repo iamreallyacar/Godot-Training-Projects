@@ -1,6 +1,6 @@
 class_name PlayerDeath
 extends RefCounted
-# What happens to a player who dies (see Requirements/Death.md, Player Death)
+# What happens to a player who dies (see [[Requirements/Death#Player Death]])
 
 
 # Wakes a player on their fixed spot, whole and able to act. They are told they can act here, as no turn of

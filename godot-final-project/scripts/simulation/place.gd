@@ -9,7 +9,7 @@ enum Kind { NOWHERE, MAP, CONTAINER }
 # between two tiles has one owner
 enum Edge { NONE, HORIZONTAL, VERTICAL }
 
-# The two floors of a building (see Requirements/Settlement.md)
+# The two floors of a building (see [[Requirements/Settlement]])
 const GROUND_FLOOR: int = 0
 const FIRST_FLOOR: int = 1
 
@@ -18,7 +18,7 @@ const EDGE_NAMES: Dictionary[String, Edge] = {"none": Edge.NONE, "horizontal": E
 
 var kind: Kind = Kind.NOWHERE
 
-# How the object is here, which decides the tags that work (see Requirements/Objects.md, Location)
+# How the object is here, which decides the tags that work (see [[Requirements/Objects#Location]])
 var location: Location.Kind = Location.Kind.UNPLACED
 
 # On a map
@@ -75,7 +75,7 @@ static func nowhere(new_returns_to: Place = null) -> Place:
 
 
 # Returns the place on a map a new object is generated in, by its tags; Placeable and Item come before
-# fixed once they exist (see Requirements/Objects.md, Location)
+# fixed once they exist (see [[Requirements/Objects#Location]])
 static func generated(object: GameObject, new_map_id: int, new_tile: Vector2i) -> Place:
 	var is_character: bool = object.has_tag(CharacterTag.NAME)
 	return on_map(new_map_id, new_tile, Location.Kind.STANDING if is_character else Location.Kind.FIXED)
