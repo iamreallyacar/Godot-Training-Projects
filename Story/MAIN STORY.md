@@ -31,5 +31,3 @@
 - ___ Rebels who claim "if you paid the criminals and allow them to commit such atrocious sins, you are equally guilty."
 
 ## Story 2
-
-- 
