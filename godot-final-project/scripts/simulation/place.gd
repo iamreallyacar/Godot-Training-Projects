@@ -54,7 +54,8 @@ static func on_map(
 	return place
 
 
-# Returns a place in a slot of a container object
+# Returns a place in a slot of a container object. Floors, edges and slots are data only so far: nothing
+# decides what a slot number means or stops two objects sharing one, and an object on an edge is listed on its tile
 static func in_container(new_container_id: int, new_slot: int, new_location: Location.Kind) -> Place:
 	assert(Location.IN_A_CONTAINER.has(new_location), "%s is not a way to be in a container" % Location.name_of(new_location))
 	var place: Place = Place.new()

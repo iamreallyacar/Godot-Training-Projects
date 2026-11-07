@@ -26,7 +26,7 @@ Lists every requirement line that mentions an attribute (STR, END, DEX, PER, LER
 
 ### check_spacing.py
 
-Lists GDScript functions not separated by two blank lines, as required by Code Style in `ARCHITECTURE.md`.
+Lists GDScript functions not separated by two blank lines, as the Coding Style Guide in `CLAUDE.md` requires.
 
 - `python3 tools/check_spacing.py`
 

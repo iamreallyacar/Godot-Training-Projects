@@ -24,8 +24,8 @@ var _has_said_hello: bool = false
 
 
 # Starts connecting to a host; a blank address means this machine. An address that cannot be used
-# returns its error, and an unanswered one ends in closed. The host refuses a client whose identity (see
-# JoinCheck) differs from its own, which ends in closed with the reason
+# returns its error, and an unanswered one ends in closed after about 30 seconds, when ENet gives up. The host
+# refuses a client whose identity (see JoinCheck) differs from its own, which ends in closed with the reason
 func open(address: String, port: int, identity: Dictionary) -> Error:
 	_identity = identity
 	_address = LOCALHOST if address.strip_edges().is_empty() else address.strip_edges()

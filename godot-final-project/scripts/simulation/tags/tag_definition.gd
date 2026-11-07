@@ -68,8 +68,8 @@ static func from_data(data: Dictionary) -> TagDefinition:
 
 
 # Returns what stops a declaration that has every key. Content checks call this too, so they can
-# report a bad declaration instead of stopping. Lifetime and stacking are only declared until a
-# status effect needs them (see Lifetime in ARCHITECTURE.md)
+# report a bad declaration instead of stopping. Lifetime and stacking are only declared: temporary tags,
+# resetting and stacking stop here until a status effect needs them (see Requirements/Objects.md, Lifetime)
 static func data_problems(data: Dictionary) -> Array[String]:
 	var tag_name: String = data["name"]
 	var lifetime_name: String = data["lifetime"]

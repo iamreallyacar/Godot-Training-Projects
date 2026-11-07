@@ -9,7 +9,8 @@ var _target: GameObject
 # Where the actor last saw the target, on which map
 var _last_seen: Place
 
-# Where the next step goes; can_apply finds it, so step does not search again
+# Where the next step goes; can_apply finds it, so step does not search again. can_apply runs every frame while
+# the player pays for a turn, so it searches with Pathfinding.step_towards, which has a limit
 var _next_tile: Vector2i
 
 

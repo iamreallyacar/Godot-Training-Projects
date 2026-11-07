@@ -14,7 +14,7 @@ const SIGHT_RANGE: StringName = &"sight_range"
 const ATTRIBUTE_PREFIX: String = "attr."
 
 # [Provisional] What an equipped object gives its wearer; all else stays its own, as equipment gives nothing
-# beyond these (see Requirements/Equipment.md)
+# beyond these, or a worn object's name would clash with its wearer's (see Requirements/Equipment.md)
 const WORN_PROPERTIES: Array[StringName] = [PROTECTION, DODGE]
 
 # Built on first use, not in a static initializer: tags read it from their own static initializers, and

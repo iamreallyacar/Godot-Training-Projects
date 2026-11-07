@@ -2,7 +2,8 @@ class_name WorldSave
 extends RefCounted
 # Turns a world into a save's plain data and back (see ARCHITECTURE.md, Saving)
 
-# [Provisional] Raised whenever the save's shape changes; only this exact version loads
+# [Provisional] Raised whenever the save's shape changes, or a tag's to_values does; only this exact version
+# loads, and nothing upgrades an old save yet. It is checked first, as another version's save can have any shape
 const VERSION: int = 5
 
 
@@ -25,7 +26,8 @@ static func to_data(world: GameWorld, saved_at: String) -> Dictionary:
 	}
 
 
-# Returns what is wrong with save data; content is what its tags are read against
+# Returns what is wrong with save data; content is what its tags are read against. A slot's character must be on
+# a map, or nowhere and coming back to one, as join puts it there
 static func problems(data: Variant, content: Dictionary) -> Array[String]:
 	var catalog: TagCatalog = TagCatalog.new()
 	ObjectBuilder.new(catalog, content)
@@ -40,7 +42,8 @@ static func from_data(data: Variant, content: Dictionary) -> GameWorld:
 	var found: Array[String] = SaveChecks.problems(data, world.catalog, world.systems())
 	assert(found.is_empty(), "This save cannot be loaded:\n%s" % "\n".join(found))
 
-	# The seed goes first, as setting it resets the state
+	# rng and world_seed are text, as they are 64-bit and a JSON number is not exact that high. The seed goes
+	# first, as setting it resets the state
 	var save: Dictionary = data
 	var rng: Dictionary = save["rng"]
 	var saved_seed: String = rng["seed"]

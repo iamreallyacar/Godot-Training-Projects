@@ -17,7 +17,7 @@ var _tile: Vector2i
 var _focus: int
 
 # What the click started, once it turns out to be something that continues over turns; it keeps its own
-# progress, so the click is not resolved again each turn
+# progress, so the click is not resolved again each turn. The click hands over to it for good
 var _continuing: Action
 
 
@@ -42,7 +42,8 @@ static func from_message(message: Dictionary) -> Action:
 	return ClickAction.new(button, tile, focus)
 
 
-# Returns whether the click would do anything
+# Returns whether the click would do anything; an object no longer on the tile means it does nothing and
+# costs nothing
 func can_apply(world: GameWorld, actor: GameObject) -> bool:
 	if _continuing == null:
 		var click: Click = Click.read(world, actor, _button, _tile, _focus)

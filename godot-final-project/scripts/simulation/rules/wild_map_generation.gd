@@ -37,7 +37,8 @@ const BIOMES: Dictionary[String, Dictionary] = {
 }
 
 
-# Lays a map's ground and places what grows on it. What is already on the map stays reachable
+# Lays a map's ground and places what grows on it. What is already on the map stays reachable. Trees and rocks
+# are ordinary objects from content data, and water is ground
 static func fill(world: GameWorld, map: GameMap) -> void:
 	assert(BIOMES.has(map.biome), "No wild map is generated for biome %s" % map.biome)
 	var biome: Dictionary = BIOMES[map.biome]

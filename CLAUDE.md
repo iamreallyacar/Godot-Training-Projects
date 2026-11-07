@@ -31,6 +31,7 @@
 - Past about 60 lines in a function or 400 in a file, stop and review: split it if a real concept is hiding inside, otherwise leave it; these numbers prompt a review, they are not limits
 - Every file keeps a one-line comment at the top saying what it is for, and test files keep their `# Covers:` lines
 - Balance formulas use named constants that are easy to adjust
+- GDScript functions are separated by two blank lines; `godot-final-project/tools/check_spacing.py` checks this
 
 ## DOCUMENTATION STYLE GUIDE
 

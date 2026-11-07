@@ -13,7 +13,8 @@ var catalog: TagCatalog = TagCatalog.new()
 var relations: Relations = Relations.new()
 var clock: WorldClock = WorldClock.new()
 
-# Makes objects from content data; NewGame gives it to the world
+# Makes objects from content data; NewGame gives it to the world. It is kept, as a player can join after the
+# world is made, and a loaded world gets it from content data too
 var builder: ObjectBuilder
 
 # The world's one source of random numbers; rules are handed it (see ARCHITECTURE.md)

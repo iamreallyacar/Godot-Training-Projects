@@ -17,7 +17,8 @@ const SEARCH_TILES_PER_STEP: int = 6
 
 # Returns the tiles from beside the actor to the destination, or to the nearest reachable tile to it. Every
 # step costs one turn, diagonal or not, so a breadth-first search finds the fewest turns. Empty means the
-# actor is already as near as it can get
+# actor is already as near as it can get. A player's walk uses this; its worst case, a click that searches the
+# whole map, is about 30 ms on a generated Forest in a debug build, once per click or block
 static func path_towards(world: GameWorld, actor: GameObject, destination: Vector2i) -> Array[Vector2i]:
 	var came_from: Dictionary[Vector2i, Vector2i] = {actor.tile: actor.tile}
 	var frontier: Array[Vector2i] = [actor.tile]
