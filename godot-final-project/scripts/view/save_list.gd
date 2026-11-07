@@ -1,6 +1,6 @@
 class_name SaveList
 extends PanelContainer
-# Lists the saves and says which the player picked (see Requirements/User Interface.md, Save List)
+# Lists the saves and says which the player picked (see [[Requirements/User Interface#Save List]])
 
 signal back_pressed
 signal save_picked(save_name: String)

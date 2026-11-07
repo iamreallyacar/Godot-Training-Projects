@@ -1,6 +1,6 @@
 class_name DamageRules
 extends RefCounted
-# The damage check (see Requirements/Hit Rules.md, Damage Check). Plain numbers go in, so any attack can use it
+# The damage check (see [[Requirements/Hit Rules#Damage Check]]). Plain numbers go in, so any attack can use it
 
 const BAREHANDED_SKILL_DIVISOR: int = 4
 const BAREHANDED_DICE_BASE: int = 4

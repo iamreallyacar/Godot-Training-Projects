@@ -1,7 +1,7 @@
 class_name InteractionsRequest
 extends RefCounted
 # Asks what each mouse button would do to the object in focus on a tile, for the tooltip (see
-# Requirements/Controls.md, Mouse Buttons). As a click does, it names the object the client had in focus
+# [[Requirements/Controls#Mouse Buttons]]). As a click does, it names the object the client had in focus
 
 const TYPE: String = "interactions"
 static var SHAPE: ValueShape = ValueShape.new({

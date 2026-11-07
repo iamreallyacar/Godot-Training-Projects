@@ -1,11 +1,12 @@
 class_name JoinCheck
 extends RefCounted
 # What a joining client tells the host about its game, and the host's refusal if it differs (see
-# Requirements/Multiplayer.md, Joining)
+# [[Requirements/Multiplayer#Joining]])
 
 
 # Returns what this game says about itself when joining: its version and a hash of its content data. The hash
-# is of the parsed content, so line endings in the files do not change it
+# is of the parsed content, so line endings in the files do not change it. Raising the project's
+# application/config/version is what makes older builds refuse each other
 static func identity(content: Dictionary) -> Dictionary:
 	var version: Variant = ProjectSettings.get_setting("application/config/version")
 	assert(version is String, "The project has no application/config/version")

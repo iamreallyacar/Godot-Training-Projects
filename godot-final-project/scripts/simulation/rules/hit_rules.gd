@@ -1,6 +1,6 @@
 class_name HitRules
 extends RefCounted
-# The hit check (see Requirements/Hit Rules.md, Hit Check). Plain numbers go in, so any attack can use it
+# The hit check (see [[Requirements/Hit Rules#Hit Check]]). Plain numbers go in, so any attack can use it
 
 const TO_HIT_DEX_DIVISOR: int = 4
 const TO_HIT_PARENT_DIVISOR: int = 3

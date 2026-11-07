@@ -1,6 +1,6 @@
 class_name WalkAction
 extends Action
-# Walking to a tile, one step per turn (see Requirements/Controls.md, Pathfinding)
+# Walking to a tile, one step per turn (see [[Requirements/Controls#Pathfinding]])
 
 var _destination: Vector2i
 

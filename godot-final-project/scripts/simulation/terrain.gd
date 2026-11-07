@@ -1,6 +1,6 @@
 class_name Terrain
 extends RefCounted
-# What the ground of a tile can be (see Requirements/World.md, Terrain). Saves and snapshots hold these
+# What the ground of a tile can be (see [[Requirements/World#Terrain]]). Saves and snapshots hold these
 # numbers, so a number never changes meaning
 
 enum Ground { GRASS = 0, FOREST_FLOOR = 1, WATER = 2 }

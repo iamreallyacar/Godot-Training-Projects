@@ -1,6 +1,6 @@
 class_name MoveAction
 extends Action
-# One step in one of 8 directions (see Requirements/Controls.md)
+# One step in one of 8 directions (see [[Requirements/Controls]])
 
 const TYPE: String = "move"
 static var SHAPE: ValueShape = ValueShape.new({
@@ -62,7 +62,7 @@ func step(context: ActionContext, actor: GameObject) -> bool:
 
 
 # Returns whether the tile's ground, an obstacle or an enemy character there keeps the actor off it (see
-# Requirements/Teams.md, Tiles)
+# [[Requirements/Teams#Tiles]])
 static func _is_blocked(world: GameWorld, map: GameMap, actor: GameObject, tile: Vector2i) -> bool:
 	if not Terrain.is_walkable(map.ground_at(tile)):
 		return true
@@ -76,7 +76,7 @@ static func _is_blocked(world: GameWorld, map: GameMap, actor: GameObject, tile:
 	return false
 
 
-# Returns whether two characters are kept off each other's tile (see Requirements/Teams.md, Tiles)
+# Returns whether two characters are kept off each other's tile (see [[Requirements/Teams#Tiles]])
 static func _cannot_share(world: GameWorld, actor: GameObject, other: GameObject) -> bool:
 	if world.relations.is_enemy(actor, other):
 		return true

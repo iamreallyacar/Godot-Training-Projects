@@ -3,14 +3,14 @@
 import sys, re, glob, os
 
 ATTRIBUTES = ['STR', 'END', 'DEX', 'PER', 'LER', 'WIL', 'CHA', 'MAG']
-ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'Documentation')
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'Requirements')
 
 
 # Prints every requirement line that mentions the attribute as a whole word
 def report(attribute):
     pattern = re.compile(r'\b' + attribute + r'\b')
     print(f'===== {attribute} =====')
-    for path in sorted(glob.glob(os.path.join(ROOT, 'Requirements', '*.md'))):
+    for path in sorted(glob.glob(os.path.join(ROOT, '*.md'))):
         hits = [(n, line.strip()) for n, line in enumerate(open(path, encoding='utf-8'), 1) if pattern.search(line)]
         if not hits:
             continue

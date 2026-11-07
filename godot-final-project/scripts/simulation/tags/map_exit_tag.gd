@@ -1,7 +1,7 @@
 class_name MapExitTag
 extends ObjectTag
-# Takes whoever steps onto its object to a tile of another map (see Requirements/World.md, Entering and
-# Leaving Maps). MapExits carries that out
+# Takes whoever steps onto its object to a tile of another map (see
+# [[Requirements/World#Entering and Leaving Maps]]). MapExits carries that out
 
 const NAME: StringName = &"Map Exit"
 

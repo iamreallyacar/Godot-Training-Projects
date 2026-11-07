@@ -1,6 +1,6 @@
 class_name ContentFile
 extends RefCounted
-# Reads content data: every JSON file in one folder (see Requirements/Objects.md, Content Entries)
+# Reads content data: every JSON file in one folder (see [[Requirements/Objects#Content Entries]])
 
 const FOLDER: String = "res://data/content"
 

@@ -33,7 +33,9 @@ func tell(result: Dictionary, audience: Audience) -> void:
 	results.append(result)
 
 
-# Tells each player on an object's map the fields it tells clients as they stand now, as that player sees it
+# Tells each player on an object's map the fields it tells clients as they stand now, as that player sees it.
+# It sends all of them, not a difference: nothing keeps what each client was last told, and a rule cannot miss
+# a value it changed by way of another, as Max HP changes with END
 func tell_changed(object: GameObject) -> void:
 	for viewer: GameObject in world.players_on(object.map_id):
 		var fields: Dictionary = world.told_fields(viewer, object)

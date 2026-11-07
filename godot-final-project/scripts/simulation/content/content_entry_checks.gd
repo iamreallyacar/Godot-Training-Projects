@@ -5,7 +5,8 @@ extends RefCounted
 const NO_ENTRY: Dictionary = {"properties": {}, "values": {}}
 
 
-# Returns what is wrong with every object and placement
+# Returns what is wrong with every object and placement. An off-map placement stops at GameWorld.move instead,
+# as these checks do not know the map size, and NewGame.PLAYER_ENTRY stops at ObjectBuilder.build
 static func problems(files: Dictionary, catalog: TagCatalog) -> Array[String]:
 	var found: Array[String] = []
 	var ids: Array[String] = []

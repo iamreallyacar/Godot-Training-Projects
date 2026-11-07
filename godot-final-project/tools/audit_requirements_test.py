@@ -24,6 +24,30 @@ class ParseHeadings(unittest.TestCase):
         self.assertEqual(audit.parse_headings('# One\n```\n# not a heading\n```\n'), ['One'])
 
 
+class ParseLinks(unittest.TestCase):
+    def test_finds_links_to_headings_and_to_files(self):
+        text = '# Shows HP (see [[Requirements/Turn Rules#Next Turn]] and [[Requirements/Arithmetic]])\n'
+        self.assertEqual(audit.parse_links(text), [('Requirements/Turn Rules', 'Next Turn'), ('Requirements/Arithmetic', '')])
+
+    def test_ignores_examples_in_code_spans(self):
+        self.assertEqual(audit.parse_links('written as `[[Requirements/File#Heading]]`\n'), [])
+
+    def test_ignores_links_outside_requirements(self):
+        self.assertEqual(audit.parse_links('see [[README#Open Items]]\n'), [])
+
+
+class CheckLinks(unittest.TestCase):
+    def test_links_that_exist_pass(self):
+        links = {'ARCHITECTURE.md': [('Requirements/Arithmetic', 'curve'), ('Requirements/Arithmetic', '')]}
+        self.assertEqual(audit.check_links(HEADINGS, links), [])
+
+    def test_link_to_a_missing_heading_fails(self):
+        self.assertTrue(audit.check_links(HEADINGS, {'scripts/hud.gd': [('Requirements/Arithmetic', 'gone')]}))
+
+    def test_link_to_a_missing_file_fails(self):
+        self.assertTrue(audit.check_links(HEADINGS, {'scripts/hud.gd': [('Requirements/Gone', '')]}))
+
+
 class ParseCitations(unittest.TestCase):
     def test_finds_citations_with_spaces(self):
         text = 'extends GdUnitTestSuite\n# Covers: Requirements/Turn Rules#Next Turn\n# Covers: ' + CURVE + '\n'

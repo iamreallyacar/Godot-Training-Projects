@@ -1,7 +1,7 @@
 class_name EnemyBehavior
 extends RefCounted
-# What a computer-controlled character does about its Enemies (see Requirements/NPC AI.md, Sight and Enemy
-# Behavior)
+# What a computer-controlled character does about its Enemies (see [[Requirements/NPC AI#Sight]] and
+# [[Requirements/NPC AI#Enemy Behavior]])
 
 # How near a chase gets to an Enemy it sees: beside it, as no one can stand on an Enemy's tile
 const CHASE_STOPS_WITHIN: int = 1

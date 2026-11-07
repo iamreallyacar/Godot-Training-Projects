@@ -1,12 +1,13 @@
 class_name TurnCycle
 extends RefCounted
-# Decides who acts and when (see Requirements/Turn Rules.md). Only this adds to Next Turn. What each Actor
+# Decides who acts and when (see [[Requirements/Turn Rules]]). Only this adds to Next Turn. What each Actor
 # does comes from its controller, so players and NPCs take the same path through _take_turn
 
 const TURN_LENGTH_TICKS_AT_ONE_SPD: float = 10000.0
 const TICK_RATE_AT_ONE_SPD: float = 50000.0
 
-# Keeps rounding errors in float ticks from splitting Actors who are ready on the same tick
+# Keeps rounding errors in float ticks from splitting Actors who are ready on the same tick. Next Turn is a
+# float because 10,000 / SPD is not always a whole number
 const READY_SNAP_TICKS: float = 0.000001
 
 # [Provisional] The fewest turns an action taken as a turn can cost; only one that skips the queue costs none
@@ -65,8 +66,8 @@ func advance(seconds: float) -> Array[Dictionary]:
 	return results
 
 
-# Returns the Actors on some maps: by map, then by id, as NPCs act (see Requirements/Turn Rules.md, Who
-# Acts). Each map's list is in id order already, and a map named twice counts once
+# Returns the Actors on some maps: by map, then by id, as NPCs act (see
+# [[Requirements/Turn Rules#Who Acts]]). Each map's list is in id order already, and a map named twice counts once
 func actors_on(map_ids: Array[int]) -> Array[GameObject]:
 	var in_order: Array[int] = map_ids.duplicate()
 	in_order.sort()
@@ -113,7 +114,8 @@ func _cancel_blocked_actions(time_moved: bool, results: Array[Dictionary]) -> vo
 
 
 # Drops a player's action, which costs nothing. A player left ready is told so they can try something
-# else; after time moved, _tell_ready covers them
+# else; after time moved, _tell_ready covers them. So a key held against the map edge resends its step every
+# frame; for a remote client the round trip limits that to one step each way
 func _cancel_action(player: GameObject, time_moved: bool, results: Array[Dictionary]) -> void:
 	_controller(player).action = null
 	if not time_moved and _next_turn(player) == 0.0:
@@ -139,7 +141,8 @@ func _take_turn(object: GameObject, time_moved: bool, results: Array[Dictionary]
 	context.run()
 
 	# The turn's start can defeat the Actor or take away what its action needs, and the turn stays spent. A
-	# player who dies is still an Actor on a map, but their action is gone
+	# player who dies is still an Actor on a map, but their action is gone: PlayerDeath.wake clears it from outside
+	# the cycle, so the action held here is compared with the controller's before it runs
 	var can_still_act: bool = controller.action == action and object.works(ActorTag.NAME) and action.can_apply(_world, object)
 	if not can_still_act or not context.perform(action, object):
 		controller.action = null

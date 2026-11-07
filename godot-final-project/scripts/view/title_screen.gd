@@ -1,6 +1,6 @@
 class_name TitleScreen
 extends ColorRect
-# The Title Screen (see Requirements/User Interface.md). It only says what the player chose; scripts/main.gd
+# The Title Screen (see [[Requirements/User Interface]]). It only says what the player chose; scripts/main.gd
 # carries that out
 
 signal new_game_pressed(let_others_join: bool)

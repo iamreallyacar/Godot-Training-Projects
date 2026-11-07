@@ -1,6 +1,6 @@
 class_name AttributesTag
 extends ObjectTag
-# Holds how far an object's attributes have moved from what its tags give (see Requirements/Stats.md).
+# Holds how far an object's attributes have moved from what its tags give (see [[Requirements/Stats]]).
 # Stats calculates the levels, so adding or removing a tag cannot leave one out of date
 
 const NAME: StringName = &"Attributes"

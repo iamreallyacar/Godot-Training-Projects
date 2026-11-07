@@ -1,6 +1,6 @@
 class_name Stats
 extends RefCounted
-# Calculates stats from what an object's tags give (see Requirements/Stats.md)
+# Calculates stats from what an object's tags give (see [[Requirements/Stats]])
 
 const MAX_HP_PER_END: int = 3
 const MAX_HP_PER_STR: int = 1
@@ -28,14 +28,14 @@ static func max_hp(object: GameObject) -> int:
 
 
 # Returns how far a character sees in tiles. A species gives it and raises add to it, so a character with no
-# species behind it stops here (see Requirements/NPC AI.md, Sight)
+# species behind it stops here (see [[Requirements/NPC AI#Sight]])
 static func sight_range(character: GameObject) -> int:
 	var tiles: int = Properties.int_value(character, PropertyCatalog.SIGHT_RANGE)
 	assert(tiles > 0, "Object %d has no sight range" % character.id)
 	return tiles
 
 
-# Returns a skill's level; no object has the Skills tag yet, which means level 0 (see Requirements/Skills.md)
+# Returns a skill's level; no object has the Skills tag yet, which means level 0 (see [[Requirements/Skills]])
 static func skill(_object: GameObject, _skill_name: StringName) -> int:
 	return 0
 

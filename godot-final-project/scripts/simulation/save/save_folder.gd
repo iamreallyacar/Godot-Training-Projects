@@ -1,6 +1,6 @@
 class_name SaveFolder
 extends RefCounted
-# Reads and writes save files (see Requirements/Save and Load.md). What a save holds is WorldSave's
+# Reads and writes save files (see [[Requirements/Save and Load]]). What a save holds is WorldSave's
 
 const FOLDER: String = "user://saves"
 const NAME_PREFIX: String = "save_"

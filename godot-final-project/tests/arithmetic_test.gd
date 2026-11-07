@@ -1,5 +1,5 @@
 extends GdUnitTestSuite
-# Checks the shared functions in Requirements/Arithmetic.md
+# Checks the shared functions in [[Requirements/Arithmetic]]
 # Covers: Requirements/Arithmetic#curve
 # Covers: Requirements/Arithmetic#rnd
 # Covers: Requirements/Arithmetic#roll

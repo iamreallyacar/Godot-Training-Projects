@@ -1,6 +1,6 @@
 class_name ClickInput
 extends Node
-# Turns map clicks into click actions; the host decides what each one does (see Requirements/Controls.md)
+# Turns map clicks into click actions; the host decides what each one does (see [[Requirements/Controls]])
 
 const BUTTONS: Dictionary[MouseButton, String] = {
 	MOUSE_BUTTON_LEFT: Interaction.LEFT,

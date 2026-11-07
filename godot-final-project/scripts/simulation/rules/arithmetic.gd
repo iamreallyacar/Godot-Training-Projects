@@ -1,9 +1,9 @@
 class_name Arithmetic
 extends RefCounted
-# The shared functions in Requirements/Arithmetic.md. GDScript integer division already drops the remainder
+# The shared functions in [[Requirements/Arithmetic]]. GDScript integer division already drops the remainder
 
 
-# Compresses values above start; see the curve rules in Requirements/Arithmetic.md
+# Compresses values above start; see the curve rules in [[Requirements/Arithmetic]]
 static func curve(a: int, start: int, step: int, rate: int = 75) -> int:
 	if a <= start:
 		return a
