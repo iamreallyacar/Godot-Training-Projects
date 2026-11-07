@@ -2,6 +2,10 @@
 
 How the code works now and where new code goes. The rules are in `Requirements/`; this says how the code carries them out.
 
+- Holds: structure, reasons, what must stay true, engine workarounds, and measured limits that still affect decisions; a fresh agent must be able to place new code correctly from it
+- Never holds: history, dates, plans, session notes, test results, or detail the code already shows
+- Size: past about 30,000 characters, stop and review what no longer earns its place; this prompts a review, it is not a limit
+
 ## Layers
 
 Three layers, in `godot-final-project/scripts/`. Each only talks to the one next to it.
@@ -11,6 +15,8 @@ Three layers, in `godot-final-project/scripts/`. Each only talks to the one next
 | Simulation | `simulation/` | The game's rules and state: maps, objects, turns, combat | Use nodes, draw, read input or play sounds |
 | Network | `network/` | Carries player actions to the host and results to clients, over a real connection for another machine | Decide rules |
 | View | `view/` | Draws what the client was told and turns input into actions | Change simulation state or read it directly |
+
+Each system has one owner for its rules and state, and one place to change them. Systems meet through objects, tags, stats and events, never through each other's internals, so removing or breaking one affects only what uses it, a rule can be tested on its own, and a wrong result traces back to one tag, formula or system.
 
 `scripts/main.gd` opens the Title Screen, starts or joins a game and connects the layers. `scenes/main.tscn` is the main scene.
 
@@ -248,7 +254,7 @@ An `assert` is compiled out of a release build (the `assert` entry in the GDScri
 
 ## Exports
 
-`godot-final-project/export_presets.cfg` has a Linux preset. `include_filter` holds `data/content/*.json`, because an export otherwise leaves out what Godot does not import as a resource and the game would find no content. `--export-pack` needs no export templates, and `godot --main-pack` runs what it wrote.
+`godot-final-project/export_presets.cfg` has a Linux preset. `include_filter` holds `data/content/*.json`, because an export otherwise leaves out what Godot does not import as a resource and the game would find no content. `--export-pack` needs no export templates, and `godot --main-pack` runs what it wrote. A release build needs export templates, which the development machine does not have, so release-only behaviour cannot be checked there.
 
 ## Randomness
 
@@ -261,6 +267,12 @@ An `assert` is compiled out of a release build (the `assert` entry in the GDScri
 ## Tests
 
 - Tests use gdUnit4; run them with `godot-final-project/run_tests.sh`, which also runs the requirement audit
+- `./run_tests.sh -c` keeps going after a failure; without it, gdUnit stops at the first failing test in a suite, so the summary hides the rest
+- Never run two test runs at once: they overlap and fail the real-scene click tests
+- After adding a new `class_name`, run `godot --headless --editor --quit --path godot-final-project` so tests can find it
+- Tests build worlds and content from `tests/fixtures/content/` through `TestContent`, so the real content files do not matter to them. Tests take `world.start_map().objects[1]` as the enemy because `slime.json` sorts ahead of `trail.json` in that fixture, and they count what is on map 1, so a placement there changes those counts
+- `NewGame.from_content` gives open ground, but the game plays a `generated` map, so a test of the real scene runs on a random map. Enemies chase, so a test that lets time pass near one uses `TestActions.remove_npcs` or a controller of its own
+- Bad content opens a real dialog through zenity and the game waits on it, even with `--headless`, so a script testing bad content has to close the dialog or it hangs
 - A test that clicks pushes its own `InputEventMouseButton` into the viewport: the gdUnit runner's mouse scales positions by the headless window
 - `tests/test_events.gd` has `Hearing`, a tag, and `Subscriber`, which write down what they hear and can stop events
 - `tests/test_actions.gd` has `hears`, and `Scripted` and `Trying`, which set up what no game action does yet: a higher cost, more steps, or an NPC that acts
@@ -269,12 +281,11 @@ An `assert` is compiled out of a release build (the `assert` entry in the GDScri
 - A test of a real connection opens a port of its own, and closes it in `after_test` so the next test can open it. Both ends run in the test's process
 - gdUnit reads every property of an object it prints, and `tile` fails on an object on no map. So a test of such an object checks with `assert_bool(list.has(object))`, not `not_contains`
 - A test of the real scene calls `start_game(false)` first, as the scene opens on the Title Screen
-- Check the test count in the summary: a script that fails to compile gives "no test cases" with exit code 0, not a failure
 - A test for a requirement changes only when that requirement changes
 
 ## Tracking
 
-Implementation is tracked by requirement heading, not by line, so requirements need no IDs.
+Implementation is tracked by requirement heading, not by line, so requirements need no IDs: tracking about 2,000 lines one by one is not worth it.
 
 - A test file cites each heading it checks, under its top comment: `# Covers: Requirements/Arithmetic#curve`
 - A test file that checks no requirement has no citation

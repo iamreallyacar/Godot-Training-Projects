@@ -1,5 +1,6 @@
 # General
 
+- Screen: 1280 x 720
 - Player-facing text is English only; there are no translation keys
 - No accessibility options (such as colorblind modes or text scaling) are planned
 

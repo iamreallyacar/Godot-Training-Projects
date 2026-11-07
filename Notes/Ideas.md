@@ -85,6 +85,7 @@ Problem:
 ## Recall
 
 - Settlement, Pet, Slave and Master NPCs can be called back somehow (not decided yet)
+- "Pet" means companion and may be renamed
 
 ## Karma for NPCs
 
@@ -142,6 +143,7 @@ Problem:
 
 ## Inventory
 
+- Relax the rule that only tags for the current location work, for example opening the Store of a merchant worn as armor by middle-clicking its equipment slot
 - Storage nesting in inventory for extra slots
 - Using production stations in inventory
 - Using bed in inventory
@@ -152,6 +154,7 @@ Problem:
 - Jars have a level stat
 - Throwing a jar at a neutral NPC that is lower level than the jar captures the NPC in the jar
 - Items gaining sentience
+- Eating a character could have death, respawn or Karma effects as future content; for now it applies only the food tags
 
 ## Tools and Harvesting
 
@@ -188,6 +191,7 @@ Problem:
 
 ## Map Simulation and Time
 
+- Maps could become objects, and biome behaviour could be broken into map tags the same way
 - Things that grow over time, like plants, catch up on the ticks they missed when a player returns to their map
 
 ## Danger Levels

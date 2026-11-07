@@ -10,6 +10,12 @@
 - Relevant contexts: discover any relevant documentation or code before starting any tasks
 - Knowledge gaps: if instruction or documentation files relevant to the task has contradictions or knowledge gaps that obstructs the task, mark the problematic instructions or statements within the files
 - Language: responses should be written in easy to understand high school level language where possible
+- Small steps: build one visible step at a time, then stop so the user can look at it
+- Questions: ask the user only when the work cannot continue without their answer, and keep replies short
+- Provisional: when a small piece that is easy to swap out later is missing, such as a formula or a number, put in the simplest option that fits and mark it `[Provisional]` so work continues; when the missing decision shapes future code, is hard to reverse, or other features or requirements will depend on it, stop and ask instead
+- Nothing silent: every rule, system or number you invent is marked `[Provisional]`
+- Open items and tasks: they only cover gaps, contradictions and work the user asked for, never ideas for new content (such as "are there bosses?" or "does Affinity decay?"); if a requirement works as written, there is no question to ask
+- Closing: when the user ends the session, update Next Session in the task list and every file the session's work changed; assume the next session starts fresh
 
 ## CODING STYLE GUIDE
 
@@ -42,11 +48,12 @@
 - Link only when the rule depends on the target, as `[[File#Heading]]`
 - Use a table only for a grid of data, with no padding spaces; content tables move to `godot-final-project/data/`
 - Keep headings stable: tests and Slice Status cite them
+- Replace outdated text in the same edit; never append beside it, and keep no history, dates or session notes
 - These rules apply to new text and to existing lines when a task touches them; there is no dedicated rewrite pass
 
 ## VERIFICATION
 
-- Run the headless tests on every change, then check the test count: a compile failure can leave an old test report and a passing audit
+- Run the headless tests on every change, then check the test count: a script that fails to compile gives "no test cases" with exit code 0, and can leave an old test report and a passing audit
 - Take 1 to 3 frames per visible step with `godot-final-project/tools/capture.gd` and look at them; do not use computer use
 - Verify Godot API usage against the installed engine version; do not rely on memory of older Godot versions
 
@@ -58,15 +65,14 @@
 
 ## DIRECTORY
 
-- `Documentation/README.md`: table of contents for the requirement files, first-version scope and the open item tags
+- `README.md`: first-version scope, design principles, the requirement index and the open item tags
 - `Documentation/Agent Task List.md`: task list
 - `Documentation/Architecture.md`: code architecture
 - `Requirements/`: requirement folder
-- `Documentation/Game Design.md`: design principles every new system must follow
-- `Documentation/Agent Notepad.md`: notes agents keep between sessions
 - `Documentation/Bug Tracker.md`: unresolved bugs
 - `Documentation/Test Manual.md`: the user's manual playtest checks; update it whenever what is playable changes
 - `Documentation/Asset List.md`: placeholder assets and whether they have been replaced
-- `Notes/`: the user's own notes, ideas and story writing
+- `Notes/`: the user's own notes, ideas and story writing; agents ignore `Notes/Ideas.md`, which holds undecided ideas, not requirements
+- `OLD CLAUDE.md`: the previous CLAUDE.md, kept for reference during the documentation reorganization; it is not instructions
 - `godot-final-project/`: the Godot project; its structure is in `Documentation/Architecture.md`
 - `godot-final-project/tools/`: game capture, requirement audit and code checks; `tools/README.md` says what each script does and how to run it, so check it before writing a helper script

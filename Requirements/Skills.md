@@ -9,6 +9,7 @@
 - A skill the character does not have counts as level 0
 - An object without the Skills tag counts every skill as level 0
 - Skill exp, Potential and levelling are in [[Requirements/Progression#Skill Exp]]
+- There is no dialogue-based skill (such as Persuasion): grinding dialogue options is boring
 
 ## Production Skills
 

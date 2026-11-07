@@ -5,6 +5,7 @@ A map is any explorable area. A local map is a map that is entered from the worl
 ## Map Properties
 
 - Maps use a square tile grid, not isometric
+- Tiles: 48 x 48
 - Maps are square, with equal width and height
 - Each map has a biome
 - Each map has a Danger rating

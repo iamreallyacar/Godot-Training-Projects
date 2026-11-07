@@ -8,7 +8,6 @@ GODOT_DIR = os.path.dirname(TOOLS_DIR)
 DOCS_DIR = os.path.join(os.path.dirname(GODOT_DIR), 'Documentation')
 REQUIREMENTS_DIR = os.path.join(os.path.dirname(GODOT_DIR), 'Requirements')
 TASK_LIST = os.path.join(DOCS_DIR, 'Agent Task List.md')
-GAME_DESIGN = os.path.join(DOCS_DIR, 'Game Design.md')
 
 STATUS_SECTION = '## Slice Status'
 STATUSES = ['Done', 'Partial', 'Not started']
@@ -165,9 +164,9 @@ def print_headings(headings, citations):
             print(f'   [{"x" if files else " "}] {heading}  {", ".join(files)}')
 
 
-# Prints every open item in the requirements and Game Design, by file
+# Prints every open item in the requirements, by file
 def print_open_items():
-    paths = sorted(glob.glob(os.path.join(REQUIREMENTS_DIR, '*.md'))) + [GAME_DESIGN]
+    paths = sorted(glob.glob(os.path.join(REQUIREMENTS_DIR, '*.md')))
     counts = dict.fromkeys(OPEN_TAGS, 0)
     for path in paths:
         items = parse_open_items(read_text(path))

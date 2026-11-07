@@ -71,7 +71,7 @@ Plays the real game in a window from a list of steps and saves frames as PNGs no
   | `new-game` | Starts a game alone |
   | `host-game` | Starts a game others can join |
   | `join=ADDRESS` | Joins a host |
-  | `tap=ACTION` | Sends one press of an action as an event, such as `pause_menu` to open the Pause Menu |
+  | `tap=ACTION` | Sends one press of an action as an event, such as `pause_menu` to open the Pause Menu, whose Save is at `640,347` and Load at `640,381` |
   | `click=X,Y` | Left-clicks a point in 1280 x 720 game coordinates, so a tiled window does not change them; New Game is `640,308` |
   | `right-click=X,Y` | Right-clicks a point, in the same coordinates |
   | `press=ACTION` | Holds an input action, such as `move_right`, for a moment |
@@ -80,5 +80,7 @@ Plays the real game in a window from a list of steps and saves frames as PNGs no
   | `shot=NAME` | Saves `NAME.png` |
 
 - **Two players**: start a host with a long wait, such as `host-game wait=900 shot=host`, then a few seconds later start a second capture with `join=127.0.0.1 wait=300 shot=join`. Joining can take more than a second, so a short wait shows "Connecting...".
+- **Stale positions**: the camera follows the player, and enemies move whenever time passes, so take a frame before aiming a click after a walk.
+- **Missing steps**: for something the steps cannot do, extend `capture.gd` rather than writing a throwaway script.
 - **Tiled windows**: frames take the window's shape, so they may not be 16:9 or exactly 1280 wide.
 - **Exit code**: `1` for a bad step or a frame that cannot be saved. A script error inside the game does not change the exit code, so also read the output for `SCRIPT ERROR`.

@@ -95,6 +95,7 @@ Behaviour that no requirement plans is an error; it never produces a silent resu
 
 - A click applies to the clicked tile and to the object in focus on it (see [[Requirements/Controls#Focus]])
 - Every interaction is a left-click or a right-click interaction
+- Right-click interactions are not paired with left-click ones: right click depends on the player's state (holding a tool, grabbing) and on how the object is on its tile, so pairs would need exceptions
 - Left click performs the highest-ranked active left-click interaction
 - Right click performs the highest-ranked active right-click interaction
 - An interaction is active when the conditions in its ranking row are met and the tag that contributes it works in the object's current location (see Location and Control)
