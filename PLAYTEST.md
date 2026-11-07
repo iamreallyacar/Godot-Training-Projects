@@ -55,14 +55,14 @@ Manual playtest checks for what is built now, played on a normal New Game. Each 
 - [ ] W1 Step onto the Field's Trail. Expect: you arrive on the Forest's Trail, at its center, and are not sent straight back. ([[Requirements/World#Entering and Leaving Maps]])
 - [ ] W2 Step off the Forest's Trail and back on. Expect: you return to the Field, beside its Trail. ([[Requirements/World#Entering and Leaving Maps]])
 - [ ] W3 Look at both maps. Expect: the Field is mostly grass and the Forest mostly forest floor with more trees; both have water, trees and rocks, and look different in each new game. ([[Requirements/World#Wild Map Generation]])
-- [ ] W4 In the Forest, fight the Slime and the Troll. Expect: both come at you. You will usually lose; that is the known balance item under Second Slice in `TASKS.md`, not a bug. ([[Requirements/Teams#Fighting]])
+- [ ] W4 In the Forest, fight the Slime and the Troll. Expect: both come at you. You will usually lose; that is a known balance item, not a bug. ([[Requirements/Teams#Fighting]])
 - [ ] W5 Leave the Field's Slime next to the Trail, spend many turns in the Forest, then return. Expect: the Field's Slime has not moved since you left. ([[Requirements/Turn Rules#When Time Moves]])
 
 ## Death
 
 - [ ] D1 Die, for example in the Forest. Expect: you wake at once on the Field's start tile with full HP and can act at once. ([[Requirements/Death#Player Death]])
 - [ ] D2 Die during Auto Combat or a walk. Expect: it does not continue after you wake. ([[Requirements/Death#Player Death]])
-- [ ] D3 Die with the Field's Slime still near the start tile. Expect: it may start a new fight; nothing protects you on waking, a known item under Second Slice in `TASKS.md`. ([[Requirements/Death#Player Death]])
+- [ ] D3 Die with the Field's Slime still near the start tile. Expect: it may start a new fight; nothing protects you on waking, which is known. ([[Requirements/Death#Player Death]])
 
 ## Save and Load
 

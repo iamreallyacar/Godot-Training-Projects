@@ -49,7 +49,7 @@
 - Link only when the rule depends on the target, as `[[File#Heading]]`
 - Use a table only for a grid of data, with no padding spaces; content tables move to `godot-final-project/data/content/`
 - Keep headings stable: tests and Slice Status cite them
-- Replace outdated text in the same edit; never append beside it. Agent documents (`TASKS.md` and Architecture) keep no history, dates or session notes
+- Replace outdated text in the same edit; never append beside it. Agent documents (`TASKS.md` and `ARCHITECTURE.md`) keep no history, dates or session notes
 - These rules apply to new text and to existing lines when a task touches them; there is no dedicated rewrite pass
 
 ## VERIFICATION
@@ -73,6 +73,6 @@
 - `BUGS.md`: unresolved bugs
 - `PLAYTEST.md`: the user's manual playtest checks
 - `ASSETS.md`: every asset and whether it is still a placeholder
-- `Notes/`: the user's own notes, ideas and story writing; agents ignore `Notes/Ideas.md`, which holds undecided ideas, not requirements
+- `Notes/`: the user's own notes, ideas and story writing; not for agents, and `.claudeignore` hides it
 - `godot-final-project/`: the Godot project; its structure is in `ARCHITECTURE.md`
 - `godot-final-project/tools/`: game capture, requirement audit and code checks; `tools/README.md` says what each script does and how to run it, so check it before writing a helper script
