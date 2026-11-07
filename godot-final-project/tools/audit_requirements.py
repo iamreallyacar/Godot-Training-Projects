@@ -6,6 +6,7 @@ import glob, os, re, sys
 TOOLS_DIR = os.path.dirname(os.path.abspath(__file__))
 GODOT_DIR = os.path.dirname(TOOLS_DIR)
 DOCS_DIR = os.path.join(os.path.dirname(GODOT_DIR), 'Documentation')
+REQUIREMENTS_DIR = os.path.join(os.path.dirname(GODOT_DIR), 'Requirements')
 TASK_LIST = os.path.join(DOCS_DIR, 'Agent Task List.md')
 GAME_DESIGN = os.path.join(DOCS_DIR, 'Game Design.md')
 
@@ -137,7 +138,7 @@ def read_text(path):
 
 # Returns the headings of every requirement file
 def read_headings():
-    paths = sorted(glob.glob(os.path.join(DOCS_DIR, 'Requirements', '*.md')))
+    paths = sorted(glob.glob(os.path.join(REQUIREMENTS_DIR, '*.md')))
     return {'Requirements/' + os.path.basename(path)[:-3]: parse_headings(read_text(path)) for path in paths}
 
 
@@ -166,7 +167,7 @@ def print_headings(headings, citations):
 
 # Prints every open item in the requirements and Game Design, by file
 def print_open_items():
-    paths = sorted(glob.glob(os.path.join(DOCS_DIR, 'Requirements', '*.md'))) + [GAME_DESIGN]
+    paths = sorted(glob.glob(os.path.join(REQUIREMENTS_DIR, '*.md'))) + [GAME_DESIGN]
     counts = dict.fromkeys(OPEN_TAGS, 0)
     for path in paths:
         items = parse_open_items(read_text(path))
