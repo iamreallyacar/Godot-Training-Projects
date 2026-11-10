@@ -1,6 +1,0 @@
-body {
-  /* Remove the strikethrough on ticked checkboxes */
-  --checklist-done-decoration: none;
-  /* Keep ticked text the normal colour instead of greyed out */
-  --checklist-done-color: var(--text-normal);
-}

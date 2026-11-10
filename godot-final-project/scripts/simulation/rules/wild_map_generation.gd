@@ -22,7 +22,7 @@ enum Layer { PATCHES, WATER, GROVES, SCATTER }
 const BIOMES: Dictionary[String, Dictionary] = {
 	"Field": {
 		"ground": Terrain.Ground.GRASS,
-		"patches": Terrain.Ground.FOREST_FLOOR,
+		"patches": Terrain.Ground.DIRT,
 		"groves_above": 0.3,
 		"tree_share": 0.5,
 		"rock_share": 0.015,

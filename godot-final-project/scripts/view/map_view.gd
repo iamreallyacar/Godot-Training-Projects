@@ -3,16 +3,22 @@ extends Node2D
 # Draws the map a client knows about and keeps the camera on it
 
 const TILE_SIZE: int = 48
-const GRASS_TILE: Texture2D = preload("res://assets/tiles/tile_grass_placeholder.png")
-const FOREST_TILE: Texture2D = preload("res://assets/tiles/tile_forest_placeholder.png")
-const WATER_TILE: Texture2D = preload("res://assets/tiles/tile_ocean_placeholder.png")
 
-# What each Terrain.Ground looks like
-const GROUND_TILES: Dictionary[int, Texture2D] = {
-	Terrain.Ground.GRASS: GRASS_TILE,
-	Terrain.Ground.FOREST_FLOOR: FOREST_TILE,
-	Terrain.Ground.WATER: WATER_TILE,
+# What each Terrain.Ground looks like. A ground with several variants gets one per tile, picked by _variant_index
+const GROUND_TILES: Dictionary[int, Array] = {
+	Terrain.Ground.GRASS: [
+		preload("res://assets/tiles/tile_grass_flat.png"),
+		preload("res://assets/tiles/tile_grass_medium.png"),
+		preload("res://assets/tiles/tile_grass_tall.png"),
+	],
+	Terrain.Ground.FOREST_FLOOR: [preload("res://assets/tiles/tile_forest_placeholder.png")],
+	Terrain.Ground.WATER: [preload("res://assets/tiles/tile_ocean_placeholder.png")],
+	Terrain.Ground.DIRT: [preload("res://assets/tiles/tile_dirt.png")],
 }
+
+# Large primes that scatter neighbouring tiles across the variants
+const VARIANT_SCATTER_X: int = 73856093
+const VARIANT_SCATTER_Y: int = 19349663
 
 var client: GameClient
 
@@ -87,10 +93,18 @@ func sprite_texture(path: String) -> Texture2D:
 	return _sprites[path]
 
 
-# Returns what a ground looks like
-func tile_texture(ground: int) -> Texture2D:
+# Returns what a ground looks like on a tile
+func tile_texture(ground: int, tile: Vector2i) -> Texture2D:
 	assert(GROUND_TILES.has(ground), "No tile is drawn for ground %d" % ground)
-	return GROUND_TILES[ground]
+	var variants: Array = GROUND_TILES[ground]
+	var texture: Texture2D = variants[_variant_index(tile, variants.size())]
+	return texture
+
+
+# [Provisional] Picks a tile's variant from its position alone, so it never changes between draws, loads or
+# players, and needs nothing in the save
+func _variant_index(tile: Vector2i, variant_count: int) -> int:
+	return posmod((tile.x * VARIANT_SCATTER_X) ^ (tile.y * VARIANT_SCATTER_Y), variant_count)
 
 
 # Returns the tile under the cursor
@@ -118,9 +132,13 @@ func _draw() -> void:
 	if client == null or not client.has_map():
 		return
 
+	# A tile taller than TILE_SIZE sits on its square's bottom edge and reaches into the tile above, like grass blades,
+	# so rows are drawn top to bottom for the overhang to land on top of the row before
 	for y: int in client.map_size:
 		for x: int in client.map_size:
-			draw_texture(tile_texture(client.ground_at(Vector2i(x, y))), Vector2(x, y) * TILE_SIZE)
+			var ground_texture: Texture2D = tile_texture(client.ground_at(Vector2i(x, y)), Vector2i(x, y))
+			var overhang: float = ground_texture.get_height() - TILE_SIZE
+			draw_texture(ground_texture, Vector2(x, y) * TILE_SIZE - Vector2(0.0, overhang))
 
 	# Sprites sit in the middle of their tile, whatever their size
 	for entry: Dictionary in client.objects_in_draw_order():

@@ -94,10 +94,17 @@ func test_generated_maps_have_trees_rocks_and_water() -> void:
 	assert_int(water).is_greater(0)
 
 
-func test_a_map_mixes_its_two_grounds() -> void:
+func test_a_field_mixes_grass_and_dirt() -> void:
 	var map: GameMap = _world_from(SEED).start_map()
 	assert_int(_ground_count(map, Terrain.Ground.GRASS)).is_greater(0)
+	assert_int(_ground_count(map, Terrain.Ground.DIRT)).is_greater(0)
+	assert_int(_ground_count(map, Terrain.Ground.FOREST_FLOOR)).is_equal(0)
+
+
+func test_a_forest_mixes_forest_floor_and_grass() -> void:
+	var map: GameMap = _world_from(SEED).map_with_id(2)
 	assert_int(_ground_count(map, Terrain.Ground.FOREST_FLOOR)).is_greater(0)
+	assert_int(_ground_count(map, Terrain.Ground.GRASS)).is_greater(0)
 
 
 func test_what_is_generated_is_fixed_in_place() -> void:

@@ -6,7 +6,8 @@ A Hardening Slice follows every feature slice: it fixes what the feature slice s
 
 ## Next Session
 
-- The Second Slice and the Hardening Slice are built; the user tests the game with `Documentation/Test Manual.md`, then says which system comes next. Its checks stay in step with what is playable
+- The First Slice and its Hardening Slice are built; the user tests the game with `Documentation/Test Manual.md`. Its checks stay in step with what is playable
+- The Second Slice (Loot and Gear) is planned. Before step 1, the user audits these requirement files, in this order: Items, Inventory, Equipment, Death (Defeat and Drops), Objects (Location, Click Resolution, Inventory Right-Click Ranking), User Interface (Game Screen, Inventory), Hit Rules, Combat, Species (Equipment Slots). Start step 1 when the user says the audit is done
 - `tools/audit_requirements.py` fails from the user's own requirement edits, not from code: `Teams#Relations` no longer exists (cited by `relations_test.gd`, `viewer_snapshot_test.gd`, `world_system_test.gd`, and a Slice Status row), and `export_preset_test.gd` has no citation. Fix them when the user finishes vetting those files
 - `Documentation/Architecture.md` is at about 37,000 characters: review it against its 30,000 mark early next session
 
@@ -21,7 +22,7 @@ The slice is done when this flow holds in the real game: two game processes conn
 For the Hardening Slice after the next feature slice, or sooner if a measurement or a new system needs one.
 
 - Save size: a save per map with a small header, and a Save List that reads only headers. The largest save is about 29 KB
-- Content entry on objects: objects save their entry id, and `build` takes options such as level and RNG. Wait for enemy spawning
+- Content entry on objects: objects save their entry id, and `build` takes options such as level and RNG. Built in Second Slice step 8
 - Lighter snapshots: tag names only in snapshots
 - `MapView` on `TileMapLayer` and sprite nodes, if drawing proves slow
 - Slot rules moved from `GameHost` to `simulation/`
@@ -36,15 +37,34 @@ Left open by built steps:
 - 4 maps of 60 waiting NPCs take about 26 ms, as each ready Actor is its own pass over all Actors, which is over the 16.6 ms frame budget. Crowds of chasers cost more: see Turn Cycle in `Documentation/Architecture.md`
 - Test users only so far: multi-turn costs, changing a relation, `TURN_STARTED`, event subscribers and stopping an event, `Audience.everyone`, objects made by rules, and `GameWorld.gain_tag` and `lose_tag`
 
-## Second Slice
+## First Slice
 
-All four steps are built. The user can launch the game, walk up to an enemy by mouse or WASD, fight it and win or die. It stays open only until the user has played it.
+Built: the framework, then the fight on it (pathfinding, chasing, sight, Auto Combat, player death). It stays open only until the user has played it.
 
 Left open by it:
 
-- Slice Status rows marked 2 are Partial only because of systems outside this slice
-- Balance: arriving at the Forest puts both its enemies on the player, and in simulation the player wins that fight about 1 time in 9. The numbers are in `data/content/troll.json` and `slime.json`
+- Balance: arriving at the Forest puts both its enemies on the player, and in simulation the player wins that fight about 1 time in 9. The numbers are in `data/content/troll.json` and `slime.json`. Retune it in Second Slice step 7, once gear exists
 - A woken player has no protection, so an enemy left near the start tile starts a new fight
+
+## Second Slice: Loot and Gear
+
+The first real feature slice: fighting pays off. Enemies drop items, the player picks them up, equips them, and the next fight changes. Items and inventories are what most later systems (settlements, crafting, trading, food, tools) build on, so they come first. Starts after the user has audited the requirement files listed under Next Session.
+
+Each step is one visible step; stop after it for the user to look. Every step works for a client as well as the host, and saves and loads.
+
+1. Ground items: the Item tag (stack limit, weight, base value) and two placeholder items in content data, lying on the Field. Drawn on the map, named in the tooltip. ([[Requirements/Items#Items]], [[Requirements/Inventory#Ground Items]], [[Requirements/Objects#Location]])
+2. Picking up: the Inventory tag on characters, walking onto items, Pick within 1 tile, clicking your own tile, merging into stacks, a full inventory. ([[Requirements/Inventory#Inventory]], [[Requirements/Inventory#Ground Items]], [[Requirements/Objects#Left-Click Ranking]])
+3. Inventory Window: I key and the Inventory Button, slot icons, the item tooltip (name, type, tags, stats). ([[Requirements/User Interface#Inventory]], [[Requirements/User Interface#Game Screen]])
+4. Moving and dropping: the cursor moves, swaps and merges items for 0 turns; clicking outside the window drops for 1 turn. ([[Requirements/User Interface#Left Click]], [[Requirements/Inventory#Mouse Controls]])
+5. Loot: loot tables in content with Drop Chance and LUK; a defeated object drops its inventory and equipment. The Slime and the Troll each drop something. ([[Requirements/Death#Defeat and Drops]])
+6. Equipping: the Body tag with slot counts from the species, the Equipment Slot Window, equip by dragging or by right click (fast-equip), unequip and swap for 0 turns. ([[Requirements/Species#Equipment Slots]], [[Requirements/Equipment#Equipment]], [[Requirements/Objects#Inventory Right-Click Ranking]])
+7. Gear in the fight: weapon dice, weapon type and skill, melee wielding style; armor and shields give Protection, Dodge and Armor Skill. Damage numbers change visibly. Retune the Forest fight here. ([[Requirements/Equipment#Weapons]], [[Requirements/Equipment#Armor]], [[Requirements/Combat#Melee Wielding Style]], [[Requirements/Hit Rules#Hit Check]], [[Requirements/Hit Rules#Damage Check]], [[Requirements/Hit Rules#Protection Reduction]])
+8. Material and quality: dropped items roll both; they change Bonus or Protection, weight and value, and show in the tooltip. Needs the Deferred Hardening item "Content entry on objects", so build that here. ([[Requirements/Items#Material and Quality]], [[Requirements/Items#Rolling Quality]])
+9. Ranged weapons: the ranged slot, range 5 with line of sight, and Adaptive Auto Combat using it when the target is far. ([[Requirements/Equipment#Weapons]], [[Requirements/Auto Combat#Auto Combat Preferences]])
+
+Done when, in the real game, host and client each defeat an enemy, pick up its drop, equip it and see their damage or defence change, and the items, inventories and equipment come back the same after a save, a load and a client rejoin.
+
+Not in this slice: tool belt and tools, grab, place, throw and gifts, eating, the middle-click menu, Overweight, Moni and merchants, enemy spawning, skill exp.
 
 ## Slice Status
 
@@ -72,9 +92,9 @@ Update this with every change; the rules are under Tracking in `Documentation/Ar
 | 1 · Content data | [[Requirements/Objects#Content Entries]] | Partial | No generated Markdown tables |
 | 1 · Content data | [[Requirements/Species#Base Stats]] | Partial | Only Human, Slime and Troll are content data; no Max Stamina or Max Carry Weight flat values |
 | 1 · Maps | [[Requirements/World#Map Properties]] | Partial | Danger rating; only the Field and Forest biomes |
-| 2 · Terrain | [[Requirements/World#Terrain]] | Partial | Only three grounds, with no dirt, and no rule changes a ground in play |
-| 2 · Terrain | [[Requirements/World#Wild Map Generation]] | Partial | Generated once, with no Danger rating, no enemy spawning and no world map tile behind it |
-| 2 · Terrain | [[Requirements/Tools#Tools]] | Partial | Only the Obstacle tag on trees and rocks: no tools, no Harvestable tag and no ore deposits |
+| 1 · Terrain | [[Requirements/World#Terrain]] | Partial | No rule changes a ground in play |
+| 1 · Terrain | [[Requirements/World#Wild Map Generation]] | Partial | Generated once, with no Danger rating, no enemy spawning and no world map tile behind it |
+| 1 · Terrain | [[Requirements/Tools#Tools]] | Partial | Only the Obstacle tag on trees and rocks: no tools, no Harvestable tag and no ore deposits |
 | 1 · Maps | [[Requirements/World#Map Sizes]] | Partial | Only wild maps exist |
 | 1 · Maps | [[Requirements/World#Entering and Leaving Maps]] | Partial | No world map, so no entering by E or the enter icon, no walking off the edge and no party members; one exit tile between two maps stands in; an NPC can take one, but only a test has one do so |
 | 1 · Turn system | [[Requirements/Turn Rules#When Time Moves]] | Partial | No Hold or world map step; of the cycle stops, only loading a save is built |
@@ -102,13 +122,28 @@ Update this with every change; the rules are under Tracking in `Documentation/Ar
 | 1 · Death | [[Requirements/Death#Terminology]] | Partial | No challenge duels |
 | 1 · Death | [[Requirements/Death#Defeat and Drops]] | Partial | Every defeated object but a player is gone for good; no respawns, drops or loot tables; nothing stops a defeat in play |
 | 1 · Walking | [[Requirements/Controls#Controls]] | Partial | No H hold |
-| 2 · Walking | [[Requirements/Controls#Pathfinding]] | Partial | No world map, so a click outside the map from the edge does nothing |
-| 2 · Attacks | [[Requirements/Auto Combat#Auto Combat]] | Partial | Only an Enemy can be right-clicked, so attacking a Neutral NPC cannot happen; computer control does not act through it |
-| 2 · Attacks | [[Requirements/Auto Combat#Auto Combat Preferences]] | Partial | No preferences are held or set; every character fights as Adaptive, Closest and Chase |
-| 2 · Enemy | [[Requirements/NPC AI#Sight]] | Partial | No mechanic raises a sight range yet; nothing blocks sight, as no Blocks Vision tag exists |
-| 2 · Enemy | [[Requirements/Teams#Fighting]] | Partial | No parties, and no group but Default Hostile fights on its own in play |
-| 2 · Death | [[Requirements/Death#Player Death]] | Partial | No Home Settlement, so a fixed tile stands in; no party members |
-| 2 · Death | [[Requirements/User Interface#HUD]] | Partial | Only the HP bar; SP, Stamina, Hunger and Sleep do not exist |
+| 1 · Walking | [[Requirements/Controls#Pathfinding]] | Partial | No world map, so a click outside the map from the edge does nothing |
+| 1 · Attacks | [[Requirements/Auto Combat#Auto Combat]] | Partial | Only an Enemy can be right-clicked, so attacking a Neutral NPC cannot happen; computer control does not act through it |
+| 1 · Attacks | [[Requirements/Auto Combat#Auto Combat Preferences]] | Partial | No preferences are held or set; every character fights as Adaptive, Closest and Chase |
+| 1 · Enemy | [[Requirements/NPC AI#Sight]] | Partial | No mechanic raises a sight range yet; nothing blocks sight, as no Blocks Vision tag exists |
+| 1 · Enemy | [[Requirements/Teams#Fighting]] | Partial | No parties, and no group but Default Hostile fights on its own in play |
+| 1 · Death | [[Requirements/Death#Player Death]] | Partial | No Home Settlement, so a fixed tile stands in; no party members |
+| 1 · Death | [[Requirements/User Interface#HUD]] | Partial | Only the HP bar; SP, Stamina, Hunger and Sleep do not exist |
+| 2 · Ground items | [[Requirements/Items#Items]] | Not started | |
+| 2 · Ground items | [[Requirements/Inventory#Ground Items]] | Not started | |
+| 2 · Picking up | [[Requirements/Inventory#Inventory]] | Not started | |
+| 2 · Inventory Window | [[Requirements/User Interface#Inventory]] | Not started | |
+| 2 · Inventory Window | [[Requirements/User Interface#Game Screen]] | Not started | |
+| 2 · Moving and dropping | [[Requirements/User Interface#Left Click]] | Not started | |
+| 2 · Moving and dropping | [[Requirements/Inventory#Mouse Controls]] | Not started | |
+| 2 · Equipping | [[Requirements/Species#Equipment Slots]] | Not started | |
+| 2 · Equipping | [[Requirements/Equipment#Equipment]] | Not started | |
+| 2 · Equipping | [[Requirements/Objects#Inventory Right-Click Ranking]] | Not started | |
+| 2 · Gear in the fight | [[Requirements/Equipment#Weapons]] | Not started | |
+| 2 · Gear in the fight | [[Requirements/Equipment#Armor]] | Not started | |
+| 2 · Gear in the fight | [[Requirements/Combat#Melee Wielding Style]] | Not started | |
+| 2 · Material and quality | [[Requirements/Items#Material and Quality]] | Not started | |
+| 2 · Material and quality | [[Requirements/Items#Rolling Quality]] | Not started | |
 
 ## Backlog
 

@@ -54,7 +54,7 @@ Manual playtest checks for what is built now, played on a normal New Game. Each 
 
 - [ ] **W1** Step onto the Field's Trail. Expect: you arrive on the Forest's Trail, at its center, and are not sent straight back. ([[Requirements/World#Entering and Leaving Maps]])
 - [ ] **W2** Step off the Forest's Trail and back on. Expect: you return to the Field, beside its Trail. ([[Requirements/World#Entering and Leaving Maps]])
-- [ ] **W3** Look at both maps. Expect: the Field is mostly grass and the Forest mostly forest floor with more trees; both have water, trees and rocks, and look different in each new game. ([[Requirements/World#Wild Map Generation]])
+- [ ] **W3** Look at both maps. Expect: the Field is grass, in slightly different heights, with dirt patches, and the Forest mostly forest floor with more trees; both have water, trees and rocks, and look different in each new game. ([[Requirements/World#Wild Map Generation]])
 - [ ] **W4** In the Forest, fight the Slime and the Troll. Expect: both come at you. You will usually lose; that is the known balance item, not a bug. ([[Requirements/Teams#Fighting]])
 - [ ] **W5** Leave the Field's Slime next to the Trail, spend many turns in the Forest, then return. Expect: the Field's Slime has not moved since you left. ([[Requirements/Turn Rules#When Time Moves]])
 

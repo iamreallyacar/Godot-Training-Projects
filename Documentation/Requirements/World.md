@@ -23,7 +23,8 @@ A map is any explorable area. A local map is a map that is entered from the worl
 ## Terrain
 
 - Every tile has a ground
-- [Provisional] The grounds are grass, forest floor and water
+- [Provisional] The grounds are grass, forest floor, dirt and water
+- [Provisional] Grass is drawn as one of 3 variants, flat, medium and tall, picked from the tile's position so every player sees the same one
 - [Provisional] Nothing can stand on water
 - [Provisional] A map's ground is kept in the save, as it is not worked out again from the seed: rules can change it
 
@@ -51,7 +52,7 @@ This table is content, to be moved to content data.
 - [Provisional] A Troll stands 5 tiles left and 3 up from the center of the Forest map
 - Wild maps place trees, rocks and water using noise
 - [Provisional] A wild map is generated from the world seed and its map id, so the same seed gives the same map; the random numbers of play are separate
-- [Provisional] A map's ground is noise-shaped patches of its biome's two tile textures: Field is mostly grass and Forest mostly forest floor, standing in for the table's Dirt until a dirt tile exists
+- [Provisional] A map's ground is noise-shaped patches of its biome's two tile textures: Field is grass with dirt patches, and Forest is forest floor with grass patches
 - [Provisional] Trees grow on 1 tile in 2 of noise-shaped groves, which comes to about 1 tile in 18 of a Field and 1 tile in 3 of a Forest
 - [Provisional] Of the tiles with no tree or water, a rock lies on 1 in 67 of a Field and 1 in 33 of a Forest
 - [Provisional] Water fills the top of a noise layer, about 1 tile in 18 of either biome

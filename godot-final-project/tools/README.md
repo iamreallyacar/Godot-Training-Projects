@@ -54,15 +54,28 @@ Connects to Godot Language Server Protocol (port 6005) when the Godot editor is 
 
 ---
 
-## 3. Seeing the Real Game
+## 3. Art
+
+### `draw_ground_tiles.py`
+Draws the three grass variants (`assets/tiles/tile_grass_flat.png`, `_medium`, `_tall`) and `tile_dirt.png` as seamless pixel art from a seed, so the same seed gives the same tiles. Each palette is a base colour times a list of brightness factors, so the spread of the factors sets the contrast; that, the per-pixel grain, each grass variant's blades and overhang are constants at the top of the script. Needs Pillow.
+
+- **Usage**:
+  ```bash
+  python3 tools/draw_ground_tiles.py       # seed 7, the shipped tiles
+  python3 tools/draw_ground_tiles.py 12    # another seed
+  ```
+
+---
+
+## 4. Seeing the Real Game
 
 ### `capture.gd`
 Plays the real game in a window from a list of steps and saves frames as PNGs no wider than 1280. It opens on the Title Screen, keeps its saves in `user://capture_saves`, and needs a display, so it fails under `--headless`.
 
 - **Usage** (from the repository root):
   ```bash
-  godot --path godot-final-project -s res://tools/capture.gd -- <output folder> <step>...
-  godot --path godot-final-project -s res://tools/capture.gd -- /tmp/frames shot=title new-game press=move_right hover=28,23 shot=tooltip
+  godot --path godot-final-project --display-driver wayland -s res://tools/capture.gd -- <output folder> <step>...
+  godot --path godot-final-project --display-driver wayland -s res://tools/capture.gd -- /tmp/frames shot=title new-game press=move_right hover=28,23 shot=tooltip
   ```
 - **Steps**:
 
@@ -80,5 +93,6 @@ Plays the real game in a window from a list of steps and saves frames as PNGs no
   | `shot=NAME` | Saves `NAME.png` |
 
 - **Two players**: start a host with a long wait, such as `host-game wait=900 shot=host`, then a few seconds later start a second capture with `join=127.0.0.1 wait=300 shot=join`. Joining can take more than a second, so a short wait shows "Connecting...".
+- **Display driver**: `--display-driver wayland` makes the Hyprland rule open the window on workspace 9 without taking focus; that rule leaves out the editor's Play button, which runs under XWayland. The rule also needs `render_unfocused`: without it, Hyprland stops drawing a hidden Wayland window and every frame repeats the first one, often the Title Screen. If `title.png` and a later shot are byte-identical, check that rule first.
 - **Tiled windows**: frames take the window's shape, so they may not be 16:9 or exactly 1280 wide.
 - **Exit code**: `1` for a bad step or a frame that cannot be saved. A script error inside the game does not change the exit code, so also read the output for `SCRIPT ERROR`.

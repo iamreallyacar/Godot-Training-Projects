@@ -33,11 +33,10 @@ func test_water_cannot_be_walked_on() -> void:
 	assert_bool(_step().can_apply(_world, _player)).is_false()
 
 
-func test_grass_and_forest_floor_can_be_walked_on() -> void:
-	_map.set_ground(TILE, Terrain.Ground.FOREST_FLOOR)
-	assert_bool(_step().can_apply(_world, _player)).is_true()
-	_map.set_ground(TILE, Terrain.Ground.GRASS)
-	assert_bool(_step().can_apply(_world, _player)).is_true()
+func test_grass_forest_floor_and_dirt_can_be_walked_on() -> void:
+	for ground: Terrain.Ground in [Terrain.Ground.GRASS, Terrain.Ground.FOREST_FLOOR, Terrain.Ground.DIRT]:
+		_map.set_ground(TILE, ground)
+		assert_bool(_step().can_apply(_world, _player)).is_true()
 
 
 func test_an_obstacle_keeps_everyone_off_its_tile() -> void:

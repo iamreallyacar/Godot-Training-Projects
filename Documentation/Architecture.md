@@ -201,6 +201,7 @@ Every tag declares its lifetime and what happens when it is added again, so the 
 | A rule, formula or piece of game state | `simulation/`, with a test first |
 | A new map in a new game | `NewGame.MAP_BIOMES`; a new biome also needs a `WildMapGeneration.BIOMES` row |
 | A new ground | `Terrain.Ground`, with the next unused number, and a `MapView.GROUND_TILES` row |
+| Ground tile art | `assets/tiles/`, 48 wide. A tile taller than 48 sits on its square's bottom edge and its extra rows overhang the tile above, as grass blades do; `MapView._draw` draws rows top to bottom so that overhang lands on top. `tools/draw_ground_tiles.py` draws the grass and dirt tiles. A ground with several art variants lists them all in its `MapView.GROUND_TILES` row; `_variant_index` picks one from the tile's position, so variants need nothing in saves or snapshots |
 | Something new a map generates | `WildMapGeneration.fill`, from the world seed and never `GameWorld.rng` |
 | A shared formula from `Requirements/Arithmetic.md` | `simulation/rules/arithmetic.gd` |
 | A new mechanic tag | One class in `simulation/tags/`, added to `TagCatalog._init` with its `VALUES` shape |
@@ -260,7 +261,7 @@ An `assert` is compiled out of a release build (the `assert` entry in the GDScri
 
 ## Tests
 
-- Tests use gdUnit4; run them with `godot-final-project/run_tests.sh`, which also runs the requirement audit
+- Tests use gdUnit4; run them with `godot-final-project/run_tests.sh`, which also runs the requirement audit. It runs headless so no window takes focus; `--windowed` opens one on the native Wayland driver, which the user's Hyprland rule sends to workspace 9
 - A test that clicks pushes its own `InputEventMouseButton` into the viewport: the gdUnit runner's mouse scales positions by the headless window
 - `tests/test_events.gd` has `Hearing`, a tag, and `Subscriber`, which write down what they hear and can stop events
 - `tests/test_actions.gd` has `hears`, and `Scripted` and `Trying`, which set up what no game action does yet: a higher cost, more steps, or an NPC that acts

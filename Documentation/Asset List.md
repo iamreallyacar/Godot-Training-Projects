@@ -28,9 +28,13 @@
 | AST-15 | res://assets/tiles/tile_cave_placeholder.png | Cave biome terrain tile (48x48) | Implemented |
 | AST-16 | res://assets/tiles/tile_forest_placeholder.png | Forest biome terrain tile (48x48) | Implemented |
 | AST-17 | res://assets/tiles/tile_foundation_placeholder.png | Settlement floor and structure foundation tile (48x48) | Implemented |
-| AST-18 | res://assets/tiles/tile_grass_placeholder.png | Grass terrain tile with border (48x48) | Implemented |
+| AST-18 | res://assets/tiles/tile_grass_placeholder.png | Grass terrain tile with border (48x48); replaced by AST-24 | Implemented |
 | AST-19 | res://assets/tiles/tile_mountain_placeholder.png | Mountain biome terrain tile (48x48) | Implemented |
 | AST-20 | res://assets/tiles/tile_ocean_placeholder.png | Ocean / water biome terrain tile (48x48) | Implemented |
 | AST-21 | res://assets/tiles/tile_plains_placeholder.png | Plains biome terrain tile (48x48) | Implemented |
 | AST-22 | res://assets/characters/slime_placeholder.png | Slime enemy sprite (48x48), drawn by an agent so it reads apart from rocks | Implemented |
 | AST-23 | res://assets/characters/troll_placeholder.png | Troll enemy sprite (48x48), drawn by an agent so it reads apart from trees | Implemented |
+| AST-24 | res://assets/tiles/tile_grass_medium.png | Medium grass ground tile (48x56: a 48x48 tile with 8 rows of blades overhanging the tile above), drawn by `tools/draw_ground_tiles.py` | Implemented |
+| AST-25 | res://assets/tiles/tile_dirt.png | Dirt ground tile (48x48), drawn by `tools/draw_ground_tiles.py` | Implemented |
+| AST-26 | res://assets/tiles/tile_grass_flat.png | Flat grass ground tile (48x52: 4 rows of overhang), drawn by `tools/draw_ground_tiles.py` | Implemented |
+| AST-27 | res://assets/tiles/tile_grass_tall.png | Tall grass ground tile (48x60: 12 rows of overhang), drawn by `tools/draw_ground_tiles.py` | Implemented |

@@ -8,26 +8,27 @@ if ! mkdir -p "${XDG_DATA_HOME:-$HOME/.local/share}" 2>/dev/null; then
 	mkdir -p "$XDG_DATA_HOME"
 fi
 
+# Tests run headless, so no window opens or takes focus. --windowed opens one, for a test that needs a real display
+godot_args=()
+windowed=false
+for arg in "$@"; do
+	if [ "$arg" = "--windowed" ]; then
+		windowed=true
+	else
+		godot_args+=("$arg")
+	fi
+done
+
 extra_args=()
-
-# Detect if running in headless environment without an accessible display server
-has_display=true
-if [ -z "$DISPLAY" ]; then
-	if [ -z "$WAYLAND_DISPLAY" ] || [ ! -S "$XDG_RUNTIME_DIR/$WAYLAND_DISPLAY" ]; then
-		has_display=false
-	fi
+if [ "$windowed" = false ]; then
+	extra_args+=("--headless" "--ignoreHeadlessMode")
+# The Hyprland rule that sends test windows to workspace 9 matches native Wayland windows only,
+# so the editor's Play button, which runs under XWayland, is left alone
+elif [ -n "$WAYLAND_DISPLAY" ]; then
+	extra_args+=("--display-driver" "wayland")
 fi
 
-if [ "$has_display" = false ] || [[ "$*" == *"--headless"* ]]; then
-	if [[ "$*" != *"--headless"* ]]; then
-		extra_args+=("--headless")
-	fi
-	if [[ "$*" != *"--ignoreHeadlessMode"* ]]; then
-		extra_args+=("--ignoreHeadlessMode")
-	fi
-fi
-
-GODOT_BIN="${GODOT_BIN:-$(command -v godot)}" bash ./addons/gdUnit4/runtest.sh -a res://tests "${extra_args[@]}" "$@"
+GODOT_BIN="${GODOT_BIN:-$(command -v godot)}" bash ./addons/gdUnit4/runtest.sh -a res://tests "${extra_args[@]}" "${godot_args[@]}"
 test_result=$?
 
 python3 tools/audit_requirements.py || exit 1
