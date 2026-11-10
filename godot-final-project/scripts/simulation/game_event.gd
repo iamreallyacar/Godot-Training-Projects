@@ -1,7 +1,7 @@
 class_name GameEvent
 extends RefCounted
 # One thing happening to an object. Everyone who hears it reads the same copy, so a rule can stop it
-# in before_event, and it holds who caused it (see Documentation/Architecture.md, Events)
+# in before_event, and it holds who caused it (see ARCHITECTURE.md, Events)
 
 var object: GameObject
 var name: StringName

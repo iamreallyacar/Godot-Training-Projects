@@ -1,6 +1,6 @@
 class_name Click
 extends RefCounted
-# One player's click, as interactions see it (see Requirements/Objects.md, Click Resolution)
+# One player's click, as interactions see it (see [[Requirements/Objects#Click Resolution]])
 
 # What a question about a click holds as its button: it asks about every button
 const NO_BUTTON: String = ""

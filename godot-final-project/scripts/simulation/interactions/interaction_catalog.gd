@@ -30,7 +30,9 @@ static func chosen(click: Click) -> Interaction:
 
 
 # Returns what each button has for a click, by name: what left and right click perform, and on the
-# middle-click list whatever neither performs (see Requirements/Controls.md, Mouse Buttons)
+# middle-click list whatever neither performs (see [[Requirements/Controls#Mouse Buttons]]). An interaction is
+# on that list while it is active, unless it says otherwise, as Attack does for an object with Health that is
+# no Enemy
 static func listed(click: Click) -> Dictionary:
 	var left: Interaction = _best(click, Interaction.LEFT)
 	var right: Interaction = _best(click, Interaction.RIGHT)

@@ -1,6 +1,6 @@
 class_name WalkInteraction
 extends Interaction
-# Left click on any tile nothing else claims (see Requirements/Objects.md, Click Resolution)
+# Left click on any tile nothing else claims (see [[Requirements/Objects#Click Resolution]])
 
 const NAME: StringName = &"Walk"
 const RANK: int = 7

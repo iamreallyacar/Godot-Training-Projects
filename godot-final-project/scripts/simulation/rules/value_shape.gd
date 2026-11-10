@@ -59,7 +59,8 @@ class Field:
 			return "%s's %s must be %s" % [owner, key, _describe()]
 		return ""
 
-	# Returns the value as the type the code uses: JSON gives every number as a float
+	# Returns the value as the type the code uses: JSON gives every number as a float. Godot writes a float
+	# exactly but parses it up to a few 1e-12 away, far below TurnCycle.READY_SNAP_TICKS
 	func read(value: Variant) -> Variant:
 		match kind:
 			ValueShape.Kind.WHOLE:

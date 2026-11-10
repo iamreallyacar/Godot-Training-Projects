@@ -1,12 +1,12 @@
 class_name Relations
 extends WorldSystem
-# How groups stand towards each other (see Requirements/Teams.md). A relation is its default until something
+# How groups stand towards each other (see [[Requirements/Teams]]). A relation is its default until something
 # changes it, so only the changed pairs are held and saved. Each player's group is named with
 # PLAYER_GROUP_PREFIX
 
 enum Relation { FRIENDLY, NEUTRAL, ENEMY }
 
-# How a player sees an object, in the order Focus puts the objects on a tile (see Requirements/Controls.md)
+# How a player sees an object, in the order Focus puts the objects on a tile (see [[Requirements/Controls]])
 enum Seen { ENEMY, NEUTRAL, FRIENDLY, OWN_GROUP, NO_GROUP }
 
 const KEY: String = "relations"

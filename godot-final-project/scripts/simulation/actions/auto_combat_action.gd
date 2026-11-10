@@ -1,15 +1,16 @@
 class_name AutoCombatAction
 extends Action
-# Chasing a target and attacking it, one step or one attack per turn, until it is over (see Requirements/Auto
-# Combat.md and Requirements/Turn Rules.md, Player Actions Over Several Turns). Clients start it with a click.
-# Until preferences exist every character fights as Adaptive and Chase do with no ranged weapon
+# Chasing a target and attacking it, one step or one attack per turn, until it is over (see
+# [[Requirements/Auto Combat]] and [[Requirements/Turn Rules#Player Actions Over Several Turns]]). Clients start it
+# with a click. Until preferences exist every character fights as Adaptive and Chase do with no ranged weapon
 
 var _target: GameObject
 
 # Where the actor last saw the target, on which map
 var _last_seen: Place
 
-# Where the next step goes; can_apply finds it, so step does not search again
+# Where the next step goes; can_apply finds it, so step does not search again. can_apply runs every frame while
+# the player pays for a turn, so it searches with Pathfinding.step_towards, which has a limit
 var _next_tile: Vector2i
 
 

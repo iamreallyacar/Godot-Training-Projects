@@ -1,6 +1,6 @@
 class_name WildMapGeneration
 extends RefCounted
-# Fills a wild map from the world seed (see Requirements/World.md, Wild Map Generation). Its random numbers
+# Fills a wild map from the world seed (see [[Requirements/World#Wild Map Generation]]). Its random numbers
 # come from that seed alone, so generating a map does not touch GameWorld.rng
 
 # [Provisional] How far from the center nothing is generated, so every slot's start tile is free
@@ -37,7 +37,8 @@ const BIOMES: Dictionary[String, Dictionary] = {
 }
 
 
-# Lays a map's ground and places what grows on it. What is already on the map stays reachable
+# Lays a map's ground and places what grows on it. What is already on the map stays reachable. Trees and rocks
+# are ordinary objects from content data, and water is ground
 static func fill(world: GameWorld, map: GameMap) -> void:
 	assert(BIOMES.has(map.biome), "No wild map is generated for biome %s" % map.biome)
 	var biome: Dictionary = BIOMES[map.biome]

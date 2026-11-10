@@ -1,6 +1,6 @@
 class_name GameMap
 extends RefCounted
-# A square map of tiles and the objects on it (see Requirements/World.md). GameWorld.move alone calls
+# A square map of tiles and the objects on it (see [[Requirements/World]]). GameWorld.move alone calls
 # arrive, depart and shift, so the tile index and the Actor list stay true (refresh_actor too, after a tag change)
 
 var id: int

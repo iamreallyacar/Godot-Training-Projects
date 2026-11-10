@@ -1,6 +1,6 @@
 class_name ActorTag
 extends ObjectTag
-# Gives an object a Next Turn and turns (see Requirements/Characters.md, Actor). TurnCycle runs the turns
+# Gives an object a Next Turn and turns (see [[Requirements/Characters#Actor]]). TurnCycle runs the turns
 
 const NAME: StringName = &"Actor"
 
@@ -26,7 +26,7 @@ static var VALUES: ValueShape = ValueShape.new({
 
 var next_turn: float = 0.0
 
-# Every Actor belongs to exactly one group (see Requirements/Teams.md)
+# Every Actor belongs to exactly one group (see [[Requirements/Teams]])
 var group: StringName
 
 # What supplies this Actor's actions; it is not saved, as queued actions are not, and a slot makes it a player's

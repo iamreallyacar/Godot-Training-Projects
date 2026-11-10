@@ -1,6 +1,6 @@
 class_name PlayerInput
 extends Node
-# Turns held movement keys into move actions (see Requirements/Controls.md)
+# Turns held movement keys into move actions (see [[Requirements/Controls]])
 
 var client: GameClient
 

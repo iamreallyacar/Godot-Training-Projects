@@ -1,6 +1,6 @@
 class_name Place
 extends RefCounted
-# Where one object is: on a map, inside a container object, or nowhere (see Documentation/Architecture.md,
+# Where one object is: on a map, inside a container object, or nowhere (see ARCHITECTURE.md,
 # Maps). A Place never changes; GameWorld.move gives an object a new one
 
 enum Kind { NOWHERE, MAP, CONTAINER }
@@ -9,7 +9,7 @@ enum Kind { NOWHERE, MAP, CONTAINER }
 # between two tiles has one owner
 enum Edge { NONE, HORIZONTAL, VERTICAL }
 
-# The two floors of a building (see Requirements/Settlement.md)
+# The two floors of a building (see [[Requirements/Settlement]])
 const GROUND_FLOOR: int = 0
 const FIRST_FLOOR: int = 1
 
@@ -18,7 +18,7 @@ const EDGE_NAMES: Dictionary[String, Edge] = {"none": Edge.NONE, "horizontal": E
 
 var kind: Kind = Kind.NOWHERE
 
-# How the object is here, which decides the tags that work (see Requirements/Objects.md, Location)
+# How the object is here, which decides the tags that work (see [[Requirements/Objects#Location]])
 var location: Location.Kind = Location.Kind.UNPLACED
 
 # On a map
@@ -54,7 +54,8 @@ static func on_map(
 	return place
 
 
-# Returns a place in a slot of a container object
+# Returns a place in a slot of a container object. Floors, edges and slots are data only so far: nothing
+# decides what a slot number means or stops two objects sharing one, and an object on an edge is listed on its tile
 static func in_container(new_container_id: int, new_slot: int, new_location: Location.Kind) -> Place:
 	assert(Location.IN_A_CONTAINER.has(new_location), "%s is not a way to be in a container" % Location.name_of(new_location))
 	var place: Place = Place.new()
@@ -74,7 +75,7 @@ static func nowhere(new_returns_to: Place = null) -> Place:
 
 
 # Returns the place on a map a new object is generated in, by its tags; Placeable and Item come before
-# fixed once they exist (see Requirements/Objects.md, Location)
+# fixed once they exist (see [[Requirements/Objects#Location]])
 static func generated(object: GameObject, new_map_id: int, new_tile: Vector2i) -> Place:
 	var is_character: bool = object.has_tag(CharacterTag.NAME)
 	return on_map(new_map_id, new_tile, Location.Kind.STANDING if is_character else Location.Kind.FIXED)

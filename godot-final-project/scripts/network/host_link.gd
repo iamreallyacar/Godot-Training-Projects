@@ -1,7 +1,9 @@
 class_name HostLink
 extends RefCounted
 # The host's end of the real connection: turns ENet peers into clients of a GameHost. It decides no rules,
-# and it reads nothing from a peer except its hello, actions and requests (see Documentation/Architecture.md, Host and Client)
+# and it reads nothing from a peer except its hello, actions and requests (see ARCHITECTURE.md, Host and Client).
+# It reads packets directly with put_var and get_var, not @rpc: actions and results are already Dictionaries,
+# no node paths need to match in both windows, and two links can run in one process, as the tests do
 
 const SESSION_FULL: String = "This game session is full."
 const HOST_LOADED: String = "The host loaded a save."
@@ -46,7 +48,8 @@ func close() -> void:
 
 
 # Gives a peer's action or request to its client. A peer can send anything, and objects are never decoded.
-# A peer with no client yet is waiting for its hello
+# A peer with no client yet is waiting for its hello. What is bad is dropped with push_error, and the peer stays
+# connected
 func _read_message(sender: int, value: Variant) -> void:
 	var problem: String = LinkMessage.problem(value)
 	if not problem.is_empty():
@@ -86,7 +89,8 @@ func _on_peer_disconnected(id: int) -> void:
 		_clients.erase(id)
 
 
-# Sends away a client the host dropped; the host's own client has no peer
+# Sends away a client the host dropped; the host's own client has no peer. GameHost.client_dropped is how a
+# load reaches this, as GameHost knows nothing of peers
 func _on_client_dropped(client: GameClient) -> void:
 	var remote: RemoteClient = client as RemoteClient
 	if remote != null:

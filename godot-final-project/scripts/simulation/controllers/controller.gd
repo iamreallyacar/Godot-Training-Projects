@@ -1,7 +1,7 @@
 class_name Controller
 extends RefCounted
 # Says what an Actor does next. Every Actor has one, on its ActorTag, so a player is only a different
-# controller and players and NPCs follow one path through TurnCycle (see Documentation/Game Design.md)
+# controller and players and NPCs follow one path through TurnCycle (see Design Principles in README.md)
 
 # The action waiting or under way. It stays until it finishes, is cancelled or is replaced
 var action: Action

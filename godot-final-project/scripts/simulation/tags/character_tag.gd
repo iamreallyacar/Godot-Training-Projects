@@ -1,6 +1,6 @@
 class_name CharacterTag
 extends ObjectTag
-# Makes an object a character (see Requirements/Characters.md). A tag whose system is not built yet
+# Makes an object a character (see [[Requirements/Characters]]). A tag whose system is not built yet
 # is left out of what this requires
 
 const NAME: StringName = &"Character"

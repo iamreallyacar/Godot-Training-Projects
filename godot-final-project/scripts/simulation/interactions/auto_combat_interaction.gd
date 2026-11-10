@@ -1,6 +1,6 @@
 class_name AutoCombatInteraction
 extends Interaction
-# Right click on an Enemy (see Requirements/Auto Combat.md). Health contributes it
+# Right click on an Enemy (see [[Requirements/Auto Combat]]). Health contributes it
 
 const NAME: StringName = &"Auto Combat"
 const RANK: int = 5

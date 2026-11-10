@@ -1,6 +1,6 @@
 class_name AttackRules
 extends RefCounted
-# Gathers an attack's numbers from the objects involved (see Requirements/Hit Rules.md). Every attack is
+# Gathers an attack's numbers from the objects involved (see [[Requirements/Hit Rules]]). Every attack is
 # Barehanded until equipment exists
 
 const BAREHANDED_PARENT: StringName = AttributesTag.WIL

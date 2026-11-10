@@ -1,6 +1,6 @@
 class_name WaitInteraction
 extends Interaction
-# Left click on the player's own tile; it does nothing but cost its turn (see Requirements/Turn Rules.md)
+# Left click on the player's own tile; it does nothing but cost its turn (see [[Requirements/Turn Rules]])
 
 const NAME: StringName = &"Wait"
 const RANK: int = 5

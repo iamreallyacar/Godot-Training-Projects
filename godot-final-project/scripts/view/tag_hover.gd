@@ -1,9 +1,9 @@
 class_name TagHover
 extends RichTextLabel
 # Shows the object under the cursor, every tag it has and what each mouse button would do to it (see
-# Requirements/Objects.md, Tags and Requirements/Controls.md, Mouse Buttons)
+# [[Requirements/Objects#Tags]] and [[Requirements/Controls#Mouse Buttons]])
 
-# [Provisional] The shades of the colours Requirements/Teams.md, Display names
+# [Provisional] The shades of the colours named in [[Requirements/Teams#Display]]
 const PLAYER_COLOR: Color = Color.DEEP_SKY_BLUE
 const FRIENDLY_COLOR: Color = Color.LIME_GREEN
 const ENEMY_COLOR: Color = Color.TOMATO

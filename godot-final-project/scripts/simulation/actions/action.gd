@@ -1,10 +1,12 @@
 class_name Action
 extends RefCounted
 # One thing an Actor is doing, from the moment it is chosen until it finishes or is cancelled. Each kind is
-# a class in this folder, and TurnCycle runs them all alike (see Requirements/Turn Rules.md). A kind a client
-# can send also has a static problems and from_message, named in ActionCatalog
+# a class in this folder, and TurnCycle runs them all alike (see [[Requirements/Turn Rules]]). A kind a client
+# can send also has a static problems and from_message, named in ActionCatalog. It is an object, so one that
+# continues can hold where it has got to; it is not saved. Only TurnCycle runs one, through
+# ActionContext.perform, and step is only ever called after can_apply
 
-# What an action that does something costs (see Requirements/Turn Rules.md, What a Turn Costs)
+# What an action that does something costs (see [[Requirements/Turn Rules#What a Turn Costs]])
 const ONE_TURN: int = 1
 
 

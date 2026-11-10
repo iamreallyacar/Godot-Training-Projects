@@ -2,13 +2,13 @@
 
 Ideas, undecided items and future possibilities. Not requirements yet: once the user decides on one, write it as a requirement in the matching `Requirements/` file and delete it here.
 
-# Characters and Progression
+## Characters and Progression
 
-## Character Control
+### Character Control
 
 - Possession spells or other direct control of NPCs (not a priority)
 
-## Progression
+### Progression
 
 - Instead of giving 1 trait point per level, give 10 per level
 - Consuming a trait fruit will consume trait points to raise various stats and give various effects
@@ -17,23 +17,23 @@ Ideas, undecided items and future possibilities. Not requirements yet: once the 
 - For now, let potential be 100 across all attributes
 - Players can sell their Reputation to NPCs in towns for currency to lower their Reputation and reduce world danger
 
-## Element Affinity
+### Element Affinity
 
 - Players can roll a dice on the character screen to get a random birthdate and year
 - The game will calculate their Bazi chart and element from the birthdate and year
 - Every type of item in the game will have an element based on the resource it is made out of
 
-## Species Ideas
+### Species Ideas
 
 - No species ideas decided yet
 
-## Lactation and Egg Laying
+### Lactation and Egg Laying
 
 - A way for players to learn Lactation and Egg Laying (there is no way yet)
 
-# Combat and Skills
+## Combat and Skills
 
-## Damage
+### Damage
 
 - Critical hits: undecided, skipped from the damage check until designed
 - Damage Multiplier = 1 + (Melee Damage + weapon skill)/100
@@ -41,69 +41,72 @@ Ideas, undecided items and future possibilities. Not requirements yet: once the 
 - Taking Damage (if hit)
 - Damage Taken = Raw Damage x (100/max(100 + Def, 1))
 
-## Auto Combat
+### Auto Combat
 
 - After a right-click target is defeated, auto combat carries on with the next enemy using the targeting preference (see `ACB-3`), instead of stopping
 - Auto combat continuing after target defeat should be off by default in the settings
 
-## Skills
+### Skills
 
 Objectives:
+
 - No two skill should do the same thing
 
 Problem:
+
 - Mace, sword, spear are the same skills but applied to different weapons
 - Need to investigate how its done differently in Elin
 
-# NPCs
+## NPCs
 
-## NPC Types
+### NPC Types
 
 - Unique NPC, cannot clone by eggs
 - Rare NPC, can clone by eggs
 - Named Monsters, can clone by eggs
 
-## Named NPCs
+### Named NPCs
 
 - Unique NPCs are the same in every playthrough
 - Some NPCs are generated at world creation, differ between playthroughs, and cannot be permanently killed (name not decided)
 - Named monsters can despawn with their map
 
-## NPC Growth
+### NPC Growth
 
 - Every NPC spawns with a trait that buffs the whole team while it is a party member, such as +10% defence
 - Team buffs make recruiting NPCs worthwhile and encourage bringing companions in general
 - Players can stack team buffs from recruited NPCs or bring strong combat NPCs
 - Solo play will also have an advantage in the future
 
-## NPC Goals
+### NPC Goals
 
 - NPCs have equipment goals: buy, find, and equip weapons and armour matching their style
 - NPCs have skill training goals
 - NPCs have stat development goals
 
-## Recall
+### Recall
 
 - Settlement, Pet, Slave and Master NPCs can be called back somehow (not decided yet)
+- "Pet" means companion and may be renamed
 
-## Karma for NPCs
+### Karma for NPCs
 
 - NPCs would have Karma
 - NPCs cannot yet do quests on their own, so they cannot raise Karma
 
-## Advanced AI: Offline Player Characters
+### Advanced AI: Offline Player Characters
 
 - In the future, an AI could play the characters of offline players so they keep up with progress (currently offline players' characters do not appear on the map)
 
-## Advanced AI: Persistent Player Character
+### Advanced AI: Persistent Player Character
 
 - Once an additional player character is made, if the controlling player leaves, the character is left there and is controlled by an AI to continue making progress
 - AI-controlled persistent player characters are a very difficult update to implement
 - Persistent player character AI is not strictly necessary, but considered very impressive
 
-# Teams and Relationships
+## Teams and Relationships
 
-## Teams
+### Teams
 
 - Advanced team structure:
 	- Player Team 1
@@ -118,7 +121,7 @@ Problem:
 - Temporary hostility lasts until the player dies, or leaves the map and enough time passes
 - Temporary hostility may reset at the start of the week together with other mechanics
 
-## Picking Up and Throwing NPCs
+### Picking Up and Throwing NPCs
 
 - Players can pick up friendly NPCs
 - When picked up, a friendly NPC is unable to move
@@ -128,50 +131,52 @@ Problem:
 - Tossed NPCs are thrown an additional 1 square for each 10 Melee Damage of the player
 - NPCs cannot be thrown off the map and will stop at the border
 
-## Player Slave, NPC Master
+### Player Slave, NPC Master
 
 - Players can allow NPC masters to drain their attribute exp
 - NPC masters will occasionally confiscate items they like from the player's inventory
 - Confiscating an item gives a bonus affinity multiplier compared to giving them the item alone
 
-## Humiliation and Defeat
+### Humiliation and Defeat
 
 - A Therapist treatment that removes Memory of Defeat (needs a funny mechanic)
 
-# Items and Objects
+## Items and Objects
 
-## Inventory
+### Inventory
 
+- Relax the rule that only tags for the current location work, for example opening the Store of a merchant worn as armor by middle-clicking its equipment slot
 - Storage nesting in inventory for extra slots
 - Using production stations in inventory
 - Using bed in inventory
 
-## Items
+### Items
 
 - Jars can be bought from very rare merchants
 - Jars have a level stat
 - Throwing a jar at a neutral NPC that is lower level than the jar captures the NPC in the jar
 - Items gaining sentience
+- Eating a character could have death, respawn or Karma effects as future content; for now it applies only the food tags
 
-## Tools and Harvesting
+### Tools and Harvesting
 
 - Auto-chop and auto-mine: Right-clicking a natural resource with an active tool initiates auto-harvesting (automatically chops/mines the target and follows up with nearby matching resources, similar to auto-combat).
 - Hammer dismantling table: Dismantling crafted items using a hammer refunds component materials based on an item-to-material dismantling table (distinguishing tool yields, e.g. pickaxe vs. axe vs. hammer). Material yields could scale with crafting/production skills, and recipes could accept flexible ingredient categories (such as any wood type).
 
-# Settlements
+## Settlements
 
-## Player Settlement Expansion
+### Player Settlement Expansion
 
 - A new currency for home management is used to buy settlement size upgrades
 - Each size upgrade grows the settlement by 1 tile in every direction
 - Settlements are capped at 100 x 100 tiles
 
-## Settlement Features
+### Settlement Features
 
 - Players can fast travel to their Home Settlement
 - Settlements track Prosperity
 
-## Exploration Teams
+### Exploration Teams
 
 - A settlement can have up to 3 exploration teams
 - An exploration team can have up to 8 NPCs
@@ -184,38 +189,39 @@ Problem:
 - Gathered resources are sent to settlement storage when the team returns
 - Exploration teams return home at the end of the week
 
-# World
+## World
 
-## Map Simulation and Time
+### Map Simulation and Time
 
+- Maps could become objects, and biome behaviour could be broken into map tags the same way
 - Things that grow over time, like plants, catch up on the ticks they missed when a player returns to their map
 
-## Danger Levels
+### Danger Levels
 
 - The overall world has a stat that determines the average danger levels of generated maps and dungeons
 - Players can easily influence the overall world danger stat in a way that isn't too cumbersome
 - Enemies and rewards that spawn on a map are scaled according to the map's danger level
 - Every map has a danger level
 
-## World Map and Travel
+### World Map and Travel
 
 - Auto-travel to places the player has already visited
 - Moving on the world map trains skills based on the biomes traversed (added by an agent, never confirmed)
 - A Travel skill that reduces the turns a world map step costs (as in Elin)
 
-## Static Dungeons
+### Static Dungeons
 
 - Some dungeons stay on the map permanently and only reset their contents on the weekly cycle
 
-# Minigames
+## Minigames
 
-## Casino (moved from Minigames.md, not integral to gameplay yet)
+### Casino (moved from Minigames.md, not integral to gameplay yet)
 
 - Arcade minigames are optional
 - Arcade machines are located in the Casino
 - Arcade games reward Casino Chips based on score
 
-## Plumber Minigame
+### Plumber Minigame
 
 - The Plumber minigame starts with a plumber on the player's head; the goal is to keep it on as long as possible
 - Starting the game spawns an opponent
@@ -225,33 +231,33 @@ Problem:
 - Evading an attack keeps the plumber on the player's head
 - Getting hit knocks the plumber off, landing a few tiles away in a random direction
 
-# Branding (moved from Controls.md)
+## Branding (moved from Controls.md)
 
 - Mascot: a smug pink-haired twintail girl
 - World map shaped like a right footprint facing left
 
-# Cultivation
+## Cultivation
 
-## Breakthrough Quality (user proposal, not yet defined)
+### Breakthrough Quality (user proposal, not yet defined)
 
 - The Feng Shui rating of the location could affect breakthrough quality
 - The location's element plus the character's element could affect breakthrough quality
 - What breakthrough quality does is undecided
 
-## Tiers, Levels and Danger
+### Tiers, Levels and Danger
 
 - How cultivation tiers map to Danger levels, and how they coexist with the level and stat system, is undecided
 - NPCs can start above Mortal, so wild monsters are not too easy after a breakthrough
 
-# Quests and Story
+## Quests and Story
 
-## Main Quests
+### Main Quests
 
 - Story: no premise decided yet
 
-# User Interface
+## User Interface
 
-## HUD and Screen Layout
+### HUD and Screen Layout
 
 - Info Hub located at Top Center
 - Info Hub displays Level - Name (Gender, Age)
@@ -261,7 +267,7 @@ Problem:
 - Inventory located at Bottom Right
 - Equipment Slots located at Bottom Right
 
-## Menus and Windows
+### Menus and Windows
 
 - Pause Menu
 - Character Sheet:
@@ -271,7 +277,7 @@ Problem:
 	- Mystical Arts
 	- Etc...
 
-## Species group stat profiles (design intent)
+### Species group stat profiles (design intent)
 
 | Species Group | Baseline Species | Profile |
 | :--- | :--- | :--- |
@@ -281,15 +287,14 @@ Problem:
 | Insect | Ant, Cockroach | High Def, low HP |
 | Arachnid | Spider, Scorpion | High Acc, poison affinity |
 
-
-## Items and equipment
+### Items and equipment
 
 - Items have a weight property
 - Light armor focuses on evasion and heavy armor focuses on defence
 - Accessories: Necklace (neck), Ring (up to 2, finger) and Cape (back), giving stat bonuses, traits, Eva or Def
 - Weapon benefits (draft): Sword balanced damage; Mace high base damage and armor penetration; Spear high reach and critical chance; Bow range 5; Shield Def bonus and incoming attack blocking; Helmet, Chestplate, Leggings Def; Boots Def and movement bonus
 
-## Production station recipes (draft, unconfirmed)
+### Production station recipes (draft, unconfirmed)
 
 - Crafting Station: general tools, basic survival items, cloth, primitive gear
 - Carpentry Station: wooden furniture, walls, doors, chests
@@ -297,7 +302,7 @@ Problem:
 - Blacksmith Station: metal weapons, metal armor, shields
 - Cooking Station: prepared meals, dried rations, brewed tea, medicine
 
-# Magic and Mystical Arts (parked)
+## Magic and Mystical Arts (parked)
 
 - Parked to reduce the problem space; none of this is a requirement. Removed from Magic.md, Skills.md, Combat.md, Hit Rules.md, Equipment.md, Auto Combat.md, Stats.md and Cultivation.md.
 - Spells and mystical arts both exist; mystical arts are cultivation techniques (see Cultivation)

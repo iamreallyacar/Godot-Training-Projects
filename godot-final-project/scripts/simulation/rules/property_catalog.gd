@@ -1,6 +1,6 @@
 class_name PropertyCatalog
 extends RefCounted
-# States every property's merge rule, in one place (see Requirements/Objects.md, Combining Tags)
+# States every property's merge rule, in one place (see [[Requirements/Objects#Combining Tags]])
 
 enum MergeRule { ADD, HIGHEST, LOWEST, COMBINE, EXCLUSIVE }
 
@@ -14,7 +14,7 @@ const SIGHT_RANGE: StringName = &"sight_range"
 const ATTRIBUTE_PREFIX: String = "attr."
 
 # [Provisional] What an equipped object gives its wearer; all else stays its own, as equipment gives nothing
-# beyond these (see Requirements/Equipment.md)
+# beyond these, or a worn object's name would clash with its wearer's (see [[Requirements/Equipment]])
 const WORN_PROPERTIES: Array[StringName] = [PROTECTION, DODGE]
 
 # Built on first use, not in a static initializer: tags read it from their own static initializers, and
@@ -41,7 +41,7 @@ static func _make_rules() -> Dictionary[StringName, MergeRule]:
 		SIGHT_RANGE: MergeRule.ADD,
 	}
 
-	# Starting levels and flat bonuses both add (see Requirements/Stats.md)
+	# Starting levels and flat bonuses both add (see [[Requirements/Stats]])
 	for attribute: StringName in AttributesTag.ALL:
 		rules[attribute_property(attribute)] = MergeRule.ADD
 	return rules

@@ -1,6 +1,6 @@
 class_name ObjectTag
 extends EventListener
-# One object's copy of a tag (see Requirements/Objects.md). A mechanic tag extends this with its own
+# One object's copy of a tag (see [[Requirements/Objects]]). A mechanic tag extends this with its own
 # state; a content tag is this class alone, so a species or trait needs no code
 
 var definition: TagDefinition

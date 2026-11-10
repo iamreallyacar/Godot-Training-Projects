@@ -1,6 +1,6 @@
 class_name HealthTag
 extends ObjectTag
-# Gives an object HP; only objects with this tag can be attacked (see Requirements/Stats.md)
+# Gives an object HP; only objects with this tag can be attacked (see [[Requirements/Stats]])
 
 const NAME: StringName = &"Health"
 

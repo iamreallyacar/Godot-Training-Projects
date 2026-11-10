@@ -1,7 +1,7 @@
 class_name WorldClock
 extends WorldSystem
 # The one clock every map shares, the calendar it reads as, and the effects scheduled against it (see
-# Requirements/Time.md). Ticks count from 00:00 on the first day of FIRST_YEAR
+# [[Requirements/Time]]). Ticks count from 00:00 on the first day of FIRST_YEAR
 
 const KEY: String = "clock"
 const DATA_KEYS: Array[String] = ["schedule", "ticks"]

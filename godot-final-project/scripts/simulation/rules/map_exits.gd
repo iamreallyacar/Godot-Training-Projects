@@ -1,7 +1,7 @@
 class_name MapExits
 extends RefCounted
-# How an object changes maps, and what players on each map are told (see Requirements/World.md, Entering and
-# Leaving Maps)
+# How an object changes maps, and what players on each map are told (see
+# [[Requirements/World#Entering and Leaving Maps]])
 
 
 # Returns the exit on a tile, or null if there is none

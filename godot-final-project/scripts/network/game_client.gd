@@ -1,6 +1,6 @@
 class_name GameClient
 extends RefCounted
-# Holds only what the host has told this player (see Documentation/Architecture.md)
+# Holds only what the host has told this player (see ARCHITECTURE.md)
 
 signal map_received
 signal object_added(id: int)
@@ -36,7 +36,8 @@ func ground_at(tile: Vector2i) -> int:
 	return map_terrain[tile.y * map_size + tile.x]
 
 
-# Sends an action to the host; what it changes comes back as a result
+# Sends an action to the host through the action_sent signal, so the client holds no reference to the host;
+# what it changes comes back as a result
 func send_action(action: Dictionary) -> void:
 	player_ready = false
 	action_sent.emit(action)
@@ -131,7 +132,7 @@ func tile_of(id: int) -> Vector2i:
 
 
 # Returns what this client knows about the object in focus on a tile, or nothing for an empty tile.
-# The player's own character is never in focus (see Requirements/Controls.md, Focus)
+# The player's own character is never in focus (see [[Requirements/Controls#Focus]])
 func object_at(tile: Vector2i) -> Dictionary:
 	for entry: Dictionary in _in_focus_order():
 		if entry["tile"] == tile and entry["id"] != player_id:
@@ -147,7 +148,8 @@ func objects_in_draw_order() -> Array[Dictionary]:
 
 
 # Returns the objects ordered as Focus orders those on a tile: by how this player sees them, then by
-# id so the order never changes between calls
+# id so the order never changes between calls. It reads what the host said (seen_as), so the view never asks
+# the simulation
 func _in_focus_order() -> Array[Dictionary]:
 	var order: Array[Dictionary] = objects.duplicate()
 	order.sort_custom(_comes_first)

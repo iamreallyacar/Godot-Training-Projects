@@ -1,7 +1,7 @@
 class_name RemoteClient
 extends GameClient
 # Stands in at the host for a client on another machine: what the host tells it goes down the connection,
-# so GameHost treats every client alike (see Documentation/Architecture.md, Host and Client)
+# so GameHost treats every client alike (see ARCHITECTURE.md, Host and Client)
 
 var peer_id: int
 
