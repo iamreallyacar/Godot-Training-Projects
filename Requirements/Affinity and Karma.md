@@ -50,10 +50,10 @@
 - Failing a quest lowers Karma by 1
 - Breaking things in an NPC settlement lowers Karma by 1 (per complete action)
 - Picking things up in an NPC settlement lowers Karma by 1 (per complete action)
-- A player with Karma <= 100 is virtues
-- A player with Karma <= 89 is neutral
-- A player with Karma <= 10 is scoundrel
-- A player with Karma < 0 is criminal
-- A player with karma <= -80 is evil
+- Virtuous: Karma from 90 to 100
+- Neutral: Karma from 11 to 89
+- Scoundrel: Karma from 0 to 10
+- Criminal: Karma from -79 to -1
+- Evil: Karma from -100 to -80
 - NPC shop and service dialogues will be greyed out for criminal and below
 - Killing a (originally) friendly NPC reduces Karma by 5
