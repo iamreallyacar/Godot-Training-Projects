@@ -1,6 +1,6 @@
 class_name WorldSave
 extends RefCounted
-# Turns a world into a save's plain data and back (see ARCHITECTURE.md, Saving)
+# Turns a world into a save's plain data and back (see ARCHITECTURE.md, Systems: Saving)
 
 # [Provisional] Raised whenever the save's shape changes, or a tag's to_values does; only this exact version
 # loads, and nothing upgrades an old save yet. It is checked first, as another version's save can have any shape

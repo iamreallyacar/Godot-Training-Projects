@@ -6,7 +6,7 @@ Verification, code quality, documentation audit and game capture tools. The Pyth
 
 ### audit_requirements.py
 
-Tracks implementation against requirements by heading, using the `# Covers:` citations in tests and Slice Status in `TASKS.md`. What it checks and the rules behind it are under Tracking in `ARCHITECTURE.md`. `run_tests.sh` runs it after the tests.
+Tracks implementation against requirements by heading, using the `# Covers:` citations in tests and Slice Status in `TASKS.md`. What it checks and the rules behind it are under Tracking in `TESTING.md`. `run_tests.sh` runs it after the tests.
 
 - `python3 tools/audit_requirements.py`: problems and overall numbers
 - `python3 tools/audit_requirements.py --headings`: also every heading and its tests

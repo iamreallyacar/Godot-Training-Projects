@@ -1,6 +1,6 @@
 # Checks the rules of audit_requirements.py on small made-up inputs
 # Usage: python3 tools/audit_requirements_test.py
-import os, sys, unittest
+import os, sys, tempfile, unittest
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import audit_requirements as audit
@@ -14,6 +14,22 @@ TEST_FILE = 'tests/arithmetic_test.gd'
 # Makes one row of the status table
 def row(target, status, missing=''):
     return {'item': 'Attacks', 'target': target, 'status': status, 'missing': missing}
+
+
+class RequirementPaths(unittest.TestCase):
+    def test_leaves_out_the_index_file(self):
+        with tempfile.TemporaryDirectory() as folder:
+            for name in ('Arithmetic.md', 'README.md', 'Combat.md'):
+                open(os.path.join(folder, name), 'w').close()
+            names = [os.path.basename(path) for path in audit.requirement_paths(folder)]
+        self.assertEqual(names, ['Arithmetic.md', 'Combat.md'])
+
+    def test_leaves_out_the_backlog(self):
+        with tempfile.TemporaryDirectory() as folder:
+            for name in ('Arithmetic.md', 'BACKLOG.md', 'README.md'):
+                open(os.path.join(folder, name), 'w').close()
+            names = [os.path.basename(path) for path in audit.requirement_paths(folder)]
+        self.assertEqual(names, ['Arithmetic.md'])
 
 
 class ParseHeadings(unittest.TestCase):

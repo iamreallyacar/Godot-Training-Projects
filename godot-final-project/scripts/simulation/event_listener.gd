@@ -1,7 +1,7 @@
 class_name EventListener
 extends RefCounted
 # Something that hears events: a tag on the event's object, or a subscriber on the world, which hears
-# an event by name from any object (see ARCHITECTURE.md, Events)
+# an event by name from any object (see ARCHITECTURE.md, Systems: Events)
 
 
 # Hears an event before it takes effect, and may stop it with GameEvent.cancel; most hearers do not

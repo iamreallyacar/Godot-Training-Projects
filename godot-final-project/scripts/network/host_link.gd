@@ -1,7 +1,7 @@
 class_name HostLink
 extends RefCounted
 # The host's end of the real connection: turns ENet peers into clients of a GameHost. It decides no rules,
-# and it reads nothing from a peer except its hello, actions and requests (see ARCHITECTURE.md, Host and Client).
+# and it reads nothing from a peer except its hello, actions and requests (see ARCHITECTURE.md, Design).
 # It reads packets directly with put_var and get_var, not @rpc: actions and results are already Dictionaries,
 # no node paths need to match in both windows, and two links can run in one process, as the tests do
 

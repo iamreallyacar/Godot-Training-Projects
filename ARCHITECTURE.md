@@ -1,82 +1,187 @@
 # ARCHITECTURE
 
-Where things are, where new code goes, and what must stay true. How one class works, and why, is in that class's top comment and function comments; the rules are in `Requirements/`.
+Holds: how the code is divided, the rules it must follow, how data moves while it runs, and where new code goes. Never holds: setup, configuration, API reference, test details, history or plans.
 
-- Holds: the structure, where new code goes, the rules every feature must follow, engine workarounds that span files, and measured limits that still affect decisions
-- Never holds: history, dates, plans, session notes, test results, or how one class works inside
-- Size: past about 20,000 characters, stop and review what no longer earns its place; this prompts a review, it is not a limit
+## Structure
 
-## Layers
+Three layers in `godot-final-project/scripts/`, each talking only to the one next to it. In single-player the host and the client run in one process, joined directly; a client on another machine joins over ENet.
 
-Three layers, in `godot-final-project/scripts/`. Each only talks to the one next to it.
+```mermaid
+flowchart LR
+    subgraph HostProcess[Host window]
+        Main[main.gd]
+        Host[GameHost]
+        Turns[TurnCycle]
+        World[GameWorld]
+        Rules[simulation rules, tags, actions]
+        Saves[(Save files)]
+        Content[(data/content JSON)]
+        HLink[HostLink]
+        OwnClient[GameClient]
+        OwnView[view]
+    end
+    subgraph ClientProcess[Joining window]
+        CLink[ClientLink]
+        RClient[GameClient]
+        RView[view]
+    end
+    OwnView --> OwnClient
+    OwnClient <--> Host
+    Host --> Turns --> Rules --> World
+    Host <--> HLink
+    HLink <-->|ENet| CLink
+    CLink <--> RClient
+    RView --> RClient
+    World --> Saves
+    Content --> World
+    Main --> Host
+```
 
-| Layer | Folder | Job | Must not |
+| Part | Owns | Must not | May depend on |
 | --- | --- | --- | --- |
-| Simulation | `simulation/` | The game's rules and state: maps, objects, turns, combat | Use nodes, draw, read input or play sounds |
-| Network | `network/` | Carries player actions to the host and results to clients, over a real connection for another machine | Decide rules |
-| View | `view/` | Draws what the client was told and turns input into actions | Change simulation state or read it directly |
-
-Each system has one owner for its rules and state, and one place to change them. Systems meet through objects, tags, stats and events, never through each other's internals, so removing or breaking one affects only what uses it, a rule can be tested on its own, and a wrong result traces back to one tag, formula or system.
-
-`scripts/main.gd` opens the Title Screen, starts or joins a game and connects the layers. `scenes/main.tscn` is the main scene.
+| `simulation/` | The game's rules and state: maps, objects, turns, combat, content reading, saving | Use nodes, draw, read input or play sounds | Nothing outside `simulation/` |
+| `network/` | `GameHost` and `GameClient`, and `HostLink`, `ClientLink`, `RemoteClient` for a real connection: carries player actions to the host and results to clients | Decide rules | `simulation/` |
+| `view/` | Drawing what the client was told, and turning input into actions | Change simulation state or read it directly | `GameClient` only |
+| `scripts/main.gd` | Opening the Title Screen, starting or joining a game and connecting the layers; `scenes/main.tscn` is the main scene | Hold rules | All three layers |
+| `godot-final-project/data/content/` | Named things such as species and items, as JSON | Hold code | Read by `simulation/content/` |
 
 Inside `simulation/`: `tags/` holds the tag engine and one class per mechanic tag, `rules/` holds rules and formulas with no state of their own, `actions/` one class per action type, `controllers/` what supplies an Actor's actions, `interactions/` one class per interaction, `requests/` what a client can ask the host, `content/` reads and checks content data and turns it into objects, and `save/` turns a world into a save and back.
 
-## Host and Client
+## Design
 
-Every feature follows these rules, including in single-player, which is a host with no remote clients.
+Rules every part must follow.
 
-- Only `GameHost` owns the simulation, a `GameWorld` it is given, new or loaded; the rules in `simulation/` decide what happens
-- A client sends actions and never changes state itself. An action names no actor, because the host knows which client sent it
-- `GameClient` holds only what it was told, and the view draws from that. The host's own player is an ordinary client of its own host
-- Every result has an `Audience`, so none reaches a client by default
-- A value clients know about an object reaches them through `ActionContext.tell_changed`, never a new result type
-- Client messages and results are plain Dictionaries with a `type`. `ActionChecks` checks a message before `ActionCatalog.make` turns it into an `Action`, as clients are not trusted
-- A request asks the host something: it spends no time and changes nothing, so it goes past `TurnCycle`. Anything that changes state is an action
-- The host's own client is connected directly, in one process. For clients on other machines, `HostLink` and `ClientLink` carry the same messages over ENet, so `GameHost` and `GameClient` work the same either way
+- One owner per system: each system has one owner for its rules and state, and one place to change them. Systems meet through objects, tags, stats and events, never through each other's internals, so removing or breaking one affects only what uses it, a rule can be tested on its own, and a wrong result traces back to one tag, formula or system
+- Host owns the simulation: only `GameHost` owns a `GameWorld`, new or loaded, and the rules in `simulation/` decide what happens. This holds in single-player too, which is a host with no remote clients
+- Clients are not trusted: a client sends actions and never changes state itself, an action names no actor because the host knows which client sent it, and a message is checked before it becomes an `Action`
+- Clients hold only what they were told: `GameClient` holds what the host told it and the view draws from that. The host's own player is an ordinary client of its own host, so single-player and multiplayer take one path
+- Every result has an `Audience`: none reaches a client by default, so nothing leaks to a client that should not know it
+- One result type for object values: a value clients know about an object reaches them through `ActionContext.tell_changed`, never a new result type, so a new value needs no new message
+- A request spends no time: it asks the host something and changes nothing, so it goes past `TurnCycle`. Anything that changes state is an action
+- Same messages either way: the host's own client is connected directly, in one process; `HostLink` and `ClientLink` carry the same messages over ENet, so `GameHost` and `GameClient` work the same either way
+- State: store each source value and calculate totals when they are needed. A total built from several tags, such as species plus class values or stat bonuses, is never stored, so adding or removing a tag cannot leave it out of date
+- Failures: there are no fallbacks. A missing value, an impossible state or a bad argument stops with `assert` and a message that names the problem. Code never substitutes a default to keep going
+- Asserts are for code mistakes: an `assert` is compiled out of a release build. What comes from outside the code has a check that returns problems, and the code acts on those: content (`ContentFile.problems`), saves (`WorldSave.problems`), client input (`ActionChecks.problems`) and a full session (`GameHost.has_free_slot`)
+- Randomness: `GameWorld.world_seed` is what map generation starts from, so play cannot change what is generated. `GameWorld.rng` is the one source of random numbers for play: rules take it as an argument and never use the global random functions, so a test can fix the seed
+- Maps and saves keep numbers stable: `Terrain.Ground` numbers are in saves and snapshots, so a number never changes meaning
+- Every Actor has a `Controller`: players and NPCs take one path through the turn cycle
 
-## Turn Cycle
+### Design principles
 
-- `simulation/turn_cycle.gd` owns the turn rules, and only it adds to Next Turn. `scripts/main.gd` calls `GameHost.advance` every frame with the real time that passed
-- Every Actor has a `Controller` on `ActorTag.controller`, so players and NPCs take one path through the cycle: `PlayerControl` for a player, `ComputerControl` for an NPC
-- Measured, debug build: 4 maps of 60 waiting NPCs take about 26 ms a turn, over the 16.6 ms frame budget, as each ready Actor is its own pass over all Actors. With 20 enemies on each of 4 generated maps: about 11 ms a turn spread out, about 32 ms and at worst 46 ms when all 80 crowd round the players. 60 on each map in a crowd takes about 200 ms, as `Pathfinding.step_towards` runs for each chaser and one boxed in searches to its limit
+Requirements say what the game does; these principles say what shape a new system takes so it fits the game. When two conflict, the one listed first wins.
 
-## Maps
+#### Everything Is an Object with Tags
 
-- `GameWorld` owns every object by id, wherever it is, and every map
-- An object has one `Place`, which never changes: on a map, in a container, or nowhere
-- `GameWorld.move` is the only way to change a place, so the maps' indexes always agree with it
-- `MapExits.send_to` is the one way a rule sends an object to a tile and tells clients; `GameWorld.move` alone tells no one
-- `Terrain.Ground` numbers are in saves and snapshots, so a number never changes meaning
+The rules are in [[Requirements/Objects]]; this is how to design with them.
 
-## Tags
+- What an object is and does comes from its tags: check for the tag that gives a behaviour, never what kind of thing an object is (`if object is Merchant`)
+- A feature is a property or condition any object can meet (Affinity thresholds), never a kind of thing that lacks it (bosses can't be recruited)
+- Kinds such as merchant or boss are only examples of tag combinations: no table of feature flags per kind, no new base class or new sort of thing
+- Any combination of tags must be possible, even one no gameplay produces, such as an NPC that is an armor piece when worn; the flexibility is for gameplay, not only for development
+- A player is a controller, not a kind of thing: players and NPCs follow the same rules, and any exception is stated in the requirements (NPCs suffer no penalty for dying)
+- A new feature is a new tag, or a sub-tag that requires an existing tag and plugs into it (General Merchant requires Dialogue and adds a Store option)
+- Maps are not objects: they keep their own mechanics
 
-- A mechanic tag is one class in `simulation/tags/`; a content tag, such as a species, is a plain `ObjectTag` and needs no code
-- Tags are composed and never inherit from each other, so any combination stays possible
-- `GameObject.add_tag` and `remove_tag` are for creating and loading, with no hooks. A rule in play calls `GameWorld.gain_tag` or `lose_tag`, then tells clients
-- Rules ask `GameObject.works`, whether a tag works where the object is now; `has_tag` is only for what an object owns
-- A tag's values are declared once as a `ValueShape`, which both checks and reads them, for content, saves and client messages alike
+#### Integrated Systems
 
-## Events
+- A new system connects to what already exists; a system that connects to nothing is a design problem
+- Systems act on the same objects, tags, stats, tiles and turns, never on a private version of their own
+- Shared rules stay shared: Humiliation, Starvation and Fatigue are separate systems, but all lower attributes through [[Requirements/Arithmetic#Percentage Modifiers]]
+- Connection is what the player feels, not a reason to couple the code; how the code stays modular is under Structure
 
-- Events run on an `ActionContext`, first in, first out, and every `raise` names its source
-- An event has two stages: every hearer gets `before_event` and may call `GameEvent.cancel`, then every hearer gets `react`
-- Hearers are the object's working tags that list the event in `reacts_to`, then the world's subscribers
-- A step that must wait until no event is left, such as removing a defeated object, goes in `ActionContext.run_last`
+## Data flow
 
-## Content Data
+A player action, from input to the screen:
 
-- `godot-final-project/data/content/` holds it as JSON, all files read as one in file name order. A file holds what belongs together: `slime.json` is everything that enemy is, so a new enemy is a new file and no code
-- The sections a file can hold are in `ContentSections`. An id that is gone goes in `retired_ids` and is never used again
-- Content checks return every problem at once instead of stopping at the first, and bad content stops the game with a dialog
+```mermaid
+sequenceDiagram
+    participant M as main.gd
+    participant V as view
+    participant C as GameClient
+    participant L as HostLink and ClientLink
+    participant H as GameHost
+    participant T as TurnCycle
+    participant X as ActionContext
+    V->>C: send_action(Dictionary)
+    C->>L: action (a remote client only)
+    L->>H: action_sent
+    H->>H: ActionChecks.problems
+    H->>T: set_action(ActionCatalog.make)
+    loop every frame
+        M->>H: advance(seconds)
+        H->>T: advance
+        T->>X: Controller action runs, events raised
+        X-->>H: results, each with an Audience
+    end
+    H-->>C: receive_result
+    C-->>V: signals such as object_moved
+```
 
-## Saving
+1. The view turns input into a plain Dictionary and gives it to `GameClient.send_action`
+2. For a client on another machine, `ClientLink` sends it and `HostLink` hands it to `GameHost` as that client's `RemoteClient`
+3. `GameHost` checks it with `ActionChecks.problems`, builds an `Action` with `ActionCatalog.make` and gives it to the client's player through `TurnCycle.set_action`
+4. `scripts/main.gd` calls `GameHost.advance` every frame with the real time that passed; `TurnCycle` runs each ready Actor's `Controller`, and the action runs on an `ActionContext`, which raises events and collects results
+5. `GameHost` tells each result to the clients in its `Audience`
+6. `GameClient.receive_result` updates what it holds and emits a signal, and the view redraws
 
-- `SaveFolder` is the only thing that touches save files; `WorldSave` turns a world into plain data and back
-- A save holds source values only; totals such as Max HP are calculated again after loading
-- A change to the save's shape, or to a tag's `to_values`, raises `WorldSave.VERSION`
+A request, from a client to the host:
 
-## Where Things Go
+1. The view calls `GameClient.ask` or `send_request` with a Dictionary
+2. `GameHost` checks it with `RequestCatalog.problems` and answers with `RequestCatalog.answer`, past `TurnCycle`
+3. `GameClient.receive_reply` gives the answer to the caller
+
+Joining and loading:
+
+1. A new game builds a `GameWorld` from content data through `NewGame`; a loaded game builds it with `WorldSave` from a save found by `SaveFolder`
+2. `GameHost.join` gives a client its player and its map snapshot; the view then shows the client
+
+## Systems
+
+### Host and client
+
+- Owner: `GameHost`, `GameClient`, `HostLink`, `ClientLink`, `RemoteClient`
+- Rules: the host and client rules under Design
+- Detail: message and request shapes in [[API]]
+
+### Turn Cycle
+
+- Owner: `simulation/turn_cycle.gd`; only it adds to Next Turn
+- Rules: `scripts/main.gd` calls `GameHost.advance` every frame with the real time that passed. Every Actor has a `Controller` on `ActorTag.controller`: `PlayerControl` for a player, `ComputerControl` for an NPC
+- Frame budget: debug build, 4 maps of 60 waiting NPCs take about 26 ms a turn, over the 16.6 ms frame budget, as each ready Actor is its own pass over all Actors
+- Crowding limit: with 20 enemies on each of 4 generated maps, about 11 ms a turn spread out, about 32 ms and at worst 46 ms when all 80 crowd round the players. 60 on each map in a crowd takes about 200 ms, as `Pathfinding.step_towards` runs for each chaser and one boxed in searches to its limit
+- Detail: [[Requirements/Turn Rules]], [[Requirements/Time]] and the top comment of `TurnCycle`
+
+### Maps
+
+- Owner: `GameWorld`, which owns every object by id, wherever it is, and every map
+- Rules: an object has one `Place`, which never changes: on a map, in a container, or nowhere. `GameWorld.move` is the only way to change a place, so the maps' indexes always agree with it. `MapExits.send_to` is the one way a rule sends an object to a tile and tells clients; `GameWorld.move` alone tells no one
+- Detail: [[Requirements/World]], [[Requirements/Objects#Location]]
+
+### Tags
+
+- Owner: `simulation/tags/` and `TagCatalog`
+- Rules: a mechanic tag is one class; a content tag, such as a species, is a plain `ObjectTag` and needs no code. Tags are composed and never inherit from each other, so any combination stays possible. `GameObject.add_tag` and `remove_tag` are for creating and loading, with no hooks; a rule in play calls `GameWorld.gain_tag` or `lose_tag`, then tells clients. Rules ask `GameObject.works`, whether a tag works where the object is now; `has_tag` is only for what an object owns. A tag's values are declared once as a `ValueShape`, which both checks and reads them, for content, saves and client messages alike
+- Detail: [[Requirements/Objects]]
+
+### Events
+
+- Owner: `ActionContext`
+- Rules: events run first in, first out, and every `raise` names its source. An event has two stages: every hearer gets `before_event` and may call `GameEvent.cancel`, then every hearer gets `react`. Hearers are the object's working tags that list the event in `reacts_to`, then the world's subscribers. A step that must wait until no event is left, such as removing a defeated object, goes in `ActionContext.run_last`
+- Detail: top comments of `GameEvent` and `EventListener`
+
+### Content Data
+
+- Owner: `simulation/content/`
+- Rules: `godot-final-project/data/content/` holds it as JSON, all files read as one in file name order. A file holds what belongs together: `slime.json` is everything that enemy is, so a new enemy is a new file and no code. The sections a file can hold are in `ContentSections`. An id that is gone goes in `retired_ids` and is never used again. Content checks return every problem at once instead of stopping at the first, and bad content stops the game with a dialog
+- Detail: [[Requirements/Objects#Content Entries]]
+
+### Saving
+
+- Owner: `SaveFolder` is the only thing that touches save files; `WorldSave` turns a world into plain data and back
+- Rules: a save holds source values only; totals such as Max HP are calculated again after loading. A change to the save's shape, or to a tag's `to_values`, raises `WorldSave.VERSION`
+- Detail: [[Requirements/Save and Load]]
+
+## Extending
 
 | Adding | Goes in |
 | --- | --- |
@@ -119,48 +224,10 @@ Every feature follows these rules, including in single-player, which is a host w
 | A new kind of content | A `ContentSection` row in `ContentSections`, its item shape check in `ContentShapeChecks`, and a stage in `ContentChecks` for what its items mean |
 | A test | `tests/`, as `<name>_test.gd`, mirroring the script's name |
 
-## State
+Checklist for a new system:
 
-Store each source value and calculate totals when they are needed. A total built from several tags, such as species plus class values or stat bonuses, is never stored, so adding or removing a tag cannot leave it out of date.
-
-## Failures
-
-There are no fallbacks. A missing value, an impossible state or a bad argument stops with `assert` and a message that names the problem. Code never substitutes a default to keep going.
-
-A failed `assert` ends only its own function when no debugger is attached, and the caller carries on with `null`, which then fails too. So a test with `assert_error` calls the function that holds the `assert`, or the second error fails the test.
-
-An `assert` is compiled out of a release build, so it is only for mistakes in the code. What comes from outside the code has a check that returns problems, and the code acts on those: content (`ContentFile.problems`), saves (`WorldSave.problems`), client input (`ActionChecks.problems`) and a full session (`GameHost.has_free_slot`).
-
-## Randomness
-
-`GameWorld.world_seed` is what map generation starts from, apart from the random numbers of play, so play cannot change what is generated. `GameWorld.rng` is the one source of random numbers for play: rules take it as an argument and never use the global random functions, so a test can fix the seed. A new `RandomNumberGenerator` starts on an unpredictable seed, so a test that compares two must set both.
-
-## Exports
-
-`godot-final-project/export_presets.cfg` has a Linux preset. `include_filter` holds `data/content/*.json`, because an export otherwise leaves out what Godot does not import as a resource. `--export-pack` needs no export templates, and `godot --main-pack` runs what it wrote; a release build needs export templates, which the development machine does not have.
-
-## Tests
-
-- Tests use gdUnit4; run them with `godot-final-project/run_tests.sh`, which also runs the requirement audit. It runs headless so no window takes focus; `--windowed` opens one on the native Wayland driver, which the user's Hyprland rule sends to workspace 9. `-c` keeps going after a failure; without it, gdUnit stops at the first failing test in a suite
-- Never run two test runs at once: they overlap and fail the real-scene click tests
-- After adding a new `class_name`, run `godot --headless --editor --quit --path godot-final-project` so tests can find it
-- Tests build worlds and content from `tests/fixtures/content/` through `TestContent`, never from `data/content/`, except the tests that check the shipped files. A change to the content format must be copied to the fixture. Tests take `world.start_map().objects[1]` as the enemy because `slime.json` sorts ahead of `trail.json` there, and they count what is on map 1, so a placement there changes those counts
-- `NewGame.from_content` gives open ground, but the real scene plays `NewGame.generated`, so a test of the real scene stays within `OPEN_RADIUS` of the center or sets up its own tiles. It calls `start_game(false)` first, as the scene opens on the Title Screen. Enemies chase, so a test that lets time pass near one uses `TestActions.remove_npcs` or a controller of its own
-- Test helpers: `tests/test_events.gd` has `Hearing` and `Subscriber`, which write down what they hear and can stop events; `tests/test_actions.gd` has `hears`, `Scripted` and `Trying`, for what no game action does yet
-- A test that clicks pushes its own `InputEventMouseButton` into the viewport, as the gdUnit runner's mouse scales positions by the headless window. A key read as an event is pushed as an `InputEventKey` too, as the runner's key press reaches the scene twice
-- A test of the tooltip calls `TagHover.show_tile`, as only the real mouse moves `hovered_tile`
-- A test of a real connection opens a port of its own and closes it in `after_test`; both ends run in the test's process
-- gdUnit reads every property of an object it prints, and `tile` fails on an object on no map, so such a test checks with `assert_bool(list.has(object))`, not `not_contains`
-- Bad content opens a real dialog through zenity and the game waits on it, even with `--headless`, so a script testing bad content has to close the dialog or it hangs
-- A test for a requirement changes only when that requirement changes
-
-## Tracking
-
-Implementation is tracked by requirement heading, not by line, so requirements need no IDs: tracking about 2,000 lines one by one is not worth it.
-
-- A test file cites each heading it checks, under its top comment: `# Covers: Requirements/Arithmetic#curve`. A test file that checks no requirement has no citation
-- Slice Status in `TASKS.md` gives each heading the current slice needs a status: Done, Partial or Not started
-- Done means the whole heading can be played in the real game, not only that a test passes; code that passes its tests but is not used in play yet is Partial
-- Code comments and Markdown files link to a requirement as `[[Requirements/File#Heading]]`, or `[[Requirements/File]]` for a whole file
-- Renaming a requirement heading means updating its citations, links and status row
-- `tools/audit_requirements.py` fails on a citation or status row that names a missing heading, a Done without a test, a Partial that does not say what is missing, and a Not started that a test cites, and on a `[[Requirements/...]]` link to a missing file or heading. It cannot see whether something is playable or whether a test checks every rule under a heading; the Missing column records that
+1. Which tags does it add or extend, and what does each tag declare?
+2. Does it work on any object with those tags, whatever else that object is?
+3. Which existing systems does it connect to, and through what?
+4. Does it still work with up to 4 players on different maps?
+5. Can it be tested and debugged on its own?

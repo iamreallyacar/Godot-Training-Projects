@@ -1,29 +1,26 @@
 # TASKS
 
-- Holds: only what is left to do, and Slice Status; a fresh agent must be able to pick up the next step from it
-- A finished step or slice is deleted, keeping only what it leaves open; how it works goes in `ARCHITECTURE.md` or in the code's comments
-- A settled decision moves to the file where it applies, and its line here goes
-- Next Session is overwritten each session and holds only what that session needs
-- Never holds: history, dates or session notes
-- Size: past about 15,000 characters, stop and review what no longer earns its place; this prompts a review, it is not a limit
+## Milestones
 
-## Current Phase: Hardening After Each Feature Slice
+Not written yet.
 
-A Hardening Slice follows every feature slice: it fixes what the feature slice showed and adds no player-facing content. A hardening step is built only when it fixes a risk that exists now; anything waiting on a system or a measured problem goes to Deferred Hardening. Build what the current slice needs, and put content a slice uses into content data as it is needed, not the whole catalog at once. After the Hardening Slice, ask the user which system to build next.
+## Handover
 
-## Next Session
+### Next Session
 
 - The First Slice and its Hardening Slice are built; the user tests the game with `PLAYTEST.md`. Its checks stay in step with what is playable
 - The Second Slice (Loot and Gear) is planned. Before step 1, the user audits these requirement files, in this order: Items, Inventory, Equipment, Death (Defeat and Drops), Objects (Location, Click Resolution, Inventory Right-Click Ranking), User Interface (Game Screen, Inventory), Hit Rules, Combat, Species (Equipment Slots). Start step 1 when the user says the audit is done
 - `tools/audit_requirements.py` fails from the user's own requirement edits, not from code: `Teams#Relations` no longer exists (cited by `relations_test.gd`, `viewer_snapshot_test.gd`, `world_system_test.gd`, and a Slice Status row), `Teams#Attacking` no longer exists (linked from `Requirements/Auto Combat.md` and `Requirements/Controls.md`), and `export_preset_test.gd` has no citation. Fix them when the user finishes vetting those files
 
-## Hardening Slice
+## Task list
+
+### Hardening Slice
 
 Every step is built. Still to check in the real game: the fights on both maps, a client leaving and joining again, and an exported pack.
 
 The slice is done when this flow holds in the real game: two game processes connect over ENet, on two maps each finds a Slime from content data and defeats it, the host saves and loads, and the client returns to the Title Screen, joins again and sees the same state, also from an exported pack.
 
-## Deferred Hardening
+### Deferred Hardening
 
 For the Hardening Slice after the next feature slice, or sooner if a measurement or a new system needs one.
 
@@ -43,7 +40,7 @@ Left open by built steps:
 - NPC turns go over the 16.6 ms frame budget on crowded maps; the measurements are under Turn Cycle in `ARCHITECTURE.md`
 - Test users only so far: multi-turn costs, changing a relation, `TURN_STARTED`, `Audience.everyone`, objects made by rules, and `GameWorld.gain_tag` and `lose_tag`; event subscribers and stopping an event are in the `Objects#Tags` row
 
-## First Slice
+### First Slice
 
 Built: the framework, then the fight on it (pathfinding, chasing, sight, Auto Combat, player death). It stays open only until the user has played it.
 
@@ -52,7 +49,7 @@ Left open by it:
 - Balance: arriving at the Forest puts both its enemies on the player, and in simulation the player wins that fight about 1 time in 9. The numbers are in `data/content/troll.json` and `slime.json`. Retune it in Second Slice step 7, once gear exists
 - A woken player has no protection, so an enemy left near the start tile starts a new fight
 
-## Second Slice: Loot and Gear
+### Second Slice: Loot and Gear
 
 The first real feature slice: fighting pays off. Enemies drop items, the player picks them up, equips them, and the next fight changes. Items and inventories are what most later systems (settlements, crafting, trading, food, tools) build on, so they come first. Starts after the user has audited the requirement files listed under Next Session.
 
@@ -74,7 +71,7 @@ Not in this slice: tool belt and tools, grab, place, throw and gifts, eating, th
 
 ## Slice Status
 
-Update this with every change; the rules are under Tracking in `ARCHITECTURE.md`. Status covers the whole heading, so a heading the slice only needs part of stays Partial. Every Partial and Not started row keeps its Missing cell, as short as it can be; Done rows are deleted when their slice finishes.
+Update this with every change; the rules are under Tracking in `TESTING.md`. Status covers the whole heading, so a heading the slice only needs part of stays Partial. Every Partial and Not started row keeps its Missing cell, as short as it can be; Done rows are deleted when their slice finishes.
 
 | Slice and item | Requirement | Status | Missing |
 | --- | --- | --- | --- |
@@ -150,13 +147,3 @@ Update this with every change; the rules are under Tracking in `ARCHITECTURE.md`
 | 2 · Gear in the fight | [[Requirements/Combat#Melee Wielding Style]] | Not started | |
 | 2 · Material and quality | [[Requirements/Items#Material and Quality]] | Not started | |
 | 2 · Material and quality | [[Requirements/Items#Rolling Quality]] | Not started | |
-
-## Backlog
-
-None of this blocks building. Pick an item up only when the system it belongs to is being built, or when the user asks.
-
-- Trading: its skill category and Needs column in the Skill Catalog
-- Enemy groupings: the user will rethink them, including the Wanders and starting group cells of the NPC presets in `Requirements/NPC AI.md`
-- Move the remaining tables marked "content, to be moved to content data" into JSON when their systems are built; delete them from the requirement file only once they are in their new home
-- Rethink the weekly reset: world map steps advance the clock by 3 hours, so a week (56 steps) passes quickly, and the user expects the weekly cycle in `Requirements/Time.md` has to change
-- Research game design planning for the user, if they ask

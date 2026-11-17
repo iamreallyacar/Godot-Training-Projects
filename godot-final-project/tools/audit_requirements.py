@@ -1,4 +1,4 @@
-# Tracks implementation against requirements by heading (see Tracking in ARCHITECTURE.md)
+# Tracks implementation against requirements by heading (see Tracking in TESTING.md)
 # Fails if a citation, status row or [[Requirements/...]] link is wrong, or if there is nothing to check. Exit code 0
 # means no problems
 # Usage: python3 tools/audit_requirements.py [--headings] [--open]   (--headings lists every heading and its tests, --open lists every line tagged [?], [Conflict] or [Provisional])
@@ -9,6 +9,8 @@ GODOT_DIR = os.path.dirname(TOOLS_DIR)
 REPOSITORY_DIR = os.path.dirname(GODOT_DIR)
 REQUIREMENTS_DIR = os.path.join(REPOSITORY_DIR, 'Requirements')
 TASK_LIST = os.path.join(REPOSITORY_DIR, 'TASKS.md')
+# Files in the requirements folder that list or collect things and hold no requirements; their links are still checked
+INDEX_FILES = {'README.md', 'BACKLOG.md'}
 
 STATUS_SECTION = '## Slice Status'
 STATUSES = ['Done', 'Partial', 'Not started']
@@ -159,9 +161,14 @@ def read_text(path):
         return file.read()
 
 
+# Returns every requirement file in a folder, in name order; the index files hold no requirements
+def requirement_paths(folder):
+    return [path for path in sorted(glob.glob(os.path.join(folder, '*.md'))) if os.path.basename(path) not in INDEX_FILES]
+
+
 # Returns the headings of every requirement file
 def read_headings():
-    paths = sorted(glob.glob(os.path.join(REQUIREMENTS_DIR, '*.md')))
+    paths = requirement_paths(REQUIREMENTS_DIR)
     return {'Requirements/' + os.path.basename(path)[:-3]: parse_headings(read_text(path)) for path in paths}
 
 
@@ -208,7 +215,7 @@ def print_headings(headings, citations):
 
 # Prints every open item in the requirements, by file
 def print_open_items():
-    paths = sorted(glob.glob(os.path.join(REQUIREMENTS_DIR, '*.md')))
+    paths = requirement_paths(REQUIREMENTS_DIR)
     counts = dict.fromkeys(OPEN_TAGS, 0)
     for path in paths:
         items = parse_open_items(read_text(path))

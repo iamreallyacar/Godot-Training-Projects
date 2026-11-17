@@ -1,7 +1,7 @@
 class_name LinkMessage
 extends RefCounted
 # What host and client say to each other over a real connection: plain Dictionaries with a "kind"
-# (see ARCHITECTURE.md, Host and Client)
+# (see ARCHITECTURE.md, Design)
 
 # [Provisional] The UDP port a game session uses; nothing in the requirements fixes one
 const PORT: int = 7777
