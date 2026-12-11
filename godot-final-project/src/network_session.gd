@@ -169,6 +169,9 @@ func _handle_transport_event(event: TransportEvent) -> void:
 			_handle_peer_disconnected(event.peer_id)
 		TransportEvent.Kind.PACKET_RECEIVED:
 			_handle_packet(event.peer_id, event.payload)
+		TransportEvent.Kind.TRANSPORT_ERROR:
+			push_warning("Session transport error; closing the local session.")
+			_reset_session()
 
 
 func _handle_peer_connected(peer_id: int) -> void:
@@ -182,23 +185,57 @@ func _handle_packet(peer_id: int, payload: PackedByteArray) -> void:
 	if message.is_empty():
 		push_warning("Dropped malformed session packet.")
 		return
-	match str(message.get("type", "")):
+	var message_type := str(message.get("type", ""))
+	if _role == SessionRole.HOST:
+		_handle_host_packet(peer_id, message_type, message)
+	elif _role == SessionRole.CLIENT:
+		_handle_client_packet(message_type, message, payload)
+	elif _connection_status == ConnectionStatus.CONNECTING:
+		_handle_connecting_packet(message_type, message)
+	else:
+		push_warning("Ignored session packet with no active role.")
+
+
+func _handle_host_packet(peer_id: int, message_type: String, message: Dictionary) -> void:
+	match message_type:
 		"join":
 			_handle_join(peer_id)
-		"welcome":
-			_handle_welcome(message)
-		"reject":
-			_handle_reject(message)
-		"outcome":
-			_handle_outcome(payload)
 		"intent":
 			_handle_intent(peer_id, message)
 		"leave":
 			_handle_leave(peer_id)
 		"heartbeat":
 			_handle_heartbeat(peer_id)
+		_:
+			push_warning("Ignored unexpected host packet: %s." % message_type)
+
+
+func _handle_client_packet(
+	message_type: String, message: Dictionary, payload: PackedByteArray
+) -> void:
+	match message_type:
+		"welcome":
+			_handle_welcome(message)
+		"reject":
+			_handle_reject(message)
+		"outcome":
+			_handle_outcome(payload)
 		"host_ended":
 			_handle_host_ended()
+		_:
+			push_warning("Ignored unexpected client packet: %s." % message_type)
+
+
+func _handle_connecting_packet(message_type: String, message: Dictionary) -> void:
+	match message_type:
+		"welcome":
+			_handle_welcome(message)
+		"reject":
+			_handle_reject(message)
+		"host_ended":
+			_handle_host_ended()
+		_:
+			push_warning("Ignored unexpected connecting packet: %s." % message_type)
 
 
 func _handle_join(peer_id: int) -> void:

@@ -36,7 +36,8 @@ static func decode_outcome(payload: PackedByteArray) -> ActionOutcome:
 	if not (fields_value is Dictionary):
 		return null
 	var fields: Dictionary = fields_value
-	if not fields.has("snapshot") or not fields.has("accepted"):
+	if not _outcome_is_valid(fields):
+		push_warning("Dropped malformed session outcome.")
 		return null
 	var outcome := ActionOutcome.new()
 	outcome.accepted = _to_bool(fields.get("accepted", false))
@@ -160,6 +161,106 @@ static func _decode_tags(value: Variant) -> Array[StringName]:
 		tags.append(StringName(str(item)))
 	return tags
 
+static func _outcome_is_valid(fields: Dictionary) -> bool:
+	if not _is_bool(fields.get("accepted")):
+		return false
+	if not (fields.get("message") is String):
+		return false
+	if not _is_number(fields.get("message_slot")):
+		return false
+	if not _is_bool(fields.get("turn_ended")):
+		return false
+	return _snapshot_is_valid(fields.get("snapshot"))
+
+
+static func _snapshot_is_valid(value: Variant) -> bool:
+	if not (value is Dictionary):
+		return false
+	var data: Dictionary = value
+	var floors_value: Variant = data.get("floors")
+	if not (floors_value is Array):
+		return false
+	var floors: Array = floors_value
+	for floor_value: Variant in floors:
+		if not (floor_value is Dictionary):
+			return false
+		var floor: Dictionary = floor_value
+		if not _is_number(floor.get("number")):
+			return false
+		if not _is_number(floor.get("turn_count")):
+			return false
+		if not _is_number(floor.get("turn_slot")):
+			return false
+		if not _is_number_array(floor.get("held_slots")):
+			return false
+		var entities_value: Variant = floor.get("entities")
+		if not (entities_value is Array):
+			return false
+		var entities: Array = entities_value
+		for entity_value: Variant in entities:
+			if not _entity_is_valid(entity_value):
+				return false
+	return true
+
+
+static func _entity_is_valid(value: Variant) -> bool:
+	if not (value is Dictionary):
+		return false
+	var data: Dictionary = value
+	if not (data.get("id") is String):
+		return false
+	if not (data.get("kind") is String):
+		return false
+	if not _is_number(data.get("category")):
+		return false
+	if not _is_number(data.get("floor_number")):
+		return false
+	if not _is_number(data.get("health")):
+		return false
+	if not _is_number(data.get("max_health")):
+		return false
+	if not _is_number(data.get("owner_slot")):
+		return false
+	if not _position_is_valid(data.get("position")):
+		return false
+	return _is_string_array(data.get("tags"))
+
+
+static func _position_is_valid(value: Variant) -> bool:
+	if not (value is Array):
+		return false
+	var coords: Array = value
+	return coords.size() >= 2 and _is_number(coords[0]) and _is_number(coords[1])
+
+
+static func _is_number(value: Variant) -> bool:
+	return value is int or value is float
+
+
+static func _is_bool(value: Variant) -> bool:
+	return value is bool
+
+
+static func _is_number_array(value: Variant) -> bool:
+	if not (value is Array):
+		return false
+	var items: Array = value
+	for item: Variant in items:
+		if not _is_number(item):
+			return false
+	return true
+
+
+static func _is_string_array(value: Variant) -> bool:
+	if not (value is Array):
+		return false
+	var items: Array = value
+	for item: Variant in items:
+		if not (item is String):
+			return false
+	return true
+
+
 static func _to_int(value: Variant) -> int:
 	if value is int:
 		var integer: int = value
@@ -167,12 +268,13 @@ static func _to_int(value: Variant) -> int:
 	if value is float:
 		var number: float = value
 		return int(number)
-	assert(false, "wire value is not numeric")
+	push_warning("Dropped non-numeric session value.")
 	return 0
+
 
 static func _to_bool(value: Variant) -> bool:
 	if value is bool:
 		var flag: bool = value
 		return flag
-	assert(false, "wire value is not a boolean")
+	push_warning("Dropped non-boolean session value.")
 	return false
