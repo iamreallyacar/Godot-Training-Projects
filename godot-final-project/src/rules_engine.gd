@@ -1,6 +1,14 @@
 class_name RulesEngine
 extends RefCounted
 
+const NEIGHBOR_OFFSETS: Array[Vector2i] = [
+	Vector2i(0, -1),
+	Vector2i(1, 0),
+	Vector2i(0, 1),
+	Vector2i(-1, 0),
+]
+const INVALID_STEP := Vector2i(-1, -1)
+
 var _catalog: DungeonCatalog
 var _world: WorldState
 var _floor_one: FloorDefinition = null
@@ -20,14 +28,54 @@ func admit_player(slot: int) -> ActionOutcome:
 	return _outcome(true, "", false)
 
 
-func request_move(_slot: int, _target: Vector2i) -> ActionOutcome:
-	_not_implemented("RulesEngine.request_move")
-	return ActionOutcome.new()
+func request_move(slot: int, target: Vector2i) -> ActionOutcome:
+	var character := _world.get_character(slot)
+	if character == null:
+		return _outcome(false, "", false)
+	var first_step := _find_first_step(character.position, target)
+	if first_step == INVALID_STEP:
+		return _outcome(false, "No reachable path.", false)
+	_world.move_entity(character.id, first_step)
+	_world.complete_turn(character.floor_number)
+	return _outcome(true, "", true)
 
 
 func request_wait(_slot: int) -> ActionOutcome:
 	_not_implemented("RulesEngine.request_wait")
 	return ActionOutcome.new()
+
+
+func _find_first_step(start: Vector2i, target: Vector2i) -> Vector2i:
+	if start == target:
+		return INVALID_STEP
+	if not _floor_one.is_floor_tile(target):
+		return INVALID_STEP
+	var frontier: Array[Vector2i] = [start]
+	var visited: Dictionary[Vector2i, bool] = {start: true}
+	var came_from: Dictionary[Vector2i, Vector2i] = {}
+	while not frontier.is_empty():
+		var current: Vector2i = frontier.pop_front()
+		for offset: Vector2i in NEIGHBOR_OFFSETS:
+			var next: Vector2i = current + offset
+			if visited.has(next):
+				continue
+			if not _floor_one.is_floor_tile(next):
+				continue
+			came_from[next] = current
+			if next == target:
+				return _first_step_from(start, target, came_from)
+			visited[next] = true
+			frontier.append(next)
+	return INVALID_STEP
+
+
+func _first_step_from(
+	start: Vector2i, target: Vector2i, came_from: Dictionary[Vector2i, Vector2i]
+) -> Vector2i:
+	var step := target
+	while came_from[step] != start:
+		step = came_from[step]
+	return step
 
 
 func _outcome(accepted: bool, message: String, turn_ended: bool) -> ActionOutcome:

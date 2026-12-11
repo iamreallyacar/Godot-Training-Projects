@@ -101,7 +101,7 @@
   - Unit tests: RulesEngine: admit_player seeds Floor 1 and spawns the host at the entrance with 20/20 health; RulesEngine: admit_player returns an accepted outcome with the authoritative snapshot; RulesEngine: admit_player does not end a turn; RulesEngine: the first admission uses the Floor 1 entrance from the catalog
   - Done when: listed unit tests pass and all previously passing tests still pass
 
-- [ ] T-6: Add Rules Engine one-tile movement for reachable targets
+- [x] T-6: Add Rules Engine one-tile movement for reachable targets
   - Milestone: M1
   - Component: Rules Engine
   - Unit tests: RulesEngine: a reachable target three tiles away moves the character exactly one tile and ends the turn; RulesEngine: a target due east moves the character east; RulesEngine: a click on an adjacent empty tile moves one tile; RulesEngine: a target that holds only a non-Solid object accepts the move; RulesEngine: equal-length routes choose the northern first step
