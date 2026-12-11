@@ -224,7 +224,7 @@
   - Unit tests: NetworkSession: a welcome assigns the client slot and changes the role to CLIENT; NetworkSession: a fifth player receives "Session is full (4/4 players)." and the four characters stay unchanged; NetworkSession: a join with no host answer produces "Could not reach host." after 5000 milliseconds; NetworkSession: the host admits a joiner at the entrance and broadcasts the admission outcome to every peer; NetworkSession: get_connection_status reports IDLE, CONNECTING, and CONNECTED over a join
   - Done when: listed unit tests pass and all previously passing tests still pass
 
-- [ ] T-26: Add Network Session intent forwarding and outcome broadcast
+- [x] T-26: Add Network Session intent forwarding and outcome broadcast
   - Milestone: M2
   - Component: Network Session
   - Unit tests: NetworkSession: a client move intent reaches the host and resolves for the sender's assigned slot; NetworkSession: the host toggles hold, queues the outcome, and broadcasts it; NetworkSession: a client hold intent reaches the host and resolves for the sender's assigned slot; NetworkSession: the host broadcasts one authoritative outcome to every peer; NetworkSession: a client receives outcomes queued for its local slot; NetworkSession: a refusal message is blanked for peers other than the addressed slot; NetworkSession: an intent from a peer with no assigned slot is ignored; NetworkSession: poll_updates returns an empty array when nothing is queued

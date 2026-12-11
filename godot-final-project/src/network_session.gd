@@ -79,21 +79,43 @@ func leave_session() -> SessionActionResult:
 
 
 func send_move(target: Vector2i) -> bool:
-	if _role != SessionRole.HOST:
-		return false
-	_pending_outcomes.append(_rules_engine.request_move(_local_slot, target))
-	return true
+	if _role == SessionRole.HOST:
+		_resolve_and_broadcast(_rules_engine.request_move(_local_slot, target))
+		return true
+	if _can_send_intent():
+		_transport.send(
+			_host_peer_id,
+			SessionCodec.encode_message({
+				"type": "intent",
+				"action": "move",
+				"target": [target.x, target.y],
+			})
+		)
+		return true
+	return false
 
 
 func send_wait() -> bool:
-	if _role != SessionRole.HOST:
-		return false
-	_pending_outcomes.append(_rules_engine.request_wait(_local_slot))
-	return true
+	if _role == SessionRole.HOST:
+		_resolve_and_broadcast(_rules_engine.request_wait(_local_slot))
+		return true
+	if _can_send_intent():
+		_transport.send(
+			_host_peer_id, SessionCodec.encode_message({"type": "intent", "action": "wait"})
+		)
+		return true
+	return false
 
 
 func send_toggle_hold() -> bool:
-	assert(false, "NetworkSession.send_toggle_hold is not implemented yet")
+	if _role == SessionRole.HOST:
+		_resolve_and_broadcast(_rules_engine.request_toggle_hold(_local_slot))
+		return true
+	if _can_send_intent():
+		_transport.send(
+			_host_peer_id, SessionCodec.encode_message({"type": "intent", "action": "hold"})
+		)
+		return true
 	return false
 
 
@@ -160,6 +182,8 @@ func _handle_packet(peer_id: int, payload: PackedByteArray) -> void:
 			_handle_reject(message)
 		"outcome":
 			_handle_outcome(payload)
+		"intent":
+			_handle_intent(peer_id, message)
 
 
 func _handle_join(peer_id: int) -> void:
@@ -179,9 +203,7 @@ func _handle_join(peer_id: int) -> void:
 	_slot_peers[slot] = peer_id
 	_peer_last_seen_msec[peer_id] = _clock.now_msec()
 	_transport.send(peer_id, SessionCodec.encode_message({"type": "welcome", "slot": slot}))
-	var outcome := _rules_engine.admit_player(slot)
-	_pending_outcomes.append(_localized_copy(outcome))
-	_transport.broadcast(SessionCodec.encode_outcome(outcome))
+	_resolve_and_broadcast(_rules_engine.admit_player(slot))
 
 
 func _handle_welcome(message: Dictionary) -> void:
@@ -199,6 +221,58 @@ func _handle_welcome(message: Dictionary) -> void:
 	_connection_status = ConnectionStatus.CONNECTED
 	_last_heartbeat_msec = _clock.now_msec()
 	_pending_notices.append(_notice(SessionNotice.Kind.JOINED, "", _local_slot))
+
+
+func _handle_intent(peer_id: int, message: Dictionary) -> void:
+	if _role != SessionRole.HOST or not _peer_slots.has(peer_id):
+		return
+	var slot: int = _peer_slots[peer_id]
+	_peer_last_seen_msec[peer_id] = _clock.now_msec()
+	var action := str(message.get("action", ""))
+	var outcome: ActionOutcome
+	match action:
+		"move":
+			outcome = _rules_engine.request_move(slot, _target_from(message))
+		"wait":
+			outcome = _rules_engine.request_wait(slot)
+		"hold":
+			outcome = _rules_engine.request_toggle_hold(slot)
+		_:
+			return
+	_resolve_and_broadcast(outcome)
+
+
+func _resolve_and_broadcast(outcome: ActionOutcome) -> void:
+	_pending_outcomes.append(_localized_copy(outcome))
+	_transport.broadcast(SessionCodec.encode_outcome(outcome))
+
+
+func _can_send_intent() -> bool:
+	return (
+		_role == SessionRole.CLIENT
+		and _connection_status == ConnectionStatus.CONNECTED
+		and _local_slot != 0
+	)
+
+
+func _target_from(message: Dictionary) -> Vector2i:
+	var value: Variant = message.get("target", [])
+	if not (value is Array):
+		return Vector2i.ZERO
+	var coords: Array = value
+	if coords.size() < 2:
+		return Vector2i.ZERO
+	return Vector2i(_message_int(coords[0]), _message_int(coords[1]))
+
+
+func _message_int(value: Variant) -> int:
+	if value is int:
+		var integer: int = value
+		return integer
+	if value is float:
+		var number: float = value
+		return int(number)
+	return 0
 
 
 func _handle_outcome(payload: PackedByteArray) -> void:
