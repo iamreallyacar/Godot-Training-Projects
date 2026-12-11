@@ -2,7 +2,7 @@
 
 ## STATUS
 
-- Current phase: Phase 5 (Module design)
+- Current phase: Phase 6 (Tests)
 - Active milestone: M1
 - Approvals:
   - Phase 0 (Brief): 2026-12-11
@@ -10,6 +10,7 @@
   - Phase 2 (System design): 2026-12-11
   - Phase 3 (Architecture): 2026-12-11
   - Phase 4 (Milestones): 2026-12-11
+  - Phase 5 (Module design, M1): 2026-12-11
 
 ## MILESTONES
 
@@ -64,9 +65,85 @@
 
 ## HANDOVER
 
-- Stopped at: Phase 4 (Milestones) approved on 2026-12-11; Phase 5 (Module design) for M1 has not started.
-- Next step: Start Phase 5 (Module design) for M1.
+- Stopped at: Phase 5 (Module design) for M1 approved on 2026-12-11. The user accepted the Game View round 3 task-order fix without a fourth review, and no Phase 6 work has started.
+- Next step: Start Phase 6 (Tests) for M1 in a fresh session.
 
 ## TASK LIST
 
-None yet. Populated during Phase 5 for the active milestone.
+- [ ] T-1: Add Dungeon Catalog types and the fixed Floor 1 definition
+  - Milestone: M1
+  - Component: Dungeon Catalog
+  - Unit tests: DungeonCatalog: get_floor_one returns a 16 by 12 floor with the entrance at (2, 9) and stairs down at (14, 10); DungeonCatalog: get_floor_one includes every Floor 1 object, creature, health value, and starting tag; DungeonCatalog: get_floor_one places every spawn on a walkable tile inside the grid; DungeonCatalog: get_floor_one returns independent definitions on repeated calls; FloorDefinition: is_inside rejects negative and size-edge coordinates; FloorDefinition: is_floor_tile accepts floor and stairs tiles and rejects walls and outside positions
+  - Done when: listed unit tests pass and all previously passing tests still pass
+
+- [ ] T-2: Add World State seeding and tile queries
+  - Milestone: M1
+  - Component: World State
+  - Unit tests: WorldState: seed_floor creates one object entity per object spawn with its health and tags; WorldState: seed_floor creates one creature entity per creature spawn; WorldState: seed_floor starts the floor turn count at zero; WorldState: seed_floor replaces an existing floor with a fresh entity set and turn count; WorldState: get_entities_at returns every entity on one tile and an empty array for an empty tile
+  - Done when: listed unit tests pass and all previously passing tests still pass
+
+- [ ] T-3: Add World State character spawn and character lookup
+  - Milestone: M1
+  - Component: World State
+  - Unit tests: WorldState: add_character places the slot character at the entrance with full health; WorldState: add_character assigns player_<slot> ids and the owner slot; WorldState: get_character returns the character for a slot and null for an unknown slot; WorldState: get_snapshot includes characters with category CHARACTER
+  - Done when: listed unit tests pass and all previously passing tests still pass
+
+- [ ] T-4: Add World State snapshot copying, position updates, and the turn counter
+  - Milestone: M1
+  - Component: World State
+  - Unit tests: WorldState: get_snapshot deep-copies entities so a later move does not alter the returned snapshot; WorldState: get_snapshot returns an empty floor list before any floor is seeded; WorldState: move_entity updates the entity position and leaves other entities unchanged; WorldState: complete_turn increments the floor turn count without changing positions or health
+  - Done when: listed unit tests pass and all previously passing tests still pass
+
+- [ ] T-5: Add Rules Engine session admission
+  - Milestone: M1
+  - Component: Rules Engine
+  - Unit tests: RulesEngine: admit_player seeds Floor 1 and spawns the host at the entrance with 20/20 health; RulesEngine: admit_player returns an accepted outcome with the authoritative snapshot; RulesEngine: admit_player does not end a turn; RulesEngine: the first admission uses the Floor 1 entrance from the catalog
+  - Done when: listed unit tests pass and all previously passing tests still pass
+
+- [ ] T-6: Add Rules Engine one-tile movement for reachable targets
+  - Milestone: M1
+  - Component: Rules Engine
+  - Unit tests: RulesEngine: a reachable target three tiles away moves the character exactly one tile and ends the turn; RulesEngine: a target due east moves the character east; RulesEngine: a click on an adjacent empty tile moves one tile; RulesEngine: a target that holds only a non-Solid object accepts the move; RulesEngine: equal-length routes choose the northern first step
+  - Done when: listed unit tests pass and all previously passing tests still pass
+
+- [ ] T-7: Add Rules Engine movement refusals for blocked and unreachable targets
+  - Milestone: M1
+  - Component: Rules Engine
+  - Unit tests: RulesEngine: a target on a wall returns "No reachable path." and no turn; RulesEngine: a target outside the floor returns "No reachable path." and no turn; RulesEngine: a target holding a Solid crate returns "No reachable path." and no turn; RulesEngine: a target holding a creature returns "No reachable path." and no turn; RulesEngine: the character's own tile returns "No reachable path." and no turn; RulesEngine: a target enclosed by blocking entities returns "No reachable path." and no turn
+  - Done when: listed unit tests pass and all previously passing tests still pass
+
+- [ ] T-8: Add Rules Engine wait resolution
+  - Milestone: M1
+  - Component: Rules Engine
+  - Unit tests: RulesEngine: request_wait keeps the character on its tile and ends the turn; RulesEngine: request_wait increments the floor turn count; RulesEngine: request_wait returns an accepted outcome with the authoritative snapshot; RulesEngine: a wait request for a slot with no character returns a refused outcome and no turn
+  - Done when: listed unit tests pass and all previously passing tests still pass
+
+- [ ] T-9: Add Network Session host role and host admission
+  - Milestone: M1
+  - Component: Network Session
+  - Unit tests: NetworkSession: host_session starts a host session in slot 1; NetworkSession: host_session queues the host spawn outcome; NetworkSession: host_session returns an ok result; NetworkSession: hosting twice does not spawn a second character; NetworkSession: get_role is NONE before hosting and HOST after hosting
+  - Done when: listed unit tests pass and all previously passing tests still pass
+
+- [ ] T-10: Add Network Session intent delivery and update polling
+  - Milestone: M1
+  - Component: Network Session
+  - Unit tests: NetworkSession: send_move delivers the move to Rules Engine and queues its outcome; NetworkSession: send_move returns false and delivers nothing without a host session; NetworkSession: send_wait delivers the wait and queues its outcome; NetworkSession: poll_updates returns queued outcomes in order and clears the queue; NetworkSession: poll_updates returns an empty array when nothing is queued; NetworkSession: get_local_slot is 0 before hosting and 1 after hosting
+  - Done when: listed unit tests pass and all previously passing tests still pass
+
+- [ ] T-11: Add Game View title flow and spawn display
+  - Milestone: M1
+  - Component: Game View
+  - Unit tests: GameView: construction reads the Floor 1 layout and starts on the title screen with no snapshot; GameView: host_session switches to the session screen and applies the spawn outcome; GameView: host_session exposes the local character at the entrance with 20/20 health; GameView: get_local_character returns the host character after hosting and null before
+  - Done when: listed unit tests pass and all previously passing tests still pass
+
+- [ ] T-12: Add Game View click mapping and move display
+  - Milestone: M1
+  - Component: Game View
+  - Unit tests: GameView: get_tile_at maps the map origin to the wall tile (0, 0); GameView: get_tile_at returns INVALID_TILE for positions outside the map; GameView: handle_map_click on a reachable tile sends a move, applies the outcome, clears the message, and leaves other entities unchanged; GameView: handle_map_click outside the map sends no intent and leaves the character in place; GameView: a map click before hosting sends no intent and keeps the title screen
+  - Done when: listed unit tests pass and all previously passing tests still pass
+
+- [ ] T-13: Add Game View refusal display, Wait control, and Floor 1 drawing
+  - Milestone: M1
+  - Component: Game View
+  - Unit tests: GameView: a blocked click shows "No reachable path." and does not end the turn; GameView: handle_wait_pressed sends a wait and applies the outcome; GameView: Wait before hosting sends no intent and keeps the title screen; GameView: get_render_state exposes the Floor 1 layout and every entity in the latest snapshot; GameView: get_render_state has no snapshot before hosting; GameView: the main scene boots on the title screen with the Host Session control available
+  - Done when: listed unit tests pass, the M1 integration and system tests pass, godot-final-project/run_tests.sh exits 0, and all previously passing tests still pass
