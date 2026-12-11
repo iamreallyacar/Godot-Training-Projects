@@ -2,33 +2,48 @@ class_name SessionCodec
 extends RefCounted
 
 
+static func encode_message(message: Dictionary) -> PackedByteArray:
+	return JSON.stringify(message).to_utf8_buffer()
+
+
+static func decode_message(payload: PackedByteArray) -> Dictionary:
+	var json := JSON.new()
+	if json.parse(payload.get_string_from_utf8()) != OK:
+		return {}
+	var parsed: Variant = json.data
+	if not (parsed is Dictionary):
+		return {}
+	var data: Dictionary = parsed
+	return data
+
+
 static func encode_outcome(outcome: ActionOutcome) -> PackedByteArray:
-	var message: Dictionary = {
+	var fields: Dictionary = {
 		"accepted": outcome.accepted,
 		"message": outcome.message,
 		"message_slot": outcome.message_slot,
 		"turn_ended": outcome.turn_ended,
 		"snapshot": _encode_snapshot(outcome.snapshot),
 	}
-	return JSON.stringify(message).to_utf8_buffer()
+	return encode_message({"type": "outcome", "outcome": fields})
 
 
 static func decode_outcome(payload: PackedByteArray) -> ActionOutcome:
-	var json := JSON.new()
-	if json.parse(payload.get_string_from_utf8()) != OK:
+	var data := decode_message(payload)
+	if data.is_empty() or not data.has("outcome"):
 		return null
-	var parsed: Variant = json.data
-	if not (parsed is Dictionary):
+	var fields_value: Variant = data.get("outcome")
+	if not (fields_value is Dictionary):
 		return null
-	var data: Dictionary = parsed
-	if not data.has("snapshot") or not data.has("accepted"):
+	var fields: Dictionary = fields_value
+	if not fields.has("snapshot") or not fields.has("accepted"):
 		return null
 	var outcome := ActionOutcome.new()
-	outcome.accepted = _to_bool(data.get("accepted", false))
-	outcome.message = str(data.get("message", ""))
-	outcome.message_slot = _to_int(data.get("message_slot", -1))
-	outcome.turn_ended = _to_bool(data.get("turn_ended", false))
-	outcome.snapshot = _decode_snapshot(data.get("snapshot"))
+	outcome.accepted = _to_bool(fields.get("accepted", false))
+	outcome.message = str(fields.get("message", ""))
+	outcome.message_slot = _to_int(fields.get("message_slot", -1))
+	outcome.turn_ended = _to_bool(fields.get("turn_ended", false))
+	outcome.snapshot = _decode_snapshot(fields.get("snapshot"))
 	return outcome
 
 

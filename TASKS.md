@@ -218,7 +218,7 @@
   - Unit tests: NetworkSession: host_session opens a session in slot 1 and admits the host; NetworkSession: host_session with a transport that cannot open returns "Could not start session." and keeps the role NONE; NetworkSession: hosting twice does not admit a second character; NetworkSession: join_session with a blank address uses localhost; NetworkSession: join_session with a malformed address returns "Enter a valid address." and opens no connection; NetworkSession: join_session with a valid IPv4 address starts a connection attempt
   - Done when: listed unit tests pass and all previously passing tests still pass
 
-- [ ] T-25: Add Network Session slot assignment and join outcomes
+- [x] T-25: Add Network Session slot assignment and join outcomes
   - Milestone: M2
   - Component: Network Session
   - Unit tests: NetworkSession: a welcome assigns the client slot and changes the role to CLIENT; NetworkSession: a fifth player receives "Session is full (4/4 players)." and the four characters stay unchanged; NetworkSession: a join with no host answer produces "Could not reach host." after 5000 milliseconds; NetworkSession: the host admits a joiner at the entrance and broadcasts the admission outcome to every peer; NetworkSession: get_connection_status reports IDLE, CONNECTING, and CONNECTED over a join

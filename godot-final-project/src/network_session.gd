@@ -98,14 +98,16 @@ func send_toggle_hold() -> bool:
 
 
 func poll_updates() -> Array[ActionOutcome]:
+	_service()
 	var updates: Array[ActionOutcome] = _pending_outcomes.duplicate()
 	_pending_outcomes.clear()
 	return updates
 
 
 func poll_notices() -> Array[SessionNotice]:
-	assert(false, "NetworkSession.poll_notices is not implemented yet")
-	var notices: Array[SessionNotice] = []
+	_service()
+	var notices: Array[SessionNotice] = _pending_notices.duplicate()
+	_pending_notices.clear()
 	return notices
 
 
@@ -119,6 +121,150 @@ func get_local_slot() -> int:
 
 func get_connection_status() -> ConnectionStatus:
 	return _connection_status
+
+
+func _service() -> void:
+	if _role == SessionRole.NONE and _connection_status == ConnectionStatus.IDLE:
+		return
+	_transport.poll()
+	for event: TransportEvent in _transport.take_events():
+		_handle_transport_event(event)
+	_check_deadlines()
+
+
+func _handle_transport_event(event: TransportEvent) -> void:
+	match event.kind:
+		TransportEvent.Kind.PEER_CONNECTED:
+			_handle_peer_connected(event.peer_id)
+		TransportEvent.Kind.PACKET_RECEIVED:
+			_handle_packet(event.peer_id, event.payload)
+
+
+func _handle_peer_connected(peer_id: int) -> void:
+	if _role == SessionRole.NONE and _connection_status == ConnectionStatus.CONNECTING:
+		_host_peer_id = peer_id
+		_transport.send(_host_peer_id, SessionCodec.encode_message({"type": "join"}))
+
+
+func _handle_packet(peer_id: int, payload: PackedByteArray) -> void:
+	var message := SessionCodec.decode_message(payload)
+	if message.is_empty():
+		push_warning("Dropped malformed session packet.")
+		return
+	match str(message.get("type", "")):
+		"join":
+			_handle_join(peer_id)
+		"welcome":
+			_handle_welcome(message)
+		"reject":
+			_handle_reject(message)
+		"outcome":
+			_handle_outcome(payload)
+
+
+func _handle_join(peer_id: int) -> void:
+	if _peer_slots.has(peer_id):
+		return
+	if _peer_slots.size() >= MAX_PLAYERS - 1:
+		_transport.send(
+			peer_id,
+			SessionCodec.encode_message({
+				"type": "reject",
+				"message": "Session is full (4/4 players).",
+			})
+		)
+		return
+	var slot := _next_free_slot()
+	_peer_slots[peer_id] = slot
+	_slot_peers[slot] = peer_id
+	_peer_last_seen_msec[peer_id] = _clock.now_msec()
+	_transport.send(peer_id, SessionCodec.encode_message({"type": "welcome", "slot": slot}))
+	var outcome := _rules_engine.admit_player(slot)
+	_pending_outcomes.append(_localized_copy(outcome))
+	_transport.broadcast(SessionCodec.encode_outcome(outcome))
+
+
+func _handle_welcome(message: Dictionary) -> void:
+	var slot_value: Variant = message.get("slot", 0)
+	var slot := 0
+	if slot_value is int:
+		slot = slot_value
+	elif slot_value is float:
+		var number: float = slot_value
+		slot = int(number)
+	else:
+		return
+	_local_slot = slot
+	_role = SessionRole.CLIENT
+	_connection_status = ConnectionStatus.CONNECTED
+	_last_heartbeat_msec = _clock.now_msec()
+	_pending_notices.append(_notice(SessionNotice.Kind.JOINED, "", _local_slot))
+
+
+func _handle_outcome(payload: PackedByteArray) -> void:
+	var outcome := SessionCodec.decode_outcome(payload)
+	if outcome == null:
+		push_warning("Dropped malformed session outcome.")
+		return
+	_pending_outcomes.append(_localized_copy(outcome))
+
+
+func _handle_reject(message: Dictionary) -> void:
+	_reset_session()
+	_pending_notices.append(
+		_notice(SessionNotice.Kind.JOIN_REFUSED, str(message.get("message", "")), 0)
+	)
+
+
+func _check_deadlines() -> void:
+	if _role == SessionRole.NONE and _connection_status == ConnectionStatus.CONNECTING:
+		if _clock.now_msec() - _connect_started_msec >= CONNECT_TIMEOUT_MSEC:
+			_reset_session()
+			_pending_notices.append(
+				_notice(SessionNotice.Kind.JOIN_REFUSED, "Could not reach host.", 0)
+			)
+
+
+func _next_free_slot() -> int:
+	for slot: int in range(2, MAX_PLAYERS + 1):
+		if not _slot_peers.has(slot):
+			return slot
+	return 0
+
+
+func _localized_copy(outcome: ActionOutcome) -> ActionOutcome:
+	var copy := ActionOutcome.new()
+	copy.accepted = outcome.accepted
+	copy.message = outcome.message
+	copy.message_slot = outcome.message_slot
+	copy.turn_ended = outcome.turn_ended
+	copy.snapshot = outcome.snapshot
+	if copy.message != "" and copy.message_slot != -1 and copy.message_slot != _local_slot:
+		copy.message = ""
+	return copy
+
+
+func _notice(kind: SessionNotice.Kind, message: String, slot: int) -> SessionNotice:
+	var notice := SessionNotice.new()
+	notice.kind = kind
+	notice.message = message
+	notice.slot = slot
+	return notice
+
+
+func _reset_session() -> void:
+	_transport.close()
+	_role = SessionRole.NONE
+	_local_slot = 0
+	_connection_status = ConnectionStatus.IDLE
+	_pending_outcomes.clear()
+	_pending_notices.clear()
+	_peer_slots.clear()
+	_slot_peers.clear()
+	_peer_last_seen_msec.clear()
+	_host_peer_id = 0
+	_connect_started_msec = 0
+	_last_heartbeat_msec = 0
 
 
 func _session_result(ok: bool, message: String) -> SessionActionResult:
