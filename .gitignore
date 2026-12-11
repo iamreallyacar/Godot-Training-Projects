@@ -13,3 +13,9 @@
 
 # References
 References/
+
+# Workflow V3 read-only derived diagrams and exported session logs
+DIAGRAMS/
+session-*.md
+session-*.json
+
