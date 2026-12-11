@@ -48,6 +48,16 @@ func request_wait(slot: int) -> ActionOutcome:
 	return _outcome(true, "", true)
 
 
+func request_toggle_hold(slot: int) -> ActionOutcome:
+	assert(false, "RulesEngine.request_toggle_hold is not implemented yet")
+	return _outcome(false, "", false)
+
+
+func remove_player(slot: int) -> ActionOutcome:
+	assert(false, "RulesEngine.remove_player is not implemented yet")
+	return _outcome(false, "", false)
+
+
 func _find_first_step(start: Vector2i, target: Vector2i, moving_id: StringName) -> Vector2i:
 	if start == target:
 		return INVALID_STEP

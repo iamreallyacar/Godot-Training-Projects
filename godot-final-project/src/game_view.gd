@@ -106,6 +106,49 @@ func get_render_state() -> GameRenderState:
 	return render_state
 
 
+func join_session(address: String) -> void:
+	assert(false, "GameView.join_session is not implemented yet")
+
+
+func leave_session() -> void:
+	assert(false, "GameView.leave_session is not implemented yet")
+
+
+func poll_session() -> void:
+	assert(false, "GameView.poll_session is not implemented yet")
+
+
+func handle_hold_pressed() -> void:
+	assert(false, "GameView.handle_hold_pressed is not implemented yet")
+
+
+func get_status_text() -> String:
+	assert(false, "GameView.get_status_text is not implemented yet")
+	return ""
+
+
+func get_hold_button_text() -> String:
+	assert(false, "GameView.get_hold_button_text is not implemented yet")
+	return ""
+
+
+func get_address_text() -> String:
+	assert(false, "GameView.get_address_text is not implemented yet")
+	return ""
+
+
+func append_address_text(text: String) -> void:
+	assert(false, "GameView.append_address_text is not implemented yet")
+
+
+func backspace_address() -> void:
+	assert(false, "GameView.backspace_address is not implemented yet")
+
+
+func clear_address() -> void:
+	assert(false, "GameView.clear_address is not implemented yet")
+
+
 func _gui_input(event: InputEvent) -> void:
 	if _screen != Screen.SESSION:
 		return

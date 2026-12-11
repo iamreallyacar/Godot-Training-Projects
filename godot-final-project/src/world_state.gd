@@ -4,6 +4,8 @@ extends RefCounted
 class FloorState:
 	var number: int = 0
 	var turn_count: int = 0
+	var turn_slot: int = 0
+	var held_slots: Array[int] = []
 	var entities: Array[EntityState] = []
 
 var _floors: Dictionary[int, FloorState] = {}
@@ -13,6 +15,8 @@ func seed_floor(definition: FloorDefinition) -> void:
 	var floor_state := FloorState.new()
 	floor_state.number = definition.number
 	floor_state.turn_count = 0
+	floor_state.turn_slot = 0
+	floor_state.held_slots = []
 	for index: int in definition.object_spawns.size():
 		var object_id := StringName("object_%d" % (index + 1))
 		floor_state.entities.append(
@@ -64,6 +68,34 @@ func get_entities_at(floor_number: int, position: Vector2i) -> Array[EntityState
 		if entity.position == position:
 			matches.append(entity)
 	return matches
+
+
+func get_character_slots_on_floor(floor_number: int) -> Array[int]:
+	assert(false, "WorldState.get_character_slots_on_floor is not implemented yet")
+	var slots: Array[int] = []
+	return slots
+
+
+func get_turn_slot(floor_number: int) -> int:
+	assert(false, "WorldState.get_turn_slot is not implemented yet")
+	return 0
+
+
+func set_turn_slot(floor_number: int, slot: int) -> void:
+	assert(false, "WorldState.set_turn_slot is not implemented yet")
+
+
+func toggle_hold(floor_number: int, slot: int) -> void:
+	assert(false, "WorldState.toggle_hold is not implemented yet")
+
+
+func is_floor_held(floor_number: int) -> bool:
+	assert(false, "WorldState.is_floor_held is not implemented yet")
+	return false
+
+
+func remove_character(slot: int) -> void:
+	assert(false, "WorldState.remove_character is not implemented yet")
 
 
 func move_entity(entity_id: StringName, target: Vector2i) -> void:

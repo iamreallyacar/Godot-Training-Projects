@@ -289,3 +289,182 @@ func _creatures(entities: Array[EntityState]) -> Array[EntityState]:
 		if entity.category == EntityState.Category.CREATURE:
 			matches.append(entity)
 	return matches
+
+
+func test_world_state_seed_floor_starts_turn_slot_at_zero_and_clears_hold_flags() -> void:
+	var definition := TestSupport.open_room(6, 6, Vector2i(2, 3))
+	var world := WorldState.new()
+	world.seed_floor(definition)
+	assert_int(world.get_turn_slot(1)).is_equal(0)
+	assert_bool(world.is_floor_held(1)).is_false()
+
+
+func test_world_state_set_turn_slot_records_approved_slot_and_zero_clears() -> void:
+	var definition := TestSupport.open_room(6, 6, Vector2i(2, 3))
+	var world := WorldState.new()
+	world.seed_floor(definition)
+	_add_character(world, 1, definition.entrance)
+	_add_character(world, 2, definition.entrance)
+	world.set_turn_slot(1, 2)
+	assert_int(world.get_turn_slot(1)).is_equal(2)
+	world.set_turn_slot(1, 0)
+	assert_int(world.get_turn_slot(1)).is_equal(0)
+
+
+func test_world_state_toggle_hold_adds_slot_and_second_toggle_removes() -> void:
+	var definition := TestSupport.open_room(6, 6, Vector2i(2, 3))
+	var world := WorldState.new()
+	world.seed_floor(definition)
+	_add_character(world, 2, definition.entrance)
+	world.toggle_hold(1, 2)
+	assert_bool(world.is_floor_held(1)).is_true()
+	assert_array(TestSupport.held_slots(world.get_snapshot(), 1)).contains_exactly([2])
+	world.toggle_hold(1, 2)
+	assert_bool(world.is_floor_held(1)).is_false()
+	assert_array(TestSupport.held_slots(world.get_snapshot(), 1)).is_empty()
+
+
+func test_world_state_is_floor_held_is_false_with_no_holds_and_true_while_at_least_one_slot_holds() -> void:
+	var definition := TestSupport.open_room(6, 6, Vector2i(2, 3))
+	var world := WorldState.new()
+	world.seed_floor(definition)
+	_add_character(world, 1, definition.entrance)
+	_add_character(world, 3, definition.entrance)
+	assert_bool(world.is_floor_held(1)).is_false()
+	world.toggle_hold(1, 1)
+	assert_bool(world.is_floor_held(1)).is_true()
+	world.toggle_hold(1, 3)
+	assert_bool(world.is_floor_held(1)).is_true()
+	world.toggle_hold(1, 1)
+	assert_bool(world.is_floor_held(1)).is_true()
+
+
+func test_world_state_unknown_floor_makes_turn_slot_zero_and_not_held() -> void:
+	var world := WorldState.new()
+	assert_int(world.get_turn_slot(9)).is_equal(0)
+	assert_bool(world.is_floor_held(9)).is_false()
+
+
+func test_world_state_add_character_does_not_set_floor_turn_slot() -> void:
+	var definition := TestSupport.open_room(6, 6, Vector2i(2, 3))
+	var world := WorldState.new()
+	world.seed_floor(definition)
+	_add_character(world, 1, definition.entrance)
+	assert_int(world.get_turn_slot(1)).is_equal(0)
+
+
+func test_world_state_get_character_slots_on_floor_returns_slots_in_ascending_order() -> void:
+	var definition := TestSupport.open_room(6, 6, Vector2i(2, 3))
+	var world := WorldState.new()
+	world.seed_floor(definition)
+	_add_character(world, 3, definition.entrance)
+	_add_character(world, 1, definition.entrance)
+	_add_character(world, 2, definition.entrance)
+	assert_array(world.get_character_slots_on_floor(1)).contains_exactly([1, 2, 3])
+
+
+func test_world_state_get_character_slots_on_floor_returns_empty_for_no_characters_and_unknown_floor() -> void:
+	var definition := TestSupport.open_room(6, 6, Vector2i(2, 3))
+	var world := WorldState.new()
+	world.seed_floor(definition)
+	assert_array(world.get_character_slots_on_floor(1)).is_empty()
+	assert_array(world.get_character_slots_on_floor(9)).is_empty()
+
+
+func test_world_state_remove_character_removes_the_character_and_leaves_other_characters_and_entities_unchanged() -> void:
+	var definition := TestSupport.make_floor(
+		PackedStringArray(["#######", "#.....#", "#.....#", "#######"]),
+		Vector2i(2, 2),
+		[TestSupport.make_spawn(&"wooden_crate", Vector2i(4, 2), 3, [&"Solid"])]
+	)
+	var world := WorldState.new()
+	world.seed_floor(definition)
+	_add_character(world, 1, Vector2i(2, 2))
+	_add_character(world, 2, Vector2i(3, 2))
+	world.remove_character(2)
+	var snapshot := world.get_snapshot()
+	assert_object(world.get_character(2)).is_null()
+	var remaining := TestSupport.character_for_slot(snapshot, 1)
+	assert_object(remaining).is_not_null()
+	if remaining != null:
+		assert_that(remaining.position).is_equal(Vector2i(2, 2))
+		assert_int(remaining.health).is_equal(20)
+	var crate := TestSupport.entity_by_id(snapshot, &"object_1")
+	assert_object(crate).is_not_null()
+	if crate != null:
+		assert_that(crate.position).is_equal(Vector2i(4, 2))
+
+
+func test_world_state_remove_character_clears_removed_slot_hold_and_leaves_turn_slot_unchanged() -> void:
+	var definition := TestSupport.open_room(6, 6, Vector2i(2, 3))
+	var world := WorldState.new()
+	world.seed_floor(definition)
+	_add_character(world, 1, definition.entrance)
+	_add_character(world, 2, definition.entrance)
+	_add_character(world, 3, definition.entrance)
+	world.set_turn_slot(1, 2)
+	world.toggle_hold(1, 2)
+	world.toggle_hold(1, 3)
+	world.remove_character(2)
+	assert_int(world.get_turn_slot(1)).is_equal(2)
+	assert_array(TestSupport.held_slots(world.get_snapshot(), 1)).contains_exactly([3])
+
+
+func test_world_state_get_snapshot_includes_floor_turn_slot_and_held_slots() -> void:
+	var definition := TestSupport.open_room(6, 6, Vector2i(2, 3))
+	var world := WorldState.new()
+	world.seed_floor(definition)
+	_add_character(world, 1, definition.entrance)
+	_add_character(world, 2, definition.entrance)
+	world.set_turn_slot(1, 2)
+	world.toggle_hold(1, 1)
+	var snapshot := world.get_snapshot()
+	assert_int(TestSupport.turn_slot(snapshot, 1)).is_equal(2)
+	assert_array(TestSupport.held_slots(snapshot, 1)).contains_exactly([1])
+
+
+func test_world_state_get_snapshot_deep_copies_held_slots_so_a_later_toggle_does_not_alter_snapshot() -> void:
+	var definition := TestSupport.open_room(6, 6, Vector2i(2, 3))
+	var world := WorldState.new()
+	world.seed_floor(definition)
+	_add_character(world, 1, definition.entrance)
+	_add_character(world, 2, definition.entrance)
+	world.toggle_hold(1, 1)
+	var before := world.get_snapshot()
+	assert_array(TestSupport.held_slots(before, 1)).contains_exactly([1])
+	world.toggle_hold(1, 2)
+	assert_array(TestSupport.held_slots(before, 1)).contains_exactly([1])
+	assert_array(TestSupport.held_slots(world.get_snapshot(), 1)).contains_exactly([1, 2])
+
+
+func test_world_state_complete_turn_increments_turn_count_without_changing_turn_slot_positions_or_health() -> void:
+	var definition := TestSupport.make_floor(
+		PackedStringArray(["#######", "#.....#", "#.....#", "#######"]),
+		Vector2i(2, 2),
+		[TestSupport.make_spawn(&"wooden_crate", Vector2i(4, 2), 3, [&"Solid"])]
+	)
+	var world := WorldState.new()
+	world.seed_floor(definition)
+	_add_character(world, 1, Vector2i(2, 2))
+	_add_character(world, 2, Vector2i(3, 2))
+	world.set_turn_slot(1, 2)
+	var before := world.get_snapshot()
+	world.complete_turn(1)
+	var after := world.get_snapshot()
+	assert_int(TestSupport.turn_count(after, 1)).is_equal(1)
+	assert_int(TestSupport.turn_slot(after, 1)).is_equal(2)
+	var first_character := TestSupport.character_for_slot(after, 1)
+	var second_character := TestSupport.character_for_slot(after, 2)
+	assert_object(first_character).is_not_null()
+	assert_object(second_character).is_not_null()
+	if first_character != null:
+		assert_that(first_character.position).is_equal(Vector2i(2, 2))
+		assert_int(first_character.health).is_equal(20)
+	if second_character != null:
+		assert_that(second_character.position).is_equal(Vector2i(3, 2))
+		assert_int(second_character.health).is_equal(20)
+	assert_int(TestSupport.turn_count(before, 1)).is_equal(0)
+
+
+func _add_character(world: WorldState, slot: int, position: Vector2i) -> EntityState:
+	return world.add_character(slot, 1, &"player", position, 20)

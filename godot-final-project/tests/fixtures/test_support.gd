@@ -118,3 +118,35 @@ static func character_for_slot(snapshot: WorldSnapshot, slot: int) -> EntityStat
 			if entity.category == EntityState.Category.CHARACTER and entity.owner_slot == slot:
 				return entity
 	return null
+
+
+static func turn_slot(snapshot: WorldSnapshot, floor_number: int) -> int:
+	var floor := floor_of(snapshot, floor_number)
+	if floor == null:
+		return -1
+	return floor.turn_slot
+
+
+static func held_slots(snapshot: WorldSnapshot, floor_number: int) -> Array[int]:
+	var slots: Array[int] = []
+	var floor := floor_of(snapshot, floor_number)
+	if floor == null:
+		return slots
+	slots.append_array(floor.held_slots)
+	return slots
+
+
+static func find_button(root: Node, exact_text: String) -> Button:
+	for node: Node in root.find_children("*", "Button", true, false):
+		var button := node as Button
+		if button.text == exact_text:
+			return button
+	return null
+
+
+static func find_button_containing(root: Node, fragment: String) -> Button:
+	for node: Node in root.find_children("*", "Button", true, false):
+		var button := node as Button
+		if button.text.contains(fragment):
+			return button
+	return null
