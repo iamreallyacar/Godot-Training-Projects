@@ -154,7 +154,7 @@ func get_status_text() -> String:
 	var floor := _local_floor()
 	if floor == null:
 		return ""
-	var text := "Your turn"
+	var text := "Your turn" if floor.turn_slot == _network.get_local_slot() else "Waiting for turn"
 	if not floor.held_slots.is_empty():
 		text += " - Time held"
 	return text

@@ -266,7 +266,7 @@
   - Unit tests: GameView: handle_hold_pressed sends a hold toggle and applies the outcome; GameView: get_hold_button_text changes from "Hold Time" to "Release Time" while the local player holds; GameView: get_status_text appends " - Time held" while any player on the floor holds; GameView: a move on a held floor shows "Time is held." and leaves the character in place
   - Done when: listed unit tests pass and all previously passing tests still pass
 
-- [ ] T-33: Add Game View turn status and refusal display
+- [x] T-33: Add Game View turn status and refusal display
   - Milestone: M2
   - Component: Game View
   - Unit tests: GameView: get_status_text reports "Your turn" for the current actor; GameView: get_status_text reports "Waiting for turn" for a player outside the turn; GameView: a move out of turn shows "Not your turn." and leaves the character in place
