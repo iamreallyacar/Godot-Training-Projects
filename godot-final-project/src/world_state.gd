@@ -71,8 +71,13 @@ func get_entities_at(floor_number: int, position: Vector2i) -> Array[EntityState
 
 
 func get_character_slots_on_floor(floor_number: int) -> Array[int]:
-	assert(false, "WorldState.get_character_slots_on_floor is not implemented yet")
 	var slots: Array[int] = []
+	if not _floors.has(floor_number):
+		return slots
+	for entity: EntityState in _floors[floor_number].entities:
+		if entity.category == EntityState.Category.CHARACTER:
+			slots.append(entity.owner_slot)
+	slots.sort()
 	return slots
 
 
@@ -109,7 +114,16 @@ func is_floor_held(floor_number: int) -> bool:
 
 
 func remove_character(slot: int) -> void:
-	assert(false, "WorldState.remove_character is not implemented yet")
+	var character := get_character(slot)
+	assert(character != null, "remove_character requires an admitted slot")
+	var floor_state := _floors[character.floor_number]
+	var kept: Array[EntityState] = []
+	for entity: EntityState in floor_state.entities:
+		if entity.category == EntityState.Category.CHARACTER and entity.owner_slot == slot:
+			continue
+		kept.append(entity)
+	floor_state.entities = kept
+	floor_state.held_slots.erase(slot)
 
 
 func move_entity(entity_id: StringName, target: Vector2i) -> void:

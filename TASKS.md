@@ -158,7 +158,7 @@
   - Unit tests: WorldState: seed_floor starts the turn slot at 0 and leaves every hold flag empty; WorldState: set_turn_slot records the approved slot and 0 clears it; WorldState: toggle_hold adds a slot and a second toggle removes it; WorldState: is_floor_held is false with no holds and true while at least one slot holds; WorldState: an unknown floor makes get_turn_slot return 0 and is_floor_held return false
   - Done when: listed unit tests pass and all previously passing tests still pass
 
-- [ ] T-15: Add World State slot queries and character removal
+- [x] T-15: Add World State slot queries and character removal
   - Milestone: M2
   - Component: World State
   - Unit tests: WorldState: add_character does not set the floor turn slot; WorldState: get_character_slots_on_floor returns the slots in ascending order; WorldState: get_character_slots_on_floor returns an empty array for a floor with no characters and for an unknown floor; WorldState: remove_character removes the character and leaves other characters and entities unchanged; WorldState: remove_character clears the removed slot's hold flag and leaves the turn slot unchanged
