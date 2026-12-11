@@ -18,6 +18,7 @@ In scope:
 - Sessions for one to four players, hosted by one player for the others, including players spread across different floors
 - Fully mouse-only play for every gameplay and interface action
 - Immediate respawn at the dungeon entrance on death, with no forced end to the run
+- An option for the host to reset the dungeon to its starting state
 - Programmatically generated placeholder visuals and readable in-world tag indicators
 
 Out of scope:
