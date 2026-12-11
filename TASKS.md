@@ -236,7 +236,7 @@
   - Unit tests: NetworkSession: a client silent for 2000 milliseconds is dropped and its character is removed; NetworkSession: a client heartbeat keeps it connected past 2000 milliseconds; NetworkSession: leave_session as a client sends the leave and resets the local role; NetworkSession: leave_session as the host sends "Session ended by host." to every client and resets the role; NetworkSession: leave_session with no session returns ok without changing the role; NetworkSession: leave_session while connecting closes the attempt and returns the role to NONE; NetworkSession: send_move, send_wait, and send_toggle_hold return false without a session
   - Done when: listed unit tests pass and all previously passing tests still pass
 
-- [ ] T-28: Add Game View title and join controls
+- [x] T-28: Add Game View title and join controls
   - Milestone: M2
   - Component: Game View
   - Unit tests: GameView: construction reads the Floor 1 layout and starts on the title screen with no snapshot; GameView: the title screen offers Host Session, Join Session, and the address keypad; GameView: join_session with a blank address starts a localhost join and stays on the title screen; GameView: join_session with a malformed address shows "Enter a valid address."

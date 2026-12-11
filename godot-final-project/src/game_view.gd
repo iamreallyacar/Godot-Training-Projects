@@ -9,6 +9,7 @@ enum Screen {
 const TILE_SIZE := 48
 const MAP_ORIGIN := Vector2(256, 72)
 const INVALID_TILE := Vector2i(-1, -1)
+const MAX_ADDRESS_LENGTH := 15
 
 const BACKGROUND_COLOR := Color(0.08, 0.08, 0.1)
 const WALL_COLOR := Color(0.23, 0.23, 0.28)
@@ -24,8 +25,10 @@ var _floor: FloorDefinition = null
 var _latest_snapshot: WorldSnapshot = null
 var _message: String = ""
 var _health_text: String = ""
+var _address: String = ""
 var _title_panel: Control
 var _session_panel: Control
+var _address_label: Label
 var _health_label: Label
 var _message_label: Label
 
@@ -107,7 +110,11 @@ func get_render_state() -> GameRenderState:
 
 
 func join_session(address: String) -> void:
-	assert(false, "GameView.join_session is not implemented yet")
+	if _screen != Screen.TITLE:
+		return
+	var result := _network.join_session(address)
+	_message = result.message
+	_refresh_ui()
 
 
 func leave_session() -> void:
@@ -188,22 +195,35 @@ func _build_ui() -> void:
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	_title_panel = Control.new()
 	_title_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_title_panel.position = Vector2(390, 250)
-	_title_panel.size = Vector2(500, 200)
+	_title_panel.position = Vector2(390, 140)
+	_title_panel.size = Vector2(500, 440)
 	add_child(_title_panel)
 	var title_label := Label.new()
 	title_label.text = "Applied Insanity"
 	title_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	title_label.position = Vector2(0, 0)
-	title_label.size = Vector2(500, 60)
+	title_label.size = Vector2(500, 56)
 	title_label.add_theme_font_size_override("font_size", 32)
 	_title_panel.add_child(title_label)
+	_address_label = Label.new()
+	_address_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_address_label.position = Vector2(0, 58)
+	_address_label.size = Vector2(500, 30)
+	_address_label.add_theme_font_size_override("font_size", 18)
+	_title_panel.add_child(_address_label)
 	var host_button := Button.new()
 	host_button.text = "Host Session"
-	host_button.position = Vector2(175, 100)
-	host_button.size = Vector2(150, 48)
+	host_button.position = Vector2(50, 96)
+	host_button.size = Vector2(180, 48)
 	host_button.pressed.connect(host_session)
 	_title_panel.add_child(host_button)
+	var join_button := Button.new()
+	join_button.text = "Join Session"
+	join_button.position = Vector2(270, 96)
+	join_button.size = Vector2(180, 48)
+	join_button.pressed.connect(_join_from_address)
+	_title_panel.add_child(join_button)
+	_build_keypad()
 
 	_session_panel = Control.new()
 	_session_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -229,9 +249,25 @@ func _build_ui() -> void:
 	_refresh_ui()
 
 
+func _build_keypad() -> void:
+	var keys: Array[String] = ["1", "2", "3", "4", "5", "6", "7", "8", "9", ".", "0"]
+	for index: int in keys.size():
+		var key_button := Button.new()
+		key_button.text = keys[index]
+		key_button.position = Vector2(60 + (index % 3) * 62, 170 + (index / 3) * 52)
+		key_button.size = Vector2(50, 44)
+		key_button.pressed.connect(append_address_text.bind(keys[index]))
+		_title_panel.add_child(key_button)
+
+
+func _join_from_address() -> void:
+	join_session(_address)
+
+
 func _refresh_ui() -> void:
 	_title_panel.visible = _screen == Screen.TITLE
 	_session_panel.visible = _screen == Screen.SESSION
+	_address_label.text = _address if not _address.is_empty() else "Blank for localhost"
 	_health_label.text = _health_text
 	_message_label.text = _message
 
