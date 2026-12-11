@@ -119,7 +119,19 @@ func join_session(address: String) -> void:
 
 
 func leave_session() -> void:
-	assert(false, "GameView.leave_session is not implemented yet")
+	if (
+		_screen != Screen.SESSION
+		and _network.get_role() == NetworkSession.SessionRole.NONE
+		and _network.get_connection_status() == NetworkSession.ConnectionStatus.IDLE
+	):
+		return
+	_network.leave_session()
+	_screen = Screen.TITLE
+	_latest_snapshot = null
+	_health_text = ""
+	_message = ""
+	_refresh_ui()
+	queue_redraw()
 
 
 func poll_session() -> void:
@@ -269,6 +281,12 @@ func _build_ui() -> void:
 	wait_button.size = Vector2(120, 48)
 	wait_button.pressed.connect(handle_wait_pressed)
 	_session_panel.add_child(wait_button)
+	var leave_button := Button.new()
+	leave_button.text = "Leave Session"
+	leave_button.position = Vector2(1040, 320)
+	leave_button.size = Vector2(160, 48)
+	leave_button.pressed.connect(leave_session)
+	_session_panel.add_child(leave_button)
 	_refresh_ui()
 
 

@@ -254,7 +254,7 @@
   - Unit tests: GameView: host_session switches to the session screen and applies the spawn outcome; GameView: host_session failure shows "Could not start session." and stays on the title screen; GameView: a JOINED notice switches to the session screen and applies the queued snapshot; GameView: a JOIN_REFUSED notice keeps the title screen and shows "Session is full (4/4 players)."; GameView: a SESSION_ENDED notice returns to the title screen with "Session ended by host." and clears the snapshot
   - Done when: listed unit tests pass and all previously passing tests still pass
 
-- [ ] T-31: Add Game View leave and multiplayer display
+- [x] T-31: Add Game View leave and multiplayer display
   - Milestone: M2
   - Component: Game View
   - Unit tests: GameView: leave_session returns to the title screen and clears the snapshot and health text; GameView: get_render_state exposes every joined character in the latest snapshot; GameView: poll_session applies queued outcomes and notices in one call; GameView: map clicks and Wait before joining send no intent and keep the title screen; GameView: the main scene boots on the title screen with Host Session and Join Session available
