@@ -2,8 +2,8 @@
 
 ## STATUS
 
-- Current phase: Phase 7 (Implementation)
-- Active milestone: M1
+- Current phase: Phase 5 (Module design)
+- Active milestone: M2
 - Approvals:
   - Phase 0 (Brief): 2026-12-11
   - Phase 1 (Requirements): 2026-12-11
@@ -12,6 +12,7 @@
   - Phase 4 (Milestones): 2026-12-11
   - Phase 5 (Module design, M1): 2026-12-11
   - Phase 6 (Tests, M1): 2026-12-11
+  - Phase 7 (Implementation, M1): 2026-12-11
 
 ## MILESTONES
 
@@ -66,8 +67,8 @@
 
 ## HANDOVER
 
-- Stopped at: Phase 7 (Implementation) for M1 complete on 2026-12-11. All 13 tasks are committed, full verification passes with 83 tests and zero errors or failures, and a fresh implementation reviewer returned PASS with no findings.
-- Next step: User reviews the M1 implementation and approves it at the Phase 7 gate. Do not record M1 approval or start M2 until the user signs off.
+- Stopped at: M1 approved on 2026-12-11 at the Phase 7 gate. The independent check_scripts.sh and run_tests.sh run passed 83 of 83 tests with zero errors, failures, or orphans, and no test files were edited.
+- Next step: Start Phase 5 (Module design) for M2 in a fresh session.
 
 ## TASK LIST
 
