@@ -137,7 +137,7 @@
   - Unit tests: GameView: construction reads the Floor 1 layout and starts on the title screen with no snapshot; GameView: host_session switches to the session screen and applies the spawn outcome; GameView: host_session exposes the local character at the entrance with 20/20 health; GameView: get_local_character returns the host character after hosting and null before
   - Done when: listed unit tests pass and all previously passing tests still pass
 
-- [ ] T-12: Add Game View click mapping and move display
+- [x] T-12: Add Game View click mapping and move display
   - Milestone: M1
   - Component: Game View
   - Unit tests: GameView: get_tile_at maps the map origin to the wall tile (0, 0); GameView: get_tile_at returns INVALID_TILE for positions outside the map; GameView: handle_map_click on a reachable tile sends a move, applies the outcome, clears the message, and leaves other entities unchanged; GameView: handle_map_click outside the map sends no intent and leaves the character in place; GameView: a map click before hosting sends no intent and keeps the title screen

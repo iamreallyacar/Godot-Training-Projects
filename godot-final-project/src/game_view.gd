@@ -34,13 +34,24 @@ func host_session() -> void:
 	_drain_updates()
 
 
-func handle_map_click(_screen_position: Vector2) -> void:
-	_not_implemented("GameView.handle_map_click")
+func handle_map_click(screen_position: Vector2) -> void:
+	if _screen != Screen.SESSION:
+		return
+	var tile := get_tile_at(screen_position)
+	if tile == INVALID_TILE:
+		return
+	if _network.send_move(tile):
+		_drain_updates()
 
 
-func get_tile_at(_screen_position: Vector2) -> Vector2i:
-	_not_implemented("GameView.get_tile_at")
-	return INVALID_TILE
+func get_tile_at(screen_position: Vector2) -> Vector2i:
+	var local := screen_position - MAP_ORIGIN
+	if local.x < 0.0 or local.y < 0.0:
+		return INVALID_TILE
+	var tile := Vector2i(floori(local.x / TILE_SIZE), floori(local.y / TILE_SIZE))
+	if tile.x >= _floor.size.x or tile.y >= _floor.size.y:
+		return INVALID_TILE
+	return tile
 
 
 func handle_wait_pressed() -> void:
