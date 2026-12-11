@@ -26,7 +26,12 @@ func _init(catalog: DungeonCatalog, network: NetworkSession) -> void:
 
 
 func host_session() -> void:
-	_not_implemented("GameView.host_session")
+	var result := _network.host_session()
+	if not result.ok:
+		_message = result.message
+		return
+	_screen = Screen.SESSION
+	_drain_updates()
 
 
 func handle_map_click(_screen_position: Vector2) -> void:
@@ -51,7 +56,16 @@ func get_latest_snapshot() -> WorldSnapshot:
 
 
 func get_local_character() -> EntityState:
-	_not_implemented("GameView.get_local_character")
+	if _latest_snapshot == null:
+		return null
+	var local_slot := _network.get_local_slot()
+	for floor: FloorSnapshot in _latest_snapshot.floors:
+		for entity: EntityState in floor.entities:
+			if (
+				entity.category == EntityState.Category.CHARACTER
+				and entity.owner_slot == local_slot
+			):
+				return entity
 	return null
 
 
@@ -60,8 +74,25 @@ func get_message() -> String:
 
 
 func get_render_state() -> GameRenderState:
-	_not_implemented("GameView.get_render_state")
-	return GameRenderState.new()
+	var render_state := GameRenderState.new()
+	render_state.floor = _floor
+	render_state.snapshot = _latest_snapshot
+	return render_state
+
+
+func _drain_updates() -> void:
+	for outcome: ActionOutcome in _network.poll_updates():
+		_apply_outcome(outcome)
+
+
+func _apply_outcome(outcome: ActionOutcome) -> void:
+	_latest_snapshot = outcome.snapshot
+	_message = outcome.message
+	var character := get_local_character()
+	if character == null:
+		_health_text = ""
+	else:
+		_health_text = "%d/%d" % [character.health, character.max_health]
 
 
 func _not_implemented(method: String) -> void:

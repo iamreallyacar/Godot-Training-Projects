@@ -131,7 +131,7 @@
   - Unit tests: NetworkSession: send_move delivers the move to Rules Engine and queues its outcome; NetworkSession: send_move returns false and delivers nothing without a host session; NetworkSession: send_wait delivers the wait and queues its outcome; NetworkSession: poll_updates returns queued outcomes in order and clears the queue; NetworkSession: poll_updates returns an empty array when nothing is queued; NetworkSession: get_local_slot is 0 before hosting and 1 after hosting
   - Done when: listed unit tests pass and all previously passing tests still pass
 
-- [ ] T-11: Add Game View title flow and spawn display
+- [x] T-11: Add Game View title flow and spawn display
   - Milestone: M1
   - Component: Game View
   - Unit tests: GameView: construction reads the Floor 1 layout and starts on the title screen with no snapshot; GameView: host_session switches to the session screen and applies the spawn outcome; GameView: host_session exposes the local character at the entrance with 20/20 health; GameView: get_local_character returns the host character after hosting and null before
