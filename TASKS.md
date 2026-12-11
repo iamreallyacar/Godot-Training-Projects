@@ -83,7 +83,7 @@
   - Unit tests: WorldState: seed_floor creates one object entity per object spawn with its health and tags; WorldState: seed_floor creates one creature entity per creature spawn; WorldState: seed_floor starts the floor turn count at zero; WorldState: seed_floor replaces an existing floor with a fresh entity set and turn count; WorldState: get_entities_at returns every entity on one tile and an empty array for an empty tile
   - Done when: listed unit tests pass and all previously passing tests still pass
 
-- [ ] T-3: Add World State character spawn and character lookup
+- [x] T-3: Add World State character spawn and character lookup
   - Milestone: M1
   - Component: World State
   - Unit tests: WorldState: add_character places the slot character at the entrance with full health; WorldState: add_character assigns player_<slot> ids and the owner slot; WorldState: get_character returns the character for a slot and null for an unknown slot; WorldState: get_snapshot includes characters with category CHARACTER

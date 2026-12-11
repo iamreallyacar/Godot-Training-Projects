@@ -27,18 +27,32 @@ func seed_floor(definition: FloorDefinition) -> void:
 
 
 func add_character(
-	_slot: int,
-	_floor_number: int,
-	_kind: StringName,
-	_position: Vector2i,
-	_max_health: int
+	slot: int,
+	floor_number: int,
+	kind: StringName,
+	position: Vector2i,
+	max_health: int
 ) -> EntityState:
-	_not_implemented("WorldState.add_character")
-	return EntityState.new()
+	assert(get_character(slot) == null, "each slot is admitted only once")
+	assert(_floors.has(floor_number), "add_character requires an existing floor")
+	var entity := EntityState.new()
+	entity.id = StringName("player_%d" % slot)
+	entity.kind = kind
+	entity.category = EntityState.Category.CHARACTER
+	entity.floor_number = floor_number
+	entity.position = position
+	entity.health = max_health
+	entity.max_health = max_health
+	entity.owner_slot = slot
+	_floors[floor_number].entities.append(entity)
+	return entity
 
 
-func get_character(_slot: int) -> EntityState:
-	_not_implemented("WorldState.get_character")
+func get_character(slot: int) -> EntityState:
+	for floor_number: int in _floors:
+		for entity: EntityState in _floors[floor_number].entities:
+			if entity.category == EntityState.Category.CHARACTER and entity.owner_slot == slot:
+				return entity
 	return null
 
 
