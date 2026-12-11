@@ -188,7 +188,7 @@
   - Unit tests: RulesEngine: toggle_hold holds time, returns an accepted outcome, and does not end a turn; RulesEngine: a second toggle releases the hold; RulesEngine: a player who is not the current actor can toggle hold; RulesEngine: two players can hold the same floor, and releasing one leaves the floor held; RulesEngine: toggle_hold for a slot with no character is refused without a turn
   - Done when: listed unit tests pass and all previously passing tests still pass
 
-- [ ] T-20: Add Rules Engine hold gating for actions
+- [x] T-20: Add Rules Engine hold gating for actions
   - Milestone: M2
   - Component: Rules Engine
   - Unit tests: RulesEngine: a move on a held floor returns "Time is held." with no move and no turn; RulesEngine: a wait on a held floor returns "Time is held." with no turn; RulesEngine: hold gating is checked before turn order, so an out-of-turn move on a held floor returns "Time is held."

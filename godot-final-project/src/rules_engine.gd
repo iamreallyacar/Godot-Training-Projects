@@ -37,6 +37,8 @@ func request_move(slot: int, target: Vector2i) -> ActionOutcome:
 	if character == null:
 		return _outcome(false, "", false)
 	var floor_number := character.floor_number
+	if _world.is_floor_held(floor_number):
+		return _outcome(false, "Time is held.", false, slot)
 	if _world.get_turn_slot(floor_number) != slot:
 		return _outcome(false, "Not your turn.", false, slot)
 	var first_step := _find_first_step(character.position, target, character.id)
@@ -53,6 +55,8 @@ func request_wait(slot: int) -> ActionOutcome:
 	if character == null:
 		return _outcome(false, "", false)
 	var floor_number := character.floor_number
+	if _world.is_floor_held(floor_number):
+		return _outcome(false, "Time is held.", false, slot)
 	if _world.get_turn_slot(floor_number) != slot:
 		return _outcome(false, "Not your turn.", false, slot)
 	_world.complete_turn(floor_number)
