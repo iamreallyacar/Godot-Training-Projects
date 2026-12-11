@@ -194,7 +194,7 @@
   - Unit tests: RulesEngine: a move on a held floor returns "Time is held." with no move and no turn; RulesEngine: a wait on a held floor returns "Time is held." with no turn; RulesEngine: hold gating is checked before turn order, so an out-of-turn move on a held floor returns "Time is held."
   - Done when: listed unit tests pass and all previously passing tests still pass
 
-- [ ] T-21: Add Rules Engine outcome message addressing
+- [x] T-21: Add Rules Engine outcome message addressing
   - Milestone: M2
   - Component: Rules Engine
   - Unit tests: RulesEngine: a refusal outcome addresses its message to the acting slot; RulesEngine: an accepted outcome has no message and no addressee; RulesEngine: a request from a slot with no character has an empty message and no addressee

@@ -29,47 +29,47 @@ func admit_player(slot: int) -> ActionOutcome:
 		var slots := _world.get_character_slots_on_floor(_floor_one.number)
 		if not slots.is_empty():
 			_world.set_turn_slot(_floor_one.number, slots[0])
-	return _outcome(true, "", false)
+	return _accepted(false)
 
 
 func request_move(slot: int, target: Vector2i) -> ActionOutcome:
 	var character := _world.get_character(slot)
 	if character == null:
-		return _outcome(false, "", false)
+		return _silent_refusal()
 	var floor_number := character.floor_number
 	if _world.is_floor_held(floor_number):
-		return _outcome(false, "Time is held.", false, slot)
+		return _refusal("Time is held.", slot)
 	if _world.get_turn_slot(floor_number) != slot:
-		return _outcome(false, "Not your turn.", false, slot)
+		return _refusal("Not your turn.", slot)
 	var first_step := _find_first_step(character.position, target, character.id)
 	if first_step == INVALID_STEP:
-		return _outcome(false, "No reachable path.", false, slot)
+		return _refusal("No reachable path.", slot)
 	_world.move_entity(character.id, first_step)
 	_world.complete_turn(floor_number)
 	_world.set_turn_slot(floor_number, _next_turn_slot(floor_number, slot))
-	return _outcome(true, "", true)
+	return _accepted(true)
 
 
 func request_wait(slot: int) -> ActionOutcome:
 	var character := _world.get_character(slot)
 	if character == null:
-		return _outcome(false, "", false)
+		return _silent_refusal()
 	var floor_number := character.floor_number
 	if _world.is_floor_held(floor_number):
-		return _outcome(false, "Time is held.", false, slot)
+		return _refusal("Time is held.", slot)
 	if _world.get_turn_slot(floor_number) != slot:
-		return _outcome(false, "Not your turn.", false, slot)
+		return _refusal("Not your turn.", slot)
 	_world.complete_turn(floor_number)
 	_world.set_turn_slot(floor_number, _next_turn_slot(floor_number, slot))
-	return _outcome(true, "", true)
+	return _accepted(true)
 
 
 func request_toggle_hold(slot: int) -> ActionOutcome:
 	var character := _world.get_character(slot)
 	if character == null:
-		return _outcome(false, "", false)
+		return _silent_refusal()
 	_world.toggle_hold(character.floor_number, slot)
-	return _outcome(true, "", false)
+	return _accepted(false)
 
 
 func remove_player(slot: int) -> ActionOutcome:
@@ -133,6 +133,18 @@ func _next_turn_slot(floor_number: int, acting_slot: int) -> int:
 		if candidate > acting_slot:
 			return candidate
 	return slots[0]
+
+
+func _accepted(turn_ended: bool) -> ActionOutcome:
+	return _outcome(true, "", turn_ended)
+
+
+func _refusal(message: String, slot: int) -> ActionOutcome:
+	return _outcome(false, message, false, slot)
+
+
+func _silent_refusal() -> ActionOutcome:
+	return _outcome(false, "", false)
 
 
 func _outcome(
