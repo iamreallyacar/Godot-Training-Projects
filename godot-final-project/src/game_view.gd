@@ -29,6 +29,7 @@ var _address: String = ""
 var _title_panel: Control
 var _session_panel: Control
 var _address_label: Label
+var _title_message_label: Label
 var _health_label: Label
 var _message_label: Label
 var _status_label: Label
@@ -43,6 +44,11 @@ func _init(catalog: DungeonCatalog, network: NetworkSession) -> void:
 
 
 func host_session() -> void:
+	if (
+		_network.get_role() != NetworkSession.SessionRole.NONE
+		or _network.get_connection_status() != NetworkSession.ConnectionStatus.IDLE
+	):
+		return
 	var result := _network.host_session()
 	if not result.ok:
 		_message = result.message
@@ -192,6 +198,14 @@ func clear_address() -> void:
 	_refresh_ui()
 
 
+func _process(_delta: float) -> void:
+	if (
+		_network.get_role() != NetworkSession.SessionRole.NONE
+		or _network.get_connection_status() != NetworkSession.ConnectionStatus.IDLE
+	):
+		poll_session()
+
+
 func _gui_input(event: InputEvent) -> void:
 	if _screen != Screen.SESSION:
 		return
@@ -268,6 +282,13 @@ func _build_ui() -> void:
 	_address_label.size = Vector2(500, 30)
 	_address_label.add_theme_font_size_override("font_size", 18)
 	_title_panel.add_child(_address_label)
+	_title_message_label = Label.new()
+	_title_message_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_title_message_label.position = Vector2(0, 384)
+	_title_message_label.size = Vector2(500, 48)
+	_title_message_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_title_message_label.add_theme_font_size_override("font_size", 18)
+	_title_panel.add_child(_title_message_label)
 	var host_button := Button.new()
 	host_button.text = "Host Session"
 	host_button.position = Vector2(50, 96)
@@ -341,6 +362,7 @@ func _refresh_ui() -> void:
 	_title_panel.visible = _screen == Screen.TITLE
 	_session_panel.visible = _screen == Screen.SESSION
 	_address_label.text = _address if not _address.is_empty() else "Blank for localhost"
+	_title_message_label.text = _message
 	_health_label.text = _health_text
 	_message_label.text = _message
 	_status_label.text = get_status_text()
