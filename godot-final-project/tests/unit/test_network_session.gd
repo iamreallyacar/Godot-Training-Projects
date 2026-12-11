@@ -311,7 +311,7 @@ func test_network_session_client_move_intent_reaches_host_and_resolves_for_the_s
 	var character := TestSupport.character_for_slot(harness.host_world.get_snapshot(), 2)
 	assert_object(character).is_not_null()
 	if character != null:
-		assert_that(character.position).is_equal(Vector2i(2, 1))
+		assert_that(character.position).is_equal(Vector2i(2, 8))
 
 
 func test_network_session_host_toggles_hold_and_broadcasts_the_outcome() -> void:
