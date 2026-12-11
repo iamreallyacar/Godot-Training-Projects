@@ -25,6 +25,10 @@ func admit_player(slot: int) -> ActionOutcome:
 		_world.seed_floor(_floor_one)
 	if _world.get_character(slot) == null:
 		_world.add_character(slot, 1, &"player", _floor_one.entrance, 20)
+	if _world.get_turn_slot(_floor_one.number) == 0:
+		var slots := _world.get_character_slots_on_floor(_floor_one.number)
+		if not slots.is_empty():
+			_world.set_turn_slot(_floor_one.number, slots[0])
 	return _outcome(true, "", false)
 
 

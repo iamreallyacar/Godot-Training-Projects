@@ -170,7 +170,7 @@
   - Unit tests: WorldState: get_snapshot includes the floor turn slot and held slots; WorldState: get_snapshot deep-copies held slots so a later toggle does not alter the returned snapshot; WorldState: complete_turn increments the floor turn count without changing the turn slot, positions, or health
   - Done when: listed unit tests pass and all previously passing tests still pass
 
-- [ ] T-17: Add Rules Engine multiplayer admission
+- [x] T-17: Add Rules Engine multiplayer admission
   - Milestone: M2
   - Component: Rules Engine
   - Unit tests: RulesEngine: admit_player for slot 2 spawns a second character at the entrance with 20/20 health and no turn; RulesEngine: admit_player preserves the current turn slot when another player is active; RulesEngine: admit_player sets the turn slot to the first player slot when no turn is active; RulesEngine: admitting the same slot twice keeps one character; RulesEngine: the snapshot after a second admission includes both characters
