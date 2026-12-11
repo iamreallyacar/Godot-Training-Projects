@@ -3,10 +3,161 @@ extends RefCounted
 
 
 static func encode_outcome(outcome: ActionOutcome) -> PackedByteArray:
-	assert(false, "SessionCodec.encode_outcome is not implemented yet")
-	return PackedByteArray()
+	var message: Dictionary = {
+		"accepted": outcome.accepted,
+		"message": outcome.message,
+		"message_slot": outcome.message_slot,
+		"turn_ended": outcome.turn_ended,
+		"snapshot": _encode_snapshot(outcome.snapshot),
+	}
+	return JSON.stringify(message).to_utf8_buffer()
 
 
 static func decode_outcome(payload: PackedByteArray) -> ActionOutcome:
-	assert(false, "SessionCodec.decode_outcome is not implemented yet")
-	return null
+	var json := JSON.new()
+	if json.parse(payload.get_string_from_utf8()) != OK:
+		return null
+	var parsed: Variant = json.data
+	if not (parsed is Dictionary):
+		return null
+	var data: Dictionary = parsed
+	if not data.has("snapshot") or not data.has("accepted"):
+		return null
+	var outcome := ActionOutcome.new()
+	outcome.accepted = _to_bool(data.get("accepted", false))
+	outcome.message = str(data.get("message", ""))
+	outcome.message_slot = _to_int(data.get("message_slot", -1))
+	outcome.turn_ended = _to_bool(data.get("turn_ended", false))
+	outcome.snapshot = _decode_snapshot(data.get("snapshot"))
+	return outcome
+
+
+static func _encode_snapshot(snapshot: WorldSnapshot) -> Dictionary:
+	if snapshot == null:
+		return {"floors": []}
+	var floors: Array[Dictionary] = []
+	for floor: FloorSnapshot in snapshot.floors:
+		var entities: Array[Dictionary] = []
+		for entity: EntityState in floor.entities:
+			entities.append({
+				"id": String(entity.id),
+				"kind": String(entity.kind),
+				"category": int(entity.category),
+				"floor_number": entity.floor_number,
+				"position": [entity.position.x, entity.position.y],
+				"health": entity.health,
+				"max_health": entity.max_health,
+				"tags": _encode_tags(entity.tags),
+				"owner_slot": entity.owner_slot,
+			})
+		floors.append({
+			"number": floor.number,
+			"turn_count": floor.turn_count,
+			"turn_slot": floor.turn_slot,
+			"held_slots": floor.held_slots.duplicate(),
+			"entities": entities,
+		})
+	return {"floors": floors}
+
+
+static func _encode_tags(tags: Array[StringName]) -> Array[String]:
+	var names: Array[String] = []
+	for tag: StringName in tags:
+		names.append(String(tag))
+	return names
+
+
+static func _decode_snapshot(value: Variant) -> WorldSnapshot:
+	var snapshot := WorldSnapshot.new()
+	var floors: Array[FloorSnapshot] = []
+	if not (value is Dictionary):
+		snapshot.floors = floors
+		return snapshot
+	var data: Dictionary = value
+	var floor_values: Variant = data.get("floors", [])
+	if not (floor_values is Array):
+		snapshot.floors = floors
+		return snapshot
+	var floor_items: Array = floor_values
+	for floor_value: Variant in floor_items:
+		if not (floor_value is Dictionary):
+			continue
+		var floor_data: Dictionary = floor_value
+		var floor := FloorSnapshot.new()
+		floor.number = _to_int(floor_data.get("number", 0))
+		floor.turn_count = _to_int(floor_data.get("turn_count", 0))
+		floor.turn_slot = _to_int(floor_data.get("turn_slot", 0))
+		floor.held_slots = _decode_int_array(floor_data.get("held_slots", []))
+		floor.entities = _decode_entities(floor_data.get("entities", []))
+		floors.append(floor)
+	snapshot.floors = floors
+	return snapshot
+
+
+static func _decode_int_array(value: Variant) -> Array[int]:
+	var values: Array[int] = []
+	if not (value is Array):
+		return values
+	var items: Array = value
+	for item: Variant in items:
+		values.append(_to_int(item))
+	return values
+
+
+static func _decode_entities(value: Variant) -> Array[EntityState]:
+	var entities: Array[EntityState] = []
+	if not (value is Array):
+		return entities
+	var items: Array = value
+	for item: Variant in items:
+		if not (item is Dictionary):
+			continue
+		var data: Dictionary = item
+		var entity := EntityState.new()
+		entity.id = StringName(str(data.get("id", "")))
+		entity.kind = StringName(str(data.get("kind", "")))
+		entity.category = _to_int(data.get("category", EntityState.Category.OBJECT))
+		entity.floor_number = _to_int(data.get("floor_number", 0))
+		entity.position = _decode_position(data.get("position", []))
+		entity.health = _to_int(data.get("health", 0))
+		entity.max_health = _to_int(data.get("max_health", 0))
+		entity.tags = _decode_tags(data.get("tags", []))
+		entity.owner_slot = _to_int(data.get("owner_slot", -1))
+		entities.append(entity)
+	return entities
+
+
+static func _decode_position(value: Variant) -> Vector2i:
+	if not (value is Array):
+		return Vector2i.ZERO
+	var coords: Array = value
+	if coords.size() < 2:
+		return Vector2i.ZERO
+	return Vector2i(_to_int(coords[0]), _to_int(coords[1]))
+
+
+static func _decode_tags(value: Variant) -> Array[StringName]:
+	var tags: Array[StringName] = []
+	if not (value is Array):
+		return tags
+	var items: Array = value
+	for item: Variant in items:
+		tags.append(StringName(str(item)))
+	return tags
+
+static func _to_int(value: Variant) -> int:
+	if value is int:
+		var integer: int = value
+		return integer
+	if value is float:
+		var number: float = value
+		return int(number)
+	assert(false, "wire value is not numeric")
+	return 0
+
+static func _to_bool(value: Variant) -> bool:
+	if value is bool:
+		var flag: bool = value
+		return flag
+	assert(false, "wire value is not a boolean")
+	return false

@@ -3,5 +3,4 @@ extends RefCounted
 
 
 func now_msec() -> int:
-	assert(false, "SessionClock.now_msec is not implemented yet")
-	return 0
+	return Time.get_ticks_msec()

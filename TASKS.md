@@ -206,7 +206,7 @@
   - Unit tests: RulesEngine: remove_player removes the character and does not end a turn; RulesEngine: remove_player of the current actor passes the turn to the next slot; RulesEngine: remove_player of a non-current actor leaves the turn slot unchanged; RulesEngine: remove_player clears only the removed player's hold flag; RulesEngine: remove_player of the last player leaves the turn slot at 0; RulesEngine: remove_player repairs a cleared turn slot to the lowest remaining slot
   - Done when: listed unit tests pass and all previously passing tests still pass
 
-- [ ] T-23: Add Network Session transport seam and wire codec
+- [x] T-23: Add Network Session transport seam and wire codec
   - Milestone: M2
   - Component: Network Session
   - Unit tests: SessionCodec: an outcome round trip preserves the snapshot, tags, turn slot, held slots, and message addressee; SessionCodec: malformed bytes do not produce a message; EnetTransport: a host and a client exchange a packet on localhost UDP 7777; EnetTransport: close releases the port for a later host; SessionClock: now_msec returns a nondecreasing millisecond value
