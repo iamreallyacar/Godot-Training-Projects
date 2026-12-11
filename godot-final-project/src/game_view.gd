@@ -31,6 +31,8 @@ var _session_panel: Control
 var _address_label: Label
 var _health_label: Label
 var _message_label: Label
+var _status_label: Label
+var _hold_button: Button
 
 
 func _init(catalog: DungeonCatalog, network: NetworkSession) -> void:
@@ -142,17 +144,27 @@ func poll_session() -> void:
 
 
 func handle_hold_pressed() -> void:
-	assert(false, "GameView.handle_hold_pressed is not implemented yet")
+	if _screen != Screen.SESSION:
+		return
+	if _network.send_toggle_hold():
+		poll_session()
 
 
 func get_status_text() -> String:
-	assert(false, "GameView.get_status_text is not implemented yet")
-	return ""
+	var floor := _local_floor()
+	if floor == null:
+		return ""
+	var text := "Your turn"
+	if not floor.held_slots.is_empty():
+		text += " - Time held"
+	return text
 
 
 func get_hold_button_text() -> String:
-	assert(false, "GameView.get_hold_button_text is not implemented yet")
-	return ""
+	var floor := _local_floor()
+	if floor == null or not floor.held_slots.has(_network.get_local_slot()):
+		return "Hold Time"
+	return "Release Time"
 
 
 func get_address_text() -> String:
@@ -212,6 +224,16 @@ func _apply_notice(notice: SessionNotice) -> void:
 			_health_text = ""
 	_refresh_ui()
 	queue_redraw()
+
+
+func _local_floor() -> FloorSnapshot:
+	var character := get_local_character()
+	if character == null or _latest_snapshot == null:
+		return null
+	for floor: FloorSnapshot in _latest_snapshot.floors:
+		if floor.number == character.floor_number:
+			return floor
+	return null
 
 
 func _apply_outcome(outcome: ActionOutcome) -> void:
@@ -275,15 +297,25 @@ func _build_ui() -> void:
 	_message_label.size = Vector2(220, 80)
 	_message_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_session_panel.add_child(_message_label)
+	_status_label = Label.new()
+	_status_label.position = Vector2(1040, 192)
+	_status_label.size = Vector2(220, 32)
+	_status_label.add_theme_font_size_override("font_size", 18)
+	_session_panel.add_child(_status_label)
 	var wait_button := Button.new()
 	wait_button.text = "Wait"
-	wait_button.position = Vector2(1040, 210)
+	wait_button.position = Vector2(1040, 232)
 	wait_button.size = Vector2(120, 48)
 	wait_button.pressed.connect(handle_wait_pressed)
 	_session_panel.add_child(wait_button)
+	_hold_button = Button.new()
+	_hold_button.position = Vector2(1040, 286)
+	_hold_button.size = Vector2(160, 48)
+	_hold_button.pressed.connect(handle_hold_pressed)
+	_session_panel.add_child(_hold_button)
 	var leave_button := Button.new()
 	leave_button.text = "Leave Session"
-	leave_button.position = Vector2(1040, 320)
+	leave_button.position = Vector2(1040, 340)
 	leave_button.size = Vector2(160, 48)
 	leave_button.pressed.connect(leave_session)
 	_session_panel.add_child(leave_button)
@@ -311,6 +343,8 @@ func _refresh_ui() -> void:
 	_address_label.text = _address if not _address.is_empty() else "Blank for localhost"
 	_health_label.text = _health_text
 	_message_label.text = _message
+	_status_label.text = get_status_text()
+	_hold_button.text = get_hold_button_text()
 
 
 func _draw_floor() -> void:

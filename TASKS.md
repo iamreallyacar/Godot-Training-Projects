@@ -260,7 +260,7 @@
   - Unit tests: GameView: leave_session returns to the title screen and clears the snapshot and health text; GameView: get_render_state exposes every joined character in the latest snapshot; GameView: poll_session applies queued outcomes and notices in one call; GameView: map clicks and Wait before joining send no intent and keep the title screen; GameView: the main scene boots on the title screen with Host Session and Join Session available
   - Done when: listed unit tests pass and all previously passing tests still pass
 
-- [ ] T-32: Add Game View hold control and hold status
+- [x] T-32: Add Game View hold control and hold status
   - Milestone: M2
   - Component: Game View
   - Unit tests: GameView: handle_hold_pressed sends a hold toggle and applies the outcome; GameView: get_hold_button_text changes from "Hold Time" to "Release Time" while the local player holds; GameView: get_status_text appends " - Time held" while any player on the floor holds; GameView: a move on a held floor shows "Time is held." and leaves the character in place
