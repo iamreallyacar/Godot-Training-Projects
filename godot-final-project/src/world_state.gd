@@ -9,8 +9,21 @@ class FloorState:
 var _floors: Dictionary[int, FloorState] = {}
 
 
-func seed_floor(_definition: FloorDefinition) -> void:
-	_not_implemented("WorldState.seed_floor")
+func seed_floor(definition: FloorDefinition) -> void:
+	var floor_state := FloorState.new()
+	floor_state.number = definition.number
+	floor_state.turn_count = 0
+	for index: int in definition.object_spawns.size():
+		var object_id := StringName("object_%d" % (index + 1))
+		floor_state.entities.append(
+			_make_entity(object_id, definition.object_spawns[index], EntityState.Category.OBJECT, definition.number)
+		)
+	for index: int in definition.creature_spawns.size():
+		var creature_id := StringName("creature_%d" % (index + 1))
+		floor_state.entities.append(
+			_make_entity(creature_id, definition.creature_spawns[index], EntityState.Category.CREATURE, definition.number)
+		)
+	_floors[definition.number] = floor_state
 
 
 func add_character(
@@ -29,22 +42,73 @@ func get_character(_slot: int) -> EntityState:
 	return null
 
 
-func get_entities_at(_floor_number: int, _position: Vector2i) -> Array[EntityState]:
-	_not_implemented("WorldState.get_entities_at")
-	return []
+func get_entities_at(floor_number: int, position: Vector2i) -> Array[EntityState]:
+	var matches: Array[EntityState] = []
+	if not _floors.has(floor_number):
+		return matches
+	for entity: EntityState in _floors[floor_number].entities:
+		if entity.position == position:
+			matches.append(entity)
+	return matches
 
 
 func move_entity(_entity_id: StringName, _target: Vector2i) -> void:
 	_not_implemented("WorldState.move_entity")
 
 
-func complete_turn(_floor_number: int) -> void:
-	_not_implemented("WorldState.complete_turn")
+func complete_turn(floor_number: int) -> void:
+	assert(_floors.has(floor_number), "complete_turn requires an existing floor")
+	_floors[floor_number].turn_count += 1
 
 
 func get_snapshot() -> WorldSnapshot:
-	_not_implemented("WorldState.get_snapshot")
-	return WorldSnapshot.new()
+	var snapshot := WorldSnapshot.new()
+	var floors: Array[FloorSnapshot] = []
+	for floor_number: int in _floors:
+		var floor_state := _floors[floor_number]
+		var floor_snapshot := FloorSnapshot.new()
+		floor_snapshot.number = floor_state.number
+		floor_snapshot.turn_count = floor_state.turn_count
+		var entities: Array[EntityState] = []
+		for entity: EntityState in floor_state.entities:
+			entities.append(_copy_entity(entity))
+		floor_snapshot.entities = entities
+		floors.append(floor_snapshot)
+	snapshot.floors = floors
+	return snapshot
+
+
+func _make_entity(
+	id: StringName,
+	spawn: EntitySpawn,
+	category: EntityState.Category,
+	floor_number: int
+) -> EntityState:
+	var entity := EntityState.new()
+	entity.id = id
+	entity.kind = spawn.kind
+	entity.category = category
+	entity.floor_number = floor_number
+	entity.position = spawn.position
+	entity.health = spawn.max_health
+	entity.max_health = spawn.max_health
+	entity.tags = spawn.tags.duplicate()
+	entity.owner_slot = -1
+	return entity
+
+
+func _copy_entity(entity: EntityState) -> EntityState:
+	var copy := EntityState.new()
+	copy.id = entity.id
+	copy.kind = entity.kind
+	copy.category = entity.category
+	copy.floor_number = entity.floor_number
+	copy.position = entity.position
+	copy.health = entity.health
+	copy.max_health = entity.max_health
+	copy.tags = entity.tags.duplicate()
+	copy.owner_slot = entity.owner_slot
+	return copy
 
 
 func _not_implemented(method: String) -> void:
