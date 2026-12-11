@@ -66,8 +66,13 @@ func get_entities_at(floor_number: int, position: Vector2i) -> Array[EntityState
 	return matches
 
 
-func move_entity(_entity_id: StringName, _target: Vector2i) -> void:
-	_not_implemented("WorldState.move_entity")
+func move_entity(entity_id: StringName, target: Vector2i) -> void:
+	for floor_number: int in _floors:
+		for entity: EntityState in _floors[floor_number].entities:
+			if entity.id == entity_id:
+				entity.position = target
+				return
+	assert(false, "move_entity requires a known entity id")
 
 
 func complete_turn(floor_number: int) -> void:
@@ -123,7 +128,3 @@ func _copy_entity(entity: EntityState) -> EntityState:
 	copy.tags = entity.tags.duplicate()
 	copy.owner_slot = entity.owner_slot
 	return copy
-
-
-func _not_implemented(method: String) -> void:
-	assert(false, "%s is not implemented yet" % method)

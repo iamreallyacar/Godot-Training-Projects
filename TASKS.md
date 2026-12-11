@@ -89,7 +89,7 @@
   - Unit tests: WorldState: add_character places the slot character at the entrance with full health; WorldState: add_character assigns player_<slot> ids and the owner slot; WorldState: get_character returns the character for a slot and null for an unknown slot; WorldState: get_snapshot includes characters with category CHARACTER
   - Done when: listed unit tests pass and all previously passing tests still pass
 
-- [ ] T-4: Add World State snapshot copying, position updates, and the turn counter
+- [x] T-4: Add World State snapshot copying, position updates, and the turn counter
   - Milestone: M1
   - Component: World State
   - Unit tests: WorldState: get_snapshot deep-copies entities so a later move does not alter the returned snapshot; WorldState: get_snapshot returns an empty floor list before any floor is seeded; WorldState: move_entity updates the entity position and leaves other entities unchanged; WorldState: complete_turn increments the floor turn count without changing positions or health
