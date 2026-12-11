@@ -2,7 +2,7 @@
 
 ## STATUS
 
-- Current phase: Phase 5 (Module design)
+- Current phase: Phase 6 (Tests)
 - Active milestone: M2
 - Approvals:
   - Phase 0 (Brief): 2026-12-11
@@ -13,6 +13,7 @@
   - Phase 5 (Module design, M1): 2026-12-11
   - Phase 6 (Tests, M1): 2026-12-11
   - Phase 7 (Implementation, M1): 2026-12-11
+  - Phase 5 (Module design, M2): 2026-12-11
 
 ## MILESTONES
 
@@ -67,8 +68,8 @@
 
 ## HANDOVER
 
-- Stopped at: M1 approved on 2026-12-11 at the Phase 7 gate. The independent check_scripts.sh and run_tests.sh run passed 83 of 83 tests with zero errors, failures, or orphans, and no test files were edited.
-- Next step: Start Phase 5 (Module design) for M2 in a fresh session.
+- Stopped at: M2 Phase 5 approved on 2026-12-11 at the Phase 5 gate. The World State, Rules Engine, Network Session, and Game View module designs passed reviewer checks, and tasks T-14 through T-33 cover M2.
+- Next step: Start Phase 6 (Tests) for M2 in a fresh session.
 
 ## TASK LIST
 
@@ -149,3 +150,123 @@
   - Component: Game View
   - Unit tests: GameView: a blocked click shows "No reachable path." and does not end the turn; GameView: handle_wait_pressed sends a wait and applies the outcome; GameView: Wait before hosting sends no intent and keeps the title screen; GameView: get_render_state exposes the Floor 1 layout and every entity in the latest snapshot; GameView: get_render_state has no snapshot before hosting; GameView: the main scene boots on the title screen with the Host Session control available
   - Done when: listed unit tests pass, the M1 integration and system tests pass, godot-final-project/run_tests.sh exits 0, and all previously passing tests still pass
+
+- [ ] T-14: Add World State turn position and hold flags
+  - Milestone: M2
+  - Component: World State
+  - Unit tests: WorldState: seed_floor starts the turn slot at 0 and leaves every hold flag empty; WorldState: set_turn_slot records the approved slot and 0 clears it; WorldState: toggle_hold adds a slot and a second toggle removes it; WorldState: is_floor_held is false with no holds and true while at least one slot holds; WorldState: an unknown floor makes get_turn_slot return 0 and is_floor_held return false
+  - Done when: listed unit tests pass and all previously passing tests still pass
+
+- [ ] T-15: Add World State slot queries and character removal
+  - Milestone: M2
+  - Component: World State
+  - Unit tests: WorldState: add_character does not set the floor turn slot; WorldState: get_character_slots_on_floor returns the slots in ascending order; WorldState: get_character_slots_on_floor returns an empty array for a floor with no characters and for an unknown floor; WorldState: remove_character removes the character and leaves other characters and entities unchanged; WorldState: remove_character clears the removed slot's hold flag and leaves the turn slot unchanged
+  - Done when: listed unit tests pass and all previously passing tests still pass
+
+- [ ] T-16: Add World State turn and hold data to snapshots
+  - Milestone: M2
+  - Component: World State
+  - Unit tests: WorldState: get_snapshot includes the floor turn slot and held slots; WorldState: get_snapshot deep-copies held slots so a later toggle does not alter the returned snapshot; WorldState: complete_turn increments the floor turn count without changing the turn slot, positions, or health
+  - Done when: listed unit tests pass and all previously passing tests still pass
+
+- [ ] T-17: Add Rules Engine multiplayer admission
+  - Milestone: M2
+  - Component: Rules Engine
+  - Unit tests: RulesEngine: admit_player for slot 2 spawns a second character at the entrance with 20/20 health and no turn; RulesEngine: admit_player preserves the current turn slot when another player is active; RulesEngine: admit_player sets the turn slot to the first player slot when no turn is active; RulesEngine: admitting the same slot twice keeps one character; RulesEngine: the snapshot after a second admission includes both characters
+  - Done when: listed unit tests pass and all previously passing tests still pass
+
+- [ ] T-18: Add Rules Engine turn gating for move and wait
+  - Milestone: M2
+  - Component: Rules Engine
+  - Unit tests: RulesEngine: a move by the current actor moves one tile and passes the turn to the next slot; RulesEngine: turn order wraps from the highest active slot to the lowest; RulesEngine: a move by an out-of-turn slot returns "Not your turn." with no move and no turn; RulesEngine: a wait by an out-of-turn slot returns "Not your turn." with no turn; RulesEngine: a wait by the current actor keeps the tile and passes the turn; RulesEngine: a move or wait by the only player on the floor leaves the turn slot on that same slot
+  - Done when: listed unit tests pass and all previously passing tests still pass
+
+- [ ] T-19: Add Rules Engine hold toggle
+  - Milestone: M2
+  - Component: Rules Engine
+  - Unit tests: RulesEngine: toggle_hold holds time, returns an accepted outcome, and does not end a turn; RulesEngine: a second toggle releases the hold; RulesEngine: a player who is not the current actor can toggle hold; RulesEngine: two players can hold the same floor, and releasing one leaves the floor held; RulesEngine: toggle_hold for a slot with no character is refused without a turn
+  - Done when: listed unit tests pass and all previously passing tests still pass
+
+- [ ] T-20: Add Rules Engine hold gating for actions
+  - Milestone: M2
+  - Component: Rules Engine
+  - Unit tests: RulesEngine: a move on a held floor returns "Time is held." with no move and no turn; RulesEngine: a wait on a held floor returns "Time is held." with no turn; RulesEngine: hold gating is checked before turn order, so an out-of-turn move on a held floor returns "Time is held."
+  - Done when: listed unit tests pass and all previously passing tests still pass
+
+- [ ] T-21: Add Rules Engine outcome message addressing
+  - Milestone: M2
+  - Component: Rules Engine
+  - Unit tests: RulesEngine: a refusal outcome addresses its message to the acting slot; RulesEngine: an accepted outcome has no message and no addressee; RulesEngine: a request from a slot with no character has an empty message and no addressee
+  - Done when: listed unit tests pass and all previously passing tests still pass
+
+- [ ] T-22: Add Rules Engine player removal and turn repair
+  - Milestone: M2
+  - Component: Rules Engine
+  - Unit tests: RulesEngine: remove_player removes the character and does not end a turn; RulesEngine: remove_player of the current actor passes the turn to the next slot; RulesEngine: remove_player of a non-current actor leaves the turn slot unchanged; RulesEngine: remove_player clears only the removed player's hold flag; RulesEngine: remove_player of the last player leaves the turn slot at 0; RulesEngine: remove_player repairs a cleared turn slot to the lowest remaining slot
+  - Done when: listed unit tests pass and all previously passing tests still pass
+
+- [ ] T-23: Add Network Session transport seam and wire codec
+  - Milestone: M2
+  - Component: Network Session
+  - Unit tests: SessionCodec: an outcome round trip preserves the snapshot, tags, turn slot, held slots, and message addressee; SessionCodec: malformed bytes do not produce a message; EnetTransport: a host and a client exchange a packet on localhost UDP 7777; EnetTransport: close releases the port for a later host; SessionClock: now_msec returns a nondecreasing millisecond value
+  - Done when: listed unit tests pass and all previously passing tests still pass
+
+- [ ] T-24: Add Network Session host and join controls
+  - Milestone: M2
+  - Component: Network Session
+  - Unit tests: NetworkSession: host_session opens a session in slot 1 and admits the host; NetworkSession: host_session with a transport that cannot open returns "Could not start session." and keeps the role NONE; NetworkSession: hosting twice does not admit a second character; NetworkSession: join_session with a blank address uses localhost; NetworkSession: join_session with a malformed address returns "Enter a valid address." and opens no connection; NetworkSession: join_session with a valid IPv4 address starts a connection attempt
+  - Done when: listed unit tests pass and all previously passing tests still pass
+
+- [ ] T-25: Add Network Session slot assignment and join outcomes
+  - Milestone: M2
+  - Component: Network Session
+  - Unit tests: NetworkSession: a welcome assigns the client slot and changes the role to CLIENT; NetworkSession: a fifth player receives "Session is full (4/4 players)." and the four characters stay unchanged; NetworkSession: a join with no host answer produces "Could not reach host." after 5000 milliseconds; NetworkSession: the host admits a joiner at the entrance and broadcasts the admission outcome to every peer; NetworkSession: get_connection_status reports IDLE, CONNECTING, and CONNECTED over a join
+  - Done when: listed unit tests pass and all previously passing tests still pass
+
+- [ ] T-26: Add Network Session intent forwarding and outcome broadcast
+  - Milestone: M2
+  - Component: Network Session
+  - Unit tests: NetworkSession: a client move intent reaches the host and resolves for the sender's assigned slot; NetworkSession: the host toggles hold, queues the outcome, and broadcasts it; NetworkSession: a client hold intent reaches the host and resolves for the sender's assigned slot; NetworkSession: the host broadcasts one authoritative outcome to every peer; NetworkSession: a client receives outcomes queued for its local slot; NetworkSession: a refusal message is blanked for peers other than the addressed slot; NetworkSession: an intent from a peer with no assigned slot is ignored; NetworkSession: poll_updates returns an empty array when nothing is queued
+  - Done when: listed unit tests pass and all previously passing tests still pass
+
+- [ ] T-27: Add Network Session leave, drop, and host end
+  - Milestone: M2
+  - Component: Network Session
+  - Unit tests: NetworkSession: a client silent for 2000 milliseconds is dropped and its character is removed; NetworkSession: a client heartbeat keeps it connected past 2000 milliseconds; NetworkSession: leave_session as a client sends the leave and resets the local role; NetworkSession: leave_session as the host sends "Session ended by host." to every client and resets the role; NetworkSession: leave_session with no session returns ok without changing the role; NetworkSession: leave_session while connecting closes the attempt and returns the role to NONE; NetworkSession: send_move, send_wait, and send_toggle_hold return false without a session
+  - Done when: listed unit tests pass and all previously passing tests still pass
+
+- [ ] T-28: Add Game View title and join controls
+  - Milestone: M2
+  - Component: Game View
+  - Unit tests: GameView: construction reads the Floor 1 layout and starts on the title screen with no snapshot; GameView: the title screen offers Host Session, Join Session, and the address keypad; GameView: join_session with a blank address starts a localhost join and stays on the title screen; GameView: join_session with a malformed address shows "Enter a valid address."
+  - Done when: listed unit tests pass and all previously passing tests still pass
+
+- [ ] T-29: Add Game View address keypad
+  - Milestone: M2
+  - Component: Game View
+  - Unit tests: GameView: get_address_text returns the current join address text; GameView: append_address_text accepts digits and dots and ignores other characters; GameView: append_address_text stops at 15 characters; GameView: backspace_address and clear_address edit the address field
+  - Done when: listed unit tests pass and all previously passing tests still pass
+
+- [ ] T-30: Add Game View host and join notices
+  - Milestone: M2
+  - Component: Game View
+  - Unit tests: GameView: host_session switches to the session screen and applies the spawn outcome; GameView: host_session failure shows "Could not start session." and stays on the title screen; GameView: a JOINED notice switches to the session screen and applies the queued snapshot; GameView: a JOIN_REFUSED notice keeps the title screen and shows "Session is full (4/4 players)."; GameView: a SESSION_ENDED notice returns to the title screen with "Session ended by host." and clears the snapshot
+  - Done when: listed unit tests pass and all previously passing tests still pass
+
+- [ ] T-31: Add Game View leave and multiplayer display
+  - Milestone: M2
+  - Component: Game View
+  - Unit tests: GameView: leave_session returns to the title screen and clears the snapshot and health text; GameView: get_render_state exposes every joined character in the latest snapshot; GameView: poll_session applies queued outcomes and notices in one call; GameView: map clicks and Wait before joining send no intent and keep the title screen; GameView: the main scene boots on the title screen with Host Session and Join Session available
+  - Done when: listed unit tests pass and all previously passing tests still pass
+
+- [ ] T-32: Add Game View hold control and hold status
+  - Milestone: M2
+  - Component: Game View
+  - Unit tests: GameView: handle_hold_pressed sends a hold toggle and applies the outcome; GameView: get_hold_button_text changes from "Hold Time" to "Release Time" while the local player holds; GameView: get_status_text appends " - Time held" while any player on the floor holds; GameView: a move on a held floor shows "Time is held." and leaves the character in place
+  - Done when: listed unit tests pass and all previously passing tests still pass
+
+- [ ] T-33: Add Game View turn status and refusal display
+  - Milestone: M2
+  - Component: Game View
+  - Unit tests: GameView: get_status_text reports "Your turn" for the current actor; GameView: get_status_text reports "Waiting for turn" for a player outside the turn; GameView: a move out of turn shows "Not your turn." and leaves the character in place
+  - Done when: listed unit tests pass and all previously passing tests still pass
