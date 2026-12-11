@@ -113,7 +113,7 @@
   - Unit tests: RulesEngine: a target on a wall returns "No reachable path." and no turn; RulesEngine: a target outside the floor returns "No reachable path." and no turn; RulesEngine: a target holding a Solid crate returns "No reachable path." and no turn; RulesEngine: a target holding a creature returns "No reachable path." and no turn; RulesEngine: the character's own tile returns "No reachable path." and no turn; RulesEngine: a target enclosed by blocking entities returns "No reachable path." and no turn
   - Done when: listed unit tests pass and all previously passing tests still pass
 
-- [ ] T-8: Add Rules Engine wait resolution
+- [x] T-8: Add Rules Engine wait resolution
   - Milestone: M1
   - Component: Rules Engine
   - Unit tests: RulesEngine: request_wait keeps the character on its tile and ends the turn; RulesEngine: request_wait increments the floor turn count; RulesEngine: request_wait returns an accepted outcome with the authoritative snapshot; RulesEngine: a wait request for a slot with no character returns a refused outcome and no turn

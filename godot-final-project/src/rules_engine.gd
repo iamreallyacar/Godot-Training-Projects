@@ -40,9 +40,12 @@ func request_move(slot: int, target: Vector2i) -> ActionOutcome:
 	return _outcome(true, "", true)
 
 
-func request_wait(_slot: int) -> ActionOutcome:
-	_not_implemented("RulesEngine.request_wait")
-	return ActionOutcome.new()
+func request_wait(slot: int) -> ActionOutcome:
+	var character := _world.get_character(slot)
+	if character == null:
+		return _outcome(false, "", false)
+	_world.complete_turn(character.floor_number)
+	return _outcome(true, "", true)
 
 
 func _find_first_step(start: Vector2i, target: Vector2i, moving_id: StringName) -> Vector2i:
@@ -100,7 +103,3 @@ func _outcome(accepted: bool, message: String, turn_ended: bool) -> ActionOutcom
 	outcome.turn_ended = turn_ended
 	outcome.snapshot = _world.get_snapshot()
 	return outcome
-
-
-func _not_implemented(method: String) -> void:
-	assert(false, "%s is not implemented yet" % method)
