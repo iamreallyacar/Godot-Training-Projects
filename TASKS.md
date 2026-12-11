@@ -182,7 +182,7 @@
   - Unit tests: RulesEngine: a move by the current actor moves one tile and passes the turn to the next slot; RulesEngine: turn order wraps from the highest active slot to the lowest; RulesEngine: a move by an out-of-turn slot returns "Not your turn." with no move and no turn; RulesEngine: a wait by an out-of-turn slot returns "Not your turn." with no turn; RulesEngine: a wait by the current actor keeps the tile and passes the turn; RulesEngine: a move or wait by the only player on the floor leaves the turn slot on that same slot
   - Done when: listed unit tests pass and all previously passing tests still pass
 
-- [ ] T-19: Add Rules Engine hold toggle
+- [x] T-19: Add Rules Engine hold toggle
   - Milestone: M2
   - Component: Rules Engine
   - Unit tests: RulesEngine: toggle_hold holds time, returns an accepted outcome, and does not end a turn; RulesEngine: a second toggle releases the hold; RulesEngine: a player who is not the current actor can toggle hold; RulesEngine: two players can hold the same floor, and releasing one leaves the floor held; RulesEngine: toggle_hold for a slot with no character is refused without a turn

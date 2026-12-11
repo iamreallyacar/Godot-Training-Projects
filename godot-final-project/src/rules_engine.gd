@@ -61,8 +61,11 @@ func request_wait(slot: int) -> ActionOutcome:
 
 
 func request_toggle_hold(slot: int) -> ActionOutcome:
-	assert(false, "RulesEngine.request_toggle_hold is not implemented yet")
-	return _outcome(false, "", false)
+	var character := _world.get_character(slot)
+	if character == null:
+		return _outcome(false, "", false)
+	_world.toggle_hold(character.floor_number, slot)
+	return _outcome(true, "", false)
 
 
 func remove_player(slot: int) -> ActionOutcome:
