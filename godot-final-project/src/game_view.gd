@@ -44,9 +44,10 @@ func host_session() -> void:
 	var result := _network.host_session()
 	if not result.ok:
 		_message = result.message
+		_refresh_ui()
 		return
 	_screen = Screen.SESSION
-	_drain_updates()
+	poll_session()
 
 
 func handle_map_click(screen_position: Vector2) -> void:
@@ -56,7 +57,7 @@ func handle_map_click(screen_position: Vector2) -> void:
 	if tile == INVALID_TILE:
 		return
 	if _network.send_move(tile):
-		_drain_updates()
+		poll_session()
 
 
 func get_tile_at(screen_position: Vector2) -> Vector2i:
@@ -73,7 +74,7 @@ func handle_wait_pressed() -> void:
 	if _screen != Screen.SESSION:
 		return
 	if _network.send_wait():
-		_drain_updates()
+		poll_session()
 
 
 func get_screen() -> Screen:
@@ -122,7 +123,10 @@ func leave_session() -> void:
 
 
 func poll_session() -> void:
-	assert(false, "GameView.poll_session is not implemented yet")
+	for outcome: ActionOutcome in _network.poll_updates():
+		_apply_outcome(outcome)
+	for notice: SessionNotice in _network.poll_notices():
+		_apply_notice(notice)
 
 
 func handle_hold_pressed() -> void:
@@ -182,9 +186,20 @@ func _draw() -> void:
 	_draw_entities()
 
 
-func _drain_updates() -> void:
-	for outcome: ActionOutcome in _network.poll_updates():
-		_apply_outcome(outcome)
+func _apply_notice(notice: SessionNotice) -> void:
+	match notice.kind:
+		SessionNotice.Kind.JOINED:
+			_screen = Screen.SESSION
+		SessionNotice.Kind.JOIN_REFUSED:
+			_screen = Screen.TITLE
+			_message = notice.message
+		SessionNotice.Kind.SESSION_ENDED:
+			_screen = Screen.TITLE
+			_message = notice.message
+			_latest_snapshot = null
+			_health_text = ""
+	_refresh_ui()
+	queue_redraw()
 
 
 func _apply_outcome(outcome: ActionOutcome) -> void:

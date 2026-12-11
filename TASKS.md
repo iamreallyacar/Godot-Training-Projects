@@ -248,7 +248,7 @@
   - Unit tests: GameView: get_address_text returns the current join address text; GameView: append_address_text accepts digits and dots and ignores other characters; GameView: append_address_text stops at 15 characters; GameView: backspace_address and clear_address edit the address field
   - Done when: listed unit tests pass and all previously passing tests still pass
 
-- [ ] T-30: Add Game View host and join notices
+- [x] T-30: Add Game View host and join notices
   - Milestone: M2
   - Component: Game View
   - Unit tests: GameView: host_session switches to the session screen and applies the spawn outcome; GameView: host_session failure shows "Could not start session." and stays on the title screen; GameView: a JOINED notice switches to the session screen and applies the queued snapshot; GameView: a JOIN_REFUSED notice keeps the title screen and shows "Session is full (4/4 players)."; GameView: a SESSION_ENDED notice returns to the title screen with "Session ended by host." and clears the snapshot
