@@ -200,7 +200,7 @@
   - Unit tests: RulesEngine: a refusal outcome addresses its message to the acting slot; RulesEngine: an accepted outcome has no message and no addressee; RulesEngine: a request from a slot with no character has an empty message and no addressee
   - Done when: listed unit tests pass and all previously passing tests still pass
 
-- [ ] T-22: Add Rules Engine player removal and turn repair
+- [x] T-22: Add Rules Engine player removal and turn repair
   - Milestone: M2
   - Component: Rules Engine
   - Unit tests: RulesEngine: remove_player removes the character and does not end a turn; RulesEngine: remove_player of the current actor passes the turn to the next slot; RulesEngine: remove_player of a non-current actor leaves the turn slot unchanged; RulesEngine: remove_player clears only the removed player's hold flag; RulesEngine: remove_player of the last player leaves the turn slot at 0; RulesEngine: remove_player repairs a cleared turn slot to the lowest remaining slot

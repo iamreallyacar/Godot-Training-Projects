@@ -73,8 +73,18 @@ func request_toggle_hold(slot: int) -> ActionOutcome:
 
 
 func remove_player(slot: int) -> ActionOutcome:
-	assert(false, "RulesEngine.remove_player is not implemented yet")
-	return _outcome(false, "", false)
+	var character := _world.get_character(slot)
+	if character == null:
+		return _silent_refusal()
+	var floor_number := character.floor_number
+	var turn_slot := _world.get_turn_slot(floor_number)
+	_world.remove_character(slot)
+	if turn_slot == slot:
+		_world.set_turn_slot(floor_number, _next_turn_slot(floor_number, slot))
+	elif turn_slot == 0:
+		var slots := _world.get_character_slots_on_floor(floor_number)
+		_world.set_turn_slot(floor_number, 0 if slots.is_empty() else slots[0])
+	return _accepted(false)
 
 
 func _find_first_step(start: Vector2i, target: Vector2i, moving_id: StringName) -> Vector2i:
