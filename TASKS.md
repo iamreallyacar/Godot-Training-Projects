@@ -71,7 +71,7 @@
 
 ## TASK LIST
 
-- [ ] T-1: Add Dungeon Catalog types and the fixed Floor 1 definition
+- [x] T-1: Add Dungeon Catalog types and the fixed Floor 1 definition
   - Milestone: M1
   - Component: Dungeon Catalog
   - Unit tests: DungeonCatalog: get_floor_one returns a 16 by 12 floor with the entrance at (2, 9) and stairs down at (14, 10); DungeonCatalog: get_floor_one includes every Floor 1 object, creature, health value, and starting tag; DungeonCatalog: get_floor_one places every spawn on a walkable tile inside the grid; DungeonCatalog: get_floor_one returns independent definitions on repeated calls; FloorDefinition: is_inside rejects negative and size-edge coordinates; FloorDefinition: is_floor_tile accepts floor and stairs tiles and rejects walls and outside positions
