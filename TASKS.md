@@ -164,7 +164,7 @@
   - Unit tests: WorldState: add_character does not set the floor turn slot; WorldState: get_character_slots_on_floor returns the slots in ascending order; WorldState: get_character_slots_on_floor returns an empty array for a floor with no characters and for an unknown floor; WorldState: remove_character removes the character and leaves other characters and entities unchanged; WorldState: remove_character clears the removed slot's hold flag and leaves the turn slot unchanged
   - Done when: listed unit tests pass and all previously passing tests still pass
 
-- [ ] T-16: Add World State turn and hold data to snapshots
+- [x] T-16: Add World State turn and hold data to snapshots
   - Milestone: M2
   - Component: World State
   - Unit tests: WorldState: get_snapshot includes the floor turn slot and held slots; WorldState: get_snapshot deep-copies held slots so a later toggle does not alter the returned snapshot; WorldState: complete_turn increments the floor turn count without changing the turn slot, positions, or health

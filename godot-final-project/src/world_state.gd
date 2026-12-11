@@ -148,6 +148,7 @@ func get_snapshot() -> WorldSnapshot:
 		var floor_snapshot := FloorSnapshot.new()
 		floor_snapshot.number = floor_state.number
 		floor_snapshot.turn_count = floor_state.turn_count
+		floor_snapshot.turn_slot = floor_state.turn_slot
 		floor_snapshot.held_slots = floor_state.held_slots.duplicate()
 		var entities: Array[EntityState] = []
 		for entity: EntityState in floor_state.entities:
