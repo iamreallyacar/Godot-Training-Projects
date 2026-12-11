@@ -143,7 +143,7 @@
   - Unit tests: GameView: get_tile_at maps the map origin to the wall tile (0, 0); GameView: get_tile_at returns INVALID_TILE for positions outside the map; GameView: handle_map_click on a reachable tile sends a move, applies the outcome, clears the message, and leaves other entities unchanged; GameView: handle_map_click outside the map sends no intent and leaves the character in place; GameView: a map click before hosting sends no intent and keeps the title screen
   - Done when: listed unit tests pass and all previously passing tests still pass
 
-- [ ] T-13: Add Game View refusal display, Wait control, and Floor 1 drawing
+- [x] T-13: Add Game View refusal display, Wait control, and Floor 1 drawing
   - Milestone: M1
   - Component: Game View
   - Unit tests: GameView: a blocked click shows "No reachable path." and does not end the turn; GameView: handle_wait_pressed sends a wait and applies the outcome; GameView: Wait before hosting sends no intent and keeps the title screen; GameView: get_render_state exposes the Floor 1 layout and every entity in the latest snapshot; GameView: get_render_state has no snapshot before hosting; GameView: the main scene boots on the title screen with the Host Session control available

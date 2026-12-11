@@ -10,6 +10,13 @@ const TILE_SIZE := 48
 const MAP_ORIGIN := Vector2(256, 72)
 const INVALID_TILE := Vector2i(-1, -1)
 
+const BACKGROUND_COLOR := Color(0.08, 0.08, 0.1)
+const WALL_COLOR := Color(0.23, 0.23, 0.28)
+const FLOOR_COLOR := Color(0.42, 0.36, 0.27)
+const STAIRS_COLOR := Color(0.85, 0.7, 0.28)
+const GRID_COLOR := Color(0.16, 0.16, 0.19)
+const TEXT_COLOR := Color(0.95, 0.95, 0.95)
+
 var _catalog: DungeonCatalog
 var _network: NetworkSession
 var _screen: Screen = Screen.TITLE
@@ -17,12 +24,17 @@ var _floor: FloorDefinition = null
 var _latest_snapshot: WorldSnapshot = null
 var _message: String = ""
 var _health_text: String = ""
+var _title_panel: Control
+var _session_panel: Control
+var _health_label: Label
+var _message_label: Label
 
 
 func _init(catalog: DungeonCatalog, network: NetworkSession) -> void:
 	_catalog = catalog
 	_network = network
 	_floor = catalog.get_floor_one()
+	_build_ui()
 
 
 func host_session() -> void:
@@ -55,7 +67,10 @@ func get_tile_at(screen_position: Vector2) -> Vector2i:
 
 
 func handle_wait_pressed() -> void:
-	_not_implemented("GameView.handle_wait_pressed")
+	if _screen != Screen.SESSION:
+		return
+	if _network.send_wait():
+		_drain_updates()
 
 
 func get_screen() -> Screen:
@@ -91,6 +106,24 @@ func get_render_state() -> GameRenderState:
 	return render_state
 
 
+func _gui_input(event: InputEvent) -> void:
+	if _screen != Screen.SESSION:
+		return
+	if event is InputEventMouseButton:
+		var mouse_event: InputEventMouseButton = event as InputEventMouseButton
+		if mouse_event.button_index == MOUSE_BUTTON_LEFT and mouse_event.pressed:
+			handle_map_click(mouse_event.position)
+			accept_event()
+
+
+func _draw() -> void:
+	draw_rect(Rect2(Vector2.ZERO, size), BACKGROUND_COLOR)
+	if _screen != Screen.SESSION:
+		return
+	_draw_floor()
+	_draw_entities()
+
+
 func _drain_updates() -> void:
 	for outcome: ActionOutcome in _network.poll_updates():
 		_apply_outcome(outcome)
@@ -104,7 +137,142 @@ func _apply_outcome(outcome: ActionOutcome) -> void:
 		_health_text = ""
 	else:
 		_health_text = "%d/%d" % [character.health, character.max_health]
+	_refresh_ui()
+	queue_redraw()
 
 
-func _not_implemented(method: String) -> void:
-	assert(false, "%s is not implemented yet" % method)
+func _build_ui() -> void:
+	mouse_filter = Control.MOUSE_FILTER_STOP
+	_title_panel = Control.new()
+	_title_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_title_panel.position = Vector2(390, 250)
+	_title_panel.size = Vector2(500, 200)
+	add_child(_title_panel)
+	var title_label := Label.new()
+	title_label.text = "Applied Insanity"
+	title_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	title_label.position = Vector2(0, 0)
+	title_label.size = Vector2(500, 60)
+	title_label.add_theme_font_size_override("font_size", 32)
+	_title_panel.add_child(title_label)
+	var host_button := Button.new()
+	host_button.text = "Host Session"
+	host_button.position = Vector2(175, 100)
+	host_button.size = Vector2(150, 48)
+	host_button.pressed.connect(host_session)
+	_title_panel.add_child(host_button)
+
+	_session_panel = Control.new()
+	_session_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_session_panel.position = Vector2.ZERO
+	_session_panel.size = Vector2(1280, 720)
+	add_child(_session_panel)
+	_health_label = Label.new()
+	_health_label.position = Vector2(1040, 72)
+	_health_label.size = Vector2(220, 32)
+	_health_label.add_theme_font_size_override("font_size", 22)
+	_session_panel.add_child(_health_label)
+	_message_label = Label.new()
+	_message_label.position = Vector2(1040, 112)
+	_message_label.size = Vector2(220, 80)
+	_message_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_session_panel.add_child(_message_label)
+	var wait_button := Button.new()
+	wait_button.text = "Wait"
+	wait_button.position = Vector2(1040, 210)
+	wait_button.size = Vector2(120, 48)
+	wait_button.pressed.connect(handle_wait_pressed)
+	_session_panel.add_child(wait_button)
+	_refresh_ui()
+
+
+func _refresh_ui() -> void:
+	_title_panel.visible = _screen == Screen.TITLE
+	_session_panel.visible = _screen == Screen.SESSION
+	_health_label.text = _health_text
+	_message_label.text = _message
+
+
+func _draw_floor() -> void:
+	for y: int in _floor.tiles.size():
+		var row := _floor.tiles[y]
+		for x: int in row.length():
+			var rect := Rect2(
+				MAP_ORIGIN + Vector2(x * TILE_SIZE, y * TILE_SIZE),
+				Vector2(TILE_SIZE, TILE_SIZE)
+			)
+			draw_rect(rect, _tile_color(row[x]))
+			draw_rect(rect, GRID_COLOR, false, 1.0)
+
+
+func _draw_entities() -> void:
+	if _latest_snapshot == null:
+		return
+	for floor: FloorSnapshot in _latest_snapshot.floors:
+		if floor.number != _floor.number:
+			continue
+		for entity: EntityState in floor.entities:
+			_draw_entity(entity)
+
+
+func _draw_entity(entity: EntityState) -> void:
+	var center := (
+		MAP_ORIGIN
+		+ Vector2(entity.position) * TILE_SIZE
+		+ Vector2(TILE_SIZE, TILE_SIZE) * 0.5
+	)
+	var color := _kind_color(entity.kind)
+	match entity.category:
+		EntityState.Category.OBJECT:
+			draw_rect(Rect2(center - Vector2(14, 14), Vector2(28, 28)), color)
+		EntityState.Category.CREATURE:
+			draw_circle(center, 16.0, color)
+		EntityState.Category.CHARACTER:
+			draw_circle(center, 18.0, color)
+			draw_arc(center, 18.0, 0.0, TAU, 32, TEXT_COLOR, 2.0)
+	if entity.max_health > 0:
+		draw_string(
+			ThemeDB.fallback_font,
+			center + Vector2(-24.0, -20.0),
+			"%d" % entity.health,
+			HORIZONTAL_ALIGNMENT_CENTER,
+			48.0,
+			14,
+			TEXT_COLOR
+		)
+
+
+func _tile_color(tile: String) -> Color:
+	if tile == "#":
+		return WALL_COLOR
+	if tile == ">":
+		return STAIRS_COLOR
+	return FLOOR_COLOR
+
+
+func _kind_color(kind: StringName) -> Color:
+	match kind:
+		&"campfire":
+			return Color(0.9, 0.45, 0.1)
+		&"torch":
+			return Color(0.95, 0.7, 0.2)
+		&"wooden_crate":
+			return Color(0.55, 0.36, 0.18)
+		&"water_puddle":
+			return Color(0.2, 0.45, 0.85)
+		&"water_flask":
+			return Color(0.4, 0.7, 0.95)
+		&"edible_ration":
+			return Color(0.4, 0.7, 0.25)
+		&"clay_pot":
+			return Color(0.72, 0.4, 0.28)
+		&"heavy_stone":
+			return Color(0.5, 0.5, 0.55)
+		&"moss_tuft":
+			return Color(0.25, 0.5, 0.3)
+		&"slime":
+			return Color(0.4, 0.85, 0.35)
+		&"player":
+			return Color(0.3, 0.8, 0.95)
+		_:
+			return Color(0.8, 0.8, 0.85)
