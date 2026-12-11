@@ -119,7 +119,7 @@
   - Unit tests: RulesEngine: request_wait keeps the character on its tile and ends the turn; RulesEngine: request_wait increments the floor turn count; RulesEngine: request_wait returns an accepted outcome with the authoritative snapshot; RulesEngine: a wait request for a slot with no character returns a refused outcome and no turn
   - Done when: listed unit tests pass and all previously passing tests still pass
 
-- [ ] T-9: Add Network Session host role and host admission
+- [x] T-9: Add Network Session host role and host admission
   - Milestone: M1
   - Component: Network Session
   - Unit tests: NetworkSession: host_session starts a host session in slot 1; NetworkSession: host_session queues the host spawn outcome; NetworkSession: host_session returns an ok result; NetworkSession: hosting twice does not spawn a second character; NetworkSession: get_role is NONE before hosting and HOST after hosting
