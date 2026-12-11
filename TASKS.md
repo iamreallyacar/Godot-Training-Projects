@@ -230,7 +230,7 @@
   - Unit tests: NetworkSession: a client move intent reaches the host and resolves for the sender's assigned slot; NetworkSession: the host toggles hold, queues the outcome, and broadcasts it; NetworkSession: a client hold intent reaches the host and resolves for the sender's assigned slot; NetworkSession: the host broadcasts one authoritative outcome to every peer; NetworkSession: a client receives outcomes queued for its local slot; NetworkSession: a refusal message is blanked for peers other than the addressed slot; NetworkSession: an intent from a peer with no assigned slot is ignored; NetworkSession: poll_updates returns an empty array when nothing is queued
   - Done when: listed unit tests pass and all previously passing tests still pass
 
-- [ ] T-27: Add Network Session leave, drop, and host end
+- [x] T-27: Add Network Session leave, drop, and host end
   - Milestone: M2
   - Component: Network Session
   - Unit tests: NetworkSession: a client silent for 2000 milliseconds is dropped and its character is removed; NetworkSession: a client heartbeat keeps it connected past 2000 milliseconds; NetworkSession: leave_session as a client sends the leave and resets the local role; NetworkSession: leave_session as the host sends "Session ended by host." to every client and resets the role; NetworkSession: leave_session with no session returns ok without changing the role; NetworkSession: leave_session while connecting closes the attempt and returns the role to NONE; NetworkSession: send_move, send_wait, and send_toggle_hold return false without a session

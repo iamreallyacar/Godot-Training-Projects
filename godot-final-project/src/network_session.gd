@@ -74,8 +74,14 @@ func join_session(address: String) -> SessionActionResult:
 
 
 func leave_session() -> SessionActionResult:
-	assert(false, "NetworkSession.leave_session is not implemented yet")
-	return _session_result(false, "")
+	if _role == SessionRole.NONE and _connection_status == ConnectionStatus.IDLE:
+		return _session_result(true, "")
+	if _role == SessionRole.HOST:
+		_transport.broadcast(SessionCodec.encode_message({"type": "host_ended"}))
+	elif _role == SessionRole.CLIENT:
+		_transport.send(_host_peer_id, SessionCodec.encode_message({"type": "leave"}))
+	_reset_session()
+	return _session_result(true, "")
 
 
 func send_move(target: Vector2i) -> bool:
@@ -151,6 +157,7 @@ func _service() -> void:
 	_transport.poll()
 	for event: TransportEvent in _transport.take_events():
 		_handle_transport_event(event)
+	_send_heartbeat_if_due()
 	_check_deadlines()
 
 
@@ -158,6 +165,8 @@ func _handle_transport_event(event: TransportEvent) -> void:
 	match event.kind:
 		TransportEvent.Kind.PEER_CONNECTED:
 			_handle_peer_connected(event.peer_id)
+		TransportEvent.Kind.PEER_DISCONNECTED:
+			_handle_peer_disconnected(event.peer_id)
 		TransportEvent.Kind.PACKET_RECEIVED:
 			_handle_packet(event.peer_id, event.payload)
 
@@ -184,6 +193,12 @@ func _handle_packet(peer_id: int, payload: PackedByteArray) -> void:
 			_handle_outcome(payload)
 		"intent":
 			_handle_intent(peer_id, message)
+		"leave":
+			_handle_leave(peer_id)
+		"heartbeat":
+			_handle_heartbeat(peer_id)
+		"host_ended":
+			_handle_host_ended()
 
 
 func _handle_join(peer_id: int) -> void:
@@ -221,6 +236,50 @@ func _handle_welcome(message: Dictionary) -> void:
 	_connection_status = ConnectionStatus.CONNECTED
 	_last_heartbeat_msec = _clock.now_msec()
 	_pending_notices.append(_notice(SessionNotice.Kind.JOINED, "", _local_slot))
+
+
+func _handle_peer_disconnected(peer_id: int) -> void:
+	if _role == SessionRole.HOST:
+		if _peer_slots.has(peer_id):
+			_remove_peer(peer_id)
+	elif _role == SessionRole.CLIENT or _connection_status == ConnectionStatus.CONNECTING:
+		_handle_host_ended()
+
+
+func _handle_leave(peer_id: int) -> void:
+	if _role == SessionRole.HOST and _peer_slots.has(peer_id):
+		_remove_peer(peer_id)
+
+
+func _handle_heartbeat(peer_id: int) -> void:
+	if _role == SessionRole.HOST and _peer_slots.has(peer_id):
+		_peer_last_seen_msec[peer_id] = _clock.now_msec()
+
+
+func _handle_host_ended() -> void:
+	if _role == SessionRole.NONE and _connection_status == ConnectionStatus.IDLE:
+		return
+	_reset_session()
+	_pending_notices.append(
+		_notice(SessionNotice.Kind.SESSION_ENDED, "Session ended by host.", 0)
+	)
+
+
+func _remove_peer(peer_id: int) -> void:
+	var slot: int = _peer_slots[peer_id]
+	_peer_slots.erase(peer_id)
+	_slot_peers.erase(slot)
+	_peer_last_seen_msec.erase(peer_id)
+	_resolve_and_broadcast(_rules_engine.remove_player(slot))
+
+
+func _send_heartbeat_if_due() -> void:
+	if _role != SessionRole.CLIENT or _connection_status != ConnectionStatus.CONNECTED:
+		return
+	var now := _clock.now_msec()
+	if now - _last_heartbeat_msec >= HEARTBEAT_INTERVAL_MSEC:
+		_transport.send(_host_peer_id, SessionCodec.encode_message({"type": "heartbeat"}))
+		_last_heartbeat_msec = now
 
 
 func _handle_intent(peer_id: int, message: Dictionary) -> void:
@@ -297,6 +356,19 @@ func _check_deadlines() -> void:
 			_pending_notices.append(
 				_notice(SessionNotice.Kind.JOIN_REFUSED, "Could not reach host.", 0)
 			)
+	elif _role == SessionRole.HOST:
+		_drop_silent_peers()
+
+
+func _drop_silent_peers() -> void:
+	var now := _clock.now_msec()
+	var expired: Array[int] = []
+	for peer_id: int in _peer_slots:
+		var last_seen: int = _peer_last_seen_msec.get(peer_id, now)
+		if now - last_seen >= DROP_TIMEOUT_MSEC:
+			expired.append(peer_id)
+	for peer_id: int in expired:
+		_remove_peer(peer_id)
 
 
 func _next_free_slot() -> int:
