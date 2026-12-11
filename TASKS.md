@@ -242,7 +242,7 @@
   - Unit tests: GameView: construction reads the Floor 1 layout and starts on the title screen with no snapshot; GameView: the title screen offers Host Session, Join Session, and the address keypad; GameView: join_session with a blank address starts a localhost join and stays on the title screen; GameView: join_session with a malformed address shows "Enter a valid address."
   - Done when: listed unit tests pass and all previously passing tests still pass
 
-- [ ] T-29: Add Game View address keypad
+- [x] T-29: Add Game View address keypad
   - Milestone: M2
   - Component: Game View
   - Unit tests: GameView: get_address_text returns the current join address text; GameView: append_address_text accepts digits and dots and ignores other characters; GameView: append_address_text stops at 15 characters; GameView: backspace_address and clear_address edit the address field

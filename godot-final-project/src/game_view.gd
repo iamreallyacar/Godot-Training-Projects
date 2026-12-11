@@ -140,20 +140,28 @@ func get_hold_button_text() -> String:
 
 
 func get_address_text() -> String:
-	assert(false, "GameView.get_address_text is not implemented yet")
-	return ""
+	return _address
 
 
 func append_address_text(text: String) -> void:
-	assert(false, "GameView.append_address_text is not implemented yet")
+	for index: int in text.length():
+		if _address.length() >= MAX_ADDRESS_LENGTH:
+			return
+		var character: String = text[index]
+		if character == "." or (character >= "0" and character <= "9"):
+			_address += character
+	_refresh_ui()
 
 
 func backspace_address() -> void:
-	assert(false, "GameView.backspace_address is not implemented yet")
+	if not _address.is_empty():
+		_address = _address.left(_address.length() - 1)
+		_refresh_ui()
 
 
 func clear_address() -> void:
-	assert(false, "GameView.clear_address is not implemented yet")
+	_address = ""
+	_refresh_ui()
 
 
 func _gui_input(event: InputEvent) -> void:
