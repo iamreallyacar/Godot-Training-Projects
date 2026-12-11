@@ -77,21 +77,35 @@ func get_character_slots_on_floor(floor_number: int) -> Array[int]:
 
 
 func get_turn_slot(floor_number: int) -> int:
-	assert(false, "WorldState.get_turn_slot is not implemented yet")
-	return 0
+	if not _floors.has(floor_number):
+		return 0
+	return _floors[floor_number].turn_slot
 
 
 func set_turn_slot(floor_number: int, slot: int) -> void:
-	assert(false, "WorldState.set_turn_slot is not implemented yet")
+	assert(_floors.has(floor_number), "set_turn_slot requires an existing floor")
+	_floors[floor_number].turn_slot = slot
 
 
 func toggle_hold(floor_number: int, slot: int) -> void:
-	assert(false, "WorldState.toggle_hold is not implemented yet")
+	assert(_floors.has(floor_number), "toggle_hold requires an existing floor")
+	var character := get_character(slot)
+	assert(
+		character != null and character.floor_number == floor_number,
+		"toggle_hold requires a character on the floor"
+	)
+	var held_slots := _floors[floor_number].held_slots
+	if held_slots.has(slot):
+		held_slots.erase(slot)
+	else:
+		held_slots.append(slot)
+		held_slots.sort()
 
 
 func is_floor_held(floor_number: int) -> bool:
-	assert(false, "WorldState.is_floor_held is not implemented yet")
-	return false
+	if not _floors.has(floor_number):
+		return false
+	return not _floors[floor_number].held_slots.is_empty()
 
 
 func remove_character(slot: int) -> void:
@@ -120,6 +134,7 @@ func get_snapshot() -> WorldSnapshot:
 		var floor_snapshot := FloorSnapshot.new()
 		floor_snapshot.number = floor_state.number
 		floor_snapshot.turn_count = floor_state.turn_count
+		floor_snapshot.held_slots = floor_state.held_slots.duplicate()
 		var entities: Array[EntityState] = []
 		for entity: EntityState in floor_state.entities:
 			entities.append(_copy_entity(entity))

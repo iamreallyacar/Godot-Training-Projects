@@ -152,7 +152,7 @@
   - Unit tests: GameView: a blocked click shows "No reachable path." and does not end the turn; GameView: handle_wait_pressed sends a wait and applies the outcome; GameView: Wait before hosting sends no intent and keeps the title screen; GameView: get_render_state exposes the Floor 1 layout and every entity in the latest snapshot; GameView: get_render_state has no snapshot before hosting; GameView: the main scene boots on the title screen with the Host Session control available
   - Done when: listed unit tests pass, the M1 integration and system tests pass, godot-final-project/run_tests.sh exits 0, and all previously passing tests still pass
 
-- [ ] T-14: Add World State turn position and hold flags
+- [x] T-14: Add World State turn position and hold flags
   - Milestone: M2
   - Component: World State
   - Unit tests: WorldState: seed_floor starts the turn slot at 0 and leaves every hold flag empty; WorldState: set_turn_slot records the approved slot and 0 clears it; WorldState: toggle_hold adds a slot and a second toggle removes it; WorldState: is_floor_held is false with no holds and true while at least one slot holds; WorldState: an unknown floor makes get_turn_slot return 0 and is_floor_held return false
