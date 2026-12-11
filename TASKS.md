@@ -176,7 +176,7 @@
   - Unit tests: RulesEngine: admit_player for slot 2 spawns a second character at the entrance with 20/20 health and no turn; RulesEngine: admit_player preserves the current turn slot when another player is active; RulesEngine: admit_player sets the turn slot to the first player slot when no turn is active; RulesEngine: admitting the same slot twice keeps one character; RulesEngine: the snapshot after a second admission includes both characters
   - Done when: listed unit tests pass and all previously passing tests still pass
 
-- [ ] T-18: Add Rules Engine turn gating for move and wait
+- [x] T-18: Add Rules Engine turn gating for move and wait
   - Milestone: M2
   - Component: Rules Engine
   - Unit tests: RulesEngine: a move by the current actor moves one tile and passes the turn to the next slot; RulesEngine: turn order wraps from the highest active slot to the lowest; RulesEngine: a move by an out-of-turn slot returns "Not your turn." with no move and no turn; RulesEngine: a wait by an out-of-turn slot returns "Not your turn." with no turn; RulesEngine: a wait by the current actor keeps the tile and passes the turn; RulesEngine: a move or wait by the only player on the floor leaves the turn slot on that same slot

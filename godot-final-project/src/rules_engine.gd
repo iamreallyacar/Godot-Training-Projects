@@ -36,11 +36,15 @@ func request_move(slot: int, target: Vector2i) -> ActionOutcome:
 	var character := _world.get_character(slot)
 	if character == null:
 		return _outcome(false, "", false)
+	var floor_number := character.floor_number
+	if _world.get_turn_slot(floor_number) != slot:
+		return _outcome(false, "Not your turn.", false, slot)
 	var first_step := _find_first_step(character.position, target, character.id)
 	if first_step == INVALID_STEP:
-		return _outcome(false, "No reachable path.", false)
+		return _outcome(false, "No reachable path.", false, slot)
 	_world.move_entity(character.id, first_step)
-	_world.complete_turn(character.floor_number)
+	_world.complete_turn(floor_number)
+	_world.set_turn_slot(floor_number, _next_turn_slot(floor_number, slot))
 	return _outcome(true, "", true)
 
 
@@ -48,7 +52,11 @@ func request_wait(slot: int) -> ActionOutcome:
 	var character := _world.get_character(slot)
 	if character == null:
 		return _outcome(false, "", false)
-	_world.complete_turn(character.floor_number)
+	var floor_number := character.floor_number
+	if _world.get_turn_slot(floor_number) != slot:
+		return _outcome(false, "Not your turn.", false, slot)
+	_world.complete_turn(floor_number)
+	_world.set_turn_slot(floor_number, _next_turn_slot(floor_number, slot))
 	return _outcome(true, "", true)
 
 
@@ -110,10 +118,23 @@ func _first_step_from(
 	return step
 
 
-func _outcome(accepted: bool, message: String, turn_ended: bool) -> ActionOutcome:
+func _next_turn_slot(floor_number: int, acting_slot: int) -> int:
+	var slots := _world.get_character_slots_on_floor(floor_number)
+	if slots.is_empty():
+		return 0
+	for candidate: int in slots:
+		if candidate > acting_slot:
+			return candidate
+	return slots[0]
+
+
+func _outcome(
+	accepted: bool, message: String, turn_ended: bool, message_slot: int = -1
+) -> ActionOutcome:
 	var outcome := ActionOutcome.new()
 	outcome.accepted = accepted
 	outcome.message = message
+	outcome.message_slot = message_slot
 	outcome.turn_ended = turn_ended
 	outcome.snapshot = _world.get_snapshot()
 	return outcome
