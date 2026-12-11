@@ -2,8 +2,8 @@
 
 ## STATUS
 
-- Current phase: Phase 7 (Implementation)
-- Active milestone: M2
+- Current phase: Phase 5 (Module design)
+- Active milestone: M3
 - Approvals:
   - Phase 0 (Brief): 2026-12-11
   - Phase 1 (Requirements): 2026-12-11
@@ -15,6 +15,7 @@
   - Phase 7 (Implementation, M1): 2026-12-11
   - Phase 5 (Module design, M2): 2026-12-11
   - Phase 6 (Tests, M2): 2026-12-11
+  - Phase 7 (Implementation, M2): 2026-12-11
 
 ## MILESTONES
 
@@ -69,8 +70,8 @@
 
 ## HANDOVER
 
-- Stopped at: M2 Phase 6 approved on 2026-12-11 at the Phase 6 gate. The M2 tests, fixtures, and stubs passed the testing reviewer, every M1 test still passes, and every new M2 test fails only because M2 behavior is not implemented yet.
-- Next step: Start Phase 7 (Implementation) for M2 in a fresh session. Work through T-14 through T-33, make the M2 tests pass without weakening any test, and keep all M1 tests passing.
+- Stopped at: M2 Phase 7 approved on 2026-12-11 at the Phase 7 gate. All T-14 through T-33 are implemented and committed, the full suite passes 206/206 with 0 errors, 0 failures, and 0 orphans, and the implementation reviewer passed.
+- Next step: Start Phase 5 (Module design) for M3 in a fresh session.
 
 ## TASK LIST
 
