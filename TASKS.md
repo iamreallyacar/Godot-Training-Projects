@@ -95,7 +95,7 @@
   - Unit tests: WorldState: get_snapshot deep-copies entities so a later move does not alter the returned snapshot; WorldState: get_snapshot returns an empty floor list before any floor is seeded; WorldState: move_entity updates the entity position and leaves other entities unchanged; WorldState: complete_turn increments the floor turn count without changing positions or health
   - Done when: listed unit tests pass and all previously passing tests still pass
 
-- [ ] T-5: Add Rules Engine session admission
+- [x] T-5: Add Rules Engine session admission
   - Milestone: M1
   - Component: Rules Engine
   - Unit tests: RulesEngine: admit_player seeds Floor 1 and spawns the host at the entrance with 20/20 health; RulesEngine: admit_player returns an accepted outcome with the authoritative snapshot; RulesEngine: admit_player does not end a turn; RulesEngine: the first admission uses the Floor 1 entrance from the catalog
