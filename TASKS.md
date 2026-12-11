@@ -125,7 +125,7 @@
   - Unit tests: NetworkSession: host_session starts a host session in slot 1; NetworkSession: host_session queues the host spawn outcome; NetworkSession: host_session returns an ok result; NetworkSession: hosting twice does not spawn a second character; NetworkSession: get_role is NONE before hosting and HOST after hosting
   - Done when: listed unit tests pass and all previously passing tests still pass
 
-- [ ] T-10: Add Network Session intent delivery and update polling
+- [x] T-10: Add Network Session intent delivery and update polling
   - Milestone: M1
   - Component: Network Session
   - Unit tests: NetworkSession: send_move delivers the move to Rules Engine and queues its outcome; NetworkSession: send_move returns false and delivers nothing without a host session; NetworkSession: send_wait delivers the wait and queues its outcome; NetworkSession: poll_updates returns queued outcomes in order and clears the queue; NetworkSession: poll_updates returns an empty array when nothing is queued; NetworkSession: get_local_slot is 0 before hosting and 1 after hosting

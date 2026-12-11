@@ -25,14 +25,18 @@ func host_session() -> SessionActionResult:
 	return _session_result(true, "")
 
 
-func send_move(_target: Vector2i) -> bool:
-	_not_implemented("NetworkSession.send_move")
-	return false
+func send_move(target: Vector2i) -> bool:
+	if _role != SessionRole.HOST:
+		return false
+	_pending_outcomes.append(_rules_engine.request_move(_local_slot, target))
+	return true
 
 
 func send_wait() -> bool:
-	_not_implemented("NetworkSession.send_wait")
-	return false
+	if _role != SessionRole.HOST:
+		return false
+	_pending_outcomes.append(_rules_engine.request_wait(_local_slot))
+	return true
 
 
 func poll_updates() -> Array[ActionOutcome]:
@@ -54,7 +58,3 @@ func _session_result(ok: bool, message: String) -> SessionActionResult:
 	result.ok = ok
 	result.message = message
 	return result
-
-
-func _not_implemented(method: String) -> void:
-	assert(false, "%s is not implemented yet" % method)
