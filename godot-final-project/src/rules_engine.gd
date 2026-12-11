@@ -32,7 +32,7 @@ func request_move(slot: int, target: Vector2i) -> ActionOutcome:
 	var character := _world.get_character(slot)
 	if character == null:
 		return _outcome(false, "", false)
-	var first_step := _find_first_step(character.position, target)
+	var first_step := _find_first_step(character.position, target, character.id)
 	if first_step == INVALID_STEP:
 		return _outcome(false, "No reachable path.", false)
 	_world.move_entity(character.id, first_step)
@@ -45,10 +45,12 @@ func request_wait(_slot: int) -> ActionOutcome:
 	return ActionOutcome.new()
 
 
-func _find_first_step(start: Vector2i, target: Vector2i) -> Vector2i:
+func _find_first_step(start: Vector2i, target: Vector2i, moving_id: StringName) -> Vector2i:
 	if start == target:
 		return INVALID_STEP
 	if not _floor_one.is_floor_tile(target):
+		return INVALID_STEP
+	if _is_blocked(target, moving_id):
 		return INVALID_STEP
 	var frontier: Array[Vector2i] = [start]
 	var visited: Dictionary[Vector2i, bool] = {start: true}
@@ -61,12 +63,25 @@ func _find_first_step(start: Vector2i, target: Vector2i) -> Vector2i:
 				continue
 			if not _floor_one.is_floor_tile(next):
 				continue
+			if _is_blocked(next, moving_id):
+				continue
 			came_from[next] = current
 			if next == target:
 				return _first_step_from(start, target, came_from)
 			visited[next] = true
 			frontier.append(next)
 	return INVALID_STEP
+
+
+func _is_blocked(position: Vector2i, moving_id: StringName) -> bool:
+	for entity: EntityState in _world.get_entities_at(_floor_one.number, position):
+		if entity.id == moving_id:
+			continue
+		if entity.category == EntityState.Category.CREATURE:
+			return true
+		if entity.category == EntityState.Category.OBJECT and entity.tags.has(&"Solid"):
+			return true
+	return false
 
 
 func _first_step_from(

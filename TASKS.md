@@ -107,7 +107,7 @@
   - Unit tests: RulesEngine: a reachable target three tiles away moves the character exactly one tile and ends the turn; RulesEngine: a target due east moves the character east; RulesEngine: a click on an adjacent empty tile moves one tile; RulesEngine: a target that holds only a non-Solid object accepts the move; RulesEngine: equal-length routes choose the northern first step
   - Done when: listed unit tests pass and all previously passing tests still pass
 
-- [ ] T-7: Add Rules Engine movement refusals for blocked and unreachable targets
+- [x] T-7: Add Rules Engine movement refusals for blocked and unreachable targets
   - Milestone: M1
   - Component: Rules Engine
   - Unit tests: RulesEngine: a target on a wall returns "No reachable path." and no turn; RulesEngine: a target outside the floor returns "No reachable path." and no turn; RulesEngine: a target holding a Solid crate returns "No reachable path." and no turn; RulesEngine: a target holding a creature returns "No reachable path." and no turn; RulesEngine: the character's own tile returns "No reachable path." and no turn; RulesEngine: a target enclosed by blocking entities returns "No reachable path." and no turn
