@@ -3,7 +3,7 @@
 cd "$(dirname "$0")"
 
 # Ensure user data home is writable for Godot in isolated environments
-if ! mkdir -p "${XDG_DATA_HOME:-$HOME/.local/share}" 2>/dev/null; then
+if ! mkdir -p "${XDG_DATA_HOME:-$HOME/.local/share}/godot" 2>/dev/null; then
 	export XDG_DATA_HOME="${TMPDIR:-/tmp}/godot_data"
 	mkdir -p "$XDG_DATA_HOME"
 fi

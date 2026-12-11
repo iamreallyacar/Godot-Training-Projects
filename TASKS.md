@@ -2,7 +2,7 @@
 
 ## STATUS
 
-- Current phase: Phase 6 (Tests)
+- Current phase: Phase 7 (Implementation)
 - Active milestone: M1
 - Approvals:
   - Phase 0 (Brief): 2026-12-11
@@ -11,6 +11,7 @@
   - Phase 3 (Architecture): 2026-12-11
   - Phase 4 (Milestones): 2026-12-11
   - Phase 5 (Module design, M1): 2026-12-11
+  - Phase 6 (Tests, M1): 2026-12-11
 
 ## MILESTONES
 
@@ -65,8 +66,8 @@
 
 ## HANDOVER
 
-- Stopped at: Phase 5 (Module design) for M1 approved on 2026-12-11. The user accepted the Game View round 3 task-order fix without a fourth review, and no Phase 6 work has started.
-- Next step: Start Phase 6 (Tests) for M1 in a fresh session.
+- Stopped at: Phase 6 (Tests) for M1 approved on 2026-12-11. The reviewer passed the suite after one SYS-2 fixture fix, and the pre-commit cleanups are complete.
+- Next step: Start Phase 7 (Implementation) for M1 in a fresh session.
 
 ## TASK LIST
 
