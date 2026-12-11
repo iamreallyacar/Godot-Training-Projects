@@ -212,7 +212,7 @@
   - Unit tests: SessionCodec: an outcome round trip preserves the snapshot, tags, turn slot, held slots, and message addressee; SessionCodec: malformed bytes do not produce a message; EnetTransport: a host and a client exchange a packet on localhost UDP 7777; EnetTransport: close releases the port for a later host; SessionClock: now_msec returns a nondecreasing millisecond value
   - Done when: listed unit tests pass and all previously passing tests still pass
 
-- [ ] T-24: Add Network Session host and join controls
+- [x] T-24: Add Network Session host and join controls
   - Milestone: M2
   - Component: Network Session
   - Unit tests: NetworkSession: host_session opens a session in slot 1 and admits the host; NetworkSession: host_session with a transport that cannot open returns "Could not start session." and keeps the role NONE; NetworkSession: hosting twice does not admit a second character; NetworkSession: join_session with a blank address uses localhost; NetworkSession: join_session with a malformed address returns "Enter a valid address." and opens no connection; NetworkSession: join_session with a valid IPv4 address starts a connection attempt

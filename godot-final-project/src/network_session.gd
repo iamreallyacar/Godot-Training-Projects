@@ -24,6 +24,13 @@ var _role: SessionRole = SessionRole.NONE
 var _local_slot: int = 0
 var _connection_status: ConnectionStatus = ConnectionStatus.IDLE
 var _pending_outcomes: Array[ActionOutcome] = []
+var _pending_notices: Array[SessionNotice] = []
+var _peer_slots: Dictionary[int, int] = {}
+var _slot_peers: Dictionary[int, int] = {}
+var _peer_last_seen_msec: Dictionary[int, int] = {}
+var _host_peer_id: int = 0
+var _connect_started_msec: int = 0
+var _last_heartbeat_msec: int = 0
 var _rules_engine: RulesEngine
 var _transport: SessionTransport
 var _clock: SessionClock
@@ -40,17 +47,30 @@ func _init(
 
 
 func host_session() -> SessionActionResult:
-	if _role == SessionRole.HOST:
+	if _role != SessionRole.NONE or _connection_status != ConnectionStatus.IDLE:
 		return _session_result(true, "")
+	var error := _transport.open_host(PORT, MAX_REMOTE_CONNECTIONS)
+	if error != OK:
+		return _session_result(false, "Could not start session.")
 	_role = SessionRole.HOST
 	_local_slot = 1
+	_connection_status = ConnectionStatus.CONNECTED
 	_pending_outcomes.append(_rules_engine.admit_player(_local_slot))
 	return _session_result(true, "")
 
 
 func join_session(address: String) -> SessionActionResult:
-	assert(false, "NetworkSession.join_session is not implemented yet")
-	return _session_result(false, "")
+	if _role != SessionRole.NONE or _connection_status != ConnectionStatus.IDLE:
+		return _session_result(true, "")
+	var target := address if not address.is_empty() else "127.0.0.1"
+	if not _is_valid_ipv4(target):
+		return _session_result(false, "Enter a valid address.")
+	var error := _transport.open_client(target, PORT)
+	if error != OK:
+		return _session_result(false, "Could not start session.")
+	_connection_status = ConnectionStatus.CONNECTING
+	_connect_started_msec = _clock.now_msec()
+	return _session_result(true, "")
 
 
 func leave_session() -> SessionActionResult:
@@ -98,7 +118,6 @@ func get_local_slot() -> int:
 
 
 func get_connection_status() -> ConnectionStatus:
-	assert(false, "NetworkSession.get_connection_status is not implemented yet")
 	return _connection_status
 
 
@@ -107,3 +126,18 @@ func _session_result(ok: bool, message: String) -> SessionActionResult:
 	result.ok = ok
 	result.message = message
 	return result
+
+func _is_valid_ipv4(address: String) -> bool:
+	var parts := address.split(".", true, false)
+	if parts.size() != 4:
+		return false
+	for part: String in parts:
+		if part.is_empty():
+			return false
+		for index: int in part.length():
+			var code := part.unicode_at(index)
+			if code < 48 or code > 57:
+				return false
+		if int(part) > 255:
+			return false
+	return true
