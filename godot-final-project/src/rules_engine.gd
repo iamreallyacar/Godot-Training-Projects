@@ -9,6 +9,7 @@ const NEIGHBOR_OFFSETS: Array[Vector2i] = [
 ]
 const INVALID_STEP := Vector2i(-1, -1)
 const ATTACK_DAMAGE := 3
+const CREATURE_ATTACK_DAMAGE := 1
 
 var _catalog: DungeonCatalog
 var _world: WorldState
@@ -46,8 +47,7 @@ func request_move(slot: int, target: Vector2i) -> ActionOutcome:
 	if first_step == INVALID_STEP:
 		return _refusal("No reachable path.", slot)
 	_world.move_entity(character.id, first_step)
-	_world.complete_turn(floor_number)
-	_world.set_turn_slot(floor_number, _next_turn_slot(floor_number, slot))
+	_complete_player_turn(floor_number, slot)
 	return _accepted(true)
 
 
@@ -60,8 +60,7 @@ func request_wait(slot: int) -> ActionOutcome:
 		return _refusal("Time is held.", slot)
 	if _world.get_turn_slot(floor_number) != slot:
 		return _refusal("Not your turn.", slot)
-	_world.complete_turn(floor_number)
-	_world.set_turn_slot(floor_number, _next_turn_slot(floor_number, slot))
+	_complete_player_turn(floor_number, slot)
 	return _accepted(true)
 
 
@@ -83,8 +82,7 @@ func request_attack(slot: int, target: Vector2i) -> ActionOutcome:
 	var damaged := _world.get_entity(creature.id)
 	if damaged != null and damaged.health == 0:
 		_world.remove_entity(creature.id)
-	_world.complete_turn(floor_number)
-	_world.set_turn_slot(floor_number, _next_turn_slot(floor_number, slot))
+	_complete_player_turn(floor_number, slot)
 	return _accepted(true)
 
 
@@ -184,6 +182,52 @@ func _first_step_from(
 	while came_from[step] != start:
 		step = came_from[step]
 	return step
+
+
+func _complete_player_turn(floor_number: int, acting_slot: int) -> void:
+	_world.complete_turn(floor_number)
+	var slots := _world.get_character_slots_on_floor(floor_number)
+	if slots.is_empty():
+		_world.set_turn_slot(floor_number, 0)
+		return
+	if acting_slot == slots[slots.size() - 1]:
+		_resolve_creature_phase(floor_number)
+		_world.set_turn_slot(floor_number, slots[0])
+	else:
+		_world.set_turn_slot(floor_number, _next_turn_slot(floor_number, acting_slot))
+
+
+func _resolve_creature_phase(floor_number: int) -> void:
+	var floor := _snapshot_floor(_world.get_snapshot(), floor_number)
+	if floor == null:
+		return
+	for creature: EntityState in floor.entities:
+		if creature.category != EntityState.Category.CREATURE or creature.health <= 0:
+			continue
+		var target_slot := _lowest_adjacent_character_slot(floor_number, creature.position)
+		if target_slot == 0:
+			continue
+		var target := _world.get_character(target_slot)
+		if target != null:
+			_world.damage_entity(target.id, CREATURE_ATTACK_DAMAGE)
+
+
+func _lowest_adjacent_character_slot(floor_number: int, position: Vector2i) -> int:
+	var lowest_slot := 0
+	for offset: Vector2i in NEIGHBOR_OFFSETS:
+		for entity: EntityState in _world.get_entities_at(floor_number, position + offset):
+			if entity.category != EntityState.Category.CHARACTER:
+				continue
+			if lowest_slot == 0 or entity.owner_slot < lowest_slot:
+				lowest_slot = entity.owner_slot
+	return lowest_slot
+
+
+func _snapshot_floor(snapshot: WorldSnapshot, floor_number: int) -> FloorSnapshot:
+	for floor: FloorSnapshot in snapshot.floors:
+		if floor.number == floor_number:
+			return floor
+	return null
 
 
 func _next_turn_slot(floor_number: int, acting_slot: int) -> int:

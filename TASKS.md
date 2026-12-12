@@ -299,7 +299,7 @@
   - Unit tests: RulesEngine: an adjacent slime at 3/3 takes 3 damage and is removed in one attack; RulesEngine: an adjacent armored brute at 8/8 drops to 5/8 and stays on its tile; RulesEngine: an attack keeps the attacker on its tile and ends the turn; RulesEngine: an attack on an empty tile or a tile more than one tile away returns "No target in range." with no turn; RulesEngine: an attack on an adjacent tile holding only an object returns "No target in range." with no damage and no turn
   - Done when: listed unit tests pass and all previously passing tests still pass
 
-- [ ] T-38: Add Rules Engine creature phases
+- [x] T-38: Add Rules Engine creature phases
   - Milestone: M3
   - Component: Rules Engine
   - Unit tests: RulesEngine: after the highest player slot acts, an adjacent slime deals 1 damage to the player; RulesEngine: the creature phase chooses the lowest adjacent player slot when two players are adjacent; RulesEngine: a creature with no adjacent player attacks nothing; RulesEngine: a mid-round player action passes to the next player without a creature turn; RulesEngine: creatures act in fixed entity order and the turn returns to the lowest player slot; RulesEngine: a held floor performs no creature turns
