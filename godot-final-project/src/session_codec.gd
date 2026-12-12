@@ -65,6 +65,7 @@ static func _encode_snapshot(snapshot: WorldSnapshot) -> Dictionary:
 				"max_health": entity.max_health,
 				"tags": _encode_tags(entity.tags),
 				"owner_slot": entity.owner_slot,
+				"carrier_slot": entity.carrier_slot,
 			})
 		floors.append({
 			"number": floor.number,
@@ -139,6 +140,7 @@ static func _decode_entities(value: Variant) -> Array[EntityState]:
 		entity.max_health = _to_int(data.get("max_health", 0))
 		entity.tags = _decode_tags(data.get("tags", []))
 		entity.owner_slot = _to_int(data.get("owner_slot", -1))
+		entity.carrier_slot = _to_int(data.get("carrier_slot", -1))
 		entities.append(entity)
 	return entities
 
@@ -220,6 +222,8 @@ static func _entity_is_valid(value: Variant) -> bool:
 	if not _is_number(data.get("max_health")):
 		return false
 	if not _is_number(data.get("owner_slot")):
+		return false
+	if not _is_number(data.get("carrier_slot")):
 		return false
 	if not _position_is_valid(data.get("position")):
 		return false

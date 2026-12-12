@@ -329,7 +329,7 @@
   - Unit tests: RulesEngine: a target seven tiles away returns "Target out of range." with the object still carried and no turn; RulesEngine: a throw at a wall tile is refused with no message, the object still carried, and no turn; RulesEngine: a throw at the character's own tile is refused with no message, the object still carried, and no turn
   - Done when: listed unit tests pass and all previously passing tests still pass
 
-- [ ] T-43: Add Network Session M3 action intents
+- [x] T-43: Add Network Session M3 action intents
   - Milestone: M3
   - Component: Network Session
   - Unit tests: NetworkSession: a client attack intent reaches the host and resolves for the sender's slot; NetworkSession: a client pick up intent reaches the host and resolves for the sender's slot; NetworkSession: a client drop intent reaches the host and resolves for the sender's slot; NetworkSession: a client throw intent reaches the host and resolves for the sender's slot; NetworkSession: send_attack, send_pick_up, send_drop, and send_throw return false without a session; SessionCodec: an outcome round trip preserves carrier_slot and a carried object

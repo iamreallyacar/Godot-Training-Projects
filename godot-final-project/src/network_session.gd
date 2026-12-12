@@ -126,22 +126,71 @@ func send_toggle_hold() -> bool:
 
 
 func send_attack(target: Vector2i) -> bool:
-	assert(false, "NetworkSession.send_attack is not implemented yet")
+	if _role == SessionRole.HOST:
+		_resolve_and_broadcast(_rules_engine.request_attack(_local_slot, target))
+		return true
+	if _can_send_intent():
+		_transport.send(
+			_host_peer_id,
+			SessionCodec.encode_message({
+				"type": "intent",
+				"action": "attack",
+				"target": [target.x, target.y],
+			})
+		)
+		return true
 	return false
 
 
 func send_pick_up(object_id: StringName) -> bool:
-	assert(false, "NetworkSession.send_pick_up is not implemented yet")
+	if _role == SessionRole.HOST:
+		_resolve_and_broadcast(_rules_engine.request_pick_up(_local_slot, object_id))
+		return true
+	if _can_send_intent():
+		_transport.send(
+			_host_peer_id,
+			SessionCodec.encode_message({
+				"type": "intent",
+				"action": "pick_up",
+				"object": String(object_id),
+			})
+		)
+		return true
 	return false
 
 
 func send_drop(object_id: StringName) -> bool:
-	assert(false, "NetworkSession.send_drop is not implemented yet")
+	if _role == SessionRole.HOST:
+		_resolve_and_broadcast(_rules_engine.request_drop(_local_slot, object_id))
+		return true
+	if _can_send_intent():
+		_transport.send(
+			_host_peer_id,
+			SessionCodec.encode_message({
+				"type": "intent",
+				"action": "drop",
+				"object": String(object_id),
+			})
+		)
+		return true
 	return false
 
 
 func send_throw(object_id: StringName, target: Vector2i) -> bool:
-	assert(false, "NetworkSession.send_throw is not implemented yet")
+	if _role == SessionRole.HOST:
+		_resolve_and_broadcast(_rules_engine.request_throw(_local_slot, object_id, target))
+		return true
+	if _can_send_intent():
+		_transport.send(
+			_host_peer_id,
+			SessionCodec.encode_message({
+				"type": "intent",
+				"action": "throw",
+				"object": String(object_id),
+				"target": [target.x, target.y],
+			})
+		)
+		return true
 	return false
 
 
@@ -353,6 +402,14 @@ func _handle_intent(peer_id: int, message: Dictionary) -> void:
 			outcome = _rules_engine.request_wait(slot)
 		"hold":
 			outcome = _rules_engine.request_toggle_hold(slot)
+		"attack":
+			outcome = _rules_engine.request_attack(slot, _target_from(message))
+		"pick_up":
+			outcome = _rules_engine.request_pick_up(slot, _object_from(message))
+		"drop":
+			outcome = _rules_engine.request_drop(slot, _object_from(message))
+		"throw":
+			outcome = _rules_engine.request_throw(slot, _object_from(message), _target_from(message))
 		_:
 			return
 	_resolve_and_broadcast(outcome)
@@ -379,6 +436,10 @@ func _target_from(message: Dictionary) -> Vector2i:
 	if coords.size() < 2:
 		return Vector2i.ZERO
 	return Vector2i(_message_int(coords[0]), _message_int(coords[1]))
+
+
+func _object_from(message: Dictionary) -> StringName:
+	return StringName(str(message.get("object", "")))
 
 
 func _message_int(value: Variant) -> int:
