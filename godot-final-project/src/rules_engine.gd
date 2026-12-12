@@ -26,6 +26,11 @@ func _init(catalog: DungeonCatalog, world: WorldState) -> void:
 	_world = world
 
 
+func reset_session() -> void:
+	_floors.clear()
+	_world.clear()
+
+
 func admit_player(slot: int) -> ActionOutcome:
 	_ensure_seeded()
 	var floor_one := _floor_definition(1)

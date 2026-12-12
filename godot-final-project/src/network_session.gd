@@ -55,6 +55,7 @@ func host_session() -> SessionActionResult:
 	_role = SessionRole.HOST
 	_local_slot = 1
 	_connection_status = ConnectionStatus.CONNECTED
+	_rules_engine.reset_session()
 	_pending_outcomes.append(_rules_engine.admit_player(_local_slot))
 	return _session_result(true, "")
 
@@ -78,6 +79,7 @@ func leave_session() -> SessionActionResult:
 		return _session_result(true, "")
 	if _role == SessionRole.HOST:
 		_transport.broadcast(SessionCodec.encode_message({"type": "host_ended"}))
+		_rules_engine.reset_session()
 	elif _role == SessionRole.CLIENT:
 		_transport.send(_host_peer_id, SessionCodec.encode_message({"type": "leave"}))
 	_reset_session()

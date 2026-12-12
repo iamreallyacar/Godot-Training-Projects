@@ -172,6 +172,47 @@ func test_SYS_11_host_reset_restores_all_floors_clears_victory_and_refuses_joini
 	assert_array(client_view.get_carried_objects()).is_empty()
 
 
+func test_SYS_1_and_SYS_13_host_leave_and_rehost_starts_clean_five_floor_session() -> void:
+	var catalog := DungeonCatalog.new()
+	var harness := MultiPeerHarness.new(catalog)
+	var host_view := harness.attach_view(harness.host)
+	auto_free(host_view)
+	host_view.host_session()
+	var client := harness.make_client()
+	var client_view := harness.attach_view(client)
+	auto_free(client_view)
+	client_view.join_session("")
+	harness.pump()
+	harness.host_world.remove_entity(&"creature_1")
+	harness.host_world.damage_entity(&"player_1", 12)
+	harness.host_world.attach_object(&"object_2", 1)
+	harness.host_world.move_character_to_floor(1, 5, Vector2i(17, 12))
+	harness.host_world.set_turn_slot(1, 2)
+	harness.host_world.set_turn_slot(5, 1)
+	host_view.handle_wait_pressed()
+	harness.pump()
+	host_view.handle_map_click(_tile_center(Vector2i(18, 12)))
+	harness.pump()
+	assert_str(host_view.get_victory_message()).is_not_empty()
+	host_view.leave_session()
+	harness.pump()
+	host_view.host_session()
+	harness.pump()
+	var character := host_view.get_local_character()
+	assert_object(character).is_not_null()
+	if character != null:
+		assert_int(character.floor_number).is_equal(1)
+		assert_that(character.position).is_equal(Vector2i(2, 9))
+		assert_int(character.health).is_equal(20)
+	assert_str(host_view.get_victory_message()).is_empty()
+	assert_array(host_view.get_carried_objects()).is_empty()
+	assert_object(TestSupport.character_for_slot(host_view.get_latest_snapshot(), 2)).is_null()
+	assert_object(TestSupport.entity_by_id(host_view.get_latest_snapshot(), &"creature_1")).is_not_null()
+	# Host can immediately act in the brand-new session.
+	host_view.handle_map_click(_tile_center(Vector2i(3, 9)))
+	assert_that(host_view.get_local_character().position).is_equal(Vector2i(3, 9))
+
+
 func _tile_center(tile: Vector2i) -> Vector2:
 	return GameView.MAP_ORIGIN + Vector2(
 		tile.x * GameView.TILE_SIZE + GameView.TILE_SIZE / 2.0,

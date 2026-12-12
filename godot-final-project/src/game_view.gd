@@ -50,6 +50,7 @@ var _inspector_label: Label
 var _carried_bar: VBoxContainer
 var _reset_container: HBoxContainer
 var _reset_confirm_pending: bool = false
+var _last_local_turn_count: int = -1
 var _target_mode: TargetMode = TargetMode.NONE
 var _selected_object_id: StringName = &""
 var _inspected_tile: Vector2i = INVALID_TILE
@@ -522,6 +523,7 @@ func _apply_notice(notice: SessionNotice) -> void:
 func _clear_action_state() -> void:
 	_target_mode = TargetMode.NONE
 	_reset_confirm_pending = false
+	_last_local_turn_count = -1
 	_selected_object_id = &""
 	_inspected_tile = INVALID_TILE
 	_inspected_object_id = &""
@@ -539,18 +541,36 @@ func _local_floor() -> FloorSnapshot:
 
 
 func _apply_outcome(outcome: ActionOutcome) -> void:
+	var previous_floor_number := _floor.number if _floor != null else 0
+	var previous_turn_count := _last_local_turn_count
 	_latest_snapshot = outcome.snapshot
 	_message = outcome.message
 	var character := get_local_character()
 	if character == null:
 		_health_text = ""
+		_last_local_turn_count = -1
 	else:
 		_health_text = "%d/%d" % [character.health, character.max_health]
-		if _floor == null or _floor.number != character.floor_number:
+		var floor_changed := _floor == null or _floor.number != character.floor_number
+		if floor_changed:
 			var next_floor := _catalog.get_floor(character.floor_number)
 			if next_floor != null:
 				_floor = next_floor
 			_inspected_tile = INVALID_TILE
+			_target_mode = TargetMode.NONE
+			_reset_confirm_pending = false
+		var local_floor := _local_floor()
+		var current_turn_count := local_floor.turn_count if local_floor != null else -1
+		if (
+			not floor_changed
+			and previous_floor_number == character.floor_number
+			and previous_turn_count > 0
+			and current_turn_count == 0
+		):
+			_target_mode = TargetMode.NONE
+			_reset_confirm_pending = false
+			_inspected_tile = INVALID_TILE
+		_last_local_turn_count = current_turn_count
 	_repair_carried_selection()
 	_rebuild_inspector()
 	_refresh_ui()
@@ -559,12 +579,16 @@ func _apply_outcome(outcome: ActionOutcome) -> void:
 
 func _repair_carried_selection() -> void:
 	if _selected_object_id == &"":
+		if _target_mode == TargetMode.THROW:
+			_target_mode = TargetMode.NONE
 		return
 	for object: EntityState in get_carried_objects():
 		if object.id == _selected_object_id:
 			return
 	var remaining := get_carried_objects()
 	_selected_object_id = remaining[0].id if not remaining.is_empty() else &""
+	if _selected_object_id == &"" and _target_mode == TargetMode.THROW:
+		_target_mode = TargetMode.NONE
 
 
 func _build_ui() -> void:
@@ -621,75 +645,75 @@ func _build_ui() -> void:
 	_victory_label.visible = false
 	_session_panel.add_child(_victory_label)
 	_health_label = Label.new()
-	_health_label.position = Vector2(1036, 72)
-	_health_label.size = Vector2(230, 32)
+	_health_label.position = Vector2(1028, 72)
+	_health_label.size = Vector2(244, 30)
 	_health_label.add_theme_font_size_override("font_size", 22)
 	_session_panel.add_child(_health_label)
 	_message_label = Label.new()
-	_message_label.position = Vector2(1036, 108)
-	_message_label.size = Vector2(230, 72)
+	_message_label.position = Vector2(1028, 104)
+	_message_label.size = Vector2(244, 72)
 	_message_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_session_panel.add_child(_message_label)
 	_floor_label = Label.new()
-	_floor_label.position = Vector2(1036, 180)
-	_floor_label.size = Vector2(230, 26)
+	_floor_label.position = Vector2(1028, 184)
+	_floor_label.size = Vector2(244, 24)
 	_floor_label.add_theme_font_size_override("font_size", 18)
 	_session_panel.add_child(_floor_label)
 	_status_label = Label.new()
-	_status_label.position = Vector2(1036, 208)
-	_status_label.size = Vector2(230, 28)
+	_status_label.position = Vector2(1028, 210)
+	_status_label.size = Vector2(244, 26)
 	_status_label.add_theme_font_size_override("font_size", 18)
 	_session_panel.add_child(_status_label)
 	var wait_button := Button.new()
 	wait_button.text = "Wait"
-	wait_button.position = Vector2(1036, 240)
-	wait_button.size = Vector2(110, 36)
+	wait_button.position = Vector2(1028, 242)
+	wait_button.size = Vector2(118, 36)
 	wait_button.pressed.connect(handle_wait_pressed)
 	_session_panel.add_child(wait_button)
 	var cancel_button := Button.new()
 	cancel_button.text = "Cancel"
-	cancel_button.position = Vector2(1156, 240)
-	cancel_button.size = Vector2(110, 36)
+	cancel_button.position = Vector2(1154, 242)
+	cancel_button.size = Vector2(118, 36)
 	cancel_button.pressed.connect(handle_cancel_pressed)
 	_session_panel.add_child(cancel_button)
 	_hold_button = Button.new()
-	_hold_button.position = Vector2(1036, 282)
-	_hold_button.size = Vector2(114, 36)
+	_hold_button.position = Vector2(1028, 284)
+	_hold_button.size = Vector2(118, 36)
 	_hold_button.pressed.connect(handle_hold_pressed)
 	_session_panel.add_child(_hold_button)
 	var leave_button := Button.new()
 	leave_button.text = "Leave Session"
-	leave_button.position = Vector2(1156, 282)
-	leave_button.size = Vector2(114, 36)
+	leave_button.position = Vector2(1154, 284)
+	leave_button.size = Vector2(118, 36)
 	leave_button.pressed.connect(leave_session)
 	_session_panel.add_child(leave_button)
 	var attack_button := Button.new()
 	attack_button.text = "Attack"
-	attack_button.position = Vector2(1036, 324)
-	attack_button.size = Vector2(110, 36)
+	attack_button.position = Vector2(1028, 326)
+	attack_button.size = Vector2(118, 36)
 	attack_button.pressed.connect(handle_attack_pressed)
 	_session_panel.add_child(attack_button)
 	var pick_up_button := Button.new()
 	pick_up_button.text = "Pick Up"
-	pick_up_button.position = Vector2(1156, 324)
-	pick_up_button.size = Vector2(110, 36)
+	pick_up_button.position = Vector2(1154, 326)
+	pick_up_button.size = Vector2(118, 36)
 	pick_up_button.pressed.connect(handle_pick_up_pressed)
 	_session_panel.add_child(pick_up_button)
 	var drop_button := Button.new()
 	drop_button.text = "Drop"
-	drop_button.position = Vector2(1036, 366)
-	drop_button.size = Vector2(110, 36)
+	drop_button.position = Vector2(1028, 368)
+	drop_button.size = Vector2(118, 36)
 	drop_button.pressed.connect(handle_drop_pressed)
 	_session_panel.add_child(drop_button)
 	var throw_button := Button.new()
 	throw_button.text = "Throw"
-	throw_button.position = Vector2(1156, 366)
-	throw_button.size = Vector2(110, 36)
+	throw_button.position = Vector2(1154, 368)
+	throw_button.size = Vector2(118, 36)
 	throw_button.pressed.connect(handle_throw_pressed)
 	_session_panel.add_child(throw_button)
 	_reset_container = HBoxContainer.new()
-	_reset_container.position = Vector2(1036, 408)
-	_reset_container.size = Vector2(234, 36)
+	_reset_container.position = Vector2(1028, 410)
+	_reset_container.size = Vector2(244, 36)
 	_reset_container.add_theme_constant_override("separation", 6)
 	_session_panel.add_child(_reset_container)
 	_carried_bar = VBoxContainer.new()
@@ -697,8 +721,8 @@ func _build_ui() -> void:
 	_carried_bar.size = Vector2(180, 240)
 	_session_panel.add_child(_carried_bar)
 	_inspector_label = Label.new()
-	_inspector_label.position = Vector2(1036, 452)
-	_inspector_label.size = Vector2(234, 256)
+	_inspector_label.position = Vector2(1028, 454)
+	_inspector_label.size = Vector2(244, 254)
 	_inspector_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_session_panel.add_child(_inspector_label)
 	_refresh_ui()
@@ -725,7 +749,7 @@ func _refresh_ui() -> void:
 	_address_label.text = _address if not _address.is_empty() else "Blank for localhost"
 	_title_message_label.text = _message
 	_health_label.text = _health_text
-	_message_label.text = _message
+	_message_label.text = "" if _message == VICTORY_MESSAGE else _message
 	var victory_text := get_victory_message()
 	_victory_label.text = victory_text
 	_victory_label.visible = not victory_text.is_empty()
@@ -745,13 +769,15 @@ func _refresh_reset_controls() -> void:
 		return
 	var reset_button := Button.new()
 	reset_button.text = "Reset Dungeon"
-	reset_button.custom_minimum_size = Vector2(114, 36)
+	reset_button.custom_minimum_size = Vector2(112, 34)
+	reset_button.add_theme_font_size_override("font_size", 14)
 	reset_button.pressed.connect(handle_reset_pressed)
 	_reset_container.add_child(reset_button)
 	if _reset_confirm_pending:
 		var confirm_button := Button.new()
 		confirm_button.text = "Confirm Reset"
-		confirm_button.custom_minimum_size = Vector2(114, 36)
+		confirm_button.custom_minimum_size = Vector2(112, 34)
+		confirm_button.add_theme_font_size_override("font_size", 14)
 		confirm_button.pressed.connect(handle_confirm_reset_pressed)
 		_reset_container.add_child(confirm_button)
 

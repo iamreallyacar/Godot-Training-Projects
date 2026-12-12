@@ -20,6 +20,11 @@ func set_victory_reached(reached: bool) -> void:
 	_victory_reached = reached
 
 
+func clear() -> void:
+	_floors.clear()
+	_victory_reached = false
+
+
 func seed_floor(definition: FloorDefinition) -> void:
 	var floor_state := FloorState.new()
 	floor_state.number = definition.number

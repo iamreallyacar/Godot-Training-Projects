@@ -1163,14 +1163,87 @@ func test_game_view_reset_control_is_host_only_with_local_confirmation_and_fits_
 		Vector2(20 * GameView.TILE_SIZE, 14 * GameView.TILE_SIZE)
 	)
 	assert_bool(viewport_rect.encloses(floor_five_rect)).is_true()
+
+
+func test_game_view_reset_confirm_and_hud_controls_fit_inside_1280x720_viewport() -> void:
+	var harness := MultiPeerHarness.new(DungeonCatalog.new())
+	var host_view := harness.attach_view(harness.host)
+	add_child(host_view)
+	auto_free(host_view)
+	host_view.size = Vector2(1280, 720)
+	host_view.host_session()
+	host_view.handle_reset_pressed()
+	await get_tree().process_frame
+	await get_tree().process_frame
+	var viewport_rect := Rect2(Vector2.ZERO, Vector2(1280, 720))
+	var reset_btn := TestSupport.find_button_containing(host_view, "Reset Dungeon")
+	var confirm_btn := TestSupport.find_button_containing(host_view, "Confirm Reset")
+	assert_object(reset_btn).is_not_null()
+	assert_object(confirm_btn).is_not_null()
+	if reset_btn != null and confirm_btn != null:
+		assert_bool(reset_btn.is_visible_in_tree()).is_true()
+		assert_bool(confirm_btn.is_visible_in_tree()).is_true()
+		assert_bool(viewport_rect.encloses(reset_btn.get_global_rect())).is_true()
+		assert_bool(viewport_rect.encloses(confirm_btn.get_global_rect())).is_true()
+		assert_bool(reset_btn.get_global_rect().intersects(confirm_btn.get_global_rect())).is_false()
+	var checked_buttons := 0
 	for node: Node in host_view.find_children("*", "Button", true, false):
 		var button := node as Button
 		if button.is_visible_in_tree():
-			var rect := Rect2(button.position, button.size)
-			if button.get_parent() is Control:
-				var parent := button.get_parent() as Control
-				rect.position += parent.position
-			assert_bool(viewport_rect.encloses(rect)).is_true()
+			checked_buttons += 1
+			assert_bool(viewport_rect.encloses(button.get_global_rect())).is_true()
+	assert_int(checked_buttons).is_greater(5)
+
+
+func test_game_view_victory_message_does_not_overlap_floor_status_label() -> void:
+	var harness := MultiPeerHarness.new(DungeonCatalog.new())
+	var host_view := harness.attach_view(harness.host)
+	add_child(host_view)
+	auto_free(host_view)
+	host_view.size = Vector2(1280, 720)
+	host_view.host_session()
+	harness.host_world.move_character_to_floor(1, 5, Vector2i(17, 12))
+	harness.host_world.set_turn_slot(1, 0)
+	harness.host_world.set_turn_slot(5, 1)
+	host_view.handle_wait_pressed()
+	host_view.handle_map_click(_tile_center(Vector2i(18, 12)))
+	await get_tree().process_frame
+	await get_tree().process_frame
+	var viewport_rect := Rect2(Vector2.ZERO, Vector2(1280, 720))
+	var visible_labels: Array[Label] = []
+	for node: Node in host_view.find_children("*", "Label", true, false):
+		var label := node as Label
+		if label.is_visible_in_tree() and label.get_global_rect().size != Vector2.ZERO:
+			assert_bool(viewport_rect.encloses(label.get_global_rect())).is_true()
+			visible_labels.append(label)
+	assert_int(visible_labels.size()).is_greater(2)
+	for i: int in visible_labels.size():
+		for j: int in range(i + 1, visible_labels.size()):
+			assert_bool(
+				visible_labels[i].get_global_rect().intersects(visible_labels[j].get_global_rect())
+			).is_false()
+
+
+func test_game_view_clears_target_mode_when_host_reset_removes_carried_objects_or_changes_floor() -> void:
+	var harness := MultiPeerHarness.new(DungeonCatalog.new())
+	var host_view := harness.attach_view(harness.host)
+	auto_free(host_view)
+	host_view.host_session()
+	var client := harness.make_client()
+	var client_view := harness.attach_view(client)
+	auto_free(client_view)
+	client_view.join_session("")
+	harness.pump()
+	harness.host_world.attach_object(&"object_2", 2)
+	host_view.handle_wait_pressed()
+	harness.pump()
+	client_view.select_carried_object(&"object_2")
+	client_view.handle_throw_pressed()
+	assert_that(client_view.get_target_mode()).is_equal(GameView.TargetMode.THROW)
+	host_view.handle_reset_pressed()
+	host_view.handle_confirm_reset_pressed()
+	harness.pump()
+	assert_that(client_view.get_target_mode()).is_equal(GameView.TargetMode.NONE)
 
 
 func _m3_harness(definition: FloorDefinition) -> MultiPeerHarness:
