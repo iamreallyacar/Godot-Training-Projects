@@ -125,6 +125,26 @@ func send_toggle_hold() -> bool:
 	return false
 
 
+func send_attack(target: Vector2i) -> bool:
+	assert(false, "NetworkSession.send_attack is not implemented yet")
+	return false
+
+
+func send_pick_up(object_id: StringName) -> bool:
+	assert(false, "NetworkSession.send_pick_up is not implemented yet")
+	return false
+
+
+func send_drop(object_id: StringName) -> bool:
+	assert(false, "NetworkSession.send_drop is not implemented yet")
+	return false
+
+
+func send_throw(object_id: StringName, target: Vector2i) -> bool:
+	assert(false, "NetworkSession.send_throw is not implemented yet")
+	return false
+
+
 func poll_updates() -> Array[ActionOutcome]:
 	_service()
 	var updates: Array[ActionOutcome] = _pending_outcomes.duplicate()

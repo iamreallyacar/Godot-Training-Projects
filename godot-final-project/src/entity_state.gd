@@ -16,3 +16,4 @@ var health: int = 0
 var max_health: int = 0
 var tags: Array[StringName] = []
 var owner_slot: int = -1
+var carrier_slot: int = 0

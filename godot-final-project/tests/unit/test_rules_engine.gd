@@ -591,3 +591,588 @@ func _m2_harness_with_players(player_count: int) -> EngineHarness:
 		var outcome := harness.rules.admit_player(slot)
 		assert_bool(outcome.accepted).is_true()
 	return harness
+
+
+func test_rules_engine_adjacent_slime_takes_three_damage_and_is_removed_in_one_attack() -> void:
+	var definition := TestSupport.make_floor(
+		PackedStringArray(["######", "#....#", "#....#", "#....#", "######"]),
+		Vector2i(2, 2),
+		[],
+		[TestSupport.make_spawn(&"slime", Vector2i(3, 2), 3)]
+	)
+	var harness := _m3_harness(definition)
+	var outcome := harness.rules.request_attack(1, Vector2i(3, 2))
+	assert_bool(outcome.accepted).is_true()
+	assert_bool(outcome.turn_ended).is_true()
+	assert_object(TestSupport.entity_by_id(outcome.snapshot, &"creature_1")).is_null()
+	assert_int(TestSupport.turn_count(outcome.snapshot, 1)).is_equal(1)
+
+
+func test_rules_engine_adjacent_armored_brute_drops_to_five_of_eight_and_stays_on_its_tile() -> void:
+	var definition := TestSupport.make_floor(
+		PackedStringArray(["######", "#....#", "#....#", "#....#", "######"]),
+		Vector2i(2, 2),
+		[],
+		[TestSupport.make_spawn(&"armored_brute", Vector2i(3, 2), 8)]
+	)
+	var harness := _m3_harness(definition)
+	var outcome := harness.rules.request_attack(1, Vector2i(3, 2))
+	assert_bool(outcome.accepted).is_true()
+	var brute := TestSupport.entity_by_id(outcome.snapshot, &"creature_1")
+	assert_object(brute).is_not_null()
+	if brute == null:
+		return
+	assert_int(brute.health).is_equal(5)
+	assert_int(brute.max_health).is_equal(8)
+	assert_that(brute.position).is_equal(Vector2i(3, 2))
+
+
+func test_rules_engine_attack_keeps_the_attacker_on_its_tile_and_ends_the_turn() -> void:
+	var definition := TestSupport.make_floor(
+		PackedStringArray(["######", "#....#", "#....#", "#....#", "######"]),
+		Vector2i(2, 2),
+		[],
+		[TestSupport.make_spawn(&"armored_brute", Vector2i(3, 2), 8)]
+	)
+	var harness := _m3_harness(definition)
+	var outcome := harness.rules.request_attack(1, Vector2i(3, 2))
+	assert_bool(outcome.accepted).is_true()
+	assert_bool(outcome.turn_ended).is_true()
+	var character := TestSupport.character_for_slot(outcome.snapshot, 1)
+	assert_object(character).is_not_null()
+	if character != null:
+		assert_that(character.position).is_equal(Vector2i(2, 2))
+	assert_int(TestSupport.turn_count(outcome.snapshot, 1)).is_equal(1)
+
+
+func test_rules_engine_attack_on_empty_tile_or_more_than_one_tile_away_returns_no_target_in_range_without_turn() -> void:
+	var harness := _m3_harness(TestSupport.open_room(8, 8, Vector2i(2, 2)))
+	var empty_outcome := harness.rules.request_attack(1, Vector2i(3, 2))
+	assert_bool(empty_outcome.accepted).is_false()
+	assert_str(empty_outcome.message).is_equal("No target in range.")
+	assert_int(empty_outcome.message_slot).is_equal(1)
+	assert_bool(empty_outcome.turn_ended).is_false()
+	assert_int(TestSupport.turn_count(empty_outcome.snapshot, 1)).is_equal(0)
+	var far_outcome := harness.rules.request_attack(1, Vector2i(4, 2))
+	assert_bool(far_outcome.accepted).is_false()
+	assert_str(far_outcome.message).is_equal("No target in range.")
+	assert_int(TestSupport.turn_count(far_outcome.snapshot, 1)).is_equal(0)
+
+
+func test_rules_engine_attack_on_adjacent_tile_holding_only_an_object_returns_no_target_in_range() -> void:
+	var definition := TestSupport.make_floor(
+		PackedStringArray(["######", "#....#", "#....#", "#....#", "######"]),
+		Vector2i(2, 2),
+		[TestSupport.make_spawn(&"wooden_crate", Vector2i(3, 2), 3, [&"Solid"])]
+	)
+	var harness := _m3_harness(definition)
+	var outcome := harness.rules.request_attack(1, Vector2i(3, 2))
+	assert_bool(outcome.accepted).is_false()
+	assert_str(outcome.message).is_equal("No target in range.")
+	assert_bool(outcome.turn_ended).is_false()
+	assert_int(TestSupport.turn_count(outcome.snapshot, 1)).is_equal(0)
+	var crate := TestSupport.entity_by_id(outcome.snapshot, &"object_1")
+	assert_object(crate).is_not_null()
+	if crate != null:
+		assert_int(crate.health).is_equal(3)
+
+
+func test_rules_engine_after_highest_player_slot_acts_adjacent_slime_deals_one_damage() -> void:
+	var definition := TestSupport.make_floor(
+		PackedStringArray(["######", "#....#", "#....#", "#....#", "######"]),
+		Vector2i(2, 2),
+		[],
+		[TestSupport.make_spawn(&"slime", Vector2i(3, 2), 3)]
+	)
+	var harness := _m3_harness(definition)
+	var outcome := harness.rules.request_wait(1)
+	assert_bool(outcome.accepted).is_true()
+	var character := TestSupport.character_for_slot(outcome.snapshot, 1)
+	assert_object(character).is_not_null()
+	if character != null:
+		assert_int(character.health).is_equal(19)
+	assert_int(TestSupport.turn_slot(outcome.snapshot, 1)).is_equal(1)
+
+
+func test_rules_engine_creature_phase_chooses_lowest_adjacent_player_slot() -> void:
+	var definition := TestSupport.make_floor(
+		PackedStringArray(["######", "#....#", "#....#", "#....#", "######"]),
+		Vector2i(2, 2),
+		[],
+		[TestSupport.make_spawn(&"slime", Vector2i(3, 2), 3)]
+	)
+	var harness := _m3_harness(definition, 2)
+	harness.world.set_turn_slot(1, 2)
+	var outcome := harness.rules.request_wait(2)
+	assert_bool(outcome.accepted).is_true()
+	var first := TestSupport.character_for_slot(outcome.snapshot, 1)
+	var second := TestSupport.character_for_slot(outcome.snapshot, 2)
+	assert_object(first).is_not_null()
+	assert_object(second).is_not_null()
+	if first != null:
+		assert_int(first.health).is_equal(19)
+	if second != null:
+		assert_int(second.health).is_equal(20)
+
+
+func test_rules_engine_creature_with_no_adjacent_player_attacks_nothing() -> void:
+	var definition := TestSupport.make_floor(
+		PackedStringArray(["#######", "#.....#", "#.....#", "#.....#", "#######"]),
+		Vector2i(2, 2),
+		[],
+		[
+			TestSupport.make_spawn(&"slime", Vector2i(3, 2), 3),
+			TestSupport.make_spawn(&"slime", Vector2i(5, 3), 3),
+		]
+	)
+	var harness := _m3_harness(definition)
+	var outcome := harness.rules.request_wait(1)
+	assert_bool(outcome.accepted).is_true()
+	var character := TestSupport.character_for_slot(outcome.snapshot, 1)
+	assert_object(character).is_not_null()
+	if character != null:
+		assert_int(character.health).is_equal(19)
+
+
+func test_rules_engine_mid_round_player_action_passes_to_next_player_without_creature_turn() -> void:
+	var definition := TestSupport.make_floor(
+		PackedStringArray(["######", "#....#", "#....#", "#....#", "######"]),
+		Vector2i(2, 2),
+		[],
+		[TestSupport.make_spawn(&"slime", Vector2i(3, 2), 3)]
+	)
+	var harness := _m3_harness(definition, 2)
+	harness.world.set_turn_slot(1, 2)
+	var round_outcome := harness.rules.request_wait(2)
+	assert_bool(round_outcome.accepted).is_true()
+	var first_after_round := TestSupport.character_for_slot(round_outcome.snapshot, 1)
+	assert_object(first_after_round).is_not_null()
+	if first_after_round != null:
+		assert_int(first_after_round.health).is_equal(19)
+	harness.world.set_turn_slot(1, 1)
+	var outcome := harness.rules.request_wait(1)
+	assert_bool(outcome.accepted).is_true()
+	assert_int(TestSupport.turn_slot(outcome.snapshot, 1)).is_equal(2)
+	var first := TestSupport.character_for_slot(outcome.snapshot, 1)
+	assert_object(first).is_not_null()
+	if first != null:
+		assert_int(first.health).is_equal(19)
+
+
+func test_rules_engine_creatures_act_in_fixed_entity_order_and_turn_returns_to_lowest_player_slot() -> void:
+	var definition := TestSupport.make_floor(
+		PackedStringArray(["######", "#....#", "#....#", "#....#", "######"]),
+		Vector2i(2, 2),
+		[],
+		[
+			TestSupport.make_spawn(&"slime", Vector2i(3, 2), 3),
+			TestSupport.make_spawn(&"slime", Vector2i(1, 2), 3),
+		]
+	)
+	var harness := _m3_harness(definition)
+	var outcome := harness.rules.request_wait(1)
+	assert_bool(outcome.accepted).is_true()
+	var character := TestSupport.character_for_slot(outcome.snapshot, 1)
+	assert_object(character).is_not_null()
+	if character != null:
+		assert_int(character.health).is_equal(18)
+	assert_int(TestSupport.turn_slot(outcome.snapshot, 1)).is_equal(1)
+	var floor := TestSupport.floor_of(outcome.snapshot, 1)
+	assert_object(floor).is_not_null()
+	if floor == null:
+		return
+	var creature_ids: Array[StringName] = []
+	for entity: EntityState in floor.entities:
+		if entity.category == EntityState.Category.CREATURE:
+			creature_ids.append(entity.id)
+	assert_array(creature_ids).contains_exactly([&"creature_1", &"creature_2"])
+
+
+func test_rules_engine_held_floor_performs_no_creature_turns() -> void:
+	var definition := TestSupport.make_floor(
+		PackedStringArray(["######", "#....#", "#....#", "#....#", "######"]),
+		Vector2i(2, 2),
+		[],
+		[TestSupport.make_spawn(&"slime", Vector2i(3, 2), 3)]
+	)
+	var harness := _m3_harness(definition, 2)
+	harness.world.set_turn_slot(1, 2)
+	var round_outcome := harness.rules.request_wait(2)
+	assert_bool(round_outcome.accepted).is_true()
+	var first_after_round := TestSupport.character_for_slot(round_outcome.snapshot, 1)
+	assert_object(first_after_round).is_not_null()
+	if first_after_round != null:
+		assert_int(first_after_round.health).is_equal(19)
+	harness.world.toggle_hold(1, 1)
+	harness.world.set_turn_slot(1, 2)
+	var outcome := harness.rules.request_wait(2)
+	assert_bool(outcome.accepted).is_false()
+	assert_str(outcome.message).is_equal("Time is held.")
+	var first := TestSupport.character_for_slot(outcome.snapshot, 1)
+	assert_object(first).is_not_null()
+	if first != null:
+		assert_int(first.health).is_equal(19)
+	assert_int(TestSupport.turn_count(outcome.snapshot, 1)).is_equal(1)
+
+
+func test_rules_engine_picking_up_non_fixed_torch_on_own_tile_carries_it_and_ends_turn() -> void:
+	var definition := TestSupport.make_floor(
+		PackedStringArray(["#####", "#...#", "#...#", "#####"]),
+		Vector2i(2, 2),
+		[TestSupport.make_spawn(&"torch", Vector2i(2, 2), 0, [&"Burning"])]
+	)
+	var harness := _m3_harness(definition)
+	var outcome := harness.rules.request_pick_up(1, &"object_1")
+	assert_bool(outcome.accepted).is_true()
+	assert_bool(outcome.turn_ended).is_true()
+	var carried := harness.world.get_carried_objects(1)
+	assert_int(carried.size()).is_equal(1)
+	if carried.size() == 1:
+		assert_that(carried[0].id).is_equal(&"object_1")
+	var tile := harness.world.get_entities_at(1, Vector2i(2, 2))
+	assert_int(tile.size()).is_equal(1)
+	assert_int(TestSupport.turn_count(outcome.snapshot, 1)).is_equal(1)
+
+
+func test_rules_engine_picking_up_non_fixed_crate_on_adjacent_tile_carries_it_and_ends_turn() -> void:
+	var definition := TestSupport.make_floor(
+		PackedStringArray(["######", "#....#", "#....#", "######"]),
+		Vector2i(2, 2),
+		[TestSupport.make_spawn(&"wooden_crate", Vector2i(3, 2), 3, [&"Solid", &"Flammable"])]
+	)
+	var harness := _m3_harness(definition)
+	var outcome := harness.rules.request_pick_up(1, &"object_1")
+	assert_bool(outcome.accepted).is_true()
+	assert_bool(outcome.turn_ended).is_true()
+	var carried := harness.world.get_carried_objects(1)
+	assert_int(carried.size()).is_equal(1)
+	if carried.size() == 1:
+		assert_that(carried[0].kind).is_equal(&"wooden_crate")
+	assert_int(TestSupport.turn_count(outcome.snapshot, 1)).is_equal(1)
+
+
+func test_rules_engine_picking_up_a_fixed_object_returns_object_is_fixed_in_place_without_turn() -> void:
+	var definition := TestSupport.make_floor(
+		PackedStringArray(["######", "#....#", "#....#", "######"]),
+		Vector2i(2, 2),
+		[TestSupport.make_spawn(&"metal_door", Vector2i(3, 2), 6, [&"Solid", &"Fixed"])]
+	)
+	var harness := _m3_harness(definition)
+	var outcome := harness.rules.request_pick_up(1, &"object_1")
+	assert_bool(outcome.accepted).is_false()
+	assert_str(outcome.message).is_equal("Object is fixed in place.")
+	assert_int(outcome.message_slot).is_equal(1)
+	assert_bool(outcome.turn_ended).is_false()
+	assert_int(TestSupport.turn_count(outcome.snapshot, 1)).is_equal(0)
+	assert_array(harness.world.get_carried_objects(1)).is_empty()
+
+
+func test_rules_engine_picking_up_a_fifth_object_returns_carry_limit_reached_without_turn() -> void:
+	var objects: Array[EntitySpawn] = []
+	for _index: int in 5:
+		objects.append(TestSupport.make_spawn(&"moss_tuft", Vector2i(2, 2)))
+	var definition := TestSupport.make_floor(
+		PackedStringArray(["#####", "#...#", "#...#", "#####"]),
+		Vector2i(2, 2),
+		objects
+	)
+	var harness := _m3_harness(definition)
+	for object_number: int in range(1, 5):
+		var picked := harness.rules.request_pick_up(1, StringName("object_%d" % object_number))
+		assert_bool(picked.accepted).is_true()
+	assert_int(harness.world.get_carried_objects(1).size()).is_equal(4)
+	var outcome := harness.rules.request_pick_up(1, &"object_5")
+	assert_bool(outcome.accepted).is_false()
+	assert_str(outcome.message).is_equal("Carry limit reached (4 objects).")
+	assert_int(outcome.message_slot).is_equal(1)
+	assert_bool(outcome.turn_ended).is_false()
+	assert_int(TestSupport.turn_count(outcome.snapshot, 1)).is_equal(4)
+
+
+func test_rules_engine_picking_up_an_object_neither_on_tile_nor_adjacent_is_refused_silently() -> void:
+	var definition := TestSupport.make_floor(
+		PackedStringArray(["#######", "#.....#", "#.....#", "#######"]),
+		Vector2i(2, 2),
+		[TestSupport.make_spawn(&"moss_tuft", Vector2i(4, 2))]
+	)
+	var harness := _m3_harness(definition)
+	var outcome := harness.rules.request_pick_up(1, &"object_1")
+	assert_bool(outcome.accepted).is_false()
+	assert_str(outcome.message).is_empty()
+	assert_int(outcome.message_slot).is_equal(-1)
+	assert_bool(outcome.turn_ended).is_false()
+	assert_int(TestSupport.turn_count(outcome.snapshot, 1)).is_equal(0)
+
+
+func test_rules_engine_dropping_a_carried_object_places_it_on_the_character_tile_and_clears_carry() -> void:
+	var definition := TestSupport.make_floor(
+		PackedStringArray(["######", "#....#", "#....#", "######"]),
+		Vector2i(2, 2),
+		[TestSupport.make_spawn(&"moss_tuft", Vector2i(3, 2))]
+	)
+	var harness := _m3_harness(definition)
+	harness.world.attach_object(&"object_1", 1)
+	var outcome := harness.rules.request_drop(1, &"object_1")
+	assert_bool(outcome.accepted).is_true()
+	assert_bool(outcome.turn_ended).is_true()
+	var dropped := harness.world.get_entity(&"object_1")
+	assert_object(dropped).is_not_null()
+	if dropped != null:
+		assert_that(dropped.position).is_equal(Vector2i(2, 2))
+		assert_int(dropped.carrier_slot).is_equal(-1)
+	assert_array(harness.world.get_carried_objects(1)).is_empty()
+	assert_int(TestSupport.turn_count(outcome.snapshot, 1)).is_equal(1)
+
+
+func test_rules_engine_dropping_onto_a_tile_holding_another_object_leaves_both_on_that_tile() -> void:
+	var definition := TestSupport.make_floor(
+		PackedStringArray(["######", "#....#", "#....#", "######"]),
+		Vector2i(2, 2),
+		[
+			TestSupport.make_spawn(&"wooden_crate", Vector2i(2, 2), 3, [&"Solid"]),
+			TestSupport.make_spawn(&"moss_tuft", Vector2i(3, 2)),
+		]
+	)
+	var harness := _m3_harness(definition)
+	harness.world.attach_object(&"object_2", 1)
+	var outcome := harness.rules.request_drop(1, &"object_2")
+	assert_bool(outcome.accepted).is_true()
+	var crate := harness.world.get_entity(&"object_1")
+	var moss := harness.world.get_entity(&"object_2")
+	assert_object(crate).is_not_null()
+	assert_object(moss).is_not_null()
+	if crate != null:
+		assert_that(crate.position).is_equal(Vector2i(2, 2))
+	if moss != null:
+		assert_that(moss.position).is_equal(Vector2i(2, 2))
+
+
+func test_rules_engine_dropping_an_object_the_slot_does_not_carry_is_refused_silently() -> void:
+	var definition := TestSupport.make_floor(
+		PackedStringArray(["######", "#....#", "#....#", "######"]),
+		Vector2i(2, 2),
+		[TestSupport.make_spawn(&"moss_tuft", Vector2i(3, 2))]
+	)
+	var harness := _m3_harness(definition)
+	var outcome := harness.rules.request_drop(1, &"object_1")
+	assert_bool(outcome.accepted).is_false()
+	assert_str(outcome.message).is_empty()
+	assert_int(outcome.message_slot).is_equal(-1)
+	assert_bool(outcome.turn_ended).is_false()
+	assert_int(TestSupport.turn_count(outcome.snapshot, 1)).is_equal(0)
+
+
+func test_rules_engine_dropping_an_unknown_object_id_is_refused_silently() -> void:
+	var harness := _m3_harness(TestSupport.open_room(6, 6, Vector2i(2, 2)))
+	var outcome := harness.rules.request_drop(1, &"object_99")
+	assert_bool(outcome.accepted).is_false()
+	assert_str(outcome.message).is_empty()
+	assert_int(outcome.message_slot).is_equal(-1)
+	assert_bool(outcome.turn_ended).is_false()
+	assert_int(TestSupport.turn_count(outcome.snapshot, 1)).is_equal(0)
+
+
+func test_rules_engine_throw_at_empty_target_four_tiles_away_lands_on_target_and_ends_turn() -> void:
+	var definition := TestSupport.make_floor(
+		PackedStringArray(["##########", "#........#", "#........#", "#........#", "##########"]),
+		Vector2i(2, 2),
+		[TestSupport.make_spawn(&"moss_tuft", Vector2i(3, 2))]
+	)
+	var harness := _m3_harness(definition)
+	harness.world.attach_object(&"object_1", 1)
+	var outcome := harness.rules.request_throw(1, &"object_1", Vector2i(6, 2))
+	assert_bool(outcome.accepted).is_true()
+	assert_bool(outcome.turn_ended).is_true()
+	var thrown := harness.world.get_entity(&"object_1")
+	assert_object(thrown).is_not_null()
+	if thrown != null:
+		assert_that(thrown.position).is_equal(Vector2i(6, 2))
+		assert_int(thrown.carrier_slot).is_equal(-1)
+	assert_int(TestSupport.turn_count(outcome.snapshot, 1)).is_equal(1)
+
+
+func test_rules_engine_throw_lands_on_first_tile_holding_a_solid_object_or_creature() -> void:
+	var solid_definition := TestSupport.make_floor(
+		PackedStringArray(["##########", "#........#", "#........#", "#........#", "##########"]),
+		Vector2i(2, 2),
+		[
+			TestSupport.make_spawn(&"moss_tuft", Vector2i(3, 2)),
+			TestSupport.make_spawn(&"wooden_crate", Vector2i(4, 2), 3, [&"Solid"]),
+		]
+	)
+	var solid_harness := _m3_harness(solid_definition)
+	solid_harness.world.attach_object(&"object_1", 1)
+	var solid_outcome := solid_harness.rules.request_throw(1, &"object_1", Vector2i(6, 2))
+	assert_bool(solid_outcome.accepted).is_true()
+	var solid_thrown := solid_harness.world.get_entity(&"object_1")
+	assert_object(solid_thrown).is_not_null()
+	if solid_thrown != null:
+		assert_that(solid_thrown.position).is_equal(Vector2i(4, 2))
+	var creature_definition := TestSupport.make_floor(
+		PackedStringArray(["##########", "#........#", "#........#", "#........#", "##########"]),
+		Vector2i(2, 2),
+		[TestSupport.make_spawn(&"moss_tuft", Vector2i(3, 2))],
+		[TestSupport.make_spawn(&"slime", Vector2i(4, 2), 3)]
+	)
+	var creature_harness := _m3_harness(creature_definition)
+	creature_harness.world.attach_object(&"object_1", 1)
+	var creature_outcome := creature_harness.rules.request_throw(1, &"object_1", Vector2i(6, 2))
+	assert_bool(creature_outcome.accepted).is_true()
+	var creature_thrown := creature_harness.world.get_entity(&"object_1")
+	assert_object(creature_thrown).is_not_null()
+	if creature_thrown != null:
+		assert_that(creature_thrown.position).is_equal(Vector2i(4, 2))
+	assert_object(creature_harness.world.get_entity(&"creature_1")).is_null()
+
+
+func test_rules_engine_throw_landing_deals_three_damage_and_removes_a_creature_at_zero() -> void:
+	var definition := TestSupport.make_floor(
+		PackedStringArray(["##########", "#........#", "#........#", "#........#", "##########"]),
+		Vector2i(2, 2),
+		[TestSupport.make_spawn(&"moss_tuft", Vector2i(3, 2))],
+		[TestSupport.make_spawn(&"slime", Vector2i(6, 2), 3)]
+	)
+	var harness := _m3_harness(definition)
+	harness.world.attach_object(&"object_1", 1)
+	var outcome := harness.rules.request_throw(1, &"object_1", Vector2i(6, 2))
+	assert_bool(outcome.accepted).is_true()
+	assert_object(TestSupport.entity_by_id(outcome.snapshot, &"creature_1")).is_null()
+	var thrown := harness.world.get_entity(&"object_1")
+	assert_object(thrown).is_not_null()
+	if thrown != null:
+		assert_that(thrown.position).is_equal(Vector2i(6, 2))
+
+
+func test_rules_engine_throw_landing_gives_every_entity_each_tag_and_thrown_object_keeps_its_tags() -> void:
+	var definition := TestSupport.make_floor(
+		PackedStringArray(["##########", "#........#", "#........#", "#........#", "##########"]),
+		Vector2i(2, 2),
+		[
+			TestSupport.make_spawn(&"torch", Vector2i(3, 2), 0, [&"Burning"]),
+			TestSupport.make_spawn(&"moss_tuft", Vector2i(5, 2)),
+			TestSupport.make_spawn(&"wooden_crate", Vector2i(5, 2), 3, [&"Solid", &"Flammable"]),
+		],
+		[TestSupport.make_spawn(&"armored_brute", Vector2i(5, 2), 8)]
+	)
+	var harness := _m3_harness(definition, 2)
+	harness.world.move_entity(&"player_2", Vector2i(5, 2))
+	harness.world.attach_object(&"object_1", 1)
+	var outcome := harness.rules.request_throw(1, &"object_1", Vector2i(5, 2))
+	assert_bool(outcome.accepted).is_true()
+	var torch := harness.world.get_entity(&"object_1")
+	var moss := harness.world.get_entity(&"object_2")
+	var crate := harness.world.get_entity(&"object_3")
+	var brute := harness.world.get_entity(&"creature_1")
+	var hit_character := harness.world.get_entity(&"player_2")
+	assert_object(torch).is_not_null()
+	assert_object(moss).is_not_null()
+	assert_object(crate).is_not_null()
+	assert_object(brute).is_not_null()
+	assert_object(hit_character).is_not_null()
+	if torch != null:
+		assert_array(torch.tags).contains_exactly([&"Burning"])
+	if moss != null:
+		assert_array(moss.tags).contains_exactly([&"Burning"])
+	if crate != null:
+		assert_array(crate.tags).contains_exactly([&"Solid", &"Flammable", &"Burning"])
+	if brute != null:
+		assert_int(brute.health).is_equal(5)
+		assert_array(brute.tags).contains_exactly([&"Burning"])
+	if hit_character != null:
+		assert_int(hit_character.health).is_equal(17)
+		assert_array(hit_character.tags).contains_exactly([&"Burning"])
+
+
+func test_rules_engine_heavy_object_lands_no_farther_than_two_tiles_and_closer_than_a_normal_object() -> void:
+	var heavy_definition := TestSupport.make_floor(
+		PackedStringArray(["##########", "#........#", "#........#", "#........#", "##########"]),
+		Vector2i(2, 2),
+		[TestSupport.make_spawn(&"heavy_stone", Vector2i(3, 2), 0, [&"Solid", &"Heavy"])]
+	)
+	var heavy_harness := _m3_harness(heavy_definition)
+	heavy_harness.world.attach_object(&"object_1", 1)
+	var heavy_outcome := heavy_harness.rules.request_throw(1, &"object_1", Vector2i(6, 2))
+	assert_bool(heavy_outcome.accepted).is_true()
+	var heavy := heavy_harness.world.get_entity(&"object_1")
+	assert_object(heavy).is_not_null()
+	var normal_definition := TestSupport.make_floor(
+		PackedStringArray(["##########", "#........#", "#........#", "#........#", "##########"]),
+		Vector2i(2, 2),
+		[TestSupport.make_spawn(&"moss_tuft", Vector2i(3, 2))]
+	)
+	var normal_harness := _m3_harness(normal_definition)
+	normal_harness.world.attach_object(&"object_1", 1)
+	var normal_outcome := normal_harness.rules.request_throw(1, &"object_1", Vector2i(6, 2))
+	assert_bool(normal_outcome.accepted).is_true()
+	var normal := normal_harness.world.get_entity(&"object_1")
+	assert_object(normal).is_not_null()
+	if heavy == null or normal == null:
+		return
+	var heavy_distance := absi(heavy.position.x - 2) + absi(heavy.position.y - 2)
+	var normal_distance := absi(normal.position.x - 2) + absi(normal.position.y - 2)
+	assert_bool(heavy_distance <= 2).is_true()
+	assert_bool(heavy_distance < normal_distance).is_true()
+
+
+func test_rules_engine_target_seven_tiles_away_returns_target_out_of_range_and_keeps_object_carried() -> void:
+	var definition := TestSupport.make_floor(
+		PackedStringArray([
+			"############",
+			"#..........#",
+			"#..........#",
+			"#..........#",
+			"############",
+		]),
+		Vector2i(2, 2),
+		[TestSupport.make_spawn(&"moss_tuft", Vector2i(3, 2))]
+	)
+	var harness := _m3_harness(definition)
+	harness.world.attach_object(&"object_1", 1)
+	var outcome := harness.rules.request_throw(1, &"object_1", Vector2i(9, 2))
+	assert_bool(outcome.accepted).is_false()
+	assert_str(outcome.message).is_equal("Target out of range.")
+	assert_int(outcome.message_slot).is_equal(1)
+	assert_bool(outcome.turn_ended).is_false()
+	assert_int(harness.world.get_entity(&"object_1").carrier_slot).is_equal(1)
+	assert_int(TestSupport.turn_count(outcome.snapshot, 1)).is_equal(0)
+
+
+func test_rules_engine_throw_at_a_wall_tile_is_refused_silently_with_object_still_carried() -> void:
+	var definition := TestSupport.make_floor(
+		PackedStringArray(["##########", "#........#", "#........#", "#........#", "##########"]),
+		Vector2i(2, 2),
+		[TestSupport.make_spawn(&"moss_tuft", Vector2i(3, 2))]
+	)
+	var harness := _m3_harness(definition)
+	harness.world.attach_object(&"object_1", 1)
+	var outcome := harness.rules.request_throw(1, &"object_1", Vector2i(0, 2))
+	assert_bool(outcome.accepted).is_false()
+	assert_str(outcome.message).is_empty()
+	assert_int(outcome.message_slot).is_equal(-1)
+	assert_int(harness.world.get_entity(&"object_1").carrier_slot).is_equal(1)
+	assert_int(TestSupport.turn_count(outcome.snapshot, 1)).is_equal(0)
+
+
+func test_rules_engine_throw_at_the_character_own_tile_is_refused_silently_with_object_still_carried() -> void:
+	var definition := TestSupport.make_floor(
+		PackedStringArray(["##########", "#........#", "#........#", "#........#", "##########"]),
+		Vector2i(2, 2),
+		[TestSupport.make_spawn(&"moss_tuft", Vector2i(3, 2))]
+	)
+	var harness := _m3_harness(definition)
+	harness.world.attach_object(&"object_1", 1)
+	var outcome := harness.rules.request_throw(1, &"object_1", Vector2i(2, 2))
+	assert_bool(outcome.accepted).is_false()
+	assert_str(outcome.message).is_empty()
+	assert_int(outcome.message_slot).is_equal(-1)
+	assert_int(harness.world.get_entity(&"object_1").carrier_slot).is_equal(1)
+	assert_int(TestSupport.turn_count(outcome.snapshot, 1)).is_equal(0)
+
+
+func _m3_harness(definition: FloorDefinition, player_count: int = 1) -> EngineHarness:
+	var catalog: DungeonCatalog = FixtureCatalog.new(definition)
+	var harness := TestSupport.make_engine_harness(catalog)
+	for slot: int in range(1, player_count + 1):
+		var outcome := harness.rules.admit_player(slot)
+		assert_bool(outcome.accepted).is_true()
+	return harness

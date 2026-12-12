@@ -168,3 +168,90 @@ func _spawn_at(spawns: Array[EntitySpawn], position: Vector2i) -> EntitySpawn:
 		if spawn.position == position:
 			return spawn
 	return null
+
+
+func test_dungeon_catalog_get_kind_name_returns_display_name_for_every_floor_one_object_kind() -> void:
+	var catalog := DungeonCatalog.new()
+	var floor := catalog.get_floor_one()
+	assert_object(floor).is_not_null()
+	if floor == null:
+		return
+	var expected: Dictionary[StringName, String] = {
+		&"campfire": "Campfire",
+		&"torch": "Torch",
+		&"wooden_crate": "Wooden crate",
+		&"water_puddle": "Water puddle",
+		&"water_flask": "Water flask",
+		&"edible_ration": "Edible ration",
+		&"clay_pot": "Clay pot",
+		&"heavy_stone": "Heavy stone",
+		&"moss_tuft": "Moss tuft",
+	}
+	for spawn: EntitySpawn in floor.object_spawns:
+		assert_bool(expected.has(spawn.kind)).is_true()
+		if expected.has(spawn.kind):
+			assert_str(catalog.get_kind_name(spawn.kind)).is_equal(expected[spawn.kind])
+
+
+func test_dungeon_catalog_get_kind_name_returns_wooden_crate_and_water_puddle() -> void:
+	var catalog := DungeonCatalog.new()
+	assert_str(catalog.get_kind_name(&"wooden_crate")).is_equal("Wooden crate")
+	assert_str(catalog.get_kind_name(&"water_puddle")).is_equal("Water puddle")
+
+
+func test_dungeon_catalog_get_tag_explanation_returns_exact_line_for_solid() -> void:
+	var catalog := DungeonCatalog.new()
+	assert_str(catalog.get_tag_explanation(&"Solid")).is_equal(
+		"Solid: blocks movement into its tile."
+	)
+
+
+func test_dungeon_catalog_get_tag_explanation_returns_exact_line_for_wet() -> void:
+	var catalog := DungeonCatalog.new()
+	assert_str(catalog.get_tag_explanation(&"Wet")).is_equal(
+		"Wet: prevents ignition, conducts electricity, and freezes when Cold is applied."
+	)
+
+
+func test_dungeon_catalog_every_starter_tag_has_one_exact_explanation_line() -> void:
+	var catalog := DungeonCatalog.new()
+	var tags: Array[StringName] = [
+		&"Solid",
+		&"Fixed",
+		&"Fragile",
+		&"Heavy",
+		&"Edible",
+		&"Flammable",
+		&"Burning",
+		&"Wet",
+		&"Cold",
+		&"Frozen",
+		&"Conductive",
+		&"Acidic",
+		&"Corroded",
+		&"Explosive",
+		&"Sticky",
+		&"Sweet",
+		&"Petrified",
+	]
+	var lines: Array[String] = [
+		"Solid: blocks movement into its tile.",
+		"Fixed: cannot be picked up, pushed, or thrown.",
+		"Fragile: any one hit destroys it.",
+		"Heavy: flies at most 2 tiles, crushes Fragile objects, and slows the character or creature carrying it.",
+		"Edible: can be eaten to restore 5 health.",
+		"Flammable: catches Burning from nearby fire.",
+		"Burning: deals 1 damage each turn and ignites nearby Flammable objects.",
+		"Wet: prevents ignition, conducts electricity, and freezes when Cold is applied.",
+		"Cold: freezes nearby Wet objects.",
+		"Frozen: cannot act, is destroyed by one hit, and thaws after 3 turns.",
+		"Conductive: carries a shock to adjacent Conductive objects.",
+		"Acidic: corrodes objects on the same or an adjacent tile.",
+		"Corroded: strips Fixed and Solid, adds Fragile, and deals 1 damage to characters and creatures each turn.",
+		"Explosive: detonates when burned or destroyed.",
+		"Sticky: holds characters and creatures in place until washed with Wet.",
+		"Sweet: hungry creatures chase and bite it first.",
+		"Petrified: cannot act, blocks movement, and can be pushed for 3 turns.",
+	]
+	for index: int in tags.size():
+		assert_str(catalog.get_tag_explanation(tags[index])).is_equal(lines[index])

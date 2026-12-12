@@ -468,3 +468,270 @@ func test_world_state_complete_turn_increments_turn_count_without_changing_turn_
 
 func _add_character(world: WorldState, slot: int, position: Vector2i) -> EntityState:
 	return world.add_character(slot, 1, &"player", position, 20)
+
+
+func test_world_state_seed_floor_starts_every_object_with_carrier_slot_minus_one() -> void:
+	var definition := TestSupport.make_floor(
+		PackedStringArray(["#####", "#...#", "#...#", "#####"]),
+		Vector2i(1, 1),
+		[
+			TestSupport.make_spawn(&"wooden_crate", Vector2i(2, 1), 3, [&"Solid"]),
+			TestSupport.make_spawn(&"moss_tuft", Vector2i(3, 1)),
+		]
+	)
+	var world := WorldState.new()
+	world.seed_floor(definition)
+	var snapshot := world.get_snapshot()
+	var crate := TestSupport.entity_by_id(snapshot, &"object_1")
+	var moss := TestSupport.entity_by_id(snapshot, &"object_2")
+	assert_object(crate).is_not_null()
+	assert_object(moss).is_not_null()
+	if crate != null:
+		assert_int(crate.carrier_slot).is_equal(-1)
+	if moss != null:
+		assert_int(moss.carrier_slot).is_equal(-1)
+
+
+func test_world_state_attach_object_marks_it_carried_moves_it_and_lists_it() -> void:
+	var definition := TestSupport.make_floor(
+		PackedStringArray(["#####", "#...#", "#...#", "#####"]),
+		Vector2i(2, 2),
+		[TestSupport.make_spawn(&"moss_tuft", Vector2i(3, 2))]
+	)
+	var world := WorldState.new()
+	world.seed_floor(definition)
+	world.add_character(1, 1, &"player", Vector2i(2, 2), 20)
+	world.attach_object(&"object_1", 1)
+	var carried := world.get_entity(&"object_1")
+	assert_object(carried).is_not_null()
+	if carried == null:
+		return
+	assert_int(carried.carrier_slot).is_equal(1)
+	assert_that(carried.position).is_equal(Vector2i(2, 2))
+	var carried_objects := world.get_carried_objects(1)
+	assert_int(carried_objects.size()).is_equal(1)
+	if carried_objects.size() == 1:
+		assert_that(carried_objects[0].id).is_equal(&"object_1")
+
+
+func test_world_state_get_carried_objects_returns_entity_order_and_empty_when_nothing_is_carried() -> void:
+	var definition := TestSupport.make_floor(
+		PackedStringArray(["#####", "#...#", "#...#", "#####"]),
+		Vector2i(2, 2),
+		[
+			TestSupport.make_spawn(&"torch", Vector2i(3, 2), 0, [&"Burning"]),
+			TestSupport.make_spawn(&"moss_tuft", Vector2i(4, 2)),
+			TestSupport.make_spawn(&"water_flask", Vector2i(1, 2), 0, [&"Wet"]),
+		]
+	)
+	var world := WorldState.new()
+	world.seed_floor(definition)
+	world.add_character(1, 1, &"player", Vector2i(2, 2), 20)
+	world.attach_object(&"object_1", 1)
+	world.attach_object(&"object_3", 1)
+	var carried := world.get_carried_objects(1)
+	assert_int(carried.size()).is_equal(2)
+	if carried.size() == 2:
+		assert_that(carried[0].id).is_equal(&"object_1")
+		assert_that(carried[1].id).is_equal(&"object_3")
+	assert_array(world.get_carried_objects(2)).is_empty()
+
+
+func test_world_state_get_entities_at_omits_a_carried_object() -> void:
+	var definition := TestSupport.make_floor(
+		PackedStringArray(["#####", "#...#", "#...#", "#####"]),
+		Vector2i(2, 2),
+		[TestSupport.make_spawn(&"moss_tuft", Vector2i(3, 2))]
+	)
+	var world := WorldState.new()
+	world.seed_floor(definition)
+	world.add_character(1, 1, &"player", Vector2i(2, 2), 20)
+	world.attach_object(&"object_1", 1)
+	assert_array(world.get_entities_at(1, Vector2i(3, 2))).is_empty()
+	var character_tile := world.get_entities_at(1, Vector2i(2, 2))
+	assert_int(character_tile.size()).is_equal(1)
+	if character_tile.size() == 1:
+		assert_that(character_tile[0].id).is_equal(&"player_1")
+
+
+func test_world_state_move_entity_moves_the_character_and_every_object_it_carries() -> void:
+	var definition := TestSupport.make_floor(
+		PackedStringArray(["#######", "#.....#", "#.....#", "#######"]),
+		Vector2i(2, 2),
+		[
+			TestSupport.make_spawn(&"torch", Vector2i(3, 2), 0, [&"Burning"]),
+			TestSupport.make_spawn(&"moss_tuft", Vector2i(4, 2)),
+		]
+	)
+	var world := WorldState.new()
+	world.seed_floor(definition)
+	world.add_character(1, 1, &"player", Vector2i(2, 2), 20)
+	world.attach_object(&"object_1", 1)
+	world.attach_object(&"object_2", 1)
+	world.move_entity(&"player_1", Vector2i(4, 2))
+	var torch := world.get_entity(&"object_1")
+	var moss := world.get_entity(&"object_2")
+	assert_object(torch).is_not_null()
+	assert_object(moss).is_not_null()
+	if torch != null:
+		assert_that(torch.position).is_equal(Vector2i(4, 2))
+		assert_array(torch.tags).contains_exactly([&"Burning"])
+	if moss != null:
+		assert_that(moss.position).is_equal(Vector2i(4, 2))
+		assert_int(moss.carrier_slot).is_equal(1)
+
+
+func test_world_state_get_snapshot_copies_carrier_slot_and_later_attach_does_not_alter_it() -> void:
+	var definition := TestSupport.make_floor(
+		PackedStringArray(["#####", "#...#", "#...#", "#####"]),
+		Vector2i(2, 2),
+		[
+			TestSupport.make_spawn(&"torch", Vector2i(3, 2), 0, [&"Burning"]),
+			TestSupport.make_spawn(&"moss_tuft", Vector2i(4, 2)),
+		]
+	)
+	var world := WorldState.new()
+	world.seed_floor(definition)
+	world.add_character(1, 1, &"player", Vector2i(2, 2), 20)
+	world.attach_object(&"object_1", 1)
+	var before := world.get_snapshot()
+	var carried_before := TestSupport.entity_by_id(before, &"object_1")
+	var free_before := TestSupport.entity_by_id(before, &"object_2")
+	assert_object(carried_before).is_not_null()
+	assert_object(free_before).is_not_null()
+	if carried_before != null:
+		assert_int(carried_before.carrier_slot).is_equal(1)
+	if free_before != null:
+		assert_int(free_before.carrier_slot).is_equal(-1)
+	world.attach_object(&"object_2", 1)
+	var still_carried := TestSupport.entity_by_id(before, &"object_1")
+	var still_free := TestSupport.entity_by_id(before, &"object_2")
+	assert_object(still_carried).is_not_null()
+	assert_object(still_free).is_not_null()
+	if still_carried != null:
+		assert_int(still_carried.carrier_slot).is_equal(1)
+	if still_free != null:
+		assert_int(still_free.carrier_slot).is_equal(-1)
+
+
+func test_world_state_get_entity_returns_the_entity_and_null_for_an_unknown_id() -> void:
+	var definition := TestSupport.make_floor(
+		PackedStringArray(["#####", "#...#", "#...#", "#####"]),
+		Vector2i(1, 1),
+		[TestSupport.make_spawn(&"wooden_crate", Vector2i(2, 1), 3, [&"Solid"])]
+	)
+	var world := WorldState.new()
+	world.seed_floor(definition)
+	var found := world.get_entity(&"object_1")
+	assert_object(found).is_not_null()
+	if found != null:
+		assert_that(found.kind).is_equal(&"wooden_crate")
+		assert_int(found.health).is_equal(3)
+	assert_object(world.get_entity(&"object_99")).is_null()
+
+
+func test_world_state_detach_object_clears_the_carrier_and_places_it_on_the_target_tile() -> void:
+	var definition := TestSupport.make_floor(
+		PackedStringArray(["#######", "#.....#", "#.....#", "#######"]),
+		Vector2i(2, 2),
+		[TestSupport.make_spawn(&"moss_tuft", Vector2i(3, 2))]
+	)
+	var world := WorldState.new()
+	world.seed_floor(definition)
+	world.add_character(1, 1, &"player", Vector2i(2, 2), 20)
+	world.attach_object(&"object_1", 1)
+	world.detach_object(&"object_1", Vector2i(4, 2))
+	var detached := world.get_entity(&"object_1")
+	assert_object(detached).is_not_null()
+	if detached != null:
+		assert_int(detached.carrier_slot).is_equal(-1)
+		assert_that(detached.position).is_equal(Vector2i(4, 2))
+	assert_array(world.get_carried_objects(1)).is_empty()
+	var tile := world.get_entities_at(1, Vector2i(4, 2))
+	assert_int(tile.size()).is_equal(1)
+	if tile.size() == 1:
+		assert_that(tile[0].id).is_equal(&"object_1")
+
+
+func test_world_state_damage_entity_lowers_health_and_clamps_at_zero() -> void:
+	var definition := TestSupport.make_floor(
+		PackedStringArray(["#####", "#...#", "#...#", "#####"]),
+		Vector2i(1, 1),
+		[TestSupport.make_spawn(&"wooden_crate", Vector2i(2, 1), 3, [&"Solid"])]
+	)
+	var world := WorldState.new()
+	world.seed_floor(definition)
+	world.damage_entity(&"object_1", 1)
+	var damaged := world.get_entity(&"object_1")
+	assert_object(damaged).is_not_null()
+	if damaged != null:
+		assert_int(damaged.health).is_equal(2)
+	world.damage_entity(&"object_1", 5)
+	var destroyed := world.get_entity(&"object_1")
+	assert_object(destroyed).is_not_null()
+	if destroyed != null:
+		assert_int(destroyed.health).is_equal(0)
+
+
+func test_world_state_remove_entity_removes_an_object_or_creature_and_leaves_others() -> void:
+	var definition := TestSupport.make_floor(
+		PackedStringArray(["#####", "#...#", "#...#", "#####"]),
+		Vector2i(1, 1),
+		[
+			TestSupport.make_spawn(&"wooden_crate", Vector2i(2, 1), 3, [&"Solid"]),
+			TestSupport.make_spawn(&"moss_tuft", Vector2i(3, 1)),
+		],
+		[TestSupport.make_spawn(&"slime", Vector2i(1, 2), 3)]
+	)
+	var world := WorldState.new()
+	world.seed_floor(definition)
+	world.remove_entity(&"object_1")
+	world.remove_entity(&"creature_1")
+	assert_object(world.get_entity(&"object_1")).is_null()
+	assert_object(world.get_entity(&"creature_1")).is_null()
+	var moss := world.get_entity(&"object_2")
+	assert_object(moss).is_not_null()
+	if moss != null:
+		assert_that(moss.kind).is_equal(&"moss_tuft")
+		assert_that(moss.position).is_equal(Vector2i(3, 1))
+
+
+func test_world_state_add_tag_appends_a_missing_tag_once_and_keeps_tag_order() -> void:
+	var definition := TestSupport.make_floor(
+		PackedStringArray(["#####", "#...#", "#...#", "#####"]),
+		Vector2i(1, 1),
+		[TestSupport.make_spawn(&"moss_tuft", Vector2i(2, 1))]
+	)
+	var world := WorldState.new()
+	world.seed_floor(definition)
+	world.add_tag(&"object_1", &"Solid")
+	world.add_tag(&"object_1", &"Burning")
+	world.add_tag(&"object_1", &"Solid")
+	var tagged := world.get_entity(&"object_1")
+	assert_object(tagged).is_not_null()
+	if tagged != null:
+		assert_array(tagged.tags).contains_exactly([&"Solid", &"Burning"])
+
+
+func test_world_state_remove_character_removes_its_carried_objects_with_it() -> void:
+	var definition := TestSupport.make_floor(
+		PackedStringArray(["#####", "#...#", "#...#", "#####"]),
+		Vector2i(2, 2),
+		[
+			TestSupport.make_spawn(&"torch", Vector2i(3, 2), 0, [&"Burning"]),
+			TestSupport.make_spawn(&"moss_tuft", Vector2i(4, 2)),
+			TestSupport.make_spawn(&"wooden_crate", Vector2i(1, 1), 3, [&"Solid"]),
+		]
+	)
+	var world := WorldState.new()
+	world.seed_floor(definition)
+	world.add_character(1, 1, &"player", Vector2i(2, 2), 20)
+	world.attach_object(&"object_1", 1)
+	world.attach_object(&"object_2", 1)
+	world.remove_character(1)
+	assert_object(world.get_entity(&"object_1")).is_null()
+	assert_object(world.get_entity(&"object_2")).is_null()
+	var crate := world.get_entity(&"object_3")
+	assert_object(crate).is_not_null()
+	if crate != null:
+		assert_that(crate.position).is_equal(Vector2i(1, 1))

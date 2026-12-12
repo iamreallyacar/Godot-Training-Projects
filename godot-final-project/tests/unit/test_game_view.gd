@@ -566,3 +566,524 @@ func _add_joined_clients(harness: MultiPeerHarness, count: int) -> void:
 		var client := harness.make_client()
 		client.network.join_session("")
 		harness.pump()
+
+
+func test_game_view_handle_attack_pressed_opens_attack_mode_and_click_sends_attack() -> void:
+	var harness := _m3_harness(_attack_floor())
+	var view := harness.attach_view(harness.host)
+	auto_free(view)
+	view.host_session()
+	assert_that(view.get_target_mode()).is_equal(GameView.TargetMode.NONE)
+	view.handle_attack_pressed()
+	assert_that(view.get_target_mode()).is_equal(GameView.TargetMode.ATTACK)
+	view.handle_map_click(_tile_center(Vector2i(3, 2)))
+	assert_int(TestSupport.turn_count(view.get_latest_snapshot(), 1)).is_equal(1)
+
+
+func test_game_view_attack_that_removes_a_slime_shows_the_updated_snapshot_with_the_slime_gone() -> void:
+	var harness := _m3_harness(_attack_floor())
+	var view := harness.attach_view(harness.host)
+	auto_free(view)
+	view.host_session()
+	view.handle_attack_pressed()
+	view.handle_map_click(_tile_center(Vector2i(3, 2)))
+	assert_object(TestSupport.entity_by_id(view.get_latest_snapshot(), &"creature_1")).is_null()
+
+
+func test_game_view_attack_click_returns_the_target_mode_to_none() -> void:
+	var harness := _m3_harness(_attack_floor())
+	var view := harness.attach_view(harness.host)
+	auto_free(view)
+	view.host_session()
+	view.handle_attack_pressed()
+	view.handle_map_click(_tile_center(Vector2i(3, 2)))
+	assert_that(view.get_target_mode()).is_equal(GameView.TargetMode.NONE)
+
+
+func test_game_view_map_click_outside_the_map_keeps_the_open_attack_mode() -> void:
+	var harness := _m3_harness(_attack_floor())
+	var view := harness.attach_view(harness.host)
+	auto_free(view)
+	view.host_session()
+	view.handle_attack_pressed()
+	view.handle_map_click(GameView.MAP_ORIGIN - Vector2(10, 10))
+	assert_that(view.get_target_mode()).is_equal(GameView.TargetMode.ATTACK)
+	assert_int(TestSupport.turn_count(view.get_latest_snapshot(), 1)).is_equal(0)
+	assert_str(view.get_message()).is_empty()
+
+
+func test_game_view_pick_up_mode_click_sends_first_non_fixed_object_on_the_tile() -> void:
+	var definition := TestSupport.make_floor(
+		PackedStringArray(["########", "#......#", "#......#", "#......#", "########"]),
+		Vector2i(2, 2),
+		[
+			TestSupport.make_spawn(&"metal_door", Vector2i(3, 2), 6, [&"Solid", &"Fixed"]),
+			TestSupport.make_spawn(&"torch", Vector2i(3, 2), 0, [&"Burning"]),
+		]
+	)
+	var harness := _m3_harness(definition)
+	var view := harness.attach_view(harness.host)
+	auto_free(view)
+	view.host_session()
+	view.handle_pick_up_pressed()
+	assert_that(view.get_target_mode()).is_equal(GameView.TargetMode.PICK_UP)
+	view.handle_map_click(_tile_center(Vector2i(3, 2)))
+	var carried := view.get_carried_objects()
+	assert_int(carried.size()).is_equal(1)
+	if carried.size() == 1:
+		assert_that(carried[0].id).is_equal(&"object_2")
+
+
+func test_game_view_picked_up_object_appears_in_the_carried_bar_under_its_display_name() -> void:
+	var definition := TestSupport.make_floor(
+		PackedStringArray(["########", "#......#", "#......#", "#......#", "########"]),
+		Vector2i(2, 2),
+		[TestSupport.make_spawn(&"torch", Vector2i(3, 2), 0, [&"Burning"])]
+	)
+	var harness := _m3_harness(definition)
+	var view := harness.attach_view(harness.host)
+	auto_free(view)
+	view.host_session()
+	view.handle_pick_up_pressed()
+	view.handle_map_click(_tile_center(Vector2i(3, 2)))
+	assert_array(view.get_carried_labels()).contains_exactly(["Torch"])
+
+
+func test_game_view_selecting_a_carried_object_and_pressing_drop_clears_the_bar_entry() -> void:
+	var definition := TestSupport.make_floor(
+		PackedStringArray(["########", "#......#", "#......#", "#......#", "########"]),
+		Vector2i(2, 2),
+		[TestSupport.make_spawn(&"torch", Vector2i(3, 2), 0, [&"Burning"])]
+	)
+	var harness := _m3_harness(definition)
+	var view := harness.attach_view(harness.host)
+	auto_free(view)
+	view.host_session()
+	view.handle_pick_up_pressed()
+	view.handle_map_click(_tile_center(Vector2i(3, 2)))
+	view.select_carried_object(&"object_1")
+	view.handle_drop_pressed()
+	assert_array(view.get_carried_objects()).is_empty()
+	var dropped := TestSupport.entity_by_id(view.get_latest_snapshot(), &"object_1")
+	assert_object(dropped).is_not_null()
+	if dropped != null:
+		assert_that(dropped.position).is_equal(Vector2i(2, 2))
+	assert_int(TestSupport.turn_count(view.get_latest_snapshot(), 1)).is_equal(2)
+
+
+func test_game_view_drop_with_no_selected_object_sends_no_intent_and_no_turn() -> void:
+	var harness := _m3_harness(TestSupport.open_room(8, 8, Vector2i(2, 2)))
+	var view := harness.attach_view(harness.host)
+	auto_free(view)
+	view.host_session()
+	view.handle_drop_pressed()
+	assert_str(view.get_message()).is_empty()
+	assert_int(TestSupport.turn_count(view.get_latest_snapshot(), 1)).is_equal(0)
+	assert_array(view.get_carried_objects()).is_empty()
+
+
+func test_game_view_pressing_pick_up_while_attack_mode_is_open_switches_to_pick_up_mode() -> void:
+	var definition := TestSupport.make_floor(
+		PackedStringArray(["########", "#......#", "#......#", "#......#", "########"]),
+		Vector2i(2, 2),
+		[TestSupport.make_spawn(&"torch", Vector2i(3, 2), 0, [&"Burning"])]
+	)
+	var harness := _m3_harness(definition)
+	var view := harness.attach_view(harness.host)
+	auto_free(view)
+	view.host_session()
+	view.handle_attack_pressed()
+	assert_that(view.get_target_mode()).is_equal(GameView.TargetMode.ATTACK)
+	view.handle_pick_up_pressed()
+	assert_that(view.get_target_mode()).is_equal(GameView.TargetMode.PICK_UP)
+	view.handle_map_click(_tile_center(Vector2i(3, 2)))
+	assert_int(view.get_carried_objects().size()).is_equal(1)
+
+
+func test_game_view_throw_mode_click_sends_selected_carried_object_and_target_tile() -> void:
+	var definition := TestSupport.make_floor(
+		PackedStringArray([
+			"##########",
+			"#........#",
+			"#........#",
+			"#........#",
+			"##########",
+		]),
+		Vector2i(2, 2),
+		[TestSupport.make_spawn(&"moss_tuft", Vector2i(3, 2))]
+	)
+	var harness := _m3_harness(definition)
+	var view := harness.attach_view(harness.host)
+	auto_free(view)
+	view.host_session()
+	view.handle_pick_up_pressed()
+	view.handle_map_click(_tile_center(Vector2i(3, 2)))
+	view.select_carried_object(&"object_1")
+	view.handle_throw_pressed()
+	assert_that(view.get_target_mode()).is_equal(GameView.TargetMode.THROW)
+	view.handle_map_click(_tile_center(Vector2i(6, 2)))
+	var thrown := TestSupport.entity_by_id(view.get_latest_snapshot(), &"object_1")
+	assert_object(thrown).is_not_null()
+	if thrown != null:
+		assert_that(thrown.position).is_equal(Vector2i(6, 2))
+	assert_array(view.get_carried_objects()).is_empty()
+	assert_that(view.get_target_mode()).is_equal(GameView.TargetMode.NONE)
+
+
+func test_game_view_throw_with_no_selected_object_opens_no_mode_and_sends_no_intent() -> void:
+	var harness := _m3_harness(TestSupport.open_room(10, 10, Vector2i(2, 2)))
+	var view := harness.attach_view(harness.host)
+	auto_free(view)
+	view.host_session()
+	view.handle_throw_pressed()
+	assert_that(view.get_target_mode()).is_equal(GameView.TargetMode.NONE)
+	assert_int(TestSupport.turn_count(view.get_latest_snapshot(), 1)).is_equal(0)
+	assert_str(view.get_message()).is_empty()
+
+
+func test_game_view_cancel_closes_pick_up_mode_with_no_intent_and_no_turn() -> void:
+	var harness := _m3_harness(TestSupport.open_room(8, 8, Vector2i(2, 2)))
+	var view := harness.attach_view(harness.host)
+	auto_free(view)
+	view.host_session()
+	view.handle_pick_up_pressed()
+	assert_that(view.get_target_mode()).is_equal(GameView.TargetMode.PICK_UP)
+	view.handle_cancel_pressed()
+	assert_that(view.get_target_mode()).is_equal(GameView.TargetMode.NONE)
+	assert_int(TestSupport.turn_count(view.get_latest_snapshot(), 1)).is_equal(0)
+	assert_str(view.get_message()).is_empty()
+
+
+func test_game_view_cancel_closes_throw_mode_and_leaves_the_object_carried_with_no_turn() -> void:
+	var definition := TestSupport.make_floor(
+		PackedStringArray(["##########", "#........#", "#........#", "##########"]),
+		Vector2i(2, 2),
+		[TestSupport.make_spawn(&"moss_tuft", Vector2i(3, 2))]
+	)
+	var harness := _m3_harness(definition)
+	var view := harness.attach_view(harness.host)
+	auto_free(view)
+	view.host_session()
+	view.handle_pick_up_pressed()
+	view.handle_map_click(_tile_center(Vector2i(3, 2)))
+	view.select_carried_object(&"object_1")
+	view.handle_throw_pressed()
+	assert_that(view.get_target_mode()).is_equal(GameView.TargetMode.THROW)
+	view.handle_cancel_pressed()
+	assert_that(view.get_target_mode()).is_equal(GameView.TargetMode.NONE)
+	assert_int(view.get_carried_objects().size()).is_equal(1)
+	assert_int(TestSupport.turn_count(view.get_latest_snapshot(), 1)).is_equal(1)
+
+
+func test_game_view_throw_lands_and_moves_the_object_from_the_carried_bar_to_the_landing_tile() -> void:
+	var definition := TestSupport.make_floor(
+		PackedStringArray([
+			"##########",
+			"#........#",
+			"#........#",
+			"#........#",
+			"##########",
+		]),
+		Vector2i(2, 2),
+		[TestSupport.make_spawn(&"moss_tuft", Vector2i(3, 2))]
+	)
+	var harness := _m3_harness(definition)
+	var view := harness.attach_view(harness.host)
+	auto_free(view)
+	view.host_session()
+	view.handle_pick_up_pressed()
+	view.handle_map_click(_tile_center(Vector2i(3, 2)))
+	view.select_carried_object(&"object_1")
+	view.handle_throw_pressed()
+	view.handle_map_click(_tile_center(Vector2i(6, 2)))
+	assert_array(view.get_carried_labels()).is_empty()
+	var thrown := TestSupport.entity_by_id(view.get_latest_snapshot(), &"object_1")
+	assert_object(thrown).is_not_null()
+	if thrown != null:
+		assert_that(thrown.position).is_equal(Vector2i(6, 2))
+	assert_int(TestSupport.turn_count(view.get_latest_snapshot(), 1)).is_equal(2)
+
+
+func test_game_view_after_a_carried_object_leaves_the_carry_selection_moves_to_first_remaining() -> void:
+	var definition := TestSupport.make_floor(
+		PackedStringArray([
+			"##########",
+			"#........#",
+			"#........#",
+			"#........#",
+			"##########",
+		]),
+		Vector2i(2, 2),
+		[
+			TestSupport.make_spawn(&"torch", Vector2i(3, 2), 0, [&"Burning"]),
+			TestSupport.make_spawn(&"moss_tuft", Vector2i(1, 2)),
+		]
+	)
+	var harness := _m3_harness(definition)
+	var view := harness.attach_view(harness.host)
+	auto_free(view)
+	view.host_session()
+	view.handle_pick_up_pressed()
+	view.handle_map_click(_tile_center(Vector2i(3, 2)))
+	view.handle_pick_up_pressed()
+	view.handle_map_click(_tile_center(Vector2i(1, 2)))
+	assert_int(view.get_carried_objects().size()).is_equal(2)
+	view.select_carried_object(&"object_2")
+	assert_that(view.get_selected_object_id()).is_equal(&"object_2")
+	view.handle_throw_pressed()
+	view.handle_map_click(_tile_center(Vector2i(6, 2)))
+	assert_that(view.get_selected_object_id()).is_equal(&"object_1")
+
+
+func test_game_view_right_click_closes_throw_mode_and_leaves_the_object_carried_with_no_turn() -> void:
+	var definition := TestSupport.make_floor(
+		PackedStringArray(["##########", "#........#", "#........#", "##########"]),
+		Vector2i(2, 2),
+		[TestSupport.make_spawn(&"moss_tuft", Vector2i(3, 2))]
+	)
+	var harness := _m3_harness(definition)
+	var view := harness.attach_view(harness.host)
+	auto_free(view)
+	view.host_session()
+	view.handle_pick_up_pressed()
+	view.handle_map_click(_tile_center(Vector2i(3, 2)))
+	view.select_carried_object(&"object_1")
+	view.handle_throw_pressed()
+	view.handle_right_click(_tile_center(Vector2i(6, 2)))
+	assert_that(view.get_target_mode()).is_equal(GameView.TargetMode.NONE)
+	assert_int(view.get_carried_objects().size()).is_equal(1)
+	assert_int(TestSupport.turn_count(view.get_latest_snapshot(), 1)).is_equal(1)
+
+
+func test_game_view_throw_beyond_range_shows_target_out_of_range_and_keeps_object_carried() -> void:
+	var definition := TestSupport.make_floor(
+		PackedStringArray([
+			"############",
+			"#..........#",
+			"#..........#",
+			"#..........#",
+			"############",
+		]),
+		Vector2i(2, 2),
+		[TestSupport.make_spawn(&"moss_tuft", Vector2i(3, 2))]
+	)
+	var harness := _m3_harness(definition)
+	var view := harness.attach_view(harness.host)
+	auto_free(view)
+	view.host_session()
+	view.handle_pick_up_pressed()
+	view.handle_map_click(_tile_center(Vector2i(3, 2)))
+	view.select_carried_object(&"object_1")
+	view.handle_throw_pressed()
+	view.handle_map_click(_tile_center(Vector2i(9, 2)))
+	assert_str(view.get_message()).is_equal("Target out of range.")
+	assert_int(view.get_carried_objects().size()).is_equal(1)
+	assert_int(TestSupport.turn_count(view.get_latest_snapshot(), 1)).is_equal(1)
+
+
+func test_game_view_handle_right_click_lists_wooden_crate_name_health_and_tag_lines() -> void:
+	var harness := _m3_harness(DungeonCatalog.new().get_floor_one())
+	var view := harness.attach_view(harness.host)
+	auto_free(view)
+	view.host_session()
+	view.handle_right_click(_tile_center(Vector2i(6, 5)))
+	assert_array(view.get_inspector_lines()).contains_exactly([
+		"Wooden crate",
+		"3/3",
+		"Solid: blocks movement into its tile.",
+		"Flammable: catches Burning from nearby fire.",
+	])
+
+
+func test_game_view_handle_right_click_lists_moss_tuft_name_with_no_tag_lines() -> void:
+	var harness := _m3_harness(DungeonCatalog.new().get_floor_one())
+	var view := harness.attach_view(harness.host)
+	auto_free(view)
+	view.host_session()
+	view.handle_right_click(_tile_center(Vector2i(3, 2)))
+	assert_array(view.get_inspector_lines()).contains_exactly(["Moss tuft"])
+
+
+func test_game_view_handle_right_click_lists_two_objects_on_one_tile_separately() -> void:
+	var definition := TestSupport.make_floor(
+		PackedStringArray(["########", "#......#", "#......#", "########"]),
+		Vector2i(2, 2),
+		[
+			TestSupport.make_spawn(&"torch", Vector2i(3, 2), 0, [&"Burning"]),
+			TestSupport.make_spawn(&"moss_tuft", Vector2i(3, 2)),
+		]
+	)
+	var harness := _m3_harness(definition)
+	var view := harness.attach_view(harness.host)
+	auto_free(view)
+	view.host_session()
+	view.handle_right_click(_tile_center(Vector2i(3, 2)))
+	assert_array(view.get_inspector_lines()).contains_exactly([
+		"Torch",
+		"Burning: deals 1 damage each turn and ignites nearby Flammable objects.",
+		"",
+		"Moss tuft",
+	])
+
+
+func test_game_view_handle_right_click_sends_no_intent_and_passes_no_turn() -> void:
+	var harness := _m3_harness(DungeonCatalog.new().get_floor_one())
+	var view := harness.attach_view(harness.host)
+	auto_free(view)
+	view.host_session()
+	view.handle_right_click(_tile_center(Vector2i(6, 5)))
+	assert_int(TestSupport.turn_count(view.get_latest_snapshot(), 1)).is_equal(0)
+	assert_str(view.get_message()).is_empty()
+
+
+func test_game_view_handle_right_click_on_tile_with_no_objects_leaves_inspector_empty() -> void:
+	var harness := _m3_harness(TestSupport.open_room(8, 8, Vector2i(2, 2)))
+	var view := harness.attach_view(harness.host)
+	auto_free(view)
+	view.host_session()
+	view.handle_right_click(_tile_center(Vector2i(5, 5)))
+	assert_array(view.get_inspector_lines()).is_empty()
+
+
+func test_game_view_selecting_a_carried_object_lists_its_name_health_and_tag_lines() -> void:
+	var definition := TestSupport.make_floor(
+		PackedStringArray(["########", "#......#", "#......#", "########"]),
+		Vector2i(2, 2),
+		[TestSupport.make_spawn(&"wooden_crate", Vector2i(3, 2), 3, [&"Solid", &"Flammable"])]
+	)
+	var harness := _m3_harness(definition)
+	var view := harness.attach_view(harness.host)
+	auto_free(view)
+	view.host_session()
+	view.handle_pick_up_pressed()
+	view.handle_map_click(_tile_center(Vector2i(3, 2)))
+	view.select_carried_object(&"object_1")
+	assert_array(view.get_inspector_lines()).contains_exactly([
+		"Wooden crate",
+		"3/3",
+		"Solid: blocks movement into its tile.",
+		"Flammable: catches Burning from nearby fire.",
+	])
+
+
+func test_game_view_after_a_throw_adds_a_tag_the_inspector_lists_the_new_tag_line() -> void:
+	var definition := TestSupport.make_floor(
+		PackedStringArray([
+			"##########",
+			"#........#",
+			"#........#",
+			"#........#",
+			"##########",
+		]),
+		Vector2i(2, 2),
+		[
+			TestSupport.make_spawn(&"torch", Vector2i(3, 2), 0, [&"Burning"]),
+			TestSupport.make_spawn(&"moss_tuft", Vector2i(5, 2)),
+		]
+	)
+	var harness := _m3_harness(definition)
+	var view := harness.attach_view(harness.host)
+	auto_free(view)
+	view.host_session()
+	view.handle_pick_up_pressed()
+	view.handle_map_click(_tile_center(Vector2i(3, 2)))
+	view.select_carried_object(&"object_1")
+	view.handle_throw_pressed()
+	view.handle_map_click(_tile_center(Vector2i(5, 2)))
+	view.handle_right_click(_tile_center(Vector2i(5, 2)))
+	var lines := view.get_inspector_lines()
+	assert_bool(lines.has("Moss tuft")).is_true()
+	assert_int(_count_line(lines, "Burning: deals 1 damage each turn and ignites nearby Flammable objects.")).is_equal(2)
+
+
+func test_game_view_get_entity_visual_gives_a_slime_and_a_wooden_crate_different_shapes_and_colors() -> void:
+	var harness := _m3_harness(DungeonCatalog.new().get_floor_one())
+	var view := harness.attach_view(harness.host)
+	auto_free(view)
+	var slime := view.get_entity_visual(&"slime")
+	var crate := view.get_entity_visual(&"wooden_crate")
+	assert_object(slime).is_not_null()
+	assert_object(crate).is_not_null()
+	if slime == null or crate == null:
+		return
+	assert_bool(slime.shape != crate.shape).is_true()
+	assert_bool(slime.color != crate.color).is_true()
+
+
+func test_game_view_get_entity_visual_covers_every_floor_one_kind_plus_the_armored_brute() -> void:
+	var harness := _m3_harness(DungeonCatalog.new().get_floor_one())
+	var view := harness.attach_view(harness.host)
+	auto_free(view)
+	var neutral := view.get_entity_visual(&"unmapped_kind")
+	assert_object(neutral).is_not_null()
+	if neutral == null:
+		return
+	var expected: Dictionary[StringName, EntityVisual.Shape] = {
+		&"player": EntityVisual.Shape.ROUNDED_SQUARE,
+		&"slime": EntityVisual.Shape.CIRCLE,
+		&"armored_brute": EntityVisual.Shape.WIDE_RECTANGLE,
+		&"campfire": EntityVisual.Shape.TRIANGLE,
+		&"torch": EntityVisual.Shape.VERTICAL_BAR,
+		&"wooden_crate": EntityVisual.Shape.SQUARE,
+		&"water_puddle": EntityVisual.Shape.OVAL,
+		&"water_flask": EntityVisual.Shape.ROUNDED_SQUARE,
+		&"edible_ration": EntityVisual.Shape.DIAMOND,
+		&"clay_pot": EntityVisual.Shape.TRAPEZOID,
+		&"heavy_stone": EntityVisual.Shape.HEXAGON,
+		&"moss_tuft": EntityVisual.Shape.CLUSTER,
+	}
+	for kind: StringName in expected:
+		var visual := view.get_entity_visual(kind)
+		assert_object(visual).is_not_null()
+		if visual == null:
+			continue
+		assert_that(visual.shape).is_equal(expected[kind])
+		assert_bool(visual.color != neutral.color).is_true()
+
+
+func test_game_view_get_entity_visual_gives_documented_neutral_visual_to_unknown_kind() -> void:
+	var harness := _m3_harness(DungeonCatalog.new().get_floor_one())
+	var view := harness.attach_view(harness.host)
+	auto_free(view)
+	var visual := view.get_entity_visual(&"unmapped_kind")
+	assert_object(visual).is_not_null()
+	if visual != null:
+		assert_that(visual.shape).is_equal(EntityVisual.Shape.NEUTRAL)
+
+
+func test_game_view_get_entity_health_text_returns_damaged_brute_health_and_empty_for_torch() -> void:
+	var harness := _m3_harness(DungeonCatalog.new().get_floor_one())
+	var view := harness.attach_view(harness.host)
+	auto_free(view)
+	var brute := EntityState.new()
+	brute.kind = &"armored_brute"
+	brute.health = 5
+	brute.max_health = 8
+	var torch := EntityState.new()
+	torch.kind = &"torch"
+	torch.health = 0
+	torch.max_health = 0
+	assert_str(view.get_entity_health_text(brute)).is_equal("5/8")
+	assert_str(view.get_entity_health_text(torch)).is_empty()
+
+
+func _m3_harness(definition: FloorDefinition) -> MultiPeerHarness:
+	var catalog: DungeonCatalog = FixtureCatalog.new(definition)
+	return MultiPeerHarness.new(catalog)
+
+
+func _attack_floor() -> FloorDefinition:
+	return TestSupport.make_floor(
+		PackedStringArray(["########", "#......#", "#......#", "#......#", "########"]),
+		Vector2i(2, 2),
+		[],
+		[TestSupport.make_spawn(&"slime", Vector2i(3, 2), 3)]
+	)
+
+
+func _count_line(lines: Array[String], expected: String) -> int:
+	var count := 0
+	for line: String in lines:
+		if line == expected:
+			count += 1
+	return count

@@ -52,6 +52,37 @@ func add_character(
 	return entity
 
 
+func get_entity(entity_id: StringName) -> EntityState:
+	assert(false, "WorldState.get_entity is not implemented yet")
+	return null
+
+
+func get_carried_objects(slot: int) -> Array[EntityState]:
+	assert(false, "WorldState.get_carried_objects is not implemented yet")
+	var empty: Array[EntityState] = []
+	return empty
+
+
+func attach_object(entity_id: StringName, slot: int) -> void:
+	assert(false, "WorldState.attach_object is not implemented yet")
+
+
+func detach_object(entity_id: StringName, position: Vector2i) -> void:
+	assert(false, "WorldState.detach_object is not implemented yet")
+
+
+func damage_entity(entity_id: StringName, amount: int) -> void:
+	assert(false, "WorldState.damage_entity is not implemented yet")
+
+
+func remove_entity(entity_id: StringName) -> void:
+	assert(false, "WorldState.remove_entity is not implemented yet")
+
+
+func add_tag(entity_id: StringName, tag: StringName) -> void:
+	assert(false, "WorldState.add_tag is not implemented yet")
+
+
 func get_character(slot: int) -> EntityState:
 	for floor_number: int in _floors:
 		for entity: EntityState in _floors[floor_number].entities:

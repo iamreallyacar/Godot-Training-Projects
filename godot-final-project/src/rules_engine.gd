@@ -64,6 +64,26 @@ func request_wait(slot: int) -> ActionOutcome:
 	return _accepted(true)
 
 
+func request_attack(slot: int, target: Vector2i) -> ActionOutcome:
+	assert(false, "RulesEngine.request_attack is not implemented yet")
+	return _silent_refusal()
+
+
+func request_pick_up(slot: int, object_id: StringName) -> ActionOutcome:
+	assert(false, "RulesEngine.request_pick_up is not implemented yet")
+	return _silent_refusal()
+
+
+func request_drop(slot: int, object_id: StringName) -> ActionOutcome:
+	assert(false, "RulesEngine.request_drop is not implemented yet")
+	return _silent_refusal()
+
+
+func request_throw(slot: int, object_id: StringName, target: Vector2i) -> ActionOutcome:
+	assert(false, "RulesEngine.request_throw is not implemented yet")
+	return _silent_refusal()
+
+
 func request_toggle_hold(slot: int) -> ActionOutcome:
 	var character := _world.get_character(slot)
 	if character == null:

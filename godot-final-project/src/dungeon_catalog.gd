@@ -53,6 +53,16 @@ func _floor_one_creatures() -> Array[EntitySpawn]:
 	return creatures
 
 
+func get_kind_name(kind: StringName) -> String:
+	assert(false, "DungeonCatalog.get_kind_name is not implemented yet")
+	return ""
+
+
+func get_tag_explanation(tag: StringName) -> String:
+	assert(false, "DungeonCatalog.get_tag_explanation is not implemented yet")
+	return ""
+
+
 func _make_spawn(
 	kind: StringName, position: Vector2i, max_health: int, tags: Array[StringName]
 ) -> EntitySpawn:

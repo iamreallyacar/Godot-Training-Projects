@@ -6,6 +6,13 @@ enum Screen {
 	SESSION,
 }
 
+enum TargetMode {
+	NONE,
+	ATTACK,
+	PICK_UP,
+	THROW,
+}
+
 const TILE_SIZE := 48
 const MAP_ORIGIN := Vector2(256, 72)
 const INVALID_TILE := Vector2i(-1, -1)
@@ -196,6 +203,72 @@ func backspace_address() -> void:
 func clear_address() -> void:
 	_address = ""
 	_refresh_ui()
+
+
+func handle_attack_pressed() -> void:
+	assert(false, "GameView.handle_attack_pressed is not implemented yet")
+
+
+func handle_pick_up_pressed() -> void:
+	assert(false, "GameView.handle_pick_up_pressed is not implemented yet")
+
+
+func handle_drop_pressed() -> void:
+	assert(false, "GameView.handle_drop_pressed is not implemented yet")
+
+
+func handle_throw_pressed() -> void:
+	assert(false, "GameView.handle_throw_pressed is not implemented yet")
+
+
+func handle_cancel_pressed() -> void:
+	assert(false, "GameView.handle_cancel_pressed is not implemented yet")
+
+
+func handle_right_click(screen_position: Vector2) -> void:
+	assert(false, "GameView.handle_right_click is not implemented yet")
+
+
+func select_carried_object(object_id: StringName) -> void:
+	assert(false, "GameView.select_carried_object is not implemented yet")
+
+
+func get_selected_object_id() -> StringName:
+	assert(false, "GameView.get_selected_object_id is not implemented yet")
+	return &""
+
+
+func get_carried_objects() -> Array[EntityState]:
+	assert(false, "GameView.get_carried_objects is not implemented yet")
+	var empty: Array[EntityState] = []
+	return empty
+
+
+func get_carried_labels() -> Array[String]:
+	assert(false, "GameView.get_carried_labels is not implemented yet")
+	var empty: Array[String] = []
+	return empty
+
+
+func get_inspector_lines() -> Array[String]:
+	assert(false, "GameView.get_inspector_lines is not implemented yet")
+	var empty: Array[String] = []
+	return empty
+
+
+func get_target_mode() -> TargetMode:
+	assert(false, "GameView.get_target_mode is not implemented yet")
+	return TargetMode.NONE
+
+
+func get_entity_visual(kind: StringName) -> EntityVisual:
+	assert(false, "GameView.get_entity_visual is not implemented yet")
+	return EntityVisual.new()
+
+
+func get_entity_health_text(entity: EntityState) -> String:
+	assert(false, "GameView.get_entity_health_text is not implemented yet")
+	return ""
 
 
 func _process(_delta: float) -> void:

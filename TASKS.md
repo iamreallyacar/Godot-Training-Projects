@@ -2,7 +2,7 @@
 
 ## STATUS
 
-- Current phase: Phase 6 (Tests)
+- Current phase: Phase 7 (Implementation)
 - Active milestone: M3
 - Approvals:
   - Phase 0 (Brief): 2026-12-11
@@ -17,6 +17,7 @@
   - Phase 6 (Tests, M2): 2026-12-11
   - Phase 7 (Implementation, M2): 2026-12-11
   - Phase 5 (Module design, M3): 2026-12-12
+  - Phase 6 (Tests, M3): 2026-12-12
 
 ## MILESTONES
 
@@ -71,8 +72,8 @@
 
 ## HANDOVER
 
-- Stopped at: M3 Phase 5 (Module design) approved on 2026-12-12 at the Phase 5 gate and committed. Dungeon Catalog, World State, Rules Engine, Network Session, and Game View module designs all passed their fresh reviews, tasks T-34 through T-48 are appended, ARCHITECTURE.md SYS-6 step 3 now matches SYSTEM.md SYS-6, and the self-tile throw silent refusal is recorded.
-- Next step: Start Phase 6 (Tests) for M3 in a fresh session. Load the testing skill, read TESTING.md and the five M3 module design files, and write the failing unit, integration, system, and acceptance tests for T-34 through T-48 before implementation.
+- Stopped at: M3 Phase 6 (Tests) approved on 2026-12-12 at the Phase 6 gate and committed. TESTING.md records the M3 level commands, trace coverage, Phase 6 stubs, and exact-value notes. The 108 new M3 tests cover T-34 through T-48 across unit, integration, system, and acceptance; all 108 fail through the Phase 6 stubs while the 206 M1 and M2 tests pass with 0 orphans. The fresh testing review passed on round 3 with no findings.
+- Next step: Start Phase 7 (Implementation) for M3 in a fresh session. Load the implementation skill, read TASKS.md and the five M3 module design files, then replace the Phase 6 stubs with the smallest implementation that makes the T-34 through T-48 tests pass without weakening any test, and finish with the M3 milestone checks.
 
 ## TASK LIST
 

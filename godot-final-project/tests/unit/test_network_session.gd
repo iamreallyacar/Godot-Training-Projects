@@ -687,3 +687,153 @@ func _has_session_ended_notice(notices: Array[SessionNotice], message: String) -
 		if notice.kind == SessionNotice.Kind.SESSION_ENDED and notice.message == message:
 			return true
 	return false
+
+
+func test_network_session_client_attack_intent_reaches_host_and_resolves_for_sender_slot() -> void:
+	var definition := TestSupport.make_floor(
+		PackedStringArray(["########", "#......#", "#......#", "#......#", "########"]),
+		Vector2i(2, 2),
+		[],
+		[TestSupport.make_spawn(&"slime", Vector2i(3, 2), 3)]
+	)
+	var harness := _m3_started_host(definition)
+	var client := harness.make_client()
+	client.network.join_session("")
+	harness.pump()
+	harness.host.network.send_wait()
+	harness.pump()
+	assert_int(TestSupport.turn_slot(harness.host_world.get_snapshot(), 1)).is_equal(2)
+	var sent := client.network.send_attack(Vector2i(3, 2))
+	assert_bool(sent).is_true()
+	harness.pump()
+	assert_object(TestSupport.entity_by_id(harness.host_world.get_snapshot(), &"creature_1")).is_null()
+	assert_int(TestSupport.turn_count(harness.host_world.get_snapshot(), 1)).is_equal(2)
+
+
+func test_network_session_client_pick_up_intent_reaches_host_and_resolves_for_sender_slot() -> void:
+	var definition := TestSupport.make_floor(
+		PackedStringArray(["########", "#......#", "#......#", "#......#", "########"]),
+		Vector2i(2, 2),
+		[TestSupport.make_spawn(&"moss_tuft", Vector2i(3, 2))]
+	)
+	var harness := _m3_started_host(definition)
+	var client := harness.make_client()
+	client.network.join_session("")
+	harness.pump()
+	harness.host.network.send_wait()
+	harness.pump()
+	var sent := client.network.send_pick_up(&"object_1")
+	assert_bool(sent).is_true()
+	harness.pump()
+	var carried := harness.host_world.get_carried_objects(2)
+	assert_int(carried.size()).is_equal(1)
+	if carried.size() == 1:
+		assert_that(carried[0].id).is_equal(&"object_1")
+
+
+func test_network_session_client_drop_intent_reaches_host_and_resolves_for_sender_slot() -> void:
+	var definition := TestSupport.make_floor(
+		PackedStringArray(["########", "#......#", "#......#", "#......#", "########"]),
+		Vector2i(2, 2),
+		[TestSupport.make_spawn(&"moss_tuft", Vector2i(3, 2))]
+	)
+	var harness := _m3_started_host(definition)
+	var client := harness.make_client()
+	client.network.join_session("")
+	harness.pump()
+	harness.host.network.send_wait()
+	harness.pump()
+	client.network.send_pick_up(&"object_1")
+	harness.pump()
+	harness.host.network.send_wait()
+	harness.pump()
+	var sent := client.network.send_drop(&"object_1")
+	assert_bool(sent).is_true()
+	harness.pump()
+	var dropped := harness.host_world.get_entity(&"object_1")
+	assert_object(dropped).is_not_null()
+	if dropped != null:
+		assert_that(dropped.position).is_equal(definition.entrance)
+		assert_int(dropped.carrier_slot).is_equal(-1)
+	assert_array(harness.host_world.get_carried_objects(2)).is_empty()
+
+
+func test_network_session_client_throw_intent_reaches_host_and_resolves_for_sender_slot() -> void:
+	var definition := TestSupport.make_floor(
+		PackedStringArray([
+			"##########",
+			"#........#",
+			"#........#",
+			"#........#",
+			"##########",
+		]),
+		Vector2i(2, 2),
+		[TestSupport.make_spawn(&"moss_tuft", Vector2i(3, 2))]
+	)
+	var harness := _m3_started_host(definition)
+	var client := harness.make_client()
+	client.network.join_session("")
+	harness.pump()
+	harness.host.network.send_wait()
+	harness.pump()
+	client.network.send_pick_up(&"object_1")
+	harness.pump()
+	harness.host.network.send_wait()
+	harness.pump()
+	var sent := client.network.send_throw(&"object_1", Vector2i(6, 2))
+	assert_bool(sent).is_true()
+	harness.pump()
+	var thrown := harness.host_world.get_entity(&"object_1")
+	assert_object(thrown).is_not_null()
+	if thrown != null:
+		assert_that(thrown.position).is_equal(Vector2i(6, 2))
+		assert_int(thrown.carrier_slot).is_equal(-1)
+
+
+func test_network_session_m3_send_methods_return_false_without_a_session() -> void:
+	var harness := MultiPeerHarness.new(DungeonCatalog.new())
+	assert_bool(harness.host.network.send_attack(Vector2i(3, 2))).is_false()
+	assert_bool(harness.host.network.send_pick_up(&"object_1")).is_false()
+	assert_bool(harness.host.network.send_drop(&"object_1")).is_false()
+	assert_bool(harness.host.network.send_throw(&"object_1", Vector2i(3, 2))).is_false()
+
+
+func test_session_codec_outcome_round_trip_preserves_carrier_slot_and_a_carried_object() -> void:
+	var floor := FloorSnapshot.new()
+	floor.number = 1
+	floor.turn_count = 2
+	floor.turn_slot = 1
+	var carried := EntityState.new()
+	carried.id = &"object_1"
+	carried.kind = &"torch"
+	carried.category = EntityState.Category.OBJECT
+	carried.floor_number = 1
+	carried.position = Vector2i(2, 2)
+	carried.carrier_slot = 2
+	var tags: Array[StringName] = [&"Burning"]
+	carried.tags = tags
+	var entities: Array[EntityState] = [carried]
+	floor.entities = entities
+	var floors: Array[FloorSnapshot] = [floor]
+	var snapshot := WorldSnapshot.new()
+	snapshot.floors = floors
+	var outcome := ActionOutcome.new()
+	outcome.accepted = true
+	outcome.snapshot = snapshot
+	var decoded := SessionCodec.decode_outcome(SessionCodec.encode_outcome(outcome))
+	assert_object(decoded).is_not_null()
+	if decoded == null:
+		return
+	var decoded_carried := TestSupport.entity_by_id(decoded.snapshot, &"object_1")
+	assert_object(decoded_carried).is_not_null()
+	if decoded_carried != null:
+		assert_int(decoded_carried.carrier_slot).is_equal(2)
+		assert_array(decoded_carried.tags).contains_exactly([&"Burning"])
+
+
+func _m3_started_host(definition: FloorDefinition) -> MultiPeerHarness:
+	var catalog: DungeonCatalog = FixtureCatalog.new(definition)
+	var harness := MultiPeerHarness.new(catalog)
+	var result := harness.host.network.host_session()
+	assert_bool(result.ok).is_true()
+	return harness
