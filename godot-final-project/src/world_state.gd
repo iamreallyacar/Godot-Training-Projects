@@ -9,6 +9,15 @@ class FloorState:
 	var entities: Array[EntityState] = []
 
 var _floors: Dictionary[int, FloorState] = {}
+var _victory_reached: bool = false
+
+
+func is_victory_reached() -> bool:
+	return _victory_reached
+
+
+func set_victory_reached(reached: bool) -> void:
+	_victory_reached = reached
 
 
 func seed_floor(definition: FloorDefinition) -> void:
@@ -17,13 +26,14 @@ func seed_floor(definition: FloorDefinition) -> void:
 	floor_state.turn_count = 0
 	floor_state.turn_slot = 0
 	floor_state.held_slots = []
+	var id_prefix := "" if definition.number == 1 else "f%d_" % definition.number
 	for index: int in definition.object_spawns.size():
-		var object_id := StringName("object_%d" % (index + 1))
+		var object_id := StringName("%sobject_%d" % [id_prefix, index + 1])
 		floor_state.entities.append(
 			_make_entity(object_id, definition.object_spawns[index], EntityState.Category.OBJECT, definition.number)
 		)
 	for index: int in definition.creature_spawns.size():
-		var creature_id := StringName("creature_%d" % (index + 1))
+		var creature_id := StringName("%screature_%d" % [id_prefix, index + 1])
 		floor_state.entities.append(
 			_make_entity(creature_id, definition.creature_spawns[index], EntityState.Category.CREATURE, definition.number)
 		)
@@ -167,6 +177,55 @@ func get_character_slots_on_floor(floor_number: int) -> Array[int]:
 	return slots
 
 
+func get_all_character_slots() -> Array[int]:
+	var slots: Array[int] = []
+	for floor_number: int in _floors:
+		for entity: EntityState in _floors[floor_number].entities:
+			if entity.category == EntityState.Category.CHARACTER:
+				slots.append(entity.owner_slot)
+	slots.sort()
+	return slots
+
+
+func move_character_to_floor(slot: int, target_floor: int, target_position: Vector2i) -> void:
+	var character := get_character(slot)
+	assert(character != null, "move_character_to_floor requires an admitted slot")
+	if character == null:
+		return
+	assert(_floors.has(target_floor), "move_character_to_floor requires an existing target floor")
+	if not _floors.has(target_floor):
+		return
+	var old_floor := character.floor_number
+	if old_floor == target_floor:
+		move_entity(character.id, target_position)
+		return
+	var source_state := _floors[old_floor]
+	var dest_state := _floors[target_floor]
+	var kept: Array[EntityState] = []
+	var moved: Array[EntityState] = []
+	for entity: EntityState in source_state.entities:
+		var is_character := entity.category == EntityState.Category.CHARACTER and entity.owner_slot == slot
+		var is_carried := entity.category == EntityState.Category.OBJECT and entity.carrier_slot == slot
+		if is_character or is_carried:
+			entity.floor_number = target_floor
+			entity.position = target_position
+			moved.append(entity)
+		else:
+			kept.append(entity)
+	source_state.entities = kept
+	source_state.held_slots.erase(slot)
+	for entity: EntityState in moved:
+		dest_state.entities.append(entity)
+
+
+func restore_character_health(slot: int) -> void:
+	var character := get_character(slot)
+	assert(character != null, "restore_character_health requires an admitted slot")
+	if character == null:
+		return
+	character.health = character.max_health
+
+
 func get_turn_slot(floor_number: int) -> int:
 	if not _floors.has(floor_number):
 		return 0
@@ -235,8 +294,13 @@ func complete_turn(floor_number: int) -> void:
 
 func get_snapshot() -> WorldSnapshot:
 	var snapshot := WorldSnapshot.new()
+	snapshot.victory_reached = _victory_reached
 	var floors: Array[FloorSnapshot] = []
+	var floor_numbers: Array[int] = []
 	for floor_number: int in _floors:
+		floor_numbers.append(floor_number)
+	floor_numbers.sort()
+	for floor_number: int in floor_numbers:
 		var floor_state := _floors[floor_number]
 		var floor_snapshot := FloorSnapshot.new()
 		floor_snapshot.number = floor_state.number

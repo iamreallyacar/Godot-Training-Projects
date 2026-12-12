@@ -100,29 +100,34 @@ func test_SYS_24_floor_one_matches_fixed_layout_and_starting_contents() -> void:
 	assert_that(render_state.floor.size).is_equal(Vector2i(16, 12))
 	assert_that(render_state.floor.entrance).is_equal(Vector2i(2, 9))
 	assert_that(render_state.floor.tiles[10][14]).is_equal(">")
-	assert_int(render_state.snapshot.floors.size()).is_equal(1)
-	var snapshot := render_state.snapshot
-	assert_int(TestSupport.entities_of_kind(snapshot, &"campfire").size()).is_equal(1)
-	assert_int(TestSupport.entities_of_kind(snapshot, &"torch").size()).is_equal(1)
-	assert_int(TestSupport.entities_of_kind(snapshot, &"wooden_crate").size()).is_equal(2)
-	assert_int(TestSupport.entities_of_kind(snapshot, &"water_puddle").size()).is_equal(1)
-	assert_int(TestSupport.entities_of_kind(snapshot, &"water_flask").size()).is_equal(1)
-	assert_int(TestSupport.entities_of_kind(snapshot, &"edible_ration").size()).is_equal(1)
-	assert_int(TestSupport.entities_of_kind(snapshot, &"clay_pot").size()).is_equal(1)
-	assert_int(TestSupport.entities_of_kind(snapshot, &"heavy_stone").size()).is_equal(1)
-	assert_int(TestSupport.entities_of_kind(snapshot, &"moss_tuft").size()).is_equal(2)
-	assert_int(TestSupport.entities_of_kind(snapshot, &"slime").size()).is_equal(2)
-	var campfire := TestSupport.entities_of_kind(snapshot, &"campfire")
+	assert_int(render_state.snapshot.floors.size()).is_equal(5)
+	var floor_one := TestSupport.floor_of(render_state.snapshot, 1)
+	assert_object(floor_one).is_not_null()
+	if floor_one == null:
+		return
+	var floor_one_snapshot := WorldSnapshot.new()
+	var single_floor: Array[FloorSnapshot] = [floor_one]
+	floor_one_snapshot.floors = single_floor
+	assert_int(TestSupport.entities_of_kind(floor_one_snapshot, &"campfire").size()).is_equal(1)
+	assert_int(TestSupport.entities_of_kind(floor_one_snapshot, &"torch").size()).is_equal(1)
+	assert_int(TestSupport.entities_of_kind(floor_one_snapshot, &"wooden_crate").size()).is_equal(2)
+	assert_int(TestSupport.entities_of_kind(floor_one_snapshot, &"water_puddle").size()).is_equal(1)
+	assert_int(TestSupport.entities_of_kind(floor_one_snapshot, &"water_flask").size()).is_equal(1)
+	assert_int(TestSupport.entities_of_kind(floor_one_snapshot, &"edible_ration").size()).is_equal(1)
+	assert_int(TestSupport.entities_of_kind(floor_one_snapshot, &"clay_pot").size()).is_equal(1)
+	assert_int(TestSupport.entities_of_kind(floor_one_snapshot, &"heavy_stone").size()).is_equal(1)
+	assert_int(TestSupport.entities_of_kind(floor_one_snapshot, &"moss_tuft").size()).is_equal(2)
+	assert_int(TestSupport.entities_of_kind(floor_one_snapshot, &"slime").size()).is_equal(2)
+	var campfire := TestSupport.entities_of_kind(floor_one_snapshot, &"campfire")
 	if not campfire.is_empty():
 		assert_array(campfire[0].tags).contains_exactly([&"Burning"])
-	var crates := TestSupport.entities_of_kind(snapshot, &"wooden_crate")
+	var crates := TestSupport.entities_of_kind(floor_one_snapshot, &"wooden_crate")
 	for crate: EntityState in crates:
 		assert_int(crate.health).is_equal(3)
 		assert_int(crate.max_health).is_equal(3)
 		assert_array(crate.tags).contains_exactly([&"Solid", &"Flammable"])
-	for floor: FloorSnapshot in snapshot.floors:
-		for entity: EntityState in floor.entities:
-			assert_bool(render_state.floor.is_floor_tile(entity.position)).is_true()
+	for entity: EntityState in floor_one.entities:
+		assert_bool(render_state.floor.is_floor_tile(entity.position)).is_true()
 
 
 func test_SYS_28_project_uses_godot_4_7_2_gl_compatibility_and_boots_main_scene() -> void:

@@ -735,3 +735,53 @@ func test_world_state_remove_character_removes_its_carried_objects_with_it() -> 
 	assert_object(crate).is_not_null()
 	if crate != null:
 		assert_that(crate.position).is_equal(Vector2i(1, 1))
+
+
+func test_world_state_seed_floor_assigns_unique_ids_across_five_floors() -> void:
+	var catalog := DungeonCatalog.new()
+	var world := WorldState.new()
+	for floor: FloorDefinition in catalog.get_all_floors():
+		world.seed_floor(floor)
+	var snapshot := world.get_snapshot()
+	assert_int(snapshot.floors.size()).is_equal(5)
+	var seen: Dictionary[StringName, bool] = {}
+	for floor: FloorSnapshot in snapshot.floors:
+		for entity: EntityState in floor.entities:
+			assert_bool(seen.has(entity.id)).is_false()
+			seen[entity.id] = true
+
+
+func test_world_state_move_character_to_floor_moves_carried_objects_and_clears_old_hold() -> void:
+	var catalog := DungeonCatalog.new()
+	var world := WorldState.new()
+	world.seed_floor(catalog.get_floor_one())
+	world.seed_floor(catalog.get_floor_two())
+	world.add_character(1, 1, &"player", Vector2i(2, 9), 20)
+	world.attach_object(&"object_2", 1)
+	world.toggle_hold(1, 1)
+	world.move_character_to_floor(1, 2, Vector2i(1, 1))
+	var character := world.get_character(1)
+	assert_object(character).is_not_null()
+	if character != null:
+		assert_int(character.floor_number).is_equal(2)
+		assert_that(character.position).is_equal(Vector2i(1, 1))
+	var carried := world.get_carried_objects(1)
+	assert_int(carried.size()).is_equal(1)
+	if carried.size() == 1:
+		assert_int(carried[0].floor_number).is_equal(2)
+		assert_that(carried[0].position).is_equal(Vector2i(1, 1))
+	assert_bool(world.is_floor_held(1)).is_false()
+	assert_array(world.get_character_slots_on_floor(1)).is_empty()
+	assert_array(world.get_character_slots_on_floor(2)).contains_exactly([1])
+
+
+func test_world_state_victory_reached_and_restore_health_are_reflected_in_snapshot() -> void:
+	var world := WorldState.new()
+	world.seed_floor(TestSupport.open_room(5, 5, Vector2i(2, 2)))
+	world.add_character(1, 1, &"player", Vector2i(2, 2), 20)
+	world.damage_entity(&"player_1", 15)
+	world.restore_character_health(1)
+	assert_int(world.get_character(1).health).is_equal(20)
+	assert_bool(world.get_snapshot().victory_reached).is_false()
+	world.set_victory_reached(true)
+	assert_bool(world.get_snapshot().victory_reached).is_true()

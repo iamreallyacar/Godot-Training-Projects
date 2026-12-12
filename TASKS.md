@@ -371,7 +371,7 @@
   - Component: Dungeon Catalog, Game View
   - Done when: Floors 1–5 match their SYS-24 sizes, starting objects/creatures/tags/health, bidirectional stair pairings, and Floor 5 goal; display names and visuals cover every new kind; and `verify.sh` exits 0
 
-- [ ] T-50: Extend World State, SessionCodec, and Rules Engine for five-floor seeding and multi-floor operations
+- [x] T-50: Extend World State, SessionCodec, and Rules Engine for five-floor seeding and multi-floor operations
   - Milestone: M4
   - Component: World State, Network Session, Rules Engine
   - Done when: session admission seeds all five floors with globally unique entity IDs, multi-floor queries/actions/codec preserve floor state and `victory_reached`, outdated M1 single-floor assertion is scoped to Floor 1, and `verify.sh` exits 0

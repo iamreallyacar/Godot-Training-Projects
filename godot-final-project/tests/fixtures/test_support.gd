@@ -20,13 +20,24 @@ static func make_floor(
 	tiles: PackedStringArray,
 	entrance: Vector2i,
 	objects: Array[EntitySpawn] = [],
-	creatures: Array[EntitySpawn] = []
+	creatures: Array[EntitySpawn] = [],
+	number: int = 1
 ) -> FloorDefinition:
 	var definition := FloorDefinition.new()
-	definition.number = 1
+	definition.number = number
 	definition.size = Vector2i(tiles[0].length(), tiles.size())
 	definition.tiles = tiles.duplicate()
 	definition.entrance = entrance
+	for y: int in tiles.size():
+		var row := tiles[y]
+		for x: int in row.length():
+			var cell := row[x]
+			if cell == "<":
+				definition.stairs_up = Vector2i(x, y)
+			elif cell == ">":
+				definition.stairs_down = Vector2i(x, y)
+			elif cell == "G":
+				definition.goal = Vector2i(x, y)
 	definition.object_spawns = objects.duplicate()
 	definition.creature_spawns = creatures.duplicate()
 	return definition

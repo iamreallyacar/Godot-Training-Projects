@@ -1169,6 +1169,26 @@ func test_rules_engine_throw_at_the_character_own_tile_is_refused_silently_with_
 	assert_int(TestSupport.turn_count(outcome.snapshot, 1)).is_equal(0)
 
 
+func test_rules_engine_admit_player_seeds_all_five_floors_and_supports_movement_on_floor_two() -> void:
+	var harness := TestSupport.make_engine_harness(DungeonCatalog.new())
+	var admitted := harness.rules.admit_player(1)
+	assert_bool(admitted.accepted).is_true()
+	assert_int(admitted.snapshot.floors.size()).is_equal(5)
+	harness.world.move_character_to_floor(1, 2, Vector2i(1, 1))
+	harness.world.set_turn_slot(1, 0)
+	harness.world.set_turn_slot(2, 1)
+	var moved := harness.rules.request_move(1, Vector2i(3, 1))
+	assert_bool(moved.accepted).is_true()
+	assert_bool(moved.turn_ended).is_true()
+	var character := TestSupport.character_for_slot(moved.snapshot, 1)
+	assert_object(character).is_not_null()
+	if character != null:
+		assert_int(character.floor_number).is_equal(2)
+		assert_that(character.position).is_equal(Vector2i(2, 1))
+	assert_int(TestSupport.turn_count(moved.snapshot, 2)).is_equal(1)
+	assert_int(TestSupport.turn_count(moved.snapshot, 1)).is_equal(0)
+
+
 func _m3_harness(definition: FloorDefinition, player_count: int = 1) -> EngineHarness:
 	var catalog: DungeonCatalog = FixtureCatalog.new(definition)
 	var harness := TestSupport.make_engine_harness(catalog)

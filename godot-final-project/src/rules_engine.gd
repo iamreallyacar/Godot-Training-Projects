@@ -17,7 +17,7 @@ const THROW_DAMAGE := 3
 
 var _catalog: DungeonCatalog
 var _world: WorldState
-var _floor_one: FloorDefinition = null
+var _floors: Dictionary[int, FloorDefinition] = {}
 
 
 func _init(catalog: DungeonCatalog, world: WorldState) -> void:
@@ -26,15 +26,14 @@ func _init(catalog: DungeonCatalog, world: WorldState) -> void:
 
 
 func admit_player(slot: int) -> ActionOutcome:
-	if _floor_one == null:
-		_floor_one = _catalog.get_floor_one()
-		_world.seed_floor(_floor_one)
+	_ensure_seeded()
+	var floor_one := _floor_definition(1)
 	if _world.get_character(slot) == null:
-		_world.add_character(slot, 1, &"player", _floor_one.entrance, 20)
-	if _world.get_turn_slot(_floor_one.number) == 0:
-		var slots := _world.get_character_slots_on_floor(_floor_one.number)
+		_world.add_character(slot, 1, &"player", floor_one.entrance, 20)
+	if _world.get_turn_slot(1) == 0:
+		var slots := _world.get_character_slots_on_floor(1)
 		if not slots.is_empty():
-			_world.set_turn_slot(_floor_one.number, slots[0])
+			_world.set_turn_slot(1, slots[0])
 	return _accepted(false)
 
 
@@ -47,7 +46,7 @@ func request_move(slot: int, target: Vector2i) -> ActionOutcome:
 		return _refusal("Time is held.", slot)
 	if _world.get_turn_slot(floor_number) != slot:
 		return _refusal("Not your turn.", slot)
-	var first_step := _find_first_step(character.position, target, character.id)
+	var first_step := _find_first_step(floor_number, character.position, target, character.id)
 	if first_step == INVALID_STEP:
 		return _refusal("No reachable path.", slot)
 	_world.move_entity(character.id, first_step)
@@ -77,7 +76,8 @@ func request_attack(slot: int, target: Vector2i) -> ActionOutcome:
 		return _refusal("Time is held.", slot)
 	if _world.get_turn_slot(floor_number) != slot:
 		return _refusal("Not your turn.", slot)
-	if not _floor_one.is_floor_tile(target) or not _is_adjacent(character.position, target):
+	var floor := _floor_definition(floor_number)
+	if floor == null or not floor.is_floor_tile(target) or not _is_adjacent(character.position, target):
 		return _refusal("No target in range.", slot)
 	var creature := _first_creature_at(floor_number, target)
 	if creature == null:
@@ -149,7 +149,8 @@ func request_throw(slot: int, object_id: StringName, target: Vector2i) -> Action
 	assert(object != null, "request_throw requires a carried object")
 	if object == null:
 		return _silent_refusal()
-	if not _floor_one.is_floor_tile(target) or target == character.position:
+	var floor := _floor_definition(floor_number)
+	if floor == null or not floor.is_floor_tile(target) or target == character.position:
 		return _silent_refusal()
 	if _throw_distance(character.position, target) > THROW_RANGE:
 		return _refusal("Target out of range.", slot)
@@ -190,12 +191,27 @@ func remove_player(slot: int) -> ActionOutcome:
 	return _accepted(false)
 
 
-func _find_first_step(start: Vector2i, target: Vector2i, moving_id: StringName) -> Vector2i:
+func _ensure_seeded() -> void:
+	if not _floors.is_empty():
+		return
+	for floor: FloorDefinition in _catalog.get_all_floors():
+		_floors[floor.number] = floor
+		_world.seed_floor(floor)
+
+
+func _floor_definition(floor_number: int) -> FloorDefinition:
+	return _floors.get(floor_number, null)
+
+
+func _find_first_step(
+	floor_number: int, start: Vector2i, target: Vector2i, moving_id: StringName
+) -> Vector2i:
 	if start == target:
 		return INVALID_STEP
-	if not _floor_one.is_floor_tile(target):
+	var floor := _floor_definition(floor_number)
+	if floor == null or not floor.is_floor_tile(target):
 		return INVALID_STEP
-	if _is_blocked(target, moving_id):
+	if _is_blocked(floor_number, target, moving_id):
 		return INVALID_STEP
 	var frontier: Array[Vector2i] = [start]
 	var visited: Dictionary[Vector2i, bool] = {start: true}
@@ -206,9 +222,9 @@ func _find_first_step(start: Vector2i, target: Vector2i, moving_id: StringName) 
 			var next: Vector2i = current + offset
 			if visited.has(next):
 				continue
-			if not _floor_one.is_floor_tile(next):
+			if not floor.is_floor_tile(next):
 				continue
-			if _is_blocked(next, moving_id):
+			if _is_blocked(floor_number, next, moving_id):
 				continue
 			came_from[next] = current
 			if next == target:
@@ -294,8 +310,8 @@ func _first_creature_at(floor_number: int, position: Vector2i) -> EntityState:
 	return null
 
 
-func _is_blocked(position: Vector2i, moving_id: StringName) -> bool:
-	for entity: EntityState in _world.get_entities_at(_floor_one.number, position):
+func _is_blocked(floor_number: int, position: Vector2i, moving_id: StringName) -> bool:
+	for entity: EntityState in _world.get_entities_at(floor_number, position):
 		if entity.id == moving_id:
 			continue
 		if entity.category == EntityState.Category.CREATURE:

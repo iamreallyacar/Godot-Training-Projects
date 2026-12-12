@@ -50,7 +50,7 @@ static func decode_outcome(payload: PackedByteArray) -> ActionOutcome:
 
 static func _encode_snapshot(snapshot: WorldSnapshot) -> Dictionary:
 	if snapshot == null:
-		return {"floors": []}
+		return {"floors": [], "victory_reached": false}
 	var floors: Array[Dictionary] = []
 	for floor: FloorSnapshot in snapshot.floors:
 		var entities: Array[Dictionary] = []
@@ -74,7 +74,7 @@ static func _encode_snapshot(snapshot: WorldSnapshot) -> Dictionary:
 			"held_slots": floor.held_slots.duplicate(),
 			"entities": entities,
 		})
-	return {"floors": floors}
+	return {"floors": floors, "victory_reached": snapshot.victory_reached}
 
 
 static func _encode_tags(tags: Array[StringName]) -> Array[String]:
@@ -91,6 +91,7 @@ static func _decode_snapshot(value: Variant) -> WorldSnapshot:
 		snapshot.floors = floors
 		return snapshot
 	var data: Dictionary = value
+	snapshot.victory_reached = _to_bool(data.get("victory_reached", false))
 	var floor_values: Variant = data.get("floors", [])
 	if not (floor_values is Array):
 		snapshot.floors = floors
@@ -179,6 +180,8 @@ static func _snapshot_is_valid(value: Variant) -> bool:
 	if not (value is Dictionary):
 		return false
 	var data: Dictionary = value
+	if not _is_bool(data.get("victory_reached")):
+		return false
 	var floors_value: Variant = data.get("floors")
 	if not (floors_value is Array):
 		return false

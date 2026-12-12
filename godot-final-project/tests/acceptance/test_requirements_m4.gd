@@ -1,0 +1,124 @@
+extends GdUnitTestSuite
+
+
+func test_REQ_22_1_to_22_7_five_floor_dungeon_is_curated_connected_and_identical_across_sessions() -> void:
+	var first_harness := _start_host(DungeonCatalog.new())
+	var second_harness := _start_host(DungeonCatalog.new())
+	var first_snapshot := first_harness.view.get_latest_snapshot()
+	var second_snapshot := second_harness.view.get_latest_snapshot()
+	assert_object(first_snapshot).is_not_null()
+	assert_object(second_snapshot).is_not_null()
+	if first_snapshot == null or second_snapshot == null:
+		return
+	assert_int(first_snapshot.floors.size()).is_equal(5)
+	assert_int(second_snapshot.floors.size()).is_equal(5)
+	var catalog := DungeonCatalog.new()
+	assert_int(catalog.get_floor_count()).is_equal(5)
+	assert_bool(catalog.get_floor(5).is_goal(catalog.get_floor(5).goal)).is_true()
+
+	# REQ-22.3: Floor 2 has Fixed metal door, acid source, water puddle, spark source, Conductive metal object
+	var floor_two := TestSupport.floor_of(first_snapshot, 2)
+	assert_object(floor_two).is_not_null()
+	if floor_two != null:
+		var door := _first_kind_on_floor(floor_two, &"metal_door")
+		assert_object(door).is_not_null()
+		if door != null:
+			assert_bool(TestSupport.has_tag(door, &"Fixed")).is_true()
+		assert_bool(_has_kind_on_floor(floor_two, &"acid_pool") or _has_kind_on_floor(floor_two, &"acid_vial")).is_true()
+		assert_bool(_has_kind_on_floor(floor_two, &"water_puddle")).is_true()
+		assert_bool(_has_kind_on_floor(floor_two, &"spark_crystal")).is_true()
+		var grate := _first_kind_on_floor(floor_two, &"metal_grate")
+		assert_object(grate).is_not_null()
+		if grate != null:
+			assert_bool(TestSupport.has_tag(grate, &"Conductive")).is_true()
+
+	# REQ-22.4: Floor 3 has cold source, water puddle, Explosive object, and creature with >3 HP
+	var floor_three := TestSupport.floor_of(first_snapshot, 3)
+	assert_object(floor_three).is_not_null()
+	if floor_three != null:
+		assert_bool(_has_kind_on_floor(floor_three, &"frost_vent") or _has_kind_on_floor(floor_three, &"frost_flask")).is_true()
+		assert_bool(_has_kind_on_floor(floor_three, &"water_puddle")).is_true()
+		assert_bool(_has_tag_on_floor(floor_three, &"Explosive")).is_true()
+		assert_bool(_has_creature_above_health(floor_three, 3)).is_true()
+
+	# REQ-22.5: Floor 4 has Sticky, Sweet, hungry creature, >3 HP creature, and petrifying source
+	var floor_four := TestSupport.floor_of(first_snapshot, 4)
+	assert_object(floor_four).is_not_null()
+	if floor_four != null:
+		assert_bool(_has_tag_on_floor(floor_four, &"Sticky")).is_true()
+		assert_bool(_has_tag_on_floor(floor_four, &"Sweet")).is_true()
+		assert_bool(_has_kind_on_floor(floor_four, &"hungry_beast")).is_true()
+		assert_bool(_has_creature_above_health(floor_four, 3)).is_true()
+		assert_bool(_has_kind_on_floor(floor_four, &"petrify_flask")).is_true()
+
+	# REQ-22.6: Floor 5 has fire, water, cold, acid, spark, Sticky, Sweet, petrifying source, guardian, goal
+	var floor_five := TestSupport.floor_of(first_snapshot, 5)
+	assert_object(floor_five).is_not_null()
+	if floor_five != null:
+		assert_bool(_has_tag_on_floor(floor_five, &"Burning")).is_true()
+		assert_bool(_has_tag_on_floor(floor_five, &"Wet")).is_true()
+		assert_bool(_has_tag_on_floor(floor_five, &"Cold")).is_true()
+		assert_bool(_has_tag_on_floor(floor_five, &"Acidic")).is_true()
+		assert_bool(_has_kind_on_floor(floor_five, &"spark_crystal")).is_true()
+		assert_bool(_has_tag_on_floor(floor_five, &"Sticky")).is_true()
+		assert_bool(_has_tag_on_floor(floor_five, &"Sweet")).is_true()
+		assert_bool(_has_kind_on_floor(floor_five, &"petrify_flask")).is_true()
+		assert_bool(_has_kind_on_floor(floor_five, &"guardian")).is_true()
+
+	# REQ-22.7: Separate sessions produce identical Floor 1 and Floor 5 layouts and objects
+	assert_str(_floor_signature(TestSupport.floor_of(first_snapshot, 1))).is_equal(
+		_floor_signature(TestSupport.floor_of(second_snapshot, 1))
+	)
+	assert_str(_floor_signature(TestSupport.floor_of(first_snapshot, 5))).is_equal(
+		_floor_signature(TestSupport.floor_of(second_snapshot, 5))
+	)
+
+
+func _start_host(catalog: DungeonCatalog) -> SessionHarness:
+	var harness := TestSupport.make_session_harness(catalog)
+	auto_free(harness.view)
+	harness.view.host_session()
+	return harness
+
+
+func _first_kind_on_floor(floor: FloorSnapshot, kind: StringName) -> EntityState:
+	for entity: EntityState in floor.entities:
+		if entity.kind == kind:
+			return entity
+	return null
+
+
+func _has_kind_on_floor(floor: FloorSnapshot, kind: StringName) -> bool:
+	return _first_kind_on_floor(floor, kind) != null
+
+
+func _has_tag_on_floor(floor: FloorSnapshot, tag: StringName) -> bool:
+	for entity: EntityState in floor.entities:
+		if TestSupport.has_tag(entity, tag):
+			return true
+	return false
+
+
+func _has_creature_above_health(floor: FloorSnapshot, threshold: int) -> bool:
+	for entity: EntityState in floor.entities:
+		if entity.category == EntityState.Category.CREATURE and entity.max_health > threshold:
+			return true
+	return false
+
+
+func _floor_signature(floor: FloorSnapshot) -> String:
+	if floor == null:
+		return ""
+	var parts := PackedStringArray()
+	for entity: EntityState in floor.entities:
+		parts.append(
+			"%s:%s@%d,%d:%d:%s" % [
+				entity.id,
+				entity.kind,
+				entity.position.x,
+				entity.position.y,
+				entity.max_health,
+				str(entity.tags),
+			]
+		)
+	return "|".join(parts)

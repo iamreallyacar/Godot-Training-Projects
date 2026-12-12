@@ -831,6 +831,32 @@ func test_session_codec_outcome_round_trip_preserves_carrier_slot_and_a_carried_
 		assert_array(decoded_carried.tags).contains_exactly([&"Burning"])
 
 
+func test_session_codec_outcome_round_trip_preserves_victory_reached_and_multiple_floors() -> void:
+	var catalog := DungeonCatalog.new()
+	var world := WorldState.new()
+	for floor: FloorDefinition in catalog.get_all_floors():
+		world.seed_floor(floor)
+	world.add_character(1, 5, &"player", Vector2i(18, 12), 20)
+	world.set_victory_reached(true)
+	var outcome := ActionOutcome.new()
+	outcome.accepted = true
+	outcome.message = "Victory! The goal was reached, and the dungeon stays open."
+	outcome.message_slot = -1
+	outcome.turn_ended = true
+	outcome.snapshot = world.get_snapshot()
+	var decoded := SessionCodec.decode_outcome(SessionCodec.encode_outcome(outcome))
+	assert_object(decoded).is_not_null()
+	if decoded == null or decoded.snapshot == null:
+		return
+	assert_bool(decoded.snapshot.victory_reached).is_true()
+	assert_int(decoded.snapshot.floors.size()).is_equal(5)
+	var character := TestSupport.character_for_slot(decoded.snapshot, 1)
+	assert_object(character).is_not_null()
+	if character != null:
+		assert_int(character.floor_number).is_equal(5)
+		assert_that(character.position).is_equal(Vector2i(18, 12))
+
+
 func _m3_started_host(definition: FloorDefinition) -> MultiPeerHarness:
 	var catalog: DungeonCatalog = FixtureCatalog.new(definition)
 	var harness := MultiPeerHarness.new(catalog)
