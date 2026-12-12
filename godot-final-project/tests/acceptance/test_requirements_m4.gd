@@ -118,6 +118,54 @@ func test_REQ_1_4_and_REQ_5_1_to_5_4_stairs_move_between_floors_without_bounce_a
 	assert_str(host_view.get_floor_status_text()).is_equal("Floor 1/5")
 
 
+func test_REQ_6_1_to_6_3_reaching_floor_five_goal_shows_victory_to_all_peers_and_play_continues() -> void:
+	var catalog := DungeonCatalog.new()
+	var harness := MultiPeerHarness.new(catalog)
+	var host_view := harness.attach_view(harness.host)
+	auto_free(host_view)
+	host_view.host_session()
+	var client := harness.make_client()
+	var client_view := harness.attach_view(client)
+	auto_free(client_view)
+	client_view.join_session("")
+	harness.pump()
+	# Move host to Floor 5 next to the goal (18, 12); client stays on Floor 1 with a carried torch.
+	harness.host_world.attach_object(&"object_2", 2)
+	harness.host_world.move_character_to_floor(1, 5, Vector2i(17, 12))
+	harness.host_world.set_turn_slot(1, 2)
+	harness.host_world.set_turn_slot(5, 1)
+	host_view.handle_wait_pressed()
+	harness.pump()
+	host_view.handle_map_click(_tile_center(Vector2i(18, 12)))
+	harness.pump()
+	var expected := "Victory! The goal was reached, and the dungeon stays open."
+	assert_str(host_view.get_victory_message()).is_equal(expected)
+	assert_str(client_view.get_victory_message()).is_equal(expected)
+	assert_str(host_view.get_message()).is_equal(expected)
+	assert_str(client_view.get_message()).is_equal(expected)
+	# REQ-6.2: Players can keep moving and inspecting while the session keeps running.
+	client_view.handle_map_click(_tile_center(Vector2i(3, 9)))
+	harness.pump()
+	assert_that(client_view.get_local_character().position).is_equal(Vector2i(3, 9))
+	client_view.handle_right_click(_tile_center(Vector2i(6, 5)))
+	assert_bool(client_view.get_inspector_lines().has("Wooden crate")).is_true()
+	# REQ-6.3: Another player stepping onto the goal later leaves the host unchanged.
+	var host_pos_before := host_view.get_local_character().position
+	var host_hp_before := host_view.get_local_character().health
+	harness.host_world.move_character_to_floor(2, 5, Vector2i(17, 12))
+	harness.host_world.set_turn_slot(1, 0)
+	harness.host_world.set_turn_slot(5, 2)
+	client_view.handle_wait_pressed()
+	harness.pump()
+	host_view.handle_wait_pressed()
+	harness.pump()
+	client_view.handle_map_click(_tile_center(Vector2i(18, 12)))
+	harness.pump()
+	assert_that(host_view.get_local_character().position).is_equal(host_pos_before)
+	assert_int(host_view.get_local_character().health).is_equal(host_hp_before)
+	assert_int(client_view.get_carried_objects().size()).is_equal(1)
+
+
 func _tile_center(tile: Vector2i) -> Vector2:
 	return GameView.MAP_ORIGIN + Vector2(
 		tile.x * GameView.TILE_SIZE + GameView.TILE_SIZE / 2.0,

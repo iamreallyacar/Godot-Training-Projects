@@ -52,6 +52,42 @@ func test_SYS_8_stairs_transition_in_same_move_and_status_area_shows_floor_three
 	assert_bool(found_floor_label).is_true()
 
 
+func test_SYS_9_floor_five_goal_shows_victory_to_every_peer_while_session_stays_open() -> void:
+	var catalog := DungeonCatalog.new()
+	var harness := MultiPeerHarness.new(catalog)
+	var host_view := harness.attach_view(harness.host)
+	auto_free(host_view)
+	host_view.host_session()
+	var client := harness.make_client()
+	var client_view := harness.attach_view(client)
+	auto_free(client_view)
+	client_view.join_session("")
+	harness.pump()
+	harness.host_world.move_character_to_floor(1, 5, Vector2i(17, 12))
+	harness.host_world.set_turn_slot(1, 2)
+	harness.host_world.set_turn_slot(5, 1)
+	host_view.handle_wait_pressed()
+	harness.pump()
+	host_view.handle_map_click(_tile_center(Vector2i(18, 12)))
+	harness.pump()
+	var expected := "Victory! The goal was reached, and the dungeon stays open."
+	assert_str(host_view.get_victory_message()).is_equal(expected)
+	assert_str(client_view.get_victory_message()).is_equal(expected)
+	# Verify both peers show a visible victory label in the UI.
+	for peer_view: GameView in [host_view, client_view]:
+		var found := false
+		for node: Node in peer_view.find_children("*", "Label", true, false):
+			var label := node as Label
+			if label.text == expected and label.visible:
+				found = true
+				break
+		assert_bool(found).is_true()
+	# Subsequent action completes normally.
+	host_view.handle_map_click(_tile_center(Vector2i(17, 12)))
+	harness.pump()
+	assert_that(host_view.get_local_character().position).is_equal(Vector2i(17, 12))
+
+
 func _tile_center(tile: Vector2i) -> Vector2:
 	return GameView.MAP_ORIGIN + Vector2(
 		tile.x * GameView.TILE_SIZE + GameView.TILE_SIZE / 2.0,

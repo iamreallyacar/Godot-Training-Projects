@@ -14,6 +14,7 @@ const MAX_CARRIED_OBJECTS := 4
 const THROW_RANGE := 6
 const HEAVY_THROW_RANGE := 2
 const THROW_DAMAGE := 3
+const VICTORY_MESSAGE := "Victory! The goal was reached, and the dungeon stays open."
 
 var _catalog: DungeonCatalog
 var _world: WorldState
@@ -56,7 +57,12 @@ func request_move(slot: int, target: Vector2i) -> ActionOutcome:
 		_transition_character_by_stairs(slot, floor_number, stair_floor, dest_position)
 		return _accepted(true)
 	_world.move_entity(character.id, first_step)
+	var triggered_victory := floor != null and floor.is_goal(first_step) and not _world.is_victory_reached()
+	if triggered_victory:
+		_world.set_victory_reached(true)
 	_complete_player_turn(floor_number, slot)
+	if triggered_victory:
+		return _outcome(true, VICTORY_MESSAGE, true, -1)
 	return _accepted(true)
 
 

@@ -1102,6 +1102,28 @@ func test_game_view_updates_floor_layout_and_floor_status_text_on_floor_change()
 	assert_that(view.get_render_state().floor.size).is_equal(Vector2i(18, 14))
 
 
+func test_game_view_shows_persistent_victory_banner_when_goal_is_reached() -> void:
+	var harness := MultiPeerHarness.new(DungeonCatalog.new())
+	var view := harness.attach_view(harness.host)
+	auto_free(view)
+	view.host_session()
+	assert_str(view.get_victory_message()).is_empty()
+	harness.host_world.move_character_to_floor(1, 5, Vector2i(17, 12))
+	harness.host_world.set_turn_slot(1, 0)
+	harness.host_world.set_turn_slot(5, 1)
+	view.handle_wait_pressed()
+	view.handle_map_click(_tile_center(Vector2i(18, 12)))
+	assert_str(view.get_victory_message()).is_equal(
+		"Victory! The goal was reached, and the dungeon stays open."
+	)
+	# After a later action, the victory banner remains visible while play continues.
+	view.handle_map_click(_tile_center(Vector2i(17, 12)))
+	assert_str(view.get_victory_message()).is_equal(
+		"Victory! The goal was reached, and the dungeon stays open."
+	)
+	assert_that(view.get_local_character().position).is_equal(Vector2i(17, 12))
+
+
 func _m3_harness(definition: FloorDefinition) -> MultiPeerHarness:
 	var catalog: DungeonCatalog = FixtureCatalog.new(definition)
 	return MultiPeerHarness.new(catalog)

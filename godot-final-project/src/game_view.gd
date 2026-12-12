@@ -17,6 +17,7 @@ const TILE_SIZE := 40
 const MAP_ORIGIN := Vector2(216, 72)
 const INVALID_TILE := Vector2i(-1, -1)
 const MAX_ADDRESS_LENGTH := 15
+const VICTORY_MESSAGE := "Victory! The goal was reached, and the dungeon stays open."
 
 const BACKGROUND_COLOR := Color(0.08, 0.08, 0.1)
 const WALL_COLOR := Color(0.23, 0.23, 0.28)
@@ -41,6 +42,7 @@ var _address_label: Label
 var _title_message_label: Label
 var _health_label: Label
 var _message_label: Label
+var _victory_label: Label
 var _floor_label: Label
 var _status_label: Label
 var _hold_button: Button
@@ -205,6 +207,12 @@ func get_floor_status_text() -> String:
 	if character == null:
 		return ""
 	return "Floor %d/%d" % [character.floor_number, _catalog.get_floor_count()]
+
+
+func get_victory_message() -> String:
+	if _latest_snapshot != null and _latest_snapshot.victory_reached:
+		return VICTORY_MESSAGE
+	return ""
 
 
 func get_hold_button_text() -> String:
@@ -576,6 +584,13 @@ func _build_ui() -> void:
 	_session_panel.position = Vector2.ZERO
 	_session_panel.size = Vector2(1280, 720)
 	add_child(_session_panel)
+	_victory_label = Label.new()
+	_victory_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_victory_label.position = Vector2(216, 16)
+	_victory_label.size = Vector2(800, 40)
+	_victory_label.add_theme_font_size_override("font_size", 20)
+	_victory_label.visible = false
+	_session_panel.add_child(_victory_label)
 	_health_label = Label.new()
 	_health_label.position = Vector2(1036, 72)
 	_health_label.size = Vector2(230, 32)
@@ -677,6 +692,9 @@ func _refresh_ui() -> void:
 	_title_message_label.text = _message
 	_health_label.text = _health_text
 	_message_label.text = _message
+	var victory_text := get_victory_message()
+	_victory_label.text = victory_text
+	_victory_label.visible = not victory_text.is_empty()
 	_floor_label.text = get_floor_status_text()
 	_status_label.text = get_status_text()
 	_hold_button.text = get_hold_button_text()

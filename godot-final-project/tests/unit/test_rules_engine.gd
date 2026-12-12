@@ -1267,6 +1267,39 @@ func test_rules_engine_two_players_on_different_floors_take_turns_independently(
 	assert_bool(harness.rules.request_wait(2).accepted).is_true()
 
 
+func test_rules_engine_stepping_onto_goal_sets_victory_once_and_keeps_play_running() -> void:
+	var floor_one := TestSupport.make_floor(
+		PackedStringArray(["######", "#...G#", "#....#", "######"]),
+		Vector2i(3, 1),
+		[],
+		[],
+		1
+	)
+	var catalog: DungeonCatalog = FixtureCatalog.new(floor_one)
+	var harness := TestSupport.make_engine_harness(catalog)
+	harness.rules.admit_player(1)
+	harness.rules.admit_player(2)
+	var goal_outcome := harness.rules.request_move(1, Vector2i(4, 1))
+	assert_bool(goal_outcome.accepted).is_true()
+	assert_bool(goal_outcome.turn_ended).is_true()
+	assert_bool(goal_outcome.snapshot.victory_reached).is_true()
+	assert_str(goal_outcome.message).is_equal(
+		"Victory! The goal was reached, and the dungeon stays open."
+	)
+	assert_int(goal_outcome.message_slot).is_equal(-1)
+	# Player 2 also steps onto the goal: play continues and Player 1 stays unchanged.
+	var second_goal := harness.rules.request_move(2, Vector2i(4, 1))
+	assert_bool(second_goal.accepted).is_true()
+	assert_bool(second_goal.snapshot.victory_reached).is_true()
+	assert_str(second_goal.message).is_empty()
+	assert_that(TestSupport.character_for_slot(second_goal.snapshot, 1).position).is_equal(Vector2i(4, 1))
+	assert_int(TestSupport.character_for_slot(second_goal.snapshot, 1).health).is_equal(20)
+	# Player 1 can still move off the goal tile.
+	var after := harness.rules.request_move(1, Vector2i(3, 1))
+	assert_bool(after.accepted).is_true()
+	assert_that(TestSupport.character_for_slot(after.snapshot, 1).position).is_equal(Vector2i(3, 1))
+
+
 func _m3_harness(definition: FloorDefinition, player_count: int = 1) -> EngineHarness:
 	var catalog: DungeonCatalog = FixtureCatalog.new(definition)
 	var harness := TestSupport.make_engine_harness(catalog)

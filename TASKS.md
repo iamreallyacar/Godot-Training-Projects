@@ -381,7 +381,7 @@
   - Component: World State, Rules Engine, Game View
   - Done when: stepping onto stairs moves the character and carried objects to the paired stairs tile on the next/previous floor in the same move with no bounce-back, repairs source/destination turn slots cleanly, switches Game View's rendered floor and shows `"Floor X/5"`, and `verify.sh` exits 0
 
-- [ ] T-52: Implement Floor 5 goal activation and persistent victory banner across all peers
+- [x] T-52: Implement Floor 5 goal activation and persistent victory banner across all peers
   - Milestone: M4
   - Component: World State, Rules Engine, Network Session, Game View
   - Done when: stepping onto the Floor 5 goal sets `victory_reached` and shows `"Victory! The goal was reached, and the dungeon stays open."` to every peer while play continues and repeat goal visits leave other players unchanged, and `verify.sh` exits 0
