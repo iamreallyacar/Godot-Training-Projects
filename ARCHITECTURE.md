@@ -391,8 +391,6 @@ Owns:
 
 Connections: CON-1, CON-5
 
-Module design: [MODULES/dungeon-catalog.md](MODULES/dungeon-catalog.md)
-
 ### World State
 
 Responsibility: Holds the single authoritative mutable state of all floors and applies approved changes.
@@ -405,8 +403,6 @@ Owns:
 - Decisions: none; it never decides an outcome and never rejects an approved change.
 
 Connections: CON-2
-
-Module design: [MODULES/world-state.md](MODULES/world-state.md)
 
 ### Rules Engine
 
@@ -421,8 +417,6 @@ Owns:
 
 Connections: CON-1, CON-2, CON-4
 
-Module design: [MODULES/rules-engine.md](MODULES/rules-engine.md)
-
 ### Network Session
 
 Responsibility: Carries intents and authoritative outcomes between peers and owns session membership and transport.
@@ -435,8 +429,6 @@ Owns:
 - Decisions: who is admitted and in which slot, malformed address refusal, start failure reporting, connection timeout and drop, and host session termination. It never decides a gameplay result.
 
 Connections: CON-3, CON-4
-
-Module design: [MODULES/network-session.md](MODULES/network-session.md)
 
 ### Game View
 
@@ -451,4 +443,9 @@ Owns:
 
 Connections: CON-3, CON-5
 
-Module design: [MODULES/game-view.md](MODULES/game-view.md)
+## VERIFICATION
+
+- Single deterministic gate: `bash godot-final-project/verify.sh` (runs `check_scripts.sh` strict GDScript parser/type check over `src/` and `tests/` followed by headless `run_tests.sh` gdUnit4 full test suite).
+- Targeted suite runner: `bash godot-final-project/run_test_level.sh <unit|integration|system|acceptance>` (passes `-c` to continue past failures).
+- Test layout: `godot-final-project/tests/{acceptance,system,integration,unit,fixtures}/`. Test suites extend `GdUnitTestSuite`; shared builders and harnesses (`test_support.gd`, `fixture_catalog.gd`, `engine_harness.gd`, `session_harness.gd`, `fake_transport.gd`, `fake_clock.gd`, `multi_peer_harness.gd`, `wire_codec.gd`) live in `tests/fixtures/`.
+- Networking note: use `FakeTransport` and `FakeClock` for multiplayer tests so suites never bind UDP 7777 or sleep; only the dedicated `EnetTransport` unit test opens a real local ENet socket and closes both endpoints in `after_test`.

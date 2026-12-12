@@ -2,7 +2,7 @@
 
 ## STATUS
 
-- Current phase: Phase 5 (Module design)
+- Current phase: Milestone Execution (V4)
 - Active milestone: M4
 - Approvals:
   - Phase 0 (Brief): 2026-12-11
@@ -73,8 +73,8 @@
 
 ## HANDOVER
 
-- Stopped at: M3 Phase 7 (Implementation) approved on 2026-12-12 at the Phase 7 gate and committed. T-34 through T-48 are complete, 314/314 tests pass across 14 suites with 0 orphans, and the fresh implementation review passed on round 1 with no findings.
-- Next step: Start Phase 5 (Module design) for M4 in a fresh session.
+- Stopped at: M3 complete on 2026-12-12 (`314/314` tests passing across 14 suites, 0 orphans). Migrated repository workflow from V3.4 to V4 (`AGENTS.md` + `godot-final-project/verify.sh`).
+- Next step: Execute M4 under V4 (Slice & Black-Box Contract Tests -> Build & Test -> Fresh Adversarial Verification) using `bash godot-final-project/verify.sh`.
 
 ## TASK LIST
 
