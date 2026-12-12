@@ -293,7 +293,7 @@
   - Unit tests: WorldState: get_entity returns the entity for an id and null for an unknown id; WorldState: detach_object clears the carrier and places the object on the target tile; WorldState: damage_entity lowers health and clamps at zero; WorldState: remove_entity removes an object or creature and leaves other entities unchanged; WorldState: add_tag appends a missing tag once and keeps tag order; WorldState: remove_character removes the character's carried objects with it
   - Done when: listed unit tests pass and all previously passing tests still pass
 
-- [ ] T-37: Add Rules Engine attack resolution
+- [x] T-37: Add Rules Engine attack resolution
   - Milestone: M3
   - Component: Rules Engine
   - Unit tests: RulesEngine: an adjacent slime at 3/3 takes 3 damage and is removed in one attack; RulesEngine: an adjacent armored brute at 8/8 drops to 5/8 and stays on its tile; RulesEngine: an attack keeps the attacker on its tile and ends the turn; RulesEngine: an attack on an empty tile or a tile more than one tile away returns "No target in range." with no turn; RulesEngine: an attack on an adjacent tile holding only an object returns "No target in range." with no damage and no turn

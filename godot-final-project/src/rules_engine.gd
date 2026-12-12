@@ -8,6 +8,7 @@ const NEIGHBOR_OFFSETS: Array[Vector2i] = [
 	Vector2i(-1, 0),
 ]
 const INVALID_STEP := Vector2i(-1, -1)
+const ATTACK_DAMAGE := 3
 
 var _catalog: DungeonCatalog
 var _world: WorldState
@@ -65,8 +66,26 @@ func request_wait(slot: int) -> ActionOutcome:
 
 
 func request_attack(slot: int, target: Vector2i) -> ActionOutcome:
-	assert(false, "RulesEngine.request_attack is not implemented yet")
-	return _silent_refusal()
+	var character := _world.get_character(slot)
+	if character == null:
+		return _silent_refusal()
+	var floor_number := character.floor_number
+	if _world.is_floor_held(floor_number):
+		return _refusal("Time is held.", slot)
+	if _world.get_turn_slot(floor_number) != slot:
+		return _refusal("Not your turn.", slot)
+	if not _floor_one.is_floor_tile(target) or not _is_adjacent(character.position, target):
+		return _refusal("No target in range.", slot)
+	var creature := _first_creature_at(floor_number, target)
+	if creature == null:
+		return _refusal("No target in range.", slot)
+	_world.damage_entity(creature.id, ATTACK_DAMAGE)
+	var damaged := _world.get_entity(creature.id)
+	if damaged != null and damaged.health == 0:
+		_world.remove_entity(creature.id)
+	_world.complete_turn(floor_number)
+	_world.set_turn_slot(floor_number, _next_turn_slot(floor_number, slot))
+	return _accepted(true)
 
 
 func request_pick_up(slot: int, object_id: StringName) -> ActionOutcome:
@@ -133,6 +152,18 @@ func _find_first_step(start: Vector2i, target: Vector2i, moving_id: StringName) 
 			visited[next] = true
 			frontier.append(next)
 	return INVALID_STEP
+
+
+func _is_adjacent(origin: Vector2i, target: Vector2i) -> bool:
+	var difference := target - origin
+	return absi(difference.x) + absi(difference.y) == 1
+
+
+func _first_creature_at(floor_number: int, position: Vector2i) -> EntityState:
+	for entity: EntityState in _world.get_entities_at(floor_number, position):
+		if entity.category == EntityState.Category.CREATURE:
+			return entity
+	return null
 
 
 func _is_blocked(position: Vector2i, moving_id: StringName) -> bool:
