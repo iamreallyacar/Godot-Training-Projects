@@ -317,7 +317,7 @@
   - Unit tests: RulesEngine: dropping a carried object places it on the character's tile, clears the carry, and ends the turn; RulesEngine: dropping an object onto a tile holding another object leaves both on that tile; RulesEngine: dropping an object the slot does not carry is refused with no message and no turn; RulesEngine: an unknown object id is refused with no message and no turn
   - Done when: listed unit tests pass and all previously passing tests still pass
 
-- [ ] T-41: Add Rules Engine throw flight and landing effects
+- [x] T-41: Add Rules Engine throw flight and landing effects
   - Milestone: M3
   - Component: Rules Engine
   - Unit tests: RulesEngine: a throw at an empty target four tiles away lands the object on the target tile and ends the turn; RulesEngine: a throw lands on the first tile that holds a Solid object or creature before the target; RulesEngine: a throw landing deals 3 damage to a creature and removes it at zero health; RulesEngine: a throw landing gives every entity on the tile each tag the thrown object carries and the object keeps its tags; RulesEngine: a Heavy object lands no farther than two tiles and closer than a normal object thrown at the same target

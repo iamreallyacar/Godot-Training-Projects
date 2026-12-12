@@ -11,6 +11,9 @@ const INVALID_STEP := Vector2i(-1, -1)
 const ATTACK_DAMAGE := 3
 const CREATURE_ATTACK_DAMAGE := 1
 const MAX_CARRIED_OBJECTS := 4
+const THROW_RANGE := 6
+const HEAVY_THROW_RANGE := 2
+const THROW_DAMAGE := 3
 
 var _catalog: DungeonCatalog
 var _world: WorldState
@@ -132,8 +135,36 @@ func request_drop(slot: int, object_id: StringName) -> ActionOutcome:
 
 
 func request_throw(slot: int, object_id: StringName, target: Vector2i) -> ActionOutcome:
-	assert(false, "RulesEngine.request_throw is not implemented yet")
-	return _silent_refusal()
+	var character := _world.get_character(slot)
+	if character == null:
+		return _silent_refusal()
+	var floor_number := character.floor_number
+	if _world.is_floor_held(floor_number):
+		return _refusal("Time is held.", slot)
+	if _world.get_turn_slot(floor_number) != slot:
+		return _refusal("Not your turn.", slot)
+	if not _is_carried_by(slot, object_id):
+		return _silent_refusal()
+	var object := _world.get_entity(object_id)
+	assert(object != null, "request_throw requires a carried object")
+	if object == null:
+		return _silent_refusal()
+	if not _floor_one.is_floor_tile(target) or target == character.position:
+		return _silent_refusal()
+	if _throw_distance(character.position, target) > THROW_RANGE:
+		return _refusal("Target out of range.", slot)
+	var limit := HEAVY_THROW_RANGE if object.tags.has(&"Heavy") else THROW_RANGE
+	var line := _flight_line(character.position, target)
+	var flight := line.slice(0, mini(line.size(), limit))
+	var landing: Vector2i = flight[flight.size() - 1]
+	for tile: Vector2i in flight:
+		if _tile_blocks_throw(floor_number, tile):
+			landing = tile
+			break
+	_resolve_throw_landing(floor_number, landing, object.tags.duplicate())
+	_world.detach_object(object_id, landing)
+	_complete_player_turn(floor_number, slot)
+	return _accepted(true)
 
 
 func request_toggle_hold(slot: int) -> ActionOutcome:
@@ -185,6 +216,63 @@ func _find_first_step(start: Vector2i, target: Vector2i, moving_id: StringName) 
 			visited[next] = true
 			frontier.append(next)
 	return INVALID_STEP
+
+
+func _throw_distance(origin: Vector2i, target: Vector2i) -> int:
+	return maxi(absi(target.x - origin.x), absi(target.y - origin.y))
+
+
+func _flight_line(origin: Vector2i, target: Vector2i) -> Array[Vector2i]:
+	var line: Array[Vector2i] = []
+	var x := origin.x
+	var y := origin.y
+	var delta_x := absi(target.x - x)
+	var delta_y := -absi(target.y - y)
+	var step_x := 1 if x < target.x else -1
+	var step_y := 1 if y < target.y else -1
+	var error := delta_x + delta_y
+	while true:
+		if Vector2i(x, y) != origin:
+			line.append(Vector2i(x, y))
+		if x == target.x and y == target.y:
+			break
+		var doubled := 2 * error
+		if doubled >= delta_y:
+			error += delta_y
+			x += step_x
+		if doubled <= delta_x:
+			error += delta_x
+			y += step_y
+	return line
+
+
+func _tile_blocks_throw(floor_number: int, position: Vector2i) -> bool:
+	for entity: EntityState in _world.get_entities_at(floor_number, position):
+		if entity.category == EntityState.Category.CREATURE:
+			return true
+		if entity.category == EntityState.Category.OBJECT and entity.tags.has(&"Solid"):
+			return true
+	return false
+
+
+func _resolve_throw_landing(
+	floor_number: int, landing: Vector2i, thrown_tags: Array[StringName]
+) -> void:
+	var hit: Array[EntityState] = _world.get_entities_at(floor_number, landing)
+	var hit_ids: Array[StringName] = []
+	for entity: EntityState in hit:
+		if entity.category == EntityState.Category.OBJECT:
+			continue
+		hit_ids.append(entity.id)
+	for entity_id: StringName in hit_ids:
+		_world.damage_entity(entity_id, THROW_DAMAGE)
+	for entity_id: StringName in hit_ids:
+		var damaged := _world.get_entity(entity_id)
+		if damaged != null and damaged.category == EntityState.Category.CREATURE and damaged.health == 0:
+			_world.remove_entity(entity_id)
+	for entity: EntityState in _world.get_entities_at(floor_number, landing):
+		for tag: StringName in thrown_tags:
+			_world.add_tag(entity.id, tag)
 
 
 func _is_carried_by(slot: int, object_id: StringName) -> bool:
