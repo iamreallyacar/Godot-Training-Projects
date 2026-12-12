@@ -1300,6 +1300,60 @@ func test_rules_engine_stepping_onto_goal_sets_victory_once_and_keeps_play_runni
 	assert_that(TestSupport.character_for_slot(after.snapshot, 1).position).is_equal(Vector2i(3, 1))
 
 
+func test_rules_engine_character_reduced_to_zero_hp_by_creature_respawns_at_floor_one_entrance() -> void:
+	var harness := TestSupport.make_engine_harness(DungeonCatalog.new())
+	harness.rules.admit_player(1)
+	harness.rules.admit_player(2)
+	# Put slot 1 on Floor 2 next to the acid slime (13, 8) at 1/20 HP; slot 2 on Floor 2 at 10/20 HP with a carried crate.
+	harness.world.attach_object(&"object_3", 2)
+	harness.world.move_character_to_floor(1, 2, Vector2i(12, 8))
+	harness.world.move_character_to_floor(2, 2, Vector2i(2, 2))
+	harness.world.set_turn_slot(1, 0)
+	harness.world.set_turn_slot(2, 2)
+	harness.world.damage_entity(&"player_1", 19)
+	harness.world.damage_entity(&"player_2", 10)
+	# Slot 2 waits (highest slot on Floor 2), triggering creature phase -> acid slime kills slot 1.
+	var outcome := harness.rules.request_wait(2)
+	assert_bool(outcome.accepted).is_true()
+	var respawned := TestSupport.character_for_slot(outcome.snapshot, 1)
+	var survivor := TestSupport.character_for_slot(outcome.snapshot, 2)
+	assert_object(respawned).is_not_null()
+	assert_object(survivor).is_not_null()
+	if respawned != null:
+		assert_int(respawned.floor_number).is_equal(1)
+		assert_that(respawned.position).is_equal(Vector2i(2, 9))
+		assert_int(respawned.health).is_equal(20)
+		assert_int(respawned.max_health).is_equal(20)
+	if survivor != null:
+		assert_int(survivor.floor_number).is_equal(2)
+		assert_that(survivor.position).is_equal(Vector2i(2, 2))
+		assert_int(survivor.health).is_equal(10)
+	assert_int(harness.world.get_carried_objects(2).size()).is_equal(1)
+	assert_int(TestSupport.turn_slot(outcome.snapshot, 1)).is_equal(1)
+	assert_int(TestSupport.turn_slot(outcome.snapshot, 2)).is_equal(2)
+	# Both players can take their next turns immediately.
+	assert_bool(harness.rules.request_move(1, Vector2i(3, 9)).accepted).is_true()
+	assert_bool(harness.rules.request_wait(2).accepted).is_true()
+
+
+func test_rules_engine_fatal_throw_respawns_target_player_at_floor_one_entrance_at_full_health() -> void:
+	var harness := TestSupport.make_engine_harness(DungeonCatalog.new())
+	harness.rules.admit_player(1)
+	harness.rules.admit_player(2)
+	harness.world.attach_object(&"object_2", 1)
+	harness.world.move_entity(&"player_2", Vector2i(4, 9))
+	harness.world.damage_entity(&"player_2", 18)
+	var outcome := harness.rules.request_throw(1, &"object_2", Vector2i(4, 9))
+	assert_bool(outcome.accepted).is_true()
+	var respawned := TestSupport.character_for_slot(outcome.snapshot, 2)
+	assert_object(respawned).is_not_null()
+	if respawned != null:
+		assert_int(respawned.floor_number).is_equal(1)
+		assert_that(respawned.position).is_equal(Vector2i(2, 9))
+		assert_int(respawned.health).is_equal(20)
+		assert_array(respawned.tags).is_empty()
+
+
 func _m3_harness(definition: FloorDefinition, player_count: int = 1) -> EngineHarness:
 	var catalog: DungeonCatalog = FixtureCatalog.new(definition)
 	var harness := TestSupport.make_engine_harness(catalog)

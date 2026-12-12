@@ -386,7 +386,7 @@
   - Component: World State, Rules Engine, Network Session, Game View
   - Done when: stepping onto the Floor 5 goal sets `victory_reached` and shows `"Victory! The goal was reached, and the dungeon stays open."` to every peer while play continues and repeat goal visits leave other players unchanged, and `verify.sh` exits 0
 
-- [ ] T-53: Implement immediate respawn at the Floor 1 entrance on 0 HP
+- [x] T-53: Implement immediate respawn at the Floor 1 entrance on 0 HP
   - Milestone: M4
   - Component: World State, Rules Engine, Game View
   - Done when: a player reduced to 0 health by creature attack or throw immediately reappears on the Floor 1 entrance at 20/20 health in that same action, can take their next turn on Floor 1, and other players keep their floor, position, health, carried objects, and turns, and `verify.sh` exits 0

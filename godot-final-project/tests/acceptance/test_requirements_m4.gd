@@ -166,6 +166,52 @@ func test_REQ_6_1_to_6_3_reaching_floor_five_goal_shows_victory_to_all_peers_and
 	assert_int(client_view.get_carried_objects().size()).is_equal(1)
 
 
+func test_REQ_7_1_to_7_3_death_respawns_at_floor_one_entrance_while_other_players_continue() -> void:
+	var catalog := DungeonCatalog.new()
+	var harness := MultiPeerHarness.new(catalog)
+	var host_view := harness.attach_view(harness.host)
+	auto_free(host_view)
+	host_view.host_session()
+	var client := harness.make_client()
+	var client_view := harness.attach_view(client)
+	auto_free(client_view)
+	client_view.join_session("")
+	harness.pump()
+	# Host on Floor 1 at 1/20 HP next to slime (8, 2); client on Floor 2 at 10/20 HP carrying a wooden crate.
+	harness.host_world.attach_object(&"object_3", 2)
+	harness.host_world.move_character_to_floor(2, 2, Vector2i(2, 2))
+	harness.host_world.damage_entity(&"player_2", 10)
+	harness.host_world.set_turn_slot(2, 2)
+	harness.host_world.move_entity(&"player_1", Vector2i(7, 2))
+	harness.host_world.damage_entity(&"player_1", 19)
+	harness.host_world.set_turn_slot(1, 1)
+	host_view.handle_wait_pressed()
+	harness.pump()
+	# REQ-7.1 & REQ-7.3: Host respawns at Floor 1 entrance at 20/20 with no game-over state and can act.
+	var respawned := host_view.get_local_character()
+	assert_object(respawned).is_not_null()
+	if respawned != null:
+		assert_int(respawned.floor_number).is_equal(1)
+		assert_that(respawned.position).is_equal(Vector2i(2, 9))
+		assert_int(respawned.health).is_equal(20)
+	assert_that(host_view.get_screen()).is_equal(GameView.Screen.SESSION)
+	assert_str(host_view.get_floor_status_text()).is_equal("Floor 1/5")
+	# REQ-7.2: Other player keeps Floor 2, 10/20 health, carried crate, and turns.
+	var other := client_view.get_local_character()
+	assert_object(other).is_not_null()
+	if other != null:
+		assert_int(other.floor_number).is_equal(2)
+		assert_that(other.position).is_equal(Vector2i(2, 2))
+		assert_int(other.health).is_equal(10)
+	assert_array(client_view.get_carried_labels()).contains_exactly(["Wooden crate"])
+	# Both players take their next turns cleanly.
+	host_view.handle_map_click(_tile_center(Vector2i(3, 9)))
+	client_view.handle_wait_pressed()
+	harness.pump()
+	assert_that(host_view.get_local_character().position).is_equal(Vector2i(3, 9))
+	assert_int(TestSupport.turn_count(client_view.get_latest_snapshot(), 2)).is_equal(1)
+
+
 func _tile_center(tile: Vector2i) -> Vector2:
 	return GameView.MAP_ORIGIN + Vector2(
 		tile.x * GameView.TILE_SIZE + GameView.TILE_SIZE / 2.0,

@@ -94,10 +94,7 @@ func request_attack(slot: int, target: Vector2i) -> ActionOutcome:
 	var creature := _first_creature_at(floor_number, target)
 	if creature == null:
 		return _refusal("No target in range.", slot)
-	_world.damage_entity(creature.id, ATTACK_DAMAGE)
-	var damaged := _world.get_entity(creature.id)
-	if damaged != null and damaged.health == 0:
-		_world.remove_entity(creature.id)
+	_damage_and_resolve_death(creature.id, ATTACK_DAMAGE)
 	_complete_player_turn(floor_number, slot)
 	return _accepted(true)
 
@@ -347,13 +344,13 @@ func _resolve_throw_landing(
 		if entity.category == EntityState.Category.OBJECT:
 			continue
 		hit_ids.append(entity.id)
+	var died_ids: Dictionary[StringName, bool] = {}
 	for entity_id: StringName in hit_ids:
-		_world.damage_entity(entity_id, THROW_DAMAGE)
-	for entity_id: StringName in hit_ids:
-		var damaged := _world.get_entity(entity_id)
-		if damaged != null and damaged.category == EntityState.Category.CREATURE and damaged.health == 0:
-			_world.remove_entity(entity_id)
+		if _damage_and_resolve_death(entity_id, THROW_DAMAGE):
+			died_ids[entity_id] = true
 	for entity: EntityState in _world.get_entities_at(floor_number, landing):
+		if died_ids.has(entity.id):
+			continue
 		for tag: StringName in thrown_tags:
 			_world.add_tag(entity.id, tag)
 
@@ -405,7 +402,8 @@ func _complete_player_turn(floor_number: int, acting_slot: int) -> void:
 		return
 	if acting_slot == slots[slots.size() - 1]:
 		_resolve_creature_phase(floor_number)
-		_world.set_turn_slot(floor_number, slots[0])
+		var remaining := _world.get_character_slots_on_floor(floor_number)
+		_world.set_turn_slot(floor_number, 0 if remaining.is_empty() else remaining[0])
 	else:
 		_world.set_turn_slot(floor_number, _next_turn_slot(floor_number, acting_slot))
 
@@ -422,7 +420,38 @@ func _resolve_creature_phase(floor_number: int) -> void:
 			continue
 		var target := _world.get_character(target_slot)
 		if target != null:
-			_world.damage_entity(target.id, CREATURE_ATTACK_DAMAGE)
+			_damage_and_resolve_death(target.id, CREATURE_ATTACK_DAMAGE)
+
+
+func _damage_and_resolve_death(entity_id: StringName, amount: int) -> bool:
+	_world.damage_entity(entity_id, amount)
+	var damaged := _world.get_entity(entity_id)
+	if damaged == null or damaged.health > 0:
+		return false
+	if damaged.category == EntityState.Category.CREATURE:
+		_world.remove_entity(entity_id)
+		return true
+	if damaged.category == EntityState.Category.CHARACTER:
+		_respawn_character(damaged.owner_slot)
+		return true
+	return false
+
+
+func _respawn_character(slot: int) -> void:
+	var character := _world.get_character(slot)
+	if character == null:
+		return
+	var old_floor := character.floor_number
+	var floor_one := _floor_definition(1)
+	assert(floor_one != null, "respawn requires Floor 1 definition")
+	if floor_one == null:
+		return
+	_world.restore_character_health(slot)
+	_world.move_character_to_floor(slot, 1, floor_one.entrance)
+	if old_floor != 1:
+		_repair_floor_turn_after_departure(old_floor, slot)
+	if _world.get_turn_slot(1) == 0:
+		_world.set_turn_slot(1, slot)
 
 
 func _lowest_adjacent_character_slot(floor_number: int, position: Vector2i) -> int:

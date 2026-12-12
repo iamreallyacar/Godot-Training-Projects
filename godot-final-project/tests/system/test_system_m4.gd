@@ -88,6 +88,47 @@ func test_SYS_9_floor_five_goal_shows_victory_to_every_peer_while_session_stays_
 	assert_that(host_view.get_local_character().position).is_equal(Vector2i(17, 12))
 
 
+func test_SYS_10_player_death_on_floor_two_respawns_to_floor_one_while_second_player_keeps_state() -> void:
+	var catalog := DungeonCatalog.new()
+	var harness := MultiPeerHarness.new(catalog)
+	var host_view := harness.attach_view(harness.host)
+	auto_free(host_view)
+	host_view.host_session()
+	var client := harness.make_client()
+	var client_view := harness.attach_view(client)
+	auto_free(client_view)
+	client_view.join_session("")
+	harness.pump()
+	# Move host to Floor 2 next to acid slime (13, 8) at 1/20 HP; client to Floor 2 at 10/20 with crate.
+	harness.host_world.attach_object(&"object_3", 2)
+	harness.host_world.move_character_to_floor(1, 2, Vector2i(12, 8))
+	harness.host_world.move_character_to_floor(2, 2, Vector2i(2, 2))
+	harness.host_world.set_turn_slot(1, 0)
+	harness.host_world.set_turn_slot(2, 2)
+	harness.host_world.damage_entity(&"player_1", 19)
+	harness.host_world.damage_entity(&"player_2", 10)
+	client_view.handle_wait_pressed()
+	harness.pump()
+	var host_after := host_view.get_local_character()
+	assert_object(host_after).is_not_null()
+	if host_after != null:
+		assert_int(host_after.floor_number).is_equal(1)
+		assert_that(host_after.position).is_equal(Vector2i(2, 9))
+		assert_int(host_after.health).is_equal(20)
+	assert_str(host_view.get_floor_status_text()).is_equal("Floor 1/5")
+	assert_int(host_view.get_render_state().floor.number).is_equal(1)
+	var client_after := client_view.get_local_character()
+	assert_object(client_after).is_not_null()
+	if client_after != null:
+		assert_int(client_after.floor_number).is_equal(2)
+		assert_int(client_after.health).is_equal(10)
+	assert_array(client_view.get_carried_labels()).contains_exactly(["Wooden crate"])
+	# Respawned host can act on Floor 1 immediately.
+	host_view.handle_map_click(_tile_center(Vector2i(3, 9)))
+	harness.pump()
+	assert_that(host_view.get_local_character().position).is_equal(Vector2i(3, 9))
+
+
 func _tile_center(tile: Vector2i) -> Vector2:
 	return GameView.MAP_ORIGIN + Vector2(
 		tile.x * GameView.TILE_SIZE + GameView.TILE_SIZE / 2.0,
