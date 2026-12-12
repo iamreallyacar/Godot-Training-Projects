@@ -88,19 +88,51 @@ func attach_object(entity_id: StringName, slot: int) -> void:
 
 
 func detach_object(entity_id: StringName, position: Vector2i) -> void:
-	assert(false, "WorldState.detach_object is not implemented yet")
+	var object := get_entity(entity_id)
+	assert(
+		object != null and object.category == EntityState.Category.OBJECT,
+		"detach_object requires an object"
+	)
+	if object == null:
+		return
+	assert(object.carrier_slot != -1, "detach_object requires a carried object")
+	object.carrier_slot = -1
+	object.position = position
 
 
 func damage_entity(entity_id: StringName, amount: int) -> void:
-	assert(false, "WorldState.damage_entity is not implemented yet")
+	var entity := get_entity(entity_id)
+	assert(entity != null, "damage_entity requires a known entity id")
+	if entity == null:
+		return
+	entity.health = maxi(0, entity.health - amount)
 
 
 func remove_entity(entity_id: StringName) -> void:
-	assert(false, "WorldState.remove_entity is not implemented yet")
+	var entity := get_entity(entity_id)
+	assert(entity != null, "remove_entity requires a known entity id")
+	if entity == null:
+		return
+	assert(
+		entity.category != EntityState.Category.CHARACTER,
+		"remove_entity does not remove characters"
+	)
+	var floor_state := _floors[entity.floor_number]
+	var kept: Array[EntityState] = []
+	for candidate: EntityState in floor_state.entities:
+		if candidate.id == entity_id:
+			continue
+		kept.append(candidate)
+	floor_state.entities = kept
 
 
 func add_tag(entity_id: StringName, tag: StringName) -> void:
-	assert(false, "WorldState.add_tag is not implemented yet")
+	var entity := get_entity(entity_id)
+	assert(entity != null, "add_tag requires a known entity id")
+	if entity == null:
+		return
+	if not entity.tags.has(tag):
+		entity.tags.append(tag)
 
 
 func get_character(slot: int) -> EntityState:
@@ -174,6 +206,8 @@ func remove_character(slot: int) -> void:
 	var kept: Array[EntityState] = []
 	for entity: EntityState in floor_state.entities:
 		if entity.category == EntityState.Category.CHARACTER and entity.owner_slot == slot:
+			continue
+		if entity.category == EntityState.Category.OBJECT and entity.carrier_slot == slot:
 			continue
 		kept.append(entity)
 	floor_state.entities = kept

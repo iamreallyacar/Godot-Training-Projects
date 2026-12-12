@@ -287,7 +287,7 @@
   - Unit tests: WorldState: seed_floor starts every object with carrier_slot -1; WorldState: attach_object marks the object carried, moves it to the character's tile, and get_carried_objects returns it; WorldState: get_carried_objects returns carried objects in entity order and an empty array when nothing is carried; WorldState: get_entities_at omits a carried object; WorldState: move_entity moves the character and every object it carries; WorldState: get_snapshot copies carrier_slot and a later attach does not alter the snapshot
   - Done when: listed unit tests pass and all previously passing tests still pass
 
-- [ ] T-36: Add World State damage, removal, and tag changes
+- [x] T-36: Add World State damage, removal, and tag changes
   - Milestone: M3
   - Component: World State
   - Unit tests: WorldState: get_entity returns the entity for an id and null for an unknown id; WorldState: detach_object clears the carrier and places the object on the target tile; WorldState: damage_entity lowers health and clamps at zero; WorldState: remove_entity removes an object or creature and leaves other entities unchanged; WorldState: add_tag appends a missing tag once and keeps tag order; WorldState: remove_character removes the character's carried objects with it
