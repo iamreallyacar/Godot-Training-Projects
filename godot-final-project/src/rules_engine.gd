@@ -49,6 +49,12 @@ func request_move(slot: int, target: Vector2i) -> ActionOutcome:
 	var first_step := _find_first_step(floor_number, character.position, target, character.id)
 	if first_step == INVALID_STEP:
 		return _refusal("No reachable path.", slot)
+	var floor := _floor_definition(floor_number)
+	var stair_floor := _stair_target_floor(floor, first_step)
+	if stair_floor != 0:
+		var dest_position := _stair_target_position(floor, first_step, stair_floor)
+		_transition_character_by_stairs(slot, floor_number, stair_floor, dest_position)
+		return _accepted(true)
 	_world.move_entity(character.id, first_step)
 	_complete_player_turn(floor_number, slot)
 	return _accepted(true)
@@ -201,6 +207,61 @@ func _ensure_seeded() -> void:
 
 func _floor_definition(floor_number: int) -> FloorDefinition:
 	return _floors.get(floor_number, null)
+
+
+func _stair_target_floor(floor: FloorDefinition, position: Vector2i) -> int:
+	if floor == null:
+		return 0
+	if floor.is_stairs_down(position):
+		var down_floor := _floor_definition(floor.number + 1)
+		if down_floor != null and down_floor.stairs_up != FloorDefinition.INVALID_TILE:
+			return down_floor.number
+	if floor.is_stairs_up(position):
+		var up_floor := _floor_definition(floor.number - 1)
+		if up_floor != null and up_floor.stairs_down != FloorDefinition.INVALID_TILE:
+			return up_floor.number
+	return 0
+
+
+func _stair_target_position(
+	source_floor: FloorDefinition, position: Vector2i, dest_floor_number: int
+) -> Vector2i:
+	var dest_floor := _floor_definition(dest_floor_number)
+	assert(dest_floor != null, "stair target floor must exist")
+	if source_floor.is_stairs_down(position):
+		return dest_floor.stairs_up
+	return dest_floor.stairs_down
+
+
+func _transition_character_by_stairs(
+	slot: int, source_floor: int, dest_floor: int, dest_position: Vector2i
+) -> void:
+	var dest_had_turn := _world.get_turn_slot(dest_floor)
+	_world.move_character_to_floor(slot, dest_floor, dest_position)
+	_repair_floor_turn_after_departure(source_floor, slot)
+	if _world.is_floor_held(dest_floor):
+		if dest_had_turn == 0:
+			var slots := _world.get_character_slots_on_floor(dest_floor)
+			if not slots.is_empty():
+				_world.set_turn_slot(dest_floor, slots[0])
+		return
+	if dest_had_turn == 0:
+		_complete_player_turn(dest_floor, slot)
+	else:
+		_world.complete_turn(dest_floor)
+		_world.set_turn_slot(dest_floor, dest_had_turn)
+
+
+func _repair_floor_turn_after_departure(floor_number: int, departing_slot: int) -> void:
+	var slots := _world.get_character_slots_on_floor(floor_number)
+	if slots.is_empty():
+		_world.set_turn_slot(floor_number, 0)
+		return
+	var current_turn := _world.get_turn_slot(floor_number)
+	if current_turn == departing_slot:
+		_world.set_turn_slot(floor_number, _next_turn_slot(floor_number, departing_slot))
+	elif current_turn == 0:
+		_world.set_turn_slot(floor_number, slots[0])
 
 
 func _find_first_step(

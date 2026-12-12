@@ -1085,6 +1085,23 @@ func test_game_view_get_entity_visual_covers_every_kind_across_all_five_floors()
 				assert_bool(visual.shape != EntityVisual.Shape.NEUTRAL).is_true()
 
 
+func test_game_view_updates_floor_layout_and_floor_status_text_on_floor_change() -> void:
+	var harness := MultiPeerHarness.new(DungeonCatalog.new())
+	var view := harness.attach_view(harness.host)
+	auto_free(view)
+	assert_str(view.get_floor_status_text()).is_empty()
+	view.host_session()
+	assert_str(view.get_floor_status_text()).is_equal("Floor 1/5")
+	assert_int(view.get_render_state().floor.number).is_equal(1)
+	harness.host_world.move_character_to_floor(1, 3, Vector2i(1, 1))
+	harness.host_world.set_turn_slot(1, 0)
+	harness.host_world.set_turn_slot(3, 1)
+	view.handle_wait_pressed()
+	assert_str(view.get_floor_status_text()).is_equal("Floor 3/5")
+	assert_int(view.get_render_state().floor.number).is_equal(3)
+	assert_that(view.get_render_state().floor.size).is_equal(Vector2i(18, 14))
+
+
 func _m3_harness(definition: FloorDefinition) -> MultiPeerHarness:
 	var catalog: DungeonCatalog = FixtureCatalog.new(definition)
 	return MultiPeerHarness.new(catalog)

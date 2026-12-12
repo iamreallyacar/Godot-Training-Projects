@@ -74,6 +74,57 @@ func test_REQ_22_1_to_22_7_five_floor_dungeon_is_curated_connected_and_identical
 	)
 
 
+func test_REQ_1_4_and_REQ_5_1_to_5_4_stairs_move_between_floors_without_bounce_and_show_floor_status() -> void:
+	var catalog := DungeonCatalog.new()
+	var harness := MultiPeerHarness.new(catalog)
+	var host_view := harness.attach_view(harness.host)
+	auto_free(host_view)
+	host_view.host_session()
+	var client := harness.make_client()
+	var client_view := harness.attach_view(client)
+	auto_free(client_view)
+	client_view.join_session("")
+	harness.pump()
+	# Place host adjacent to Floor 1 stairs-down (14, 10) while client stays on Floor 1.
+	harness.host_world.move_entity(&"player_1", Vector2i(13, 10))
+	host_view.handle_map_click(_tile_center(Vector2i(14, 10)))
+	harness.pump()
+	var host_char := host_view.get_local_character()
+	assert_object(host_char).is_not_null()
+	if host_char == null:
+		return
+	assert_int(host_char.floor_number).is_equal(2)
+	assert_that(host_char.position).is_equal(Vector2i(1, 1))
+	assert_str(host_view.get_floor_status_text()).is_equal("Floor 2/5")
+	assert_str(client_view.get_floor_status_text()).is_equal("Floor 1/5")
+	# Both players can now take turns independently (REQ-1.4), and waiting on Floor 2 does not bounce back (REQ-5.3).
+	host_view.handle_wait_pressed()
+	harness.pump()
+	assert_int(host_view.get_local_character().floor_number).is_equal(2)
+	client_view.handle_wait_pressed()
+	harness.pump()
+	assert_int(TestSupport.turn_count(client_view.get_latest_snapshot(), 1)).is_equal(1)
+	# Stepping off Floor 2 stairs-up and back onto them sends the host back to Floor 1 stairs-down (REQ-5.2, REQ-5.3).
+	host_view.handle_map_click(_tile_center(Vector2i(2, 1)))
+	harness.pump()
+	assert_int(host_view.get_local_character().floor_number).is_equal(2)
+	host_view.handle_map_click(_tile_center(Vector2i(1, 1)))
+	harness.pump()
+	var returned := host_view.get_local_character()
+	assert_object(returned).is_not_null()
+	if returned != null:
+		assert_int(returned.floor_number).is_equal(1)
+		assert_that(returned.position).is_equal(Vector2i(14, 10))
+	assert_str(host_view.get_floor_status_text()).is_equal("Floor 1/5")
+
+
+func _tile_center(tile: Vector2i) -> Vector2:
+	return GameView.MAP_ORIGIN + Vector2(
+		tile.x * GameView.TILE_SIZE + GameView.TILE_SIZE / 2.0,
+		tile.y * GameView.TILE_SIZE + GameView.TILE_SIZE / 2.0
+	)
+
+
 func _start_host(catalog: DungeonCatalog) -> SessionHarness:
 	var harness := TestSupport.make_session_harness(catalog)
 	auto_free(harness.view)

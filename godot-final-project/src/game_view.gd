@@ -41,6 +41,7 @@ var _address_label: Label
 var _title_message_label: Label
 var _health_label: Label
 var _message_label: Label
+var _floor_label: Label
 var _status_label: Label
 var _hold_button: Button
 var _inspector_label: Label
@@ -166,6 +167,7 @@ func leave_session() -> void:
 		return
 	_network.leave_session()
 	_screen = Screen.TITLE
+	_floor = _catalog.get_floor_one()
 	_latest_snapshot = null
 	_health_text = ""
 	_message = ""
@@ -196,6 +198,13 @@ func get_status_text() -> String:
 	if not floor.held_slots.is_empty():
 		text += " - Time held"
 	return text
+
+
+func get_floor_status_text() -> String:
+	var character := get_local_character()
+	if character == null:
+		return ""
+	return "Floor %d/%d" % [character.floor_number, _catalog.get_floor_count()]
 
 
 func get_hold_button_text() -> String:
@@ -465,6 +474,7 @@ func _apply_notice(notice: SessionNotice) -> void:
 			_message = notice.message
 		SessionNotice.Kind.SESSION_ENDED:
 			_screen = Screen.TITLE
+			_floor = _catalog.get_floor_one()
 			_message = notice.message
 			_latest_snapshot = null
 			_health_text = ""
@@ -499,6 +509,11 @@ func _apply_outcome(outcome: ActionOutcome) -> void:
 		_health_text = ""
 	else:
 		_health_text = "%d/%d" % [character.health, character.max_health]
+		if _floor == null or _floor.number != character.floor_number:
+			var next_floor := _catalog.get_floor(character.floor_number)
+			if next_floor != null:
+				_floor = next_floor
+			_inspected_tile = INVALID_TILE
 	_repair_carried_selection()
 	_rebuild_inspector()
 	_refresh_ui()
@@ -571,8 +586,13 @@ func _build_ui() -> void:
 	_message_label.size = Vector2(230, 72)
 	_message_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_session_panel.add_child(_message_label)
+	_floor_label = Label.new()
+	_floor_label.position = Vector2(1036, 180)
+	_floor_label.size = Vector2(230, 26)
+	_floor_label.add_theme_font_size_override("font_size", 18)
+	_session_panel.add_child(_floor_label)
 	_status_label = Label.new()
-	_status_label.position = Vector2(1036, 184)
+	_status_label.position = Vector2(1036, 208)
 	_status_label.size = Vector2(230, 28)
 	_status_label.add_theme_font_size_override("font_size", 18)
 	_session_panel.add_child(_status_label)
@@ -657,6 +677,7 @@ func _refresh_ui() -> void:
 	_title_message_label.text = _message
 	_health_label.text = _health_text
 	_message_label.text = _message
+	_floor_label.text = get_floor_status_text()
 	_status_label.text = get_status_text()
 	_hold_button.text = get_hold_button_text()
 	_refresh_carried_bar()
@@ -793,6 +814,8 @@ func _draw_entities() -> void:
 		if floor.number != _floor.number:
 			continue
 		for entity: EntityState in floor.entities:
+			if entity.carrier_slot != -1:
+				continue
 			_draw_entity(entity)
 
 

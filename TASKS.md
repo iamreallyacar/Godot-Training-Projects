@@ -376,7 +376,7 @@
   - Component: World State, Network Session, Rules Engine
   - Done when: session admission seeds all five floors with globally unique entity IDs, multi-floor queries/actions/codec preserve floor state and `victory_reached`, outdated M1 single-floor assertion is scoped to Floor 1, and `verify.sh` exits 0
 
-- [ ] T-51: Implement stairs traversal between paired floors and Game View floor switching + status display
+- [x] T-51: Implement stairs traversal between paired floors and Game View floor switching + status display
   - Milestone: M4
   - Component: World State, Rules Engine, Game View
   - Done when: stepping onto stairs moves the character and carried objects to the paired stairs tile on the next/previous floor in the same move with no bounce-back, repairs source/destination turn slots cleanly, switches Game View's rendered floor and shows `"Floor X/5"`, and `verify.sh` exits 0

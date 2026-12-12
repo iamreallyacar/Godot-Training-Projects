@@ -1189,6 +1189,84 @@ func test_rules_engine_admit_player_seeds_all_five_floors_and_supports_movement_
 	assert_int(TestSupport.turn_count(moved.snapshot, 1)).is_equal(0)
 
 
+func test_rules_engine_stepping_onto_stairs_moves_character_and_carried_objects_between_paired_floors() -> void:
+	var floor_one := TestSupport.make_floor(
+		PackedStringArray(["######", "#...>#", "#....#", "######"]),
+		Vector2i(3, 1),
+		[TestSupport.make_spawn(&"torch", Vector2i(3, 1), 0, [&"Burning"])],
+		[],
+		1
+	)
+	var floor_two := TestSupport.make_floor(
+		PackedStringArray(["######", "#<...#", "#....#", "######"]),
+		Vector2i(1, 1),
+		[],
+		[],
+		2
+	)
+	var catalog: DungeonCatalog = FixtureCatalog.new(floor_one, [floor_two])
+	var harness := TestSupport.make_engine_harness(catalog)
+	harness.rules.admit_player(1)
+	harness.rules.request_pick_up(1, &"object_1")
+	var down := harness.rules.request_move(1, Vector2i(4, 1))
+	assert_bool(down.accepted).is_true()
+	assert_bool(down.turn_ended).is_true()
+	var on_two := TestSupport.character_for_slot(down.snapshot, 1)
+	assert_object(on_two).is_not_null()
+	if on_two != null:
+		assert_int(on_two.floor_number).is_equal(2)
+		assert_that(on_two.position).is_equal(Vector2i(1, 1))
+	var carried := harness.world.get_carried_objects(1)
+	assert_int(carried.size()).is_equal(1)
+	if carried.size() == 1:
+		assert_int(carried[0].floor_number).is_equal(2)
+		assert_that(carried[0].position).is_equal(Vector2i(1, 1))
+	# Waiting on the arrival stairs tile does not bounce back to Floor 1.
+	var waited := harness.rules.request_wait(1)
+	assert_bool(waited.accepted).is_true()
+	assert_int(TestSupport.character_for_slot(waited.snapshot, 1).floor_number).is_equal(2)
+	# Stepping off and back onto stairs-up returns to Floor 1 stairs-down.
+	harness.rules.request_move(1, Vector2i(2, 1))
+	var up := harness.rules.request_move(1, Vector2i(1, 1))
+	assert_bool(up.accepted).is_true()
+	var back_on_one := TestSupport.character_for_slot(up.snapshot, 1)
+	assert_object(back_on_one).is_not_null()
+	if back_on_one != null:
+		assert_int(back_on_one.floor_number).is_equal(1)
+		assert_that(back_on_one.position).is_equal(Vector2i(4, 1))
+
+
+func test_rules_engine_two_players_on_different_floors_take_turns_independently() -> void:
+	var floor_one := TestSupport.make_floor(
+		PackedStringArray(["######", "#...>#", "#....#", "######"]),
+		Vector2i(3, 1),
+		[],
+		[],
+		1
+	)
+	var floor_two := TestSupport.make_floor(
+		PackedStringArray(["######", "#<...#", "#....#", "######"]),
+		Vector2i(1, 1),
+		[],
+		[],
+		2
+	)
+	var catalog: DungeonCatalog = FixtureCatalog.new(floor_one, [floor_two])
+	var harness := TestSupport.make_engine_harness(catalog)
+	harness.rules.admit_player(1)
+	harness.rules.admit_player(2)
+	var desc := harness.rules.request_move(1, Vector2i(4, 1))
+	assert_bool(desc.accepted).is_true()
+	assert_int(TestSupport.turn_slot(desc.snapshot, 1)).is_equal(2)
+	assert_int(TestSupport.turn_slot(desc.snapshot, 2)).is_equal(1)
+	# Player 1 takes two turns on Floor 2 without waiting for Player 2.
+	assert_bool(harness.rules.request_move(1, Vector2i(2, 1)).accepted).is_true()
+	assert_bool(harness.rules.request_move(1, Vector2i(3, 1)).accepted).is_true()
+	# Player 2 takes two turns on Floor 1 without waiting for Player 1.
+	assert_bool(harness.rules.request_wait(2).accepted).is_true()
+	assert_bool(harness.rules.request_wait(2).accepted).is_true()
+
+
 func _m3_harness(definition: FloorDefinition, player_count: int = 1) -> EngineHarness:
 	var catalog: DungeonCatalog = FixtureCatalog.new(definition)
 	var harness := TestSupport.make_engine_harness(catalog)

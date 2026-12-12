@@ -26,6 +26,39 @@ func test_SYS_24_all_five_floors_match_fixed_sizes_contents_and_repeatability() 
 	assert_int(_count_kind(TestSupport.floor_of(snap_a, 5), &"guardian")).is_equal(1)
 
 
+func test_SYS_8_stairs_transition_in_same_move_and_status_area_shows_floor_three_of_five() -> void:
+	var catalog := DungeonCatalog.new()
+	var harness := _start_host(catalog)
+	var view := harness.view
+	# Step from Floor 1 onto stairs-down -> Floor 2 stairs-up in one move.
+	harness.world.move_entity(&"player_1", Vector2i(13, 10))
+	view.handle_map_click(_tile_center(Vector2i(14, 10)))
+	assert_int(view.get_local_character().floor_number).is_equal(2)
+	assert_that(view.get_local_character().position).is_equal(Vector2i(1, 1))
+	assert_str(view.get_floor_status_text()).is_equal("Floor 2/5")
+	# Step from Floor 2 onto stairs-down -> Floor 3 stairs-up in one move.
+	harness.world.move_entity(&"player_1", Vector2i(15, 10))
+	view.handle_map_click(_tile_center(Vector2i(16, 10)))
+	assert_int(view.get_local_character().floor_number).is_equal(3)
+	assert_that(view.get_local_character().position).is_equal(Vector2i(1, 1))
+	assert_str(view.get_floor_status_text()).is_equal("Floor 3/5")
+	# Verify a visible Label in the status area shows "Floor 3/5".
+	var found_floor_label := false
+	for node: Node in view.find_children("*", "Label", true, false):
+		var label := node as Label
+		if label.text == "Floor 3/5":
+			found_floor_label = true
+			break
+	assert_bool(found_floor_label).is_true()
+
+
+func _tile_center(tile: Vector2i) -> Vector2:
+	return GameView.MAP_ORIGIN + Vector2(
+		tile.x * GameView.TILE_SIZE + GameView.TILE_SIZE / 2.0,
+		tile.y * GameView.TILE_SIZE + GameView.TILE_SIZE / 2.0
+	)
+
+
 func _start_host(catalog: DungeonCatalog) -> SessionHarness:
 	var harness := TestSupport.make_session_harness(catalog)
 	auto_free(harness.view)
