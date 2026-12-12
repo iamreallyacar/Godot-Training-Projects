@@ -1310,6 +1310,34 @@ func test_game_view_burning_wet_and_frozen_cues_are_distinct_and_omitted_for_unt
 	assert_bool(wet_cues[0].color != frozen_cues[0].color).is_true()
 
 
+func test_game_view_inspector_with_three_tag_burning_crate_stays_within_1280x720_viewport() -> void:
+	var definition := TestSupport.make_floor(
+		PackedStringArray(["######", "#....#", "#....#", "######"]),
+		Vector2i(1, 1),
+		[
+			TestSupport.make_spawn(
+				&"wooden_crate", Vector2i(2, 1), 3, [&"Solid", &"Flammable", &"Burning"]
+			),
+		]
+	)
+	var harness := _m3_harness(definition)
+	var view := harness.attach_view(harness.host)
+	add_child(view)
+	auto_free(view)
+	view.size = Vector2(1280, 720)
+	view.host_session()
+	view.handle_right_click(_tile_center(Vector2i(2, 1)))
+	await get_tree().process_frame
+	await get_tree().process_frame
+	var viewport_rect := Rect2(Vector2.ZERO, Vector2(1280, 720))
+	var scrolls := view.find_children("*", "ScrollContainer", true, false)
+	assert_int(scrolls.size()).is_equal(1)
+	if not scrolls.is_empty():
+		var scroll := scrolls[0] as ScrollContainer
+		assert_bool(viewport_rect.encloses(scroll.get_global_rect())).is_true()
+	assert_bool(view.get_inspector_lines().size() == 5).is_true()
+
+
 func _m3_harness(definition: FloorDefinition) -> MultiPeerHarness:
 	var catalog: DungeonCatalog = FixtureCatalog.new(definition)
 	return MultiPeerHarness.new(catalog)

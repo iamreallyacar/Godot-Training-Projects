@@ -1765,6 +1765,129 @@ func test_rules_engine_held_floor_and_empty_floor_never_tick_while_another_floor
 	assert_bool(TestSupport.entity_by_id(resumed.snapshot, &"f3_object_2").tags.has(&"Burning")).is_false()
 
 
+func test_rules_engine_stairs_arrival_tick_burning_respawn_does_not_softlock_destination_floor() -> void:
+	var f1 := TestSupport.make_floor(PackedStringArray(["#####", "#..>#", "#####"]), Vector2i(2, 1), [], [], 1)
+	var f2 := TestSupport.make_floor(PackedStringArray(["#####", "#<..#", "#####"]), Vector2i(1, 1), [], [], 2)
+	var harness := TestSupport.make_engine_harness(FixtureCatalog.new(f1, [f2]))
+	harness.rules.admit_player(1)
+	harness.rules.admit_player(2)
+	harness.world.move_character_to_floor(1, 2, Vector2i(2, 1))
+	harness.world.damage_entity(&"player_1", 19)
+	harness.world.add_tag(&"player_1", &"Burning")
+	harness.world.set_turn_slot(2, 1)
+	harness.world.set_turn_slot(1, 2)
+	assert_bool(harness.rules.request_move(2, Vector2i(3, 1)).accepted).is_true()
+	assert_int(harness.world.get_character(1).floor_number).is_equal(1)
+	assert_int(harness.world.get_turn_slot(2)).is_equal(2)
+	assert_bool(harness.rules.request_wait(2).accepted).is_true()
+
+
+func test_rules_engine_freezing_last_player_runs_creature_phase_and_thawing_player_gets_turn() -> void:
+	var f1 := TestSupport.make_floor(
+		PackedStringArray(["########", "#......#", "#......#", "########"]),
+		Vector2i(2, 1),
+		[TestSupport.make_spawn(&"frost_flask", Vector2i(2, 1), 0, [&"Cold"])],
+		[TestSupport.make_spawn(&"slime", Vector2i(6, 2), 3)],
+		1
+	)
+	var harness := TestSupport.make_engine_harness(FixtureCatalog.new(f1))
+	harness.rules.admit_player(1)
+	harness.rules.admit_player(2)
+	harness.world.move_entity(&"player_2", Vector2i(4, 1))
+	harness.world.add_tag(&"player_2", &"Wet")
+	harness.world.attach_object(&"object_1", 1)
+	harness.rules.request_throw(1, &"object_1", Vector2i(4, 1))
+	assert_bool(harness.world.get_character(2).tags.has(&"Frozen")).is_true()
+	assert_that(harness.world.get_entity(&"creature_1").position).is_not_equal(Vector2i(6, 2))
+	# When slot 2 thaws on slot 1's turn (timer 1 -> 0), slot 2 receives the next turn before creatures act.
+	harness.world.remove_entity(&"object_1")
+	harness.world.set_tag_timer(&"player_2", &"Frozen", 1)
+	var slime_before := harness.world.get_entity(&"creature_1").position
+	var thaw_turn := harness.rules.request_wait(1)
+	assert_bool(harness.world.get_character(2).tags.has(&"Frozen")).is_false()
+	assert_int(TestSupport.turn_slot(thaw_turn.snapshot, 1)).is_equal(2)
+	assert_that(harness.world.get_entity(&"creature_1").position).is_equal(slime_before)
+
+
+func test_rules_engine_melted_target_frozen_by_frost_flask_stays_wet_without_cold_source() -> void:
+	var f1 := TestSupport.make_floor(
+		PackedStringArray(["##########", "#........#", "#........#", "##########"]),
+		Vector2i(1, 1),
+		[
+			TestSupport.make_spawn(&"water_flask", Vector2i(1, 1), 0, [&"Wet"]),
+			TestSupport.make_spawn(&"frost_flask", Vector2i(1, 2), 0, [&"Cold"]),
+			TestSupport.make_spawn(&"wooden_crate", Vector2i(4, 1), 3, [&"Solid", &"Flammable"]),
+		]
+	)
+	var harness := TestSupport.make_engine_harness(FixtureCatalog.new(f1))
+	harness.rules.admit_player(1)
+	harness.world.attach_object(&"object_1", 1)
+	harness.world.attach_object(&"object_2", 1)
+	harness.rules.request_throw(1, &"object_1", Vector2i(4, 1))
+	harness.rules.request_throw(1, &"object_2", Vector2i(4, 1))
+	harness.world.remove_entity(&"object_1")
+	harness.world.remove_entity(&"object_2")
+	harness.world.add_tag(&"object_3", &"Burning")
+	harness.rules.request_wait(1)
+	assert_bool(harness.world.get_entity(&"object_3").tags.has(&"Wet")).is_true()
+	assert_bool(harness.world.get_entity(&"object_3").tags.has(&"Frozen")).is_false()
+	harness.rules.request_wait(1)
+	assert_bool(harness.world.get_entity(&"object_3").tags.has(&"Frozen")).is_false()
+	assert_bool(harness.world.get_entity(&"object_3").tags.has(&"Wet")).is_true()
+
+
+func test_rules_engine_dropping_dry_water_flask_or_stripped_frost_flask_does_not_apply_missing_tags() -> void:
+	var f1 := TestSupport.make_floor(
+		PackedStringArray(["######", "#....#", "#....#", "######"]),
+		Vector2i(1, 1),
+		[
+			TestSupport.make_spawn(&"water_flask", Vector2i(1, 1), 0, [&"Wet"]),
+			TestSupport.make_spawn(&"frost_flask", Vector2i(1, 1), 0, [&"Cold"]),
+			TestSupport.make_spawn(&"moss_tuft", Vector2i(1, 1), 0, []),
+		]
+	)
+	var harness := TestSupport.make_engine_harness(FixtureCatalog.new(f1))
+	harness.rules.admit_player(1)
+	harness.world.remove_tag(&"object_1", &"Wet")
+	harness.world.remove_tag(&"object_2", &"Cold")
+	harness.world.attach_object(&"object_1", 1)
+	harness.world.attach_object(&"object_2", 1)
+	harness.rules.request_drop(1, &"object_1")
+	harness.rules.request_drop(1, &"object_2")
+	assert_bool(harness.world.get_entity(&"object_3").tags.has(&"Wet")).is_false()
+	assert_bool(harness.world.get_entity(&"object_3").tags.has(&"Cold")).is_false()
+
+
+func test_rules_engine_creature_attack_shatters_fragile_or_frozen_player() -> void:
+	var f1 := TestSupport.make_floor(
+		PackedStringArray(["######", "#....#", "#....#", "######"]),
+		Vector2i(2, 1),
+		[],
+		[TestSupport.make_spawn(&"slime", Vector2i(3, 1), 3)]
+	)
+	var harness := TestSupport.make_engine_harness(FixtureCatalog.new(f1))
+	harness.rules.admit_player(1)
+	harness.world.add_tag(&"player_1", &"Fragile")
+	harness.rules.request_wait(1)
+	assert_bool(harness.world.get_character(1).tags.has(&"Fragile")).is_false()
+	assert_int(harness.world.get_character(1).health).is_equal(20)
+
+
+func test_rules_engine_heavy_throw_stops_before_wall_and_never_embeds_in_wall_tile() -> void:
+	var f1 := TestSupport.make_floor(
+		PackedStringArray(["########", "#..#...#", "#......#", "########"]),
+		Vector2i(1, 1),
+		[TestSupport.make_spawn(&"heavy_stone", Vector2i(1, 1), 0, [&"Solid", &"Heavy"])]
+	)
+	var harness := TestSupport.make_engine_harness(FixtureCatalog.new(f1))
+	harness.rules.admit_player(1)
+	harness.world.attach_object(&"object_1", 1)
+	harness.rules.request_throw(1, &"object_1", Vector2i(5, 1))
+	var stone := harness.world.get_entity(&"object_1")
+	assert_bool(f1.is_floor_tile(stone.position)).is_true()
+	assert_that(stone.position).is_equal(Vector2i(2, 1))
+
+
 func _m3_harness(definition: FloorDefinition, player_count: int = 1) -> EngineHarness:
 	var catalog: DungeonCatalog = FixtureCatalog.new(definition)
 	var harness := TestSupport.make_engine_harness(catalog)

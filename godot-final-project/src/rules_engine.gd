@@ -226,13 +226,15 @@ func request_throw(slot: int, object_id: StringName, target: Vector2i) -> Action
 	var limit := HEAVY_THROW_RANGE if object.tags.has(&"Heavy") else THROW_RANGE
 	var line := _flight_line(character.position, target)
 	var flight := line.slice(0, mini(line.size(), limit))
-	var landing: Vector2i = flight[flight.size() - 1]
+	var landing: Vector2i = character.position
 	for tile: Vector2i in flight:
+		if not floor.is_floor_tile(tile):
+			break
+		landing = tile
 		if _tile_blocks_throw(floor_number, tile):
-			landing = tile
 			break
 	var applied_tags := _impact_tags_for_object(object)
-	_resolve_throw_landing(floor_number, landing, applied_tags)
+	_resolve_throw_landing(floor_number, landing, applied_tags, character.id)
 	_world.detach_object(object_id, landing)
 	_complete_player_turn(floor_number, slot)
 	return _accepted(true)
@@ -320,12 +322,15 @@ func _transition_character_by_stairs(
 ) -> void:
 	var dest_had_turn := _world.get_turn_slot(dest_floor)
 	_world.move_character_to_floor(slot, dest_floor, dest_position)
+	var moved_character := _world.get_character(slot)
+	if moved_character != null and _is_heavy_carrier(moved_character):
+		_crush_fragile_objects_at(dest_floor, dest_position)
 	_repair_floor_turn_after_departure(source_floor, slot)
 	if _world.is_floor_held(dest_floor):
 		if dest_had_turn == 0:
-			var slots := _world.get_character_slots_on_floor(dest_floor)
-			if not slots.is_empty():
-				_world.set_turn_slot(dest_floor, slots[0])
+			var able := _able_character_slots_on_floor(dest_floor)
+			if not able.is_empty():
+				_world.set_turn_slot(dest_floor, able[0])
 		return
 	if dest_had_turn == 0:
 		_complete_player_turn(dest_floor, slot)
@@ -333,7 +338,13 @@ func _transition_character_by_stairs(
 		var guard: Dictionary[String, bool] = {}
 		_world.complete_turn(dest_floor)
 		_reactions.resolve_tick(dest_floor, guard, _damage_and_resolve_death)
-		_world.set_turn_slot(dest_floor, dest_had_turn)
+		var able_after := _able_character_slots_on_floor(dest_floor)
+		if able_after.is_empty():
+			_world.set_turn_slot(dest_floor, 0)
+		elif able_after.has(dest_had_turn):
+			_world.set_turn_slot(dest_floor, dest_had_turn)
+		else:
+			_world.set_turn_slot(dest_floor, _next_turn_slot(dest_floor, dest_had_turn))
 
 
 func _repair_floor_turn_after_departure(floor_number: int, departing_slot: int) -> void:
@@ -417,11 +428,16 @@ func _tile_blocks_throw(floor_number: int, position: Vector2i) -> bool:
 
 
 func _resolve_throw_landing(
-	floor_number: int, landing: Vector2i, thrown_tags: Array[StringName]
+	floor_number: int,
+	landing: Vector2i,
+	thrown_tags: Array[StringName],
+	thrower_id: StringName = &""
 ) -> void:
 	var hit: Array[EntityState] = _world.get_entities_at(floor_number, landing)
 	var hit_ids: Array[StringName] = []
 	for entity: EntityState in hit:
+		if entity.id == thrower_id:
+			continue
 		hit_ids.append(entity.id)
 	var died_ids: Dictionary[StringName, bool] = {}
 	for entity_id: StringName in hit_ids:
@@ -436,7 +452,7 @@ func _resolve_throw_landing(
 			if _hit_entity(entity_id, THROW_DAMAGE):
 				died_ids[entity_id] = true
 	for entity: EntityState in _world.get_entities_at(floor_number, landing):
-		if died_ids.has(entity.id):
+		if entity.id == thrower_id or died_ids.has(entity.id):
 			continue
 		for tag: StringName in thrown_tags:
 			_world.add_tag(entity.id, tag)
@@ -457,12 +473,12 @@ func _resolve_drop_effects(floor_number: int, position: Vector2i, dropped: Entit
 			if entity.id == dropped.id or entity.category == EntityState.Category.CHARACTER:
 				continue
 			_world.add_tag(entity.id, &"Fixed")
-	if dropped.kind == &"water_flask":
+	if dropped.kind == &"water_flask" and dropped.tags.has(&"Wet"):
 		for entity: EntityState in _world.get_entities_at(floor_number, position):
 			if entity.id == dropped.id:
 				continue
 			_world.add_tag(entity.id, &"Wet")
-	if dropped.kind == &"frost_flask":
+	if dropped.kind == &"frost_flask" and dropped.tags.has(&"Cold"):
 		for entity: EntityState in _world.get_entities_at(floor_number, position):
 			if entity.id == dropped.id:
 				continue
@@ -551,14 +567,18 @@ func _first_step_from(
 func _complete_player_turn(floor_number: int, acting_slot: int) -> void:
 	var guard: Dictionary[String, bool] = {}
 	_world.complete_turn(floor_number)
-	var able_before := _able_character_slots_on_floor(floor_number)
-	var was_last_slot := not able_before.is_empty() and acting_slot >= able_before[able_before.size() - 1]
 	_reactions.resolve_tick(floor_number, guard, _damage_and_resolve_death)
 	var slots := _world.get_character_slots_on_floor(floor_number)
 	if slots.is_empty():
 		_world.set_turn_slot(floor_number, 0)
 		return
-	if was_last_slot:
+	var able_after := _able_character_slots_on_floor(floor_number)
+	var has_higher_able := false
+	for candidate: int in able_after:
+		if candidate > acting_slot:
+			has_higher_able = true
+			break
+	if not has_higher_able:
 		_resolve_creature_phase(floor_number)
 		if not _world.get_character_slots_on_floor(floor_number).is_empty():
 			_reactions.resolve_tick(floor_number, guard, _damage_and_resolve_death)
@@ -583,7 +603,7 @@ func _resolve_creature_phase(floor_number: int) -> void:
 		if target_slot != 0:
 			var target := _world.get_character(target_slot)
 			if target != null:
-				_damage_and_resolve_death(target.id, CREATURE_ATTACK_DAMAGE)
+				_hit_entity(target.id, CREATURE_ATTACK_DAMAGE)
 			continue
 		var next_step := _creature_step_toward_nearest_player(floor_number, creature)
 		if next_step == INVALID_STEP:

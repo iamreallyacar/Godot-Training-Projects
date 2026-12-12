@@ -642,11 +642,17 @@ func _build_ui() -> void:
 	_carried_bar.position = Vector2(20, 72)
 	_carried_bar.size = Vector2(180, 240)
 	_session_panel.add_child(_carried_bar)
+	var inspector_scroll := ScrollContainer.new()
+	inspector_scroll.position = Vector2(1028, 494)
+	inspector_scroll.size = Vector2(244, 214)
+	inspector_scroll.clip_contents = true
+	inspector_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	_session_panel.add_child(inspector_scroll)
 	_inspector_label = Label.new()
-	_inspector_label.position = Vector2(1028, 494)
-	_inspector_label.size = Vector2(244, 214)
+	_inspector_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_inspector_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_session_panel.add_child(_inspector_label)
+	_inspector_label.add_theme_font_size_override("font_size", 13)
+	inspector_scroll.add_child(_inspector_label)
 	_refresh_ui()
 
 

@@ -3,7 +3,7 @@
 ## STATUS
 
 - Current phase: Milestone Execution (V4)
-- Active milestone: M5
+- Active milestone: M6
 - Approvals:
   - Phase 0 (Brief): 2026-12-11
   - Phase 1 (Requirements): 2026-12-11
@@ -20,6 +20,7 @@
   - Phase 6 (Tests, M3): 2026-12-12
   - Phase 7 (Implementation, M3): 2026-12-12
   - M4 (Milestone Execution + Adversarial Verification): 2026-12-12
+  - M5 (Milestone Execution + Adversarial Verification): 2026-12-12
 
 ## MILESTONES
 
@@ -74,8 +75,8 @@
 
 ## HANDOVER
 
-- Stopped at: M4 complete on 2026-12-12 (`349/349` tests passing across 17 suites, 0 orphans; fresh adversarial verification findings resolved with regression tests).
-- Next step: Execute M5 ("Structural tags, fire, water, and cold") under V4 using `bash godot-final-project/verify.sh`. Note: consider splitting `game_view.gd` canvas rendering/visuals out before M5–M7 tag cues and keyboard shortcuts grow it further.
+- Stopped at: M5 complete on 2026-12-12 (`388/388` tests passing across 20 suites, 0 orphans; all 7 fresh adversarial verification findings resolved with regression tests).
+- Next step: Execute M6 ("Electricity, acid, and explosives") under V4 using `bash godot-final-project/verify.sh`. Note: `rules_engine.gd` (~765 lines) and `game_view.gd` (~820 lines) are approaching split threshold; keep M6 hazard rules in `tag_reaction_resolver.gd` and consider extracting action/UI sub-modules if either file grows further.
 
 ## TASK LIST
 

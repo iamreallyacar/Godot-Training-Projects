@@ -77,6 +77,7 @@ func _melt_frozen_near_burning(floor_number: int, guard: Dictionary[String, bool
 		if entity.tags.has(&"Burning"):
 			if _mark_once(guard, "melt_frozen", entity.id):
 				_world.remove_tag(entity.id, &"Frozen")
+				_world.remove_tag(entity.id, &"Cold")
 				_world.add_tag(entity.id, &"Wet")
 				if _mark_once(guard, "extinguish_burning", entity.id):
 					_world.remove_tag(entity.id, &"Burning")
@@ -92,6 +93,7 @@ func _melt_frozen_near_burning(floor_number: int, guard: Dictionary[String, bool
 			and _mark_once(guard, "extinguish_burning", fire_source.id)
 		):
 			_world.remove_tag(entity.id, &"Frozen")
+			_world.remove_tag(entity.id, &"Cold")
 			_world.add_tag(entity.id, &"Wet")
 			_world.remove_tag(fire_source.id, &"Burning")
 			changed = true
@@ -112,6 +114,8 @@ func _freeze_wet_near_cold(floor_number: int, guard: Dictionary[String, bool]) -
 			continue
 		if _mark_once(guard, "freeze_wet", entity.id):
 			_world.remove_tag(entity.id, &"Wet")
+			if entity.kind != &"frost_vent" and entity.kind != &"frost_flask":
+				_world.remove_tag(entity.id, &"Cold")
 			_world.add_tag(entity.id, &"Frozen")
 			_world.set_tag_timer(entity.id, &"Frozen", FROZEN_DURATION_TURNS)
 			changed = true
