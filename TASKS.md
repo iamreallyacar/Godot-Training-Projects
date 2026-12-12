@@ -341,7 +341,7 @@
   - Unit tests: GameView: handle_attack_pressed opens attack mode and a map click sends an attack for the clicked tile; GameView: an attack that removes a slime shows the updated snapshot with the slime gone; GameView: an attack click returns the target mode to NONE; GameView: a map click outside the map keeps the open attack mode; GameView: handle_pick_up_pressed opens pick-up mode and a map click sends the first non-Fixed object on the tile; GameView: a picked-up object appears in the carried bar under its display name
   - Done when: listed unit tests pass and all previously passing tests still pass
 
-- [ ] T-45: Add Game View drop, throw, and cancel controls
+- [x] T-45: Add Game View drop, throw, and cancel controls
   - Milestone: M3
   - Component: Game View
   - Unit tests: GameView: selecting a carried object and pressing Drop sends the drop and clears the bar entry; GameView: Drop with no selected object sends no intent and no turn; GameView: pressing Pick Up while attack mode is open switches to pick-up mode and the next click sends a pick-up intent; GameView: handle_throw_pressed opens throw mode and a map click sends the selected carried object and target tile; GameView: handle_throw_pressed with no selected object opens no mode and sends no intent; GameView: handle_cancel_pressed closes pick-up mode with no intent and no turn; GameView: handle_cancel_pressed closes throw mode and leaves the object carried with no turn

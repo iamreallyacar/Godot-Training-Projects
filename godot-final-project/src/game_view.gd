@@ -90,6 +90,10 @@ func handle_map_click(screen_position: Vector2) -> void:
 			var object_id := _pick_up_object_at(tile)
 			if object_id != &"" and _network.send_pick_up(object_id):
 				poll_session()
+		TargetMode.THROW:
+			_target_mode = TargetMode.NONE
+			if _selected_object_id != &"" and _network.send_throw(_selected_object_id, tile):
+				poll_session()
 		_:
 			if _network.send_move(tile):
 				poll_session()
@@ -238,15 +242,24 @@ func handle_pick_up_pressed() -> void:
 
 
 func handle_drop_pressed() -> void:
-	assert(false, "GameView.handle_drop_pressed is not implemented yet")
+	if _screen != Screen.SESSION:
+		return
+	if not _is_selected_object_carried():
+		return
+	if _network.send_drop(_selected_object_id):
+		poll_session()
 
 
 func handle_throw_pressed() -> void:
-	assert(false, "GameView.handle_throw_pressed is not implemented yet")
+	if _screen != Screen.SESSION:
+		return
+	if not _is_selected_object_carried():
+		return
+	_target_mode = TargetMode.THROW
 
 
 func handle_cancel_pressed() -> void:
-	assert(false, "GameView.handle_cancel_pressed is not implemented yet")
+	_target_mode = TargetMode.NONE
 
 
 func handle_right_click(screen_position: Vector2) -> void:
@@ -254,12 +267,14 @@ func handle_right_click(screen_position: Vector2) -> void:
 
 
 func select_carried_object(object_id: StringName) -> void:
-	assert(false, "GameView.select_carried_object is not implemented yet")
+	for object: EntityState in get_carried_objects():
+		if object.id == object_id:
+			_selected_object_id = object_id
+			return
 
 
 func get_selected_object_id() -> StringName:
-	assert(false, "GameView.get_selected_object_id is not implemented yet")
-	return &""
+	return _selected_object_id
 
 
 func get_carried_objects() -> Array[EntityState]:
@@ -447,6 +462,24 @@ func _build_ui() -> void:
 	_pick_up_button.size = Vector2(120, 48)
 	_pick_up_button.pressed.connect(handle_pick_up_pressed)
 	_session_panel.add_child(_pick_up_button)
+	var drop_button := Button.new()
+	drop_button.text = "Drop"
+	drop_button.position = Vector2(1040, 448)
+	drop_button.size = Vector2(120, 48)
+	drop_button.pressed.connect(handle_drop_pressed)
+	_session_panel.add_child(drop_button)
+	var throw_button := Button.new()
+	throw_button.text = "Throw"
+	throw_button.position = Vector2(1170, 448)
+	throw_button.size = Vector2(120, 48)
+	throw_button.pressed.connect(handle_throw_pressed)
+	_session_panel.add_child(throw_button)
+	var cancel_button := Button.new()
+	cancel_button.text = "Cancel"
+	cancel_button.position = Vector2(1040, 502)
+	cancel_button.size = Vector2(120, 48)
+	cancel_button.pressed.connect(handle_cancel_pressed)
+	_session_panel.add_child(cancel_button)
 	_carried_bar = VBoxContainer.new()
 	_carried_bar.position = Vector2(40, 72)
 	_carried_bar.size = Vector2(180, 240)
@@ -508,6 +541,15 @@ func _refresh_carried_bar() -> void:
 		row.text = _catalog.get_kind_name(object.kind)
 		row.pressed.connect(select_carried_object.bind(object.id))
 		_carried_bar.add_child(row)
+
+
+func _is_selected_object_carried() -> bool:
+	if _selected_object_id == &"":
+		return false
+	for object: EntityState in get_carried_objects():
+		if object.id == _selected_object_id:
+			return true
+	return false
 
 
 func _pick_up_object_at(tile: Vector2i) -> StringName:
