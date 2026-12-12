@@ -75,8 +75,31 @@
 
 ## HANDOVER
 
-- Stopped at: M5 complete on 2026-12-12 (`388/388` tests passing across 20 suites, 0 orphans; all 7 fresh adversarial verification findings resolved with regression tests).
-- Next step: Execute M6 ("Electricity, acid, and explosives") under V4 using `bash godot-final-project/verify.sh`. Note: `rules_engine.gd` (~765 lines) and `game_view.gd` (~820 lines) are approaching split threshold; keep M6 hazard rules in `tag_reaction_resolver.gd` and consider extracting action/UI sub-modules if either file grows further.
+- Stopped at: M5 complete + **Stage 1 (Upstream Spec & Sandbox Alignment)** complete on 2026-12-12 (`eb9013c0`, `390/390` tests passing across 20 suites, 0 orphans, `bash godot-final-project/verify.sh` green).
+  - Completed Stage 1 decisions locked into `README.md`, `AGENTS.md`, `REQUIREMENTS.md`, `SYSTEM.md`, `ARCHITECTURE.md`, `TASKS.md`, `dungeon_catalog.gd`, `rules_engine.gd`, and tests:
+    - Sandbox-first rule: the five-floor dungeon is a **sandbox test map, not a puzzle game** — design mechanics that make physical sense in a real sandbox rather than bending rules to satisfy a puzzle.
+    - `1C` Throws: applicator containers (`water_flask`, `frost_flask`, `acid_vial`, `fixing_resin`, `honey_jar`, `petrify_flask`) deal 0 impact damage, apply only their payload tag(s), and break on impact; physical objects deal 3 impact damage (friendly fire allowed), land intact, and do not copy structural tags (only a `Burning` `torch` transfers `Burning`).
+    - `2A` Terrain fixtures (`campfire`, `water_puddle`, `acid_pool`, `frost_vent`, `honey_spill`, `spark_crystal`) carry `Fixed`.
+    - `3A` Floor fixes: Floor 2 dividing wall sealed at `x = 6` except `metal_door` at `(6,5)`, Floor 2 `spark_crystal` moved to `(10,2)` (1-tile gap from `metal_grate`s), Floor 4 `sweetcake` moved to `(2,5)`.
+    - `4A` (`Wet` → `Conductive` cleanup on non-metal entities queued in M6), `5` (hover-to-inspect all entities + special source notes queued in M7), `6A` (`acid_slime` stays without `Acidic`; `Petrified` statue push requires orthogonal adjacency), `7B` (leaving/disconnected players keep removing carried items).
+- Next step (**Stage 2 — Narrow Foundational Audit before M6**, then **Stage 3 — M6 & M7**, then **Stage 4 — Post-M7 Outcome Audit**):
+  1. **Stage 2 (Immediate next task — before M6)**: Audit and fix only the M1–M3 foundations that M6–M7 will not naturally revisit:
+     - **Real ENet lifecycle** (`enet_transport.gd`, `network_session.gd`, `session_codec.gd`): write a real localhost ENet integration suite (not `FakeTransport`) and fix known real-ENet defects:
+       - `EnetTransport.poll()` currently calls `_connection.service(0)` only once per frame instead of looping until `EVENT_NONE`.
+       - `NetworkSession.leave_session()` broadcasts `host_ended` / sends `leave` and immediately calls `EnetTransport.close()` -> `_connection.destroy()` without graceful `peer_disconnect()` or delivery flush.
+       - Rejecting a 5th player in `_handle_join()` never disconnects that peer from ENet, leaking a connection slot in `_peers_by_id` / ENet until timeout.
+       - `_check_deadlines()` checks silent clients on host, but clients have no host-drop timeout.
+     - **M1–M3 core invariants** (`world_state.gd`, `rules_engine.gd` M1–M3 core paths): audit for authority leaks, state mutation bugs, turn/hold/respawn edge cases, and split readiness (`rules_engine.gd` ~800 lines, `game_view.gd` ~820 lines) before M6 adds more logic.
+  2. **Stage 3 — Execute M6 & M7 under V4** (`bash godot-final-project/verify.sh`):
+     - **M6** (`Electricity, acid, and explosives`): keep hazard rules in `tag_reaction_resolver.gd`; include `4A` (`Wet` adds `Conductive`, losing `Wet` clears `Wet`-granted `Conductive` on non-metal entities) and `1C`/`6A` (`acid_vial` breaks with 0 impact damage; `acid_slime` has no `Acidic`).
+     - **M7** (`Sticky, sweet, petrified, and final interface`): fold all deferred M1–M3 UI/UX fixes into the single M7 UI pass alongside `SYS-25` & `SYS-27` completion:
+       - **Hover-to-inspect** (`SYS-7`, `SYS-27`): hovering any floor tile or carried item inspects **all entities there** (objects, creatures, and characters) plus 1-line behavior notes for tagless special sources (`spark_crystal`, `fixing_resin`, `petrify_flask`); reserve left-click and right-click for interactions.
+       - **Mouse-only keypad**: add visible `Backspace` and `Clear` buttons to `_build_keypad()` in `game_view.gd` (methods already exist and are unit-tested, but buttons were never built).
+       - **Visual clarity**: add on-screen indicators for active target mode (`Attack` / `Pick Up` / `Throw`) and selected carried item, and fix stacked-entity & HP-label overlap in `game_view_renderer.gd`.
+       - **Adjacent-only statue push** (`SYS-23`).
+  3. **Stage 4 — Full Outcome Audit + Real Two-Window Playtest (once, right after M7)**:
+     - Live two-window mouse-only playtest of `main.tscn` over real localhost UDP 7777 across Floors 1–5.
+     - One fresh-context adversarial pass over the complete 7-milestone codebase.
 
 ## TASK LIST
 
