@@ -281,7 +281,7 @@
   - Unit tests: DungeonCatalog: get_kind_name returns the display name for every Floor 1 object kind; DungeonCatalog: get_kind_name returns "Wooden crate" and "Water puddle"; DungeonCatalog: get_tag_explanation returns the exact line for Solid; DungeonCatalog: get_tag_explanation returns the exact line for Wet; DungeonCatalog: every starter tag has one exact explanation line
   - Done when: listed unit tests pass and all previously passing tests still pass
 
-- [ ] T-35: Add World State carried objects and entity lookup
+- [x] T-35: Add World State carried objects and entity lookup
   - Milestone: M3
   - Component: World State
   - Unit tests: WorldState: seed_floor starts every object with carrier_slot -1; WorldState: attach_object marks the object carried, moves it to the character's tile, and get_carried_objects returns it; WorldState: get_carried_objects returns carried objects in entity order and an empty array when nothing is carried; WorldState: get_entities_at omits a carried object; WorldState: move_entity moves the character and every object it carries; WorldState: get_snapshot copies carrier_slot and a later attach does not alter the snapshot

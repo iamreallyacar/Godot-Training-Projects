@@ -48,23 +48,43 @@ func add_character(
 	entity.health = max_health
 	entity.max_health = max_health
 	entity.owner_slot = slot
+	entity.carrier_slot = -1
 	_floors[floor_number].entities.append(entity)
 	return entity
 
 
 func get_entity(entity_id: StringName) -> EntityState:
-	assert(false, "WorldState.get_entity is not implemented yet")
+	for floor_number: int in _floors:
+		for entity: EntityState in _floors[floor_number].entities:
+			if entity.id == entity_id:
+				return entity
 	return null
 
 
 func get_carried_objects(slot: int) -> Array[EntityState]:
-	assert(false, "WorldState.get_carried_objects is not implemented yet")
-	var empty: Array[EntityState] = []
-	return empty
+	var carried: Array[EntityState] = []
+	for floor_number: int in _floors:
+		for entity: EntityState in _floors[floor_number].entities:
+			if entity.category == EntityState.Category.OBJECT and entity.carrier_slot == slot:
+				carried.append(entity)
+	return carried
 
 
 func attach_object(entity_id: StringName, slot: int) -> void:
-	assert(false, "WorldState.attach_object is not implemented yet")
+	var object := get_entity(entity_id)
+	assert(object != null and object.category == EntityState.Category.OBJECT, "attach_object requires an object")
+	if object == null:
+		return
+	var character := get_character(slot)
+	assert(character != null, "attach_object requires an admitted slot")
+	if character == null:
+		return
+	assert(
+		object.carrier_slot == -1 or object.carrier_slot == slot,
+		"attach_object requires an unclaimed object"
+	)
+	object.carrier_slot = slot
+	object.position = character.position
 
 
 func detach_object(entity_id: StringName, position: Vector2i) -> void:
@@ -96,8 +116,11 @@ func get_entities_at(floor_number: int, position: Vector2i) -> Array[EntityState
 	if not _floors.has(floor_number):
 		return matches
 	for entity: EntityState in _floors[floor_number].entities:
-		if entity.position == position:
-			matches.append(entity)
+		if entity.position != position:
+			continue
+		if entity.carrier_slot != -1:
+			continue
+		matches.append(entity)
 	return matches
 
 
@@ -158,12 +181,17 @@ func remove_character(slot: int) -> void:
 
 
 func move_entity(entity_id: StringName, target: Vector2i) -> void:
-	for floor_number: int in _floors:
-		for entity: EntityState in _floors[floor_number].entities:
-			if entity.id == entity_id:
-				entity.position = target
-				return
-	assert(false, "move_entity requires a known entity id")
+	var moved := get_entity(entity_id)
+	assert(moved != null, "move_entity requires a known entity id")
+	if moved == null:
+		return
+	moved.position = target
+	if moved.category != EntityState.Category.CHARACTER:
+		return
+	var floor_state := _floors[moved.floor_number]
+	for entity: EntityState in floor_state.entities:
+		if entity.category == EntityState.Category.OBJECT and entity.carrier_slot == moved.owner_slot:
+			entity.position = target
 
 
 func complete_turn(floor_number: int) -> void:
@@ -206,6 +234,7 @@ func _make_entity(
 	entity.max_health = spawn.max_health
 	entity.tags = spawn.tags.duplicate()
 	entity.owner_slot = -1
+	entity.carrier_slot = -1
 	return entity
 
 
@@ -220,4 +249,5 @@ func _copy_entity(entity: EntityState) -> EntityState:
 	copy.max_health = entity.max_health
 	copy.tags = entity.tags.duplicate()
 	copy.owner_slot = entity.owner_slot
+	copy.carrier_slot = entity.carrier_slot
 	return copy
