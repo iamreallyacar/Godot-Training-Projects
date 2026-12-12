@@ -116,8 +116,19 @@ func request_pick_up(slot: int, object_id: StringName) -> ActionOutcome:
 
 
 func request_drop(slot: int, object_id: StringName) -> ActionOutcome:
-	assert(false, "RulesEngine.request_drop is not implemented yet")
-	return _silent_refusal()
+	var character := _world.get_character(slot)
+	if character == null:
+		return _silent_refusal()
+	var floor_number := character.floor_number
+	if _world.is_floor_held(floor_number):
+		return _refusal("Time is held.", slot)
+	if _world.get_turn_slot(floor_number) != slot:
+		return _refusal("Not your turn.", slot)
+	if not _is_carried_by(slot, object_id):
+		return _silent_refusal()
+	_world.detach_object(object_id, character.position)
+	_complete_player_turn(floor_number, slot)
+	return _accepted(true)
 
 
 func request_throw(slot: int, object_id: StringName, target: Vector2i) -> ActionOutcome:
@@ -174,6 +185,13 @@ func _find_first_step(start: Vector2i, target: Vector2i, moving_id: StringName) 
 			visited[next] = true
 			frontier.append(next)
 	return INVALID_STEP
+
+
+func _is_carried_by(slot: int, object_id: StringName) -> bool:
+	for object: EntityState in _world.get_carried_objects(slot):
+		if object.id == object_id:
+			return true
+	return false
 
 
 func _is_adjacent(origin: Vector2i, target: Vector2i) -> bool:

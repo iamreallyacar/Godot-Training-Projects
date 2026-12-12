@@ -311,7 +311,7 @@
   - Unit tests: RulesEngine: picking up a non-Fixed torch on the character's tile carries it and ends the turn; RulesEngine: picking up a non-Fixed crate on an orthogonally adjacent tile carries it and ends the turn; RulesEngine: picking up a Fixed object returns "Object is fixed in place." with no turn; RulesEngine: picking up a fifth object returns "Carry limit reached (4 objects)." with no turn; RulesEngine: picking up an object that is neither on the character's tile nor adjacent is refused with no message and no turn
   - Done when: listed unit tests pass and all previously passing tests still pass
 
-- [ ] T-40: Add Rules Engine drop and object lookup refusals
+- [x] T-40: Add Rules Engine drop and object lookup refusals
   - Milestone: M3
   - Component: Rules Engine
   - Unit tests: RulesEngine: dropping a carried object places it on the character's tile, clears the carry, and ends the turn; RulesEngine: dropping an object onto a tile holding another object leaves both on that tile; RulesEngine: dropping an object the slot does not carry is refused with no message and no turn; RulesEngine: an unknown object id is refused with no message and no turn
