@@ -323,7 +323,7 @@
   - Unit tests: RulesEngine: a throw at an empty target four tiles away lands the object on the target tile and ends the turn; RulesEngine: a throw lands on the first tile that holds a Solid object or creature before the target; RulesEngine: a throw landing deals 3 damage to a creature and removes it at zero health; RulesEngine: a throw landing gives every entity on the tile each tag the thrown object carries and the object keeps its tags; RulesEngine: a Heavy object lands no farther than two tiles and closer than a normal object thrown at the same target
   - Done when: listed unit tests pass and all previously passing tests still pass
 
-- [ ] T-42: Add Rules Engine throw refusals
+- [x] T-42: Add Rules Engine throw refusals
   - Milestone: M3
   - Component: Rules Engine
   - Unit tests: RulesEngine: a target seven tiles away returns "Target out of range." with the object still carried and no turn; RulesEngine: a throw at a wall tile is refused with no message, the object still carried, and no turn; RulesEngine: a throw at the character's own tile is refused with no message, the object still carried, and no turn
