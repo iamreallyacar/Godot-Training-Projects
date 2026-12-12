@@ -39,7 +39,7 @@ Acceptance criteria:
 
 - REQ-3.1: Given a pickable object on the character's tile, when the player picks it up, then the object is carried, the tile no longer holds it, and the object is listed among the player's carried objects.
 - REQ-3.2: Given a carried object, when the player drops it, then it appears on the character's current tile and is no longer carried.
-- REQ-3.3: Given a carried object and a target tile, when the player throws it, then the object leaves the player's carry, lands on the first tile along its path that holds a blocking object or creature, and any creature on the landing tile loses health; when nothing is in the way, then it lands on the target tile.
+- REQ-3.3: Given a carried object and a target tile, when the player throws it, then the object leaves the player's carry and lands on the first tile along its path that holds a blocking object or creature (or on the target tile when nothing is in the way); physical objects deal impact damage (including friendly fire) and land intact, while thrown applicator containers (flasks, vials, jars, resin) deal no impact damage, apply their effect tag(s) to the landing tile, and break on impact.
 - REQ-3.4: Given a carried object and the player is choosing a throw target, when the player cancels, then the object stays carried and no turn passes.
 - REQ-3.5: Given a player carrying at least one object, when the player looks at what they carry, then every carried object is listed and each can be chosen for a throw or a drop.
 
@@ -49,8 +49,8 @@ A player can inspect any object so that they can read the environment and plan a
 
 Acceptance criteria:
 
-- REQ-4.1: Given any object on a floor or in a player's carry, when the player inspects it, then the player sees its name, its current and maximum health if it has health, and every tag it carries, each with a one-line explanation.
-- REQ-4.2: Given an object that carries no tags, when the player inspects it, then the player sees its name with no tag explanations.
+- REQ-4.1: Given any object, creature, or character on a floor or any object in a player's carry, when the player hovers over it to inspect, then the player sees its name, its current and maximum health if it has health, and every tag it carries, each with a one-line explanation (plus a behavior note for tagless special sources).
+- REQ-4.2: Given an ordinary untagged object, when the player inspects it, then the player sees its name with no tag explanations.
 - REQ-4.3: Given an object that gained a tag during play, when the player inspects it after the reaction, then the new tag is listed.
 
 ### REQ-5: Travel between floors by stairs
@@ -133,7 +133,7 @@ Acceptance criteria:
 
 - REQ-12.1: Given any object in the dungeon, when a reaction adds a tag to it, then the object carries that tag and the tag appears when the object is inspected.
 - REQ-12.2: Given any object carrying a tag, when a reaction removes that tag, then the tag no longer appears when the object is inspected and the tag's effect stops.
-- REQ-12.3: Given any object and any one of the 17 starter tags (Solid, Fixed, Fragile, Heavy, Edible, Flammable, Burning, Wet, Cold, Frozen, Conductive, Acidic, Corroded, Explosive, Sticky, Sweet, Petrified), when a reaction adds that tag to the object, then the object carries it and the tag appears when the object is inspected.
+- REQ-12.3: Given each of the 17 starter tags (Solid, Fixed, Fragile, Heavy, Edible, Flammable, Burning, Wet, Cold, Frozen, Conductive, Acidic, Corroded, Explosive, Sticky, Sweet, Petrified), when an entity carries it naturally or gains it from its reaction or source, then the entity carries it and the tag appears when inspected.
 - REQ-12.4: Given three wooden crates carrying Flammable in a row where the first carries Burning, when the reaction chain resolves, then the second crate and then the third crate gain Burning.
 - REQ-12.5: Given a burning crate on a tile next to a wet crate, when the Burning and Wet reactions resolve, then Burning is removed from the burning crate, Wet is removed from the wet crate, neither tag is removed more than once, and the game accepts the player's next action.
 
@@ -181,7 +181,7 @@ A player can send a shock through conductive objects so that a chain reaches tar
 
 Acceptance criteria:
 
-- REQ-16.1: Given a dry wooden crate with no Conductive tag, when it gains Wet, then it carries Conductive and shows it when inspected.
+- REQ-16.1: Given a dry wooden crate with no Conductive tag, when it gains Wet, then it carries Conductive and shows it when inspected, and when it later loses Wet, then it no longer carries Conductive.
 - REQ-16.2: Given three metal objects carrying Conductive in a row, each with health 3, and a spark source on the same tile or an orthogonally adjacent tile of the first, when the reaction resolves, then the shock reaches the second and the third, and each of the three is left at 2 health.
 - REQ-16.3: Given a wooden crate carrying Wet between two metal objects carrying Conductive, when a spark source is on the same tile or an orthogonally adjacent tile of one metal object, then the shock passes through the wet crate and reaches the other metal object.
 - REQ-16.4: Given four metal objects carrying Conductive, each with health 3, arranged in a ring where each is orthogonally adjacent to two others, when a spark source is on the same tile or an orthogonally adjacent tile of one, then each of the four is left at 2 health and the game accepts the player's next action.

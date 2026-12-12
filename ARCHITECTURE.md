@@ -190,14 +190,14 @@ Risk: none; holding time freezes one floor while other floors continue, which is
 1. Game View opens target mode from a Throw control and closes it locally on a right-click or Cancel, leaving the object carried with no intent and no turn.
 2. A chosen target sends the throw intent to Network Session through CON-3, which delivers it to Rules Engine through CON-4.
 3. Rules Engine checks that the target lies within a throw range of six tiles and returns "Target out of range." while the object stays carried when the target is farther; a Heavy object's flight is capped at two tiles, so it lands no farther than two tiles from the thrower.
-4. On success Rules Engine reads the path from World State through CON-2, lands the object on the first tile holding a blocking object or creature, deals 3 damage there, gives every object, character, and creature on the landing tile each tag the thrown object carries, and keeps the thrown object's own tags.
+4. On success Rules Engine reads the path from World State through CON-2 and lands the object on the first tile holding a blocking object or creature (or the target tile when clear). Physical objects deal 3 impact damage (friendly fire allowed), land intact, and do not copy their structural tags (only a Burning torch transfers Burning). Applicator containers (water flask, frost flask, acid vial, fixing resin, honey jar, petrify flask) deal 0 impact damage, apply their payload tag(s) to every entity on the landing tile, and break on impact.
 5. Rules Engine completes the turn under the SYS-12 order and tick rule through CON-2 and returns the outcome through CON-4; Game View receives it through CON-3.
 
 ### SYS-7: Inspect names, health, and tags
 
-1. Game View maps a right-click to a tile and lists every object on it from the latest authoritative outcome received through CON-3, or lists a carried object from its own carried display.
-2. Game View asks Dungeon Catalog through CON-5 for the kind name and for the explanation line of each active tag, and reads current and maximum health from the same authoritative outcome.
-3. Game View shows the panel with the name, health when present, and one line per tag, and lists two objects on one tile separately.
+1. Game View tracks mouse hover over a floor tile and lists every entity on it (objects, creatures, and characters) from the latest authoritative outcome received through CON-3, or lists a carried object when hovering over its carried display; left-click and right-click remain reserved for interactions.
+2. Game View asks Dungeon Catalog through CON-5 for the kind name, the explanation line of each active tag, and any behavior note for tagless special sources, and reads current and maximum health from the same authoritative outcome.
+3. Game View shows the panel with the name, health when present, and one line per tag (or special source note), and lists multiple entities on one tile separately.
 4. A tag gained during a reaction appears in the next authoritative outcome, so the next inspection lists it; inspection sends no intent and passes no turn.
 
 ### SYS-8: Stairs and floor status
@@ -283,7 +283,7 @@ Other walkthroughs that end a turn use this same order and tick rule.
 ### SYS-18: Electricity through conductors
 
 1. Game View sends the water flask throw or drop intent to Network Session through CON-3, and Network Session delivers it to Rules Engine through CON-4.
-2. Rules Engine gives Wet and Conductive to the landing target through CON-2.
+2. Rules Engine gives Wet (and Wet-granted Conductive) to the landing target through CON-2, and removes Wet-granted Conductive when Wet is removed from an entity that is not inherently conductive.
 3. On a tick Rules Engine finds the orthogonal network of Conductive objects, characters, and creatures connected to a spark source from World State through CON-2.
 4. It deals 1 damage to every member of that network once for the discharge, passes through a Wet crate that carries Conductive, and uses the per-action guard so no member is damaged twice.
 5. Rules Engine records the damage through CON-2 and returns the outcome through CON-4; Game View receives it through CON-3 and updates each health number.
@@ -322,7 +322,7 @@ Other walkthroughs that end a turn use this same order and tick rule.
 
 1. Game View sends the petrify flask throw intent to Network Session through CON-3, and Network Session delivers it to Rules Engine through CON-4.
 2. Rules Engine gives Petrified with a three-turn counter to an impact target, or to a creature that enters the petrify flask's tile or an orthogonally adjacent tile, and does not reapply it while the creature stays, recording the tag through CON-2.
-3. A Petrified actor skips its turns and blocks movement. Game View sends a push intent through CON-3 and Network Session delivers it through CON-4; Rules Engine refuses a Fixed statue or a blocked tile beyond with "Cannot push." and no turn.
+3. A Petrified actor skips its turns and blocks movement. When orthogonally adjacent, clicking the statue sends a push intent through CON-3 and Network Session delivers it through CON-4; Rules Engine refuses a Fixed statue or a blocked tile beyond with "Cannot push." and no turn.
 4. Otherwise Rules Engine moves the statue one tile, moves the player into the vacated tile, and completes the turn under the SYS-12 order and tick rule; the counter drops on each turn of that floor until Petrified ends.
 5. Rules Engine records the changes through CON-2 and returns the outcome through CON-4; Game View receives it through CON-3 and shows the stone overlay.
 

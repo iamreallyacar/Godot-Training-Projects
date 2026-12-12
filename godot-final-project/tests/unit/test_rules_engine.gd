@@ -1419,9 +1419,11 @@ func test_rules_engine_fragile_object_and_fragile_creature_break_in_one_hit() ->
 	var brute := TestSupport.entity_by_id(throw_pot.snapshot, &"creature_1")
 	assert_object(brute).is_not_null()
 	if brute != null:
-		assert_bool(brute.tags.has(&"Fragile")).is_true()
+		# Physical throws deal 3 impact damage and do not copy structural tags like Fragile.
+		assert_bool(brute.tags.has(&"Fragile")).is_false()
 		assert_int(brute.health).is_equal(5)
-	# Next single attack destroys the 5/8 Fragile brute immediately.
+	# Once a creature actually carries Fragile, a single attack destroys it immediately.
+	harness.world.add_tag(&"creature_1", &"Fragile")
 	var kill_brute := harness.rules.request_attack(1, Vector2i(3, 2))
 	assert_bool(kill_brute.accepted).is_true()
 	assert_object(TestSupport.entity_by_id(kill_brute.snapshot, &"creature_1")).is_null()
@@ -1472,6 +1474,7 @@ func test_rules_engine_fixing_resin_applies_fixed_on_throw_and_drop() -> void:
 			TestSupport.make_spawn(&"fixing_resin", Vector2i(2, 2)),
 			TestSupport.make_spawn(&"moss_tuft", Vector2i(4, 2)),
 			TestSupport.make_spawn(&"moss_tuft", Vector2i(2, 2)),
+			TestSupport.make_spawn(&"fixing_resin", Vector2i(2, 2)),
 		]
 	)
 	var harness := _m3_harness(definition)
@@ -1479,10 +1482,12 @@ func test_rules_engine_fixing_resin_applies_fixed_on_throw_and_drop() -> void:
 	var thrown := harness.rules.request_throw(1, &"object_1", Vector2i(4, 2))
 	assert_bool(thrown.accepted).is_true()
 	assert_bool(TestSupport.entity_by_id(thrown.snapshot, &"object_2").tags.has(&"Fixed")).is_true()
-	# Drop fixing resin on tile with moss_tuft -> applies Fixed so it cannot be picked up.
-	harness.world.attach_object(&"object_1", 1)
-	var dropped := harness.rules.request_drop(1, &"object_1")
+	assert_object(TestSupport.entity_by_id(thrown.snapshot, &"object_1")).is_null()
+	# Drop a second fixing resin on tile with moss_tuft -> lands intact and applies Fixed.
+	harness.world.attach_object(&"object_4", 1)
+	var dropped := harness.rules.request_drop(1, &"object_4")
 	assert_bool(dropped.accepted).is_true()
+	assert_object(TestSupport.entity_by_id(dropped.snapshot, &"object_4")).is_not_null()
 	assert_bool(TestSupport.entity_by_id(dropped.snapshot, &"object_3").tags.has(&"Fixed")).is_true()
 	var pick_refused := harness.rules.request_pick_up(1, &"object_3")
 	assert_bool(pick_refused.accepted).is_false()
@@ -1797,10 +1802,10 @@ func test_rules_engine_freezing_last_player_runs_creature_phase_and_thawing_play
 	harness.world.add_tag(&"player_2", &"Wet")
 	harness.world.attach_object(&"object_1", 1)
 	harness.rules.request_throw(1, &"object_1", Vector2i(4, 1))
+	assert_object(harness.world.get_entity(&"object_1")).is_null()
 	assert_bool(harness.world.get_character(2).tags.has(&"Frozen")).is_true()
 	assert_that(harness.world.get_entity(&"creature_1").position).is_not_equal(Vector2i(6, 2))
 	# When slot 2 thaws on slot 1's turn (timer 1 -> 0), slot 2 receives the next turn before creatures act.
-	harness.world.remove_entity(&"object_1")
 	harness.world.set_tag_timer(&"player_2", &"Frozen", 1)
 	var slime_before := harness.world.get_entity(&"creature_1").position
 	var thaw_turn := harness.rules.request_wait(1)
@@ -1825,8 +1830,8 @@ func test_rules_engine_melted_target_frozen_by_frost_flask_stays_wet_without_col
 	harness.world.attach_object(&"object_2", 1)
 	harness.rules.request_throw(1, &"object_1", Vector2i(4, 1))
 	harness.rules.request_throw(1, &"object_2", Vector2i(4, 1))
-	harness.world.remove_entity(&"object_1")
-	harness.world.remove_entity(&"object_2")
+	assert_object(harness.world.get_entity(&"object_1")).is_null()
+	assert_object(harness.world.get_entity(&"object_2")).is_null()
 	harness.world.add_tag(&"object_3", &"Burning")
 	harness.rules.request_wait(1)
 	assert_bool(harness.world.get_entity(&"object_3").tags.has(&"Wet")).is_true()
@@ -1856,6 +1861,41 @@ func test_rules_engine_dropping_dry_water_flask_or_stripped_frost_flask_does_not
 	harness.rules.request_drop(1, &"object_2")
 	assert_bool(harness.world.get_entity(&"object_3").tags.has(&"Wet")).is_false()
 	assert_bool(harness.world.get_entity(&"object_3").tags.has(&"Cold")).is_false()
+
+
+func test_rules_engine_applicator_flask_breaks_with_zero_damage_and_physical_throw_deals_friendly_fire_without_copying_tags() -> void:
+	var f1 := TestSupport.make_floor(
+		PackedStringArray(["##########", "#........#", "#........#", "##########"]),
+		Vector2i(1, 1),
+		[
+			TestSupport.make_spawn(&"water_flask", Vector2i(1, 1), 0, [&"Wet"]),
+			TestSupport.make_spawn(&"wooden_crate", Vector2i(1, 2), 3, [&"Solid", &"Flammable"]),
+		]
+	)
+	var harness := TestSupport.make_engine_harness(FixtureCatalog.new(f1))
+	harness.rules.admit_player(1)
+	harness.rules.admit_player(2)
+	harness.world.move_entity(&"player_2", Vector2i(4, 1))
+	harness.world.attach_object(&"object_1", 1)
+	harness.world.attach_object(&"object_2", 1)
+	# Throwing a water flask at teammate applies Wet, deals 0 damage, and shatters the flask.
+	var splash := harness.rules.request_throw(1, &"object_1", Vector2i(4, 1))
+	assert_bool(splash.accepted).is_true()
+	assert_object(TestSupport.entity_by_id(splash.snapshot, &"object_1")).is_null()
+	var mate_after_splash := TestSupport.character_for_slot(splash.snapshot, 2)
+	assert_int(mate_after_splash.health).is_equal(20)
+	assert_bool(mate_after_splash.tags.has(&"Wet")).is_true()
+	# Slot 2 waits so slot 1 acts again, then throws a wooden crate at slot 2 (friendly fire = 3 dmg, no Solid/Flammable copy).
+	assert_bool(harness.rules.request_wait(2).accepted).is_true()
+	var bonk := harness.rules.request_throw(1, &"object_2", Vector2i(4, 1))
+	assert_bool(bonk.accepted).is_true()
+	var crate_after := TestSupport.entity_by_id(bonk.snapshot, &"object_2")
+	assert_object(crate_after).is_not_null()
+	assert_that(crate_after.position).is_equal(Vector2i(4, 1))
+	var mate_after_bonk := TestSupport.character_for_slot(bonk.snapshot, 2)
+	assert_int(mate_after_bonk.health).is_equal(17)
+	assert_bool(mate_after_bonk.tags.has(&"Solid")).is_false()
+	assert_bool(mate_after_bonk.tags.has(&"Flammable")).is_false()
 
 
 func test_rules_engine_creature_attack_shatters_fragile_or_frozen_player() -> void:

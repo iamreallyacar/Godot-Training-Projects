@@ -233,9 +233,15 @@ func request_throw(slot: int, object_id: StringName, target: Vector2i) -> Action
 		landing = tile
 		if _tile_blocks_throw(floor_number, tile):
 			break
+	var is_applicator := _is_breaking_applicator(object.kind)
 	var applied_tags := _impact_tags_for_object(object)
-	_resolve_throw_landing(floor_number, landing, applied_tags, character.id)
-	_world.detach_object(object_id, landing)
+	_resolve_throw_landing(
+		floor_number, landing, applied_tags, not is_applicator, character.id
+	)
+	if is_applicator:
+		_world.remove_entity(object_id)
+	else:
+		_world.detach_object(object_id, landing)
 	_complete_player_turn(floor_number, slot)
 	return _accepted(true)
 
@@ -431,6 +437,7 @@ func _resolve_throw_landing(
 	floor_number: int,
 	landing: Vector2i,
 	thrown_tags: Array[StringName],
+	deals_impact_damage: bool = true,
 	thrower_id: StringName = &""
 ) -> void:
 	var hit: Array[EntityState] = _world.get_entities_at(floor_number, landing)
@@ -440,17 +447,18 @@ func _resolve_throw_landing(
 			continue
 		hit_ids.append(entity.id)
 	var died_ids: Dictionary[StringName, bool] = {}
-	for entity_id: StringName in hit_ids:
-		var entity := _world.get_entity(entity_id)
-		if entity == null:
-			continue
-		if entity.category == EntityState.Category.OBJECT:
-			if entity.tags.has(&"Fragile") or entity.tags.has(&"Frozen"):
-				_world.remove_entity(entity_id)
-				died_ids[entity_id] = true
-		else:
-			if _hit_entity(entity_id, THROW_DAMAGE):
-				died_ids[entity_id] = true
+	if deals_impact_damage:
+		for entity_id: StringName in hit_ids:
+			var entity := _world.get_entity(entity_id)
+			if entity == null:
+				continue
+			if entity.category == EntityState.Category.OBJECT:
+				if entity.tags.has(&"Fragile") or entity.tags.has(&"Frozen"):
+					_world.remove_entity(entity_id)
+					died_ids[entity_id] = true
+			else:
+				if _hit_entity(entity_id, THROW_DAMAGE):
+					died_ids[entity_id] = true
 	for entity: EntityState in _world.get_entities_at(floor_number, landing):
 		if entity.id == thrower_id or died_ids.has(entity.id):
 			continue
@@ -458,10 +466,41 @@ func _resolve_throw_landing(
 			_world.add_tag(entity.id, tag)
 
 
+func _is_breaking_applicator(kind: StringName) -> bool:
+	return (
+		kind == &"water_flask"
+		or kind == &"frost_flask"
+		or kind == &"acid_vial"
+		or kind == &"fixing_resin"
+		or kind == &"honey_jar"
+		or kind == &"petrify_flask"
+	)
+
+
 func _impact_tags_for_object(object: EntityState) -> Array[StringName]:
-	var tags: Array[StringName] = object.tags.duplicate()
-	if object.kind == &"fixing_resin" and not tags.has(&"Fixed"):
-		tags.append(&"Fixed")
+	var tags: Array[StringName] = []
+	match object.kind:
+		&"torch":
+			if object.tags.has(&"Burning"):
+				tags.append(&"Burning")
+		&"water_flask":
+			if object.tags.has(&"Wet"):
+				tags.append(&"Wet")
+		&"frost_flask":
+			if object.tags.has(&"Cold"):
+				tags.append(&"Cold")
+		&"acid_vial":
+			if object.tags.has(&"Acidic"):
+				tags.append(&"Corroded")
+		&"fixing_resin":
+			tags.append(&"Fixed")
+		&"honey_jar":
+			if object.tags.has(&"Sticky"):
+				tags.append(&"Sticky")
+			if object.tags.has(&"Sweet"):
+				tags.append(&"Sweet")
+		&"petrify_flask":
+			tags.append(&"Petrified")
 	return tags
 
 

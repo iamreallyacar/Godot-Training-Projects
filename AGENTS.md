@@ -53,7 +53,7 @@ Each layer keeps the layer below it accountable and traces upward (`README` <- `
 ## GUARDRAILS
 
 - **User involvement**: Stop and ask the user only for decisions affecting project direction, scope, user experience, constraints, risk, or long-term consequences—plus the consolidated Phases 0–4 approval and milestone playtests. For small, easily reversible choices, decide autonomously and note them in your summary.
-- **Purpose check**: Keep work strictly inside the scope of `README.md`. Do not invent unrequested features or UI.
+- **Purpose check**: Keep work strictly inside the scope of `README.md`. Do not invent unrequested features or UI. Treat the five-floor dungeon as a sandbox test map, not a puzzle game: design mechanics that make sense in a real sandbox rather than bending rules to satisfy a puzzle.
 - **Test integrity**: Never edit, skip, or weaken an existing passing test to make broken code pass. If an existing test is genuinely wrong or outdated, stop and explain why to the user before changing it.
 - **Deterministic verification**: Never declare a task or milestone done while `verify` fails. Rely on compiler, linter, and executable test checks rather than manual promises.
 - **Atomic commits**: Commit one logical change per task with a concise imperative message. Never push or merge without user approval.

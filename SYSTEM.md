@@ -100,18 +100,23 @@ A tile may hold more than one object, and only objects carrying Solid block move
 
 Serves: REQ-3.3, REQ-3.4, REQ-12.3
 
-A carried object is thrown up to 6 tiles, lands on the first tile along its path that holds a blocking object or creature, deals 3 damage to a character or creature on the landing tile, and gives every object, character, and creature on the landing tile each tag the thrown object carries. The thrown object keeps its own tags.
+A carried object is thrown up to 6 tiles (2 tiles if Heavy) and lands on the first tile along its path that holds a blocking object or creature, or on the target tile when clear. Throwing distinguishes physical objects from applicator containers:
+
+- Physical objects (wooden crate, clay pot, heavy stone, edible ration, metal grate, moss tuft, explosive keg, sweetcake, torch) deal 3 impact damage to any character or creature on the landing tile (friendly fire allowed) and land intact on the tile. Physical objects do not copy their own structural/material tags onto landing targets; only a Burning torch transfers Burning on impact.
+- Applicator containers (water flask -> Wet, frost flask -> Cold, acid vial -> Corroded, fixing resin -> Fixed, honey jar -> Sticky and Sweet, petrify flask -> Petrified) deal 0 impact damage, apply their payload tag(s) to every object, character, and creature on the landing tile, and break (are removed) on landing.
 
 Check:
 
 - Input: a player carrying a torch throws at an empty target tile 4 tiles away.
-- Expected: the torch leaves the carry, lands on the target tile, and the action ends the turn.
+- Expected: the torch leaves the carry, lands intact on the target tile, and the action ends the turn.
 - Input: a player carrying a crate throws at a tile 4 tiles away with a slime on the second tile along the path.
-- Expected: the crate lands on the slime's tile, the slime loses 3 health, and the action ends the turn.
-- Input: a player throws a clay pot carrying Fragile at a wooden crate carrying no Fragile.
-- Expected: the crate gains Fragile and inspection lists it.
+- Expected: the crate lands intact on the slime's tile, the slime loses 3 health, the crate does not copy Solid or Flammable onto the slime, and the action ends the turn.
+- Input: a player throws a water flask at a burning or sticky teammate or wooden crate.
+- Expected: the water flask breaks on landing, deals 0 damage, applies Wet to the landing target(s), and ends the turn.
+- Input: a player throws a wooden crate at a teammate on an open tile within range.
+- Expected: friendly fire applies—the teammate loses 3 health and does not gain Solid or Flammable.
 - Input: a player throws a torch carrying Burning at an untagged moss tuft.
-- Expected: the moss tuft gains Burning and inspection lists it.
+- Expected: the moss tuft gains Burning, the torch lands intact, and inspection lists Burning.
 - Input: a Heavy stone and a normal clay pot are thrown at the same 4-tile target, with the first 2 tiles empty.
 - Expected: the pot lands on the target tile, and the Heavy stone lands no farther than 2 tiles from the thrower and closer to the thrower than the pot.
 - Input: while choosing a throw target, the player right-clicks or selects Cancel.
@@ -123,24 +128,28 @@ Check:
 
 Serves: REQ-4, REQ-12.1, REQ-12.2, REQ-12.3
 
-Inspecting an object shows its name, current and maximum health when it has health, and every active tag with its one-line explanation.
+Hovering over any floor tile or carried object inspects every entity there, showing its name, current and maximum health when it has health, every active tag with its one-line explanation, and a short behavior note for tagless special sources (spark crystal, fixing resin, petrify flask). Left-click and right-click remain reserved for interactions.
 
 Check:
 
-- Input: inspect a wooden crate with 3/3 health carrying Solid and Flammable.
+- Input: hover over a tile holding a wooden crate with 3/3 health carrying Solid and Flammable.
 - Expected: the panel shows "Wooden crate", "3/3", and one line each for Solid and Flammable.
-- Input: inspect a moss tuft carrying no tags.
+- Input: hover over a tile holding a hostile creature (for example a Burning or Frozen slime) or a player character.
+- Expected: the panel shows the creature or character name, current/max health, and every active tag with its explanation.
+- Input: hover over a moss tuft carrying no tags.
 - Expected: the panel shows "Moss tuft" and no tag lines.
-- Input: a crate gains Burning during a reaction, then the player inspects it.
+- Input: hover over a spark crystal, fixing resin, or petrify flask.
+- Expected: the panel shows its name and its one-line behavior note (plus Fixed on spark crystal).
+- Input: a crate gains Burning during a reaction, then the player hovers over the crate.
 - Expected: Burning is listed with its explanation.
-- Input: a Burning torch removes Wet from a wooden crate, then the player inspects the crate.
+- Input: a Burning torch removes Wet from a wooden crate, then the player hovers over the crate.
 - Expected: Wet is no longer listed and its rules no longer apply.
-- Input: apply each of the 17 starter tags to a fresh untagged moss tuft by a reaction or a source: Solid and Flammable from a thrown wooden crate, Fixed from thrown fixing resin, Fragile from a thrown clay pot, Heavy from a thrown heavy stone, Edible from a thrown edible ration, Burning from a thrown torch, Wet from a thrown water flask, Cold from a thrown frost flask, Frozen from Wet plus a Cold source on the same or an adjacent tile, Conductive from a thrown metal grate or from Wet, Acidic from a thrown acid vial, Corroded from acid contact, Explosive from a thrown explosive keg, Sticky and Sweet from a thrown honey jar, and Petrified from a thrown petrify flask.
-- Expected: after each addition the moss tuft carries that tag and the inspector lists it with its explanation.
-- Input: a carried object is inspected from the carried-object bar.
-- Expected: the same panel appears as for the object on a floor.
-- Input: two objects share one tile and the player right-clicks that tile.
-- Expected: each object is listed separately and each can be inspected.
+- Input: inspect entities carrying each of the 17 starter tags either naturally or via its causal reaction/source (Solid, Fixed, Fragile, Heavy, Edible, Flammable, Burning, Wet, Cold, Frozen, Conductive, Acidic, Corroded, Explosive, Sticky, Sweet, Petrified).
+- Expected: every tag appears on the inspected entity with its exact explanation line below.
+- Input: hover over a carried object in the carried-object bar.
+- Expected: the same panel appears as for an entity on a floor.
+- Input: two entities share one tile and the player hovers over that tile.
+- Expected: each entity is listed separately in the inspector.
 - Error: none: inspection always succeeds and never ends a turn.
 
 The inspector uses these exact explanation lines:
@@ -297,20 +306,20 @@ Check:
 
 - Input: a crate carrying Solid fills the only opening of a room and the player clicks a tile beyond it.
 - Expected: the character does not pass; after the crate loses Solid through acid corrosion, the player can walk through its tile.
-- Input: a player selects Pick Up on a Fixed metal door and right-clicks the door to look for a Throw action.
-- Expected: "Object is fixed in place." appears, no Throw action is offered, and the door stays on its tile; after it loses Fixed, the player can pick it up and throw it.
+- Input: a player selects Pick Up on a Fixed metal door and inspects the door.
+- Expected: "Object is fixed in place." appears, the door cannot be carried or thrown, and it stays on its tile; after it loses Fixed, the player can pick it up and throw it.
 - Input: a player throws fixing resin at a moss tuft carrying no Fixed.
-- Expected: the object gains Fixed and can no longer be picked up or thrown.
+- Expected: the fixing resin breaks on impact, deals 0 damage, and the moss tuft gains Fixed and can no longer be picked up or thrown.
 - Input: a player attacks a clay pot carrying Fragile, or hits it with a thrown object.
 - Expected: the pot is destroyed in that one hit and its tile becomes empty.
-- Input: a player throws a clay pot carrying Fragile at an armored brute with 8/8 health, then hits the brute once.
-- Expected: the brute gains Fragile, and the next single hit destroys it and leaves its tile empty.
+- Input: an object or creature carrying Fragile (such as a corroded metal door or clay pot) is hit once by an attack or thrown physical object.
+- Expected: the Fragile target is destroyed in that one hit and its tile becomes empty.
 - Input: a Heavy stone and a normal clay pot are thrown at the same 4-tile target.
 - Expected: the Heavy stone lands no farther than 2 tiles from the thrower and closer to the thrower than the pot.
 - Input: a player throws a heavy stone at a clay pot on an open tile.
 - Expected: the stone lands on the pot's tile and destroys the pot.
-- Input: an armored brute with 8/8 health moves on three turns on open floor, then is hit by a thrown heavy stone and moves on three more turns.
-- Expected: the brute survives the throw, gains Heavy, covers 3 tiles before and 2 tiles after.
+- Input: a player character (or a creature carrying Heavy) moves on three turns on open floor without carrying Heavy, then carries a Heavy stone (or gains Heavy) and moves on three more turns.
+- Expected: the actor covers 3 tiles without Heavy and 2 tiles with Heavy.
 - Input: a player at 12/20 health eats an Edible ration.
 - Expected: health becomes 17/20, the ration is gone, and the action ends the turn.
 - Error: a player at 20/20 health selects Eat on an Edible object.
@@ -362,12 +371,12 @@ Check:
 
 Serves: REQ-16
 
-Wet objects conduct, and a spark source discharges on each environmental tick to damage each connected Conductive object once.
+Wet objects conduct while Wet is active, and a spark source discharges on each environmental tick to damage each connected Conductive object once. Losing Wet removes Wet-granted Conductive from any object, character, or creature that is not inherently conductive (such as metal doors and metal grates).
 
 Check:
 
 - Input: a player throws a water flask at a dry wooden crate.
-- Expected: the crate gains Wet and Conductive, and inspection lists both tags.
+- Expected: the water flask breaks with 0 damage, the crate gains Wet and Conductive, and inspection lists both tags; when the crate later loses Wet (for example via fire or freezing), Conductive is removed too.
 - Input: three metal grates carrying Conductive with 3/3 health stand in a row, and a spark source is orthogonally adjacent to the first.
 - Expected: the shock reaches all three, each loses 1 health to 2/3, and each is damaged once.
 - Input: the Wet wooden crate from the first check sits between two metal grates carrying Conductive, with the spark source adjacent to one grate.
@@ -392,8 +401,8 @@ Check:
 - Expected: the door gains Corroded.
 - Input: a player throws an acid vial at the metal door carrying Solid and Fixed; one tick resolves.
 - Expected: the door loses Fixed and Solid, gains Fragile, can be picked up, and one hit destroys it.
-- Input: a player throws an acid vial at an acid slime with 4/4 health; the throw deals 3 damage, then the slime's turn resolves.
-- Expected: the acid slime carries Corroded, takes 1 corrosion damage, reaches 0 health, and is removed.
+- Input: a player throws an acid vial at an acid slime at 1/4 health, then the slime's turn resolves.
+- Expected: the acid vial breaks with 0 impact damage, the acid slime carries Corroded, takes 1 corrosion damage on its turn, reaches 0 health, and is removed.
 - Error: none: Corroded is added once and does not stack.
 
 ### SYS-20: Explosives
@@ -410,8 +419,8 @@ Check:
 - Expected: the crate gains Burning.
 - Input: two Explosive kegs stand on adjacent tiles, and a Burning torch is placed next to the first; one tick resolves.
 - Expected: the first detonates, the second detonates in the same reaction chain, both are gone, and neither detonates again.
-- Input: a player throws a clay pot carrying Fragile at an Explosive keg, then hits the keg once.
-- Expected: the keg gains Fragile, is destroyed, and detonates once.
+- Input: a player corrodes an Explosive keg so it gains Fragile, then hits the keg once.
+- Expected: the keg is destroyed in that one hit and detonates once.
 - Error: none: each Explosive detonates at most once per action.
 
 ### SYS-21: Sticky traps
@@ -460,8 +469,8 @@ Check:
 
 - Input: a player throws a petrify flask at a knight with 8/8 health.
 - Expected: the knight gains Petrified, stops taking turns, and blocks movement through its tile.
-- Input: a player clicks the Petrified knight with an empty tile directly beyond it.
-- Expected: the knight moves one tile away, the player moves into the tile the knight left, and the action ends the player's turn.
+- Input: an orthogonally adjacent player clicks the Petrified knight with an empty tile directly beyond it.
+- Expected: the knight moves one tile away, the player moves into the tile the knight left, and the action ends the player's turn. (Clicking a Petrified creature from more than 1 tile away is not a push and follows normal movement refusal.)
 - Input: three turns pass on the floor of the Petrified knight.
 - Expected: Petrified is removed, the knight takes turns again, and it can no longer be pushed as a statue.
 - Error: a player throws fixing resin at the knight, petrifies it, and tries to push it while it carries Fixed.
@@ -479,18 +488,20 @@ Every session uses the same five hand-built floors in order, with fixed sizes an
 
 Floor sizes: Floor 1 is 16 by 12 tiles, Floor 2 is 18 by 12, Floor 3 is 18 by 14, Floor 4 is 20 by 14, and Floor 5 is 20 by 14. Floor 1 has one entrance tile where players spawn and respawn. Each floor has stairs to the next floor and, except Floor 1, stairs back to the previous floor.
 
+Terrain fixtures (campfire, water puddle, acid pool, frost vent, honey spill, and spark crystal) carry Fixed so they remain anchored to the floor unless corroded.
+
 Check:
 
 - Input: a new session on Floor 1.
-- Expected: the floor is 16 by 12 and contains at least 1 campfire with Burning, 1 torch with Burning, 2 wooden crates with Solid and Flammable and 3 health, 1 water puddle with Wet, 1 water flask with Wet, 1 edible ration with Edible, 1 clay pot with Fragile, 1 heavy stone with Solid and Heavy, 2 moss tufts with no tags, 2 hostile slimes with 3 health, and stairs down to Floor 2.
+- Expected: the floor is 16 by 12 and contains at least 1 campfire with Burning and Fixed, 1 torch with Burning, 2 wooden crates with Solid and Flammable and 3 health, 1 water puddle with Wet and Fixed, 1 water flask with Wet, 1 edible ration with Edible, 1 clay pot with Fragile, 1 heavy stone with Solid and Heavy, 2 moss tufts with no tags, 2 hostile slimes with 3 health, and stairs down to Floor 2.
 - Input: a new session on Floor 2.
-- Expected: the floor is 18 by 12 and contains 1 metal door with Solid, Fixed, Conductive, and 6 health, 1 acid pool and 1 acid vial with Acidic, 1 water puddle and 1 water flask with Wet, 1 fixing resin that applies Fixed on impact, 1 spark crystal, 4 metal grates with Conductive and 3 health, 1 acid slime with 4 health, and stairs up and down.
+- Expected: the floor is 18 by 12 and contains 1 metal door with Solid, Fixed, Conductive, and 6 health sealing the dividing wall, 1 acid pool with Acidic and Fixed, 1 acid vial with Acidic, 1 water puddle with Wet and Fixed, 1 water flask with Wet, 1 fixing resin that applies Fixed on impact, 1 spark crystal with Fixed separated by a 1-tile gap from 4 metal grates with Conductive and 3 health, 1 acid slime with 4 health, and stairs up and down.
 - Input: a new session on Floor 3.
-- Expected: the floor is 18 by 14 and contains 1 frost vent with Cold, 1 frost flask with Cold, 1 water puddle and 1 water flask with Wet, 2 explosive kegs with Explosive, Flammable, and 3 health, 1 heavy stone with Solid and Heavy, 1 clay pot with Fragile, 1 armored brute with 8 health, 2 slimes with 3 health, and stairs up and down.
+- Expected: the floor is 18 by 14 and contains 1 frost vent with Cold and Fixed, 1 frost flask with Cold, 1 water puddle with Wet and Fixed, 1 water flask with Wet, 2 explosive kegs with Explosive, Flammable, and 3 health, 1 heavy stone with Solid and Heavy, 1 clay pot with Fragile, 1 armored brute with 8 health, 2 slimes with 3 health, and stairs up and down.
 - Input: a new session on Floor 4.
-- Expected: the floor is 20 by 14 and contains 1 honey jar with Sticky and Sweet, 1 honey spill with Sticky, 1 sweetcake with Sweet and Edible, 1 water flask with Wet, 2 hungry beasts with 5 health, 1 knight with 8 health, 1 petrify flask that acts as a petrifying source, and stairs up and down.
+- Expected: the floor is 20 by 14 and contains 1 honey jar with Sticky and Sweet, 1 honey spill with Sticky and Fixed, 1 sweetcake with Sweet and Edible near the player side, 1 water flask with Wet, 2 hungry beasts with 5 health, 1 knight with 8 health, 1 petrify flask that acts as a petrifying source, and stairs up and down.
 - Input: a new session on Floor 5.
-- Expected: the floor is 20 by 14 and contains 1 campfire with Burning, 1 water puddle and 1 water flask with Wet, 1 frost vent with Cold, 1 acid pool and 1 acid vial with Acidic, 1 spark crystal, 1 honey jar with Sticky and Sweet, 1 sweetcake with Sweet and Edible, 1 petrify flask that acts as a petrifying source, 1 guardian with 12 health, stairs up, and the goal.
+- Expected: the floor is 20 by 14 and contains 1 campfire with Burning and Fixed, 1 water puddle with Wet and Fixed, 1 water flask with Wet, 1 frost vent with Cold and Fixed, 1 acid pool with Acidic and Fixed, 1 acid vial with Acidic, 1 spark crystal with Fixed, 1 honey jar with Sticky and Sweet, 1 sweetcake with Sweet and Edible, 1 petrify flask that acts as a petrifying source, 1 guardian with 12 health, stairs up, and the goal.
 - Input: two separate sessions, compare Floor 1 and Floor 5.
 - Expected: sizes, layouts, and starting objects are identical.
 - Error: none: the dungeon is fixed.
@@ -546,8 +557,8 @@ Every gameplay and interface action is reachable with a mouse, and keyboard shor
 
 Check:
 
-- Input: a player using only a mouse starts a session, joins, moves, attacks, waits, picks up, drops, throws, cancels a throw, eats, inspects, holds time, releases a hold, changes floor, resets the dungeon as host, and leaves.
-- Expected: every one of those actions completes; the on-screen keypad allows address entry without a keyboard.
+- Input: a player using only a mouse starts a session, joins, moves, attacks, waits, picks up, drops, throws, cancels a throw, eats, inspects by hovering, holds time, releases a hold, changes floor, resets the dungeon as host, and leaves.
+- Expected: every one of those actions completes; the on-screen keypad (with digits, dot, Backspace, and Clear) allows address entry without a keyboard, hovering inspects tiles and carried items, and left/right clicks remain reserved for interactions.
 - Input: a player never presses a key.
 - Expected: every action above stays available.
 - Input: optional keys W, A, S, D or arrow keys move, Space waits, H toggles hold, and Esc cancels target mode or opens the menu.

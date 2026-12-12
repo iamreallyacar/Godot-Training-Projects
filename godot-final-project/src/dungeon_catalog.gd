@@ -115,16 +115,16 @@ func _floor_one_tiles() -> PackedStringArray:
 func _floor_two_tiles() -> PackedStringArray:
 	return PackedStringArray([
 		"##################",
-		"#<...............#",
+		"#<....#..........#",
 		"#.....#..........#",
 		"#.....#..........#",
 		"#.....#...###....#",
 		"#.........#.#....#",
-		"#.........#......#",
+		"#.....#...#......#",
 		"#.....#..........#",
 		"#.....#..........#",
 		"#.....#..........#",
-		"#...............>#",
+		"#.....#.........>#",
 		"##################",
 	])
 
@@ -188,11 +188,11 @@ func _floor_five_tiles() -> PackedStringArray:
 
 func _floor_one_objects() -> Array[EntitySpawn]:
 	var objects: Array[EntitySpawn] = []
-	objects.append(_make_spawn(&"campfire", Vector2i(9, 4), 0, [&"Burning"]))
+	objects.append(_make_spawn(&"campfire", Vector2i(9, 4), 0, [&"Burning", &"Fixed"]))
 	objects.append(_make_spawn(&"torch", Vector2i(3, 9), 0, [&"Burning"]))
 	objects.append(_make_spawn(&"wooden_crate", Vector2i(6, 5), 3, [&"Solid", &"Flammable"]))
 	objects.append(_make_spawn(&"wooden_crate", Vector2i(7, 5), 3, [&"Solid", &"Flammable"]))
-	objects.append(_make_spawn(&"water_puddle", Vector2i(3, 6), 0, [&"Wet"]))
+	objects.append(_make_spawn(&"water_puddle", Vector2i(3, 6), 0, [&"Wet", &"Fixed"]))
 	objects.append(_make_spawn(&"water_flask", Vector2i(12, 9), 0, [&"Wet"]))
 	objects.append(_make_spawn(&"edible_ration", Vector2i(4, 8), 0, [&"Edible"]))
 	objects.append(_make_spawn(&"clay_pot", Vector2i(11, 8), 0, [&"Fragile"]))
@@ -214,12 +214,12 @@ func _floor_two_objects() -> Array[EntitySpawn]:
 	objects.append(
 		_make_spawn(&"metal_door", Vector2i(6, 5), 6, [&"Solid", &"Fixed", &"Conductive"])
 	)
-	objects.append(_make_spawn(&"acid_pool", Vector2i(3, 5), 0, [&"Acidic"]))
+	objects.append(_make_spawn(&"acid_pool", Vector2i(3, 5), 0, [&"Acidic", &"Fixed"]))
 	objects.append(_make_spawn(&"acid_vial", Vector2i(3, 3), 0, [&"Acidic"]))
-	objects.append(_make_spawn(&"water_puddle", Vector2i(9, 8), 0, [&"Wet"]))
+	objects.append(_make_spawn(&"water_puddle", Vector2i(9, 8), 0, [&"Wet", &"Fixed"]))
 	objects.append(_make_spawn(&"water_flask", Vector2i(4, 8), 0, [&"Wet"]))
 	objects.append(_make_spawn(&"fixing_resin", Vector2i(3, 9), 0, []))
-	objects.append(_make_spawn(&"spark_crystal", Vector2i(11, 2), 0, []))
+	objects.append(_make_spawn(&"spark_crystal", Vector2i(10, 2), 0, [&"Fixed"]))
 	objects.append(_make_spawn(&"metal_grate", Vector2i(12, 2), 3, [&"Conductive"]))
 	objects.append(_make_spawn(&"metal_grate", Vector2i(13, 2), 3, [&"Conductive"]))
 	objects.append(_make_spawn(&"metal_grate", Vector2i(14, 2), 3, [&"Conductive"]))
@@ -235,9 +235,9 @@ func _floor_two_creatures() -> Array[EntitySpawn]:
 
 func _floor_three_objects() -> Array[EntitySpawn]:
 	var objects: Array[EntitySpawn] = []
-	objects.append(_make_spawn(&"frost_vent", Vector2i(4, 6), 0, [&"Cold"]))
+	objects.append(_make_spawn(&"frost_vent", Vector2i(4, 6), 0, [&"Cold", &"Fixed"]))
 	objects.append(_make_spawn(&"frost_flask", Vector2i(3, 2), 0, [&"Cold"]))
-	objects.append(_make_spawn(&"water_puddle", Vector2i(6, 6), 0, [&"Wet"]))
+	objects.append(_make_spawn(&"water_puddle", Vector2i(6, 6), 0, [&"Wet", &"Fixed"]))
 	objects.append(_make_spawn(&"water_flask", Vector2i(2, 8), 0, [&"Wet"]))
 	objects.append(_make_spawn(&"explosive_keg", Vector2i(11, 6), 3, [&"Explosive", &"Flammable"]))
 	objects.append(_make_spawn(&"explosive_keg", Vector2i(12, 6), 3, [&"Explosive", &"Flammable"]))
@@ -257,8 +257,8 @@ func _floor_three_creatures() -> Array[EntitySpawn]:
 func _floor_four_objects() -> Array[EntitySpawn]:
 	var objects: Array[EntitySpawn] = []
 	objects.append(_make_spawn(&"honey_jar", Vector2i(3, 3), 0, [&"Sticky", &"Sweet"]))
-	objects.append(_make_spawn(&"honey_spill", Vector2i(6, 6), 0, [&"Sticky"]))
-	objects.append(_make_spawn(&"sweetcake", Vector2i(9, 5), 0, [&"Sweet", &"Edible"]))
+	objects.append(_make_spawn(&"honey_spill", Vector2i(6, 6), 0, [&"Sticky", &"Fixed"]))
+	objects.append(_make_spawn(&"sweetcake", Vector2i(2, 5), 0, [&"Sweet", &"Edible"]))
 	objects.append(_make_spawn(&"water_flask", Vector2i(3, 8), 0, [&"Wet"]))
 	objects.append(_make_spawn(&"petrify_flask", Vector2i(14, 5), 0, []))
 	return objects
@@ -274,13 +274,13 @@ func _floor_four_creatures() -> Array[EntitySpawn]:
 
 func _floor_five_objects() -> Array[EntitySpawn]:
 	var objects: Array[EntitySpawn] = []
-	objects.append(_make_spawn(&"campfire", Vector2i(4, 6), 0, [&"Burning"]))
-	objects.append(_make_spawn(&"water_puddle", Vector2i(6, 7), 0, [&"Wet"]))
+	objects.append(_make_spawn(&"campfire", Vector2i(4, 6), 0, [&"Burning", &"Fixed"]))
+	objects.append(_make_spawn(&"water_puddle", Vector2i(6, 7), 0, [&"Wet", &"Fixed"]))
 	objects.append(_make_spawn(&"water_flask", Vector2i(3, 3), 0, [&"Wet"]))
-	objects.append(_make_spawn(&"frost_vent", Vector2i(8, 3), 0, [&"Cold"]))
-	objects.append(_make_spawn(&"acid_pool", Vector2i(11, 3), 0, [&"Acidic"]))
+	objects.append(_make_spawn(&"frost_vent", Vector2i(8, 3), 0, [&"Cold", &"Fixed"]))
+	objects.append(_make_spawn(&"acid_pool", Vector2i(11, 3), 0, [&"Acidic", &"Fixed"]))
 	objects.append(_make_spawn(&"acid_vial", Vector2i(12, 5), 0, [&"Acidic"]))
-	objects.append(_make_spawn(&"spark_crystal", Vector2i(15, 5), 0, []))
+	objects.append(_make_spawn(&"spark_crystal", Vector2i(15, 5), 0, [&"Fixed"]))
 	objects.append(_make_spawn(&"honey_jar", Vector2i(4, 11), 0, [&"Sticky", &"Sweet"]))
 	objects.append(_make_spawn(&"sweetcake", Vector2i(8, 11), 0, [&"Sweet", &"Edible"]))
 	objects.append(_make_spawn(&"petrify_flask", Vector2i(12, 11), 0, []))

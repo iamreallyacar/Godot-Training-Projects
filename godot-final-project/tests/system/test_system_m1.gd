@@ -120,7 +120,7 @@ func test_SYS_24_floor_one_matches_fixed_layout_and_starting_contents() -> void:
 	assert_int(TestSupport.entities_of_kind(floor_one_snapshot, &"slime").size()).is_equal(2)
 	var campfire := TestSupport.entities_of_kind(floor_one_snapshot, &"campfire")
 	if not campfire.is_empty():
-		assert_array(campfire[0].tags).contains_exactly([&"Burning"])
+		assert_array(campfire[0].tags).contains_exactly([&"Burning", &"Fixed"])
 	var crates := TestSupport.entities_of_kind(floor_one_snapshot, &"wooden_crate")
 	for crate: EntityState in crates:
 		assert_int(crate.health).is_equal(3)

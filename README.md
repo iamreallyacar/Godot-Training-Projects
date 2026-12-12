@@ -6,7 +6,7 @@ Applied Insanity is a multiplayer, turn-based roguelike dungeon sandbox where pl
 
 ## PURPOSE
 
-Dungeon roguelikes often reduce progress to a single comparison: higher stats beat lower stats. This project gives small groups of players a shared sandbox where the interesting decisions come from reading the environment and combining its reactions, and it exists to let those players feel and playtest that core idea quickly before the design grows.
+Dungeon roguelikes often reduce progress to a single comparison: higher stats beat lower stats. This project gives small groups of players a shared sandbox where the interesting decisions come from reading the environment and combining its reactions, and it exists to let those players feel and playtest that core idea quickly before the design grows. The five-floor dungeon is a sandbox test map, not a puzzle game: every rule and mechanic should make physical sense in a real systemic sandbox rather than being bent to force a contrived puzzle.
 
 ## SCOPE
 

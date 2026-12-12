@@ -62,14 +62,14 @@
 ### M6: Electricity, acid, and explosives
 
 - Goal: Complete the remaining environmental hazards and prove their reaction chains are finite and repeatable.
-- Delivers: SYS-18, SYS-19, SYS-20, SYS-25 (Corroded cue), SYS-30 (deterministic electricity, acid, and explosive chain slice)
+- Delivers: SYS-18 (including Wet-granted Conductive cleanup when Wet ends on non-metal entities), SYS-19, SYS-20, SYS-25 (Corroded cue), SYS-30 (deterministic electricity, acid, and explosive chain slice)
 - Components: Rules Engine, World State, Game View, Dungeon Catalog
-- Done when: A spark damages every connected Conductive entity once and passes through a Wet crate; an acid source adds Corroded and Corroded strips Fixed and Solid for Fragile; an Explosive detonates once and chains to adjacent Explosives; the Corroded drip cue is visible; and repeating the same hazard action from the same starting state produces identical tags, health, and positions.
+- Done when: A spark damages every connected Conductive entity once and passes through a Wet crate (and losing Wet clears Wet-granted Conductive on non-metal entities); an acid source adds Corroded and Corroded strips Fixed and Solid for Fragile; an Explosive detonates once and chains to adjacent Explosives; the Corroded drip cue is visible; and repeating the same hazard action from the same starting state produces identical tags, health, and positions.
 
 ### M7: Sticky, sweet, petrified, and final interface
 
 - Goal: Finish the remaining creature and trap tags, expose every action with the mouse alone, and prove the full deterministic reaction suite.
-- Delivers: SYS-21, SYS-22, SYS-23, SYS-25 (every kind's distinct shape and numeric health plus all seven state tag cues; completion), SYS-27 (mouse-only access to every action and optional key shortcuts; completion), SYS-30 (full deterministic reaction check; completion)
+- Delivers: SYS-21, SYS-22, SYS-23 (adjacent-only statue push), SYS-25 (every kind's distinct shape and numeric health, stacked-entity readability, plus all seven state tag cues; completion), SYS-27 (hover-to-inspect all entities + special source notes, mouse-only Backspace/Clear keypad buttons, target-mode and selected-item visual cues, and optional key shortcuts; completion), SYS-30 (full deterministic reaction check; completion)
 - Components: Game View, Rules Engine, World State, Dungeon Catalog, Network Session
 - Done when: Sticky holds actors until washed with Wet; hungry creatures chase and bite Sweet targets before players; Petrified statues stop acting, block movement, and can be pushed; every object, creature, and tile kind has a distinct silhouette and color with numeric health; all seven state tag cues are visually distinct; every listed action completes with the mouse alone, including reset and leave; the same 2x2 Burning and Wet action produces identical tags, health, and positions on two runs; and the full headless suite passes.
 

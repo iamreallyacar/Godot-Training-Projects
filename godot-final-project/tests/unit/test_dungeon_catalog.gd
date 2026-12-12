@@ -31,7 +31,7 @@ func test_dungeon_catalog_get_floor_one_includes_every_floor_one_object_creature
 	if campfire != null:
 		assert_that(campfire.kind).is_equal(&"campfire")
 		assert_int(campfire.max_health).is_equal(0)
-		assert_array(campfire.tags).contains_exactly([&"Burning"])
+		assert_array(campfire.tags).contains_exactly([&"Burning", &"Fixed"])
 
 	var torch := _spawn_at(floor.object_spawns, Vector2i(3, 9))
 	assert_object(torch).is_not_null()
@@ -57,7 +57,7 @@ func test_dungeon_catalog_get_floor_one_includes_every_floor_one_object_creature
 	assert_object(water_puddle).is_not_null()
 	if water_puddle != null:
 		assert_that(water_puddle.kind).is_equal(&"water_puddle")
-		assert_array(water_puddle.tags).contains_exactly([&"Wet"])
+		assert_array(water_puddle.tags).contains_exactly([&"Wet", &"Fixed"])
 
 	var water_flask := _spawn_at(floor.object_spawns, Vector2i(12, 9))
 	assert_object(water_flask).is_not_null()
@@ -379,6 +379,46 @@ func test_dungeon_catalog_floors_two_through_five_match_starting_contents_and_wa
 			assert_bool(floor.is_stairs_down(spawn.position)).is_false()
 			assert_bool(floor.is_goal(spawn.position)).is_false()
 			assert_str(catalog.get_kind_name(spawn.kind)).is_not_empty()
+
+
+func test_dungeon_catalog_terrain_fixtures_are_fixed_and_floor_two_and_four_layouts_are_sane() -> void:
+	var catalog := DungeonCatalog.new()
+	var fixture_kinds: Array[StringName] = [
+		&"campfire",
+		&"water_puddle",
+		&"acid_pool",
+		&"frost_vent",
+		&"honey_spill",
+		&"spark_crystal",
+	]
+	for floor: FloorDefinition in catalog.get_all_floors():
+		for spawn: EntitySpawn in floor.object_spawns:
+			if fixture_kinds.has(spawn.kind):
+				assert_bool(spawn.tags.has(&"Fixed")).is_true()
+
+	var floor_two := catalog.get_floor(2)
+	for y: int in range(1, floor_two.size.y - 1):
+		if y == 5:
+			assert_bool(floor_two.is_floor_tile(Vector2i(6, y))).is_true()
+		else:
+			assert_bool(floor_two.is_floor_tile(Vector2i(6, y))).is_false()
+	var spark := _first_spawn(floor_two.object_spawns, &"spark_crystal")
+	assert_object(spark).is_not_null()
+	if spark != null:
+		for spawn: EntitySpawn in floor_two.object_spawns:
+			if spawn.kind == &"metal_grate":
+				var manhattan := absi(spark.position.x - spawn.position.x) + absi(spark.position.y - spawn.position.y)
+				assert_int(manhattan).is_greater_equal(2)
+
+	var floor_four := catalog.get_floor(4)
+	var sweetcake := _first_spawn(floor_four.object_spawns, &"sweetcake")
+	var first_beast := _first_spawn(floor_four.creature_spawns, &"hungry_beast")
+	assert_object(sweetcake).is_not_null()
+	assert_object(first_beast).is_not_null()
+	if sweetcake != null and first_beast != null:
+		var player_dist := absi(sweetcake.position.x - floor_four.stairs_up.x) + absi(sweetcake.position.y - floor_four.stairs_up.y)
+		var beast_dist := absi(sweetcake.position.x - first_beast.position.x) + absi(sweetcake.position.y - first_beast.position.y)
+		assert_int(player_dist).is_less(beast_dist)
 
 
 func _count_spawns(spawns: Array[EntitySpawn], kind: StringName) -> int:
