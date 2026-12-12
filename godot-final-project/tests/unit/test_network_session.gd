@@ -857,6 +857,30 @@ func test_session_codec_outcome_round_trip_preserves_victory_reached_and_multipl
 		assert_that(character.position).is_equal(Vector2i(18, 12))
 
 
+func test_network_session_send_reset_host_succeeds_and_client_is_refused_with_host_only_message() -> void:
+	var harness := MultiPeerHarness.new(DungeonCatalog.new())
+	assert_bool(harness.host.network.send_reset()).is_false()
+	harness.host.network.host_session()
+	var client := harness.make_client()
+	client.network.join_session("")
+	harness.pump()
+	harness.host_world.set_victory_reached(true)
+	harness.clear_records()
+	assert_bool(client.network.send_reset()).is_true()
+	harness.pump()
+	assert_bool(harness.host_world.is_victory_reached()).is_true()
+	assert_bool(client.outcomes.is_empty()).is_false()
+	if not client.outcomes.is_empty():
+		assert_str(client.outcomes[client.outcomes.size() - 1].message).is_equal(
+			"Only the host can reset the dungeon."
+		)
+	if not harness.host.outcomes.is_empty():
+		assert_str(harness.host.outcomes[harness.host.outcomes.size() - 1].message).is_empty()
+	assert_bool(harness.host.network.send_reset()).is_true()
+	harness.pump()
+	assert_bool(harness.host_world.is_victory_reached()).is_false()
+
+
 func _m3_started_host(definition: FloorDefinition) -> MultiPeerHarness:
 	var catalog: DungeonCatalog = FixtureCatalog.new(definition)
 	var harness := MultiPeerHarness.new(catalog)

@@ -1354,6 +1354,50 @@ func test_rules_engine_fatal_throw_respawns_target_player_at_floor_one_entrance_
 		assert_array(respawned.tags).is_empty()
 
 
+func test_rules_engine_host_reset_restores_all_five_floors_and_refuses_non_host() -> void:
+	var harness := TestSupport.make_engine_harness(DungeonCatalog.new())
+	harness.rules.admit_player(1)
+	harness.rules.admit_player(2)
+	# Mutate the dungeon: kill Floor 1 slime, add tag to moss tuft, carry torch, move players, set victory, hold time.
+	harness.world.remove_entity(&"creature_1")
+	harness.world.add_tag(&"object_10", &"Burning")
+	harness.world.attach_object(&"object_2", 2)
+	harness.world.damage_entity(&"player_1", 7)
+	harness.world.damage_entity(&"player_2", 5)
+	harness.world.move_character_to_floor(1, 5, Vector2i(18, 12))
+	harness.world.move_character_to_floor(2, 3, Vector2i(5, 5))
+	harness.world.set_victory_reached(true)
+	harness.world.toggle_hold(3, 2)
+	# Non-host reset is refused and changes nothing.
+	var refused := harness.rules.request_reset(2, false)
+	assert_bool(refused.accepted).is_false()
+	assert_str(refused.message).is_equal("Only the host can reset the dungeon.")
+	assert_int(refused.message_slot).is_equal(2)
+	assert_bool(refused.snapshot.victory_reached).is_true()
+	assert_object(TestSupport.entity_by_id(refused.snapshot, &"creature_1")).is_null()
+	# Host reset restores everything across all five floors.
+	var reset := harness.rules.request_reset(1, true)
+	assert_bool(reset.accepted).is_true()
+	assert_bool(reset.turn_ended).is_false()
+	assert_bool(reset.snapshot.victory_reached).is_false()
+	assert_int(reset.snapshot.floors.size()).is_equal(5)
+	assert_object(TestSupport.entity_by_id(reset.snapshot, &"creature_1")).is_not_null()
+	var moss := TestSupport.entity_by_id(reset.snapshot, &"object_10")
+	assert_object(moss).is_not_null()
+	if moss != null:
+		assert_array(moss.tags).is_empty()
+	for slot: int in [1, 2]:
+		var character := TestSupport.character_for_slot(reset.snapshot, slot)
+		assert_object(character).is_not_null()
+		if character != null:
+			assert_int(character.floor_number).is_equal(1)
+			assert_that(character.position).is_equal(Vector2i(2, 9))
+			assert_int(character.health).is_equal(20)
+		assert_array(harness.world.get_carried_objects(slot)).is_empty()
+	assert_bool(harness.world.is_floor_held(3)).is_false()
+	assert_int(TestSupport.turn_slot(reset.snapshot, 1)).is_equal(1)
+
+
 func _m3_harness(definition: FloorDefinition, player_count: int = 1) -> EngineHarness:
 	var catalog: DungeonCatalog = FixtureCatalog.new(definition)
 	var harness := TestSupport.make_engine_harness(catalog)

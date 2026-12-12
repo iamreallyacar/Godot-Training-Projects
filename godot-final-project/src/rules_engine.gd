@@ -185,6 +185,24 @@ func request_toggle_hold(slot: int) -> ActionOutcome:
 	return _accepted(false)
 
 
+func request_reset(slot: int, is_host: bool) -> ActionOutcome:
+	var character := _world.get_character(slot)
+	if character == null:
+		return _silent_refusal()
+	if not is_host:
+		return _refusal("Only the host can reset the dungeon.", slot)
+	var admitted_slots := _world.get_all_character_slots()
+	_floors.clear()
+	_ensure_seeded()
+	_world.set_victory_reached(false)
+	var floor_one := _floor_definition(1)
+	for admitted_slot: int in admitted_slots:
+		_world.add_character(admitted_slot, 1, &"player", floor_one.entrance, 20)
+	if not admitted_slots.is_empty():
+		_world.set_turn_slot(1, admitted_slots[0])
+	return _accepted(false)
+
+
 func remove_player(slot: int) -> ActionOutcome:
 	var character := _world.get_character(slot)
 	if character == null:

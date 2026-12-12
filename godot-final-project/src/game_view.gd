@@ -48,6 +48,8 @@ var _status_label: Label
 var _hold_button: Button
 var _inspector_label: Label
 var _carried_bar: VBoxContainer
+var _reset_container: HBoxContainer
+var _reset_confirm_pending: bool = false
 var _target_mode: TargetMode = TargetMode.NONE
 var _selected_object_id: StringName = &""
 var _inspected_tile: Vector2i = INVALID_TILE
@@ -278,6 +280,32 @@ func handle_throw_pressed() -> void:
 
 func handle_cancel_pressed() -> void:
 	_target_mode = TargetMode.NONE
+	_reset_confirm_pending = false
+	_refresh_ui()
+
+
+func is_reset_available() -> bool:
+	return _screen == Screen.SESSION and _network.get_role() == NetworkSession.SessionRole.HOST
+
+
+func is_reset_confirmation_open() -> bool:
+	return _reset_confirm_pending
+
+
+func handle_reset_pressed() -> void:
+	if not is_reset_available():
+		return
+	_reset_confirm_pending = true
+	_refresh_ui()
+
+
+func handle_confirm_reset_pressed() -> void:
+	if not is_reset_available() or not _reset_confirm_pending:
+		return
+	_reset_confirm_pending = false
+	if _network.send_reset():
+		poll_session()
+	_refresh_ui()
 
 
 func handle_right_click(screen_position: Vector2) -> void:
@@ -493,6 +521,7 @@ func _apply_notice(notice: SessionNotice) -> void:
 
 func _clear_action_state() -> void:
 	_target_mode = TargetMode.NONE
+	_reset_confirm_pending = false
 	_selected_object_id = &""
 	_inspected_tile = INVALID_TILE
 	_inspected_object_id = &""
@@ -613,60 +642,65 @@ func _build_ui() -> void:
 	_session_panel.add_child(_status_label)
 	var wait_button := Button.new()
 	wait_button.text = "Wait"
-	wait_button.position = Vector2(1036, 244)
-	wait_button.size = Vector2(110, 40)
+	wait_button.position = Vector2(1036, 240)
+	wait_button.size = Vector2(110, 36)
 	wait_button.pressed.connect(handle_wait_pressed)
 	_session_panel.add_child(wait_button)
+	var cancel_button := Button.new()
+	cancel_button.text = "Cancel"
+	cancel_button.position = Vector2(1156, 240)
+	cancel_button.size = Vector2(110, 36)
+	cancel_button.pressed.connect(handle_cancel_pressed)
+	_session_panel.add_child(cancel_button)
+	_hold_button = Button.new()
+	_hold_button.position = Vector2(1036, 282)
+	_hold_button.size = Vector2(114, 36)
+	_hold_button.pressed.connect(handle_hold_pressed)
+	_session_panel.add_child(_hold_button)
+	var leave_button := Button.new()
+	leave_button.text = "Leave Session"
+	leave_button.position = Vector2(1156, 282)
+	leave_button.size = Vector2(114, 36)
+	leave_button.pressed.connect(leave_session)
+	_session_panel.add_child(leave_button)
 	var attack_button := Button.new()
 	attack_button.text = "Attack"
-	attack_button.position = Vector2(1036, 384)
-	attack_button.size = Vector2(110, 40)
+	attack_button.position = Vector2(1036, 324)
+	attack_button.size = Vector2(110, 36)
 	attack_button.pressed.connect(handle_attack_pressed)
 	_session_panel.add_child(attack_button)
 	var pick_up_button := Button.new()
 	pick_up_button.text = "Pick Up"
-	pick_up_button.position = Vector2(1156, 384)
-	pick_up_button.size = Vector2(110, 40)
+	pick_up_button.position = Vector2(1156, 324)
+	pick_up_button.size = Vector2(110, 36)
 	pick_up_button.pressed.connect(handle_pick_up_pressed)
 	_session_panel.add_child(pick_up_button)
 	var drop_button := Button.new()
 	drop_button.text = "Drop"
-	drop_button.position = Vector2(1036, 432)
-	drop_button.size = Vector2(110, 40)
+	drop_button.position = Vector2(1036, 366)
+	drop_button.size = Vector2(110, 36)
 	drop_button.pressed.connect(handle_drop_pressed)
 	_session_panel.add_child(drop_button)
 	var throw_button := Button.new()
 	throw_button.text = "Throw"
-	throw_button.position = Vector2(1156, 432)
-	throw_button.size = Vector2(110, 40)
+	throw_button.position = Vector2(1156, 366)
+	throw_button.size = Vector2(110, 36)
 	throw_button.pressed.connect(handle_throw_pressed)
 	_session_panel.add_child(throw_button)
-	var cancel_button := Button.new()
-	cancel_button.text = "Cancel"
-	cancel_button.position = Vector2(1036, 480)
-	cancel_button.size = Vector2(110, 40)
-	cancel_button.pressed.connect(handle_cancel_pressed)
-	_session_panel.add_child(cancel_button)
+	_reset_container = HBoxContainer.new()
+	_reset_container.position = Vector2(1036, 408)
+	_reset_container.size = Vector2(234, 36)
+	_reset_container.add_theme_constant_override("separation", 6)
+	_session_panel.add_child(_reset_container)
 	_carried_bar = VBoxContainer.new()
 	_carried_bar.position = Vector2(20, 72)
 	_carried_bar.size = Vector2(180, 240)
 	_session_panel.add_child(_carried_bar)
 	_inspector_label = Label.new()
-	_inspector_label.position = Vector2(1036, 530)
-	_inspector_label.size = Vector2(230, 180)
+	_inspector_label.position = Vector2(1036, 452)
+	_inspector_label.size = Vector2(234, 256)
 	_inspector_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_session_panel.add_child(_inspector_label)
-	_hold_button = Button.new()
-	_hold_button.position = Vector2(1036, 290)
-	_hold_button.size = Vector2(160, 40)
-	_hold_button.pressed.connect(handle_hold_pressed)
-	_session_panel.add_child(_hold_button)
-	var leave_button := Button.new()
-	leave_button.text = "Leave Session"
-	leave_button.position = Vector2(1036, 336)
-	leave_button.size = Vector2(160, 40)
-	leave_button.pressed.connect(leave_session)
-	_session_panel.add_child(leave_button)
 	_refresh_ui()
 
 
@@ -699,7 +733,27 @@ func _refresh_ui() -> void:
 	_status_label.text = get_status_text()
 	_hold_button.text = get_hold_button_text()
 	_refresh_carried_bar()
+	_refresh_reset_controls()
 	_inspector_label.text = "\n".join(_inspector_lines)
+
+
+func _refresh_reset_controls() -> void:
+	for child: Node in _reset_container.get_children():
+		_reset_container.remove_child(child)
+		child.queue_free()
+	if not is_reset_available():
+		return
+	var reset_button := Button.new()
+	reset_button.text = "Reset Dungeon"
+	reset_button.custom_minimum_size = Vector2(114, 36)
+	reset_button.pressed.connect(handle_reset_pressed)
+	_reset_container.add_child(reset_button)
+	if _reset_confirm_pending:
+		var confirm_button := Button.new()
+		confirm_button.text = "Confirm Reset"
+		confirm_button.custom_minimum_size = Vector2(114, 36)
+		confirm_button.pressed.connect(handle_confirm_reset_pressed)
+		_reset_container.add_child(confirm_button)
 
 
 func _refresh_carried_bar() -> void:

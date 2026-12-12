@@ -391,7 +391,7 @@
   - Component: World State, Rules Engine, Game View
   - Done when: a player reduced to 0 health by creature attack or throw immediately reappears on the Floor 1 entrance at 20/20 health in that same action, can take their next turn on Floor 1, and other players keep their floor, position, health, carried objects, and turns, and `verify.sh` exits 0
 
-- [ ] T-54: Implement host-only Reset Dungeon and non-host refusal across Rules Engine, Network Session, and Game View
+- [x] T-54: Implement host-only Reset Dungeon and non-host refusal across Rules Engine, Network Session, and Game View
   - Milestone: M4
   - Component: Rules Engine, Network Session, Game View
   - Done when: only the host sees Reset Dungeon with local confirmation, confirming restores all five floors/creatures/objects/tags and places all players at Floor 1 entrance at 20/20 with no carried objects and victory cleared (re-triggerable), non-host requests are refused with `"Only the host can reset the dungeon."`, and `verify.sh` exits 0

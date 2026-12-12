@@ -212,6 +212,81 @@ func test_REQ_7_1_to_7_3_death_respawns_at_floor_one_entrance_while_other_player
 	assert_int(TestSupport.turn_count(client_view.get_latest_snapshot(), 2)).is_equal(1)
 
 
+func test_REQ_8_1_to_8_3_host_reset_restores_dungeon_allows_repeat_victory_and_refuses_joiners() -> void:
+	var catalog := DungeonCatalog.new()
+	var harness := MultiPeerHarness.new(catalog)
+	var host_view := harness.attach_view(harness.host)
+	auto_free(host_view)
+	host_view.host_session()
+	var client := harness.make_client()
+	var client_view := harness.attach_view(client)
+	auto_free(client_view)
+	client_view.join_session("")
+	harness.pump()
+	# Mutate dungeon, carry objects, kill creature, damage players, and reach victory on Floor 5.
+	harness.host_world.remove_entity(&"creature_1")
+	harness.host_world.add_tag(&"object_10", &"Burning")
+	harness.host_world.attach_object(&"object_2", 1)
+	harness.host_world.damage_entity(&"player_1", 6)
+	harness.host_world.damage_entity(&"player_2", 9)
+	harness.host_world.move_character_to_floor(1, 5, Vector2i(17, 12))
+	harness.host_world.move_character_to_floor(2, 2, Vector2i(4, 4))
+	harness.host_world.set_turn_slot(1, 0)
+	harness.host_world.set_turn_slot(2, 2)
+	harness.host_world.set_turn_slot(5, 1)
+	host_view.handle_wait_pressed()
+	harness.pump()
+	host_view.handle_map_click(_tile_center(Vector2i(18, 12)))
+	harness.pump()
+	assert_str(host_view.get_victory_message()).is_not_empty()
+	# REQ-8.3: Joining player has no reset control and a reset request leaves everything unchanged.
+	assert_object(TestSupport.find_button_containing(client_view, "Reset")).is_null()
+	client.network.send_reset()
+	harness.pump()
+	assert_str(client_view.get_message()).is_equal("Only the host can reset the dungeon.")
+	assert_str(host_view.get_victory_message()).is_not_empty()
+	assert_object(TestSupport.entity_by_id(host_view.get_latest_snapshot(), &"creature_1")).is_null()
+	# REQ-8.1: Host confirms reset via mouse buttons -> all 5 floors, creatures, objects, tags, and players restore.
+	var reset_button := TestSupport.find_button_containing(host_view, "Reset Dungeon")
+	assert_object(reset_button).is_not_null()
+	if reset_button != null:
+		reset_button.pressed.emit()
+	var confirm_button := TestSupport.find_button_containing(host_view, "Confirm Reset")
+	assert_object(confirm_button).is_not_null()
+	if confirm_button != null:
+		confirm_button.pressed.emit()
+	harness.pump()
+	assert_str(host_view.get_victory_message()).is_empty()
+	assert_str(client_view.get_victory_message()).is_empty()
+	assert_object(TestSupport.entity_by_id(host_view.get_latest_snapshot(), &"creature_1")).is_not_null()
+	var moss := TestSupport.entity_by_id(host_view.get_latest_snapshot(), &"object_10")
+	assert_object(moss).is_not_null()
+	if moss != null:
+		assert_array(moss.tags).is_empty()
+	for peer_view: GameView in [host_view, client_view]:
+		var character := peer_view.get_local_character()
+		assert_object(character).is_not_null()
+		if character != null:
+			assert_int(character.floor_number).is_equal(1)
+			assert_that(character.position).is_equal(Vector2i(2, 9))
+			assert_int(character.health).is_equal(20)
+		assert_array(peer_view.get_carried_objects()).is_empty()
+	# REQ-8.2: Goal can be reached again after reset to show victory once more.
+	harness.host_world.move_character_to_floor(1, 5, Vector2i(17, 12))
+	harness.host_world.set_turn_slot(1, 2)
+	harness.host_world.set_turn_slot(5, 1)
+	host_view.handle_wait_pressed()
+	harness.pump()
+	host_view.handle_map_click(_tile_center(Vector2i(18, 12)))
+	harness.pump()
+	assert_str(host_view.get_victory_message()).is_equal(
+		"Victory! The goal was reached, and the dungeon stays open."
+	)
+	assert_str(client_view.get_victory_message()).is_equal(
+		"Victory! The goal was reached, and the dungeon stays open."
+	)
+
+
 func _tile_center(tile: Vector2i) -> Vector2:
 	return GameView.MAP_ORIGIN + Vector2(
 		tile.x * GameView.TILE_SIZE + GameView.TILE_SIZE / 2.0,

@@ -1124,6 +1124,55 @@ func test_game_view_shows_persistent_victory_banner_when_goal_is_reached() -> vo
 	assert_that(view.get_local_character().position).is_equal(Vector2i(17, 12))
 
 
+func test_game_view_reset_control_is_host_only_with_local_confirmation_and_fits_viewport() -> void:
+	var harness := MultiPeerHarness.new(DungeonCatalog.new())
+	var host_view := harness.attach_view(harness.host)
+	auto_free(host_view)
+	host_view.host_session()
+	var client := harness.make_client()
+	var client_view := harness.attach_view(client)
+	auto_free(client_view)
+	client_view.join_session("")
+	harness.pump()
+	# Host sees Reset Dungeon; client does not.
+	assert_bool(host_view.is_reset_available()).is_true()
+	assert_object(TestSupport.find_button_containing(host_view, "Reset Dungeon")).is_not_null()
+	assert_bool(client_view.is_reset_available()).is_false()
+	assert_object(TestSupport.find_button_containing(client_view, "Reset")).is_null()
+	# Opening reset confirmation is local and Cancel closes it without resetting.
+	harness.host_world.set_victory_reached(true)
+	host_view.handle_reset_pressed()
+	assert_bool(host_view.is_reset_confirmation_open()).is_true()
+	assert_object(TestSupport.find_button_containing(host_view, "Confirm Reset")).is_not_null()
+	assert_bool(harness.host_world.is_victory_reached()).is_true()
+	host_view.handle_cancel_pressed()
+	assert_bool(host_view.is_reset_confirmation_open()).is_false()
+	assert_bool(harness.host_world.is_victory_reached()).is_true()
+	# Confirming sends reset and clears victory.
+	host_view.handle_reset_pressed()
+	host_view.handle_confirm_reset_pressed()
+	harness.pump()
+	assert_bool(host_view.is_reset_confirmation_open()).is_false()
+	assert_bool(harness.host_world.is_victory_reached()).is_false()
+	assert_str(host_view.get_victory_message()).is_empty()
+	assert_str(client_view.get_victory_message()).is_empty()
+	# Every visible control on the 1280x720 session screen fits inside the viewport, along with Floor 5 (20x14).
+	var viewport_rect := Rect2(Vector2.ZERO, Vector2(1280, 720))
+	var floor_five_rect := Rect2(
+		GameView.MAP_ORIGIN,
+		Vector2(20 * GameView.TILE_SIZE, 14 * GameView.TILE_SIZE)
+	)
+	assert_bool(viewport_rect.encloses(floor_five_rect)).is_true()
+	for node: Node in host_view.find_children("*", "Button", true, false):
+		var button := node as Button
+		if button.is_visible_in_tree():
+			var rect := Rect2(button.position, button.size)
+			if button.get_parent() is Control:
+				var parent := button.get_parent() as Control
+				rect.position += parent.position
+			assert_bool(viewport_rect.encloses(rect)).is_true()
+
+
 func _m3_harness(definition: FloorDefinition) -> MultiPeerHarness:
 	var catalog: DungeonCatalog = FixtureCatalog.new(definition)
 	return MultiPeerHarness.new(catalog)

@@ -194,6 +194,18 @@ func send_throw(object_id: StringName, target: Vector2i) -> bool:
 	return false
 
 
+func send_reset() -> bool:
+	if _role == SessionRole.HOST:
+		_resolve_and_broadcast(_rules_engine.request_reset(_local_slot, true))
+		return true
+	if _can_send_intent():
+		_transport.send(
+			_host_peer_id, SessionCodec.encode_message({"type": "intent", "action": "reset"})
+		)
+		return true
+	return false
+
+
 func poll_updates() -> Array[ActionOutcome]:
 	_service()
 	var updates: Array[ActionOutcome] = _pending_outcomes.duplicate()
@@ -410,6 +422,8 @@ func _handle_intent(peer_id: int, message: Dictionary) -> void:
 			outcome = _rules_engine.request_drop(slot, _object_from(message))
 		"throw":
 			outcome = _rules_engine.request_throw(slot, _object_from(message), _target_from(message))
+		"reset":
+			outcome = _rules_engine.request_reset(slot, false)
 		_:
 			return
 	_resolve_and_broadcast(outcome)
