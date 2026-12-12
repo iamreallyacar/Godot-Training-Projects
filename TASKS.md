@@ -402,7 +402,7 @@
   - Component: World State, Network Session
   - Done when: `WorldState` supports `remove_tag`, `clear_tags`, `heal_entity`, `set_tag_timer`/`get_tag_timer`/`clear_tag_timer`, and `advance_heavy_step`/`reset_heavy_step`; snapshots and `SessionCodec` round-trip `tag_timers` cleanly; unit tests cover each primitive; and `verify.sh` exits 0
 
-- [ ] T-56: Implement structural tags (Fragile, Heavy crush/slow, fixing resin, Edible Eat action) and creature movement
+- [x] T-56: Implement structural tags (Fragile, Heavy crush/slow, fixing resin, Edible Eat action) and creature movement
   - Milestone: M5
   - Component: Rules Engine, Network Session, Game View
   - Done when: Fragile entities break in one attack or throw; Heavy objects crush Fragile objects and slow carriers (2 tiles in 3 moves vs 3 tiles in 3 moves); fixing resin applies Fixed on throw or drop; Eat restores 5 HP, consumes the Edible object, refuses at full health with `"Already at full health."`, and is accessible via mouse; non-adjacent creatures step toward the nearest player; outdated M3 creature-position tests are updated; and `verify.sh` exits 0

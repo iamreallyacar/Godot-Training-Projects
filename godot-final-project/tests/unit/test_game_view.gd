@@ -1246,6 +1246,30 @@ func test_game_view_clears_target_mode_when_host_reset_removes_carried_objects_o
 	assert_that(client_view.get_target_mode()).is_equal(GameView.TargetMode.NONE)
 
 
+func test_game_view_eat_button_heals_damaged_player_and_refuses_at_full_health() -> void:
+	var definition := TestSupport.make_floor(
+		PackedStringArray(["######", "#....#", "#....#", "######"]),
+		Vector2i(2, 2),
+		[TestSupport.make_spawn(&"edible_ration", Vector2i(2, 2), 0, [&"Edible"])]
+	)
+	var harness := _m3_harness(definition)
+	var view := harness.attach_view(harness.host)
+	auto_free(view)
+	view.host_session()
+	var eat_button := TestSupport.find_button(view, "Eat")
+	assert_object(eat_button).is_not_null()
+	if eat_button == null:
+		return
+	eat_button.pressed.emit()
+	assert_str(view.get_message()).is_equal("Already at full health.")
+	assert_int(view.get_local_character().health).is_equal(20)
+	harness.host_world.damage_entity(&"player_1", 8)
+	eat_button.pressed.emit()
+	assert_str(view.get_message()).is_empty()
+	assert_int(view.get_local_character().health).is_equal(17)
+	assert_object(TestSupport.entity_by_id(view.get_latest_snapshot(), &"object_1")).is_null()
+
+
 func _m3_harness(definition: FloorDefinition) -> MultiPeerHarness:
 	var catalog: DungeonCatalog = FixtureCatalog.new(definition)
 	return MultiPeerHarness.new(catalog)

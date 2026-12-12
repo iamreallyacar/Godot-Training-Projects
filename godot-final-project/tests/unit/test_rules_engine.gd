@@ -1398,6 +1398,118 @@ func test_rules_engine_host_reset_restores_all_five_floors_and_refuses_non_host(
 	assert_int(TestSupport.turn_slot(reset.snapshot, 1)).is_equal(1)
 
 
+func test_rules_engine_fragile_object_and_fragile_creature_break_in_one_hit() -> void:
+	var definition := TestSupport.make_floor(
+		PackedStringArray(["########", "#......#", "#......#", "#......#", "########"]),
+		Vector2i(2, 2),
+		[
+			TestSupport.make_spawn(&"clay_pot", Vector2i(3, 2), 0, [&"Fragile"]),
+			TestSupport.make_spawn(&"clay_pot", Vector2i(1, 2), 0, [&"Fragile"]),
+		],
+		[TestSupport.make_spawn(&"armored_brute", Vector2i(5, 2), 8)]
+	)
+	var harness := _m3_harness(definition)
+	var attack_pot := harness.rules.request_attack(1, Vector2i(3, 2))
+	assert_bool(attack_pot.accepted).is_true()
+	assert_object(TestSupport.entity_by_id(attack_pot.snapshot, &"object_1")).is_null()
+	# Brute stepped from (5,2) to (4,2) on Turn 1. Pick up clay_pot at (1,2) -> brute steps to (3,2).
+	assert_bool(harness.rules.request_pick_up(1, &"object_2").accepted).is_true()
+	var throw_pot := harness.rules.request_throw(1, &"object_2", Vector2i(3, 2))
+	assert_bool(throw_pot.accepted).is_true()
+	var brute := TestSupport.entity_by_id(throw_pot.snapshot, &"creature_1")
+	assert_object(brute).is_not_null()
+	if brute != null:
+		assert_bool(brute.tags.has(&"Fragile")).is_true()
+		assert_int(brute.health).is_equal(5)
+	# Next single attack destroys the 5/8 Fragile brute immediately.
+	var kill_brute := harness.rules.request_attack(1, Vector2i(3, 2))
+	assert_bool(kill_brute.accepted).is_true()
+	assert_object(TestSupport.entity_by_id(kill_brute.snapshot, &"creature_1")).is_null()
+
+
+func test_rules_engine_heavy_stone_crushes_fragile_pot_and_slows_moving_brute_and_player() -> void:
+	var definition := TestSupport.make_floor(
+		PackedStringArray([
+			"##############",
+			"#............#",
+			"#............#",
+			"#............#",
+			"##############",
+		]),
+		Vector2i(2, 2),
+		[
+			TestSupport.make_spawn(&"heavy_stone", Vector2i(1, 2), 0, [&"Solid", &"Heavy"]),
+			TestSupport.make_spawn(&"clay_pot", Vector2i(4, 2), 0, [&"Fragile"]),
+		],
+		[TestSupport.make_spawn(&"armored_brute", Vector2i(11, 2), 8)]
+	)
+	var harness := _m3_harness(definition)
+	# Brute moves 3 tiles on 3 turns before Heavy: (11,2) -> (10,2) -> (9,2) -> (8,2).
+	harness.rules.request_wait(1)
+	harness.rules.request_wait(1)
+	harness.rules.request_wait(1)
+	assert_that(harness.world.get_entity(&"creature_1").position).is_equal(Vector2i(8, 2))
+	# Throw heavy stone at clay pot on (4,2) -> crushes clay pot.
+	harness.world.attach_object(&"object_1", 1)
+	var crush_outcome := harness.rules.request_throw(1, &"object_1", Vector2i(4, 2))
+	assert_bool(crush_outcome.accepted).is_true()
+	assert_object(TestSupport.entity_by_id(crush_outcome.snapshot, &"object_2")).is_null()
+	# Give brute Heavy directly and let it take 3 movement turns -> covers 2 tiles (7,2 -> 6,2 -> 6,2 -> 5,2).
+	var pos_before_heavy := harness.world.get_entity(&"creature_1").position
+	harness.world.add_tag(&"creature_1", &"Heavy")
+	harness.rules.request_wait(1)
+	harness.rules.request_wait(1)
+	harness.rules.request_wait(1)
+	var pos_after_heavy := harness.world.get_entity(&"creature_1").position
+	assert_int(pos_before_heavy.x - pos_after_heavy.x).is_equal(2)
+
+
+func test_rules_engine_fixing_resin_applies_fixed_on_throw_and_drop() -> void:
+	var definition := TestSupport.make_floor(
+		PackedStringArray(["########", "#......#", "#......#", "########"]),
+		Vector2i(2, 2),
+		[
+			TestSupport.make_spawn(&"fixing_resin", Vector2i(2, 2)),
+			TestSupport.make_spawn(&"moss_tuft", Vector2i(4, 2)),
+			TestSupport.make_spawn(&"moss_tuft", Vector2i(2, 2)),
+		]
+	)
+	var harness := _m3_harness(definition)
+	harness.world.attach_object(&"object_1", 1)
+	var thrown := harness.rules.request_throw(1, &"object_1", Vector2i(4, 2))
+	assert_bool(thrown.accepted).is_true()
+	assert_bool(TestSupport.entity_by_id(thrown.snapshot, &"object_2").tags.has(&"Fixed")).is_true()
+	# Drop fixing resin on tile with moss_tuft -> applies Fixed so it cannot be picked up.
+	harness.world.attach_object(&"object_1", 1)
+	var dropped := harness.rules.request_drop(1, &"object_1")
+	assert_bool(dropped.accepted).is_true()
+	assert_bool(TestSupport.entity_by_id(dropped.snapshot, &"object_3").tags.has(&"Fixed")).is_true()
+	var pick_refused := harness.rules.request_pick_up(1, &"object_3")
+	assert_bool(pick_refused.accepted).is_false()
+	assert_str(pick_refused.message).is_equal("Object is fixed in place.")
+
+
+func test_rules_engine_eat_restores_five_health_removes_edible_and_refuses_at_full_health() -> void:
+	var definition := TestSupport.make_floor(
+		PackedStringArray(["######", "#....#", "#....#", "######"]),
+		Vector2i(2, 2),
+		[TestSupport.make_spawn(&"edible_ration", Vector2i(2, 2), 0, [&"Edible"])]
+	)
+	var harness := _m3_harness(definition)
+	var full_refused := harness.rules.request_eat(1, &"object_1")
+	assert_bool(full_refused.accepted).is_false()
+	assert_str(full_refused.message).is_equal("Already at full health.")
+	assert_int(full_refused.message_slot).is_equal(1)
+	assert_bool(full_refused.turn_ended).is_false()
+	assert_object(TestSupport.entity_by_id(full_refused.snapshot, &"object_1")).is_not_null()
+	harness.world.damage_entity(&"player_1", 8)
+	var ate := harness.rules.request_eat(1, &"object_1")
+	assert_bool(ate.accepted).is_true()
+	assert_bool(ate.turn_ended).is_true()
+	assert_int(TestSupport.character_for_slot(ate.snapshot, 1).health).is_equal(17)
+	assert_object(TestSupport.entity_by_id(ate.snapshot, &"object_1")).is_null()
+
+
 func _m3_harness(definition: FloorDefinition, player_count: int = 1) -> EngineHarness:
 	var catalog: DungeonCatalog = FixtureCatalog.new(definition)
 	var harness := TestSupport.make_engine_harness(catalog)

@@ -136,7 +136,7 @@ func test_SYS_6_throw_lands_on_a_blocker_damages_it_and_transfers_tags() -> void
 			TestSupport.make_spawn(&"torch", Vector2i(3, 2), 0, [&"Burning"]),
 			TestSupport.make_spawn(&"moss_tuft", Vector2i(4, 2)),
 		],
-		[TestSupport.make_spawn(&"armored_brute", Vector2i(4, 2), 8)]
+		[TestSupport.make_spawn(&"armored_brute", Vector2i(5, 2), 8)]
 	)
 	var harness := _host_view(definition)
 	var view := harness.host.view
@@ -156,7 +156,7 @@ func test_SYS_6_throw_lands_on_a_blocker_damages_it_and_transfers_tags() -> void
 	assert_object(torch).is_not_null()
 	if brute != null:
 		assert_int(brute.health).is_equal(5)
-		assert_that(brute.position).is_equal(Vector2i(4, 2))
+		assert_that(brute.position).is_equal(Vector2i(3, 2))
 		assert_array(brute.tags).contains_exactly([&"Burning"])
 	if moss != null:
 		assert_array(moss.tags).contains_exactly([&"Burning"])

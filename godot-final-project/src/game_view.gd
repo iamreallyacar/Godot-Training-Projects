@@ -279,6 +279,16 @@ func handle_throw_pressed() -> void:
 	_target_mode = TargetMode.THROW
 
 
+func handle_eat_pressed() -> void:
+	if _screen != Screen.SESSION:
+		return
+	var edible_id := _edible_object_id_for_local_player()
+	if edible_id == &"":
+		return
+	if _network.send_eat(edible_id):
+		poll_session()
+
+
 func handle_cancel_pressed() -> void:
 	_target_mode = TargetMode.NONE
 	_reset_confirm_pending = false
@@ -711,8 +721,14 @@ func _build_ui() -> void:
 	throw_button.size = Vector2(118, 36)
 	throw_button.pressed.connect(handle_throw_pressed)
 	_session_panel.add_child(throw_button)
+	var eat_button := Button.new()
+	eat_button.text = "Eat"
+	eat_button.position = Vector2(1028, 410)
+	eat_button.size = Vector2(118, 36)
+	eat_button.pressed.connect(handle_eat_pressed)
+	_session_panel.add_child(eat_button)
 	_reset_container = HBoxContainer.new()
-	_reset_container.position = Vector2(1028, 410)
+	_reset_container.position = Vector2(1028, 452)
 	_reset_container.size = Vector2(244, 36)
 	_reset_container.add_theme_constant_override("separation", 6)
 	_session_panel.add_child(_reset_container)
@@ -721,8 +737,8 @@ func _build_ui() -> void:
 	_carried_bar.size = Vector2(180, 240)
 	_session_panel.add_child(_carried_bar)
 	_inspector_label = Label.new()
-	_inspector_label.position = Vector2(1028, 454)
-	_inspector_label.size = Vector2(244, 254)
+	_inspector_label.position = Vector2(1028, 494)
+	_inspector_label.size = Vector2(244, 214)
 	_inspector_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_session_panel.add_child(_inspector_label)
 	_refresh_ui()
@@ -845,6 +861,22 @@ func _is_selected_object_carried() -> bool:
 		if object.id == _selected_object_id:
 			return true
 	return false
+
+
+func _edible_object_id_for_local_player() -> StringName:
+	for object: EntityState in get_carried_objects():
+		if object.id == _selected_object_id and object.tags.has(&"Edible"):
+			return object.id
+	for object: EntityState in get_carried_objects():
+		if object.tags.has(&"Edible"):
+			return object.id
+	var character := get_local_character()
+	if character == null:
+		return &""
+	for object: EntityState in _objects_at_tile(character.position):
+		if object.tags.has(&"Edible"):
+			return object.id
+	return &""
 
 
 func _pick_up_object_at(tile: Vector2i) -> StringName:

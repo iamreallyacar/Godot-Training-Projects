@@ -14,6 +14,7 @@ const MAX_CARRIED_OBJECTS := 4
 const THROW_RANGE := 6
 const HEAVY_THROW_RANGE := 2
 const THROW_DAMAGE := 3
+const EAT_HEAL_AMOUNT := 5
 const VICTORY_MESSAGE := "Victory! The goal was reached, and the dungeon stays open."
 
 var _catalog: DungeonCatalog
@@ -55,6 +56,9 @@ func request_move(slot: int, target: Vector2i) -> ActionOutcome:
 	var first_step := _find_first_step(floor_number, character.position, target, character.id)
 	if first_step == INVALID_STEP:
 		return _refusal("No reachable path.", slot)
+	if _consume_heavy_slow_step(character):
+		_complete_player_turn(floor_number, slot)
+		return _accepted(true)
 	var floor := _floor_definition(floor_number)
 	var stair_floor := _stair_target_floor(floor, first_step)
 	if stair_floor != 0:
@@ -62,6 +66,8 @@ func request_move(slot: int, target: Vector2i) -> ActionOutcome:
 		_transition_character_by_stairs(slot, floor_number, stair_floor, dest_position)
 		return _accepted(true)
 	_world.move_entity(character.id, first_step)
+	if _is_heavy_carrier(character):
+		_crush_fragile_objects_at(floor_number, first_step)
 	var triggered_victory := floor != null and floor.is_goal(first_step) and not _world.is_victory_reached()
 	if triggered_victory:
 		_world.set_victory_reached(true)
@@ -96,10 +102,10 @@ func request_attack(slot: int, target: Vector2i) -> ActionOutcome:
 	var floor := _floor_definition(floor_number)
 	if floor == null or not floor.is_floor_tile(target) or not _is_adjacent(character.position, target):
 		return _refusal("No target in range.", slot)
-	var creature := _first_creature_at(floor_number, target)
-	if creature == null:
+	var target_entity := _first_attack_target_at(floor_number, target)
+	if target_entity == null:
 		return _refusal("No target in range.", slot)
-	_damage_and_resolve_death(creature.id, ATTACK_DAMAGE)
+	_hit_entity(target_entity.id, ATTACK_DAMAGE)
 	_complete_player_turn(floor_number, slot)
 	return _accepted(true)
 
@@ -143,7 +149,42 @@ func request_drop(slot: int, object_id: StringName) -> ActionOutcome:
 		return _refusal("Not your turn.", slot)
 	if not _is_carried_by(slot, object_id):
 		return _silent_refusal()
+	var dropped := _world.get_entity(object_id)
 	_world.detach_object(object_id, character.position)
+	if dropped != null:
+		_resolve_drop_effects(floor_number, character.position, dropped)
+	_complete_player_turn(floor_number, slot)
+	return _accepted(true)
+
+
+func request_eat(slot: int, object_id: StringName) -> ActionOutcome:
+	var character := _world.get_character(slot)
+	if character == null:
+		return _silent_refusal()
+	var floor_number := character.floor_number
+	if _world.is_floor_held(floor_number):
+		return _refusal("Time is held.", slot)
+	if _world.get_turn_slot(floor_number) != slot:
+		return _refusal("Not your turn.", slot)
+	var object := _world.get_entity(object_id)
+	if (
+		object == null
+		or object.category != EntityState.Category.OBJECT
+		or not object.tags.has(&"Edible")
+	):
+		return _silent_refusal()
+	var carried := object.carrier_slot == slot
+	var on_same_tile := (
+		object.carrier_slot == -1
+		and object.floor_number == floor_number
+		and object.position == character.position
+	)
+	if not carried and not on_same_tile:
+		return _silent_refusal()
+	if character.health >= character.max_health:
+		return _refusal("Already at full health.", slot)
+	_world.heal_entity(character.id, EAT_HEAL_AMOUNT)
+	_world.remove_entity(object_id)
 	_complete_player_turn(floor_number, slot)
 	return _accepted(true)
 
@@ -176,7 +217,8 @@ func request_throw(slot: int, object_id: StringName, target: Vector2i) -> Action
 		if _tile_blocks_throw(floor_number, tile):
 			landing = tile
 			break
-	_resolve_throw_landing(floor_number, landing, object.tags.duplicate())
+	var applied_tags := _impact_tags_for_object(object)
+	_resolve_throw_landing(floor_number, landing, applied_tags)
 	_world.detach_object(object_id, landing)
 	_complete_player_turn(floor_number, slot)
 	return _accepted(true)
@@ -364,18 +406,74 @@ func _resolve_throw_landing(
 	var hit: Array[EntityState] = _world.get_entities_at(floor_number, landing)
 	var hit_ids: Array[StringName] = []
 	for entity: EntityState in hit:
-		if entity.category == EntityState.Category.OBJECT:
-			continue
 		hit_ids.append(entity.id)
 	var died_ids: Dictionary[StringName, bool] = {}
 	for entity_id: StringName in hit_ids:
-		if _damage_and_resolve_death(entity_id, THROW_DAMAGE):
-			died_ids[entity_id] = true
+		var entity := _world.get_entity(entity_id)
+		if entity == null:
+			continue
+		if entity.category == EntityState.Category.OBJECT:
+			if entity.tags.has(&"Fragile") or entity.tags.has(&"Frozen"):
+				_world.remove_entity(entity_id)
+				died_ids[entity_id] = true
+		else:
+			if _hit_entity(entity_id, THROW_DAMAGE):
+				died_ids[entity_id] = true
 	for entity: EntityState in _world.get_entities_at(floor_number, landing):
 		if died_ids.has(entity.id):
 			continue
 		for tag: StringName in thrown_tags:
 			_world.add_tag(entity.id, tag)
+
+
+func _impact_tags_for_object(object: EntityState) -> Array[StringName]:
+	var tags: Array[StringName] = object.tags.duplicate()
+	if object.kind == &"fixing_resin" and not tags.has(&"Fixed"):
+		tags.append(&"Fixed")
+	return tags
+
+
+func _resolve_drop_effects(floor_number: int, position: Vector2i, dropped: EntityState) -> void:
+	if dropped.tags.has(&"Heavy"):
+		_crush_fragile_objects_at(floor_number, position, dropped.id)
+	if dropped.kind == &"fixing_resin":
+		for entity: EntityState in _world.get_entities_at(floor_number, position):
+			if entity.id == dropped.id or entity.category == EntityState.Category.CHARACTER:
+				continue
+			_world.add_tag(entity.id, &"Fixed")
+
+
+func _crush_fragile_objects_at(
+	floor_number: int, position: Vector2i, excluded_id: StringName = &""
+) -> void:
+	var to_remove: Array[StringName] = []
+	for entity: EntityState in _world.get_entities_at(floor_number, position):
+		if entity.id == excluded_id or entity.category != EntityState.Category.OBJECT:
+			continue
+		if entity.tags.has(&"Fragile"):
+			to_remove.append(entity.id)
+	for entity_id: StringName in to_remove:
+		_world.remove_entity(entity_id)
+
+
+func _is_heavy_carrier(entity: EntityState) -> bool:
+	if entity == null:
+		return false
+	if entity.tags.has(&"Heavy"):
+		return true
+	if entity.category == EntityState.Category.CHARACTER:
+		for carried: EntityState in _world.get_carried_objects(entity.owner_slot):
+			if carried.tags.has(&"Heavy"):
+				return true
+	return false
+
+
+func _consume_heavy_slow_step(entity: EntityState) -> bool:
+	if not _is_heavy_carrier(entity):
+		if entity.heavy_step_count != 0:
+			_world.reset_heavy_step(entity.id)
+		return false
+	return _world.advance_heavy_step(entity.id) % 2 == 0
 
 
 func _is_carried_by(slot: int, object_id: StringName) -> bool:
@@ -390,11 +488,18 @@ func _is_adjacent(origin: Vector2i, target: Vector2i) -> bool:
 	return absi(difference.x) + absi(difference.y) == 1
 
 
-func _first_creature_at(floor_number: int, position: Vector2i) -> EntityState:
+func _first_attack_target_at(floor_number: int, position: Vector2i) -> EntityState:
+	var fragile_object: EntityState = null
 	for entity: EntityState in _world.get_entities_at(floor_number, position):
 		if entity.category == EntityState.Category.CREATURE:
 			return entity
-	return null
+		if (
+			fragile_object == null
+			and entity.category == EntityState.Category.OBJECT
+			and (entity.tags.has(&"Fragile") or entity.tags.has(&"Frozen"))
+		):
+			fragile_object = entity
+	return fragile_object
 
 
 func _is_blocked(floor_number: int, position: Vector2i, moving_id: StringName) -> bool:
@@ -432,18 +537,95 @@ func _complete_player_turn(floor_number: int, acting_slot: int) -> void:
 
 
 func _resolve_creature_phase(floor_number: int) -> void:
-	var floor := _snapshot_floor(_world.get_snapshot(), floor_number)
-	if floor == null:
-		return
-	for creature: EntityState in floor.entities:
-		if creature.category != EntityState.Category.CREATURE or creature.health <= 0:
+	var creature_ids: Array[StringName] = []
+	for entity: EntityState in _world.get_entities_on_floor(floor_number):
+		if entity.category == EntityState.Category.CREATURE and entity.health > 0:
+			creature_ids.append(entity.id)
+	for creature_id: StringName in creature_ids:
+		var creature := _world.get_entity(creature_id)
+		if creature == null or creature.health <= 0 or creature.floor_number != floor_number:
 			continue
 		var target_slot := _lowest_adjacent_character_slot(floor_number, creature.position)
-		if target_slot == 0:
+		if target_slot != 0:
+			var target := _world.get_character(target_slot)
+			if target != null:
+				_damage_and_resolve_death(target.id, CREATURE_ATTACK_DAMAGE)
 			continue
-		var target := _world.get_character(target_slot)
-		if target != null:
-			_damage_and_resolve_death(target.id, CREATURE_ATTACK_DAMAGE)
+		var next_step := _creature_step_toward_nearest_player(floor_number, creature)
+		if next_step == INVALID_STEP:
+			continue
+		if _consume_heavy_slow_step(creature):
+			continue
+		_world.move_entity(creature.id, next_step)
+		if _is_heavy_carrier(creature):
+			_crush_fragile_objects_at(floor_number, next_step)
+
+
+func _creature_step_toward_nearest_player(floor_number: int, creature: EntityState) -> Vector2i:
+	var best_step := INVALID_STEP
+	var best_distance := 0
+	for slot: int in _world.get_character_slots_on_floor(floor_number):
+		var character := _world.get_character(slot)
+		if character == null:
+			continue
+		var path_result := _find_shortest_path_step(
+			floor_number, creature.position, character.position, creature.id
+		)
+		var step: Vector2i = path_result["step"]
+		var distance: int = path_result["distance"]
+		if step == INVALID_STEP or distance <= 1:
+			continue
+		if best_step == INVALID_STEP or distance < best_distance:
+			best_step = step
+			best_distance = distance
+	return best_step
+
+
+func _find_shortest_path_step(
+	floor_number: int, start: Vector2i, target: Vector2i, moving_id: StringName
+) -> Dictionary:
+	if start == target:
+		return {"step": INVALID_STEP, "distance": 0}
+	var floor := _floor_definition(floor_number)
+	if floor == null or not floor.is_floor_tile(target):
+		return {"step": INVALID_STEP, "distance": 0}
+	if _is_blocked(floor_number, target, moving_id):
+		return {"step": INVALID_STEP, "distance": 0}
+	var frontier: Array[Vector2i] = [start]
+	var distances: Dictionary[Vector2i, int] = {start: 0}
+	var came_from: Dictionary[Vector2i, Vector2i] = {}
+	while not frontier.is_empty():
+		var current: Vector2i = frontier.pop_front()
+		var current_distance: int = distances[current]
+		for offset: Vector2i in NEIGHBOR_OFFSETS:
+			var next: Vector2i = current + offset
+			if distances.has(next):
+				continue
+			if not floor.is_floor_tile(next):
+				continue
+			if _is_blocked(floor_number, next, moving_id):
+				continue
+			came_from[next] = current
+			var next_distance := current_distance + 1
+			if next == target:
+				return {"step": _first_step_from(start, target, came_from), "distance": next_distance}
+			distances[next] = next_distance
+			frontier.append(next)
+	return {"step": INVALID_STEP, "distance": 0}
+
+
+func _hit_entity(entity_id: StringName, amount: int) -> bool:
+	var target := _world.get_entity(entity_id)
+	if target == null:
+		return false
+	if target.tags.has(&"Fragile") or target.tags.has(&"Frozen"):
+		if target.category == EntityState.Category.CHARACTER:
+			_world.damage_entity(entity_id, target.health)
+			_respawn_character(target.owner_slot)
+			return true
+		_world.remove_entity(entity_id)
+		return true
+	return _damage_and_resolve_death(entity_id, amount)
 
 
 func _damage_and_resolve_death(entity_id: StringName, amount: int) -> bool:
@@ -469,6 +651,7 @@ func _respawn_character(slot: int) -> void:
 	assert(floor_one != null, "respawn requires Floor 1 definition")
 	if floor_one == null:
 		return
+	_world.clear_tags(character.id)
 	_world.restore_character_health(slot)
 	_world.move_character_to_floor(slot, 1, floor_one.entrance)
 	if old_floor != 1:

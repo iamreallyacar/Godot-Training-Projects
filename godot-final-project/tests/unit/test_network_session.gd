@@ -907,6 +907,29 @@ func test_session_codec_outcome_round_trip_preserves_tag_timers() -> void:
 		assert_int(guardian.tag_timers.get(&"Frozen", 0)).is_equal(3)
 
 
+func test_network_session_client_eat_intent_reaches_host_and_heals_sender() -> void:
+	var definition := TestSupport.make_floor(
+		PackedStringArray(["######", "#....#", "#....#", "######"]),
+		Vector2i(2, 2),
+		[TestSupport.make_spawn(&"edible_ration", Vector2i(2, 2), 0, [&"Edible"])]
+	)
+	var harness := _m3_started_host(definition)
+	var client := harness.make_client()
+	client.network.join_session("")
+	harness.pump()
+	harness.host_world.damage_entity(&"player_2", 8)
+	harness.host_world.attach_object(&"object_1", 2)
+	harness.host.network.send_wait()
+	harness.pump()
+	assert_bool(client.network.send_eat(&"object_1")).is_true()
+	harness.pump()
+	var second := TestSupport.character_for_slot(harness.host_world.get_snapshot(), 2)
+	assert_object(second).is_not_null()
+	if second != null:
+		assert_int(second.health).is_equal(17)
+	assert_object(harness.host_world.get_entity(&"object_1")).is_null()
+
+
 func _m3_started_host(definition: FloorDefinition) -> MultiPeerHarness:
 	var catalog: DungeonCatalog = FixtureCatalog.new(definition)
 	var harness := MultiPeerHarness.new(catalog)

@@ -196,6 +196,23 @@ func send_throw(object_id: StringName, target: Vector2i) -> bool:
 	return false
 
 
+func send_eat(object_id: StringName) -> bool:
+	if _role == SessionRole.HOST:
+		_resolve_and_broadcast(_rules_engine.request_eat(_local_slot, object_id))
+		return true
+	if _can_send_intent():
+		_transport.send(
+			_host_peer_id,
+			SessionCodec.encode_message({
+				"type": "intent",
+				"action": "eat",
+				"object": String(object_id),
+			})
+		)
+		return true
+	return false
+
+
 func send_reset() -> bool:
 	if _role == SessionRole.HOST:
 		_resolve_and_broadcast(_rules_engine.request_reset(_local_slot, true))
@@ -424,6 +441,8 @@ func _handle_intent(peer_id: int, message: Dictionary) -> void:
 			outcome = _rules_engine.request_drop(slot, _object_from(message))
 		"throw":
 			outcome = _rules_engine.request_throw(slot, _object_from(message), _target_from(message))
+		"eat":
+			outcome = _rules_engine.request_eat(slot, _object_from(message))
 		"reset":
 			outcome = _rules_engine.request_reset(slot, false)
 		_:

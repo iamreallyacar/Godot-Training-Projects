@@ -150,6 +150,7 @@ func test_REQ_6_1_to_6_3_reaching_floor_five_goal_shows_victory_to_all_peers_and
 	client_view.handle_right_click(_tile_center(Vector2i(6, 5)))
 	assert_bool(client_view.get_inspector_lines().has("Wooden crate")).is_true()
 	# REQ-6.3: Another player stepping onto the goal later leaves the host unchanged.
+	harness.host_world.move_entity(&"f5_creature_1", Vector2i(2, 2))
 	var host_pos_before := host_view.get_local_character().position
 	var host_hp_before := host_view.get_local_character().health
 	harness.host_world.move_character_to_floor(2, 5, Vector2i(17, 12))

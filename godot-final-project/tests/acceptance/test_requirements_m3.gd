@@ -124,7 +124,7 @@ func test_REQ_3_3_throw_lands_on_a_blocking_creature_or_on_the_target_and_damage
 		]),
 		Vector2i(2, 2),
 		[TestSupport.make_spawn(&"moss_tuft", Vector2i(3, 2))],
-		[TestSupport.make_spawn(&"armored_brute", Vector2i(4, 2), 8)]
+		[TestSupport.make_spawn(&"armored_brute", Vector2i(5, 2), 8)]
 	)
 	var blocked_harness := _host_view(blocked_definition)
 	var blocked_view := blocked_harness.host.view
