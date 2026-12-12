@@ -54,13 +54,69 @@ func _floor_one_creatures() -> Array[EntitySpawn]:
 
 
 func get_kind_name(kind: StringName) -> String:
-	assert(false, "DungeonCatalog.get_kind_name is not implemented yet")
-	return ""
+	match kind:
+		&"campfire":
+			return "Campfire"
+		&"torch":
+			return "Torch"
+		&"wooden_crate":
+			return "Wooden crate"
+		&"water_puddle":
+			return "Water puddle"
+		&"water_flask":
+			return "Water flask"
+		&"edible_ration":
+			return "Edible ration"
+		&"clay_pot":
+			return "Clay pot"
+		&"heavy_stone":
+			return "Heavy stone"
+		&"moss_tuft":
+			return "Moss tuft"
+		_:
+			assert(false, "no display name for object kind %s" % kind)
+			return ""
 
 
 func get_tag_explanation(tag: StringName) -> String:
-	assert(false, "DungeonCatalog.get_tag_explanation is not implemented yet")
-	return ""
+	match tag:
+		&"Solid":
+			return "Solid: blocks movement into its tile."
+		&"Fixed":
+			return "Fixed: cannot be picked up, pushed, or thrown."
+		&"Fragile":
+			return "Fragile: any one hit destroys it."
+		&"Heavy":
+			return "Heavy: flies at most 2 tiles, crushes Fragile objects, and slows the character or creature carrying it."
+		&"Edible":
+			return "Edible: can be eaten to restore 5 health."
+		&"Flammable":
+			return "Flammable: catches Burning from nearby fire."
+		&"Burning":
+			return "Burning: deals 1 damage each turn and ignites nearby Flammable objects."
+		&"Wet":
+			return "Wet: prevents ignition, conducts electricity, and freezes when Cold is applied."
+		&"Cold":
+			return "Cold: freezes nearby Wet objects."
+		&"Frozen":
+			return "Frozen: cannot act, is destroyed by one hit, and thaws after 3 turns."
+		&"Conductive":
+			return "Conductive: carries a shock to adjacent Conductive objects."
+		&"Acidic":
+			return "Acidic: corrodes objects on the same or an adjacent tile."
+		&"Corroded":
+			return "Corroded: strips Fixed and Solid, adds Fragile, and deals 1 damage to characters and creatures each turn."
+		&"Explosive":
+			return "Explosive: detonates when burned or destroyed."
+		&"Sticky":
+			return "Sticky: holds characters and creatures in place until washed with Wet."
+		&"Sweet":
+			return "Sweet: hungry creatures chase and bite it first."
+		&"Petrified":
+			return "Petrified: cannot act, blocks movement, and can be pushed for 3 turns."
+		_:
+			assert(false, "no explanation for starter tag %s" % tag)
+			return ""
 
 
 func _make_spawn(

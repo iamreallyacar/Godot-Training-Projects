@@ -275,7 +275,7 @@
   - Unit tests: GameView: get_status_text reports "Your turn" for the current actor; GameView: get_status_text reports "Waiting for turn" for a player outside the turn; GameView: a move out of turn shows "Not your turn." and leaves the character in place
   - Done when: listed unit tests pass and all previously passing tests still pass
 
-- [ ] T-34: Add Dungeon Catalog object names and tag explanation lines
+- [x] T-34: Add Dungeon Catalog object names and tag explanation lines
   - Milestone: M3
   - Component: Dungeon Catalog
   - Unit tests: DungeonCatalog: get_kind_name returns the display name for every Floor 1 object kind; DungeonCatalog: get_kind_name returns "Wooden crate" and "Water puddle"; DungeonCatalog: get_tag_explanation returns the exact line for Solid; DungeonCatalog: get_tag_explanation returns the exact line for Wet; DungeonCatalog: every starter tag has one exact explanation line
