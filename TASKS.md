@@ -422,7 +422,7 @@
   - Component: Game View
   - Done when: canvas drawing and visual/cue mapping are extracted from `game_view.gd` into a cohesive renderer module; Burning (orange flame flicker), Wet (blue droplets), and Frozen (cyan ice border) cues are distinct, queryable, and drawn; all HUD controls including Eat fit inside 1280x720 with zero overlap; and `verify.sh` exits 0
 
-- [ ] T-60: Complete M5 black-box system, acceptance, and integration test suites
+- [x] T-60: Complete M5 black-box system, acceptance, and integration test suites
   - Milestone: M5
   - Component: Rules Engine, World State, Network Session, Game View
   - Done when: `test_system_m5.gd`, `test_requirements_m5.gd`, and `test_connections_m5.gd` verify SYS-12, SYS-14, SYS-15, SYS-16, SYS-17, and SYS-25 end-to-end across single-player and multi-peer flows, and `verify.sh` exits 0
