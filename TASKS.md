@@ -396,3 +396,33 @@
   - Milestone: M4
   - Component: Rules Engine, Network Session, Game View
   - Done when: only the host sees Reset Dungeon with local confirmation, confirming restores all five floors/creatures/objects/tags and places all players at Floor 1 entrance at 20/20 with no carried objects and victory cleared (re-triggerable), non-host requests are refused with `"Only the host can reset the dungeon."`, and `verify.sh` exits 0
+
+- [x] T-55: Extend World State and SessionCodec for tag removal, healing, timed-effect counters, and Heavy movement cadence
+  - Milestone: M5
+  - Component: World State, Network Session
+  - Done when: `WorldState` supports `remove_tag`, `clear_tags`, `heal_entity`, `set_tag_timer`/`get_tag_timer`/`clear_tag_timer`, and `advance_heavy_step`/`reset_heavy_step`; snapshots and `SessionCodec` round-trip `tag_timers` cleanly; unit tests cover each primitive; and `verify.sh` exits 0
+
+- [ ] T-56: Implement structural tags (Fragile, Heavy crush/slow, fixing resin, Edible Eat action) and creature movement
+  - Milestone: M5
+  - Component: Rules Engine, Network Session, Game View
+  - Done when: Fragile entities break in one attack or throw; Heavy objects crush Fragile objects and slow carriers (2 tiles in 3 moves vs 3 tiles in 3 moves); fixing resin applies Fixed on throw or drop; Eat restores 5 HP, consumes the Edible object, refuses at full health with `"Already at full health."`, and is accessible via mouse; non-adjacent creatures step toward the nearest player; outdated M3 creature-position tests are updated; and `verify.sh` exits 0
+
+- [ ] T-57: Implement declarative reaction engine, fire/water reactions, and per-action loop guard (SYS-14, SYS-16)
+  - Milestone: M5
+  - Component: Rules Engine
+  - Done when: post-turn environmental ticks resolve in fixed order with a per-action guard; Burning chains across Flammable rows in one action, deals 1 damage to Burning actors per tick, ignites actors sharing a tile with a Burning object, and cancels mutually with Wet on same/adjacent tiles (including the 2x2 Burning/Wet block); water flasks apply Wet on throw/drop and water puddles wet actors on their tile; outdated M2/M3 Burning tests are updated; and `verify.sh` exits 0
+
+- [ ] T-58: Implement cold, freezing, melting, thawing, and per-floor tick/hold independence (SYS-12 completion, SYS-17)
+  - Milestone: M5
+  - Component: Rules Engine
+  - Done when: Cold freezes Wet targets (removing Wet, adding Frozen with 3-turn timer) and chills dry targets without freezing; Frozen actors skip turns and break in one hit; Burning melts adjacent/same-tile Frozen into Wet and extinguishes the fire; unmelted Frozen thaws after 3 floor turns; held and empty floors never advance turns or ticks while other floors continue; and `verify.sh` exits 0
+
+- [ ] T-59: Extract Game View renderer and implement Burning, Wet, and Frozen cues (SYS-25)
+  - Milestone: M5
+  - Component: Game View
+  - Done when: canvas drawing and visual/cue mapping are extracted from `game_view.gd` into a cohesive renderer module; Burning (orange flame flicker), Wet (blue droplets), and Frozen (cyan ice border) cues are distinct, queryable, and drawn; all HUD controls including Eat fit inside 1280x720 with zero overlap; and `verify.sh` exits 0
+
+- [ ] T-60: Complete M5 black-box system, acceptance, and integration test suites
+  - Milestone: M5
+  - Component: Rules Engine, World State, Network Session, Game View
+  - Done when: `test_system_m5.gd`, `test_requirements_m5.gd`, and `test_connections_m5.gd` verify SYS-12, SYS-14, SYS-15, SYS-16, SYS-17, and SYS-25 end-to-end across single-player and multi-peer flows, and `verify.sh` exits 0

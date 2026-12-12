@@ -64,6 +64,7 @@ static func _encode_snapshot(snapshot: WorldSnapshot) -> Dictionary:
 				"health": entity.health,
 				"max_health": entity.max_health,
 				"tags": _encode_tags(entity.tags),
+				"tag_timers": _encode_tag_timers(entity.tag_timers),
 				"owner_slot": entity.owner_slot,
 				"carrier_slot": entity.carrier_slot,
 			})
@@ -82,6 +83,13 @@ static func _encode_tags(tags: Array[StringName]) -> Array[String]:
 	for tag: StringName in tags:
 		names.append(String(tag))
 	return names
+
+
+static func _encode_tag_timers(timers: Dictionary[StringName, int]) -> Dictionary[String, int]:
+	var encoded: Dictionary[String, int] = {}
+	for tag: StringName in timers:
+		encoded[String(tag)] = timers[tag]
+	return encoded
 
 
 static func _decode_snapshot(value: Variant) -> WorldSnapshot:
@@ -140,6 +148,7 @@ static func _decode_entities(value: Variant) -> Array[EntityState]:
 		entity.health = _to_int(data.get("health", 0))
 		entity.max_health = _to_int(data.get("max_health", 0))
 		entity.tags = _decode_tags(data.get("tags", []))
+		entity.tag_timers = _decode_tag_timers(data.get("tag_timers", {}))
 		entity.owner_slot = _to_int(data.get("owner_slot", -1))
 		entity.carrier_slot = _to_int(data.get("carrier_slot", -1))
 		entities.append(entity)
@@ -163,6 +172,16 @@ static func _decode_tags(value: Variant) -> Array[StringName]:
 	for item: Variant in items:
 		tags.append(StringName(str(item)))
 	return tags
+
+
+static func _decode_tag_timers(value: Variant) -> Dictionary[StringName, int]:
+	var timers: Dictionary[StringName, int] = {}
+	if not (value is Dictionary):
+		return timers
+	var raw: Dictionary = value
+	for key: Variant in raw:
+		timers[StringName(str(key))] = _to_int(raw[key])
+	return timers
 
 static func _outcome_is_valid(fields: Dictionary) -> bool:
 	if not _is_bool(fields.get("accepted")):
@@ -230,6 +249,8 @@ static func _entity_is_valid(value: Variant) -> bool:
 		return false
 	if not _position_is_valid(data.get("position")):
 		return false
+	if data.has("tag_timers") and not _is_timer_dictionary(data.get("tag_timers")):
+		return false
 	return _is_string_array(data.get("tags"))
 
 
@@ -264,6 +285,16 @@ static func _is_string_array(value: Variant) -> bool:
 	var items: Array = value
 	for item: Variant in items:
 		if not (item is String):
+			return false
+	return true
+
+
+static func _is_timer_dictionary(value: Variant) -> bool:
+	if not (value is Dictionary):
+		return false
+	var raw: Dictionary = value
+	for key: Variant in raw:
+		if not (key is String) or not _is_number(raw[key]):
 			return false
 	return true
 

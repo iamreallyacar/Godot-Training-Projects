@@ -785,3 +785,42 @@ func test_world_state_victory_reached_and_restore_health_are_reflected_in_snapsh
 	assert_bool(world.get_snapshot().victory_reached).is_false()
 	world.set_victory_reached(true)
 	assert_bool(world.get_snapshot().victory_reached).is_true()
+
+
+func test_world_state_remove_tag_clear_tags_and_timers_are_deep_copied_in_snapshots() -> void:
+	var definition := TestSupport.make_floor(
+		PackedStringArray(["#####", "#...#", "#...#", "#####"]),
+		Vector2i(1, 1),
+		[TestSupport.make_spawn(&"wooden_crate", Vector2i(2, 1), 3, [&"Solid", &"Flammable"])]
+	)
+	var world := WorldState.new()
+	world.seed_floor(definition)
+	world.add_tag(&"object_1", &"Frozen")
+	world.set_tag_timer(&"object_1", &"Frozen", 3)
+	assert_int(world.get_tag_timer(&"object_1", &"Frozen")).is_equal(3)
+	var before := world.get_snapshot()
+	world.remove_tag(&"object_1", &"Frozen")
+	assert_bool(world.get_entity(&"object_1").tags.has(&"Frozen")).is_false()
+	assert_int(world.get_tag_timer(&"object_1", &"Frozen")).is_equal(0)
+	var snap_crate := TestSupport.entity_by_id(before, &"object_1")
+	assert_object(snap_crate).is_not_null()
+	if snap_crate != null:
+		assert_bool(snap_crate.tags.has(&"Frozen")).is_true()
+		assert_int(snap_crate.tag_timers.get(&"Frozen", 0)).is_equal(3)
+	world.clear_tags(&"object_1")
+	assert_array(world.get_entity(&"object_1").tags).is_empty()
+
+
+func test_world_state_heal_entity_clamps_to_max_health_and_heavy_step_cadence_tracks_moves() -> void:
+	var world := WorldState.new()
+	world.seed_floor(TestSupport.open_room(5, 5, Vector2i(2, 2)))
+	world.add_character(1, 1, &"player", Vector2i(2, 2), 20)
+	world.damage_entity(&"player_1", 8)
+	world.heal_entity(&"player_1", 5)
+	assert_int(world.get_character(1).health).is_equal(17)
+	world.heal_entity(&"player_1", 10)
+	assert_int(world.get_character(1).health).is_equal(20)
+	assert_int(world.advance_heavy_step(&"player_1")).is_equal(1)
+	assert_int(world.advance_heavy_step(&"player_1")).is_equal(2)
+	world.reset_heavy_step(&"player_1")
+	assert_int(world.get_character(1).heavy_step_count).is_equal(0)

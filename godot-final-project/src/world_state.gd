@@ -123,6 +123,14 @@ func damage_entity(entity_id: StringName, amount: int) -> void:
 	entity.health = maxi(0, entity.health - amount)
 
 
+func heal_entity(entity_id: StringName, amount: int) -> void:
+	var entity := get_entity(entity_id)
+	assert(entity != null, "heal_entity requires a known entity id")
+	if entity == null or entity.max_health <= 0:
+		return
+	entity.health = mini(entity.max_health, entity.health + amount)
+
+
 func remove_entity(entity_id: StringName) -> void:
 	var entity := get_entity(entity_id)
 	assert(entity != null, "remove_entity requires a known entity id")
@@ -148,6 +156,77 @@ func add_tag(entity_id: StringName, tag: StringName) -> void:
 		return
 	if not entity.tags.has(tag):
 		entity.tags.append(tag)
+
+
+func remove_tag(entity_id: StringName, tag: StringName) -> void:
+	var entity := get_entity(entity_id)
+	assert(entity != null, "remove_tag requires a known entity id")
+	if entity == null:
+		return
+	entity.tags.erase(tag)
+	entity.tag_timers.erase(tag)
+
+
+func clear_tags(entity_id: StringName) -> void:
+	var entity := get_entity(entity_id)
+	assert(entity != null, "clear_tags requires a known entity id")
+	if entity == null:
+		return
+	entity.tags.clear()
+	entity.tag_timers.clear()
+	entity.heavy_step_count = 0
+
+
+func set_tag_timer(entity_id: StringName, tag: StringName, turns: int) -> void:
+	var entity := get_entity(entity_id)
+	assert(entity != null, "set_tag_timer requires a known entity id")
+	if entity == null:
+		return
+	if turns <= 0:
+		entity.tag_timers.erase(tag)
+	else:
+		entity.tag_timers[tag] = turns
+
+
+func get_tag_timer(entity_id: StringName, tag: StringName) -> int:
+	var entity := get_entity(entity_id)
+	if entity == null:
+		return 0
+	return entity.tag_timers.get(tag, 0)
+
+
+func clear_tag_timer(entity_id: StringName, tag: StringName) -> void:
+	var entity := get_entity(entity_id)
+	assert(entity != null, "clear_tag_timer requires a known entity id")
+	if entity == null:
+		return
+	entity.tag_timers.erase(tag)
+
+
+func advance_heavy_step(entity_id: StringName) -> int:
+	var entity := get_entity(entity_id)
+	assert(entity != null, "advance_heavy_step requires a known entity id")
+	if entity == null:
+		return 0
+	entity.heavy_step_count += 1
+	return entity.heavy_step_count
+
+
+func reset_heavy_step(entity_id: StringName) -> void:
+	var entity := get_entity(entity_id)
+	assert(entity != null, "reset_heavy_step requires a known entity id")
+	if entity == null:
+		return
+	entity.heavy_step_count = 0
+
+
+func get_entities_on_floor(floor_number: int) -> Array[EntityState]:
+	var entities: Array[EntityState] = []
+	if not _floors.has(floor_number):
+		return entities
+	for entity: EntityState in _floors[floor_number].entities:
+		entities.append(entity)
+	return entities
 
 
 func get_character(slot: int) -> EntityState:
@@ -351,6 +430,8 @@ func _copy_entity(entity: EntityState) -> EntityState:
 	copy.health = entity.health
 	copy.max_health = entity.max_health
 	copy.tags = entity.tags.duplicate()
+	copy.tag_timers = entity.tag_timers.duplicate()
+	copy.heavy_step_count = entity.heavy_step_count
 	copy.owner_slot = entity.owner_slot
 	copy.carrier_slot = entity.carrier_slot
 	return copy

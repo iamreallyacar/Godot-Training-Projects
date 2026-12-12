@@ -881,6 +881,32 @@ func test_network_session_send_reset_host_succeeds_and_client_is_refused_with_ho
 	assert_bool(harness.host_world.is_victory_reached()).is_false()
 
 
+func test_session_codec_outcome_round_trip_preserves_tag_timers() -> void:
+	var world := WorldState.new()
+	world.seed_floor(
+		TestSupport.make_floor(
+			PackedStringArray(["#####", "#...#", "#...#", "#####"]),
+			Vector2i(1, 1),
+			[],
+			[TestSupport.make_spawn(&"guardian", Vector2i(2, 1), 12)]
+		)
+	)
+	world.add_tag(&"creature_1", &"Frozen")
+	world.set_tag_timer(&"creature_1", &"Frozen", 3)
+	var outcome := ActionOutcome.new()
+	outcome.accepted = true
+	outcome.snapshot = world.get_snapshot()
+	var decoded := SessionCodec.decode_outcome(SessionCodec.encode_outcome(outcome))
+	assert_object(decoded).is_not_null()
+	if decoded == null or decoded.snapshot == null:
+		return
+	var guardian := TestSupport.entity_by_id(decoded.snapshot, &"creature_1")
+	assert_object(guardian).is_not_null()
+	if guardian != null:
+		assert_array(guardian.tags).contains_exactly([&"Frozen"])
+		assert_int(guardian.tag_timers.get(&"Frozen", 0)).is_equal(3)
+
+
 func _m3_started_host(definition: FloorDefinition) -> MultiPeerHarness:
 	var catalog: DungeonCatalog = FixtureCatalog.new(definition)
 	var harness := MultiPeerHarness.new(catalog)
