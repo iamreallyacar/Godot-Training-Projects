@@ -41,8 +41,6 @@ var _health_label: Label
 var _message_label: Label
 var _status_label: Label
 var _hold_button: Button
-var _attack_button: Button
-var _pick_up_button: Button
 var _inspector_label: Label
 var _carried_bar: VBoxContainer
 var _target_mode: TargetMode = TargetMode.NONE
@@ -169,6 +167,7 @@ func leave_session() -> void:
 	_latest_snapshot = null
 	_health_text = ""
 	_message = ""
+	_clear_action_state()
 	_refresh_ui()
 	queue_redraw()
 
@@ -416,8 +415,17 @@ func _apply_notice(notice: SessionNotice) -> void:
 			_message = notice.message
 			_latest_snapshot = null
 			_health_text = ""
+			_clear_action_state()
 	_refresh_ui()
 	queue_redraw()
+
+
+func _clear_action_state() -> void:
+	_target_mode = TargetMode.NONE
+	_selected_object_id = &""
+	_inspected_tile = INVALID_TILE
+	_inspected_object_id = &""
+	_inspector_lines = []
 
 
 func _local_floor() -> FloorSnapshot:
@@ -521,18 +529,18 @@ func _build_ui() -> void:
 	wait_button.size = Vector2(120, 48)
 	wait_button.pressed.connect(handle_wait_pressed)
 	_session_panel.add_child(wait_button)
-	_attack_button = Button.new()
-	_attack_button.text = "Attack"
-	_attack_button.position = Vector2(1040, 394)
-	_attack_button.size = Vector2(120, 48)
-	_attack_button.pressed.connect(handle_attack_pressed)
-	_session_panel.add_child(_attack_button)
-	_pick_up_button = Button.new()
-	_pick_up_button.text = "Pick Up"
-	_pick_up_button.position = Vector2(1170, 394)
-	_pick_up_button.size = Vector2(120, 48)
-	_pick_up_button.pressed.connect(handle_pick_up_pressed)
-	_session_panel.add_child(_pick_up_button)
+	var attack_button := Button.new()
+	attack_button.text = "Attack"
+	attack_button.position = Vector2(1040, 394)
+	attack_button.size = Vector2(120, 48)
+	attack_button.pressed.connect(handle_attack_pressed)
+	_session_panel.add_child(attack_button)
+	var pick_up_button := Button.new()
+	pick_up_button.text = "Pick Up"
+	pick_up_button.position = Vector2(1170, 394)
+	pick_up_button.size = Vector2(120, 48)
+	pick_up_button.pressed.connect(handle_pick_up_pressed)
+	_session_panel.add_child(pick_up_button)
 	var drop_button := Button.new()
 	drop_button.text = "Drop"
 	drop_button.position = Vector2(1040, 448)
