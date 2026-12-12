@@ -1619,6 +1619,152 @@ func test_rules_engine_burning_damage_kills_and_respawns_player_with_cleared_tag
 		assert_array(respawned.tags).is_empty()
 
 
+func test_rules_engine_cold_freezes_wet_crate_and_chills_dry_crate_without_freezing() -> void:
+	var definition := TestSupport.make_floor(
+		PackedStringArray(["########", "#......#", "#......#", "#......#", "########"]),
+		Vector2i(1, 1),
+		[
+			TestSupport.make_spawn(&"water_flask", Vector2i(1, 1), 0, [&"Wet"]),
+			TestSupport.make_spawn(&"frost_flask", Vector2i(1, 1), 0, [&"Cold"]),
+			TestSupport.make_spawn(&"wooden_crate", Vector2i(3, 1), 3, [&"Solid", &"Flammable"]),
+			TestSupport.make_spawn(&"wooden_crate", Vector2i(1, 3), 3, [&"Solid", &"Flammable"]),
+			TestSupport.make_spawn(&"frost_flask", Vector2i(1, 1), 0, [&"Cold"]),
+		]
+	)
+	var harness := _m3_harness(definition)
+	harness.world.attach_object(&"object_1", 1)
+	harness.world.attach_object(&"object_2", 1)
+	harness.world.attach_object(&"object_5", 1)
+	assert_bool(harness.rules.request_throw(1, &"object_1", Vector2i(3, 1)).accepted).is_true()
+	var frozen_outcome := harness.rules.request_throw(1, &"object_2", Vector2i(3, 1))
+	assert_bool(frozen_outcome.accepted).is_true()
+	var wet_crate := TestSupport.entity_by_id(frozen_outcome.snapshot, &"object_3")
+	assert_object(wet_crate).is_not_null()
+	if wet_crate != null:
+		assert_bool(wet_crate.tags.has(&"Wet")).is_false()
+		assert_bool(wet_crate.tags.has(&"Frozen")).is_true()
+	var dry_outcome := harness.rules.request_throw(1, &"object_5", Vector2i(1, 3))
+	assert_bool(dry_outcome.accepted).is_true()
+	var dry_crate := TestSupport.entity_by_id(dry_outcome.snapshot, &"object_4")
+	assert_object(dry_crate).is_not_null()
+	if dry_crate != null:
+		assert_bool(dry_crate.tags.has(&"Cold")).is_true()
+		assert_bool(dry_crate.tags.has(&"Frozen")).is_false()
+
+
+func test_rules_engine_frozen_guardian_skips_turns_breaks_in_one_hit_melts_next_to_fire_or_thaws_after_three_turns() -> void:
+	# Part 1: Frozen guardian skips turn and shatters in 1 attack despite 12/12 health.
+	var shatter_def := TestSupport.make_floor(
+		PackedStringArray(["########", "#......#", "#......#", "#......#", "########"]),
+		Vector2i(2, 2),
+		[],
+		[TestSupport.make_spawn(&"guardian", Vector2i(3, 2), 12)]
+	)
+	var shatter_harness := _m3_harness(shatter_def)
+	shatter_harness.world.add_tag(&"creature_1", &"Frozen")
+	shatter_harness.world.set_tag_timer(&"creature_1", &"Frozen", 3)
+	var waited := shatter_harness.rules.request_wait(1)
+	assert_bool(waited.accepted).is_true()
+	assert_int(TestSupport.character_for_slot(waited.snapshot, 1).health).is_equal(20)
+	var hit := shatter_harness.rules.request_attack(1, Vector2i(3, 2))
+	assert_bool(hit.accepted).is_true()
+	assert_object(TestSupport.entity_by_id(hit.snapshot, &"creature_1")).is_null()
+
+	# Part 2: Frozen guardian next to Burning campfire melts -> Frozen removed, Wet added, campfire loses Burning.
+	var melt_def := TestSupport.make_floor(
+		PackedStringArray(["########", "#......#", "#......#", "#......#", "########"]),
+		Vector2i(1, 1),
+		[TestSupport.make_spawn(&"campfire", Vector2i(4, 2), 0, [&"Burning"])],
+		[TestSupport.make_spawn(&"guardian", Vector2i(3, 2), 12)]
+	)
+	var melt_harness := _m3_harness(melt_def)
+	melt_harness.world.add_tag(&"creature_1", &"Frozen")
+	melt_harness.world.set_tag_timer(&"creature_1", &"Frozen", 3)
+	var melted := melt_harness.rules.request_wait(1)
+	assert_bool(melted.accepted).is_true()
+	var melted_guardian := TestSupport.entity_by_id(melted.snapshot, &"creature_1")
+	var campfire := TestSupport.entity_by_id(melted.snapshot, &"object_1")
+	assert_object(melted_guardian).is_not_null()
+	assert_object(campfire).is_not_null()
+	if melted_guardian != null:
+		assert_bool(melted_guardian.tags.has(&"Frozen")).is_false()
+		assert_bool(melted_guardian.tags.has(&"Wet")).is_true()
+	if campfire != null:
+		assert_bool(campfire.tags.has(&"Burning")).is_false()
+
+	# Part 3: Unmelted Frozen guardian thaws after 3 floor turns and attacks again on turn 3.
+	var thaw_def := TestSupport.make_floor(
+		PackedStringArray(["########", "#......#", "#......#", "#......#", "########"]),
+		Vector2i(2, 2),
+		[],
+		[TestSupport.make_spawn(&"guardian", Vector2i(3, 2), 12)]
+	)
+	var thaw_harness := _m3_harness(thaw_def)
+	thaw_harness.world.add_tag(&"creature_1", &"Frozen")
+	thaw_harness.world.set_tag_timer(&"creature_1", &"Frozen", 3)
+	thaw_harness.rules.request_wait(1)
+	assert_int(thaw_harness.world.get_character(1).health).is_equal(20)
+	assert_bool(thaw_harness.world.get_entity(&"creature_1").tags.has(&"Frozen")).is_true()
+	thaw_harness.rules.request_wait(1)
+	assert_int(thaw_harness.world.get_character(1).health).is_equal(20)
+	assert_bool(thaw_harness.world.get_entity(&"creature_1").tags.has(&"Frozen")).is_true()
+	var thawed := thaw_harness.rules.request_wait(1)
+	assert_bool(TestSupport.entity_by_id(thawed.snapshot, &"creature_1").tags.has(&"Frozen")).is_false()
+	assert_int(TestSupport.character_for_slot(thawed.snapshot, 1).health).is_equal(19)
+
+
+func test_rules_engine_held_floor_and_empty_floor_never_tick_while_another_floor_takes_ten_turns() -> void:
+	var floor_one := TestSupport.make_floor(
+		PackedStringArray(["######", "#...>#", "#....#", "######"]),
+		Vector2i(2, 1),
+		[],
+		[],
+		1
+	)
+	var floor_two := TestSupport.make_floor(
+		PackedStringArray(["######", "#<..>#", "#....#", "######"]),
+		Vector2i(1, 1),
+		[
+			TestSupport.make_spawn(&"wooden_crate", Vector2i(2, 2), 3, [&"Solid", &"Flammable", &"Burning"]),
+			TestSupport.make_spawn(&"wooden_crate", Vector2i(3, 2), 3, [&"Solid", &"Flammable"]),
+		],
+		[],
+		2
+	)
+	var floor_three := TestSupport.make_floor(
+		PackedStringArray(["######", "#<...#", "#....#", "######"]),
+		Vector2i(1, 1),
+		[
+			TestSupport.make_spawn(&"wooden_crate", Vector2i(2, 2), 3, [&"Solid", &"Flammable", &"Burning"]),
+			TestSupport.make_spawn(&"wooden_crate", Vector2i(3, 2), 3, [&"Solid", &"Flammable"]),
+		],
+		[],
+		3
+	)
+	var catalog: DungeonCatalog = FixtureCatalog.new(floor_one, [floor_two, floor_three])
+	var harness := TestSupport.make_engine_harness(catalog)
+	harness.rules.admit_player(1)
+	harness.rules.admit_player(2)
+	harness.world.move_character_to_floor(2, 2, Vector2i(1, 1))
+	harness.world.set_turn_slot(1, 1)
+	harness.world.set_turn_slot(2, 2)
+	# Floor 2 player holds time; Floor 3 has no players; Floor 1 player takes 10 turns.
+	assert_bool(harness.rules.request_toggle_hold(2).accepted).is_true()
+	for _turn: int in 10:
+		assert_bool(harness.rules.request_wait(1).accepted).is_true()
+	assert_bool(harness.world.get_entity(&"f2_object_2").tags.has(&"Burning")).is_false()
+	assert_bool(harness.world.get_entity(&"f3_object_2").tags.has(&"Burning")).is_false()
+	assert_int(TestSupport.turn_count(harness.world.get_snapshot(), 2)).is_equal(0)
+	assert_int(TestSupport.turn_count(harness.world.get_snapshot(), 3)).is_equal(0)
+	# Release hold on Floor 2 and take 1 action -> Floor 2 dry crate catches Burning, Floor 3 still untouched.
+	assert_bool(harness.rules.request_toggle_hold(2).accepted).is_true()
+	assert_bool(harness.world.get_entity(&"f2_object_2").tags.has(&"Burning")).is_false()
+	var resumed := harness.rules.request_wait(2)
+	assert_bool(resumed.accepted).is_true()
+	assert_bool(TestSupport.entity_by_id(resumed.snapshot, &"f2_object_2").tags.has(&"Burning")).is_true()
+	assert_bool(TestSupport.entity_by_id(resumed.snapshot, &"f3_object_2").tags.has(&"Burning")).is_false()
+
+
 func _m3_harness(definition: FloorDefinition, player_count: int = 1) -> EngineHarness:
 	var catalog: DungeonCatalog = FixtureCatalog.new(definition)
 	var harness := TestSupport.make_engine_harness(catalog)

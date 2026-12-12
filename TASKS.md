@@ -412,7 +412,7 @@
   - Component: Rules Engine
   - Done when: post-turn environmental ticks resolve in fixed order with a per-action guard; Burning chains across Flammable rows in one action, deals 1 damage to Burning actors per tick, ignites actors sharing a tile with a Burning object, and cancels mutually with Wet on same/adjacent tiles (including the 2x2 Burning/Wet block); water flasks apply Wet on throw/drop and water puddles wet actors on their tile; outdated M2/M3 Burning tests are updated; and `verify.sh` exits 0
 
-- [ ] T-58: Implement cold, freezing, melting, thawing, and per-floor tick/hold independence (SYS-12 completion, SYS-17)
+- [x] T-58: Implement cold, freezing, melting, thawing, and per-floor tick/hold independence (SYS-12 completion, SYS-17)
   - Milestone: M5
   - Component: Rules Engine
   - Done when: Cold freezes Wet targets (removing Wet, adding Frozen with 3-turn timer) and chills dry targets without freezing; Frozen actors skip turns and break in one hit; Burning melts adjacent/same-tile Frozen into Wet and extinguishes the fire; unmelted Frozen thaws after 3 floor turns; held and empty floors never advance turns or ticks while other floors continue; and `verify.sh` exits 0

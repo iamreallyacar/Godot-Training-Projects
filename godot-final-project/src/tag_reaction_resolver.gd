@@ -8,6 +8,7 @@ const NEIGHBOR_OFFSETS: Array[Vector2i] = [
 	Vector2i(-1, 0),
 ]
 const BURNING_DAMAGE := 1
+const FROZEN_DURATION_TURNS := 3
 
 var _world: WorldState
 
@@ -53,12 +54,121 @@ func _run_reaction_chain(floor_number: int, guard: Dictionary[String, bool]) -> 
 	var changed := true
 	while changed:
 		changed = false
+		if _melt_frozen_near_burning(floor_number, guard):
+			changed = true
 		if _cancel_same_entity_burning_and_wet(floor_number, guard):
 			changed = true
 		if _cancel_adjacent_burning_and_wet(floor_number, guard):
 			changed = true
 		if _spread_burning_to_flammable(floor_number, guard):
 			changed = true
+		if _freeze_wet_near_cold(floor_number, guard):
+			changed = true
+		if _chill_dry_near_cold(floor_number, guard):
+			changed = true
+	_tick_frozen_timers(floor_number, guard)
+
+
+func _melt_frozen_near_burning(floor_number: int, guard: Dictionary[String, bool]) -> bool:
+	var changed := false
+	for entity: EntityState in _non_carried_on_floor(floor_number):
+		if not entity.tags.has(&"Frozen"):
+			continue
+		if entity.tags.has(&"Burning"):
+			if _mark_once(guard, "melt_frozen", entity.id):
+				_world.remove_tag(entity.id, &"Frozen")
+				_world.add_tag(entity.id, &"Wet")
+				if _mark_once(guard, "extinguish_burning", entity.id):
+					_world.remove_tag(entity.id, &"Burning")
+				changed = true
+			continue
+		var fire_source := _first_partner_with_tag(
+			floor_number, entity, &"Burning", "extinguish_burning", guard
+		)
+		if fire_source == null:
+			continue
+		if (
+			_mark_once(guard, "melt_frozen", entity.id)
+			and _mark_once(guard, "extinguish_burning", fire_source.id)
+		):
+			_world.remove_tag(entity.id, &"Frozen")
+			_world.add_tag(entity.id, &"Wet")
+			_world.remove_tag(fire_source.id, &"Burning")
+			changed = true
+	return changed
+
+
+func _freeze_wet_near_cold(floor_number: int, guard: Dictionary[String, bool]) -> bool:
+	var changed := false
+	for entity: EntityState in _non_carried_on_floor(floor_number):
+		if not entity.tags.has(&"Wet") or entity.tags.has(&"Frozen"):
+			continue
+		if _is_marked(guard, "melt_frozen", entity.id):
+			continue
+		var has_cold := entity.tags.has(&"Cold") or _has_adjacent_or_same_tile_tag(
+			floor_number, entity, &"Cold"
+		)
+		if not has_cold:
+			continue
+		if _mark_once(guard, "freeze_wet", entity.id):
+			_world.remove_tag(entity.id, &"Wet")
+			_world.add_tag(entity.id, &"Frozen")
+			_world.set_tag_timer(entity.id, &"Frozen", FROZEN_DURATION_TURNS)
+			changed = true
+	return changed
+
+
+func _chill_dry_near_cold(floor_number: int, guard: Dictionary[String, bool]) -> bool:
+	var changed := false
+	for source: EntityState in _non_carried_on_floor(floor_number):
+		if not source.tags.has(&"Cold"):
+			continue
+		if _is_marked(guard, "chill_dry", source.id):
+			continue
+		for tile: Vector2i in _same_and_adjacent_tiles(source.position):
+			for candidate: EntityState in _world.get_entities_at(floor_number, tile):
+				if candidate.id == source.id:
+					continue
+				if (
+					candidate.tags.has(&"Cold")
+					or candidate.tags.has(&"Wet")
+					or candidate.tags.has(&"Frozen")
+				):
+					continue
+				if _is_marked(guard, "freeze_wet", candidate.id):
+					continue
+				if _mark_once(guard, "chill_dry", candidate.id):
+					_world.add_tag(candidate.id, &"Cold")
+					changed = true
+	return changed
+
+
+func _tick_frozen_timers(floor_number: int, guard: Dictionary[String, bool]) -> void:
+	for entity: EntityState in _non_carried_on_floor(floor_number):
+		if not entity.tags.has(&"Frozen"):
+			continue
+		if _is_marked(guard, "freeze_wet", entity.id):
+			continue
+		if not _mark_once(guard, "thaw_tick", entity.id):
+			continue
+		var remaining := _world.get_tag_timer(entity.id, &"Frozen")
+		if remaining <= 0:
+			remaining = FROZEN_DURATION_TURNS
+		remaining -= 1
+		if remaining <= 0:
+			_world.remove_tag(entity.id, &"Frozen")
+		else:
+			_world.set_tag_timer(entity.id, &"Frozen", remaining)
+
+
+func _has_adjacent_or_same_tile_tag(
+	floor_number: int, target: EntityState, tag: StringName
+) -> bool:
+	for tile: Vector2i in _same_and_adjacent_tiles(target.position):
+		for candidate: EntityState in _world.get_entities_at(floor_number, tile):
+			if candidate.id != target.id and candidate.tags.has(tag):
+				return true
+	return false
 
 
 func _cancel_same_entity_burning_and_wet(

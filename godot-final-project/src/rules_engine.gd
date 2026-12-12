@@ -55,6 +55,8 @@ func request_move(slot: int, target: Vector2i) -> ActionOutcome:
 		return _refusal("Time is held.", slot)
 	if _world.get_turn_slot(floor_number) != slot:
 		return _refusal("Not your turn.", slot)
+	if character.tags.has(&"Frozen"):
+		return _silent_refusal()
 	var first_step := _find_first_step(floor_number, character.position, target, character.id)
 	if first_step == INVALID_STEP:
 		return _refusal("No reachable path.", slot)
@@ -101,6 +103,8 @@ func request_attack(slot: int, target: Vector2i) -> ActionOutcome:
 		return _refusal("Time is held.", slot)
 	if _world.get_turn_slot(floor_number) != slot:
 		return _refusal("Not your turn.", slot)
+	if character.tags.has(&"Frozen"):
+		return _silent_refusal()
 	var floor := _floor_definition(floor_number)
 	if floor == null or not floor.is_floor_tile(target) or not _is_adjacent(character.position, target):
 		return _refusal("No target in range.", slot)
@@ -121,6 +125,8 @@ func request_pick_up(slot: int, object_id: StringName) -> ActionOutcome:
 		return _refusal("Time is held.", slot)
 	if _world.get_turn_slot(floor_number) != slot:
 		return _refusal("Not your turn.", slot)
+	if character.tags.has(&"Frozen"):
+		return _silent_refusal()
 	var object := _world.get_entity(object_id)
 	if (
 		object == null
@@ -149,6 +155,8 @@ func request_drop(slot: int, object_id: StringName) -> ActionOutcome:
 		return _refusal("Time is held.", slot)
 	if _world.get_turn_slot(floor_number) != slot:
 		return _refusal("Not your turn.", slot)
+	if character.tags.has(&"Frozen"):
+		return _silent_refusal()
 	if not _is_carried_by(slot, object_id):
 		return _silent_refusal()
 	var dropped := _world.get_entity(object_id)
@@ -168,6 +176,8 @@ func request_eat(slot: int, object_id: StringName) -> ActionOutcome:
 		return _refusal("Time is held.", slot)
 	if _world.get_turn_slot(floor_number) != slot:
 		return _refusal("Not your turn.", slot)
+	if character.tags.has(&"Frozen"):
+		return _silent_refusal()
 	var object := _world.get_entity(object_id)
 	if (
 		object == null
@@ -200,6 +210,8 @@ func request_throw(slot: int, object_id: StringName, target: Vector2i) -> Action
 		return _refusal("Time is held.", slot)
 	if _world.get_turn_slot(floor_number) != slot:
 		return _refusal("Not your turn.", slot)
+	if character.tags.has(&"Frozen"):
+		return _silent_refusal()
 	if not _is_carried_by(slot, object_id):
 		return _silent_refusal()
 	var object := _world.get_entity(object_id)
@@ -450,6 +462,11 @@ func _resolve_drop_effects(floor_number: int, position: Vector2i, dropped: Entit
 			if entity.id == dropped.id:
 				continue
 			_world.add_tag(entity.id, &"Wet")
+	if dropped.kind == &"frost_flask":
+		for entity: EntityState in _world.get_entities_at(floor_number, position):
+			if entity.id == dropped.id:
+				continue
+			_world.add_tag(entity.id, &"Cold")
 
 
 func _crush_fragile_objects_at(
@@ -534,8 +551,8 @@ func _first_step_from(
 func _complete_player_turn(floor_number: int, acting_slot: int) -> void:
 	var guard: Dictionary[String, bool] = {}
 	_world.complete_turn(floor_number)
-	var slots_before := _world.get_character_slots_on_floor(floor_number)
-	var was_last_slot := not slots_before.is_empty() and acting_slot == slots_before[slots_before.size() - 1]
+	var able_before := _able_character_slots_on_floor(floor_number)
+	var was_last_slot := not able_before.is_empty() and acting_slot >= able_before[able_before.size() - 1]
 	_reactions.resolve_tick(floor_number, guard, _damage_and_resolve_death)
 	var slots := _world.get_character_slots_on_floor(floor_number)
 	if slots.is_empty():
@@ -545,8 +562,8 @@ func _complete_player_turn(floor_number: int, acting_slot: int) -> void:
 		_resolve_creature_phase(floor_number)
 		if not _world.get_character_slots_on_floor(floor_number).is_empty():
 			_reactions.resolve_tick(floor_number, guard, _damage_and_resolve_death)
-		var remaining := _world.get_character_slots_on_floor(floor_number)
-		_world.set_turn_slot(floor_number, 0 if remaining.is_empty() else remaining[0])
+		var remaining_able := _able_character_slots_on_floor(floor_number)
+		_world.set_turn_slot(floor_number, 0 if remaining_able.is_empty() else remaining_able[0])
 	else:
 		_world.set_turn_slot(floor_number, _next_turn_slot(floor_number, acting_slot))
 
@@ -559,6 +576,8 @@ func _resolve_creature_phase(floor_number: int) -> void:
 	for creature_id: StringName in creature_ids:
 		var creature := _world.get_entity(creature_id)
 		if creature == null or creature.health <= 0 or creature.floor_number != floor_number:
+			continue
+		if creature.tags.has(&"Frozen"):
 			continue
 		var target_slot := _lowest_adjacent_character_slot(floor_number, creature.position)
 		if target_slot != 0:
@@ -693,8 +712,18 @@ func _snapshot_floor(snapshot: WorldSnapshot, floor_number: int) -> FloorSnapsho
 	return null
 
 
+func _able_character_slots_on_floor(floor_number: int) -> Array[int]:
+	var all_slots := _world.get_character_slots_on_floor(floor_number)
+	var able: Array[int] = []
+	for candidate: int in all_slots:
+		var character := _world.get_character(candidate)
+		if character != null and not character.tags.has(&"Frozen"):
+			able.append(candidate)
+	return able if not able.is_empty() else all_slots
+
+
 func _next_turn_slot(floor_number: int, acting_slot: int) -> int:
-	var slots := _world.get_character_slots_on_floor(floor_number)
+	var slots := _able_character_slots_on_floor(floor_number)
 	if slots.is_empty():
 		return 0
 	for candidate: int in slots:
