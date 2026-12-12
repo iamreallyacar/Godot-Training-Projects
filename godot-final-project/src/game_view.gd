@@ -266,12 +266,27 @@ func handle_right_click(screen_position: Vector2) -> void:
 	if _target_mode != TargetMode.NONE:
 		_target_mode = TargetMode.NONE
 		return
+	if _screen != Screen.SESSION:
+		return
+	var tile := get_tile_at(screen_position)
+	if tile == INVALID_TILE:
+		_inspected_tile = INVALID_TILE
+		_inspected_object_id = &""
+	else:
+		_inspected_tile = tile
+		_inspected_object_id = &""
+	_rebuild_inspector()
+	_refresh_ui()
 
 
 func select_carried_object(object_id: StringName) -> void:
 	for object: EntityState in get_carried_objects():
 		if object.id == object_id:
 			_selected_object_id = object_id
+			_inspected_tile = INVALID_TILE
+			_inspected_object_id = object_id
+			_rebuild_inspector()
+			_refresh_ui()
 			return
 
 
@@ -302,9 +317,7 @@ func get_carried_labels() -> Array[String]:
 
 
 func get_inspector_lines() -> Array[String]:
-	assert(false, "GameView.get_inspector_lines is not implemented yet")
-	var empty: Array[String] = []
-	return empty
+	return _inspector_lines.duplicate()
 
 
 func get_target_mode() -> TargetMode:
@@ -385,6 +398,7 @@ func _apply_outcome(outcome: ActionOutcome) -> void:
 	else:
 		_health_text = "%d/%d" % [character.health, character.max_health]
 	_repair_carried_selection()
+	_rebuild_inspector()
 	_refresh_ui()
 	queue_redraw()
 
@@ -557,6 +571,50 @@ func _refresh_carried_bar() -> void:
 		row.text = _catalog.get_kind_name(object.kind)
 		row.pressed.connect(select_carried_object.bind(object.id))
 		_carried_bar.add_child(row)
+
+
+func _rebuild_inspector() -> void:
+	_inspector_lines = []
+	if _inspected_object_id != &"":
+		var object := _entity_in_snapshot(_inspected_object_id)
+		if object != null and object.carrier_slot == _network.get_local_slot():
+			_inspector_lines = _object_lines(object)
+			return
+		_inspected_object_id = _selected_object_id
+		if _inspected_object_id != &"":
+			var selected := _entity_in_snapshot(_inspected_object_id)
+			if selected != null and selected.carrier_slot == _network.get_local_slot():
+				_inspector_lines = _object_lines(selected)
+				return
+		return
+	if _inspected_tile == INVALID_TILE:
+		return
+	var objects := _objects_at_tile(_inspected_tile)
+	var lines: Array[String] = []
+	for index: int in objects.size():
+		if index > 0:
+			lines.append("")
+		lines.append_array(_object_lines(objects[index]))
+	_inspector_lines = lines
+
+
+func _object_lines(object: EntityState) -> Array[String]:
+	var lines: Array[String] = [_catalog.get_kind_name(object.kind)]
+	if object.max_health > 0:
+		lines.append("%d/%d" % [object.health, object.max_health])
+	for tag: StringName in object.tags:
+		lines.append(_catalog.get_tag_explanation(tag))
+	return lines
+
+
+func _entity_in_snapshot(entity_id: StringName) -> EntityState:
+	if _latest_snapshot == null:
+		return null
+	for floor: FloorSnapshot in _latest_snapshot.floors:
+		for entity: EntityState in floor.entities:
+			if entity.id == entity_id:
+				return entity
+	return null
 
 
 func _is_selected_object_carried() -> bool:

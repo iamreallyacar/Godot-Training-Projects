@@ -353,7 +353,7 @@
   - Unit tests: GameView: a throw lands and moves the object from the carried bar to the landing tile; GameView: after a carried object leaves the carry, the selection moves to the first remaining carried object; GameView: a right-click closes throw mode and leaves the object carried with no turn; GameView: a throw beyond range shows "Target out of range." and keeps the object carried
   - Done when: listed unit tests pass and all previously passing tests still pass
 
-- [ ] T-47: Add Game View inspector
+- [x] T-47: Add Game View inspector
   - Milestone: M3
   - Component: Game View
   - Unit tests: GameView: handle_right_click lists a wooden crate name, 3/3 health, and the exact Solid and Flammable lines; GameView: handle_right_click lists a moss tuft with its name and no tag lines; GameView: handle_right_click lists two objects on one tile separately; GameView: handle_right_click sends no intent and passes no turn; GameView: handle_right_click on a tile with no objects leaves the inspector empty; GameView: selecting a carried object lists its name, health, and tag lines in the inspector; GameView: after a throw adds a tag to the inspected object, the inspector lists the new tag line
