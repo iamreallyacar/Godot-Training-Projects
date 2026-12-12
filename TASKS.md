@@ -2,8 +2,8 @@
 
 ## STATUS
 
-- Current phase: Phase 7 (Implementation)
-- Active milestone: M3
+- Current phase: Phase 5 (Module design)
+- Active milestone: M4
 - Approvals:
   - Phase 0 (Brief): 2026-12-11
   - Phase 1 (Requirements): 2026-12-11
@@ -18,6 +18,7 @@
   - Phase 7 (Implementation, M2): 2026-12-11
   - Phase 5 (Module design, M3): 2026-12-12
   - Phase 6 (Tests, M3): 2026-12-12
+  - Phase 7 (Implementation, M3): 2026-12-12
 
 ## MILESTONES
 
@@ -72,8 +73,8 @@
 
 ## HANDOVER
 
-- Stopped at: M3 Phase 6 (Tests) approved on 2026-12-12 at the Phase 6 gate and committed. TESTING.md records the M3 level commands, trace coverage, Phase 6 stubs, and exact-value notes. The 108 new M3 tests cover T-34 through T-48 across unit, integration, system, and acceptance; all 108 fail through the Phase 6 stubs while the 206 M1 and M2 tests pass with 0 orphans. The fresh testing review passed on round 3 with no findings.
-- Next step: Start Phase 7 (Implementation) for M3 in a fresh session. Load the implementation skill, read TASKS.md and the five M3 module design files, then replace the Phase 6 stubs with the smallest implementation that makes the T-34 through T-48 tests pass without weakening any test, and finish with the M3 milestone checks.
+- Stopped at: M3 Phase 7 (Implementation) approved on 2026-12-12 at the Phase 7 gate and committed. T-34 through T-48 are complete, 314/314 tests pass across 14 suites with 0 orphans, and the fresh implementation review passed on round 1 with no findings.
+- Next step: Start Phase 5 (Module design) for M4 in a fresh session.
 
 ## TASK LIST
 
