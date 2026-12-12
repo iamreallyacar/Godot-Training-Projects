@@ -347,7 +347,7 @@
   - Unit tests: GameView: selecting a carried object and pressing Drop sends the drop and clears the bar entry; GameView: Drop with no selected object sends no intent and no turn; GameView: pressing Pick Up while attack mode is open switches to pick-up mode and the next click sends a pick-up intent; GameView: handle_throw_pressed opens throw mode and a map click sends the selected carried object and target tile; GameView: handle_throw_pressed with no selected object opens no mode and sends no intent; GameView: handle_cancel_pressed closes pick-up mode with no intent and no turn; GameView: handle_cancel_pressed closes throw mode and leaves the object carried with no turn
   - Done when: listed unit tests pass and all previously passing tests still pass
 
-- [ ] T-46: Add Game View throw landing and right-click cancel
+- [x] T-46: Add Game View throw landing and right-click cancel
   - Milestone: M3
   - Component: Game View
   - Unit tests: GameView: a throw lands and moves the object from the carried bar to the landing tile; GameView: after a carried object leaves the carry, the selection moves to the first remaining carried object; GameView: a right-click closes throw mode and leaves the object carried with no turn; GameView: a throw beyond range shows "Target out of range." and keeps the object carried

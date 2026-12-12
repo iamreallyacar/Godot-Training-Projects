@@ -263,7 +263,9 @@ func handle_cancel_pressed() -> void:
 
 
 func handle_right_click(screen_position: Vector2) -> void:
-	assert(false, "GameView.handle_right_click is not implemented yet")
+	if _target_mode != TargetMode.NONE:
+		_target_mode = TargetMode.NONE
+		return
 
 
 func select_carried_object(object_id: StringName) -> void:
@@ -332,8 +334,11 @@ func _gui_input(event: InputEvent) -> void:
 		return
 	if event is InputEventMouseButton:
 		var mouse_event: InputEventMouseButton = event as InputEventMouseButton
-		if mouse_event.button_index == MOUSE_BUTTON_LEFT and mouse_event.pressed:
+		if mouse_event.pressed and mouse_event.button_index == MOUSE_BUTTON_LEFT:
 			handle_map_click(mouse_event.position)
+			accept_event()
+		elif mouse_event.pressed and mouse_event.button_index == MOUSE_BUTTON_RIGHT:
+			handle_right_click(mouse_event.position)
 			accept_event()
 
 
@@ -379,8 +384,19 @@ func _apply_outcome(outcome: ActionOutcome) -> void:
 		_health_text = ""
 	else:
 		_health_text = "%d/%d" % [character.health, character.max_health]
+	_repair_carried_selection()
 	_refresh_ui()
 	queue_redraw()
+
+
+func _repair_carried_selection() -> void:
+	if _selected_object_id == &"":
+		return
+	for object: EntityState in get_carried_objects():
+		if object.id == _selected_object_id:
+			return
+	var remaining := get_carried_objects()
+	_selected_object_id = remaining[0].id if not remaining.is_empty() else &""
 
 
 func _build_ui() -> void:
