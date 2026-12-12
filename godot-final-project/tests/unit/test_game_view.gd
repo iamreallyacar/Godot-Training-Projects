@@ -1270,6 +1270,46 @@ func test_game_view_eat_button_heals_damaged_player_and_refuses_at_full_health()
 	assert_object(TestSupport.entity_by_id(view.get_latest_snapshot(), &"object_1")).is_null()
 
 
+func test_game_view_burning_wet_and_frozen_cues_are_distinct_and_omitted_for_untagged_entities() -> void:
+	var definition := TestSupport.make_floor(
+		PackedStringArray(["########", "#......#", "#......#", "########"]),
+		Vector2i(1, 1),
+		[
+			TestSupport.make_spawn(&"moss_tuft", Vector2i(2, 1), 0, [&"Burning"]),
+			TestSupport.make_spawn(&"moss_tuft", Vector2i(3, 1), 0, []),
+			TestSupport.make_spawn(&"wooden_crate", Vector2i(4, 1), 3, [&"Solid", &"Wet"]),
+			TestSupport.make_spawn(&"wooden_crate", Vector2i(5, 1), 3, [&"Solid", &"Frozen"]),
+		]
+	)
+	var harness := _m3_harness(definition)
+	var view := harness.attach_view(harness.host)
+	add_child(view)
+	auto_free(view)
+	view.size = Vector2(1280, 720)
+	view.host_session()
+	await get_tree().process_frame
+	var snapshot := view.get_latest_snapshot()
+	var burning_cues := view.get_entity_tag_cues(TestSupport.entity_by_id(snapshot, &"object_1"))
+	var plain_cues := view.get_entity_tag_cues(TestSupport.entity_by_id(snapshot, &"object_2"))
+	var wet_cues := view.get_entity_tag_cues(TestSupport.entity_by_id(snapshot, &"object_3"))
+	var frozen_cues := view.get_entity_tag_cues(TestSupport.entity_by_id(snapshot, &"object_4"))
+	assert_int(burning_cues.size()).is_equal(1)
+	assert_array(plain_cues).is_empty()
+	assert_int(wet_cues.size()).is_equal(1)
+	assert_int(frozen_cues.size()).is_equal(1)
+	if burning_cues.is_empty() or wet_cues.is_empty() or frozen_cues.is_empty():
+		return
+	assert_that(burning_cues[0].kind).is_equal(TagCueVisual.CueKind.FLAME_FLICKER)
+	assert_str(burning_cues[0].label).is_equal("orange flame flicker")
+	assert_that(wet_cues[0].kind).is_equal(TagCueVisual.CueKind.DROPLETS)
+	assert_str(wet_cues[0].label).is_equal("blue droplets")
+	assert_that(frozen_cues[0].kind).is_equal(TagCueVisual.CueKind.ICE_BORDER)
+	assert_str(frozen_cues[0].label).is_equal("cyan ice border")
+	assert_bool(burning_cues[0].color != wet_cues[0].color).is_true()
+	assert_bool(burning_cues[0].color != frozen_cues[0].color).is_true()
+	assert_bool(wet_cues[0].color != frozen_cues[0].color).is_true()
+
+
 func _m3_harness(definition: FloorDefinition) -> MultiPeerHarness:
 	var catalog: DungeonCatalog = FixtureCatalog.new(definition)
 	return MultiPeerHarness.new(catalog)

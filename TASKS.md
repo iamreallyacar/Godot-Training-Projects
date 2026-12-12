@@ -417,7 +417,7 @@
   - Component: Rules Engine
   - Done when: Cold freezes Wet targets (removing Wet, adding Frozen with 3-turn timer) and chills dry targets without freezing; Frozen actors skip turns and break in one hit; Burning melts adjacent/same-tile Frozen into Wet and extinguishes the fire; unmelted Frozen thaws after 3 floor turns; held and empty floors never advance turns or ticks while other floors continue; and `verify.sh` exits 0
 
-- [ ] T-59: Extract Game View renderer and implement Burning, Wet, and Frozen cues (SYS-25)
+- [x] T-59: Extract Game View renderer and implement Burning, Wet, and Frozen cues (SYS-25)
   - Milestone: M5
   - Component: Game View
   - Done when: canvas drawing and visual/cue mapping are extracted from `game_view.gd` into a cohesive renderer module; Burning (orange flame flicker), Wet (blue droplets), and Frozen (cyan ice border) cues are distinct, queryable, and drawn; all HUD controls including Eat fit inside 1280x720 with zero overlap; and `verify.sh` exits 0
