@@ -13,8 +13,8 @@ enum TargetMode {
 	THROW,
 }
 
-const TILE_SIZE := 48
-const MAP_ORIGIN := Vector2(256, 72)
+const TILE_SIZE := 40
+const MAP_ORIGIN := Vector2(216, 72)
 const INVALID_TILE := Vector2i(-1, -1)
 const MAX_ADDRESS_LENGTH := 15
 
@@ -22,6 +22,8 @@ const BACKGROUND_COLOR := Color(0.08, 0.08, 0.1)
 const WALL_COLOR := Color(0.23, 0.23, 0.28)
 const FLOOR_COLOR := Color(0.42, 0.36, 0.27)
 const STAIRS_COLOR := Color(0.85, 0.7, 0.28)
+const STAIRS_STRIPE_COLOR := Color(0.42, 0.32, 0.12)
+const GOAL_COLOR := Color(0.95, 0.82, 0.22)
 const GRID_COLOR := Color(0.16, 0.16, 0.19)
 const TEXT_COLOR := Color(0.95, 0.95, 0.95)
 
@@ -332,9 +334,21 @@ func get_entity_visual(kind: StringName) -> EntityVisual:
 		&"slime":
 			visual.shape = EntityVisual.Shape.CIRCLE
 			visual.color = Color(0.4, 0.85, 0.35)
+		&"acid_slime":
+			visual.shape = EntityVisual.Shape.DOWN_TRIANGLE
+			visual.color = Color(0.68, 0.92, 0.22)
 		&"armored_brute":
 			visual.shape = EntityVisual.Shape.WIDE_RECTANGLE
 			visual.color = Color(0.34, 0.35, 0.38)
+		&"hungry_beast":
+			visual.shape = EntityVisual.Shape.HEXAGON
+			visual.color = Color(0.75, 0.26, 0.22)
+		&"knight":
+			visual.shape = EntityVisual.Shape.TALL_RECTANGLE
+			visual.color = Color(0.72, 0.76, 0.82)
+		&"guardian":
+			visual.shape = EntityVisual.Shape.DIAMOND
+			visual.color = Color(0.85, 0.22, 0.55)
 		&"campfire":
 			visual.shape = EntityVisual.Shape.TRIANGLE
 			visual.color = Color(0.9, 0.45, 0.1)
@@ -362,6 +376,45 @@ func get_entity_visual(kind: StringName) -> EntityVisual:
 		&"moss_tuft":
 			visual.shape = EntityVisual.Shape.CLUSTER
 			visual.color = Color(0.25, 0.5, 0.3)
+		&"metal_door":
+			visual.shape = EntityVisual.Shape.TALL_RECTANGLE
+			visual.color = Color(0.56, 0.58, 0.62)
+		&"acid_pool":
+			visual.shape = EntityVisual.Shape.OVAL
+			visual.color = Color(0.45, 0.88, 0.2)
+		&"acid_vial":
+			visual.shape = EntityVisual.Shape.ROUNDED_SQUARE
+			visual.color = Color(0.58, 0.92, 0.26)
+		&"fixing_resin":
+			visual.shape = EntityVisual.Shape.CLUSTER
+			visual.color = Color(0.74, 0.52, 0.22)
+		&"spark_crystal":
+			visual.shape = EntityVisual.Shape.DIAMOND
+			visual.color = Color(0.95, 0.9, 0.28)
+		&"metal_grate":
+			visual.shape = EntityVisual.Shape.SQUARE
+			visual.color = Color(0.46, 0.5, 0.56)
+		&"frost_vent":
+			visual.shape = EntityVisual.Shape.OVAL
+			visual.color = Color(0.55, 0.9, 0.96)
+		&"frost_flask":
+			visual.shape = EntityVisual.Shape.ROUNDED_SQUARE
+			visual.color = Color(0.68, 0.95, 1.0)
+		&"explosive_keg":
+			visual.shape = EntityVisual.Shape.TRAPEZOID
+			visual.color = Color(0.82, 0.2, 0.16)
+		&"honey_jar":
+			visual.shape = EntityVisual.Shape.TRAPEZOID
+			visual.color = Color(0.92, 0.68, 0.16)
+		&"honey_spill":
+			visual.shape = EntityVisual.Shape.OVAL
+			visual.color = Color(0.86, 0.6, 0.14)
+		&"sweetcake":
+			visual.shape = EntityVisual.Shape.ROUNDED_SQUARE
+			visual.color = Color(0.95, 0.55, 0.75)
+		&"petrify_flask":
+			visual.shape = EntityVisual.Shape.VERTICAL_BAR
+			visual.color = Color(0.62, 0.62, 0.66)
 		_:
 			visual.shape = EntityVisual.Shape.NEUTRAL
 			visual.color = Color(0.8, 0.8, 0.85)
@@ -509,74 +562,74 @@ func _build_ui() -> void:
 	_session_panel.size = Vector2(1280, 720)
 	add_child(_session_panel)
 	_health_label = Label.new()
-	_health_label.position = Vector2(1040, 72)
-	_health_label.size = Vector2(220, 32)
+	_health_label.position = Vector2(1036, 72)
+	_health_label.size = Vector2(230, 32)
 	_health_label.add_theme_font_size_override("font_size", 22)
 	_session_panel.add_child(_health_label)
 	_message_label = Label.new()
-	_message_label.position = Vector2(1040, 112)
-	_message_label.size = Vector2(220, 80)
+	_message_label.position = Vector2(1036, 108)
+	_message_label.size = Vector2(230, 72)
 	_message_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_session_panel.add_child(_message_label)
 	_status_label = Label.new()
-	_status_label.position = Vector2(1040, 192)
-	_status_label.size = Vector2(220, 32)
+	_status_label.position = Vector2(1036, 184)
+	_status_label.size = Vector2(230, 28)
 	_status_label.add_theme_font_size_override("font_size", 18)
 	_session_panel.add_child(_status_label)
 	var wait_button := Button.new()
 	wait_button.text = "Wait"
-	wait_button.position = Vector2(1040, 232)
-	wait_button.size = Vector2(120, 48)
+	wait_button.position = Vector2(1036, 244)
+	wait_button.size = Vector2(110, 40)
 	wait_button.pressed.connect(handle_wait_pressed)
 	_session_panel.add_child(wait_button)
 	var attack_button := Button.new()
 	attack_button.text = "Attack"
-	attack_button.position = Vector2(1040, 394)
-	attack_button.size = Vector2(120, 48)
+	attack_button.position = Vector2(1036, 384)
+	attack_button.size = Vector2(110, 40)
 	attack_button.pressed.connect(handle_attack_pressed)
 	_session_panel.add_child(attack_button)
 	var pick_up_button := Button.new()
 	pick_up_button.text = "Pick Up"
-	pick_up_button.position = Vector2(1170, 394)
-	pick_up_button.size = Vector2(120, 48)
+	pick_up_button.position = Vector2(1156, 384)
+	pick_up_button.size = Vector2(110, 40)
 	pick_up_button.pressed.connect(handle_pick_up_pressed)
 	_session_panel.add_child(pick_up_button)
 	var drop_button := Button.new()
 	drop_button.text = "Drop"
-	drop_button.position = Vector2(1040, 448)
-	drop_button.size = Vector2(120, 48)
+	drop_button.position = Vector2(1036, 432)
+	drop_button.size = Vector2(110, 40)
 	drop_button.pressed.connect(handle_drop_pressed)
 	_session_panel.add_child(drop_button)
 	var throw_button := Button.new()
 	throw_button.text = "Throw"
-	throw_button.position = Vector2(1170, 448)
-	throw_button.size = Vector2(120, 48)
+	throw_button.position = Vector2(1156, 432)
+	throw_button.size = Vector2(110, 40)
 	throw_button.pressed.connect(handle_throw_pressed)
 	_session_panel.add_child(throw_button)
 	var cancel_button := Button.new()
 	cancel_button.text = "Cancel"
-	cancel_button.position = Vector2(1040, 502)
-	cancel_button.size = Vector2(120, 48)
+	cancel_button.position = Vector2(1036, 480)
+	cancel_button.size = Vector2(110, 40)
 	cancel_button.pressed.connect(handle_cancel_pressed)
 	_session_panel.add_child(cancel_button)
 	_carried_bar = VBoxContainer.new()
-	_carried_bar.position = Vector2(40, 72)
+	_carried_bar.position = Vector2(20, 72)
 	_carried_bar.size = Vector2(180, 240)
 	_session_panel.add_child(_carried_bar)
 	_inspector_label = Label.new()
-	_inspector_label.position = Vector2(1040, 560)
-	_inspector_label.size = Vector2(220, 150)
+	_inspector_label.position = Vector2(1036, 530)
+	_inspector_label.size = Vector2(230, 180)
 	_inspector_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_session_panel.add_child(_inspector_label)
 	_hold_button = Button.new()
-	_hold_button.position = Vector2(1040, 286)
-	_hold_button.size = Vector2(160, 48)
+	_hold_button.position = Vector2(1036, 290)
+	_hold_button.size = Vector2(160, 40)
 	_hold_button.pressed.connect(handle_hold_pressed)
 	_session_panel.add_child(_hold_button)
 	var leave_button := Button.new()
 	leave_button.text = "Leave Session"
-	leave_button.position = Vector2(1040, 340)
-	leave_button.size = Vector2(160, 48)
+	leave_button.position = Vector2(1036, 336)
+	leave_button.size = Vector2(160, 40)
 	leave_button.pressed.connect(leave_session)
 	_session_panel.add_child(leave_button)
 	_refresh_ui()
@@ -707,11 +760,29 @@ func _draw_floor() -> void:
 	for y: int in _floor.tiles.size():
 		var row := _floor.tiles[y]
 		for x: int in row.length():
+			var tile := row[x]
 			var rect := Rect2(
 				MAP_ORIGIN + Vector2(x * TILE_SIZE, y * TILE_SIZE),
 				Vector2(TILE_SIZE, TILE_SIZE)
 			)
-			draw_rect(rect, _tile_color(row[x]))
+			draw_rect(rect, _tile_color(tile))
+			if tile == ">" or tile == "<":
+				var bar := Rect2(
+					rect.position + Vector2(4, 9),
+					Vector2(TILE_SIZE - 8, TILE_SIZE - 18)
+				)
+				draw_rect(bar, STAIRS_COLOR)
+				for stripe: int in 3:
+					var stripe_y := bar.position.y + 4.0 + stripe * 6.0
+					draw_line(
+						Vector2(bar.position.x + 2.0, stripe_y),
+						Vector2(bar.position.x + bar.size.x - 2.0, stripe_y),
+						STAIRS_STRIPE_COLOR,
+						2.0
+					)
+			elif tile == "G":
+				var center := rect.position + rect.size * 0.5
+				draw_arc(center, TILE_SIZE * 0.34, 0.0, TAU, 32, GOAL_COLOR, 4.0)
 			draw_rect(rect, GRID_COLOR, false, 1.0)
 
 
@@ -769,9 +840,15 @@ func _draw_visual(shape: EntityVisual.Shape, center: Vector2, color: Color) -> v
 			draw_colored_polygon(_ellipse_points(center, Vector2(16, 11)), color)
 		EntityVisual.Shape.TRIANGLE:
 			draw_colored_polygon(PackedVector2Array([
-				center + Vector2(0, -16),
-				center + Vector2(-15, 13),
-				center + Vector2(15, 13),
+				center + Vector2(0, -14),
+				center + Vector2(-13, 12),
+				center + Vector2(13, 12),
+			]), color)
+		EntityVisual.Shape.DOWN_TRIANGLE:
+			draw_colored_polygon(PackedVector2Array([
+				center + Vector2(-13, -12),
+				center + Vector2(13, -12),
+				center + Vector2(0, 14),
 			]), color)
 		EntityVisual.Shape.DIAMOND:
 			draw_colored_polygon(PackedVector2Array([
@@ -797,9 +874,11 @@ func _draw_visual(shape: EntityVisual.Shape, center: Vector2, color: Color) -> v
 				center + Vector2(-14, -8),
 			]), color)
 		EntityVisual.Shape.VERTICAL_BAR:
-			draw_rect(Rect2(center - Vector2(5, 16), Vector2(10, 32)), color)
+			draw_rect(Rect2(center - Vector2(5, 15), Vector2(10, 30)), color)
+		EntityVisual.Shape.TALL_RECTANGLE:
+			draw_rect(Rect2(center - Vector2(9, 16), Vector2(18, 32)), color)
 		EntityVisual.Shape.WIDE_RECTANGLE:
-			draw_rect(Rect2(center - Vector2(18, 10), Vector2(36, 20)), color)
+			draw_rect(Rect2(center - Vector2(16, 10), Vector2(32, 20)), color)
 		EntityVisual.Shape.CLUSTER:
 			draw_circle(center + Vector2(-7, 3), 8.0, color)
 			draw_circle(center + Vector2(7, 3), 8.0, color)
@@ -819,8 +898,8 @@ func _ellipse_points(center: Vector2, radii: Vector2) -> PackedVector2Array:
 func _tile_color(tile: String) -> Color:
 	if tile == "#":
 		return WALL_COLOR
-	if tile == ">":
-		return STAIRS_COLOR
+	if tile == ">" or tile == "<":
+		return FLOOR_COLOR
 	return FLOOR_COLOR
 
 

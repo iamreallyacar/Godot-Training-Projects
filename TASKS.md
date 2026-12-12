@@ -365,3 +365,33 @@
   - Component: Game View
   - Unit tests: GameView: get_entity_visual gives a slime and a wooden crate different shapes and colors; GameView: get_entity_visual covers every Floor 1 object and creature kind plus the armored brute; GameView: get_entity_visual gives the documented neutral visual to an unknown kind; GameView: get_entity_health_text returns "5/8" for a damaged brute and an empty string for a torch
   - Done when: listed unit tests pass and all previously passing tests still pass
+
+- [x] T-49: Complete the five-floor Dungeon Catalog (Floors 1–5 layouts, starting contents, stair pairings, goal, display names, and visuals)
+  - Milestone: M4
+  - Component: Dungeon Catalog, Game View
+  - Done when: Floors 1–5 match their SYS-24 sizes, starting objects/creatures/tags/health, bidirectional stair pairings, and Floor 5 goal; display names and visuals cover every new kind; and `verify.sh` exits 0
+
+- [ ] T-50: Extend World State, SessionCodec, and Rules Engine for five-floor seeding and multi-floor operations
+  - Milestone: M4
+  - Component: World State, Network Session, Rules Engine
+  - Done when: session admission seeds all five floors with globally unique entity IDs, multi-floor queries/actions/codec preserve floor state and `victory_reached`, outdated M1 single-floor assertion is scoped to Floor 1, and `verify.sh` exits 0
+
+- [ ] T-51: Implement stairs traversal between paired floors and Game View floor switching + status display
+  - Milestone: M4
+  - Component: World State, Rules Engine, Game View
+  - Done when: stepping onto stairs moves the character and carried objects to the paired stairs tile on the next/previous floor in the same move with no bounce-back, repairs source/destination turn slots cleanly, switches Game View's rendered floor and shows `"Floor X/5"`, and `verify.sh` exits 0
+
+- [ ] T-52: Implement Floor 5 goal activation and persistent victory banner across all peers
+  - Milestone: M4
+  - Component: World State, Rules Engine, Network Session, Game View
+  - Done when: stepping onto the Floor 5 goal sets `victory_reached` and shows `"Victory! The goal was reached, and the dungeon stays open."` to every peer while play continues and repeat goal visits leave other players unchanged, and `verify.sh` exits 0
+
+- [ ] T-53: Implement immediate respawn at the Floor 1 entrance on 0 HP
+  - Milestone: M4
+  - Component: World State, Rules Engine, Game View
+  - Done when: a player reduced to 0 health by creature attack or throw immediately reappears on the Floor 1 entrance at 20/20 health in that same action, can take their next turn on Floor 1, and other players keep their floor, position, health, carried objects, and turns, and `verify.sh` exits 0
+
+- [ ] T-54: Implement host-only Reset Dungeon and non-host refusal across Rules Engine, Network Session, and Game View
+  - Milestone: M4
+  - Component: Rules Engine, Network Session, Game View
+  - Done when: only the host sees Reset Dungeon with local confirmation, confirming restores all five floors/creatures/objects/tags and places all players at Floor 1 entrance at 20/20 with no carried objects and victory cleared (re-triggerable), non-host requests are refused with `"Only the host can reset the dungeon."`, and `verify.sh` exits 0

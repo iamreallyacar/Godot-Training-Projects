@@ -1,6 +1,39 @@
 class_name DungeonCatalog
 extends RefCounted
 
+const FLOOR_COUNT := 5
+
+
+func get_floor_count() -> int:
+	return FLOOR_COUNT
+
+
+func get_all_floors() -> Array[FloorDefinition]:
+	return [
+		get_floor_one(),
+		get_floor_two(),
+		get_floor_three(),
+		get_floor_four(),
+		get_floor_five(),
+	]
+
+
+func get_floor(number: int) -> FloorDefinition:
+	match number:
+		1:
+			return get_floor_one()
+		2:
+			return get_floor_two()
+		3:
+			return get_floor_three()
+		4:
+			return get_floor_four()
+		5:
+			return get_floor_five()
+		_:
+			assert(false, "no floor definition for floor %d" % number)
+			return null
+
 
 func get_floor_one() -> FloorDefinition:
 	var floor := FloorDefinition.new()
@@ -8,8 +41,57 @@ func get_floor_one() -> FloorDefinition:
 	floor.size = Vector2i(16, 12)
 	floor.tiles = _floor_one_tiles()
 	floor.entrance = Vector2i(2, 9)
+	floor.stairs_down = Vector2i(14, 10)
 	floor.object_spawns = _floor_one_objects()
 	floor.creature_spawns = _floor_one_creatures()
+	return floor
+
+
+func get_floor_two() -> FloorDefinition:
+	var floor := FloorDefinition.new()
+	floor.number = 2
+	floor.size = Vector2i(18, 12)
+	floor.tiles = _floor_two_tiles()
+	floor.stairs_up = Vector2i(1, 1)
+	floor.stairs_down = Vector2i(16, 10)
+	floor.object_spawns = _floor_two_objects()
+	floor.creature_spawns = _floor_two_creatures()
+	return floor
+
+
+func get_floor_three() -> FloorDefinition:
+	var floor := FloorDefinition.new()
+	floor.number = 3
+	floor.size = Vector2i(18, 14)
+	floor.tiles = _floor_three_tiles()
+	floor.stairs_up = Vector2i(1, 1)
+	floor.stairs_down = Vector2i(16, 12)
+	floor.object_spawns = _floor_three_objects()
+	floor.creature_spawns = _floor_three_creatures()
+	return floor
+
+
+func get_floor_four() -> FloorDefinition:
+	var floor := FloorDefinition.new()
+	floor.number = 4
+	floor.size = Vector2i(20, 14)
+	floor.tiles = _floor_four_tiles()
+	floor.stairs_up = Vector2i(1, 1)
+	floor.stairs_down = Vector2i(18, 12)
+	floor.object_spawns = _floor_four_objects()
+	floor.creature_spawns = _floor_four_creatures()
+	return floor
+
+
+func get_floor_five() -> FloorDefinition:
+	var floor := FloorDefinition.new()
+	floor.number = 5
+	floor.size = Vector2i(20, 14)
+	floor.tiles = _floor_five_tiles()
+	floor.stairs_up = Vector2i(1, 1)
+	floor.goal = Vector2i(18, 12)
+	floor.object_spawns = _floor_five_objects()
+	floor.creature_spawns = _floor_five_creatures()
 	return floor
 
 
@@ -27,6 +109,80 @@ func _floor_one_tiles() -> PackedStringArray:
 		"#..............#",
 		"#.............>#",
 		"################",
+	])
+
+
+func _floor_two_tiles() -> PackedStringArray:
+	return PackedStringArray([
+		"##################",
+		"#<...............#",
+		"#.....#..........#",
+		"#.....#..........#",
+		"#.....#...###....#",
+		"#.........#.#....#",
+		"#.........#......#",
+		"#.....#..........#",
+		"#.....#..........#",
+		"#.....#..........#",
+		"#...............>#",
+		"##################",
+	])
+
+
+func _floor_three_tiles() -> PackedStringArray:
+	return PackedStringArray([
+		"##################",
+		"#<...............#",
+		"#................#",
+		"#....##....##....#",
+		"#....##....##....#",
+		"#................#",
+		"#................#",
+		"#.......##.......#",
+		"#.......##.......#",
+		"#................#",
+		"#....##..........#",
+		"#....##..........#",
+		"#...............>#",
+		"##################",
+	])
+
+
+func _floor_four_tiles() -> PackedStringArray:
+	return PackedStringArray([
+		"####################",
+		"#<.................#",
+		"#..................#",
+		"#.....##....##.....#",
+		"#.....##....##.....#",
+		"#..................#",
+		"#..................#",
+		"#.........##.......#",
+		"#.........##.......#",
+		"#..................#",
+		"#....##......##....#",
+		"#....##......##....#",
+		"#.................>#",
+		"####################",
+	])
+
+
+func _floor_five_tiles() -> PackedStringArray:
+	return PackedStringArray([
+		"####################",
+		"#<.................#",
+		"#..................#",
+		"#....##......##....#",
+		"#....##......##....#",
+		"#..................#",
+		"#........##........#",
+		"#........##........#",
+		"#..................#",
+		"#....##......##....#",
+		"#....##......##....#",
+		"#..................#",
+		"#.................G#",
+		"####################",
 	])
 
 
@@ -53,8 +209,106 @@ func _floor_one_creatures() -> Array[EntitySpawn]:
 	return creatures
 
 
+func _floor_two_objects() -> Array[EntitySpawn]:
+	var objects: Array[EntitySpawn] = []
+	objects.append(
+		_make_spawn(&"metal_door", Vector2i(6, 5), 6, [&"Solid", &"Fixed", &"Conductive"])
+	)
+	objects.append(_make_spawn(&"acid_pool", Vector2i(3, 5), 0, [&"Acidic"]))
+	objects.append(_make_spawn(&"acid_vial", Vector2i(3, 3), 0, [&"Acidic"]))
+	objects.append(_make_spawn(&"water_puddle", Vector2i(9, 8), 0, [&"Wet"]))
+	objects.append(_make_spawn(&"water_flask", Vector2i(4, 8), 0, [&"Wet"]))
+	objects.append(_make_spawn(&"fixing_resin", Vector2i(3, 9), 0, []))
+	objects.append(_make_spawn(&"spark_crystal", Vector2i(11, 2), 0, []))
+	objects.append(_make_spawn(&"metal_grate", Vector2i(12, 2), 3, [&"Conductive"]))
+	objects.append(_make_spawn(&"metal_grate", Vector2i(13, 2), 3, [&"Conductive"]))
+	objects.append(_make_spawn(&"metal_grate", Vector2i(14, 2), 3, [&"Conductive"]))
+	objects.append(_make_spawn(&"metal_grate", Vector2i(14, 3), 3, [&"Conductive"]))
+	return objects
+
+
+func _floor_two_creatures() -> Array[EntitySpawn]:
+	var creatures: Array[EntitySpawn] = []
+	creatures.append(_make_spawn(&"acid_slime", Vector2i(13, 8), 4, []))
+	return creatures
+
+
+func _floor_three_objects() -> Array[EntitySpawn]:
+	var objects: Array[EntitySpawn] = []
+	objects.append(_make_spawn(&"frost_vent", Vector2i(4, 6), 0, [&"Cold"]))
+	objects.append(_make_spawn(&"frost_flask", Vector2i(3, 2), 0, [&"Cold"]))
+	objects.append(_make_spawn(&"water_puddle", Vector2i(6, 6), 0, [&"Wet"]))
+	objects.append(_make_spawn(&"water_flask", Vector2i(2, 8), 0, [&"Wet"]))
+	objects.append(_make_spawn(&"explosive_keg", Vector2i(11, 6), 3, [&"Explosive", &"Flammable"]))
+	objects.append(_make_spawn(&"explosive_keg", Vector2i(12, 6), 3, [&"Explosive", &"Flammable"]))
+	objects.append(_make_spawn(&"heavy_stone", Vector2i(10, 10), 0, [&"Solid", &"Heavy"]))
+	objects.append(_make_spawn(&"clay_pot", Vector2i(13, 10), 0, [&"Fragile"]))
+	return objects
+
+
+func _floor_three_creatures() -> Array[EntitySpawn]:
+	var creatures: Array[EntitySpawn] = []
+	creatures.append(_make_spawn(&"armored_brute", Vector2i(13, 4), 8, []))
+	creatures.append(_make_spawn(&"slime", Vector2i(8, 3), 3, []))
+	creatures.append(_make_spawn(&"slime", Vector2i(14, 8), 3, []))
+	return creatures
+
+
+func _floor_four_objects() -> Array[EntitySpawn]:
+	var objects: Array[EntitySpawn] = []
+	objects.append(_make_spawn(&"honey_jar", Vector2i(3, 3), 0, [&"Sticky", &"Sweet"]))
+	objects.append(_make_spawn(&"honey_spill", Vector2i(6, 6), 0, [&"Sticky"]))
+	objects.append(_make_spawn(&"sweetcake", Vector2i(9, 5), 0, [&"Sweet", &"Edible"]))
+	objects.append(_make_spawn(&"water_flask", Vector2i(3, 8), 0, [&"Wet"]))
+	objects.append(_make_spawn(&"petrify_flask", Vector2i(14, 5), 0, []))
+	return objects
+
+
+func _floor_four_creatures() -> Array[EntitySpawn]:
+	var creatures: Array[EntitySpawn] = []
+	creatures.append(_make_spawn(&"hungry_beast", Vector2i(11, 2), 5, []))
+	creatures.append(_make_spawn(&"hungry_beast", Vector2i(15, 9), 5, []))
+	creatures.append(_make_spawn(&"knight", Vector2i(16, 4), 8, []))
+	return creatures
+
+
+func _floor_five_objects() -> Array[EntitySpawn]:
+	var objects: Array[EntitySpawn] = []
+	objects.append(_make_spawn(&"campfire", Vector2i(4, 6), 0, [&"Burning"]))
+	objects.append(_make_spawn(&"water_puddle", Vector2i(6, 7), 0, [&"Wet"]))
+	objects.append(_make_spawn(&"water_flask", Vector2i(3, 3), 0, [&"Wet"]))
+	objects.append(_make_spawn(&"frost_vent", Vector2i(8, 3), 0, [&"Cold"]))
+	objects.append(_make_spawn(&"acid_pool", Vector2i(11, 3), 0, [&"Acidic"]))
+	objects.append(_make_spawn(&"acid_vial", Vector2i(12, 5), 0, [&"Acidic"]))
+	objects.append(_make_spawn(&"spark_crystal", Vector2i(15, 5), 0, []))
+	objects.append(_make_spawn(&"honey_jar", Vector2i(4, 11), 0, [&"Sticky", &"Sweet"]))
+	objects.append(_make_spawn(&"sweetcake", Vector2i(8, 11), 0, [&"Sweet", &"Edible"]))
+	objects.append(_make_spawn(&"petrify_flask", Vector2i(12, 11), 0, []))
+	return objects
+
+
+func _floor_five_creatures() -> Array[EntitySpawn]:
+	var creatures: Array[EntitySpawn] = []
+	creatures.append(_make_spawn(&"guardian", Vector2i(16, 10), 12, []))
+	return creatures
+
+
 func get_kind_name(kind: StringName) -> String:
 	match kind:
+		&"player":
+			return "Player"
+		&"slime":
+			return "Slime"
+		&"acid_slime":
+			return "Acid slime"
+		&"armored_brute":
+			return "Armored brute"
+		&"hungry_beast":
+			return "Hungry beast"
+		&"knight":
+			return "Knight"
+		&"guardian":
+			return "Guardian"
 		&"campfire":
 			return "Campfire"
 		&"torch":
@@ -73,6 +327,32 @@ func get_kind_name(kind: StringName) -> String:
 			return "Heavy stone"
 		&"moss_tuft":
 			return "Moss tuft"
+		&"metal_door":
+			return "Metal door"
+		&"acid_pool":
+			return "Acid pool"
+		&"acid_vial":
+			return "Acid vial"
+		&"fixing_resin":
+			return "Fixing resin"
+		&"spark_crystal":
+			return "Spark crystal"
+		&"metal_grate":
+			return "Metal grate"
+		&"frost_vent":
+			return "Frost vent"
+		&"frost_flask":
+			return "Frost flask"
+		&"explosive_keg":
+			return "Explosive keg"
+		&"honey_jar":
+			return "Honey jar"
+		&"honey_spill":
+			return "Honey spill"
+		&"sweetcake":
+			return "Sweetcake"
+		&"petrify_flask":
+			return "Petrify flask"
 		_:
 			assert(false, "no display name for object kind %s" % kind)
 			return ""

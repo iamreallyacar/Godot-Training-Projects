@@ -1067,6 +1067,24 @@ func test_game_view_get_entity_health_text_returns_damaged_brute_health_and_empt
 	assert_str(view.get_entity_health_text(torch)).is_empty()
 
 
+func test_game_view_get_entity_visual_covers_every_kind_across_all_five_floors() -> void:
+	var catalog := DungeonCatalog.new()
+	var harness := MultiPeerHarness.new(catalog)
+	var view := harness.attach_view(harness.host)
+	auto_free(view)
+	for floor: FloorDefinition in catalog.get_all_floors():
+		for spawn: EntitySpawn in floor.object_spawns:
+			var visual := view.get_entity_visual(spawn.kind)
+			assert_object(visual).is_not_null()
+			if visual != null:
+				assert_bool(visual.shape != EntityVisual.Shape.NEUTRAL).is_true()
+		for spawn: EntitySpawn in floor.creature_spawns:
+			var visual := view.get_entity_visual(spawn.kind)
+			assert_object(visual).is_not_null()
+			if visual != null:
+				assert_bool(visual.shape != EntityVisual.Shape.NEUTRAL).is_true()
+
+
 func _m3_harness(definition: FloorDefinition) -> MultiPeerHarness:
 	var catalog: DungeonCatalog = FixtureCatalog.new(definition)
 	return MultiPeerHarness.new(catalog)

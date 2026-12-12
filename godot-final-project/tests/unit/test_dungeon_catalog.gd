@@ -255,3 +255,142 @@ func test_dungeon_catalog_every_starter_tag_has_one_exact_explanation_line() -> 
 	]
 	for index: int in tags.size():
 		assert_str(catalog.get_tag_explanation(tags[index])).is_equal(lines[index])
+
+
+func test_dungeon_catalog_get_all_floors_returns_five_floors_with_fixed_sizes_stairs_and_goal() -> void:
+	var catalog := DungeonCatalog.new()
+	assert_int(catalog.get_floor_count()).is_equal(5)
+	var floors := catalog.get_all_floors()
+	assert_int(floors.size()).is_equal(5)
+	if floors.size() != 5:
+		return
+	var expected_sizes: Array[Vector2i] = [
+		Vector2i(16, 12),
+		Vector2i(18, 12),
+		Vector2i(18, 14),
+		Vector2i(20, 14),
+		Vector2i(20, 14),
+	]
+	for index: int in 5:
+		var floor := floors[index]
+		assert_int(floor.number).is_equal(index + 1)
+		assert_that(floor.size).is_equal(expected_sizes[index])
+		assert_int(floor.tiles.size()).is_equal(expected_sizes[index].y)
+		for row: String in floor.tiles:
+			assert_int(row.length()).is_equal(expected_sizes[index].x)
+		if index == 0:
+			assert_that(floor.stairs_up).is_equal(FloorDefinition.INVALID_TILE)
+		else:
+			assert_bool(floor.is_stairs_up(floor.stairs_up)).is_true()
+			assert_that(floor.tiles[floor.stairs_up.y][floor.stairs_up.x]).is_equal("<")
+		if index == 4:
+			assert_that(floor.stairs_down).is_equal(FloorDefinition.INVALID_TILE)
+			assert_bool(floor.is_goal(floor.goal)).is_true()
+			assert_that(floor.tiles[floor.goal.y][floor.goal.x]).is_equal("G")
+		else:
+			assert_bool(floor.is_stairs_down(floor.stairs_down)).is_true()
+			assert_that(floor.tiles[floor.stairs_down.y][floor.stairs_down.x]).is_equal(">")
+			assert_that(floor.goal).is_equal(FloorDefinition.INVALID_TILE)
+
+
+func test_dungeon_catalog_floors_two_through_five_match_starting_contents_and_walkable_spawns() -> void:
+	var catalog := DungeonCatalog.new()
+	var floor_two := catalog.get_floor(2)
+	assert_int(_count_spawns(floor_two.object_spawns, &"metal_door")).is_equal(1)
+	assert_int(_count_spawns(floor_two.object_spawns, &"acid_pool")).is_equal(1)
+	assert_int(_count_spawns(floor_two.object_spawns, &"acid_vial")).is_equal(1)
+	assert_int(_count_spawns(floor_two.object_spawns, &"water_puddle")).is_equal(1)
+	assert_int(_count_spawns(floor_two.object_spawns, &"water_flask")).is_equal(1)
+	assert_int(_count_spawns(floor_two.object_spawns, &"fixing_resin")).is_equal(1)
+	assert_int(_count_spawns(floor_two.object_spawns, &"spark_crystal")).is_equal(1)
+	assert_int(_count_spawns(floor_two.object_spawns, &"metal_grate")).is_equal(4)
+	assert_int(_count_spawns(floor_two.creature_spawns, &"acid_slime")).is_equal(1)
+	var door := _first_spawn(floor_two.object_spawns, &"metal_door")
+	assert_object(door).is_not_null()
+	if door != null:
+		assert_int(door.max_health).is_equal(6)
+		assert_array(door.tags).contains_exactly([&"Solid", &"Fixed", &"Conductive"])
+	var acid_slime := _first_spawn(floor_two.creature_spawns, &"acid_slime")
+	assert_object(acid_slime).is_not_null()
+	if acid_slime != null:
+		assert_int(acid_slime.max_health).is_equal(4)
+
+	var floor_three := catalog.get_floor(3)
+	assert_int(_count_spawns(floor_three.object_spawns, &"frost_vent")).is_equal(1)
+	assert_int(_count_spawns(floor_three.object_spawns, &"frost_flask")).is_equal(1)
+	assert_int(_count_spawns(floor_three.object_spawns, &"water_puddle")).is_equal(1)
+	assert_int(_count_spawns(floor_three.object_spawns, &"water_flask")).is_equal(1)
+	assert_int(_count_spawns(floor_three.object_spawns, &"explosive_keg")).is_equal(2)
+	assert_int(_count_spawns(floor_three.object_spawns, &"heavy_stone")).is_equal(1)
+	assert_int(_count_spawns(floor_three.object_spawns, &"clay_pot")).is_equal(1)
+	assert_int(_count_spawns(floor_three.creature_spawns, &"armored_brute")).is_equal(1)
+	assert_int(_count_spawns(floor_three.creature_spawns, &"slime")).is_equal(2)
+	var keg := _first_spawn(floor_three.object_spawns, &"explosive_keg")
+	assert_object(keg).is_not_null()
+	if keg != null:
+		assert_int(keg.max_health).is_equal(3)
+		assert_array(keg.tags).contains_exactly([&"Explosive", &"Flammable"])
+	var brute := _first_spawn(floor_three.creature_spawns, &"armored_brute")
+	assert_object(brute).is_not_null()
+	if brute != null:
+		assert_int(brute.max_health).is_equal(8)
+
+	var floor_four := catalog.get_floor(4)
+	assert_int(_count_spawns(floor_four.object_spawns, &"honey_jar")).is_equal(1)
+	assert_int(_count_spawns(floor_four.object_spawns, &"honey_spill")).is_equal(1)
+	assert_int(_count_spawns(floor_four.object_spawns, &"sweetcake")).is_equal(1)
+	assert_int(_count_spawns(floor_four.object_spawns, &"water_flask")).is_equal(1)
+	assert_int(_count_spawns(floor_four.object_spawns, &"petrify_flask")).is_equal(1)
+	assert_int(_count_spawns(floor_four.creature_spawns, &"hungry_beast")).is_equal(2)
+	assert_int(_count_spawns(floor_four.creature_spawns, &"knight")).is_equal(1)
+	var beast := _first_spawn(floor_four.creature_spawns, &"hungry_beast")
+	var knight := _first_spawn(floor_four.creature_spawns, &"knight")
+	if beast != null:
+		assert_int(beast.max_health).is_equal(5)
+	if knight != null:
+		assert_int(knight.max_health).is_equal(8)
+
+	var floor_five := catalog.get_floor(5)
+	assert_int(_count_spawns(floor_five.object_spawns, &"campfire")).is_equal(1)
+	assert_int(_count_spawns(floor_five.object_spawns, &"water_puddle")).is_equal(1)
+	assert_int(_count_spawns(floor_five.object_spawns, &"water_flask")).is_equal(1)
+	assert_int(_count_spawns(floor_five.object_spawns, &"frost_vent")).is_equal(1)
+	assert_int(_count_spawns(floor_five.object_spawns, &"acid_pool")).is_equal(1)
+	assert_int(_count_spawns(floor_five.object_spawns, &"acid_vial")).is_equal(1)
+	assert_int(_count_spawns(floor_five.object_spawns, &"spark_crystal")).is_equal(1)
+	assert_int(_count_spawns(floor_five.object_spawns, &"honey_jar")).is_equal(1)
+	assert_int(_count_spawns(floor_five.object_spawns, &"sweetcake")).is_equal(1)
+	assert_int(_count_spawns(floor_five.object_spawns, &"petrify_flask")).is_equal(1)
+	assert_int(_count_spawns(floor_five.creature_spawns, &"guardian")).is_equal(1)
+	var guardian := _first_spawn(floor_five.creature_spawns, &"guardian")
+	if guardian != null:
+		assert_int(guardian.max_health).is_equal(12)
+
+	for floor: FloorDefinition in catalog.get_all_floors():
+		for spawn: EntitySpawn in floor.object_spawns:
+			assert_bool(floor.is_floor_tile(spawn.position)).is_true()
+			assert_bool(floor.is_stairs_up(spawn.position)).is_false()
+			assert_bool(floor.is_stairs_down(spawn.position)).is_false()
+			assert_bool(floor.is_goal(spawn.position)).is_false()
+			assert_str(catalog.get_kind_name(spawn.kind)).is_not_empty()
+		for spawn: EntitySpawn in floor.creature_spawns:
+			assert_bool(floor.is_floor_tile(spawn.position)).is_true()
+			assert_bool(floor.is_stairs_up(spawn.position)).is_false()
+			assert_bool(floor.is_stairs_down(spawn.position)).is_false()
+			assert_bool(floor.is_goal(spawn.position)).is_false()
+			assert_str(catalog.get_kind_name(spawn.kind)).is_not_empty()
+
+
+func _count_spawns(spawns: Array[EntitySpawn], kind: StringName) -> int:
+	var count := 0
+	for spawn: EntitySpawn in spawns:
+		if spawn.kind == kind:
+			count += 1
+	return count
+
+
+func _first_spawn(spawns: Array[EntitySpawn], kind: StringName) -> EntitySpawn:
+	for spawn: EntitySpawn in spawns:
+		if spawn.kind == kind:
+			return spawn
+	return null
