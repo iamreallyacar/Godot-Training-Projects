@@ -325,13 +325,54 @@ func get_target_mode() -> TargetMode:
 
 
 func get_entity_visual(kind: StringName) -> EntityVisual:
-	assert(false, "GameView.get_entity_visual is not implemented yet")
-	return EntityVisual.new()
+	var visual := EntityVisual.new()
+	match kind:
+		&"player":
+			visual.shape = EntityVisual.Shape.ROUNDED_SQUARE
+			visual.color = Color(0.3, 0.8, 0.95)
+		&"slime":
+			visual.shape = EntityVisual.Shape.CIRCLE
+			visual.color = Color(0.4, 0.85, 0.35)
+		&"armored_brute":
+			visual.shape = EntityVisual.Shape.WIDE_RECTANGLE
+			visual.color = Color(0.34, 0.35, 0.38)
+		&"campfire":
+			visual.shape = EntityVisual.Shape.TRIANGLE
+			visual.color = Color(0.9, 0.45, 0.1)
+		&"torch":
+			visual.shape = EntityVisual.Shape.VERTICAL_BAR
+			visual.color = Color(0.95, 0.7, 0.2)
+		&"wooden_crate":
+			visual.shape = EntityVisual.Shape.SQUARE
+			visual.color = Color(0.55, 0.36, 0.18)
+		&"water_puddle":
+			visual.shape = EntityVisual.Shape.OVAL
+			visual.color = Color(0.2, 0.45, 0.85)
+		&"water_flask":
+			visual.shape = EntityVisual.Shape.ROUNDED_SQUARE
+			visual.color = Color(0.4, 0.7, 0.95)
+		&"edible_ration":
+			visual.shape = EntityVisual.Shape.DIAMOND
+			visual.color = Color(0.4, 0.7, 0.25)
+		&"clay_pot":
+			visual.shape = EntityVisual.Shape.TRAPEZOID
+			visual.color = Color(0.72, 0.4, 0.28)
+		&"heavy_stone":
+			visual.shape = EntityVisual.Shape.HEXAGON
+			visual.color = Color(0.5, 0.5, 0.55)
+		&"moss_tuft":
+			visual.shape = EntityVisual.Shape.CLUSTER
+			visual.color = Color(0.25, 0.5, 0.3)
+		_:
+			visual.shape = EntityVisual.Shape.NEUTRAL
+			visual.color = Color(0.8, 0.8, 0.85)
+	return visual
 
 
 func get_entity_health_text(entity: EntityState) -> String:
-	assert(false, "GameView.get_entity_health_text is not implemented yet")
-	return ""
+	if entity == null or entity.max_health <= 0:
+		return ""
+	return "%d/%d" % [entity.health, entity.max_health]
 
 
 func _process(_delta: float) -> void:
@@ -682,25 +723,89 @@ func _draw_entity(entity: EntityState) -> void:
 		+ Vector2(entity.position) * TILE_SIZE
 		+ Vector2(TILE_SIZE, TILE_SIZE) * 0.5
 	)
-	var color := _kind_color(entity.kind)
-	match entity.category:
-		EntityState.Category.OBJECT:
-			draw_rect(Rect2(center - Vector2(14, 14), Vector2(28, 28)), color)
-		EntityState.Category.CREATURE:
-			draw_circle(center, 16.0, color)
-		EntityState.Category.CHARACTER:
-			draw_circle(center, 18.0, color)
-			draw_arc(center, 18.0, 0.0, TAU, 32, TEXT_COLOR, 2.0)
-	if entity.max_health > 0:
+	var visual := get_entity_visual(entity.kind)
+	_draw_visual(visual.shape, center, visual.color)
+	if entity.category == EntityState.Category.CHARACTER:
+		draw_arc(center, 20.0, 0.0, TAU, 32, TEXT_COLOR, 2.0)
+	var health_text := get_entity_health_text(entity)
+	if not health_text.is_empty():
 		draw_string(
 			ThemeDB.fallback_font,
-			center + Vector2(-24.0, -20.0),
-			"%d" % entity.health,
+			center + Vector2(-24.0, -22.0),
+			health_text,
 			HORIZONTAL_ALIGNMENT_CENTER,
 			48.0,
 			14,
 			TEXT_COLOR
 		)
+
+
+func _draw_visual(shape: EntityVisual.Shape, center: Vector2, color: Color) -> void:
+	match shape:
+		EntityVisual.Shape.CIRCLE:
+			draw_circle(center, 16.0, color)
+		EntityVisual.Shape.SQUARE:
+			draw_rect(Rect2(center - Vector2(14, 14), Vector2(28, 28)), color)
+		EntityVisual.Shape.ROUNDED_SQUARE:
+			draw_rect(Rect2(center - Vector2(12, 14), Vector2(24, 28)), color)
+			draw_rect(Rect2(center - Vector2(14, 12), Vector2(28, 24)), color)
+			var corners: Array[Vector2] = [
+				center + Vector2(-11, -11),
+				center + Vector2(11, -11),
+				center + Vector2(-11, 11),
+				center + Vector2(11, 11),
+			]
+			for corner: Vector2 in corners:
+				draw_circle(corner, 3.0, color)
+		EntityVisual.Shape.OVAL:
+			draw_colored_polygon(_ellipse_points(center, Vector2(16, 11)), color)
+		EntityVisual.Shape.TRIANGLE:
+			draw_colored_polygon(PackedVector2Array([
+				center + Vector2(0, -16),
+				center + Vector2(-15, 13),
+				center + Vector2(15, 13),
+			]), color)
+		EntityVisual.Shape.DIAMOND:
+			draw_colored_polygon(PackedVector2Array([
+				center + Vector2(0, -16),
+				center + Vector2(15, 0),
+				center + Vector2(0, 16),
+				center + Vector2(-15, 0),
+			]), color)
+		EntityVisual.Shape.TRAPEZOID:
+			draw_colored_polygon(PackedVector2Array([
+				center + Vector2(-10, -14),
+				center + Vector2(10, -14),
+				center + Vector2(15, 14),
+				center + Vector2(-15, 14),
+			]), color)
+		EntityVisual.Shape.HEXAGON:
+			draw_colored_polygon(PackedVector2Array([
+				center + Vector2(0, -16),
+				center + Vector2(14, -8),
+				center + Vector2(14, 8),
+				center + Vector2(0, 16),
+				center + Vector2(-14, 8),
+				center + Vector2(-14, -8),
+			]), color)
+		EntityVisual.Shape.VERTICAL_BAR:
+			draw_rect(Rect2(center - Vector2(5, 16), Vector2(10, 32)), color)
+		EntityVisual.Shape.WIDE_RECTANGLE:
+			draw_rect(Rect2(center - Vector2(18, 10), Vector2(36, 20)), color)
+		EntityVisual.Shape.CLUSTER:
+			draw_circle(center + Vector2(-7, 3), 8.0, color)
+			draw_circle(center + Vector2(7, 3), 8.0, color)
+			draw_circle(center + Vector2(0, -6), 8.0, color)
+		_:
+			draw_rect(Rect2(center - Vector2(13, 13), Vector2(26, 26)), color)
+
+
+func _ellipse_points(center: Vector2, radii: Vector2) -> PackedVector2Array:
+	var points := PackedVector2Array()
+	for index: int in 24:
+		var angle := TAU * float(index) / 24.0
+		points.append(center + Vector2(cos(angle) * radii.x, sin(angle) * radii.y))
+	return points
 
 
 func _tile_color(tile: String) -> Color:
@@ -711,29 +816,3 @@ func _tile_color(tile: String) -> Color:
 	return FLOOR_COLOR
 
 
-func _kind_color(kind: StringName) -> Color:
-	match kind:
-		&"campfire":
-			return Color(0.9, 0.45, 0.1)
-		&"torch":
-			return Color(0.95, 0.7, 0.2)
-		&"wooden_crate":
-			return Color(0.55, 0.36, 0.18)
-		&"water_puddle":
-			return Color(0.2, 0.45, 0.85)
-		&"water_flask":
-			return Color(0.4, 0.7, 0.95)
-		&"edible_ration":
-			return Color(0.4, 0.7, 0.25)
-		&"clay_pot":
-			return Color(0.72, 0.4, 0.28)
-		&"heavy_stone":
-			return Color(0.5, 0.5, 0.55)
-		&"moss_tuft":
-			return Color(0.25, 0.5, 0.3)
-		&"slime":
-			return Color(0.4, 0.85, 0.35)
-		&"player":
-			return Color(0.3, 0.8, 0.95)
-		_:
-			return Color(0.8, 0.8, 0.85)

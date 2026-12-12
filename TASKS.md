@@ -359,7 +359,7 @@
   - Unit tests: GameView: handle_right_click lists a wooden crate name, 3/3 health, and the exact Solid and Flammable lines; GameView: handle_right_click lists a moss tuft with its name and no tag lines; GameView: handle_right_click lists two objects on one tile separately; GameView: handle_right_click sends no intent and passes no turn; GameView: handle_right_click on a tile with no objects leaves the inspector empty; GameView: selecting a carried object lists its name, health, and tag lines in the inspector; GameView: after a throw adds a tag to the inspected object, the inspector lists the new tag line
   - Done when: listed unit tests pass and all previously passing tests still pass
 
-- [ ] T-48: Add Game View entity visuals and numeric health
+- [x] T-48: Add Game View entity visuals and numeric health
   - Milestone: M3
   - Component: Game View
   - Unit tests: GameView: get_entity_visual gives a slime and a wooden crate different shapes and colors; GameView: get_entity_visual covers every Floor 1 object and creature kind plus the armored brute; GameView: get_entity_visual gives the documented neutral visual to an unknown kind; GameView: get_entity_health_text returns "5/8" for a damaged brute and an empty string for a torch
