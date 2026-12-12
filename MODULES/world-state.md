@@ -2,7 +2,7 @@
 
 Component: World State in `ARCHITECTURE.md`
 
-M1 stores Floor 1 entities, their positions, health, tags, and the completed-turn counter. M2 adds the per-floor turn position and hold flags, character slot queries, and character removal for leaving or dropped players. Carried contents, timed-effect counters, and the victory flag arrive with the milestones that use them.
+M1 stores Floor 1 entities, their positions, health, tags, and the completed-turn counter. M2 adds the per-floor turn position and hold flags, character slot queries, and character removal for leaving or dropped players. M3 adds carried objects, entity lookup, damage, removal, and tag addition, and makes tile queries, character movement, and character removal respect carried objects. Timed-effect counters and the victory flag arrive with the milestones that use them.
 
 ## MODULES
 
@@ -25,6 +25,7 @@ Does: Creates one object or creature entity for every spawn in the definition, s
 Edge cases:
 
 - A floor that is already seeded -> replaces that floor's entities, turn counter, turn position, and hold flags with a fresh set.
+- Every new object -> starts with `carrier_slot` -1.
 
 Errors:
 
@@ -40,6 +41,7 @@ Edge cases:
 
 - A slot that already holds a character -> assertion failure because Network Session admits each slot once.
 - A floor with no turn position -> the turn position stays 0 until Rules Engine sets the approved first actor.
+- A new character -> starts with no carried objects.
 
 Errors:
 
@@ -54,6 +56,20 @@ Does: Returns the character for the slot, or null when the slot has no character
 Edge cases:
 
 - Unknown slot -> null.
+
+Errors:
+
+- None.
+
+### WorldState.get_entity
+
+Signature: `get_entity(entity_id: StringName) -> EntityState`
+Serves: SYS-3, SYS-5, SYS-6
+Uses: None
+Does: Returns the entity with the id, or null when no entity has it.
+Edge cases:
+
+- Unknown id -> null.
 
 Errors:
 
@@ -74,16 +90,32 @@ Errors:
 
 - None.
 
+### WorldState.get_carried_objects
+
+Signature: `get_carried_objects(slot: int) -> Array[EntityState]`
+Serves: SYS-5, SYS-6
+Uses: None
+Does: Returns every object the slot carries in entity insertion order.
+Edge cases:
+
+- A slot carrying nothing -> empty array.
+- Unknown slot -> empty array.
+
+Errors:
+
+- None.
+
 ### WorldState.get_entities_at
 
 Signature: `get_entities_at(floor_number: int, position: Vector2i) -> Array[EntityState]`
-Serves: SYS-2
+Serves: SYS-2, SYS-5
 Uses: None
-Does: Returns every entity on the tile in stable insertion order.
+Does: Returns every entity on the tile in stable insertion order, skipping objects another character carries.
 Edge cases:
 
 - Empty tile -> empty array.
 - Unknown floor -> empty array.
+- A carried object -> never returned for a tile because it is not on the map.
 
 Errors:
 
@@ -150,16 +182,91 @@ Errors:
 ### WorldState.move_entity
 
 Signature: `move_entity(entity_id: StringName, target: Vector2i) -> void`
-Serves: SYS-2, SYS-29
+Serves: SYS-2, SYS-5, SYS-29
 Uses: None
-Does: Sets the approved entity's position to the target tile.
+Does: Sets the approved entity's position to the target tile and moves every object a character carries to the same tile.
 Edge cases:
 
-- None; Rules Engine validates the target before sending the change.
+- A character with carried objects -> the objects keep their ids and tags and follow the character.
+- A carried object -> moves only with its carrier, never on its own.
 
 Errors:
 
 - None for approved changes; an unknown entity id trips a caller invariant assertion.
+
+### WorldState.attach_object
+
+Signature: `attach_object(entity_id: StringName, slot: int) -> void`
+Serves: SYS-5
+Uses: None
+Does: Marks the object carried by the slot and moves it to the character's tile.
+Edge cases:
+
+- The object was on the character's tile or an orthogonally adjacent tile -> it leaves that tile and stops appearing in tile queries.
+- The carrier moves later -> the object follows through `move_entity`.
+
+Errors:
+
+- None for approved changes; an unknown entity, an unknown slot, or an object already carried by another slot trips a caller invariant assertion.
+
+### WorldState.detach_object
+
+Signature: `detach_object(entity_id: StringName, position: Vector2i) -> void`
+Serves: SYS-5, SYS-6
+Uses: None
+Does: Clears the carrier and places the object on the approved tile.
+Edge cases:
+
+- A drop on the carrier's tile -> the object appears there and is no longer carried.
+- A throw landing -> the object appears on the landing tile and is no longer carried.
+
+Errors:
+
+- None for approved changes; an object that is not carried trips a caller invariant assertion.
+
+### WorldState.damage_entity
+
+Signature: `damage_entity(entity_id: StringName, amount: int) -> void`
+Serves: SYS-3, SYS-6
+Uses: None
+Does: Lowers the entity's health by the amount and stops at zero.
+Edge cases:
+
+- Amount greater than current health -> health becomes 0.
+- An entity with no health -> stays 0; Rules Engine damages only entities that have health.
+
+Errors:
+
+- None for approved changes; an unknown entity trips a caller invariant assertion.
+
+### WorldState.remove_entity
+
+Signature: `remove_entity(entity_id: StringName) -> void`
+Serves: SYS-3, SYS-6
+Uses: None
+Does: Removes an object or creature from its floor and leaves every other entity unchanged.
+Edge cases:
+
+- A removed object that another entity carries -> the carrier's carried list shrinks by that object; Rules Engine removes carried objects together with their character.
+- A character id -> caller invariant assertion because player removal uses `remove_character`.
+
+Errors:
+
+- None for approved changes; an unknown entity or a character id trips a caller invariant assertion.
+
+### WorldState.add_tag
+
+Signature: `add_tag(entity_id: StringName, tag: StringName) -> void`
+Serves: SYS-6
+Uses: None
+Does: Appends the tag to the entity when it is absent and keeps the existing tag order.
+Edge cases:
+
+- A tag the entity already carries -> no change and no duplicate.
+
+Errors:
+
+- None for approved changes; an unknown entity trips a caller invariant assertion.
 
 ### WorldState.complete_turn
 
@@ -180,11 +287,12 @@ Errors:
 Signature: `remove_character(slot: int) -> void`
 Serves: SYS-13
 Uses: None
-Does: Removes the slot's character from its floor and clears the slot's hold flag, leaving the turn position for Rules Engine to repair in the same resolution.
+Does: Removes the slot's character and every object it carries from its floor and clears the slot's hold flag, leaving the turn position for Rules Engine to repair in the same resolution.
 Edge cases:
 
 - A slot with no character -> caller invariant assertion.
 - The removed character was the current actor -> the turn position stays unchanged until Rules Engine sets the approved next actor.
+- The character carried objects -> those objects are removed with the character.
 
 Errors:
 
@@ -193,9 +301,9 @@ Errors:
 ### WorldState.get_snapshot
 
 Signature: `get_snapshot() -> WorldSnapshot`
-Serves: SYS-1, SYS-2, SYS-4, SYS-12, SYS-13, SYS-29
+Serves: SYS-1, SYS-2, SYS-3, SYS-4, SYS-5, SYS-6, SYS-12, SYS-13, SYS-29
 Uses: None
-Does: Returns a deep copy of every floor's authoritative state, including its turn position and hold flags.
+Does: Returns a deep copy of every floor's authoritative state, including its turn position, hold flags, and each entity's carrier.
 Edge cases:
 
 - No seeded floors -> a snapshot with an empty floor list.
@@ -218,13 +326,14 @@ Fields:
 - `max_health`: `int` - maximum health; 0 for a kind with no health.
 - `tags`: `Array[StringName]` - active tags in fixed order.
 - `owner_slot`: `int` - player slot for a CHARACTER, otherwise -1.
+- `carrier_slot`: `int` - player slot carrying this object, otherwise -1.
 
 ### FloorSnapshot
 
 Fields:
 
 - `number`: `int` - floor number.
-- `turn_count`: `int` - completed turns on that floor.
+- `turn_count`: `int` - completed player actions on that floor.
 - `turn_slot`: `int` - player slot whose turn it is, or 0 when no player turn is active.
 - `held_slots`: `Array[int]` - independent copy of the slots holding time, in ascending order.
 - `entities`: `Array[EntityState]` - independent copies of the floor entities.
@@ -252,22 +361,23 @@ The store is `Dictionary[int, FloorState]`, keyed by floor number. Entities are 
 
 A turn slot of 0 means no player turn is active. A nonzero turn slot is a player slot on that floor. Held slots are unique and sorted ascending so the same sequence of toggles always produces the same snapshot.
 
-M2 stores no carried contents, timed-effect counters, or victory flag.
+An object stays in its floor's entity list for its whole life. When a character picks it up, the object keeps its id, kind, health, tags, and list position, sets `carrier_slot` to the carrier's slot, and moves to the carrier's tile. Tile queries skip carried objects, and snapshot readers find them through `carrier_slot`. The turn counter counts completed player actions; the creature phase that follows a completed round does not advance it.
+
+M3 stores no timed-effect counters or victory flag.
 
 ## UNIT TESTS
 
-- WorldState: seed_floor starts the turn slot at 0 and leaves every hold flag empty
-- WorldState: add_character does not set the floor turn slot
-- WorldState: get_character_slots_on_floor returns the slots in ascending order
-- WorldState: get_character_slots_on_floor returns an empty array for a floor with no characters and for an unknown floor
-- WorldState: set_turn_slot records the approved slot and 0 clears it
-- WorldState: an unknown floor makes get_turn_slot return 0 and is_floor_held return false
-- WorldState: toggle_hold adds a slot and a second toggle removes it
-- WorldState: is_floor_held is false with no holds and true while at least one slot holds
-- WorldState: remove_character removes the character and leaves other characters and entities unchanged
-- WorldState: remove_character clears the removed slot's hold flag and leaves the turn slot unchanged
-- WorldState: get_snapshot includes the floor turn slot and held slots
-- WorldState: get_snapshot deep-copies held slots so a later toggle does not alter the returned snapshot
-- WorldState: complete_turn increments the floor turn count without changing the turn slot, positions, or health
+- WorldState: seed_floor starts every object with carrier_slot -1
+- WorldState: attach_object marks the object carried, moves it to the character's tile, and get_carried_objects returns it
+- WorldState: get_carried_objects returns carried objects in entity order and an empty array when nothing is carried
+- WorldState: get_entities_at omits a carried object
+- WorldState: move_entity moves the character and every object it carries
+- WorldState: get_snapshot copies carrier_slot and a later attach does not alter the snapshot
+- WorldState: get_entity returns the entity for an id and null for an unknown id
+- WorldState: detach_object clears the carrier and places the object on the target tile
+- WorldState: damage_entity lowers health and clamps at zero
+- WorldState: remove_entity removes an object or creature and leaves other entities unchanged
+- WorldState: add_tag appends a missing tag once and keeps tag order
+- WorldState: remove_character removes the character's carried objects with it
 
-Existing M1 tests for unchanged World State behavior remain in TASKS.md under T-2 to T-4 and still run.
+Existing M1 and M2 tests for unchanged World State behavior remain in TASKS.md under T-2 to T-4 and T-14 to T-16 and still run.

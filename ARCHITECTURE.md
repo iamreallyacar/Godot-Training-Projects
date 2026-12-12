@@ -189,7 +189,7 @@ Risk: none; holding time freezes one floor while other floors continue, which is
 
 1. Game View opens target mode from a Throw control and closes it locally on a right-click or Cancel, leaving the object carried with no intent and no turn.
 2. A chosen target sends the throw intent to Network Session through CON-3, which delivers it to Rules Engine through CON-4.
-3. Rules Engine checks the throw range of six tiles, or two tiles for a Heavy object, and returns "Target out of range." while the object stays carried when the target fails.
+3. Rules Engine checks that the target lies within a throw range of six tiles and returns "Target out of range." while the object stays carried when the target is farther; a Heavy object's flight is capped at two tiles, so it lands no farther than two tiles from the thrower.
 4. On success Rules Engine reads the path from World State through CON-2, lands the object on the first tile holding a blocking object or creature, deals 3 damage there, gives every object, character, and creature on the landing tile each tag the thrown object carries, and keeps the thrown object's own tags.
 5. Rules Engine completes the turn under the SYS-12 order and tick rule through CON-2 and returns the outcome through CON-4; Game View receives it through CON-3.
 

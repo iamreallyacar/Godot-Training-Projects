@@ -2,7 +2,7 @@
 
 ## STATUS
 
-- Current phase: Phase 5 (Module design)
+- Current phase: Phase 6 (Tests)
 - Active milestone: M3
 - Approvals:
   - Phase 0 (Brief): 2026-12-11
@@ -16,6 +16,7 @@
   - Phase 5 (Module design, M2): 2026-12-11
   - Phase 6 (Tests, M2): 2026-12-11
   - Phase 7 (Implementation, M2): 2026-12-11
+  - Phase 5 (Module design, M3): 2026-12-12
 
 ## MILESTONES
 
@@ -70,8 +71,8 @@
 
 ## HANDOVER
 
-- Stopped at: M2 Phase 7 approved on 2026-12-11 at the Phase 7 gate. All T-14 through T-33 are implemented and committed, the full suite passes 206/206 with 0 errors, 0 failures, and 0 orphans, and the implementation reviewer passed.
-- Next step: Start Phase 5 (Module design) for M3 in a fresh session.
+- Stopped at: M3 Phase 5 (Module design) approved on 2026-12-12 at the Phase 5 gate and committed. Dungeon Catalog, World State, Rules Engine, Network Session, and Game View module designs all passed their fresh reviews, tasks T-34 through T-48 are appended, ARCHITECTURE.md SYS-6 step 3 now matches SYSTEM.md SYS-6, and the self-tile throw silent refusal is recorded.
+- Next step: Start Phase 6 (Tests) for M3 in a fresh session. Load the testing skill, read TESTING.md and the five M3 module design files, and write the failing unit, integration, system, and acceptance tests for T-34 through T-48 before implementation.
 
 ## TASK LIST
 
@@ -271,4 +272,94 @@
   - Milestone: M2
   - Component: Game View
   - Unit tests: GameView: get_status_text reports "Your turn" for the current actor; GameView: get_status_text reports "Waiting for turn" for a player outside the turn; GameView: a move out of turn shows "Not your turn." and leaves the character in place
+  - Done when: listed unit tests pass and all previously passing tests still pass
+
+- [ ] T-34: Add Dungeon Catalog object names and tag explanation lines
+  - Milestone: M3
+  - Component: Dungeon Catalog
+  - Unit tests: DungeonCatalog: get_kind_name returns the display name for every Floor 1 object kind; DungeonCatalog: get_kind_name returns "Wooden crate" and "Water puddle"; DungeonCatalog: get_tag_explanation returns the exact line for Solid; DungeonCatalog: get_tag_explanation returns the exact line for Wet; DungeonCatalog: every starter tag has one exact explanation line
+  - Done when: listed unit tests pass and all previously passing tests still pass
+
+- [ ] T-35: Add World State carried objects and entity lookup
+  - Milestone: M3
+  - Component: World State
+  - Unit tests: WorldState: seed_floor starts every object with carrier_slot -1; WorldState: attach_object marks the object carried, moves it to the character's tile, and get_carried_objects returns it; WorldState: get_carried_objects returns carried objects in entity order and an empty array when nothing is carried; WorldState: get_entities_at omits a carried object; WorldState: move_entity moves the character and every object it carries; WorldState: get_snapshot copies carrier_slot and a later attach does not alter the snapshot
+  - Done when: listed unit tests pass and all previously passing tests still pass
+
+- [ ] T-36: Add World State damage, removal, and tag changes
+  - Milestone: M3
+  - Component: World State
+  - Unit tests: WorldState: get_entity returns the entity for an id and null for an unknown id; WorldState: detach_object clears the carrier and places the object on the target tile; WorldState: damage_entity lowers health and clamps at zero; WorldState: remove_entity removes an object or creature and leaves other entities unchanged; WorldState: add_tag appends a missing tag once and keeps tag order; WorldState: remove_character removes the character's carried objects with it
+  - Done when: listed unit tests pass and all previously passing tests still pass
+
+- [ ] T-37: Add Rules Engine attack resolution
+  - Milestone: M3
+  - Component: Rules Engine
+  - Unit tests: RulesEngine: an adjacent slime at 3/3 takes 3 damage and is removed in one attack; RulesEngine: an adjacent armored brute at 8/8 drops to 5/8 and stays on its tile; RulesEngine: an attack keeps the attacker on its tile and ends the turn; RulesEngine: an attack on an empty tile or a tile more than one tile away returns "No target in range." with no turn; RulesEngine: an attack on an adjacent tile holding only an object returns "No target in range." with no damage and no turn
+  - Done when: listed unit tests pass and all previously passing tests still pass
+
+- [ ] T-38: Add Rules Engine creature phases
+  - Milestone: M3
+  - Component: Rules Engine
+  - Unit tests: RulesEngine: after the highest player slot acts, an adjacent slime deals 1 damage to the player; RulesEngine: the creature phase chooses the lowest adjacent player slot when two players are adjacent; RulesEngine: a creature with no adjacent player attacks nothing; RulesEngine: a mid-round player action passes to the next player without a creature turn; RulesEngine: creatures act in fixed entity order and the turn returns to the lowest player slot; RulesEngine: a held floor performs no creature turns
+  - Done when: listed unit tests pass and all previously passing tests still pass
+
+- [ ] T-39: Add Rules Engine pick up
+  - Milestone: M3
+  - Component: Rules Engine
+  - Unit tests: RulesEngine: picking up a non-Fixed torch on the character's tile carries it and ends the turn; RulesEngine: picking up a non-Fixed crate on an orthogonally adjacent tile carries it and ends the turn; RulesEngine: picking up a Fixed object returns "Object is fixed in place." with no turn; RulesEngine: picking up a fifth object returns "Carry limit reached (4 objects)." with no turn; RulesEngine: picking up an object that is neither on the character's tile nor adjacent is refused with no message and no turn
+  - Done when: listed unit tests pass and all previously passing tests still pass
+
+- [ ] T-40: Add Rules Engine drop and object lookup refusals
+  - Milestone: M3
+  - Component: Rules Engine
+  - Unit tests: RulesEngine: dropping a carried object places it on the character's tile, clears the carry, and ends the turn; RulesEngine: dropping an object onto a tile holding another object leaves both on that tile; RulesEngine: dropping an object the slot does not carry is refused with no message and no turn; RulesEngine: an unknown object id is refused with no message and no turn
+  - Done when: listed unit tests pass and all previously passing tests still pass
+
+- [ ] T-41: Add Rules Engine throw flight and landing effects
+  - Milestone: M3
+  - Component: Rules Engine
+  - Unit tests: RulesEngine: a throw at an empty target four tiles away lands the object on the target tile and ends the turn; RulesEngine: a throw lands on the first tile that holds a Solid object or creature before the target; RulesEngine: a throw landing deals 3 damage to a creature and removes it at zero health; RulesEngine: a throw landing gives every entity on the tile each tag the thrown object carries and the object keeps its tags; RulesEngine: a Heavy object lands no farther than two tiles and closer than a normal object thrown at the same target
+  - Done when: listed unit tests pass and all previously passing tests still pass
+
+- [ ] T-42: Add Rules Engine throw refusals
+  - Milestone: M3
+  - Component: Rules Engine
+  - Unit tests: RulesEngine: a target seven tiles away returns "Target out of range." with the object still carried and no turn; RulesEngine: a throw at a wall tile is refused with no message, the object still carried, and no turn; RulesEngine: a throw at the character's own tile is refused with no message, the object still carried, and no turn
+  - Done when: listed unit tests pass and all previously passing tests still pass
+
+- [ ] T-43: Add Network Session M3 action intents
+  - Milestone: M3
+  - Component: Network Session
+  - Unit tests: NetworkSession: a client attack intent reaches the host and resolves for the sender's slot; NetworkSession: a client pick up intent reaches the host and resolves for the sender's slot; NetworkSession: a client drop intent reaches the host and resolves for the sender's slot; NetworkSession: a client throw intent reaches the host and resolves for the sender's slot; NetworkSession: send_attack, send_pick_up, send_drop, and send_throw return false without a session; SessionCodec: an outcome round trip preserves carrier_slot and a carried object
+  - Done when: listed unit tests pass and all previously passing tests still pass
+
+- [ ] T-44: Add Game View attack and pick-up controls
+  - Milestone: M3
+  - Component: Game View
+  - Unit tests: GameView: handle_attack_pressed opens attack mode and a map click sends an attack for the clicked tile; GameView: an attack that removes a slime shows the updated snapshot with the slime gone; GameView: an attack click returns the target mode to NONE; GameView: a map click outside the map keeps the open attack mode; GameView: handle_pick_up_pressed opens pick-up mode and a map click sends the first non-Fixed object on the tile; GameView: a picked-up object appears in the carried bar under its display name
+  - Done when: listed unit tests pass and all previously passing tests still pass
+
+- [ ] T-45: Add Game View drop, throw, and cancel controls
+  - Milestone: M3
+  - Component: Game View
+  - Unit tests: GameView: selecting a carried object and pressing Drop sends the drop and clears the bar entry; GameView: Drop with no selected object sends no intent and no turn; GameView: pressing Pick Up while attack mode is open switches to pick-up mode and the next click sends a pick-up intent; GameView: handle_throw_pressed opens throw mode and a map click sends the selected carried object and target tile; GameView: handle_throw_pressed with no selected object opens no mode and sends no intent; GameView: handle_cancel_pressed closes pick-up mode with no intent and no turn; GameView: handle_cancel_pressed closes throw mode and leaves the object carried with no turn
+  - Done when: listed unit tests pass and all previously passing tests still pass
+
+- [ ] T-46: Add Game View throw landing and right-click cancel
+  - Milestone: M3
+  - Component: Game View
+  - Unit tests: GameView: a throw lands and moves the object from the carried bar to the landing tile; GameView: after a carried object leaves the carry, the selection moves to the first remaining carried object; GameView: a right-click closes throw mode and leaves the object carried with no turn; GameView: a throw beyond range shows "Target out of range." and keeps the object carried
+  - Done when: listed unit tests pass and all previously passing tests still pass
+
+- [ ] T-47: Add Game View inspector
+  - Milestone: M3
+  - Component: Game View
+  - Unit tests: GameView: handle_right_click lists a wooden crate name, 3/3 health, and the exact Solid and Flammable lines; GameView: handle_right_click lists a moss tuft with its name and no tag lines; GameView: handle_right_click lists two objects on one tile separately; GameView: handle_right_click sends no intent and passes no turn; GameView: handle_right_click on a tile with no objects leaves the inspector empty; GameView: selecting a carried object lists its name, health, and tag lines in the inspector; GameView: after a throw adds a tag to the inspected object, the inspector lists the new tag line
+  - Done when: listed unit tests pass and all previously passing tests still pass
+
+- [ ] T-48: Add Game View entity visuals and numeric health
+  - Milestone: M3
+  - Component: Game View
+  - Unit tests: GameView: get_entity_visual gives a slime and a wooden crate different shapes and colors; GameView: get_entity_visual covers every Floor 1 object and creature kind plus the armored brute; GameView: get_entity_visual gives the documented neutral visual to an unknown kind; GameView: get_entity_health_text returns "5/8" for a damaged brute and an empty string for a torch
   - Done when: listed unit tests pass and all previously passing tests still pass

@@ -2,11 +2,11 @@
 
 Component: Dungeon Catalog in `ARCHITECTURE.md`
 
-M1 covers only the fixed Floor 1 definition. Floors 2 to 5, stair pairings, the goal, display kind names, tag names, inspector lines, and the total floor count arrive with the milestones that use them.
+M1 covers only the fixed Floor 1 definition. M3 adds the display name for every Floor 1 object kind and the exact inspector explanation line for every starter tag. Floors 2 to 5, stair pairings, the goal, and the total floor count arrive with the milestones that use them.
 
 ## MODULES
 
-- DungeonCatalog: builds the fixed Floor 1 definition. Public.
+- DungeonCatalog: builds the fixed Floor 1 definition and returns the display reference text. Public.
 - FloorDefinition: holds one floor's size, tile grid, entrance, and spawn lists and answers layout queries. Public.
 - EntitySpawn: describes one starting object or creature. Public.
 
@@ -21,6 +21,36 @@ Does: Builds and returns the fixed Floor 1 definition used by Rules Engine and G
 Edge cases:
 
 - Repeated calls -> equal content in independent definitions.
+
+Errors:
+
+- None; the catalog is fixed content that is always available.
+
+### DungeonCatalog.get_kind_name
+
+Signature: `get_kind_name(kind: StringName) -> String`
+Serves: SYS-7
+Uses: None
+Does: Returns the display name of a Floor 1 object kind for the inspector and the carried-object bar.
+Edge cases:
+
+- Every object kind the catalog defines -> one stable display name.
+- A kind outside the defined object kinds -> caller invariant assertion because the catalog is the only source of kinds and names.
+
+Errors:
+
+- None; the catalog is fixed content that is always available.
+
+### DungeonCatalog.get_tag_explanation
+
+Signature: `get_tag_explanation(tag: StringName) -> String`
+Serves: SYS-7
+Uses: None
+Does: Returns the exact one-line inspector explanation for a starter tag, beginning with the tag display name.
+Edge cases:
+
+- Every starter tag -> one exact line whose text matches the inspector text.
+- A tag outside the starter set -> caller invariant assertion.
 
 Errors:
 
@@ -119,11 +149,54 @@ Starting creatures, in fixed order:
 
 Every spawn position is a walkable tile, and no spawn shares a tile with another spawn. Spawn order is fixed so World State identifiers and snapshots stay deterministic.
 
+### Object kind display names
+
+The inspector shows these names for objects, and the carried-object bar uses the same names. Creature kinds have no inspector entry because the inspector lists objects only.
+
+```text
+campfire: Campfire
+torch: Torch
+wooden_crate: Wooden crate
+water_puddle: Water puddle
+water_flask: Water flask
+edible_ration: Edible ration
+clay_pot: Clay pot
+heavy_stone: Heavy stone
+moss_tuft: Moss tuft
+```
+
+The name table adds one entry for each object kind the catalog defines. A missing entry is a catalog bug, not a fallback.
+
+### Starter tag explanation lines
+
+These are the exact inspector lines, one per starter tag, in the order given by `SYSTEM.md`. The line begins with the tag display name, so one lookup serves both the name and the explanation.
+
+```text
+Solid: blocks movement into its tile.
+Fixed: cannot be picked up, pushed, or thrown.
+Fragile: any one hit destroys it.
+Heavy: flies at most 2 tiles, crushes Fragile objects, and slows the character or creature carrying it.
+Edible: can be eaten to restore 5 health.
+Flammable: catches Burning from nearby fire.
+Burning: deals 1 damage each turn and ignites nearby Flammable objects.
+Wet: prevents ignition, conducts electricity, and freezes when Cold is applied.
+Cold: freezes nearby Wet objects.
+Frozen: cannot act, is destroyed by one hit, and thaws after 3 turns.
+Conductive: carries a shock to adjacent Conductive objects.
+Acidic: corrodes objects on the same or an adjacent tile.
+Corroded: strips Fixed and Solid, adds Fragile, and deals 1 damage to characters and creatures each turn.
+Explosive: detonates when burned or destroyed.
+Sticky: holds characters and creatures in place until washed with Wet.
+Sweet: hungry creatures chase and bite it first.
+Petrified: cannot act, blocks movement, and can be pushed for 3 turns.
+```
+
+M3 gameplay can produce the Solid, Flammable, Wet, Burning, Edible, Fragile, and Heavy tags from the Floor 1 contents and thrown tag transfer. The table is fixed display text, and Game View lists only the tags an entity currently carries, in that entity's tag order.
+
 ## UNIT TESTS
 
-- DungeonCatalog: get_floor_one returns a 16 by 12 floor with the entrance at (2, 9) and stairs down at (14, 10)
-- DungeonCatalog: get_floor_one includes every Floor 1 object, creature, health value, and starting tag
-- DungeonCatalog: get_floor_one places every spawn on a walkable tile inside the grid
-- DungeonCatalog: get_floor_one returns independent definitions on repeated calls
-- FloorDefinition: is_inside rejects negative and size-edge coordinates
-- FloorDefinition: is_floor_tile accepts floor and stairs tiles and rejects walls and outside positions
+- DungeonCatalog: get_kind_name returns the display name for every Floor 1 object kind
+- DungeonCatalog: get_kind_name returns "Wooden crate" and "Water puddle"
+- DungeonCatalog: get_tag_explanation returns the exact line for Solid
+- DungeonCatalog: get_tag_explanation returns the exact line for Wet
+- DungeonCatalog: every starter tag has one exact explanation line

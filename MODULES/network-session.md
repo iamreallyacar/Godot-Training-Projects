@@ -2,7 +2,7 @@
 
 Component: Network Session in `ARCHITECTURE.md`
 
-M1 carries the zero-remote-client host path in process: the local player hosts in slot 1, sends intents to Rules Engine, and drains queued outcomes. M2 adds the ENet session, joining players in slots 2 to 4, join validation and timeouts, authoritative outcome broadcast, leave and drop removal, and host session termination.
+M1 carries the zero-remote-client host path in process: the local player hosts in slot 1, sends intents to Rules Engine, and drains queued outcomes. M2 adds the ENet session, joining players in slots 2 to 4, join validation and timeouts, authoritative outcome broadcast, leave and drop removal, and host session termination. M3 adds the attack, pick up, drop, and throw intents and carries each object's carrier slot in the snapshot wire format.
 
 ## MODULES
 
@@ -109,6 +109,69 @@ Edge cases:
 Errors:
 
 - None; refusals return as authoritative outcomes.
+
+### NetworkSession.send_attack
+
+Signature: `send_attack(target: Vector2i) -> bool`
+Serves: SYS-3, SYS-27, SYS-29
+Uses: CON-4 (host path: resolve the attack for the local slot)
+Does: As the host, resolves the attack, queues the outcome locally, and broadcasts it. As a connected client, sends an attack intent with the target to the host.
+Edge cases:
+
+- No session or a client still connecting -> returns false and sends nothing.
+- A client with no assigned slot -> returns false and sends nothing.
+
+Errors:
+
+- None; gameplay refusals return as authoritative outcomes.
+
+### NetworkSession.send_pick_up
+
+Signature: `send_pick_up(object_id: StringName) -> bool`
+Serves: SYS-5, SYS-27, SYS-29
+Uses: CON-4 (host path: resolve the pick up for the local slot)
+Does: As the host, resolves the pick up for the selected object, queues the outcome locally, and broadcasts it. As a connected client, sends a pick-up intent with the object id to the host.
+Edge cases:
+
+- No session or a client still connecting -> returns false and sends nothing.
+- An empty object id -> the host refuses the request with no message and no turn.
+- A client with no assigned slot -> returns false and sends nothing.
+
+Errors:
+
+- None; gameplay refusals return as authoritative outcomes.
+
+### NetworkSession.send_drop
+
+Signature: `send_drop(object_id: StringName) -> bool`
+Serves: SYS-5, SYS-27, SYS-29
+Uses: CON-4 (host path: resolve the drop for the local slot)
+Does: As the host, resolves the drop for the selected object, queues the outcome locally, and broadcasts it. As a connected client, sends a drop intent with the object id to the host.
+Edge cases:
+
+- No session or a client still connecting -> returns false and sends nothing.
+- An empty object id -> the host refuses the request with no message and no turn.
+- A client with no assigned slot -> returns false and sends nothing.
+
+Errors:
+
+- None; gameplay refusals return as authoritative outcomes.
+
+### NetworkSession.send_throw
+
+Signature: `send_throw(object_id: StringName, target: Vector2i) -> bool`
+Serves: SYS-6, SYS-27, SYS-29
+Uses: CON-4 (host path: resolve the throw for the local slot)
+Does: As the host, resolves the throw for the selected object and target, queues the outcome locally, and broadcasts it. As a connected client, sends a throw intent with the object id and target to the host.
+Edge cases:
+
+- No session or a client still connecting -> returns false and sends nothing.
+- An empty object id -> the host refuses the request with no message and no turn.
+- A client with no assigned slot -> returns false and sends nothing.
+
+Errors:
+
+- None; gameplay refusals return as authoritative outcomes.
 
 ### NetworkSession.poll_updates
 
@@ -306,13 +369,15 @@ The host judges an admitted client dropped when no packet or heartbeat arrives f
 {"type": "welcome", "slot": int}
 {"type": "reject", "message": String}
 {"type": "intent", "action": String, "target": [int, int]}
+{"type": "intent", "action": String, "object": String}
+{"type": "intent", "action": String, "object": String, "target": [int, int]}
 {"type": "outcome", "outcome": Dictionary}
 {"type": "leave"}
 {"type": "heartbeat"}
 {"type": "host_ended"}
 ```
 
-Intent actions are `move`, `wait`, and `hold`. The host validates the sender's slot from its peer map and ignores any slot in the payload. The host sends `welcome` to the joiner before broadcasting that joiner's admission outcome.
+Intent actions are `move`, `wait`, `hold`, `attack`, `pick_up`, `drop`, and `throw`. `move` and `attack` carry a target, `pick_up` and `drop` carry an object id, and `throw` carries both. The host validates the sender's slot from its peer map and ignores any slot in the payload. The host sends `welcome` to the joiner before broadcasting that joiner's admission outcome.
 
 ### Wire outcome and snapshot
 
@@ -340,6 +405,7 @@ Intent actions are `move`, `wait`, and `hold`. The host validates the sender's s
                         "max_health": int,
                         "tags": [String],
                         "owner_slot": int,
+                        "carrier_slot": int,
                     },
                 ],
             },
@@ -348,40 +414,15 @@ Intent actions are `move`, `wait`, and `hold`. The host validates the sender's s
 }
 ```
 
-Ids, kinds, and tags travel as strings and are rebuilt as StringName values. Positions travel as two-integer arrays. The snapshot is encoded once per outcome and broadcast unchanged so every peer decodes the same authoritative state.
+Ids, kinds, and object ids travel as strings and are rebuilt as StringName values. Positions travel as two-integer arrays. `carrier_slot` tells every peer which objects a character carries so the carried-object bar matches the host. The snapshot is encoded once per outcome and broadcast unchanged so every peer decodes the same authoritative state.
 
 ## UNIT TESTS
 
-- NetworkSession: host_session opens a session in slot 1 and admits the host
-- NetworkSession: host_session with a transport that cannot open returns "Could not start session." and keeps the role NONE
-- NetworkSession: hosting twice does not admit a second character
-- NetworkSession: join_session with a blank address uses localhost
-- NetworkSession: join_session with a malformed address returns "Enter a valid address." and opens no connection
-- NetworkSession: join_session with a valid IPv4 address starts a connection attempt
-- NetworkSession: a welcome assigns the client slot and changes the role to CLIENT
-- NetworkSession: a fifth player receives "Session is full (4/4 players)." and the four characters stay unchanged
-- NetworkSession: a join with no host answer produces "Could not reach host." after 5000 milliseconds
-- NetworkSession: the host admits a joiner at the entrance and broadcasts the admission outcome to every peer
-- NetworkSession: a client move intent reaches the host and resolves for the sender's assigned slot
-- NetworkSession: the host toggles hold, queues the outcome, and broadcasts it
-- NetworkSession: a client hold intent reaches the host and resolves for the sender's assigned slot
-- NetworkSession: the host broadcasts one authoritative outcome to every peer
-- NetworkSession: a client receives outcomes queued for its local slot
-- NetworkSession: a refusal message is blanked for peers other than the addressed slot
-- NetworkSession: a client silent for 2000 milliseconds is dropped and its character is removed
-- NetworkSession: a client heartbeat keeps it connected past 2000 milliseconds
-- NetworkSession: an intent from a peer with no assigned slot is ignored
-- NetworkSession: send_move, send_wait, and send_toggle_hold return false without a session
-- NetworkSession: poll_updates returns an empty array when nothing is queued
-- NetworkSession: leave_session as a client sends the leave and resets the local role
-- NetworkSession: leave_session with no session returns ok without changing the role
-- NetworkSession: leave_session while connecting closes the attempt and returns the role to NONE
-- NetworkSession: leave_session as the host sends "Session ended by host." to every client and resets the role
-- NetworkSession: get_connection_status reports IDLE, CONNECTING, and CONNECTED over a join
-- SessionCodec: an outcome round trip preserves the snapshot, tags, turn slot, held slots, and message addressee
-- SessionCodec: malformed bytes do not produce a message
-- EnetTransport: a host and a client exchange a packet on localhost UDP 7777
-- EnetTransport: close releases the port for a later host
-- SessionClock: now_msec returns a nondecreasing millisecond value
+- NetworkSession: a client attack intent reaches the host and resolves for the sender's slot
+- NetworkSession: a client pick up intent reaches the host and resolves for the sender's slot
+- NetworkSession: a client drop intent reaches the host and resolves for the sender's slot
+- NetworkSession: a client throw intent reaches the host and resolves for the sender's slot
+- NetworkSession: send_attack, send_pick_up, send_drop, and send_throw return false without a session
+- SessionCodec: an outcome round trip preserves carrier_slot and a carried object
 
-Existing M1 tests for unchanged host, move, wait, and queue behavior remain in TASKS.md under T-9 and T-10 and still run.
+Existing M1 and M2 tests for unchanged host, join, intent, queue, and codec behavior remain in TASKS.md under T-9, T-10, and T-23 to T-27 and still run.
