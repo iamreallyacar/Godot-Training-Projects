@@ -155,7 +155,7 @@ func test_SYS_6_throw_lands_on_a_blocker_damages_it_and_transfers_tags() -> void
 	assert_object(moss).is_not_null()
 	assert_object(torch).is_not_null()
 	if brute != null:
-		assert_int(brute.health).is_equal(5)
+		assert_int(brute.health).is_equal(4)
 		assert_that(brute.position).is_equal(Vector2i(3, 2))
 		assert_array(brute.tags).contains_exactly([&"Burning"])
 	if moss != null:
@@ -348,6 +348,7 @@ func test_SYS_27_mouse_controls_reach_attack_pick_up_drop_throw_cancel_and_inspe
 		"3/3",
 		"Solid: blocks movement into its tile.",
 		"Flammable: catches Burning from nearby fire.",
+		"Burning: deals 1 damage each turn and ignites nearby Flammable objects.",
 	])
 
 

@@ -1076,10 +1076,10 @@ func test_rules_engine_throw_landing_gives_every_entity_each_tag_and_thrown_obje
 	if crate != null:
 		assert_array(crate.tags).contains_exactly([&"Solid", &"Flammable", &"Burning"])
 	if brute != null:
-		assert_int(brute.health).is_equal(5)
+		assert_int(brute.health).is_equal(4)
 		assert_array(brute.tags).contains_exactly([&"Burning"])
 	if hit_character != null:
-		assert_int(hit_character.health).is_equal(17)
+		assert_int(hit_character.health).is_equal(16)
 		assert_array(hit_character.tags).contains_exactly([&"Burning"])
 
 
@@ -1508,6 +1508,115 @@ func test_rules_engine_eat_restores_five_health_removes_edible_and_refuses_at_fu
 	assert_bool(ate.turn_ended).is_true()
 	assert_int(TestSupport.character_for_slot(ate.snapshot, 1).health).is_equal(17)
 	assert_object(TestSupport.entity_by_id(ate.snapshot, &"object_1")).is_null()
+
+
+func test_rules_engine_burning_chains_across_three_flammable_crates_in_one_action() -> void:
+	var definition := TestSupport.make_floor(
+		PackedStringArray(["########", "#......#", "#......#", "#......#", "########"]),
+		Vector2i(1, 1),
+		[
+			TestSupport.make_spawn(&"wooden_crate", Vector2i(2, 2), 3, [&"Solid", &"Flammable", &"Burning"]),
+			TestSupport.make_spawn(&"wooden_crate", Vector2i(3, 2), 3, [&"Solid", &"Flammable"]),
+			TestSupport.make_spawn(&"wooden_crate", Vector2i(4, 2), 3, [&"Solid", &"Flammable"]),
+		]
+	)
+	var harness := _m3_harness(definition)
+	var outcome := harness.rules.request_wait(1)
+	assert_bool(outcome.accepted).is_true()
+	for object_id: StringName in [&"object_1", &"object_2", &"object_3"]:
+		var crate := TestSupport.entity_by_id(outcome.snapshot, object_id)
+		assert_object(crate).is_not_null()
+		if crate != null:
+			assert_bool(crate.tags.has(&"Burning")).is_true()
+
+
+func test_rules_engine_wet_crate_quenches_adjacent_burning_torch_without_catching_fire() -> void:
+	var definition := TestSupport.make_floor(
+		PackedStringArray(["########", "#......#", "#......#", "#......#", "########"]),
+		Vector2i(2, 2),
+		[
+			TestSupport.make_spawn(&"torch", Vector2i(3, 2), 0, [&"Burning"]),
+			TestSupport.make_spawn(&"wooden_crate", Vector2i(2, 2), 3, [&"Solid", &"Flammable", &"Wet"]),
+		]
+	)
+	var harness := _m3_harness(definition)
+	var outcome := harness.rules.request_wait(1)
+	assert_bool(outcome.accepted).is_true()
+	var torch := TestSupport.entity_by_id(outcome.snapshot, &"object_1")
+	var crate := TestSupport.entity_by_id(outcome.snapshot, &"object_2")
+	assert_object(torch).is_not_null()
+	assert_object(crate).is_not_null()
+	if torch != null:
+		assert_bool(torch.tags.has(&"Burning")).is_false()
+	if crate != null:
+		assert_bool(crate.tags.has(&"Burning")).is_false()
+		assert_bool(crate.tags.has(&"Wet")).is_false()
+
+
+func test_rules_engine_two_by_two_burning_and_wet_crates_resolve_finitely_and_accept_next_action() -> void:
+	var definition := TestSupport.make_floor(
+		PackedStringArray(["########", "#......#", "#......#", "#......#", "########"]),
+		Vector2i(1, 1),
+		[
+			TestSupport.make_spawn(&"wooden_crate", Vector2i(3, 2), 3, [&"Solid", &"Flammable", &"Burning"]),
+			TestSupport.make_spawn(&"wooden_crate", Vector2i(4, 2), 3, [&"Solid", &"Flammable", &"Wet"]),
+			TestSupport.make_spawn(&"wooden_crate", Vector2i(3, 3), 3, [&"Solid", &"Flammable", &"Wet"]),
+			TestSupport.make_spawn(&"wooden_crate", Vector2i(4, 3), 3, [&"Solid", &"Flammable", &"Burning"]),
+		]
+	)
+	var harness := _m3_harness(definition)
+	var first := harness.rules.request_wait(1)
+	assert_bool(first.accepted).is_true()
+	for object_id: StringName in [&"object_1", &"object_2", &"object_3", &"object_4"]:
+		var crate := TestSupport.entity_by_id(first.snapshot, object_id)
+		assert_object(crate).is_not_null()
+		if crate != null:
+			assert_bool(crate.tags.has(&"Burning")).is_false()
+			assert_bool(crate.tags.has(&"Wet")).is_false()
+	var next := harness.rules.request_wait(1)
+	assert_bool(next.accepted).is_true()
+	assert_int(TestSupport.turn_count(next.snapshot, 1)).is_equal(2)
+
+
+func test_rules_engine_water_flask_throw_extinguishes_burning_crate_and_puddle_wets_character() -> void:
+	var definition := TestSupport.make_floor(
+		PackedStringArray(["########", "#......#", "#......#", "#......#", "########"]),
+		Vector2i(2, 2),
+		[
+			TestSupport.make_spawn(&"water_flask", Vector2i(2, 2), 0, [&"Wet"]),
+			TestSupport.make_spawn(&"wooden_crate", Vector2i(4, 2), 3, [&"Solid", &"Flammable", &"Burning"]),
+			TestSupport.make_spawn(&"water_puddle", Vector2i(2, 3), 0, [&"Wet"]),
+		]
+	)
+	var harness := _m3_harness(definition)
+	harness.world.attach_object(&"object_1", 1)
+	var thrown := harness.rules.request_throw(1, &"object_1", Vector2i(4, 2))
+	assert_bool(thrown.accepted).is_true()
+	var crate := TestSupport.entity_by_id(thrown.snapshot, &"object_2")
+	assert_object(crate).is_not_null()
+	if crate != null:
+		assert_bool(crate.tags.has(&"Burning")).is_false()
+	var stepped := harness.rules.request_move(1, Vector2i(2, 3))
+	assert_bool(stepped.accepted).is_true()
+	assert_bool(TestSupport.character_for_slot(stepped.snapshot, 1).tags.has(&"Wet")).is_true()
+
+
+func test_rules_engine_burning_damage_kills_and_respawns_player_with_cleared_tags() -> void:
+	var definition := TestSupport.make_floor(
+		PackedStringArray(["######", "#....#", "#....#", "######"]),
+		Vector2i(2, 2),
+		[TestSupport.make_spawn(&"torch", Vector2i(3, 2), 0, [&"Burning"])]
+	)
+	var harness := _m3_harness(definition)
+	harness.world.damage_entity(&"player_1", 19)
+	var stepped := harness.rules.request_move(1, Vector2i(3, 2))
+	assert_bool(stepped.accepted).is_true()
+	var respawned := TestSupport.character_for_slot(stepped.snapshot, 1)
+	assert_object(respawned).is_not_null()
+	if respawned != null:
+		assert_that(respawned.position).is_equal(Vector2i(2, 2))
+		assert_int(respawned.health).is_equal(20)
+		assert_array(respawned.tags).is_empty()
 
 
 func _m3_harness(definition: FloorDefinition, player_count: int = 1) -> EngineHarness:

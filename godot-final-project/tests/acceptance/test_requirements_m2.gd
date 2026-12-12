@@ -102,12 +102,12 @@ func test_REQ_11_1_leaving_player_is_removed_and_remaining_players_keep_state_an
 	harness.pump()
 	first_view.handle_wait_pressed()
 	harness.pump()
-	second_view.handle_map_click(_tile_center(Vector2i(5, 9)))
+	second_view.handle_map_click(_tile_center(Vector2i(2, 6)))
 	harness.pump()
 	var moved_character := TestSupport.character_for_slot(host_view.get_latest_snapshot(), 3)
 	assert_object(moved_character).is_not_null()
 	if moved_character != null:
-		assert_that(moved_character.position).is_equal(Vector2i(3, 9))
+		assert_that(moved_character.position).is_equal(Vector2i(2, 8))
 	first_view.leave_session()
 	harness.pump()
 	var snapshot := host_view.get_latest_snapshot()
@@ -115,7 +115,7 @@ func test_REQ_11_1_leaving_player_is_removed_and_remaining_players_keep_state_an
 	var remaining := TestSupport.character_for_slot(snapshot, 3)
 	assert_object(remaining).is_not_null()
 	if remaining != null:
-		assert_that(remaining.position).is_equal(Vector2i(3, 9))
+		assert_that(remaining.position).is_equal(Vector2i(2, 8))
 		assert_int(remaining.health).is_equal(20)
 	host_view.handle_wait_pressed()
 	harness.pump()

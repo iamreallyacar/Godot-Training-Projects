@@ -19,12 +19,14 @@ const VICTORY_MESSAGE := "Victory! The goal was reached, and the dungeon stays o
 
 var _catalog: DungeonCatalog
 var _world: WorldState
+var _reactions: TagReactionResolver
 var _floors: Dictionary[int, FloorDefinition] = {}
 
 
 func _init(catalog: DungeonCatalog, world: WorldState) -> void:
 	_catalog = catalog
 	_world = world
+	_reactions = TagReactionResolver.new(world)
 
 
 func reset_session() -> void:
@@ -316,7 +318,9 @@ func _transition_character_by_stairs(
 	if dest_had_turn == 0:
 		_complete_player_turn(dest_floor, slot)
 	else:
+		var guard: Dictionary[String, bool] = {}
 		_world.complete_turn(dest_floor)
+		_reactions.resolve_tick(dest_floor, guard, _damage_and_resolve_death)
 		_world.set_turn_slot(dest_floor, dest_had_turn)
 
 
@@ -441,6 +445,11 @@ func _resolve_drop_effects(floor_number: int, position: Vector2i, dropped: Entit
 			if entity.id == dropped.id or entity.category == EntityState.Category.CHARACTER:
 				continue
 			_world.add_tag(entity.id, &"Fixed")
+	if dropped.kind == &"water_flask":
+		for entity: EntityState in _world.get_entities_at(floor_number, position):
+			if entity.id == dropped.id:
+				continue
+			_world.add_tag(entity.id, &"Wet")
 
 
 func _crush_fragile_objects_at(
@@ -523,13 +532,19 @@ func _first_step_from(
 
 
 func _complete_player_turn(floor_number: int, acting_slot: int) -> void:
+	var guard: Dictionary[String, bool] = {}
 	_world.complete_turn(floor_number)
+	var slots_before := _world.get_character_slots_on_floor(floor_number)
+	var was_last_slot := not slots_before.is_empty() and acting_slot == slots_before[slots_before.size() - 1]
+	_reactions.resolve_tick(floor_number, guard, _damage_and_resolve_death)
 	var slots := _world.get_character_slots_on_floor(floor_number)
 	if slots.is_empty():
 		_world.set_turn_slot(floor_number, 0)
 		return
-	if acting_slot == slots[slots.size() - 1]:
+	if was_last_slot:
 		_resolve_creature_phase(floor_number)
+		if not _world.get_character_slots_on_floor(floor_number).is_empty():
+			_reactions.resolve_tick(floor_number, guard, _damage_and_resolve_death)
 		var remaining := _world.get_character_slots_on_floor(floor_number)
 		_world.set_turn_slot(floor_number, 0 if remaining.is_empty() else remaining[0])
 	else:

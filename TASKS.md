@@ -407,7 +407,7 @@
   - Component: Rules Engine, Network Session, Game View
   - Done when: Fragile entities break in one attack or throw; Heavy objects crush Fragile objects and slow carriers (2 tiles in 3 moves vs 3 tiles in 3 moves); fixing resin applies Fixed on throw or drop; Eat restores 5 HP, consumes the Edible object, refuses at full health with `"Already at full health."`, and is accessible via mouse; non-adjacent creatures step toward the nearest player; outdated M3 creature-position tests are updated; and `verify.sh` exits 0
 
-- [ ] T-57: Implement declarative reaction engine, fire/water reactions, and per-action loop guard (SYS-14, SYS-16)
+- [x] T-57: Implement declarative reaction engine, fire/water reactions, and per-action loop guard (SYS-14, SYS-16)
   - Milestone: M5
   - Component: Rules Engine
   - Done when: post-turn environmental ticks resolve in fixed order with a per-action guard; Burning chains across Flammable rows in one action, deals 1 damage to Burning actors per tick, ignites actors sharing a tile with a Burning object, and cancels mutually with Wet on same/adjacent tiles (including the 2x2 Burning/Wet block); water flasks apply Wet on throw/drop and water puddles wet actors on their tile; outdated M2/M3 Burning tests are updated; and `verify.sh` exits 0
