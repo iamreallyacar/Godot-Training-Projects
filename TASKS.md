@@ -305,7 +305,7 @@
   - Unit tests: RulesEngine: after the highest player slot acts, an adjacent slime deals 1 damage to the player; RulesEngine: the creature phase chooses the lowest adjacent player slot when two players are adjacent; RulesEngine: a creature with no adjacent player attacks nothing; RulesEngine: a mid-round player action passes to the next player without a creature turn; RulesEngine: creatures act in fixed entity order and the turn returns to the lowest player slot; RulesEngine: a held floor performs no creature turns
   - Done when: listed unit tests pass and all previously passing tests still pass
 
-- [ ] T-39: Add Rules Engine pick up
+- [x] T-39: Add Rules Engine pick up
   - Milestone: M3
   - Component: Rules Engine
   - Unit tests: RulesEngine: picking up a non-Fixed torch on the character's tile carries it and ends the turn; RulesEngine: picking up a non-Fixed crate on an orthogonally adjacent tile carries it and ends the turn; RulesEngine: picking up a Fixed object returns "Object is fixed in place." with no turn; RulesEngine: picking up a fifth object returns "Carry limit reached (4 objects)." with no turn; RulesEngine: picking up an object that is neither on the character's tile nor adjacent is refused with no message and no turn

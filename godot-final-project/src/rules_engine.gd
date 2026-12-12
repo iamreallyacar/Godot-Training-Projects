@@ -10,6 +10,7 @@ const NEIGHBOR_OFFSETS: Array[Vector2i] = [
 const INVALID_STEP := Vector2i(-1, -1)
 const ATTACK_DAMAGE := 3
 const CREATURE_ATTACK_DAMAGE := 1
+const MAX_CARRIED_OBJECTS := 4
 
 var _catalog: DungeonCatalog
 var _world: WorldState
@@ -87,8 +88,31 @@ func request_attack(slot: int, target: Vector2i) -> ActionOutcome:
 
 
 func request_pick_up(slot: int, object_id: StringName) -> ActionOutcome:
-	assert(false, "RulesEngine.request_pick_up is not implemented yet")
-	return _silent_refusal()
+	var character := _world.get_character(slot)
+	if character == null:
+		return _silent_refusal()
+	var floor_number := character.floor_number
+	if _world.is_floor_held(floor_number):
+		return _refusal("Time is held.", slot)
+	if _world.get_turn_slot(floor_number) != slot:
+		return _refusal("Not your turn.", slot)
+	var object := _world.get_entity(object_id)
+	if (
+		object == null
+		or object.category != EntityState.Category.OBJECT
+		or object.carrier_slot != -1
+		or object.floor_number != floor_number
+	):
+		return _silent_refusal()
+	if object.position != character.position and not _is_adjacent(character.position, object.position):
+		return _silent_refusal()
+	if object.tags.has(&"Fixed"):
+		return _refusal("Object is fixed in place.", slot)
+	if _world.get_carried_objects(slot).size() >= MAX_CARRIED_OBJECTS:
+		return _refusal("Carry limit reached (4 objects).", slot)
+	_world.attach_object(object_id, slot)
+	_complete_player_turn(floor_number, slot)
+	return _accepted(true)
 
 
 func request_drop(slot: int, object_id: StringName) -> ActionOutcome:
