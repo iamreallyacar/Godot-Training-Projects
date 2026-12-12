@@ -41,6 +41,15 @@ var _health_label: Label
 var _message_label: Label
 var _status_label: Label
 var _hold_button: Button
+var _attack_button: Button
+var _pick_up_button: Button
+var _inspector_label: Label
+var _carried_bar: VBoxContainer
+var _target_mode: TargetMode = TargetMode.NONE
+var _selected_object_id: StringName = &""
+var _inspected_tile: Vector2i = INVALID_TILE
+var _inspected_object_id: StringName = &""
+var _inspector_lines: Array[String] = []
 
 
 func _init(catalog: DungeonCatalog, network: NetworkSession) -> void:
@@ -71,8 +80,19 @@ func handle_map_click(screen_position: Vector2) -> void:
 	var tile := get_tile_at(screen_position)
 	if tile == INVALID_TILE:
 		return
-	if _network.send_move(tile):
-		poll_session()
+	match _target_mode:
+		TargetMode.ATTACK:
+			_target_mode = TargetMode.NONE
+			if _network.send_attack(tile):
+				poll_session()
+		TargetMode.PICK_UP:
+			_target_mode = TargetMode.NONE
+			var object_id := _pick_up_object_at(tile)
+			if object_id != &"" and _network.send_pick_up(object_id):
+				poll_session()
+		_:
+			if _network.send_move(tile):
+				poll_session()
 
 
 func get_tile_at(screen_position: Vector2) -> Vector2i:
@@ -206,11 +226,15 @@ func clear_address() -> void:
 
 
 func handle_attack_pressed() -> void:
-	assert(false, "GameView.handle_attack_pressed is not implemented yet")
+	if _screen != Screen.SESSION:
+		return
+	_target_mode = TargetMode.ATTACK
 
 
 func handle_pick_up_pressed() -> void:
-	assert(false, "GameView.handle_pick_up_pressed is not implemented yet")
+	if _screen != Screen.SESSION:
+		return
+	_target_mode = TargetMode.PICK_UP
 
 
 func handle_drop_pressed() -> void:
@@ -239,15 +263,25 @@ func get_selected_object_id() -> StringName:
 
 
 func get_carried_objects() -> Array[EntityState]:
-	assert(false, "GameView.get_carried_objects is not implemented yet")
-	var empty: Array[EntityState] = []
-	return empty
+	var carried: Array[EntityState] = []
+	var character := get_local_character()
+	if character == null or _latest_snapshot == null:
+		return carried
+	var local_slot := _network.get_local_slot()
+	for floor: FloorSnapshot in _latest_snapshot.floors:
+		if floor.number != character.floor_number:
+			continue
+		for entity: EntityState in floor.entities:
+			if entity.category == EntityState.Category.OBJECT and entity.carrier_slot == local_slot:
+				carried.append(entity)
+	return carried
 
 
 func get_carried_labels() -> Array[String]:
-	assert(false, "GameView.get_carried_labels is not implemented yet")
-	var empty: Array[String] = []
-	return empty
+	var labels: Array[String] = []
+	for object: EntityState in get_carried_objects():
+		labels.append(_catalog.get_kind_name(object.kind))
+	return labels
 
 
 func get_inspector_lines() -> Array[String]:
@@ -257,8 +291,7 @@ func get_inspector_lines() -> Array[String]:
 
 
 func get_target_mode() -> TargetMode:
-	assert(false, "GameView.get_target_mode is not implemented yet")
-	return TargetMode.NONE
+	return _target_mode
 
 
 func get_entity_visual(kind: StringName) -> EntityVisual:
@@ -402,6 +435,27 @@ func _build_ui() -> void:
 	wait_button.size = Vector2(120, 48)
 	wait_button.pressed.connect(handle_wait_pressed)
 	_session_panel.add_child(wait_button)
+	_attack_button = Button.new()
+	_attack_button.text = "Attack"
+	_attack_button.position = Vector2(1040, 394)
+	_attack_button.size = Vector2(120, 48)
+	_attack_button.pressed.connect(handle_attack_pressed)
+	_session_panel.add_child(_attack_button)
+	_pick_up_button = Button.new()
+	_pick_up_button.text = "Pick Up"
+	_pick_up_button.position = Vector2(1170, 394)
+	_pick_up_button.size = Vector2(120, 48)
+	_pick_up_button.pressed.connect(handle_pick_up_pressed)
+	_session_panel.add_child(_pick_up_button)
+	_carried_bar = VBoxContainer.new()
+	_carried_bar.position = Vector2(40, 72)
+	_carried_bar.size = Vector2(180, 240)
+	_session_panel.add_child(_carried_bar)
+	_inspector_label = Label.new()
+	_inspector_label.position = Vector2(1040, 560)
+	_inspector_label.size = Vector2(220, 150)
+	_inspector_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_session_panel.add_child(_inspector_label)
 	_hold_button = Button.new()
 	_hold_button.position = Vector2(1040, 286)
 	_hold_button.size = Vector2(160, 48)
@@ -440,6 +494,48 @@ func _refresh_ui() -> void:
 	_message_label.text = _message
 	_status_label.text = get_status_text()
 	_hold_button.text = get_hold_button_text()
+	_refresh_carried_bar()
+	_inspector_label.text = "\n".join(_inspector_lines)
+
+
+func _refresh_carried_bar() -> void:
+	for child: Node in _carried_bar.get_children():
+		_carried_bar.remove_child(child)
+		child.queue_free()
+	var carried := get_carried_objects()
+	for object: EntityState in carried:
+		var row := Button.new()
+		row.text = _catalog.get_kind_name(object.kind)
+		row.pressed.connect(select_carried_object.bind(object.id))
+		_carried_bar.add_child(row)
+
+
+func _pick_up_object_at(tile: Vector2i) -> StringName:
+	var objects := _objects_at_tile(tile)
+	if objects.is_empty():
+		return &""
+	for object: EntityState in objects:
+		if not object.tags.has(&"Fixed"):
+			return object.id
+	return objects[0].id
+
+
+func _objects_at_tile(tile: Vector2i) -> Array[EntityState]:
+	var objects: Array[EntityState] = []
+	var character := get_local_character()
+	if character == null or _latest_snapshot == null:
+		return objects
+	for floor: FloorSnapshot in _latest_snapshot.floors:
+		if floor.number != character.floor_number:
+			continue
+		for entity: EntityState in floor.entities:
+			if (
+				entity.category == EntityState.Category.OBJECT
+				and entity.position == tile
+				and entity.carrier_slot == -1
+			):
+				objects.append(entity)
+	return objects
 
 
 func _draw_floor() -> void:

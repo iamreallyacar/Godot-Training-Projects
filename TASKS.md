@@ -335,7 +335,7 @@
   - Unit tests: NetworkSession: a client attack intent reaches the host and resolves for the sender's slot; NetworkSession: a client pick up intent reaches the host and resolves for the sender's slot; NetworkSession: a client drop intent reaches the host and resolves for the sender's slot; NetworkSession: a client throw intent reaches the host and resolves for the sender's slot; NetworkSession: send_attack, send_pick_up, send_drop, and send_throw return false without a session; SessionCodec: an outcome round trip preserves carrier_slot and a carried object
   - Done when: listed unit tests pass and all previously passing tests still pass
 
-- [ ] T-44: Add Game View attack and pick-up controls
+- [x] T-44: Add Game View attack and pick-up controls
   - Milestone: M3
   - Component: Game View
   - Unit tests: GameView: handle_attack_pressed opens attack mode and a map click sends an attack for the clicked tile; GameView: an attack that removes a slime shows the updated snapshot with the slime gone; GameView: an attack click returns the target mode to NONE; GameView: a map click outside the map keeps the open attack mode; GameView: handle_pick_up_pressed opens pick-up mode and a map click sends the first non-Fixed object on the tile; GameView: a picked-up object appears in the carried bar under its display name
