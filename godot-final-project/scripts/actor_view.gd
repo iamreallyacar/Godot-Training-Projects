@@ -17,6 +17,10 @@ func set_tile(tile: Vector2i) -> void:
 	position = GridConfig.tile_to_world_center(tile)
 
 
+func set_world_position(world_pos: Vector2) -> void:
+	position = world_pos
+
+
 func set_selected(selected: bool) -> void:
 	if is_selected == selected:
 		return

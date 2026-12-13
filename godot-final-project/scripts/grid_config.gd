@@ -6,7 +6,7 @@ const GRID_HEIGHT: int = 30
 const TILE_SIZE: int = 64
 const MAP_PIXEL_WIDTH: int = GRID_WIDTH * TILE_SIZE
 const MAP_PIXEL_HEIGHT: int = GRID_HEIGHT * TILE_SIZE
-const STEP_INTERVAL: float = 0.10
+const STEP_INTERVAL: float = 0.20
 
 const PLAYER_1_ID: int = 1
 const PLAYER_2_ID: int = 2
