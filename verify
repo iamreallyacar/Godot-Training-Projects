@@ -1,0 +1,226 @@
+#!/usr/bin/env python3
+from __future__ import annotations
+
+import io
+import os
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+import tokenize
+from pathlib import Path
+
+ROOT_DIR = Path(__file__).resolve().parent
+GODOT_PROJECT_DIR = ROOT_DIR / "godot-final-project"
+EXCLUDED_DIRS = {".git", ".godot", "addons", "reports", "__pycache__", "DIAGRAMS", "References"}
+GDSCRIPT_SUPPRESSION_RE = re.compile(r"@warning_ignore(?:_start|_restore)?\b")
+
+
+def iter_project_code_files() -> list[Path]:
+    files: list[Path] = []
+    for dirpath, dirnames, filenames in os.walk(ROOT_DIR):
+        dirnames[:] = sorted(d for d in dirnames if d not in EXCLUDED_DIRS)
+        for filename in sorted(filenames):
+            path = Path(dirpath) / filename
+            if path.suffix in {".gd", ".py", ".sh"} or path == ROOT_DIR / "verify":
+                files.append(path)
+    return files
+
+
+def check_python_no_comments(path: Path, text: str) -> list[str]:
+    violations: list[str] = []
+    reader = io.StringIO(text).readline
+    for tok in tokenize.generate_tokens(reader):
+        if tok.type == tokenize.COMMENT:
+            if tok.start == (1, 0) and tok.string.startswith("#!"):
+                continue
+            violations.append(f"{path.relative_to(ROOT_DIR)}:{tok.start[0]}: comment forbidden")
+    return violations
+
+
+def check_gdscript_no_comments(path: Path, text: str) -> list[str]:
+    violations: list[str] = []
+    i = 0
+    n = len(text)
+    line = 1
+    in_quote: str | None = None
+    code_only_lines: dict[int, list[str]] = {}
+    while i < n:
+        ch = text[i]
+        if in_quote is not None:
+            if ch == "\\" and len(in_quote) == 1 and i + 1 < n:
+                if text[i + 1] == "\n":
+                    line += 1
+                i += 2
+                continue
+            if text.startswith(in_quote, i):
+                i += len(in_quote)
+                in_quote = None
+                continue
+            if ch == "\n":
+                line += 1
+            i += 1
+            continue
+        if text.startswith('"""', i) or text.startswith("'''", i):
+            in_quote = text[i : i + 3]
+            i += 3
+            continue
+        if ch in {'"', "'"}:
+            in_quote = ch
+            i += 1
+            continue
+        if ch == "#":
+            violations.append(f"{path.relative_to(ROOT_DIR)}:{line}: comment forbidden")
+            while i < n and text[i] != "\n":
+                i += 1
+            continue
+        if ch == "\n":
+            line += 1
+            i += 1
+            continue
+        code_only_lines.setdefault(line, []).append(ch)
+        i += 1
+    for line_no, chars in sorted(code_only_lines.items()):
+        if GDSCRIPT_SUPPRESSION_RE.search("".join(chars)):
+            violations.append(
+                f"{path.relative_to(ROOT_DIR)}:{line_no}: inline lint/type suppression forbidden"
+            )
+    return violations
+
+
+def check_shell_no_comments(path: Path, text: str) -> list[str]:
+    violations: list[str] = []
+    for line_no, raw_line in enumerate(text.splitlines(), start=1):
+        if line_no == 1 and raw_line.startswith("#!"):
+            continue
+        in_single = False
+        in_double = False
+        i = 0
+        while i < len(raw_line):
+            ch = raw_line[i]
+            if ch == "\\" and not in_single and i + 1 < len(raw_line):
+                i += 2
+                continue
+            if ch == "'" and not in_double:
+                in_single = not in_single
+            elif ch == '"' and not in_single:
+                in_double = not in_double
+            elif ch == "#" and not in_single and not in_double:
+                violations.append(f"{path.relative_to(ROOT_DIR)}:{line_no}: comment forbidden")
+                break
+            i += 1
+    return violations
+
+
+def check_no_comments() -> bool:
+    violations: list[str] = []
+    for path in iter_project_code_files():
+        text = path.read_text(encoding="utf-8")
+        if path.suffix == ".gd":
+            violations.extend(check_gdscript_no_comments(path, text))
+        elif path.suffix == ".py" or path == ROOT_DIR / "verify":
+            violations.extend(check_python_no_comments(path, text))
+        elif path.suffix == ".sh":
+            violations.extend(check_shell_no_comments(path, text))
+    if violations:
+        print("Comment / suppression check failed:")
+        for v in violations:
+            print(f"  {v}")
+        return False
+    print("Comment / suppression check passed.")
+    return True
+
+
+def build_godot_env(temp_root: Path) -> dict[str, str]:
+    env = os.environ.copy()
+    home_dir = temp_root / "home"
+    data_dir = temp_root / "data"
+    config_dir = temp_root / "config"
+    cache_dir = temp_root / "cache"
+    for d in (home_dir, data_dir, config_dir, cache_dir):
+        d.mkdir(parents=True, exist_ok=True)
+    env["HOME"] = str(home_dir)
+    env["XDG_DATA_HOME"] = str(data_dir)
+    env["XDG_CONFIG_HOME"] = str(config_dir)
+    env["XDG_CACHE_HOME"] = str(cache_dir)
+    return env
+
+
+def run_godot(godot_bin: str, args: list[str], env: dict[str, str]) -> subprocess.CompletedProcess[str]:
+    cmd = [godot_bin, "--headless", "--path", str(GODOT_PROJECT_DIR), *args]
+    return subprocess.run(cmd, env=env, capture_output=True, text=True)
+
+
+def has_godot_errors(output: str) -> bool:
+    for line in output.splitlines():
+        stripped = line.strip()
+        if stripped.startswith("SCRIPT ERROR:") or stripped.startswith("ERROR:"):
+            return True
+    return False
+
+
+def main() -> int:
+    if not check_no_comments():
+        return 1
+
+    godot_bin = os.environ.get("GODOT_BIN") or shutil.which("godot") or shutil.which("godot4")
+    if not godot_bin:
+        print("Error: Godot binary not found on PATH and GODOT_BIN is not set.")
+        return 1
+
+    with tempfile.TemporaryDirectory(prefix="applied-insanity-verify-") as temp_dir:
+        env = build_godot_env(Path(temp_dir))
+
+        import_result = run_godot(godot_bin, ["--import", "--quit"], env)
+        import_combined = import_result.stdout + "\n" + import_result.stderr
+        if import_result.returncode != 0 or has_godot_errors(import_combined):
+            print("Godot project import failed:")
+            print(import_combined)
+            return 1
+        print("Godot project import passed.")
+
+        gd_scripts = [p for p in iter_project_code_files() if p.suffix == ".gd"]
+        for script_path in gd_scripts:
+            rel_res = "res://" + script_path.relative_to(GODOT_PROJECT_DIR).as_posix()
+            check_result = run_godot(godot_bin, ["--check-only", "-s", rel_res], env)
+            check_combined = check_result.stdout + "\n" + check_result.stderr
+            if check_result.returncode != 0 or has_godot_errors(check_combined):
+                print(f"GDScript check failed for {rel_res}:")
+                print(check_combined)
+                return 1
+        print(f"GDScript strict type/parse check passed ({len(gd_scripts)} scripts).")
+
+        smoke_result = run_godot(godot_bin, ["--quit-after", "3"], env)
+        smoke_combined = smoke_result.stdout + "\n" + smoke_result.stderr
+        if smoke_result.returncode != 0 or has_godot_errors(smoke_combined):
+            print("Main scene headless smoke check failed:")
+            print(smoke_combined)
+            return 1
+        print("Main scene headless smoke check passed.")
+
+        test_result = run_godot(
+            godot_bin,
+            [
+                "-s",
+                "res://addons/gdUnit4/bin/GdUnitCmdTool.gd",
+                "--ignoreHeadlessMode",
+                "-a",
+                "res://tests",
+                "-c",
+            ],
+            env,
+        )
+        print(test_result.stdout)
+        if test_result.stderr.strip():
+            print(test_result.stderr, file=sys.stderr)
+        if test_result.returncode != 0:
+            print(f"gdUnit4 test suite failed with exit code {test_result.returncode}.")
+            return test_result.returncode
+
+    print("All verification checks passed.")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
