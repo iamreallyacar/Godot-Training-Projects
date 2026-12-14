@@ -4,8 +4,6 @@ extends Node
 const STEP_TIME_EPSILON: float = 0.000001
 const HOST_PEER_ID: int = 1
 const UNASSIGNED_PLAYER_ID: int = -1
-const SNAPSHOT_STRIDE: int = 3
-const RESOLUTION_STRIDE: int = 6
 
 enum SessionState {
 	IDLE,
@@ -44,6 +42,14 @@ func get_session_state() -> SessionState:
 
 func get_assigned_player_id() -> int:
 	return _assigned_player_id
+
+
+func is_hosting() -> bool:
+	return _state == SessionState.HOSTING
+
+
+func get_step_elapsed() -> float:
+	return _step_elapsed
 
 
 func start_session() -> void:
@@ -89,6 +95,8 @@ func tick(delta: float) -> void:
 			_step_elapsed = 0.0
 		_step_in_progress = false
 		_advance_authority_simulation()
+	if not _step_in_progress:
+		_step_elapsed = 0.0
 
 
 func _is_port_available(address: String, target_port: int) -> bool:
@@ -205,7 +213,7 @@ func _on_peer_connected(peer_id: int) -> void:
 				rejected_peer.peer_disconnect_later()
 		return
 	_peer_to_player[peer_id] = slot
-	var packed_tiles: PackedInt32Array = _pack_actor_tiles(_simulation.get_all_actor_tiles())
+	var packed_tiles: PackedInt32Array = SessionCodec.pack_actor_tiles(_simulation.get_all_actor_tiles())
 	_rpc_receive_snapshot.rpc_id(peer_id, slot, packed_tiles)
 
 
@@ -282,7 +290,7 @@ func _advance_authority_simulation() -> void:
 
 func _broadcast_resolutions(events: Array[TurnResolution]) -> void:
 	resolutions_received.emit(events)
-	var packed: PackedInt32Array = _pack_resolutions(events)
+	var packed: PackedInt32Array = SessionCodec.pack_resolutions(events)
 	for peer_id: int in _peer_to_player.keys():
 		if peer_id == HOST_PEER_ID:
 			continue
@@ -293,62 +301,6 @@ func _set_session_state(new_state: SessionState, assigned_player_id: int) -> voi
 	_state = new_state
 	_assigned_player_id = assigned_player_id
 	session_state_changed.emit(_state, _assigned_player_id)
-
-
-func _pack_actor_tiles(actor_tiles: Dictionary[int, Vector2i]) -> PackedInt32Array:
-	var packed: PackedInt32Array = PackedInt32Array()
-	for actor_id: int in actor_tiles.keys():
-		var tile: Vector2i = actor_tiles[actor_id]
-		packed.append(actor_id)
-		packed.append(tile.x)
-		packed.append(tile.y)
-	return packed
-
-
-func _unpack_actor_tiles(packed: PackedInt32Array) -> Dictionary[int, Vector2i]:
-	var result: Dictionary[int, Vector2i] = {}
-	var count: int = packed.size()
-	var idx: int = 0
-	while idx + SNAPSHOT_STRIDE <= count:
-		var actor_id: int = packed[idx]
-		var tile: Vector2i = Vector2i(packed[idx + 1], packed[idx + 2])
-		result[actor_id] = tile
-		idx += SNAPSHOT_STRIDE
-	return result
-
-
-func _pack_resolutions(events: Array[TurnResolution]) -> PackedInt32Array:
-	var packed: PackedInt32Array = PackedInt32Array()
-	for resolution: TurnResolution in events:
-		packed.append(resolution.actor_id)
-		packed.append(int(resolution.action_type))
-		packed.append(resolution.from_tile.x)
-		packed.append(resolution.from_tile.y)
-		packed.append(resolution.to_tile.x)
-		packed.append(resolution.to_tile.y)
-	return packed
-
-
-func _unpack_resolutions(packed: PackedInt32Array) -> Array[TurnResolution]:
-	var result: Array[TurnResolution] = []
-	var count: int = packed.size()
-	var idx: int = 0
-	while idx + RESOLUTION_STRIDE <= count:
-		var actor_id: int = packed[idx]
-		var action_type: TurnResolution.ActionType = _action_type_from_int(packed[idx + 1])
-		var from_tile: Vector2i = Vector2i(packed[idx + 2], packed[idx + 3])
-		var to_tile: Vector2i = Vector2i(packed[idx + 4], packed[idx + 5])
-		result.append(TurnResolution.new(actor_id, action_type, from_tile, to_tile))
-		idx += RESOLUTION_STRIDE
-	return result
-
-
-func _action_type_from_int(value: int) -> TurnResolution.ActionType:
-	if value == int(TurnResolution.ActionType.MOVED):
-		return TurnResolution.ActionType.MOVED
-	if value == int(TurnResolution.ActionType.BLOCKED_STOPPED):
-		return TurnResolution.ActionType.BLOCKED_STOPPED
-	return TurnResolution.ActionType.WAITED
 
 
 @rpc("any_peer", "call_remote", "reliable")
@@ -365,7 +317,7 @@ func _rpc_receive_snapshot(assigned_player_id: int, packed_tiles: PackedInt32Arr
 		return
 	if _state != SessionState.CONNECTING and _state != SessionState.CONNECTED:
 		return
-	var actor_tiles: Dictionary[int, Vector2i] = _unpack_actor_tiles(packed_tiles)
+	var actor_tiles: Dictionary[int, Vector2i] = SessionCodec.unpack_actor_tiles(packed_tiles)
 	snapshot_received.emit(actor_tiles)
 	_set_session_state(SessionState.CONNECTED, assigned_player_id)
 
@@ -376,7 +328,7 @@ func _rpc_apply_resolutions(packed_events: PackedInt32Array) -> void:
 		return
 	if _state != SessionState.CONNECTED:
 		return
-	var events: Array[TurnResolution] = _unpack_resolutions(packed_events)
+	var events: Array[TurnResolution] = SessionCodec.unpack_resolutions(packed_events)
 	if events.is_empty():
 		return
 	resolutions_received.emit(events)

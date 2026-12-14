@@ -31,10 +31,6 @@ func _init() -> void:
 	)
 
 
-func get_actor_tile(actor_id: int) -> Vector2i:
-	return _actors[actor_id].current_tile
-
-
 func get_all_actor_tiles() -> Dictionary[int, Vector2i]:
 	var tiles: Dictionary[int, Vector2i] = {}
 	for actor_id: int in _turn_order:
@@ -42,18 +38,10 @@ func get_all_actor_tiles() -> Dictionary[int, Vector2i]:
 	return tiles
 
 
-func get_actor_queue(actor_id: int) -> Array[Vector2i]:
-	return _actors[actor_id].move_queue.duplicate()
-
-
 func clear_actor_queue(actor_id: int) -> void:
 	if not _actors.has(actor_id):
 		return
 	_actors[actor_id].move_queue.clear()
-
-
-func has_queued_moves(actor_id: int) -> bool:
-	return not _actors[actor_id].move_queue.is_empty()
 
 
 func has_any_player_queued_moves() -> bool:

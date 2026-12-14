@@ -20,7 +20,7 @@ ENUM_RE = re.compile(r"^enum\s+([A-Za-z_]\w*)")
 CONST_RE = re.compile(r"^const\s+([A-Za-z_]\w*)\s*:\s*([^=]+?)=")
 VAR_RE = re.compile(r"^(?:@onready\s+|@export\s+)?var\s+([A-Za-z_]\w*)\s*:\s*([^=:\n]+)")
 FUNC_START_RE = re.compile(r"^(?:static\s+)?func\s+[A-Za-z_]\w*\s*\(")
-FUNC_RE = re.compile(r"^(?:static\s+)?func\s+([A-Za-z_]\w*)\s*\(([^)]*)\)\s*(?:->\s*([A-Za-z_]\w*(?:\[[^\]]+\])?))?")
+FUNC_RE = re.compile(r"^(?:static\s+)?func\s+([A-Za-z_]\w*)\s*\(([^)]*)\)\s*(?:->\s*([A-Za-z_][\w.]*(?:\[[^\]]+\])?))?")
 EXT_RESOURCE_RE = re.compile(
     r'^\[ext_resource\s+type="([^"]+)"[^]]*?path="([^"]+)"[^]]*?id="([^"]+)"\]'
 )
@@ -152,11 +152,32 @@ def parse_script(path: Path) -> ScriptInfo:
     )
 
 
+def split_top_level_params(raw_params: str) -> list[str]:
+    items: list[str] = []
+    current: list[str] = []
+    bracket_depth = 0
+    for ch in raw_params:
+        if ch == "[":
+            bracket_depth += 1
+            current.append(ch)
+        elif ch == "]":
+            bracket_depth = max(0, bracket_depth - 1)
+            current.append(ch)
+        elif ch == "," and bracket_depth == 0:
+            items.append("".join(current))
+            current = []
+        else:
+            current.append(ch)
+    if current:
+        items.append("".join(current))
+    return items
+
+
 def format_params(raw_params: str) -> str:
     if not raw_params:
         return ""
     parts: list[str] = []
-    for item in raw_params.split(","):
+    for item in split_top_level_params(raw_params):
         piece = item.strip()
         if not piece:
             continue

@@ -46,29 +46,19 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	var dt: float = maxf(delta, 0.0)
-	var remaining_dt: float = 0.0
-	var finished_slide_this_frame: bool = false
-	if _sliding_actor_id != -1:
-		_slide_elapsed += dt
-		if _slide_elapsed + SLIDE_TIME_EPSILON >= GridConfig.STEP_INTERVAL:
-			remaining_dt = maxf(0.0, _slide_elapsed - GridConfig.STEP_INTERVAL)
-			if remaining_dt <= SLIDE_TIME_EPSILON:
-				remaining_dt = 0.0
-			_finish_active_slide()
-			finished_slide_this_frame = true
-	else:
-		_slide_elapsed = 0.0
 	_session.tick(dt)
 	if _sliding_actor_id != -1:
-		if finished_slide_this_frame:
-			while remaining_dt + SLIDE_TIME_EPSILON >= GridConfig.STEP_INTERVAL:
-				remaining_dt = maxf(0.0, remaining_dt - GridConfig.STEP_INTERVAL)
-				if remaining_dt <= SLIDE_TIME_EPSILON:
-					remaining_dt = 0.0
-			_slide_elapsed = remaining_dt
-		var progress: float = clampf(_slide_elapsed / GridConfig.STEP_INTERVAL, 0.0, 1.0)
-		var sliding_view: ActorView = _actor_views[_sliding_actor_id]
-		sliding_view.set_world_position(_slide_from_pos.lerp(_slide_to_pos, progress))
+		if _session.is_hosting():
+			_slide_elapsed = _session.get_step_elapsed()
+			var host_progress: float = clampf(_slide_elapsed / GridConfig.STEP_INTERVAL, 0.0, 1.0)
+			_actor_views[_sliding_actor_id].set_world_position(_slide_from_pos.lerp(_slide_to_pos, host_progress))
+		else:
+			_slide_elapsed += dt
+			if _slide_elapsed + SLIDE_TIME_EPSILON >= GridConfig.STEP_INTERVAL:
+				_finish_active_slide()
+			else:
+				var client_progress: float = clampf(_slide_elapsed / GridConfig.STEP_INTERVAL, 0.0, 1.0)
+				_actor_views[_sliding_actor_id].set_world_position(_slide_from_pos.lerp(_slide_to_pos, client_progress))
 	else:
 		_slide_elapsed = 0.0
 	_sync_camera()

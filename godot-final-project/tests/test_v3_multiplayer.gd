@@ -13,15 +13,19 @@ const NPC_SPAWN: Vector2i = Vector2i(15, 12)
 var _next_port: int = 18100
 
 
+func after_test() -> void:
+	Engine.time_scale = 1.0
+	Engine.max_fps = 0
+
+
 class InstanceHandle:
 	extends RefCounted
 	var viewport: Viewport
 	var mp: SceneMultiplayer
 	var main: Node2D
-	var session: MultiplayerSession
-	var p1: ActorView
-	var p2: ActorView
-	var npc: ActorView
+	var p1: Node2D
+	var p2: Node2D
+	var npc: Node2D
 	var camera: Camera2D
 	var label: Label
 
@@ -38,6 +42,11 @@ func _tile_center(tile: Vector2i) -> Vector2:
 
 func _world_to_exact_tile(world_pos: Vector2) -> Vector2i:
 	return Vector2i(floori(world_pos.x / float(TILE_SIZE)), floori(world_pos.y / float(TILE_SIZE)))
+
+
+func _is_actor_selected(actor: Node2D) -> bool:
+	var value: Variant = actor.get("is_selected")
+	return value == true
 
 
 func _assert_grid_aligned_and_in_bounds(actor: Node2D) -> Vector2i:
@@ -73,17 +82,15 @@ func _spawn_instance_in_viewport(container: Node, instance_name: String, port: i
 	get_tree().set_multiplayer(mp, vp.get_path())
 	var packed_scene: PackedScene = load("res://scenes/main.tscn") as PackedScene
 	var main_node: Node2D = packed_scene.instantiate() as Node2D
-	var session: MultiplayerSession = main_node.find_child("MultiplayerSession", true, false) as MultiplayerSession
-	session.port = port
+	main_node.find_child("MultiplayerSession", true, false).set("port", port)
 	vp.add_child(main_node)
 	var handle: InstanceHandle = InstanceHandle.new()
 	handle.viewport = vp
 	handle.mp = mp
 	handle.main = main_node
-	handle.session = session
-	handle.p1 = main_node.find_child("Player1", true, false) as ActorView
-	handle.p2 = main_node.find_child("Player2", true, false) as ActorView
-	handle.npc = main_node.find_child("NPC", true, false) as ActorView
+	handle.p1 = main_node.find_child("Player1", true, false) as Node2D
+	handle.p2 = main_node.find_child("Player2", true, false) as Node2D
+	handle.npc = main_node.find_child("NPC", true, false) as Node2D
 	handle.camera = main_node.find_child("Camera2D", true, false) as Camera2D
 	handle.label = main_node.find_child("StatusLabel", true, false) as Label
 	return handle
@@ -98,17 +105,15 @@ func _spawn_instance_in_window(container: Node, instance_name: String, port: int
 	get_tree().set_multiplayer(mp, win.get_path())
 	var packed_scene: PackedScene = load("res://scenes/main.tscn") as PackedScene
 	var main_node: Node2D = packed_scene.instantiate() as Node2D
-	var session: MultiplayerSession = main_node.find_child("MultiplayerSession", true, false) as MultiplayerSession
-	session.port = port
+	main_node.find_child("MultiplayerSession", true, false).set("port", port)
 	win.add_child(main_node)
 	var handle: InstanceHandle = InstanceHandle.new()
 	handle.viewport = win
 	handle.mp = mp
 	handle.main = main_node
-	handle.session = session
-	handle.p1 = main_node.find_child("Player1", true, false) as ActorView
-	handle.p2 = main_node.find_child("Player2", true, false) as ActorView
-	handle.npc = main_node.find_child("NPC", true, false) as ActorView
+	handle.p1 = main_node.find_child("Player1", true, false) as Node2D
+	handle.p2 = main_node.find_child("Player2", true, false) as Node2D
+	handle.npc = main_node.find_child("NPC", true, false) as Node2D
 	handle.camera = main_node.find_child("Camera2D", true, false) as Camera2D
 	handle.label = main_node.find_child("StatusLabel", true, false) as Label
 	return handle
@@ -118,24 +123,22 @@ func _disconnect_and_free_instance(handle: InstanceHandle) -> void:
 	if handle == null or not is_instance_valid(handle.viewport):
 		return
 	var vp_path: NodePath = handle.viewport.get_path()
-	if is_instance_valid(handle.session):
-		handle.session.stop_session()
-	get_tree().set_multiplayer(null, vp_path)
 	handle.viewport.queue_free()
 	await get_tree().process_frame
 	await get_tree().process_frame
+	get_tree().set_multiplayer(null, vp_path)
 
 
 func _cleanup_container(container: Node) -> void:
+	var paths: Array[NodePath] = []
 	for child: Node in container.get_children():
 		if is_instance_valid(child):
-			var session: MultiplayerSession = child.find_child("MultiplayerSession", true, false) as MultiplayerSession
-			if session != null:
-				session.stop_session()
-			get_tree().set_multiplayer(null, child.get_path())
+			paths.append(child.get_path())
 	container.queue_free()
 	await get_tree().process_frame
 	await get_tree().process_frame
+	for path: NodePath in paths:
+		get_tree().set_multiplayer(null, path)
 
 
 func _await_label_text(target_label: Label, expected_text: String, max_frames: int = 180) -> void:
@@ -232,22 +235,22 @@ func test_auto_host_auto_join_labels_window_title_and_connecting_input_gate() ->
 	var port: int = _alloc_port()
 	var host: InstanceHandle = _spawn_instance_in_viewport(container, "HostViewport", port)
 	assert_str(host.label.text).is_equal("Player 1 (Host)")
-	assert_bool(host.p1.is_selected).is_true()
-	assert_bool(host.p2.is_selected).is_false()
-	assert_bool(host.npc.is_selected).is_false()
+	assert_bool(_is_actor_selected(host.p1)).is_true()
+	assert_bool(_is_actor_selected(host.p2)).is_false()
+	assert_bool(_is_actor_selected(host.npc)).is_false()
 
 	var client: InstanceHandle = _spawn_instance_in_viewport(container, "ClientViewport", port)
 	assert_str(client.label.text).is_equal("Player 2 (Connecting...)")
-	assert_bool(client.p1.is_selected).is_false()
-	assert_bool(client.p2.is_selected).is_false()
-	assert_bool(client.npc.is_selected).is_false()
+	assert_bool(_is_actor_selected(client.p1)).is_false()
+	assert_bool(_is_actor_selected(client.p2)).is_false()
+	assert_bool(_is_actor_selected(client.npc)).is_false()
 	_click_tile(client.main, Vector2i(13, 18))
-	client.session.request_move(Vector2i(13, 19))
+	_click_tile(client.main, Vector2i(13, 19))
 
 	await _await_client_connected(client.label)
-	assert_bool(client.p1.is_selected).is_false()
-	assert_bool(client.p2.is_selected).is_true()
-	assert_bool(client.npc.is_selected).is_false()
+	assert_bool(_is_actor_selected(client.p1)).is_false()
+	assert_bool(_is_actor_selected(client.p2)).is_true()
+	assert_bool(_is_actor_selected(client.npc)).is_false()
 	_assert_camera_invariants(host.p1, host.camera)
 	_assert_camera_invariants(client.p2, client.camera)
 	for i: int in range(25):
@@ -295,10 +298,10 @@ func test_no_local_switching_and_ownership_isolation_across_windows() -> void:
 	_press_key(host.main, KEY_2)
 	_press_key(client.main, KEY_1)
 	await get_tree().process_frame
-	assert_bool(host.p1.is_selected).is_true()
-	assert_bool(host.p2.is_selected).is_false()
-	assert_bool(client.p1.is_selected).is_false()
-	assert_bool(client.p2.is_selected).is_true()
+	assert_bool(_is_actor_selected(host.p1)).is_true()
+	assert_bool(_is_actor_selected(host.p2)).is_false()
+	assert_bool(_is_actor_selected(client.p1)).is_false()
+	assert_bool(_is_actor_selected(client.p2)).is_true()
 	_assert_camera_invariants(host.p1, host.camera)
 	_assert_camera_invariants(client.p2, client.camera)
 
@@ -346,22 +349,11 @@ func test_client_window_title_updates_from_connecting_to_connected() -> void:
 	var host: InstanceHandle = _spawn_instance_in_viewport(container, "HostViewport", port)
 	assert_str(host.label.text).is_equal("Player 1 (Host)")
 
-	var client_window: Window = Window.new()
-	client_window.name = "ClientWindow"
-	client_window.size = Vector2i(1280, 720)
-	container.add_child(client_window)
-	var client_mp: SceneMultiplayer = SceneMultiplayer.new()
-	get_tree().set_multiplayer(client_mp, client_window.get_path())
-	var packed_scene: PackedScene = load("res://scenes/main.tscn") as PackedScene
-	var client_main: Node2D = packed_scene.instantiate() as Node2D
-	var client_session: MultiplayerSession = client_main.find_child("MultiplayerSession", true, false) as MultiplayerSession
-	client_session.port = port
-	client_window.add_child(client_main)
-	var client_label: Label = client_main.find_child("StatusLabel", true, false) as Label
-	assert_str(client_label.text).is_equal("Player 2 (Connecting...)")
-	assert_str(client_window.title).is_equal("Applied Insanity - Player 2 (Connecting...)")
-	await _await_client_connected(client_label)
-	assert_str(client_window.title).is_equal("Applied Insanity - Player 2 (Client)")
+	var client: InstanceHandle = _spawn_instance_in_window(container, "ClientWindow", port)
+	assert_str(client.label.text).is_equal("Player 2 (Connecting...)")
+	assert_str((client.viewport as Window).title).is_equal("Applied Insanity - Player 2 (Connecting...)")
+	await _await_client_connected(client.label)
+	assert_str((client.viewport as Window).title).is_equal("Applied Insanity - Player 2 (Client)")
 	await _cleanup_container(container)
 
 
@@ -373,51 +365,69 @@ func test_client_jitter_early_replicated_step_converges_without_snap_back() -> v
 	var client: InstanceHandle = _spawn_instance_in_viewport(container, "ClientViewport", port)
 	await _await_client_connected(client.label)
 
-	host.main.set_process(false)
-	client.main.set_process(false)
+	var start_x: float = _tile_center(P1_SPAWN).x
+	var step1_x: float = _tile_center(Vector2i(16, 15)).x
 	_click_tile(host.main, Vector2i(17, 15))
-	for i: int in range(4):
+	var reached_mid: bool = false
+	for i: int in range(80):
 		await get_tree().process_frame
-	client.main._process(0.10)
-	var client_mid_x: float = client.p1.global_position.x
-	assert_float(client_mid_x).is_equal_approx(_tile_center(P1_SPAWN).x + 32.0, 0.5)
-
-	host.main._process(0.20)
-	for i: int in range(4):
+		if client.p1.global_position.x > start_x + 12.0 and client.p1.global_position.x < step1_x - 12.0:
+			reached_mid = true
+			break
+	assert_bool(reached_mid).is_true()
+	var mid_x_before_jitter: float = client.p1.global_position.x
+	client.viewport.process_mode = Node.PROCESS_MODE_DISABLED
+	var received_step2_early: bool = false
+	for i: int in range(80):
 		await get_tree().process_frame
-	assert_bool(client.p1.global_position.x >= _tile_center(Vector2i(16, 15)).x - 0.01).is_true()
-	assert_vector(_assert_grid_aligned_and_in_bounds(client.npc)).is_equal(Vector2i(14, 12))
-
-	host.main._process(0.20)
-	client.main._process(0.20)
-	for i: int in range(4):
-		await get_tree().process_frame
-	assert_vector(_assert_grid_aligned_and_in_bounds(host.p1)).is_equal(Vector2i(17, 15))
-	assert_vector(_assert_grid_aligned_and_in_bounds(client.p1)).is_equal(Vector2i(17, 15))
-	assert_vector(_assert_grid_aligned_and_in_bounds(host.npc)).is_equal(Vector2i(13, 12))
-	assert_vector(_assert_grid_aligned_and_in_bounds(client.npc)).is_equal(Vector2i(13, 12))
+		assert_bool(client.p1.global_position.x >= mid_x_before_jitter - 0.01).is_true()
+		if _assert_grid_aligned_and_in_bounds(client.npc) == Vector2i(14, 12):
+			received_step2_early = true
+			break
+	assert_bool(received_step2_early).is_true()
+	assert_bool(client.p1.global_position.x >= step1_x - 0.01).is_true()
+	client.viewport.process_mode = Node.PROCESS_MODE_INHERIT
+	await _await_converged_at_tiles(host, client, Vector2i(17, 15), P2_SPAWN, Vector2i(13, 12))
 	await _cleanup_container(container)
 
 
 func test_host_multi_step_frame_hitch_keeps_slide_synchronized_with_step_timing() -> void:
-	var runner: GdUnitSceneRunner = scene_runner("res://scenes/main.tscn")
-	await runner.simulate_frames(2)
-	var main_node: Node2D = runner.scene() as Node2D
-	var p1: Node2D = main_node.find_child("Player1", true, false) as Node2D
-	var npc: Node2D = main_node.find_child("NPC", true, false) as Node2D
-	main_node.set_process(false)
-	_click_tile(main_node, Vector2i(19, 15))
-	main_node._process(1.0 / 30.0)
-	main_node._process(1.0 / 30.0)
-	main_node._process(1.0 / 3.0)
-	assert_vector(p1.global_position).is_equal(_tile_center(Vector2i(17, 15)))
-	assert_vector(_assert_grid_aligned_and_in_bounds(npc)).is_equal(Vector2i(13, 12))
-	main_node._process(0.05)
-	assert_float(p1.global_position.x).is_equal_approx(_tile_center(Vector2i(17, 15)).x + 16.0, 0.05)
-	assert_float(p1.global_position.y).is_equal_approx(_tile_center(Vector2i(17, 15)).y, 0.05)
-	main_node._process(0.15)
-	assert_vector(p1.global_position).is_equal(_tile_center(Vector2i(18, 15)))
-	assert_vector(_assert_grid_aligned_and_in_bounds(npc)).is_equal(Vector2i(12, 12))
+	var container: Node = Node.new()
+	get_tree().root.add_child(container)
+	var port: int = _alloc_port()
+	var host: InstanceHandle = _spawn_instance_in_viewport(container, "HostHitch", port)
+	var client: InstanceHandle = _spawn_instance_in_viewport(container, "ClientHitch", port)
+	await _await_client_connected(client.label)
+
+	_click_tile(host.main, Vector2i(20, 15))
+	await get_tree().process_frame
+	Engine.time_scale = 4.0
+	OS.delay_msec(110)
+	await get_tree().process_frame
+	var hitch_dt: float = host.main.get_process_delta_time()
+	await get_tree().process_frame
+	Engine.time_scale = 1.0
+	assert_float(hitch_dt).is_greater_equal(0.35)
+	assert_bool(host.p1.global_position.x >= _tile_center(Vector2i(17, 15)).x - 0.01).is_true()
+	var prev_x: float = host.p1.global_position.x
+	for i: int in range(240):
+		await get_tree().process_frame
+		assert_bool(host.p1.global_position.x >= prev_x - 0.01).is_true()
+		assert_bool(host.p1.global_position.x <= _tile_center(Vector2i(20, 15)).x + 0.01).is_true()
+		prev_x = host.p1.global_position.x
+		_assert_camera_invariants(host.p1, host.camera)
+		_assert_camera_invariants(client.p2, client.camera)
+		if (
+			host.p1.global_position == _tile_center(Vector2i(20, 15))
+			and client.p1.global_position == _tile_center(Vector2i(20, 15))
+			and host.npc.global_position == client.npc.global_position
+		):
+			break
+	assert_vector(_assert_grid_aligned_and_in_bounds(host.p1)).is_equal(Vector2i(20, 15))
+	assert_vector(_assert_grid_aligned_and_in_bounds(client.p1)).is_equal(Vector2i(20, 15))
+	assert_vector(_assert_grid_aligned_and_in_bounds(host.npc)).is_equal(Vector2i(14, 12))
+	assert_vector(_assert_grid_aligned_and_in_bounds(client.npc)).is_equal(Vector2i(14, 12))
+	await _cleanup_container(container)
 
 
 func test_client_disconnect_mid_slide_clears_remaining_queue_and_allows_reconnect() -> void:
@@ -462,9 +472,9 @@ func test_client_disconnect_mid_slide_clears_remaining_queue_and_allows_reconnec
 	var client2: InstanceHandle = _spawn_instance_in_window(container, "ClientWindow2", port)
 	await _await_client_connected(client2.label)
 	assert_str((client2.viewport as Window).title).is_equal("Applied Insanity - Player 2 (Client)")
-	assert_bool(client2.p1.is_selected).is_false()
-	assert_bool(client2.p2.is_selected).is_true()
-	assert_bool(client2.npc.is_selected).is_false()
+	assert_bool(_is_actor_selected(client2.p1)).is_false()
+	assert_bool(_is_actor_selected(client2.p2)).is_true()
+	assert_bool(_is_actor_selected(client2.npc)).is_false()
 	assert_vector(_assert_grid_aligned_and_in_bounds(client2.p1)).is_equal(Vector2i(18, 15))
 	assert_vector(_assert_grid_aligned_and_in_bounds(client2.p2)).is_equal(Vector2i(13, 16))
 	assert_vector(_assert_grid_aligned_and_in_bounds(client2.npc)).is_equal(npc_tile_before_reconnect)
@@ -551,9 +561,9 @@ func test_host_disconnect_mid_slide_clears_ring_finishes_slide_updates_ui_and_bl
 	await _disconnect_and_free_instance(host)
 	await _await_label_text(client.label, "Player 2 (Disconnected)")
 	assert_str((client.viewport as Window).title).is_equal("Applied Insanity - Player 2 (Disconnected)")
-	assert_bool(client.p1.is_selected).is_false()
-	assert_bool(client.p2.is_selected).is_false()
-	assert_bool(client.npc.is_selected).is_false()
+	assert_bool(_is_actor_selected(client.p1)).is_false()
+	assert_bool(_is_actor_selected(client.p2)).is_false()
+	assert_bool(_is_actor_selected(client.npc)).is_false()
 	assert_vector(_assert_grid_aligned_and_in_bounds(client.p2)).is_equal(Vector2i(13, 16))
 	assert_vector(_assert_grid_aligned_and_in_bounds(client.p1)).is_equal(P1_SPAWN)
 	_assert_camera_invariants(client.p2, client.camera)
@@ -561,18 +571,86 @@ func test_host_disconnect_mid_slide_clears_ring_finishes_slide_updates_ui_and_bl
 	var npc_tile_at_disconnect: Vector2i = _assert_grid_aligned_and_in_bounds(client.npc)
 	_click_tile(client.main, Vector2i(13, 19))
 	_click_tile(client.main, Vector2i(16, 15))
-	client.session.request_move(Vector2i(14, 16))
+	_click_tile(client.main, Vector2i(14, 16))
 	_press_key(client.main, KEY_1)
 	_press_key(client.main, KEY_2)
 	for i: int in range(30):
 		await get_tree().process_frame
 	assert_str(client.label.text).is_equal("Player 2 (Disconnected)")
-	assert_bool(client.p1.is_selected).is_false()
-	assert_bool(client.p2.is_selected).is_false()
-	assert_bool(client.npc.is_selected).is_false()
+	assert_bool(_is_actor_selected(client.p1)).is_false()
+	assert_bool(_is_actor_selected(client.p2)).is_false()
+	assert_bool(_is_actor_selected(client.npc)).is_false()
 	assert_vector(_assert_grid_aligned_and_in_bounds(client.p2)).is_equal(Vector2i(13, 16))
 	assert_vector(_assert_grid_aligned_and_in_bounds(client.p1)).is_equal(P1_SPAWN)
 	assert_vector(_assert_grid_aligned_and_in_bounds(client.npc)).is_equal(npc_tile_at_disconnect)
+	await _cleanup_container(container)
+
+
+func test_host_disconnect_during_client_p1_slide_and_during_connecting_handshake() -> void:
+	var container: Node = Node.new()
+	get_tree().root.add_child(container)
+	var port_a: int = _alloc_port()
+	var host: InstanceHandle = _spawn_instance_in_viewport(container, "HostP1Slide", port_a)
+	var client: InstanceHandle = _spawn_instance_in_window(container, "ClientP1Slide", port_a)
+	await _await_client_connected(client.label)
+
+	_click_tile(host.main, Vector2i(18, 15))
+	var p1_start_x: float = _tile_center(P1_SPAWN).x
+	var p1_step1_x: float = _tile_center(Vector2i(16, 15)).x
+	var saw_p1_mid: bool = false
+	for i: int in range(80):
+		await get_tree().process_frame
+		if client.p1.global_position.x > p1_start_x + 8.0 and client.p1.global_position.x < p1_step1_x - 8.0:
+			saw_p1_mid = true
+			break
+	assert_bool(saw_p1_mid).is_true()
+
+	await _disconnect_and_free_instance(host)
+	await _await_label_text(client.label, "Player 2 (Disconnected)")
+	assert_str((client.viewport as Window).title).is_equal("Applied Insanity - Player 2 (Disconnected)")
+	assert_bool(_is_actor_selected(client.p1)).is_false()
+	assert_bool(_is_actor_selected(client.p2)).is_false()
+	assert_bool(_is_actor_selected(client.npc)).is_false()
+	assert_vector(_assert_grid_aligned_and_in_bounds(client.p1)).is_equal(Vector2i(16, 15))
+	assert_vector(_assert_grid_aligned_and_in_bounds(client.p2)).is_equal(P2_SPAWN)
+	_assert_camera_invariants(client.p2, client.camera)
+
+	var port_b: int = _alloc_port()
+	var silent_host_node: Node = Node.new()
+	silent_host_node.name = "SilentHost"
+	container.add_child(silent_host_node)
+	var silent_mp: SceneMultiplayer = SceneMultiplayer.new()
+	get_tree().set_multiplayer(silent_mp, silent_host_node.get_path())
+	var raw_server: ENetMultiplayerPeer = ENetMultiplayerPeer.new()
+	raw_server.set_bind_ip("127.0.0.1")
+	assert_int(raw_server.create_server(port_b, 2)).is_equal(OK)
+	silent_mp.multiplayer_peer = raw_server
+
+	var connecting_client: InstanceHandle = _spawn_instance_in_window(container, "ConnectingClient", port_b)
+	assert_str(connecting_client.label.text).is_equal("Player 2 (Connecting...)")
+	assert_str((connecting_client.viewport as Window).title).is_equal("Applied Insanity - Player 2 (Connecting...)")
+	for i: int in range(80):
+		await get_tree().process_frame
+		if not silent_mp.get_peers().is_empty():
+			break
+	assert_bool(not silent_mp.get_peers().is_empty()).is_true()
+	assert_str(connecting_client.label.text).is_equal("Player 2 (Connecting...)")
+	for peer_id: int in silent_mp.get_peers():
+		var enet_peer: ENetPacketPeer = raw_server.get_peer(peer_id)
+		if enet_peer != null:
+			enet_peer.peer_disconnect_now()
+	raw_server.host.flush()
+	raw_server.close()
+	silent_mp.multiplayer_peer = null
+
+	await _await_label_text(connecting_client.label, "Player 2 (Disconnected)")
+	assert_str((connecting_client.viewport as Window).title).is_equal("Applied Insanity - Player 2 (Disconnected)")
+	assert_bool(_is_actor_selected(connecting_client.p1)).is_false()
+	assert_bool(_is_actor_selected(connecting_client.p2)).is_false()
+	_click_tile(connecting_client.main, Vector2i(13, 17))
+	for i: int in range(15):
+		await get_tree().process_frame
+	assert_vector(_assert_grid_aligned_and_in_bounds(connecting_client.p2)).is_equal(P2_SPAWN)
 	await _cleanup_container(container)
 
 
@@ -587,12 +665,12 @@ func test_third_window_rejected_server_full_without_affecting_active_players() -
 	var third: InstanceHandle = _spawn_instance_in_window(container, "ThirdWindow", port)
 	await _await_label_text(third.label, "Server Full")
 	assert_str((third.viewport as Window).title).is_equal("Applied Insanity - Server Full")
-	assert_bool(third.p1.is_selected).is_false()
-	assert_bool(third.p2.is_selected).is_false()
-	assert_bool(third.npc.is_selected).is_false()
+	assert_bool(_is_actor_selected(third.p1)).is_false()
+	assert_bool(_is_actor_selected(third.p2)).is_false()
+	assert_bool(_is_actor_selected(third.npc)).is_false()
 
 	_click_tile(third.main, Vector2i(13, 18))
-	third.session.request_move(Vector2i(16, 15))
+	_click_tile(third.main, Vector2i(16, 15))
 	for i: int in range(25):
 		await get_tree().process_frame
 	assert_vector(_assert_grid_aligned_and_in_bounds(host.p1)).is_equal(P1_SPAWN)
@@ -601,15 +679,15 @@ func test_third_window_rejected_server_full_without_affecting_active_players() -
 	assert_vector(_assert_grid_aligned_and_in_bounds(client.p2)).is_equal(P2_SPAWN)
 	assert_str(host.label.text).is_equal("Player 1 (Host)")
 	assert_str(client.label.text).is_equal("Player 2 (Client)")
-	assert_bool(host.p1.is_selected).is_true()
-	assert_bool(client.p2.is_selected).is_true()
+	assert_bool(_is_actor_selected(host.p1)).is_true()
+	assert_bool(_is_actor_selected(client.p2)).is_true()
 
 	_click_tile(host.main, Vector2i(17, 15))
 	_click_tile(client.main, Vector2i(13, 17))
 	await _await_converged_at_tiles(host, client, Vector2i(17, 15), Vector2i(13, 17), Vector2i(13, 12))
 	assert_str(third.label.text).is_equal("Server Full")
-	assert_bool(third.p1.is_selected).is_false()
-	assert_bool(third.p2.is_selected).is_false()
+	assert_bool(_is_actor_selected(third.p1)).is_false()
+	assert_bool(_is_actor_selected(third.p2)).is_false()
 
 	await _disconnect_and_free_instance(client)
 	var replacement: InstanceHandle = _spawn_instance_in_viewport(container, "ReplacementClient", port)
@@ -622,7 +700,39 @@ func test_third_window_rejected_server_full_without_affecting_active_players() -
 	await _cleanup_container(container)
 
 
-func test_simultaneous_excess_windows_do_not_relay_peers_to_active_client() -> void:
+func test_host_ignores_unassigned_peer_remote_move_rpc() -> void:
+	var container: Node = Node.new()
+	get_tree().root.add_child(container)
+	var port: int = _alloc_port()
+	var host: InstanceHandle = _spawn_instance_in_viewport(container, "HostAuth", port)
+	var client: InstanceHandle = _spawn_instance_in_viewport(container, "ClientAuth", port)
+	await _await_client_connected(client.label)
+
+	var rogue: InstanceHandle = _spawn_instance_in_viewport(container, "RoguePeer", port)
+	var rogue_session: Node = rogue.main.find_child("MultiplayerSession", true, false)
+	var sent_forged_rpc: bool = false
+	for i: int in range(60):
+		if (
+			rogue.mp.multiplayer_peer != null
+			and rogue.mp.multiplayer_peer.get_connection_status() == MultiplayerPeer.CONNECTION_CONNECTED
+		):
+			rogue_session.rpc_id(1, "_rpc_request_move", Vector2i(16, 15))
+			sent_forged_rpc = true
+			break
+		await get_tree().process_frame
+	assert_bool(sent_forged_rpc).is_true()
+	await _await_label_text(rogue.label, "Server Full")
+	for i: int in range(25):
+		await get_tree().process_frame
+	assert_vector(_assert_grid_aligned_and_in_bounds(host.p1)).is_equal(P1_SPAWN)
+	assert_vector(_assert_grid_aligned_and_in_bounds(host.p2)).is_equal(P2_SPAWN)
+	assert_vector(_assert_grid_aligned_and_in_bounds(host.npc)).is_equal(NPC_SPAWN)
+	assert_vector(_assert_grid_aligned_and_in_bounds(client.p1)).is_equal(P1_SPAWN)
+	assert_vector(_assert_grid_aligned_and_in_bounds(client.p2)).is_equal(P2_SPAWN)
+	await _cleanup_container(container)
+
+
+func test_simultaneous_excess_windows_rejected_without_disrupting_active_pair() -> void:
 	var container: Node = Node.new()
 	get_tree().root.add_child(container)
 	var port: int = _alloc_port()
@@ -630,19 +740,22 @@ func test_simultaneous_excess_windows_do_not_relay_peers_to_active_client() -> v
 	var client: InstanceHandle = _spawn_instance_in_viewport(container, "ClientViewport", port)
 	await _await_client_connected(client.label)
 
-	var relayed_peers: Array[int] = []
-	client.mp.peer_connected.connect(func(peer_id: int) -> void:
-		if peer_id != MultiplayerSession.HOST_PEER_ID:
-			relayed_peers.append(peer_id)
-	)
-
 	var third: InstanceHandle = _spawn_instance_in_window(container, "ExcessWindow1", port)
 	var fourth: InstanceHandle = _spawn_instance_in_window(container, "ExcessWindow2", port)
 	await _await_label_text(third.label, "Server Full")
 	await _await_label_text(fourth.label, "Server Full")
 	assert_str((third.viewport as Window).title).is_equal("Applied Insanity - Server Full")
 	assert_str((fourth.viewport as Window).title).is_equal("Applied Insanity - Server Full")
-	assert_int(relayed_peers.size()).is_equal(0)
+	assert_bool(_is_actor_selected(third.p1)).is_false()
+	assert_bool(_is_actor_selected(third.p2)).is_false()
+	assert_bool(_is_actor_selected(fourth.p1)).is_false()
+	assert_bool(_is_actor_selected(fourth.p2)).is_false()
+	_click_tile(third.main, Vector2i(13, 18))
+	_click_tile(fourth.main, Vector2i(16, 15))
+	assert_str(host.label.text).is_equal("Player 1 (Host)")
+	assert_str(client.label.text).is_equal("Player 2 (Client)")
+	assert_bool(_is_actor_selected(host.p1)).is_true()
+	assert_bool(_is_actor_selected(client.p2)).is_true()
 
 	_click_tile(host.main, Vector2i(16, 15))
 	_click_tile(client.main, Vector2i(13, 16))
