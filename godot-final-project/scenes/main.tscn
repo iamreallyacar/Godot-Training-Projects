@@ -41,7 +41,7 @@ script = ExtResource("4_session")
 [node name="StatusLabel" type="Label" parent="StatusLayer"]
 offset_left = 12.0
 offset_top = 10.0
-offset_right = 320.0
+offset_right = 380.0
 offset_bottom = 42.0
 mouse_filter = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)

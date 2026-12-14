@@ -12,6 +12,8 @@ enum SessionState {
 	HOSTING,
 	CONNECTING,
 	CONNECTED,
+	DISCONNECTED,
+	SERVER_FULL,
 }
 
 signal session_state_changed(state: SessionState, assigned_player_id: int)
@@ -55,12 +57,7 @@ func start_session() -> void:
 
 
 func stop_session() -> void:
-	_disconnect_multiplayer_signals()
-	if _peer != null:
-		_peer.close()
-		if is_inside_tree() and multiplayer.multiplayer_peer == _peer:
-			multiplayer.multiplayer_peer = null
-		_peer = null
+	_teardown_transport(true)
 	_simulation = null
 	_peer_to_player.clear()
 	_step_in_progress = false
@@ -104,11 +101,13 @@ func _is_port_available(address: String, target_port: int) -> bool:
 func _try_start_host() -> bool:
 	var server_peer: ENetMultiplayerPeer = ENetMultiplayerPeer.new()
 	server_peer.set_bind_ip(bind_address)
-	var err: Error = server_peer.create_server(port, GridConfig.MAX_CLIENTS)
+	var err: Error = server_peer.create_server(port, GridConfig.MAX_TRANSPORT_PEERS)
 	if err != OK:
 		server_peer.close()
 		return false
 	_peer = server_peer
+	if multiplayer is SceneMultiplayer:
+		(multiplayer as SceneMultiplayer).server_relay = false
 	multiplayer.multiplayer_peer = _peer
 	_simulation = TurnSimulation.new()
 	_peer_to_player.clear()
@@ -126,7 +125,8 @@ func _start_client() -> void:
 	var err: Error = client_peer.create_client(bind_address, port)
 	if err != OK:
 		client_peer.close()
-		_set_session_state(SessionState.IDLE, UNASSIGNED_PLAYER_ID)
+		_disconnect_multiplayer_signals()
+		_set_session_state(SessionState.DISCONNECTED, UNASSIGNED_PLAYER_ID)
 		return
 	_peer = client_peer
 	multiplayer.multiplayer_peer = _peer
@@ -137,30 +137,108 @@ func _start_client() -> void:
 	_set_session_state(SessionState.CONNECTING, UNASSIGNED_PLAYER_ID)
 
 
+func _teardown_transport(notify_peers: bool) -> void:
+	_disconnect_multiplayer_signals()
+	if _peer == null:
+		return
+	if notify_peers and _peer.host != null:
+		if _state == SessionState.HOSTING:
+			var peer_ids: PackedInt32Array = PackedInt32Array()
+			if is_inside_tree() and multiplayer.multiplayer_peer == _peer:
+				peer_ids = multiplayer.get_peers()
+			else:
+				for known_peer_id: int in _peer_to_player.keys():
+					if known_peer_id != HOST_PEER_ID:
+						peer_ids.append(known_peer_id)
+			for remote_peer_id: int in peer_ids:
+				var enet_peer: ENetPacketPeer = _peer.get_peer(remote_peer_id)
+				if enet_peer != null:
+					enet_peer.peer_disconnect_now()
+			_peer.host.flush()
+		elif _state == SessionState.CONNECTED or _state == SessionState.CONNECTING:
+			if _peer.get_connection_status() == MultiplayerPeer.CONNECTION_CONNECTED:
+				var host_enet_peer: ENetPacketPeer = _peer.get_peer(HOST_PEER_ID)
+				if host_enet_peer != null:
+					host_enet_peer.peer_disconnect_now()
+				_peer.host.flush()
+	_peer.close()
+	if is_inside_tree() and multiplayer.multiplayer_peer == _peer:
+		multiplayer.multiplayer_peer = null
+	_peer = null
+
+
 func _connect_multiplayer_signals() -> void:
 	if _signals_connected:
 		return
 	multiplayer.peer_connected.connect(_on_peer_connected)
+	multiplayer.peer_disconnected.connect(_on_peer_disconnected)
+	multiplayer.server_disconnected.connect(_on_server_disconnected)
+	multiplayer.connection_failed.connect(_on_connection_failed)
 	_signals_connected = true
 
 
 func _disconnect_multiplayer_signals() -> void:
 	if not _signals_connected:
 		return
-	if is_inside_tree() and multiplayer.peer_connected.is_connected(_on_peer_connected):
-		multiplayer.peer_connected.disconnect(_on_peer_connected)
+	if is_inside_tree():
+		if multiplayer.peer_connected.is_connected(_on_peer_connected):
+			multiplayer.peer_connected.disconnect(_on_peer_connected)
+		if multiplayer.peer_disconnected.is_connected(_on_peer_disconnected):
+			multiplayer.peer_disconnected.disconnect(_on_peer_disconnected)
+		if multiplayer.server_disconnected.is_connected(_on_server_disconnected):
+			multiplayer.server_disconnected.disconnect(_on_server_disconnected)
+		if multiplayer.connection_failed.is_connected(_on_connection_failed):
+			multiplayer.connection_failed.disconnect(_on_connection_failed)
 	_signals_connected = false
 
 
 func _on_peer_connected(peer_id: int) -> void:
 	if _state != SessionState.HOSTING or _simulation == null:
 		return
+	var remote_clients: int = _count_assigned_remote_clients()
 	var slot: int = _find_available_player_slot()
-	if slot == UNASSIGNED_PLAYER_ID:
+	if remote_clients >= GridConfig.MAX_CLIENTS or slot == UNASSIGNED_PLAYER_ID:
+		_rpc_reject_server_full.rpc_id(peer_id)
+		if _peer != null:
+			var rejected_peer: ENetPacketPeer = _peer.get_peer(peer_id)
+			if rejected_peer != null:
+				rejected_peer.peer_disconnect_later()
 		return
 	_peer_to_player[peer_id] = slot
 	var packed_tiles: PackedInt32Array = _pack_actor_tiles(_simulation.get_all_actor_tiles())
 	_rpc_receive_snapshot.rpc_id(peer_id, slot, packed_tiles)
+
+
+func _on_peer_disconnected(peer_id: int) -> void:
+	if _state != SessionState.HOSTING or _simulation == null:
+		return
+	if not _peer_to_player.has(peer_id):
+		return
+	var actor_id: int = _peer_to_player[peer_id]
+	_peer_to_player.erase(peer_id)
+	_simulation.clear_actor_queue(actor_id)
+
+
+func _on_server_disconnected() -> void:
+	if _state != SessionState.CONNECTED and _state != SessionState.CONNECTING:
+		return
+	_teardown_transport(false)
+	_set_session_state(SessionState.DISCONNECTED, UNASSIGNED_PLAYER_ID)
+
+
+func _on_connection_failed() -> void:
+	if _state != SessionState.CONNECTING:
+		return
+	_teardown_transport(false)
+	_set_session_state(SessionState.DISCONNECTED, UNASSIGNED_PLAYER_ID)
+
+
+func _count_assigned_remote_clients() -> int:
+	var count: int = 0
+	for peer_id: int in _peer_to_player.keys():
+		if peer_id != HOST_PEER_ID:
+			count += 1
+	return count
 
 
 func _find_available_player_slot() -> int:
@@ -285,6 +363,8 @@ func _rpc_request_move(target_tile: Vector2i) -> void:
 func _rpc_receive_snapshot(assigned_player_id: int, packed_tiles: PackedInt32Array) -> void:
 	if multiplayer.get_remote_sender_id() != HOST_PEER_ID:
 		return
+	if _state != SessionState.CONNECTING and _state != SessionState.CONNECTED:
+		return
 	var actor_tiles: Dictionary[int, Vector2i] = _unpack_actor_tiles(packed_tiles)
 	snapshot_received.emit(actor_tiles)
 	_set_session_state(SessionState.CONNECTED, assigned_player_id)
@@ -294,7 +374,19 @@ func _rpc_receive_snapshot(assigned_player_id: int, packed_tiles: PackedInt32Arr
 func _rpc_apply_resolutions(packed_events: PackedInt32Array) -> void:
 	if multiplayer.get_remote_sender_id() != HOST_PEER_ID:
 		return
+	if _state != SessionState.CONNECTED:
+		return
 	var events: Array[TurnResolution] = _unpack_resolutions(packed_events)
 	if events.is_empty():
 		return
 	resolutions_received.emit(events)
+
+
+@rpc("authority", "call_remote", "reliable")
+func _rpc_reject_server_full() -> void:
+	if multiplayer.get_remote_sender_id() != HOST_PEER_ID:
+		return
+	if _state != SessionState.CONNECTING:
+		return
+	_teardown_transport(true)
+	_set_session_state(SessionState.SERVER_FULL, UNASSIGNED_PLAYER_ID)

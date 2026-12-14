@@ -46,6 +46,12 @@ func get_actor_queue(actor_id: int) -> Array[Vector2i]:
 	return _actors[actor_id].move_queue.duplicate()
 
 
+func clear_actor_queue(actor_id: int) -> void:
+	if not _actors.has(actor_id):
+		return
+	_actors[actor_id].move_queue.clear()
+
+
 func has_queued_moves(actor_id: int) -> bool:
 	return not _actors[actor_id].move_queue.is_empty()
 

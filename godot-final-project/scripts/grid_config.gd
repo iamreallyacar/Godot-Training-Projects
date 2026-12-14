@@ -11,6 +11,7 @@ const STEP_INTERVAL: float = 0.20
 const DEFAULT_BIND_ADDRESS: String = "127.0.0.1"
 const DEFAULT_PORT: int = 7777
 const MAX_CLIENTS: int = 1
+const MAX_TRANSPORT_PEERS: int = 8
 
 const PLAYER_1_ID: int = 1
 const PLAYER_2_ID: int = 2

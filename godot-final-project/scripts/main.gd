@@ -90,6 +90,8 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _on_session_state_changed(state: MultiplayerSession.SessionState, assigned_player_id: int) -> void:
 	_assigned_player_id = assigned_player_id
+	if state == MultiplayerSession.SessionState.DISCONNECTED or state == MultiplayerSession.SessionState.SERVER_FULL:
+		_finish_active_slide()
 	_sync_selection()
 	_sync_status_ui(state)
 	_sync_camera()
@@ -161,6 +163,10 @@ func _sync_status_ui(state: MultiplayerSession.SessionState) -> void:
 			status_text = "Player 2 (Connecting...)"
 		MultiplayerSession.SessionState.CONNECTED:
 			status_text = "Player %d (Client)" % _assigned_player_id
+		MultiplayerSession.SessionState.DISCONNECTED:
+			status_text = "Player 2 (Disconnected)"
+		MultiplayerSession.SessionState.SERVER_FULL:
+			status_text = "Server Full"
 		_:
 			status_text = ""
 	_status_label.text = status_text
