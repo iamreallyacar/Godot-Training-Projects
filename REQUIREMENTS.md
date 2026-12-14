@@ -1,6 +1,20 @@
 # V3.0 Requirements
 
-This document defines the observable behavior and invariants for V3.0 of **Applied Insanity**. Everything outside this specification is governed by the V3.0 Non-Goals in [README.md](README.md).
+This document defines the observable behavior, invariants, and Non-Goals for V3.0 of **Applied Insanity**.
+
+## Non-Goals (V3.0)
+
+The following are explicitly out of scope for V3.0 and must not be added until future milestones:
+
+- Dedicated server runtime mode, online matchmaking, lobbies, IP/port entry forms, NAT traversal, host migration, or more than 2 players (V3.0 ships localhost `ENet` 2-player Host/Client while keeping a dedicated-server-ready authority/view separation)
+- Local `1`/`2` player switching or offline hotseat fallback
+- Startup menus or HUD/UI beyond the minimal top-left role/status label, matching OS window title, and highlight ring on the local player
+- Variable turn speeds, action points, initiative stats, or explicit Wait/End-Turn buttons
+- Static map obstacles, impassable terrain, terrain variety, or procedural map generation (only actor-to-actor tile occupancy blocking is in scope)
+- Diagonal (8-directional) movement
+- Movement easing, character/sprite animations, or NPC movement interpolation (only constant-speed linear sliding for players is in scope; the NPC snaps instantly between tiles)
+- Hover highlights, tile selection outlines, path previews, or click markers
+- Combat, complex NPC AI/behavior trees, items/inventory, audio, save/load, or final art assets
 
 ## 1. Map
 

@@ -214,9 +214,13 @@ def main() -> int:
         print(test_result.stdout)
         if test_result.stderr.strip():
             print(test_result.stderr, file=sys.stderr)
+        test_combined = test_result.stdout + "\n" + test_result.stderr
         if test_result.returncode != 0:
             print(f"gdUnit4 test suite failed with exit code {test_result.returncode}.")
             return test_result.returncode
+        if has_godot_errors(test_combined):
+            print("gdUnit4 test suite logged Godot runtime/script errors.")
+            return 1
 
     print("All verification checks passed.")
     return 0
