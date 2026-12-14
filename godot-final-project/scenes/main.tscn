@@ -1,8 +1,9 @@
-[gd_scene load_steps=4 format=3]
+[gd_scene load_steps=5 format=3]
 
 [ext_resource type="Script" path="res://scripts/main.gd" id="1_main"]
 [ext_resource type="Script" path="res://scripts/plain_map.gd" id="2_map"]
 [ext_resource type="Script" path="res://scripts/actor_view.gd" id="3_actor_view"]
+[ext_resource type="Script" path="res://scripts/multiplayer_session.gd" id="4_session"]
 
 [node name="Main" type="Node2D"]
 script = ExtResource("1_main")
@@ -31,3 +32,19 @@ limit_left = 0
 limit_top = 0
 limit_right = 1920
 limit_bottom = 1920
+
+[node name="MultiplayerSession" type="Node" parent="."]
+script = ExtResource("4_session")
+
+[node name="StatusLayer" type="CanvasLayer" parent="."]
+
+[node name="StatusLabel" type="Label" parent="StatusLayer"]
+offset_left = 12.0
+offset_top = 10.0
+offset_right = 320.0
+offset_bottom = 42.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 20

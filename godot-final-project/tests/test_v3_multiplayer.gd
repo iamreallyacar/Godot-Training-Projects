@@ -1,0 +1,371 @@
+extends GdUnitTestSuite
+
+const TILE_SIZE: int = 64
+const HALF_VIEWPORT_WIDTH: float = 640.0
+const HALF_VIEWPORT_HEIGHT: float = 360.0
+const MAP_PIXEL_WIDTH: float = 1920.0
+const MAP_PIXEL_HEIGHT: float = 1920.0
+
+const P1_SPAWN: Vector2i = Vector2i(15, 15)
+const P2_SPAWN: Vector2i = Vector2i(13, 15)
+const NPC_SPAWN: Vector2i = Vector2i(15, 12)
+
+var _next_port: int = 18100
+
+
+class InstanceHandle:
+	extends RefCounted
+	var viewport: SubViewport
+	var mp: SceneMultiplayer
+	var main: Node2D
+	var session: MultiplayerSession
+	var p1: ActorView
+	var p2: ActorView
+	var npc: ActorView
+	var camera: Camera2D
+	var label: Label
+
+
+func _alloc_port() -> int:
+	var assigned: int = _next_port
+	_next_port += 1
+	return assigned
+
+
+func _tile_center(tile: Vector2i) -> Vector2:
+	return Vector2(float(tile.x * TILE_SIZE) + 32.0, float(tile.y * TILE_SIZE) + 32.0)
+
+
+func _world_to_exact_tile(world_pos: Vector2) -> Vector2i:
+	return Vector2i(floori(world_pos.x / float(TILE_SIZE)), floori(world_pos.y / float(TILE_SIZE)))
+
+
+func _assert_grid_aligned_and_in_bounds(actor: Node2D) -> Vector2i:
+	var tile: Vector2i = _world_to_exact_tile(actor.global_position)
+	assert_bool(tile.x >= 0 and tile.x < 30).is_true()
+	assert_bool(tile.y >= 0 and tile.y < 30).is_true()
+	assert_vector(actor.global_position).is_equal(_tile_center(tile))
+	return tile
+
+
+func _assert_camera_invariants(tracked_player: Node2D, camera: Camera2D) -> void:
+	assert_vector(camera.zoom).is_equal(Vector2.ONE)
+	var center: Vector2 = camera.get_screen_center_position()
+	assert_bool(center.x - HALF_VIEWPORT_WIDTH >= -0.01).is_true()
+	assert_bool(center.x + HALF_VIEWPORT_WIDTH <= MAP_PIXEL_WIDTH + 0.01).is_true()
+	assert_bool(center.y - HALF_VIEWPORT_HEIGHT >= -0.01).is_true()
+	assert_bool(center.y + HALF_VIEWPORT_HEIGHT <= MAP_PIXEL_HEIGHT + 0.01).is_true()
+	var target_pos: Vector2 = tracked_player.global_position
+	var expected_x: float = clampf(target_pos.x, HALF_VIEWPORT_WIDTH, MAP_PIXEL_WIDTH - HALF_VIEWPORT_WIDTH)
+	var expected_y: float = clampf(target_pos.y, HALF_VIEWPORT_HEIGHT, MAP_PIXEL_HEIGHT - HALF_VIEWPORT_HEIGHT)
+	assert_float(center.x).is_equal_approx(expected_x, 0.5)
+	assert_float(center.y).is_equal_approx(expected_y, 0.5)
+
+
+func _spawn_instance_in_viewport(container: Node, instance_name: String, port: int) -> InstanceHandle:
+	var vp: SubViewport = SubViewport.new()
+	vp.name = instance_name
+	vp.size = Vector2i(1280, 720)
+	vp.handle_input_locally = true
+	vp.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+	container.add_child(vp)
+	var mp: SceneMultiplayer = SceneMultiplayer.new()
+	get_tree().set_multiplayer(mp, vp.get_path())
+	var packed_scene: PackedScene = load("res://scenes/main.tscn") as PackedScene
+	var main_node: Node2D = packed_scene.instantiate() as Node2D
+	var session: MultiplayerSession = main_node.find_child("MultiplayerSession", true, false) as MultiplayerSession
+	session.port = port
+	vp.add_child(main_node)
+	var handle: InstanceHandle = InstanceHandle.new()
+	handle.viewport = vp
+	handle.mp = mp
+	handle.main = main_node
+	handle.session = session
+	handle.p1 = main_node.find_child("Player1", true, false) as ActorView
+	handle.p2 = main_node.find_child("Player2", true, false) as ActorView
+	handle.npc = main_node.find_child("NPC", true, false) as ActorView
+	handle.camera = main_node.find_child("Camera2D", true, false) as Camera2D
+	handle.label = main_node.find_child("StatusLabel", true, false) as Label
+	return handle
+
+
+func _cleanup_container(container: Node) -> void:
+	for child: Node in container.get_children():
+		get_tree().set_multiplayer(null, child.get_path())
+	container.queue_free()
+	await get_tree().process_frame
+	await get_tree().process_frame
+
+
+func _click_tile(main_node: Node2D, tile: Vector2i, button: MouseButton = MOUSE_BUTTON_LEFT) -> void:
+	var world_pos: Vector2 = _tile_center(tile)
+	var viewport_pos: Vector2 = main_node.get_canvas_transform() * world_pos
+	var press_event: InputEventMouseButton = InputEventMouseButton.new()
+	press_event.button_index = button
+	press_event.pressed = true
+	press_event.position = viewport_pos
+	main_node.get_viewport().push_input(press_event, true)
+	var release_event: InputEventMouseButton = InputEventMouseButton.new()
+	release_event.button_index = button
+	release_event.pressed = false
+	release_event.position = viewport_pos
+	main_node.get_viewport().push_input(release_event, true)
+
+
+func _press_key(main_node: Node2D, keycode: Key) -> void:
+	var press_event: InputEventKey = InputEventKey.new()
+	press_event.keycode = keycode
+	press_event.physical_keycode = keycode
+	press_event.pressed = true
+	main_node.get_viewport().push_input(press_event, true)
+	var release_event: InputEventKey = InputEventKey.new()
+	release_event.keycode = keycode
+	release_event.physical_keycode = keycode
+	release_event.pressed = false
+	main_node.get_viewport().push_input(release_event, true)
+
+
+func _await_client_connected(client_label: Label, max_frames: int = 120) -> void:
+	for i: int in range(max_frames):
+		if client_label.text == "Player 2 (Client)":
+			return
+		await get_tree().process_frame
+	assert_str(client_label.text).is_equal("Player 2 (Client)")
+
+
+func _await_converged_at_tiles(
+	host: InstanceHandle,
+	client: InstanceHandle,
+	expected_p1: Vector2i,
+	expected_p2: Vector2i,
+	expected_npc: Vector2i,
+	max_frames: int = 400
+) -> void:
+	var target_p1_pos: Vector2 = _tile_center(expected_p1)
+	var target_p2_pos: Vector2 = _tile_center(expected_p2)
+	var target_npc_pos: Vector2 = _tile_center(expected_npc)
+	for i: int in range(max_frames):
+		await get_tree().process_frame
+		_assert_camera_invariants(host.p1, host.camera)
+		_assert_camera_invariants(client.p2, client.camera)
+		var host_done: bool = (
+			host.p1.global_position == target_p1_pos
+			and host.p2.global_position == target_p2_pos
+			and host.npc.global_position == target_npc_pos
+		)
+		var client_done: bool = (
+			client.p1.global_position == target_p1_pos
+			and client.p2.global_position == target_p2_pos
+			and client.npc.global_position == target_npc_pos
+		)
+		if host_done and client_done:
+			break
+	assert_vector(host.p1.global_position).is_equal(target_p1_pos)
+	assert_vector(host.p2.global_position).is_equal(target_p2_pos)
+	assert_vector(host.npc.global_position).is_equal(target_npc_pos)
+	assert_vector(client.p1.global_position).is_equal(target_p1_pos)
+	assert_vector(client.p2.global_position).is_equal(target_p2_pos)
+	assert_vector(client.npc.global_position).is_equal(target_npc_pos)
+
+
+func test_auto_host_auto_join_labels_window_title_and_connecting_input_gate() -> void:
+	var runner: GdUnitSceneRunner = scene_runner("res://scenes/main.tscn")
+	await runner.simulate_frames(2)
+	var root_main: Node2D = runner.scene() as Node2D
+	var root_label: Label = root_main.find_child("StatusLabel", true, false) as Label
+	assert_str(root_label.text).is_equal("Player 1 (Host)")
+	assert_str(root_main.get_window().title).is_equal("Applied Insanity - Player 1 (Host)")
+	root_main.queue_free()
+	await runner.simulate_frames(2)
+
+	var container: Node = Node.new()
+	get_tree().root.add_child(container)
+	var port: int = _alloc_port()
+	var host: InstanceHandle = _spawn_instance_in_viewport(container, "HostViewport", port)
+	assert_str(host.label.text).is_equal("Player 1 (Host)")
+	assert_bool(host.p1.is_selected).is_true()
+	assert_bool(host.p2.is_selected).is_false()
+	assert_bool(host.npc.is_selected).is_false()
+
+	var client: InstanceHandle = _spawn_instance_in_viewport(container, "ClientViewport", port)
+	assert_str(client.label.text).is_equal("Player 2 (Connecting...)")
+	assert_bool(client.p1.is_selected).is_false()
+	assert_bool(client.p2.is_selected).is_false()
+	assert_bool(client.npc.is_selected).is_false()
+	_click_tile(client.main, Vector2i(13, 18))
+	client.session.request_move(Vector2i(13, 19))
+
+	await _await_client_connected(client.label)
+	assert_bool(client.p1.is_selected).is_false()
+	assert_bool(client.p2.is_selected).is_true()
+	assert_bool(client.npc.is_selected).is_false()
+	_assert_camera_invariants(host.p1, host.camera)
+	_assert_camera_invariants(client.p2, client.camera)
+	for i: int in range(25):
+		await get_tree().process_frame
+	assert_vector(_assert_grid_aligned_and_in_bounds(host.p2)).is_equal(P2_SPAWN)
+	assert_vector(_assert_grid_aligned_and_in_bounds(client.p2)).is_equal(P2_SPAWN)
+	await _cleanup_container(container)
+
+
+func test_host_independent_play_late_join_sync_and_mid_slide_join() -> void:
+	var container: Node = Node.new()
+	get_tree().root.add_child(container)
+	var port: int = _alloc_port()
+	var host: InstanceHandle = _spawn_instance_in_viewport(container, "HostViewport", port)
+
+	_click_tile(host.main, Vector2i(18, 15))
+	for i: int in range(180):
+		await get_tree().process_frame
+		if host.p1.global_position == _tile_center(Vector2i(18, 15)):
+			break
+	assert_vector(_assert_grid_aligned_and_in_bounds(host.p1)).is_equal(Vector2i(18, 15))
+	assert_vector(_assert_grid_aligned_and_in_bounds(host.p2)).is_equal(P2_SPAWN)
+	assert_vector(_assert_grid_aligned_and_in_bounds(host.npc)).is_equal(Vector2i(12, 12))
+
+	_click_tile(host.main, Vector2i(21, 15))
+	await get_tree().process_frame
+	await get_tree().process_frame
+	var client: InstanceHandle = _spawn_instance_in_viewport(container, "ClientViewport", port)
+	await _await_client_connected(client.label)
+	await _await_converged_at_tiles(host, client, Vector2i(21, 15), P2_SPAWN, Vector2i(15, 12))
+
+	_click_tile(client.main, Vector2i(13, 17))
+	await _await_converged_at_tiles(host, client, Vector2i(21, 15), Vector2i(13, 17), Vector2i(17, 12))
+	await _cleanup_container(container)
+
+
+func test_no_local_switching_and_ownership_isolation_across_windows() -> void:
+	var container: Node = Node.new()
+	get_tree().root.add_child(container)
+	var port: int = _alloc_port()
+	var host: InstanceHandle = _spawn_instance_in_viewport(container, "HostViewport", port)
+	var client: InstanceHandle = _spawn_instance_in_viewport(container, "ClientViewport", port)
+	await _await_client_connected(client.label)
+
+	_press_key(host.main, KEY_2)
+	_press_key(client.main, KEY_1)
+	await get_tree().process_frame
+	assert_bool(host.p1.is_selected).is_true()
+	assert_bool(host.p2.is_selected).is_false()
+	assert_bool(client.p1.is_selected).is_false()
+	assert_bool(client.p2.is_selected).is_true()
+	_assert_camera_invariants(host.p1, host.camera)
+	_assert_camera_invariants(client.p2, client.camera)
+
+	_click_tile(host.main, Vector2i(16, 15))
+	await _await_converged_at_tiles(host, client, Vector2i(16, 15), P2_SPAWN, Vector2i(14, 12))
+
+	_click_tile(client.main, Vector2i(13, 16))
+	await _await_converged_at_tiles(host, client, Vector2i(16, 15), Vector2i(13, 16), Vector2i(13, 12))
+	_click_tile(client.main, Vector2i(16, 15))
+	for i: int in range(25):
+		await get_tree().process_frame
+	assert_vector(_assert_grid_aligned_and_in_bounds(host.p1)).is_equal(Vector2i(16, 15))
+	assert_vector(_assert_grid_aligned_and_in_bounds(host.p2)).is_equal(Vector2i(13, 16))
+	assert_vector(_assert_grid_aligned_and_in_bounds(client.p1)).is_equal(Vector2i(16, 15))
+	assert_vector(_assert_grid_aligned_and_in_bounds(client.p2)).is_equal(Vector2i(13, 16))
+	await _cleanup_container(container)
+
+
+func test_top_left_corner_click_under_status_label_moves_player() -> void:
+	var runner: GdUnitSceneRunner = scene_runner("res://scenes/main.tscn")
+	runner.set_time_factor(4.0)
+	await runner.simulate_frames(2)
+	var main_node: Node2D = runner.scene() as Node2D
+	var p1: Node2D = main_node.find_child("Player1", true, false) as Node2D
+	var status_label: Label = main_node.find_child("StatusLabel", true, false) as Label
+	assert_int(status_label.mouse_filter).is_equal(Control.MOUSE_FILTER_IGNORE)
+	_click_tile(main_node, Vector2i(0, 15))
+	for i: int in range(600):
+		await runner.simulate_frames(1)
+		if p1.global_position == _tile_center(Vector2i(0, 15)):
+			break
+	assert_vector(p1.global_position).is_equal(_tile_center(Vector2i(0, 15)))
+	_click_tile(main_node, Vector2i(0, 0))
+	for i: int in range(600):
+		await runner.simulate_frames(1)
+		if p1.global_position == _tile_center(Vector2i(0, 0)):
+			break
+	assert_vector(p1.global_position).is_equal(_tile_center(Vector2i(0, 0)))
+
+
+func test_client_window_title_updates_from_connecting_to_connected() -> void:
+	var container: Node = Node.new()
+	get_tree().root.add_child(container)
+	var port: int = _alloc_port()
+	var host: InstanceHandle = _spawn_instance_in_viewport(container, "HostViewport", port)
+	assert_str(host.label.text).is_equal("Player 1 (Host)")
+
+	var client_window: Window = Window.new()
+	client_window.name = "ClientWindow"
+	client_window.size = Vector2i(1280, 720)
+	container.add_child(client_window)
+	var client_mp: SceneMultiplayer = SceneMultiplayer.new()
+	get_tree().set_multiplayer(client_mp, client_window.get_path())
+	var packed_scene: PackedScene = load("res://scenes/main.tscn") as PackedScene
+	var client_main: Node2D = packed_scene.instantiate() as Node2D
+	var client_session: MultiplayerSession = client_main.find_child("MultiplayerSession", true, false) as MultiplayerSession
+	client_session.port = port
+	client_window.add_child(client_main)
+	var client_label: Label = client_main.find_child("StatusLabel", true, false) as Label
+	assert_str(client_label.text).is_equal("Player 2 (Connecting...)")
+	assert_str(client_window.title).is_equal("Applied Insanity - Player 2 (Connecting...)")
+	await _await_client_connected(client_label)
+	assert_str(client_window.title).is_equal("Applied Insanity - Player 2 (Client)")
+	await _cleanup_container(container)
+
+
+func test_client_jitter_early_replicated_step_converges_without_snap_back() -> void:
+	var container: Node = Node.new()
+	get_tree().root.add_child(container)
+	var port: int = _alloc_port()
+	var host: InstanceHandle = _spawn_instance_in_viewport(container, "HostViewport", port)
+	var client: InstanceHandle = _spawn_instance_in_viewport(container, "ClientViewport", port)
+	await _await_client_connected(client.label)
+
+	host.main.set_process(false)
+	client.main.set_process(false)
+	_click_tile(host.main, Vector2i(17, 15))
+	for i: int in range(4):
+		await get_tree().process_frame
+	client.main._process(0.10)
+	var client_mid_x: float = client.p1.global_position.x
+	assert_float(client_mid_x).is_equal_approx(_tile_center(P1_SPAWN).x + 32.0, 0.5)
+
+	host.main._process(0.20)
+	for i: int in range(4):
+		await get_tree().process_frame
+	assert_bool(client.p1.global_position.x >= _tile_center(Vector2i(16, 15)).x - 0.01).is_true()
+	assert_vector(_assert_grid_aligned_and_in_bounds(client.npc)).is_equal(Vector2i(14, 12))
+
+	host.main._process(0.20)
+	client.main._process(0.20)
+	for i: int in range(4):
+		await get_tree().process_frame
+	assert_vector(_assert_grid_aligned_and_in_bounds(host.p1)).is_equal(Vector2i(17, 15))
+	assert_vector(_assert_grid_aligned_and_in_bounds(client.p1)).is_equal(Vector2i(17, 15))
+	assert_vector(_assert_grid_aligned_and_in_bounds(host.npc)).is_equal(Vector2i(13, 12))
+	assert_vector(_assert_grid_aligned_and_in_bounds(client.npc)).is_equal(Vector2i(13, 12))
+	await _cleanup_container(container)
+
+
+func test_host_multi_step_frame_hitch_keeps_slide_synchronized_with_step_timing() -> void:
+	var runner: GdUnitSceneRunner = scene_runner("res://scenes/main.tscn")
+	await runner.simulate_frames(2)
+	var main_node: Node2D = runner.scene() as Node2D
+	var p1: Node2D = main_node.find_child("Player1", true, false) as Node2D
+	var npc: Node2D = main_node.find_child("NPC", true, false) as Node2D
+	main_node.set_process(false)
+	_click_tile(main_node, Vector2i(19, 15))
+	main_node._process(1.0 / 30.0)
+	main_node._process(1.0 / 30.0)
+	main_node._process(1.0 / 3.0)
+	assert_vector(p1.global_position).is_equal(_tile_center(Vector2i(17, 15)))
+	assert_vector(_assert_grid_aligned_and_in_bounds(npc)).is_equal(Vector2i(13, 12))
+	main_node._process(0.05)
+	assert_float(p1.global_position.x).is_equal_approx(_tile_center(Vector2i(17, 15)).x + 16.0, 0.05)
+	assert_float(p1.global_position.y).is_equal_approx(_tile_center(Vector2i(17, 15)).y, 0.05)
+	main_node._process(0.15)
+	assert_vector(p1.global_position).is_equal(_tile_center(Vector2i(18, 15)))
+	assert_vector(_assert_grid_aligned_and_in_bounds(npc)).is_equal(Vector2i(12, 12))

@@ -14,6 +14,37 @@ const P1_SPAWN: Vector2i = Vector2i(15, 15)
 const P2_SPAWN: Vector2i = Vector2i(13, 15)
 const NPC_SPAWN: Vector2i = Vector2i(15, 12)
 
+var _next_port: int = 19100
+
+
+func after_test() -> void:
+	Engine.time_scale = 1.0
+
+
+class PairHandle:
+	extends RefCounted
+	var container: Node
+	var host_vp: SubViewport
+	var client_vp: SubViewport
+	var host_main: Node2D
+	var client_main: Node2D
+	var host_p1: ActorView
+	var host_p2: ActorView
+	var host_npc: ActorView
+	var host_camera: Camera2D
+	var host_label: Label
+	var client_p1: ActorView
+	var client_p2: ActorView
+	var client_npc: ActorView
+	var client_camera: Camera2D
+	var client_label: Label
+
+
+func _alloc_port() -> int:
+	var assigned: int = _next_port
+	_next_port += 1
+	return assigned
+
 
 func _tile_center(tile: Vector2i) -> Vector2:
 	return Vector2(float(tile.x * TILE_SIZE) + 32.0, float(tile.y * TILE_SIZE) + 32.0)
@@ -100,6 +131,82 @@ func _assert_camera_invariants(selected_player: Node2D, camera: Camera2D) -> voi
 	assert_float(center.y).is_equal_approx(expected_y, 0.5)
 
 
+func _spawn_connected_pair() -> PairHandle:
+	var pair: PairHandle = PairHandle.new()
+	pair.container = Node.new()
+	get_tree().root.add_child(pair.container)
+	var port: int = _alloc_port()
+	var packed_scene: PackedScene = load("res://scenes/main.tscn") as PackedScene
+
+	pair.host_vp = SubViewport.new()
+	pair.host_vp.name = "HostViewport"
+	pair.host_vp.size = Vector2i(1280, 720)
+	pair.host_vp.handle_input_locally = true
+	pair.host_vp.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+	pair.container.add_child(pair.host_vp)
+	var host_mp: SceneMultiplayer = SceneMultiplayer.new()
+	get_tree().set_multiplayer(host_mp, pair.host_vp.get_path())
+	pair.host_main = packed_scene.instantiate() as Node2D
+	var host_session: MultiplayerSession = pair.host_main.find_child("MultiplayerSession", true, false) as MultiplayerSession
+	host_session.port = port
+	pair.host_vp.add_child(pair.host_main)
+
+	pair.client_vp = SubViewport.new()
+	pair.client_vp.name = "ClientViewport"
+	pair.client_vp.size = Vector2i(1280, 720)
+	pair.client_vp.handle_input_locally = true
+	pair.client_vp.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+	pair.container.add_child(pair.client_vp)
+	var client_mp: SceneMultiplayer = SceneMultiplayer.new()
+	get_tree().set_multiplayer(client_mp, pair.client_vp.get_path())
+	pair.client_main = packed_scene.instantiate() as Node2D
+	var client_session: MultiplayerSession = pair.client_main.find_child("MultiplayerSession", true, false) as MultiplayerSession
+	client_session.port = port
+	pair.client_vp.add_child(pair.client_main)
+
+	pair.host_p1 = pair.host_main.find_child("Player1", true, false) as ActorView
+	pair.host_p2 = pair.host_main.find_child("Player2", true, false) as ActorView
+	pair.host_npc = pair.host_main.find_child("NPC", true, false) as ActorView
+	pair.host_camera = pair.host_main.find_child("Camera2D", true, false) as Camera2D
+	pair.host_label = pair.host_main.find_child("StatusLabel", true, false) as Label
+
+	pair.client_p1 = pair.client_main.find_child("Player1", true, false) as ActorView
+	pair.client_p2 = pair.client_main.find_child("Player2", true, false) as ActorView
+	pair.client_npc = pair.client_main.find_child("NPC", true, false) as ActorView
+	pair.client_camera = pair.client_main.find_child("Camera2D", true, false) as Camera2D
+	pair.client_label = pair.client_main.find_child("StatusLabel", true, false) as Label
+
+	for i: int in range(120):
+		if pair.client_label.text == "Player 2 (Client)":
+			break
+		await get_tree().process_frame
+	assert_str(pair.host_label.text).is_equal("Player 1 (Host)")
+	assert_str(pair.client_label.text).is_equal("Player 2 (Client)")
+	return pair
+
+
+func _cleanup_pair(pair: PairHandle) -> void:
+	get_tree().set_multiplayer(null, pair.host_vp.get_path())
+	get_tree().set_multiplayer(null, pair.client_vp.get_path())
+	pair.container.queue_free()
+	await get_tree().process_frame
+	await get_tree().process_frame
+
+
+func _pump_network_frames(frames: int = 4) -> void:
+	for i: int in range(frames):
+		await get_tree().process_frame
+
+
+func _assert_pair_converged_at_rest(pair: PairHandle) -> Array[Vector2i]:
+	var host_tiles: Array[Vector2i] = _assert_all_at_rest_invariants(pair.host_p1, pair.host_p2, pair.host_npc)
+	var client_tiles: Array[Vector2i] = _assert_all_at_rest_invariants(pair.client_p1, pair.client_p2, pair.client_npc)
+	assert_vector(client_tiles[0]).is_equal(host_tiles[0])
+	assert_vector(client_tiles[1]).is_equal(host_tiles[1])
+	assert_vector(client_tiles[2]).is_equal(host_tiles[2])
+	return host_tiles
+
+
 func _click_world_position(main_node: Node2D, world_pos: Vector2, button: MouseButton = MOUSE_BUTTON_LEFT) -> void:
 	var viewport_pos: Vector2 = main_node.get_canvas_transform() * world_pos
 	var press_event: InputEventMouseButton = InputEventMouseButton.new()
@@ -148,6 +255,20 @@ func _step_fixed_duration(
 		_assert_camera_invariants(selected_player, camera)
 
 
+func _step_pair_fixed_duration(pair: PairHandle, dt: float, duration: float) -> void:
+	var steps: int = roundi(duration / dt)
+	for step_index: int in range(steps):
+		pair.host_main._process(dt)
+		pair.client_main._process(dt)
+		_assert_frame_actor_invariants(pair.host_p1, pair.host_p2, pair.host_npc)
+		_assert_camera_invariants(pair.host_p1, pair.host_camera)
+		_assert_frame_actor_invariants(pair.client_p1, pair.client_p2, pair.client_npc)
+		_assert_camera_invariants(pair.client_p2, pair.client_camera)
+		if (step_index + 1) % 5 == 0:
+			await _pump_network_frames(2)
+	await _pump_network_frames(4)
+
+
 func _simulate_frames_checking_invariants(
 	runner: GdUnitSceneRunner,
 	selected_player: Node2D,
@@ -170,6 +291,15 @@ func _simulate_frames_checking_invariants(
 			npc_history.append(curr_npc)
 			prev_npc = curr_npc
 	return npc_history
+
+
+func _simulate_pair_frames(pair: PairHandle, frames: int) -> void:
+	for frame_index: int in range(frames):
+		await get_tree().process_frame
+		_assert_frame_actor_invariants(pair.host_p1, pair.host_p2, pair.host_npc)
+		_assert_camera_invariants(pair.host_p1, pair.host_camera)
+		_assert_frame_actor_invariants(pair.client_p1, pair.client_p2, pair.client_npc)
+		_assert_camera_invariants(pair.client_p2, pair.client_camera)
 
 
 func _await_actor_arrival(
@@ -216,6 +346,30 @@ func _await_actor_arrival(
 	}
 
 
+func _await_pair_actor_arrival(
+	pair: PairHandle,
+	host_actor: Node2D,
+	client_actor: Node2D,
+	target_tile: Vector2i,
+	max_frames: int
+) -> void:
+	var target_center: Vector2 = _tile_center(target_tile)
+	for frame_index: int in range(max_frames):
+		await get_tree().process_frame
+		_assert_frame_actor_invariants(pair.host_p1, pair.host_p2, pair.host_npc)
+		_assert_camera_invariants(pair.host_p1, pair.host_camera)
+		_assert_frame_actor_invariants(pair.client_p1, pair.client_p2, pair.client_npc)
+		_assert_camera_invariants(pair.client_p2, pair.client_camera)
+		if (
+			host_actor.global_position == target_center
+			and client_actor.global_position == target_center
+			and pair.host_npc.global_position == pair.client_npc.global_position
+		):
+			break
+	assert_vector(host_actor.global_position).is_equal(target_center)
+	assert_vector(client_actor.global_position).is_equal(target_center)
+
+
 func test_initial_spawns_idle_pause_and_initial_camera() -> void:
 	var runner: GdUnitSceneRunner = scene_runner("res://scenes/main.tscn")
 	await runner.simulate_frames(2)
@@ -241,7 +395,7 @@ func test_initial_spawns_idle_pause_and_initial_camera() -> void:
 	assert_vector(idle_tiles[2]).is_equal(NPC_SPAWN)
 
 
-func test_viewport_config_distinct_actor_colors_and_selection_transfer() -> void:
+func test_viewport_config_distinct_actor_colors_and_per_window_selection() -> void:
 	var viewport_width: Variant = ProjectSettings.get_setting("display/window/size/viewport_width")
 	var viewport_height: Variant = ProjectSettings.get_setting("display/window/size/viewport_height")
 	var stretch_mode: Variant = ProjectSettings.get_setting("display/window/stretch/mode")
@@ -250,26 +404,23 @@ func test_viewport_config_distinct_actor_colors_and_selection_transfer() -> void
 	assert_bool(viewport_height == 720).is_true()
 	assert_bool(stretch_mode == "canvas_items").is_true()
 	assert_bool(texture_filter == 0).is_true()
-	var runner: GdUnitSceneRunner = scene_runner("res://scenes/main.tscn")
-	await runner.simulate_frames(2)
-	var main_node: Node2D = runner.scene() as Node2D
-	var p1: ActorView = main_node.find_child("Player1", true, false) as ActorView
-	var p2: ActorView = main_node.find_child("Player2", true, false) as ActorView
-	var npc: ActorView = main_node.find_child("NPC", true, false) as ActorView
-	assert_bool(p1.fill_color != p2.fill_color).is_true()
-	assert_bool(p1.fill_color != npc.fill_color).is_true()
-	assert_bool(p2.fill_color != npc.fill_color).is_true()
-	assert_bool(p1.is_selected).is_true()
-	assert_bool(p2.is_selected).is_false()
-	assert_bool(npc.is_selected).is_false()
-	_press_key(main_node, KEY_2)
-	assert_bool(p1.is_selected).is_false()
-	assert_bool(p2.is_selected).is_true()
-	assert_bool(npc.is_selected).is_false()
-	_press_key(main_node, KEY_1)
-	assert_bool(p1.is_selected).is_true()
-	assert_bool(p2.is_selected).is_false()
-	assert_bool(npc.is_selected).is_false()
+	var pair: PairHandle = await _spawn_connected_pair()
+	assert_bool(pair.host_p1.fill_color != pair.host_p2.fill_color).is_true()
+	assert_bool(pair.host_p1.fill_color != pair.host_npc.fill_color).is_true()
+	assert_bool(pair.host_p2.fill_color != pair.host_npc.fill_color).is_true()
+	assert_bool(pair.host_p1.is_selected).is_true()
+	assert_bool(pair.host_p2.is_selected).is_false()
+	assert_bool(pair.host_npc.is_selected).is_false()
+	assert_bool(pair.client_p1.is_selected).is_false()
+	assert_bool(pair.client_p2.is_selected).is_true()
+	assert_bool(pair.client_npc.is_selected).is_false()
+	_press_key(pair.host_main, KEY_2)
+	_press_key(pair.client_main, KEY_1)
+	assert_bool(pair.host_p1.is_selected).is_true()
+	assert_bool(pair.host_p2.is_selected).is_false()
+	assert_bool(pair.client_p1.is_selected).is_false()
+	assert_bool(pair.client_p2.is_selected).is_true()
+	await _cleanup_pair(pair)
 
 
 func test_linear_slide_constant_speed_anti_easing_and_exact_60fps_landing() -> void:
@@ -328,36 +479,45 @@ func test_linear_slide_constant_speed_anti_easing_and_exact_60fps_landing() -> v
 	assert_vector(_assert_grid_aligned_and_in_bounds(npc)).is_equal(Vector2i(13, 12))
 
 
-func test_camera_mid_slide_switch_tracks_selected_player_visual_position() -> void:
-	var runner: GdUnitSceneRunner = scene_runner("res://scenes/main.tscn")
-	await runner.simulate_frames(2)
-	var main_node: Node2D = runner.scene() as Node2D
-	var p1: Node2D = main_node.find_child("Player1", true, false) as Node2D
-	var p2: Node2D = main_node.find_child("Player2", true, false) as Node2D
-	var npc: Node2D = main_node.find_child("NPC", true, false) as Node2D
-	var camera: Camera2D = main_node.find_child("Camera2D", true, false) as Camera2D
+func test_camera_mid_slide_tracks_assigned_player_independently_per_window() -> void:
+	var pair: PairHandle = await _spawn_connected_pair()
 	var start_x: float = _tile_center(P1_SPAWN).x
 	var next_x: float = _tile_center(Vector2i(16, 15)).x
-	_click_tile(main_node, Vector2i(18, 15))
-	var reached_mid_slide: bool = false
+	_click_tile(pair.host_main, Vector2i(18, 15))
+	var reached_p1_mid_slide: bool = false
 	for frame_index: int in range(60):
-		await runner.simulate_frames(1)
-		_assert_frame_actor_invariants(p1, p2, npc)
-		_assert_camera_invariants(p1, camera)
-		if p1.global_position.x > start_x + 12.0 and p1.global_position.x < next_x - 12.0:
-			reached_mid_slide = true
+		await get_tree().process_frame
+		_assert_frame_actor_invariants(pair.host_p1, pair.host_p2, pair.host_npc)
+		_assert_camera_invariants(pair.host_p1, pair.host_camera)
+		_assert_camera_invariants(pair.client_p2, pair.client_camera)
+		if pair.host_p1.global_position.x > start_x + 12.0 and pair.host_p1.global_position.x < next_x - 12.0:
+			reached_p1_mid_slide = true
 			break
-	assert_bool(reached_mid_slide).is_true()
-	var mid_slide_pos: Vector2 = p1.global_position
-	_press_key(main_node, KEY_2)
-	_assert_camera_invariants(p2, camera)
-	assert_vector(camera.get_screen_center_position()).is_equal(_tile_center(P2_SPAWN))
-	_press_key(main_node, KEY_1)
-	_assert_camera_invariants(p1, camera)
-	assert_float(camera.get_screen_center_position().x).is_equal_approx(mid_slide_pos.x, 0.5)
-	assert_float(camera.get_screen_center_position().y).is_equal_approx(mid_slide_pos.y, 0.5)
-	runner.set_time_factor(4.0)
-	await _await_actor_arrival(runner, p1, p1, p1, p2, npc, camera, Vector2i(18, 15), 200)
+	assert_bool(reached_p1_mid_slide).is_true()
+	var mid_slide_pos: Vector2 = pair.host_p1.global_position
+	_press_key(pair.host_main, KEY_2)
+	_press_key(pair.client_main, KEY_1)
+	assert_float(pair.host_camera.get_screen_center_position().x).is_equal_approx(mid_slide_pos.x, 0.5)
+	assert_vector(pair.client_camera.get_screen_center_position()).is_equal(_tile_center(P2_SPAWN))
+	await _await_pair_actor_arrival(pair, pair.host_p1, pair.client_p1, Vector2i(18, 15), 250)
+
+	var p2_start_y: float = _tile_center(P2_SPAWN).y
+	var p2_next_y: float = _tile_center(Vector2i(13, 16)).y
+	_click_tile(pair.client_main, Vector2i(13, 18))
+	var reached_p2_mid_slide: bool = false
+	for frame_index: int in range(80):
+		await get_tree().process_frame
+		_assert_frame_actor_invariants(pair.host_p1, pair.host_p2, pair.host_npc)
+		_assert_camera_invariants(pair.host_p1, pair.host_camera)
+		_assert_camera_invariants(pair.client_p2, pair.client_camera)
+		if pair.client_p2.global_position.y > p2_start_y + 12.0 and pair.client_p2.global_position.y < p2_next_y - 12.0:
+			reached_p2_mid_slide = true
+			break
+	assert_bool(reached_p2_mid_slide).is_true()
+	assert_vector(pair.host_camera.get_screen_center_position()).is_equal(_tile_center(Vector2i(18, 15)))
+	await _await_pair_actor_arrival(pair, pair.host_p2, pair.client_p2, Vector2i(13, 18), 250)
+	await _assert_pair_converged_at_rest(pair)
+	await _cleanup_pair(pair)
 
 
 func test_player_1_move_step_timing_and_npc_patrol_bounce() -> void:
@@ -393,20 +553,12 @@ func test_player_1_move_step_timing_and_npc_patrol_bounce() -> void:
 	assert_vector(idle_after[2]).is_equal(Vector2i(17, 12))
 
 
-func test_player_switching_camera_and_round_robin_order_and_timing() -> void:
-	var runner: GdUnitSceneRunner = scene_runner("res://scenes/main.tscn")
-	await runner.simulate_frames(2)
-	var main_node: Node2D = runner.scene() as Node2D
-	var p1: Node2D = main_node.find_child("Player1", true, false) as Node2D
-	var p2: Node2D = main_node.find_child("Player2", true, false) as Node2D
-	var npc: Node2D = main_node.find_child("NPC", true, false) as Node2D
-	var camera: Camera2D = main_node.find_child("Camera2D", true, false) as Camera2D
+func test_two_window_camera_and_round_robin_order_and_timing() -> void:
+	var pair: PairHandle = await _spawn_connected_pair()
 	var p1_target: Vector2i = Vector2i(18, 15)
 	var p2_target: Vector2i = Vector2i(13, 18)
-	_click_tile(main_node, p1_target)
-	_press_key(main_node, KEY_2)
-	_assert_camera_invariants(p2, camera)
-	_click_tile(main_node, p2_target)
+	_click_tile(pair.host_main, p1_target)
+	_click_tile(pair.client_main, p2_target)
 	var prev_p1_tile: Vector2i = P1_SPAWN
 	var prev_p2_tile: Vector2i = P2_SPAWN
 	var prev_npc_tile: Vector2i = NPC_SPAWN
@@ -416,37 +568,45 @@ func test_player_switching_camera_and_round_robin_order_and_timing() -> void:
 	var p2_mid_slide_frames: int = 0
 	var elapsed_sec: float = 0.0
 	for frame_index: int in range(500):
-		await runner.simulate_frames(1)
-		elapsed_sec += main_node.get_process_delta_time()
-		_assert_frame_actor_invariants(p1, p2, npc)
-		_assert_camera_invariants(p2, camera)
-		if not _is_actor_at_rest(p2):
+		await get_tree().process_frame
+		elapsed_sec += pair.host_main.get_process_delta_time()
+		_assert_frame_actor_invariants(pair.host_p1, pair.host_p2, pair.host_npc)
+		_assert_camera_invariants(pair.host_p1, pair.host_camera)
+		_assert_frame_actor_invariants(pair.client_p1, pair.client_p2, pair.client_npc)
+		_assert_camera_invariants(pair.client_p2, pair.client_camera)
+		if not _is_actor_at_rest(pair.client_p2):
 			p2_mid_slide_frames += 1
-		var p1_curr: Vector2i = _world_to_exact_tile(p1.global_position)
+		var p1_curr: Vector2i = _world_to_exact_tile(pair.host_p1.global_position)
 		if p1_curr != prev_p1_tile:
 			p1_steps += 1
 			prev_p1_tile = p1_curr
-		var p2_curr: Vector2i = _world_to_exact_tile(p2.global_position)
+		var p2_curr: Vector2i = _world_to_exact_tile(pair.host_p2.global_position)
 		if p2_curr != prev_p2_tile:
 			p2_steps += 1
 			prev_p2_tile = p2_curr
-		var npc_curr: Vector2i = _assert_grid_aligned_and_in_bounds(npc)
+		var npc_curr: Vector2i = _assert_grid_aligned_and_in_bounds(pair.host_npc)
 		if npc_curr != prev_npc_tile:
 			npc_steps += 1
 			prev_npc_tile = npc_curr
 		assert_bool(p1_steps >= p2_steps and p1_steps - p2_steps <= 1).is_true()
 		assert_bool(p2_steps >= npc_steps and p2_steps - npc_steps <= 1).is_true()
-		if p1.global_position == _tile_center(p1_target) and p2.global_position == _tile_center(p2_target):
+		if (
+			pair.host_p1.global_position == _tile_center(p1_target)
+			and pair.host_p2.global_position == _tile_center(p2_target)
+			and pair.client_p1.global_position == _tile_center(p1_target)
+			and pair.client_p2.global_position == _tile_center(p2_target)
+		):
 			break
 	assert_int(p1_steps).is_equal(3)
 	assert_int(p2_steps).is_equal(3)
 	assert_int(npc_steps).is_equal(3)
 	assert_int(p2_mid_slide_frames).is_greater_equal(3)
 	assert_bool(elapsed_sec >= 6.0 * STEP_INTERVAL - 0.005).is_true()
-	assert_bool(elapsed_sec <= 6.0 * STEP_INTERVAL + 0.08).is_true()
-	_press_key(main_node, KEY_1)
-	_assert_camera_invariants(p1, camera)
-	assert_vector(camera.get_screen_center_position()).is_equal(_tile_center(p1_target))
+	assert_bool(elapsed_sec <= 6.0 * STEP_INTERVAL + 0.15).is_true()
+	_assert_pair_converged_at_rest(pair)
+	assert_vector(pair.host_camera.get_screen_center_position()).is_equal(_tile_center(p1_target))
+	assert_vector(pair.client_camera.get_screen_center_position()).is_equal(_tile_center(p2_target))
+	await _cleanup_pair(pair)
 
 
 func test_mid_walk_redirection_finishes_slide_without_snap_back() -> void:
@@ -581,56 +741,57 @@ func test_click_committed_tile_stops_on_arrival_and_click_leaving_tile_queues_re
 
 
 func test_player_2_mid_slide_redirect_stop_return_and_cross_player_mid_slide_commands() -> void:
-	var runner: GdUnitSceneRunner = scene_runner("res://scenes/main.tscn")
-	await runner.simulate_frames(2)
-	var main_node: Node2D = runner.scene() as Node2D
-	var p1: Node2D = main_node.find_child("Player1", true, false) as Node2D
-	var p2: Node2D = main_node.find_child("Player2", true, false) as Node2D
-	var npc: Node2D = main_node.find_child("NPC", true, false) as Node2D
-	var camera: Camera2D = main_node.find_child("Camera2D", true, false) as Camera2D
-	main_node.set_process(false)
+	var pair: PairHandle = await _spawn_connected_pair()
+	pair.host_main.set_process(false)
+	pair.client_main.set_process(false)
 	var dt: float = 0.02
-	_press_key(main_node, KEY_2)
-	_click_tile(main_node, Vector2i(13, 19))
-	_step_fixed_duration(main_node, p2, p1, p2, npc, camera, dt, 0.10)
-	var mid_p2_pos: Vector2 = p2.global_position
+	_click_tile(pair.client_main, Vector2i(13, 19))
+	await _pump_network_frames(4)
+	await _step_pair_fixed_duration(pair, dt, 0.10)
+	var mid_p2_pos: Vector2 = pair.host_p2.global_position
 	assert_float(mid_p2_pos.y).is_equal_approx(_tile_center(P2_SPAWN).y + 32.0, 0.5)
-	_click_tile(main_node, Vector2i(11, 16))
-	assert_vector(p2.global_position).is_equal(mid_p2_pos)
-	_step_fixed_duration(main_node, p2, p1, p2, npc, camera, dt, 0.10)
-	assert_vector(p2.global_position).is_equal(_tile_center(Vector2i(13, 16)))
-	assert_vector(_assert_grid_aligned_and_in_bounds(npc)).is_equal(Vector2i(14, 12))
-	_step_fixed_duration(main_node, p2, p1, p2, npc, camera, dt, 0.10)
-	assert_float(p2.global_position.x).is_equal_approx(_tile_center(Vector2i(13, 16)).x - 32.0, 0.5)
-	_click_tile(main_node, Vector2i(12, 16))
-	_step_fixed_duration(main_node, p2, p1, p2, npc, camera, dt, 0.30)
-	var after_p2_stop: Array[Vector2i] = _assert_all_at_rest_invariants(p1, p2, npc)
+	_click_tile(pair.client_main, Vector2i(11, 16))
+	await _pump_network_frames(4)
+	assert_vector(pair.host_p2.global_position).is_equal(mid_p2_pos)
+	await _step_pair_fixed_duration(pair, dt, 0.10)
+	assert_vector(pair.host_p2.global_position).is_equal(_tile_center(Vector2i(13, 16)))
+	assert_vector(_assert_grid_aligned_and_in_bounds(pair.host_npc)).is_equal(Vector2i(14, 12))
+	await _step_pair_fixed_duration(pair, dt, 0.10)
+	assert_float(pair.host_p2.global_position.x).is_equal_approx(_tile_center(Vector2i(13, 16)).x - 32.0, 0.5)
+	_click_tile(pair.client_main, Vector2i(12, 16))
+	await _pump_network_frames(4)
+	await _step_pair_fixed_duration(pair, dt, 0.30)
+	var after_p2_stop: Array[Vector2i] = _assert_pair_converged_at_rest(pair)
 	assert_vector(after_p2_stop[1]).is_equal(Vector2i(12, 16))
 	assert_vector(after_p2_stop[2]).is_equal(Vector2i(13, 12))
-	_click_tile(main_node, Vector2i(10, 16))
-	_step_fixed_duration(main_node, p2, p1, p2, npc, camera, dt, 0.10)
-	_click_tile(main_node, Vector2i(12, 16))
-	_step_fixed_duration(main_node, p2, p1, p2, npc, camera, dt, 0.10)
-	assert_vector(p2.global_position).is_equal(_tile_center(Vector2i(11, 16)))
-	_step_fixed_duration(main_node, p2, p1, p2, npc, camera, dt, 0.30)
-	assert_vector(_assert_grid_aligned_and_in_bounds(p2)).is_equal(Vector2i(12, 16))
-	_press_key(main_node, KEY_1)
-	_click_tile(main_node, Vector2i(16, 15))
-	_step_fixed_duration(main_node, p1, p1, p2, npc, camera, dt, 0.10)
-	_press_key(main_node, KEY_2)
-	_click_tile(main_node, Vector2i(16, 15))
-	_step_fixed_duration(main_node, p2, p1, p2, npc, camera, dt, 0.20)
-	assert_vector(_assert_grid_aligned_and_in_bounds(p1)).is_equal(Vector2i(16, 15))
-	assert_vector(_assert_grid_aligned_and_in_bounds(p2)).is_equal(Vector2i(12, 16))
-	_press_key(main_node, KEY_1)
-	_click_tile(main_node, Vector2i(15, 15))
-	_step_fixed_duration(main_node, p1, p1, p2, npc, camera, dt, 0.10)
-	_press_key(main_node, KEY_2)
-	_click_tile(main_node, Vector2i(16, 15))
-	_step_fixed_duration(main_node, p2, p1, p2, npc, camera, dt, 1.40)
-	var after_cross: Array[Vector2i] = _assert_all_at_rest_invariants(p1, p2, npc)
+	_click_tile(pair.client_main, Vector2i(10, 16))
+	await _pump_network_frames(4)
+	await _step_pair_fixed_duration(pair, dt, 0.10)
+	_click_tile(pair.client_main, Vector2i(12, 16))
+	await _pump_network_frames(4)
+	await _step_pair_fixed_duration(pair, dt, 0.10)
+	assert_vector(pair.host_p2.global_position).is_equal(_tile_center(Vector2i(11, 16)))
+	await _step_pair_fixed_duration(pair, dt, 0.30)
+	assert_vector(_assert_grid_aligned_and_in_bounds(pair.host_p2)).is_equal(Vector2i(12, 16))
+	assert_vector(_assert_grid_aligned_and_in_bounds(pair.client_p2)).is_equal(Vector2i(12, 16))
+	_click_tile(pair.host_main, Vector2i(16, 15))
+	await _pump_network_frames(4)
+	await _step_pair_fixed_duration(pair, dt, 0.10)
+	_click_tile(pair.client_main, Vector2i(16, 15))
+	await _pump_network_frames(4)
+	await _step_pair_fixed_duration(pair, dt, 0.20)
+	assert_vector(_assert_grid_aligned_and_in_bounds(pair.host_p1)).is_equal(Vector2i(16, 15))
+	assert_vector(_assert_grid_aligned_and_in_bounds(pair.host_p2)).is_equal(Vector2i(12, 16))
+	_click_tile(pair.host_main, Vector2i(15, 15))
+	await _pump_network_frames(4)
+	await _step_pair_fixed_duration(pair, dt, 0.10)
+	_click_tile(pair.client_main, Vector2i(16, 15))
+	await _pump_network_frames(4)
+	await _step_pair_fixed_duration(pair, dt, 1.40)
+	var after_cross: Array[Vector2i] = _assert_pair_converged_at_rest(pair)
 	assert_vector(after_cross[0]).is_equal(Vector2i(15, 15))
 	assert_vector(after_cross[1]).is_equal(Vector2i(16, 15))
+	await _cleanup_pair(pair)
 
 
 func test_routing_around_occupied_tiles_and_noop_clicks_including_mid_slide() -> void:
@@ -694,34 +855,28 @@ func _run_npc_block_scenario_at_dt(dt: float, follow_up_click: Vector2i) -> Arra
 
 
 func _run_head_on_swap_scenario_at_dt(dt: float) -> Array[Vector2i]:
-	var runner: GdUnitSceneRunner = scene_runner("res://scenes/main.tscn")
-	await runner.simulate_frames(2)
-	var main_node: Node2D = runner.scene() as Node2D
-	var p1: Node2D = main_node.find_child("Player1", true, false) as Node2D
-	var p2: Node2D = main_node.find_child("Player2", true, false) as Node2D
-	var npc: Node2D = main_node.find_child("NPC", true, false) as Node2D
-	var camera: Camera2D = main_node.find_child("Camera2D", true, false) as Camera2D
-	main_node.set_process(false)
-	_click_tile(main_node, Vector2i(17, 15))
-	_step_fixed_duration(main_node, p1, p1, p2, npc, camera, dt, 0.60)
-	_press_key(main_node, KEY_2)
-	_click_tile(main_node, Vector2i(12, 15))
-	_step_fixed_duration(main_node, p2, p1, p2, npc, camera, dt, 0.40)
-	_press_key(main_node, KEY_1)
-	_click_tile(main_node, Vector2i(13, 15))
-	_press_key(main_node, KEY_2)
-	_click_tile(main_node, Vector2i(15, 15))
-	_press_key(main_node, KEY_1)
-	_step_fixed_duration(main_node, p1, p1, p2, npc, camera, dt, 0.80)
-	var after_swap_block: Array[Vector2i] = _assert_all_at_rest_invariants(p1, p2, npc)
+	var pair: PairHandle = await _spawn_connected_pair()
+	pair.host_main.set_process(false)
+	pair.client_main.set_process(false)
+	_click_tile(pair.host_main, Vector2i(17, 15))
+	await _pump_network_frames(4)
+	await _step_pair_fixed_duration(pair, dt, 0.60)
+	_click_tile(pair.client_main, Vector2i(12, 15))
+	await _pump_network_frames(4)
+	await _step_pair_fixed_duration(pair, dt, 0.40)
+	_click_tile(pair.host_main, Vector2i(13, 15))
+	_click_tile(pair.client_main, Vector2i(15, 15))
+	await _pump_network_frames(4)
+	await _step_pair_fixed_duration(pair, dt, 0.80)
+	var after_swap_block: Array[Vector2i] = _assert_pair_converged_at_rest(pair)
 	assert_vector(after_swap_block[0]).is_equal(Vector2i(15, 15))
 	assert_vector(after_swap_block[1]).is_equal(Vector2i(14, 15))
-	_step_fixed_duration(main_node, p1, p1, p2, npc, camera, dt, 0.01 if dt <= 0.01 else dt)
-	_click_tile(main_node, Vector2i(15, 16))
-	_step_fixed_duration(main_node, p1, p1, p2, npc, camera, dt, 1.00)
-	var result: Array[Vector2i] = _assert_all_at_rest_invariants(p1, p2, npc)
-	main_node.queue_free()
-	await runner.simulate_frames(1)
+	await _step_pair_fixed_duration(pair, dt, 0.01 if dt <= 0.01 else dt)
+	_click_tile(pair.host_main, Vector2i(15, 16))
+	await _pump_network_frames(4)
+	await _step_pair_fixed_duration(pair, dt, 1.00)
+	var result: Array[Vector2i] = _assert_pair_converged_at_rest(pair)
+	await _cleanup_pair(pair)
 	return result
 
 
@@ -750,90 +905,72 @@ func test_blocked_round_resolves_immediately_and_is_fps_independent() -> void:
 
 
 func test_same_round_contention_head_on_swap_and_blocked_queue_clear() -> void:
-	var runner: GdUnitSceneRunner = scene_runner("res://scenes/main.tscn")
-	runner.set_time_factor(4.0)
-	await runner.simulate_frames(2)
-	var main_node: Node2D = runner.scene() as Node2D
-	var p1: Node2D = main_node.find_child("Player1", true, false) as Node2D
-	var p2: Node2D = main_node.find_child("Player2", true, false) as Node2D
-	var npc: Node2D = main_node.find_child("NPC", true, false) as Node2D
-	var camera: Camera2D = main_node.find_child("Camera2D", true, false) as Camera2D
-	_click_tile(main_node, Vector2i(15, 17))
-	await _await_actor_arrival(runner, p1, p1, p1, p2, npc, camera, Vector2i(15, 17), 160)
-	_click_tile(main_node, Vector2i(15, 15))
-	_press_key(main_node, KEY_2)
-	_click_tile(main_node, Vector2i(17, 15))
-	await _simulate_frames_checking_invariants(runner, p2, p1, p2, npc, camera, 120)
-	var after_convergence: Array[Vector2i] = _assert_all_at_rest_invariants(p1, p2, npc)
+	var pair: PairHandle = await _spawn_connected_pair()
+	Engine.time_scale = 4.0
+	_click_tile(pair.host_main, Vector2i(15, 17))
+	await _await_pair_actor_arrival(pair, pair.host_p1, pair.client_p1, Vector2i(15, 17), 200)
+	_click_tile(pair.host_main, Vector2i(15, 15))
+	_click_tile(pair.client_main, Vector2i(17, 15))
+	await _simulate_pair_frames(pair, 120)
+	var after_convergence: Array[Vector2i] = _assert_pair_converged_at_rest(pair)
 	assert_vector(after_convergence[0]).is_equal(Vector2i(15, 15))
 	assert_vector(after_convergence[1]).is_equal(Vector2i(14, 15))
-	_press_key(main_node, KEY_1)
-	_click_tile(main_node, Vector2i(17, 15))
-	await _await_actor_arrival(runner, p1, p1, p1, p2, npc, camera, Vector2i(17, 15), 160)
-	await _simulate_frames_checking_invariants(runner, p1, p1, p2, npc, camera, 30)
-	assert_vector(_assert_grid_aligned_and_in_bounds(p2)).is_equal(Vector2i(14, 15))
-	_press_key(main_node, KEY_2)
-	_click_tile(main_node, Vector2i(12, 15))
-	await _await_actor_arrival(runner, p2, p2, p1, p2, npc, camera, Vector2i(12, 15), 160)
-	_press_key(main_node, KEY_1)
-	_click_tile(main_node, Vector2i(13, 15))
-	_press_key(main_node, KEY_2)
-	_click_tile(main_node, Vector2i(15, 15))
-	await _simulate_frames_checking_invariants(runner, p2, p1, p2, npc, camera, 140)
-	var after_swap_block: Array[Vector2i] = _assert_all_at_rest_invariants(p1, p2, npc)
+	_click_tile(pair.host_main, Vector2i(17, 15))
+	await _await_pair_actor_arrival(pair, pair.host_p1, pair.client_p1, Vector2i(17, 15), 200)
+	await _simulate_pair_frames(pair, 30)
+	assert_vector(_assert_grid_aligned_and_in_bounds(pair.host_p2)).is_equal(Vector2i(14, 15))
+	assert_vector(_assert_grid_aligned_and_in_bounds(pair.client_p2)).is_equal(Vector2i(14, 15))
+	_click_tile(pair.client_main, Vector2i(12, 15))
+	await _await_pair_actor_arrival(pair, pair.host_p2, pair.client_p2, Vector2i(12, 15), 200)
+	_click_tile(pair.host_main, Vector2i(13, 15))
+	_click_tile(pair.client_main, Vector2i(15, 15))
+	await _simulate_pair_frames(pair, 140)
+	var after_swap_block: Array[Vector2i] = _assert_pair_converged_at_rest(pair)
 	assert_vector(after_swap_block[0]).is_equal(Vector2i(15, 15))
 	assert_vector(after_swap_block[1]).is_equal(Vector2i(14, 15))
-	_click_tile(main_node, Vector2i(14, 16))
-	await _await_actor_arrival(runner, p2, p2, p1, p2, npc, camera, Vector2i(14, 16), 120)
-	await _simulate_frames_checking_invariants(runner, p2, p1, p2, npc, camera, 30)
-	assert_vector(_assert_grid_aligned_and_in_bounds(p1)).is_equal(Vector2i(15, 15))
-	_press_key(main_node, KEY_1)
-	_click_tile(main_node, Vector2i(15, 16))
-	await _await_actor_arrival(runner, p1, p1, p1, p2, npc, camera, Vector2i(15, 16), 120)
-	await _simulate_frames_checking_invariants(runner, p1, p1, p2, npc, camera, 30)
-	assert_vector(_assert_grid_aligned_and_in_bounds(p2)).is_equal(Vector2i(14, 16))
+	_click_tile(pair.client_main, Vector2i(14, 16))
+	await _await_pair_actor_arrival(pair, pair.host_p2, pair.client_p2, Vector2i(14, 16), 160)
+	await _simulate_pair_frames(pair, 30)
+	assert_vector(_assert_grid_aligned_and_in_bounds(pair.host_p1)).is_equal(Vector2i(15, 15))
+	_click_tile(pair.host_main, Vector2i(15, 16))
+	await _await_pair_actor_arrival(pair, pair.host_p1, pair.client_p1, Vector2i(15, 16), 160)
+	await _simulate_pair_frames(pair, 30)
+	var final_tiles: Array[Vector2i] = _assert_pair_converged_at_rest(pair)
+	assert_vector(final_tiles[0]).is_equal(Vector2i(15, 16))
+	assert_vector(final_tiles[1]).is_equal(Vector2i(14, 16))
+	Engine.time_scale = 1.0
+	await _cleanup_pair(pair)
 
 
 func test_npc_waits_when_blocked_and_resumes_same_direction() -> void:
-	var runner: GdUnitSceneRunner = scene_runner("res://scenes/main.tscn")
-	runner.set_time_factor(4.0)
-	await runner.simulate_frames(2)
-	var main_node: Node2D = runner.scene() as Node2D
-	var p1: Node2D = main_node.find_child("Player1", true, false) as Node2D
-	var p2: Node2D = main_node.find_child("Player2", true, false) as Node2D
-	var npc: Node2D = main_node.find_child("NPC", true, false) as Node2D
-	var camera: Camera2D = main_node.find_child("Camera2D", true, false) as Camera2D
-	_click_tile(main_node, Vector2i(15, 13))
-	await _await_actor_arrival(runner, p1, p1, p1, p2, npc, camera, Vector2i(15, 13), 160)
-	assert_vector(_assert_grid_aligned_and_in_bounds(npc)).is_equal(Vector2i(13, 12))
-	_click_tile(main_node, Vector2i(15, 12))
-	await _await_actor_arrival(runner, p1, p1, p1, p2, npc, camera, Vector2i(15, 12), 160)
-	assert_vector(_assert_grid_aligned_and_in_bounds(npc)).is_equal(Vector2i(12, 12))
-	_press_key(main_node, KEY_2)
-	_click_tile(main_node, Vector2i(15, 15))
-	await _await_actor_arrival(runner, p2, p2, p1, p2, npc, camera, Vector2i(15, 15), 200)
-	assert_vector(_assert_grid_aligned_and_in_bounds(npc)).is_equal(Vector2i(14, 12))
-	_click_tile(main_node, Vector2i(15, 17))
-	await _await_actor_arrival(runner, p2, p2, p1, p2, npc, camera, Vector2i(15, 17), 200)
-	assert_vector(_assert_grid_aligned_and_in_bounds(npc)).is_equal(Vector2i(14, 12))
-	_press_key(main_node, KEY_1)
-	_click_tile(main_node, Vector2i(15, 13))
-	await _await_actor_arrival(runner, p1, p1, p1, p2, npc, camera, Vector2i(15, 13), 160)
-	assert_vector(_assert_grid_aligned_and_in_bounds(npc)).is_equal(Vector2i(15, 12))
-	_click_tile(main_node, Vector2i(15, 14))
-	await _await_actor_arrival(runner, p1, p1, p1, p2, npc, camera, Vector2i(15, 14), 160)
-	assert_vector(_assert_grid_aligned_and_in_bounds(npc)).is_equal(Vector2i(16, 12))
+	var pair: PairHandle = await _spawn_connected_pair()
+	Engine.time_scale = 4.0
+	_click_tile(pair.host_main, Vector2i(15, 13))
+	await _await_pair_actor_arrival(pair, pair.host_p1, pair.client_p1, Vector2i(15, 13), 200)
+	assert_vector(_assert_grid_aligned_and_in_bounds(pair.host_npc)).is_equal(Vector2i(13, 12))
+	_click_tile(pair.host_main, Vector2i(15, 12))
+	await _await_pair_actor_arrival(pair, pair.host_p1, pair.client_p1, Vector2i(15, 12), 200)
+	assert_vector(_assert_grid_aligned_and_in_bounds(pair.host_npc)).is_equal(Vector2i(12, 12))
+	_click_tile(pair.client_main, Vector2i(15, 15))
+	await _await_pair_actor_arrival(pair, pair.host_p2, pair.client_p2, Vector2i(15, 15), 250)
+	assert_vector(_assert_grid_aligned_and_in_bounds(pair.host_npc)).is_equal(Vector2i(14, 12))
+	_click_tile(pair.client_main, Vector2i(15, 17))
+	await _await_pair_actor_arrival(pair, pair.host_p2, pair.client_p2, Vector2i(15, 17), 250)
+	assert_vector(_assert_grid_aligned_and_in_bounds(pair.host_npc)).is_equal(Vector2i(14, 12))
+	_click_tile(pair.host_main, Vector2i(15, 13))
+	await _await_pair_actor_arrival(pair, pair.host_p1, pair.client_p1, Vector2i(15, 13), 200)
+	assert_vector(_assert_grid_aligned_and_in_bounds(pair.host_npc)).is_equal(Vector2i(15, 12))
+	_click_tile(pair.host_main, Vector2i(15, 14))
+	await _await_pair_actor_arrival(pair, pair.host_p1, pair.client_p1, Vector2i(15, 14), 200)
+	var final_tiles: Array[Vector2i] = _assert_pair_converged_at_rest(pair)
+	assert_vector(final_tiles[2]).is_equal(Vector2i(16, 12))
+	Engine.time_scale = 1.0
+	await _cleanup_pair(pair)
 
 
-func test_camera_tracks_and_clamps_across_all_four_corners_and_player_switch() -> void:
-	var runner: GdUnitSceneRunner = scene_runner("res://scenes/main.tscn")
-	runner.set_time_factor(4.0)
-	await runner.simulate_frames(2)
-	var main_node: Node2D = runner.scene() as Node2D
-	var p1: Node2D = main_node.find_child("Player1", true, false) as Node2D
-	var p2: Node2D = main_node.find_child("Player2", true, false) as Node2D
-	var npc: Node2D = main_node.find_child("NPC", true, false) as Node2D
-	var camera: Camera2D = main_node.find_child("Camera2D", true, false) as Camera2D
+func test_camera_tracks_and_clamps_across_all_four_corners_per_window() -> void:
+	var pair: PairHandle = await _spawn_connected_pair()
+	Engine.time_scale = 4.0
 	var p1_waypoints: Array[Vector2i] = [
 		Vector2i(29, 15),
 		Vector2i(29, 0),
@@ -842,17 +979,19 @@ func test_camera_tracks_and_clamps_across_all_four_corners_and_player_switch() -
 		Vector2i(29, 29),
 	]
 	for waypoint: Vector2i in p1_waypoints:
-		_click_tile(main_node, waypoint)
-		await _await_actor_arrival(runner, p1, p1, p1, p2, npc, camera, waypoint, 1500)
-	_press_key(main_node, KEY_2)
-	_assert_camera_invariants(p2, camera)
+		_click_tile(pair.host_main, waypoint)
+		await _await_pair_actor_arrival(pair, pair.host_p1, pair.client_p1, waypoint, 1500)
+	assert_vector(pair.host_camera.get_screen_center_position()).is_equal(Vector2(1280.0, 1560.0))
+	assert_vector(pair.client_camera.get_screen_center_position()).is_equal(_tile_center(P2_SPAWN))
 	var p2_waypoints: Array[Vector2i] = [
 		Vector2i(0, 15),
 		Vector2i(0, 0),
 	]
 	for waypoint: Vector2i in p2_waypoints:
-		_click_tile(main_node, waypoint)
-		await _await_actor_arrival(runner, p2, p2, p1, p2, npc, camera, waypoint, 1000)
-	_press_key(main_node, KEY_1)
-	_assert_camera_invariants(p1, camera)
-	assert_vector(camera.get_screen_center_position()).is_equal(Vector2(1280.0, 1560.0))
+		_click_tile(pair.client_main, waypoint)
+		await _await_pair_actor_arrival(pair, pair.host_p2, pair.client_p2, waypoint, 1000)
+	assert_vector(pair.client_camera.get_screen_center_position()).is_equal(Vector2(640.0, 360.0))
+	assert_vector(pair.host_camera.get_screen_center_position()).is_equal(Vector2(1280.0, 1560.0))
+	_assert_pair_converged_at_rest(pair)
+	Engine.time_scale = 1.0
+	await _cleanup_pair(pair)

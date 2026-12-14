@@ -35,6 +35,13 @@ func get_actor_tile(actor_id: int) -> Vector2i:
 	return _actors[actor_id].current_tile
 
 
+func get_all_actor_tiles() -> Dictionary[int, Vector2i]:
+	var tiles: Dictionary[int, Vector2i] = {}
+	for actor_id: int in _turn_order:
+		tiles[actor_id] = _actors[actor_id].current_tile
+	return tiles
+
+
 func get_actor_queue(actor_id: int) -> Array[Vector2i]:
 	return _actors[actor_id].move_queue.duplicate()
 

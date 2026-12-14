@@ -8,6 +8,10 @@ const MAP_PIXEL_WIDTH: int = GRID_WIDTH * TILE_SIZE
 const MAP_PIXEL_HEIGHT: int = GRID_HEIGHT * TILE_SIZE
 const STEP_INTERVAL: float = 0.20
 
+const DEFAULT_BIND_ADDRESS: String = "127.0.0.1"
+const DEFAULT_PORT: int = 7777
+const MAX_CLIENTS: int = 1
+
 const PLAYER_1_ID: int = 1
 const PLAYER_2_ID: int = 2
 const NPC_ID: int = 3
