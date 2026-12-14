@@ -1,0 +1,681 @@
+#!/usr/bin/env python3
+from __future__ import annotations
+
+import os
+import re
+import subprocess
+import sys
+from dataclasses import dataclass, field
+from pathlib import Path
+
+ROOT_DIR = Path(__file__).resolve().parent
+GODOT_PROJECT_DIR = ROOT_DIR / "godot-final-project"
+EXCLUDED_DIRS = {".git", ".godot", "addons", "reports", "__pycache__", "DIAGRAMS", "References"}
+
+CLASS_NAME_RE = re.compile(r"^\s*class_name\s+([A-Za-z_]\w*)")
+EXTENDS_CLASS_RE = re.compile(r"^\s*extends\s+([A-Za-z_]\w*)")
+EXTENDS_PATH_RE = re.compile(r'^\s*extends\s+["\'](res://[^"\']+)["\']')
+RES_LOAD_RE = re.compile(r'(?:preload|load)\s*\(\s*["\'](res://[^"\']+)["\']\s*\)')
+FUNC_DEF_RE = re.compile(r"^(\s*)(?:static\s+)?func\s+([A-Za-z_]\w*)\s*\(([^)]*)\)")
+BRANCH_RE = re.compile(r"\b(?:if|elif|for|while|and|or)\b|&&|\|\|")
+SUPPRESSION_RE = re.compile(r"@warning_ignore(?:_start|_restore)?\b")
+VARIANT_RE = re.compile(r":\s*Variant\b|->\s*Variant\b")
+EXT_RES_RE = re.compile(r'^\[ext_resource\b[^\]]*path="(res://[^"]+)"')
+MAIN_SCENE_RE = re.compile(r'^run/main_scene="(res://[^"]+)"')
+AUTOLOAD_RES_RE = re.compile(r'=\s*"\*?(res://[^"]+)"')
+
+GODOT_LIFECYCLE_METHODS = {
+    "_init",
+    "_ready",
+    "_process",
+    "_physics_process",
+    "_input",
+    "_unhandled_input",
+    "_unhandled_key_input",
+    "_shortcut_input",
+    "_draw",
+    "_enter_tree",
+    "_exit_tree",
+    "_notification",
+    "_get_configuration_warnings",
+    "_to_string",
+}
+
+GDSCRIPT_KEYWORDS = {
+    "if",
+    "elif",
+    "else",
+    "for",
+    "while",
+    "match",
+    "break",
+    "continue",
+    "pass",
+    "return",
+    "class",
+    "class_name",
+    "extends",
+    "is",
+    "in",
+    "as",
+    "self",
+    "super",
+    "signal",
+    "func",
+    "static",
+    "const",
+    "enum",
+    "var",
+    "breakpoint",
+    "preload",
+    "await",
+    "yield",
+    "assert",
+    "void",
+    "and",
+    "or",
+    "not",
+    "true",
+    "false",
+    "null",
+}
+
+TOKEN_RE = re.compile(
+    r'"""[\s\S]*?"""|\'\'\'[\s\S]*?\'\'\'|"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'|'
+    r"\b\d+(?:\.\d+)?\b|[A-Za-z_]\w*|==|!=|<=|>=|:=|->|&&|\|\||[^\s]"
+)
+
+
+@dataclass
+class FuncMetric:
+    file: str
+    name: str
+    line: int
+    lines: int
+    cc: int
+    max_depth: int
+    params: int
+    is_public: bool
+
+
+@dataclass
+class ScriptData:
+    rel: str
+    res_path: str
+    is_test: bool
+    class_name: str | None
+    extends_name: str | None
+    non_blank_loc: int
+    raw: str
+    stripped_code: str
+    deps: set[str] = field(default_factory=set)
+    test_deps: set[str] = field(default_factory=set)
+    functions: list[FuncMetric] = field(default_factory=list)
+    escape_hatches: list[tuple[int, str, str]] = field(default_factory=list)
+
+
+def strip_strings_and_comments(text: str) -> str:
+    out: list[str] = []
+    i = 0
+    n = len(text)
+    in_quote: str | None = None
+    while i < n:
+        ch = text[i]
+        if in_quote is not None:
+            if ch == "\\" and len(in_quote) == 1 and i + 1 < n:
+                if text[i + 1] == "\n":
+                    out.append("\n")
+                else:
+                    out.append("  ")
+                i += 2
+                continue
+            if text.startswith(in_quote, i):
+                out.append(" " * len(in_quote))
+                i += len(in_quote)
+                in_quote = None
+                continue
+            out.append("\n" if ch == "\n" else " ")
+            i += 1
+            continue
+        if text.startswith('"""', i) or text.startswith("'''", i):
+            in_quote = text[i : i + 3]
+            out.append("   ")
+            i += 3
+            continue
+        if ch in {'"', "'"}:
+            in_quote = ch
+            out.append(" ")
+            i += 1
+            continue
+        if ch == "#":
+            while i < n and text[i] != "\n":
+                out.append(" ")
+                i += 1
+            continue
+        out.append(ch)
+        i += 1
+    return "".join(out)
+
+
+def iter_files(suffix: str) -> list[Path]:
+    found: list[Path] = []
+    for dirpath, dirnames, filenames in os.walk(GODOT_PROJECT_DIR):
+        dirnames[:] = sorted(d for d in dirnames if d not in EXCLUDED_DIRS)
+        for filename in sorted(filenames):
+            path = Path(dirpath) / filename
+            if path.suffix == suffix:
+                found.append(path)
+    return found
+
+
+def rel_from_repo(path: Path) -> str:
+    return path.relative_to(ROOT_DIR).as_posix()
+
+
+def res_path_of(path: Path) -> str:
+    return "res://" + path.relative_to(GODOT_PROJECT_DIR).as_posix()
+
+
+def is_test_rel(rel: str) -> bool:
+    return "/tests/" in f"/{rel}"
+
+
+def indent_level(line: str) -> int:
+    expanded = line.replace("\t", "    ")
+    return len(expanded) - len(expanded.lstrip(" "))
+
+
+def parse_functions(rel: str, raw: str, stripped_code: str) -> list[FuncMetric]:
+    raw_lines = raw.splitlines()
+    code_lines = stripped_code.splitlines()
+    total = len(raw_lines)
+    metrics: list[FuncMetric] = []
+
+    i = 0
+    while i < total:
+        m = FUNC_DEF_RE.match(raw_lines[i])
+        if not m:
+            i += 1
+            continue
+        base_indent = indent_level(raw_lines[i])
+        fn_name = m.group(2)
+        sig_text = raw_lines[i]
+        sig_end = i
+        while ")" not in sig_text and sig_end + 1 < total:
+            sig_end += 1
+            sig_text += " " + raw_lines[sig_end].strip()
+        paren_open = sig_text.find("(")
+        paren_close = sig_text.find(")", paren_open + 1)
+        raw_params = sig_text[paren_open + 1 : paren_close].strip() if paren_open != -1 and paren_close != -1 else ""
+        params = 0 if not raw_params else raw_params.count(",") + 1
+
+        j = sig_end + 1
+        end_line = sig_end
+        while j < total:
+            line = raw_lines[j]
+            if line.strip() != "":
+                if indent_level(line) <= base_indent:
+                    break
+                end_line = j
+            j += 1
+
+        cc = 1
+        max_depth = 0
+        for k in range(sig_end + 1, end_line + 1):
+            c_line = code_lines[k] if k < len(code_lines) else ""
+            if not c_line.strip():
+                continue
+            cc += len(BRANCH_RE.findall(c_line))
+            rel_depth = max(0, (indent_level(raw_lines[k]) - base_indent) // 4 - 1)
+            if rel_depth > max_depth:
+                max_depth = rel_depth
+
+        metrics.append(
+            FuncMetric(
+                file=rel,
+                name=fn_name,
+                line=i + 1,
+                lines=end_line - i + 1,
+                cc=cc,
+                max_depth=max_depth,
+                params=params,
+                is_public=not fn_name.startswith("_") and fn_name not in GODOT_LIFECYCLE_METHODS,
+            )
+        )
+        i = max(end_line + 1, i + 1)
+    return metrics
+
+
+def parse_escape_hatches(raw: str, stripped_code: str) -> list[tuple[int, str, str]]:
+    found: list[tuple[int, str, str]] = []
+    raw_lines = raw.splitlines()
+    code_lines = stripped_code.splitlines()
+    for idx, c_line in enumerate(code_lines, start=1):
+        if SUPPRESSION_RE.search(c_line):
+            found.append((idx, "warning-ignore", raw_lines[idx - 1].strip()[:80]))
+        if VARIANT_RE.search(c_line):
+            found.append((idx, "variant-type", raw_lines[idx - 1].strip()[:80]))
+    return found
+
+
+def parse_project_entrypoints() -> set[str]:
+    entrypoints: set[str] = set()
+    proj_file = GODOT_PROJECT_DIR / "project.godot"
+    if not proj_file.exists():
+        return entrypoints
+    in_autoload = False
+    for raw_line in proj_file.read_text(encoding="utf-8").splitlines():
+        line = raw_line.strip()
+        if line.startswith("["):
+            in_autoload = line == "[autoload]"
+            continue
+        m_main = MAIN_SCENE_RE.match(line)
+        if m_main:
+            entrypoints.add(m_main.group(1))
+        if in_autoload:
+            m_auto = AUTOLOAD_RES_RE.search(line)
+            if m_auto:
+                entrypoints.add(m_auto.group(1))
+    return entrypoints
+
+
+def parse_scene_refs(path: Path) -> set[str]:
+    refs: set[str] = set()
+    for line in path.read_text(encoding="utf-8").splitlines():
+        m = EXT_RES_RE.match(line.strip())
+        if m:
+            refs.add(m.group(1))
+    return refs
+
+
+def find_cycles(graph: dict[str, set[str]]) -> list[list[str]]:
+    idx = 0
+    indices: dict[str, int] = {}
+    lowlink: dict[str, int] = {}
+    stack: list[str] = []
+    on_stack: set[str] = set()
+    sccs: list[list[str]] = []
+
+    def strong_connect(v: str) -> None:
+        nonlocal idx
+        indices[v] = idx
+        lowlink[v] = idx
+        idx += 1
+        stack.append(v)
+        on_stack.add(v)
+        for w in sorted(graph.get(v, set())):
+            if w not in indices:
+                strong_connect(w)
+                lowlink[v] = min(lowlink[v], lowlink[w])
+            elif w in on_stack:
+                lowlink[v] = min(lowlink[v], indices[w])
+        if lowlink[v] == indices[v]:
+            comp: list[str] = []
+            while True:
+                w = stack.pop()
+                on_stack.remove(w)
+                comp.append(w)
+                if w == v:
+                    break
+            if len(comp) > 1:
+                sccs.append(sorted(comp))
+
+    for node in sorted(graph.keys()):
+        if node not in indices:
+            strong_connect(node)
+    return sccs
+
+
+def tokenize_for_clones(script: ScriptData) -> list[tuple[str, str, int]]:
+    tokens: list[tuple[str, str, int]] = []
+    for line_no, line in enumerate(script.stripped_code.splitlines(), start=1):
+        stripped = line.strip()
+        if not stripped or stripped.startswith("class_name ") or stripped.startswith("extends "):
+            continue
+        for match in TOKEN_RE.finditer(line):
+            raw_tok = match.group(0)
+            if raw_tok[0] in {'"', "'"}:
+                norm = "STR"
+            elif raw_tok[0].isdigit():
+                norm = "NUM"
+            elif re.match(r"^[A-Za-z_]\w*$", raw_tok):
+                norm = raw_tok if raw_tok in GDSCRIPT_KEYWORDS else "ID"
+            else:
+                norm = raw_tok
+            tokens.append((norm, raw_tok, line_no))
+    return tokens
+
+
+def collect_clones(prod_scripts: list[ScriptData], window: int = 45) -> list[tuple[int, int, str, str, str, str]]:
+    token_map: dict[tuple[str, ...], list[tuple[str, int]]] = {}
+    file_tokens: dict[str, list[tuple[str, str, int]]] = {}
+    for script in prod_scripts:
+        toks = tokenize_for_clones(script)
+        file_tokens[script.rel] = toks
+        norms = [t[0] for t in toks]
+        for i in range(0, len(norms) - window + 1):
+            key = tuple(norms[i : i + window])
+            token_map.setdefault(key, []).append((script.rel, i))
+
+    seen: set[str] = set()
+    clones: list[tuple[int, int, str, str, str, str]] = []
+    for hits in token_map.values():
+        if len(hits) < 2 or len(hits) > 10:
+            continue
+        for a in range(len(hits)):
+            for b in range(a + 1, len(hits)):
+                f1, i1 = hits[a]
+                f2, i2 = hits[b]
+                if f1 == f2 and abs(i1 - i2) < window:
+                    continue
+                t1 = file_tokens[f1]
+                t2 = file_tokens[f2]
+                if i1 > 0 and i2 > 0 and t1[i1 - 1][0] == t2[i2 - 1][0]:
+                    continue
+                length = window
+                while i1 + length < len(t1) and i2 + length < len(t2) and t1[i1 + length][0] == t2[i2 + length][0]:
+                    length += 1
+                l1_start, l1_end = t1[i1][2], t1[i1 + length - 1][2]
+                l2_start, l2_end = t2[i2][2], t2[i2 + length - 1][2]
+                if l1_end - l1_start < 5 or l2_end - l2_start < 5:
+                    continue
+                sig = f"{f1}:{l1_start}-{l1_end}|{f2}:{l2_start}-{l2_end}"
+                if sig in seen:
+                    continue
+                seen.add(sig)
+                exact = sum(1 for k in range(length) if t1[i1 + k][1] == t2[i2 + k][1])
+                clones.append((length, round((exact / length) * 100), f1, f"{l1_start}-{l1_end}", f2, f"{l2_start}-{l2_end}"))
+    clones.sort(key=lambda item: (-item[0], -item[1], item[2]))
+    return clones
+
+
+def main() -> int:
+    check_only = "--check" in sys.argv[1:]
+
+    gd_paths = iter_files(".gd")
+    tscn_paths = iter_files(".tscn")
+
+    scripts: dict[str, ScriptData] = {}
+    res_to_rel: dict[str, str] = {}
+    class_to_rel: dict[str, str] = {}
+
+    for path in gd_paths:
+        raw = path.read_text(encoding="utf-8")
+        stripped_code = strip_strings_and_comments(raw)
+        rel = rel_from_repo(path)
+        res_path = res_path_of(path)
+        is_test = is_test_rel(rel)
+        class_name: str | None = None
+        extends_name: str | None = None
+        for line in stripped_code.splitlines():
+            m_cls = CLASS_NAME_RE.match(line)
+            if m_cls and class_name is None:
+                class_name = m_cls.group(1)
+            m_ext = EXTENDS_CLASS_RE.match(line)
+            if m_ext and extends_name is None:
+                extends_name = m_ext.group(1)
+        non_blank_loc = sum(1 for line in raw.splitlines() if line.strip())
+        data = ScriptData(
+            rel=rel,
+            res_path=res_path,
+            is_test=is_test,
+            class_name=class_name,
+            extends_name=extends_name,
+            non_blank_loc=non_blank_loc,
+            raw=raw,
+            stripped_code=stripped_code,
+            functions=[] if check_only or is_test else parse_functions(rel, raw, stripped_code),
+            escape_hatches=[] if check_only or is_test else parse_escape_hatches(raw, stripped_code),
+        )
+        scripts[rel] = data
+        res_to_rel[res_path] = rel
+        if class_name:
+            class_to_rel[class_name] = rel
+
+    scene_refs: dict[str, set[str]] = {}
+    for path in tscn_paths:
+        rel = rel_from_repo(path)
+        res_path = res_path_of(path)
+        res_to_rel[res_path] = rel
+        scene_refs[rel] = parse_scene_refs(path)
+
+    for script in scripts.values():
+        raw_res_targets: set[str] = set()
+        for line in script.raw.splitlines():
+            m_ext_path = EXTENDS_PATH_RE.match(line)
+            if m_ext_path:
+                raw_res_targets.add(m_ext_path.group(1))
+        for m_load in RES_LOAD_RE.finditer(script.raw):
+            raw_res_targets.add(m_load.group(1))
+        for res_target in raw_res_targets:
+            target_rel = res_to_rel.get(res_target)
+            if not target_rel or target_rel == script.rel:
+                continue
+            if is_test_rel(target_rel):
+                script.test_deps.add(target_rel)
+            elif target_rel in scripts:
+                script.deps.add(target_rel)
+
+        for cname, target_rel in class_to_rel.items():
+            if target_rel == script.rel:
+                continue
+            if re.search(rf"\b{re.escape(cname)}\b", script.stripped_code):
+                if is_test_rel(target_rel):
+                    script.test_deps.add(target_rel)
+                else:
+                    script.deps.add(target_rel)
+
+    prod_scripts = [s for s in sorted(scripts.values(), key=lambda x: x.rel) if not s.is_test]
+    test_scripts = [s for s in sorted(scripts.values(), key=lambda x: x.rel) if s.is_test]
+
+    adj: dict[str, set[str]] = {s.rel: set(s.deps) for s in prod_scripts}
+    rev_adj: dict[str, set[str]] = {s.rel: set() for s in prod_scripts}
+    forbidden_boundaries: list[tuple[str, str, str]] = []
+    for s in prod_scripts:
+        for dep in s.deps:
+            if dep in rev_adj:
+                rev_adj[dep].add(s.rel)
+        for tdep in sorted(s.test_deps):
+            forbidden_boundaries.append((s.rel, tdep, "prod script references test script"))
+
+    cycles = find_cycles(adj)
+
+    if check_only:
+        failures: list[str] = []
+        for comp in cycles:
+            failures.append(f"Circular dependency ({len(comp)} files): {' <-> '.join(comp)}")
+        for src, dst, reason in forbidden_boundaries:
+            failures.append(f"Forbidden boundary ({reason}): {src} -> {dst}")
+        if failures:
+            print(f"Structural boundary check failed ({len(failures)} violations):")
+            for item in failures:
+                print(f"  {item}")
+            return 1
+        print("Structural boundary check passed (0 cycles, 0 boundary violations).")
+        return 0
+
+    print("=== 1. INVENTORY ===")
+    prod_loc = sum(s.non_blank_loc for s in prod_scripts)
+    test_loc = sum(s.non_blank_loc for s in test_scripts)
+    print(
+        f"Total: {len(prod_scripts)} prod scripts ({prod_loc} non-blank LOC), "
+        f"{len(tscn_paths)} scenes, {len(test_scripts)} test scripts ({test_loc} non-blank LOC)"
+    )
+
+    print("\n=== 2. DEPENDENCY GRAPH & BOUNDARIES ===")
+    print(f"File-level cycles: {len(cycles)}")
+    for comp in cycles:
+        print(f"  CYCLE: {' <-> '.join(comp)}")
+    print(f"Forbidden boundary dependencies: {len(forbidden_boundaries)}")
+    for src, dst, reason in forbidden_boundaries:
+        print(f"  {src} -> {dst} ({reason})")
+
+    print("\nTop 10 Fan-In (most depended-on prod scripts):")
+    for rel, callers in sorted(rev_adj.items(), key=lambda kv: (-len(kv[1]), kv[0]))[:10]:
+        print(f"  {len(callers):3d} <- {rel}")
+
+    print("\nTop 10 Fan-Out (highest coupling prod scripts):")
+    for rel, deps in sorted(adj.items(), key=lambda kv: (-len(kv[1]), kv[0]))[:10]:
+        print(f"  {len(deps):3d} -> {rel}")
+
+    tiny = [s for s in prod_scripts if s.non_blank_loc <= 15]
+    print(f"\nTiny prod scripts (<= 15 non-blank LOC): {len(tiny)}")
+    for s in sorted(tiny, key=lambda x: (x.non_blank_loc, x.rel)):
+        print(f"  {s.non_blank_loc:2d} LOC | in={len(rev_adj[s.rel])} out={len(adj[s.rel])} | {s.rel}")
+
+    print("\n=== 3. SIZE & COMPLEXITY OUTLIERS ===")
+    print("Top 12 largest prod scripts (non-blank LOC):")
+    for s in sorted(prod_scripts, key=lambda x: (-x.non_blank_loc, x.rel))[:12]:
+        print(f"  {s.non_blank_loc:4d} LOC | in={len(rev_adj[s.rel])} out={len(adj[s.rel])} | {s.rel}")
+
+    all_funcs = [fn for s in prod_scripts for fn in s.functions]
+    print("\nTop 12 highest cyclomatic complexity functions (prod):")
+    for fn in sorted(all_funcs, key=lambda x: (-x.cc, -x.lines, x.file))[:12]:
+        print(f"  CC={fn.cc:2d} depth={fn.max_depth} lines={fn.lines:3d} params={fn.params} | {fn.file}:{fn.line} {fn.name}")
+
+    print("\nTop 10 longest functions (prod):")
+    for fn in sorted(all_funcs, key=lambda x: (-x.lines, -x.cc, x.file))[:10]:
+        print(f"  lines={fn.lines:3d} CC={fn.cc:2d} depth={fn.max_depth} params={fn.params} | {fn.file}:{fn.line} {fn.name}")
+
+    print("\n=== 4. ORPHAN PROD FILES & UNUSED PUBLIC METHODS ===")
+    entrypoints = parse_project_entrypoints()
+    reachable: set[str] = set()
+    queue = [res_to_rel[ep] for ep in sorted(entrypoints) if ep in res_to_rel]
+    while queue:
+        cur = queue.pop(0)
+        if cur in reachable:
+            continue
+        reachable.add(cur)
+        if cur in scene_refs:
+            for ref_res in sorted(scene_refs[cur]):
+                ref_rel = res_to_rel.get(ref_res)
+                if ref_rel and ref_rel not in reachable:
+                    queue.append(ref_rel)
+        if cur in scripts:
+            for dep in sorted(scripts[cur].deps):
+                if dep not in reachable:
+                    queue.append(dep)
+            for m_load in RES_LOAD_RE.finditer(scripts[cur].raw):
+                ref_rel = res_to_rel.get(m_load.group(1))
+                if ref_rel and ref_rel not in reachable:
+                    queue.append(ref_rel)
+
+    test_referenced = set()
+    for t in test_scripts:
+        test_referenced.update(t.deps)
+        for m_load in RES_LOAD_RE.finditer(t.raw):
+            ref_rel = res_to_rel.get(m_load.group(1))
+            if ref_rel:
+                test_referenced.add(ref_rel)
+
+    prod_files_all = sorted([s.rel for s in prod_scripts] + list(scene_refs.keys()))
+    orphans = [rel for rel in prod_files_all if rel not in reachable]
+    print(f"Orphan prod files (unreachable from project.godot entrypoints): {len(orphans)}")
+    for rel in orphans:
+        note = " (referenced by tests only)" if rel in test_referenced else " (referenced NOWHERE)"
+        print(f"  {rel}{note}")
+
+    combined_prod_code = "\n".join(s.stripped_code for s in prod_scripts)
+    combined_scene_text = "\n".join((ROOT_DIR / rel).read_text(encoding="utf-8") for rel in scene_refs)
+    combined_test_code = "\n".join(t.stripped_code for t in test_scripts)
+
+    unused_everywhere: list[tuple[str, int, str]] = []
+    test_only_methods: list[tuple[str, int, str]] = []
+    for s in prod_scripts:
+        for fn in s.functions:
+            if not fn.is_public:
+                continue
+            pat = re.compile(rf"\b{re.escape(fn.name)}\b")
+            prod_hits = len(pat.findall(combined_prod_code))
+            scene_hits = len(pat.findall(combined_scene_text))
+            used_in_prod = prod_hits > 1 or scene_hits > 0
+            used_in_test = bool(pat.search(combined_test_code))
+            if not used_in_prod and not used_in_test:
+                unused_everywhere.append((s.rel, fn.line, fn.name))
+            elif not used_in_prod and used_in_test:
+                test_only_methods.append((s.rel, fn.line, fn.name))
+
+    print(f"Public methods unused anywhere (prod, scenes, or tests): {len(unused_everywhere)}")
+    for rel, line, name in unused_everywhere[:25]:
+        print(f"  {rel}:{line} :: {name}")
+    print(f"Public methods used ONLY by tests: {len(test_only_methods)}")
+    for rel, line, name in test_only_methods[:25]:
+        print(f"  {rel}:{line} :: {name}")
+
+    print("\n=== 5. STRUCTURAL CODE CLONES (PROD SCRIPTS) ===")
+    clones = collect_clones(prod_scripts)
+    print(f"Found {len(clones)} structural clone pairs (>= 45 normalized tokens, >= 6 lines):")
+    for length, ratio, f1, l1, f2, l2 in clones[:15]:
+        print(f"  {length:4d} toks ({ratio:3d}% exact) | {f1}:{l1} <-> {f2}:{l2}")
+
+    print("\n=== 6. GIT HISTORY SIGNALS (CHURN, FIX HOTSPOTS, CO-CHANGE COUPLING) ===")
+    git_res = subprocess.run(
+        ["git", "-C", str(ROOT_DIR), "log", "--name-only", "--pretty=format:COMMIT:%h:%s"],
+        capture_output=True,
+        text=True,
+    )
+    if git_res.returncode == 0:
+        commits: list[tuple[str, list[str]]] = []
+        cur_subject = ""
+        cur_files: list[str] = []
+        for line in git_res.stdout.splitlines():
+            if line.startswith("COMMIT:"):
+                if cur_subject or cur_files:
+                    commits.append((cur_subject, cur_files))
+                parts = line.split(":", 2)
+                cur_subject = parts[2] if len(parts) > 2 else ""
+                cur_files = []
+            elif line.strip():
+                cur_files.append(line.strip())
+        if cur_subject or cur_files:
+            commits.append((cur_subject, cur_files))
+
+        prod_set = set(prod_files_all)
+        churn: dict[str, int] = {}
+        fix_churn: dict[str, int] = {}
+        co_change: dict[tuple[str, str], int] = {}
+        fix_re = re.compile(r"\b(fix|bug|stale|race|guard|refuse|stop|ignore|audit|broken|leak|crash|error|obsolete)\b", re.I)
+
+        for subject, files in commits:
+            touched = sorted({f for f in files if f in prod_set})
+            if not touched:
+                continue
+            is_fix = bool(fix_re.search(subject))
+            for f in touched:
+                churn[f] = churn.get(f, 0) + 1
+                if is_fix:
+                    fix_churn[f] = fix_churn.get(f, 0) + 1
+            if 2 <= len(touched) <= 12:
+                for idx_a in range(len(touched)):
+                    for idx_b in range(idx_a + 1, len(touched)):
+                        pair = (touched[idx_a], touched[idx_b])
+                        co_change[pair] = co_change.get(pair, 0) + 1
+
+        print(f"Analyzed {len(commits)} commits.")
+        print("\nTop 10 Churn Hotspots (prod files):")
+        for f, count in sorted(churn.items(), key=lambda kv: (-kv[1], kv[0]))[:10]:
+            print(f"  {count:3d} commits ({fix_churn.get(f, 0):2d} fix-like) | {f}")
+
+        pairs = [
+            (count, round((count / min(churn[a], churn[b])) * 100), a, b)
+            for (a, b), count in co_change.items()
+            if count >= 3
+        ]
+        pairs.sort(key=lambda x: (-x[0], -x[1], x[2]))
+        print("\nTop 12 Co-Change Pairs (>= 3 shared commits):")
+        for count, ratio, a, b in pairs[:12]:
+            print(f"  {count:2d}x ({ratio:3d}%) {a} <-> {b}")
+    else:
+        print("Git history unavailable.")
+
+    print("\n=== 7. TYPE-SAFETY & SUPPRESSION ESCAPE HATCHES (PROD) ===")
+    hatches = [(s.rel, line, kind, snippet) for s in prod_scripts for line, kind, snippet in s.escape_hatches]
+    print(f"Total found: {len(hatches)}")
+    for rel, line, kind, snippet in hatches[:20]:
+        print(f"  [{kind}] {rel}:{line} -> {snippet}")
+
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

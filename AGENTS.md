@@ -4,10 +4,12 @@
 - **What:** 2D sandbox turn-based RPG ("Applied Insanity") built with Godot 4.7 and strictly typed GDScript (`gdUnit4` test suite).
 - **Verify:** `./verify`
 - **Diagrams:** `./generate_diagrams.py`
+- **X-Ray:** `./xray`
 - **Layout:** `godot-final-project/scenes/` & `godot-final-project/scripts/` (app), `godot-final-project/tests/` (`gdUnit4`), `REQUIREMENTS.md` (spec + Non-Goals), `DIAGRAMS/architecture.md` (generated diagrams).
 
 ## Engineering Rules
-- **Challenge the premise:** Before starting non-trivial work, stress-test the premise; push back once if it looks flawed, unnecessary, or has a better path, then proceed if I confirm.
+- **Challenge the premise:** Before non-trivial work, challenge the premise first: if it looks flawed or unnecessary, push back and discuss it before proposing solutions.
+- **Simpler path:** Once the premise holds, check for a simpler or better option before committing to the proposed approach.
 - **Scope:** Follow `REQUIREMENTS.md` (including Non-Goals). Never add unrequested features or behavior.
 - **Verification:** Test only observable behavior and invariants, never internal implementation or internal mocks. Any solution that satisfies the behavior must pass the same tests. Whenever a slice touches timers, state machines, or concurrency/networking, add a deterministic-seed fuzz/chaos test exercising those invariants.
 - **Test integrity:** Never weaken, skip, or delete an existing passing test to make code pass. If an existing test looks wrong, stop and escalate.

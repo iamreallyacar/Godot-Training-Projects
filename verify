@@ -9,12 +9,14 @@ import subprocess
 import sys
 import tempfile
 import tokenize
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 ROOT_DIR = Path(__file__).resolve().parent
 GODOT_PROJECT_DIR = ROOT_DIR / "godot-final-project"
 EXCLUDED_DIRS = {".git", ".godot", "addons", "reports", "__pycache__", "DIAGRAMS", "References"}
 GDSCRIPT_SUPPRESSION_RE = re.compile(r"@warning_ignore(?:_start|_restore)?\b")
+GDSCRIPT_SKIP_RE = re.compile(r"\b(?:do_skip|assert_not_yet_implemented)\b")
 
 
 def iter_project_code_files() -> list[Path]:
@@ -23,7 +25,7 @@ def iter_project_code_files() -> list[Path]:
         dirnames[:] = sorted(d for d in dirnames if d not in EXCLUDED_DIRS)
         for filename in sorted(filenames):
             path = Path(dirpath) / filename
-            if path.suffix in {".gd", ".py", ".sh"} or path == ROOT_DIR / "verify":
+            if path.suffix in {".gd", ".py", ".sh"} or path in {ROOT_DIR / "verify", ROOT_DIR / "xray"}:
                 files.append(path)
     return files
 
@@ -113,13 +115,56 @@ def check_shell_no_comments(path: Path, text: str) -> list[str]:
     return violations
 
 
+def strip_gdscript_strings_and_comments(text: str) -> dict[int, str]:
+    i = 0
+    n = len(text)
+    line = 1
+    in_quote: str | None = None
+    code_only_lines: dict[int, list[str]] = {}
+    while i < n:
+        ch = text[i]
+        if in_quote is not None:
+            if ch == "\\" and len(in_quote) == 1 and i + 1 < n:
+                if text[i + 1] == "\n":
+                    line += 1
+                i += 2
+                continue
+            if text.startswith(in_quote, i):
+                i += len(in_quote)
+                in_quote = None
+                continue
+            if ch == "\n":
+                line += 1
+            i += 1
+            continue
+        if text.startswith('"""', i) or text.startswith("'''", i):
+            in_quote = text[i : i + 3]
+            i += 3
+            continue
+        if ch in {'"', "'"}:
+            in_quote = ch
+            i += 1
+            continue
+        if ch == "#":
+            while i < n and text[i] != "\n":
+                i += 1
+            continue
+        if ch == "\n":
+            line += 1
+            i += 1
+            continue
+        code_only_lines.setdefault(line, []).append(ch)
+        i += 1
+    return {line_no: "".join(chars) for line_no, chars in sorted(code_only_lines.items())}
+
+
 def check_no_comments() -> bool:
     violations: list[str] = []
     for path in iter_project_code_files():
         text = path.read_text(encoding="utf-8")
         if path.suffix == ".gd":
             violations.extend(check_gdscript_no_comments(path, text))
-        elif path.suffix == ".py" or path == ROOT_DIR / "verify":
+        elif path.suffix == ".py" or path in {ROOT_DIR / "verify", ROOT_DIR / "xray"}:
             violations.extend(check_python_no_comments(path, text))
         elif path.suffix == ".sh":
             violations.extend(check_shell_no_comments(path, text))
@@ -129,6 +174,76 @@ def check_no_comments() -> bool:
             print(f"  {v}")
         return False
     print("Comment / suppression check passed.")
+    return True
+
+
+def check_no_skipped_tests() -> bool:
+    tests_dir = GODOT_PROJECT_DIR / "tests"
+    test_files = sorted(tests_dir.rglob("*.gd")) if tests_dir.exists() else []
+    if not test_files:
+        print("Skipped-test check failed: no gdUnit4 test files found.")
+        return False
+    violations: list[str] = []
+    for path in test_files:
+        code_lines = strip_gdscript_strings_and_comments(path.read_text(encoding="utf-8"))
+        for line_no, code in code_lines.items():
+            m = GDSCRIPT_SKIP_RE.search(code)
+            if m:
+                violations.append(
+                    f"{path.relative_to(ROOT_DIR)}:{line_no}: skipped or stub test forbidden ({m.group(0)})"
+                )
+    if violations:
+        print("Skipped-test check failed:")
+        for v in violations:
+            print(f"  {v}")
+        return False
+    print(f"Skipped-test check passed ({len(test_files)} test files).")
+    return True
+
+
+def check_structural_boundaries() -> bool:
+    result = subprocess.run([str(ROOT_DIR / "xray"), "--check"], cwd=ROOT_DIR)
+    return result.returncode == 0
+
+
+def snapshot_report_dirs() -> set[str]:
+    reports_root = GODOT_PROJECT_DIR / "reports"
+    if not reports_root.exists():
+        return set()
+    return {p.name for p in reports_root.iterdir() if p.is_dir() and p.name.startswith("report_")}
+
+
+def check_gdunit_report_no_skipped(before_dirs: set[str]) -> bool:
+    reports_root = GODOT_PROJECT_DIR / "reports"
+    if not reports_root.exists():
+        print("gdUnit4 report check failed: reports directory missing.")
+        return False
+    new_dirs = [
+        p for p in reports_root.iterdir() if p.is_dir() and p.name.startswith("report_") and p.name not in before_dirs
+    ]
+    if not new_dirs:
+        print("gdUnit4 report check failed: no new test report generated.")
+        return False
+
+    def report_index(path: Path) -> int:
+        suffix = path.name.removeprefix("report_")
+        return int(suffix) if suffix.isdigit() else -1
+
+    latest = max(new_dirs, key=report_index)
+    xml_path = latest / "results.xml"
+    if not xml_path.exists():
+        print(f"gdUnit4 report check failed: missing {xml_path.relative_to(ROOT_DIR)}.")
+        return False
+    root = ET.parse(xml_path).getroot()
+    total_tests = int(root.attrib.get("tests", "0"))
+    skipped_tests = int(root.attrib.get("skipped", "0"))
+    if total_tests <= 0:
+        print("gdUnit4 report check failed: 0 tests executed.")
+        return False
+    if skipped_tests > 0:
+        print(f"gdUnit4 report check failed: {skipped_tests} skipped test(s) reported in {xml_path.relative_to(ROOT_DIR)}.")
+        return False
+    print(f"gdUnit4 report check passed ({total_tests} tests executed, 0 skipped).")
     return True
 
 
@@ -162,6 +277,10 @@ def has_godot_errors(output: str) -> bool:
 
 def main() -> int:
     if not check_no_comments():
+        return 1
+    if not check_no_skipped_tests():
+        return 1
+    if not check_structural_boundaries():
         return 1
 
     godot_bin = os.environ.get("GODOT_BIN") or shutil.which("godot") or shutil.which("godot4")
@@ -199,6 +318,7 @@ def main() -> int:
             return 1
         print("Main scene headless smoke check passed.")
 
+        before_reports = snapshot_report_dirs()
         test_result = run_godot(
             godot_bin,
             [
@@ -220,6 +340,8 @@ def main() -> int:
             return test_result.returncode
         if has_godot_errors(test_combined):
             print("gdUnit4 test suite logged Godot runtime/script errors.")
+            return 1
+        if not check_gdunit_report_no_skipped(before_reports):
             return 1
 
     print("All verification checks passed.")
